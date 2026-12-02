@@ -257,7 +257,10 @@ wide one, an M or a w, so that «Moõpa» is not cut by the tile's edges, 12 px 
 Practicar · Decir · Examen (done ✓ teal / now indigo / todo; «Decir» when the day has phrases to say, below); CTAs "Empezar con la regla" / "Seguir con la práctica" / "Al examen".
 2 Palabras (accent tint tile showing the day's hard letter, e.g. "'" or "ẽ"): "Palabras · 7 · Sonido y letra: el puso";
 title the scene; pills Sonido · Aprender · Escribir · Examen at A1-A2 (Sonido only when `words.sound`).
-3 Lectura or Escucha (gold tint tile with the book or speaker icon). Footer: dashed stamp + "Terminá las tres lecciones para
+3 Lectura or Escucha (gold tint tile with the book or speaker icon). The gaps above the three cards (16, 14 and 12 px)
+and the space above the foot give way, down to 8 px and 6 px, when a day's title, its forms and its words card's head
+take more lines than usual: the page never scrolls by a few pixels and its foot is never cut (unit 5's days 2 and 3 with
+a review waiting ran 15 px past the floor; flows-test measures every written day). Footer: dashed stamp + "Terminá las tres lecciones para
 sellar el día 4." / done: the sealed day's foot (below), which ends with "¿Un rato más?" and three tiles
 (Emoñe'ẽ Leer · Ehai Escribir · Eñe'ẽ Hablar). With a review waiting, the line under the title gives way to the same
 row as Main's, 48 px with the notebook icon: "Antes de empezar" (nothing of the day done yet) or "También hoy", over

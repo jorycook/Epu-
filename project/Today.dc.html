@@ -54,7 +54,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-if>
 
 <sc-if value="{{ openDay }}" hint-placeholder-val="{{ true }}">
-<div style="position: relative; margin-top: 16px; padding: 14px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; border: {{ c1.border }}; box-shadow: {{ c1.shadow }}">
+<div aria-hidden="true" style="flex: 0 1 16px; min-height: 8px"></div>
+<div style="position: relative; padding: 14px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; border: {{ c1.border }}; box-shadow: {{ c1.shadow }}">
 <a href="{{ teachHref }}" onClick="{{ toTeach }}" aria-label="{{ c1.aria }}" aria-disabled="{{ c1.off }}" style="display: flex; align-items: center; gap: 12px; color: #1B2440">
 <div aria-hidden="true" style="width: 46px; height: 46px; border-radius: 14px; background: #E8ECFB; color: #2F4FD0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden">
 <sc-if value="{{ c1.hasTile }}" hint-placeholder-val="{{ true }}"><div lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700; white-space: nowrap; line-height: 1; font-size: {{ c1.tileSize }}">{{ c1.tile }}</div></sc-if>
@@ -92,7 +93,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-if>
 </div>
 
-<a href="Words.dc.html" onClick="{{ toWords }}" aria-disabled="{{ c2.off }}" style="position: relative; margin-top: 14px; padding: 14px; border-radius: 20px; background: #FFFFFF; color: #1B2440; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; border: {{ c2.border }}; box-shadow: {{ c2.shadow }}">
+<div aria-hidden="true" style="flex: 0 1 14px; min-height: 8px"></div>
+<a href="Words.dc.html" onClick="{{ toWords }}" aria-disabled="{{ c2.off }}" style="position: relative; padding: 14px; border-radius: 20px; background: #FFFFFF; color: #1B2440; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; border: {{ c2.border }}; box-shadow: {{ c2.shadow }}">
 <div style="display: flex; align-items: center; gap: 12px">
 <div aria-hidden="true" style="width: 46px; height: 46px; border-radius: 14px; background: #FCE4EE; color: #B02A63; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
 <sc-if value="{{ c2.hasTile }}" hint-placeholder-val="{{ true }}"><div lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-size: 22px; font-weight: 700; line-height: 1">{{ c2.tile }}</div></sc-if>
@@ -115,7 +117,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-if>
 </a>
 
-<a href="{{ skillHref }}" onClick="{{ toSkill }}" aria-disabled="{{ c3.off }}" style="position: relative; margin-top: 12px; padding: 14px; border-radius: 20px; background: #FFFFFF; color: #1B2440; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; border: {{ c3.border }}; box-shadow: {{ c3.shadow }}">
+<div aria-hidden="true" style="flex: 0 1 12px; min-height: 8px"></div>
+<a href="{{ skillHref }}" onClick="{{ toSkill }}" aria-disabled="{{ c3.off }}" style="position: relative; padding: 14px; border-radius: 20px; background: #FFFFFF; color: #1B2440; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; border: {{ c3.border }}; box-shadow: {{ c3.shadow }}">
 <div style="display: flex; align-items: center; gap: 12px">
 <div aria-hidden="true" style="width: 46px; height: 46px; border-radius: 14px; background: #FFF4D6; color: #1B2440; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
 <sc-if value="{{ c3.listening }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg></sc-if>
@@ -142,7 +145,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </a>
 </sc-if>
 
-<div style="flex-grow: 1; min-height: 12px"></div>
+<div aria-hidden="true" style="flex: 1 1 12px; min-height: 6px"></div>
 <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #FCE4EE; flex-shrink: 0">
 <div aria-hidden="true" style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2.5px dashed #C2336F; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
