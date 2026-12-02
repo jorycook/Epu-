@@ -18,15 +18,15 @@ native speaker's check.
 
 | Folder | What it holds |
 |---|---|
-| `project/` | The canvas's files: 42 boards (`*.dc.html`), the index (`canvas.json`) and the shared scripts. `gn-course.js` is the course engine (the counterpart of Yaoki's `course.js`, as `window.gnCourse`); `gn-course-a1.js` … `gn-course-c2.js` are the six levels' data, made from `content/`; `gn-extra.js` holds the placement check, the A1 level exam, the reader's text and the typing and speaking lists; `gn-spell.js` is the spelling helper (the letters of the alphabet, the keys a word needs, why a typed letter is off); `gn-sound.js` is Yaoki's sound player under new names. |
+| `project/` | The canvas's files: 43 boards (`*.dc.html`), the index (`canvas.json`) and the shared scripts. `gn-course.js` is the course engine (the counterpart of Yaoki's `course.js`, as `window.gnCourse`); `gn-course-a1.js` … `gn-course-c2.js` are the six levels' data, made from `content/`; `gn-extra.js` holds the placement check, the A1 level exam, the reader's text and the typing and speaking lists; `gn-spell.js` is the spelling helper (the letters of the alphabet, the keys a word needs, why a typed letter is off); `gn-sound.js` is Yaoki's sound player under new names. |
 | `content/` | The course as data. `levels.json` is the syllabus of all six levels (52 units, the title of every study day and, for the units written, each day's sound focus). `a1/parts/` holds A1 units 1 to 5 day by day, each with its week test (`u01-d1.json` … `u05-test.json`); `a1/u01.json` … `a1/u05.json` are the units assembled from them; `extra/` holds the extras. |
-| `tools/` | `build-course.mjs` checks the content and writes the level files; `assemble-unit.mjs` merges a unit's day files; `lint-board.mjs` checks a board for the format rules that fail silently; `smoke-boards.mjs` runs each board's logic against the engine and the data, the way the canvas and the prototype call it, without rendering, and once more on a day that is not written yet (a state no flow of the app reaches), where a line that names the day must not print its Guarani as plain text; `blind-export.mjs` exports every question without its answer for a blind solver; `sound-list.mjs`, `make-sound.mjs` and `make-tts.py` are the sound path (see Sound). |
+| `tools/` | `build-course.mjs` checks the content and writes the level files; `assemble-unit.mjs` merges a unit's day files; `lint-board.mjs` checks a board for the format rules that fail silently (and that it declares the brief's keyframes as the brief gives them: in the app one style sheet holds every board's); `smoke-boards.mjs` runs each board's logic against the engine and the data, the way the canvas and the prototype call it, without rendering, and once more on a day that is not written yet (a state no flow of the app reaches), where a line that names the day must not print its Guarani as plain text; `blind-export.mjs` exports every question without its answer for a blind solver; `sound-list.mjs`, `make-sound.mjs` and `make-tts.py` are the sound path (see Sound). |
 | `sound/` | The clip lists: `A1/manifest.json` (every clip the course needs, by key, with its text, voice, place and recording order; read by the tools and the studio) and `A1/lista.csv` (the same, for a spreadsheet). `A1/voz/` holds the synthetic voice's takes for A1 units 1 to 5: 568 clips as FLAC, the seed of each and what two speech recognisers heard of it, and in `left-out/` the 71 clips that stay silent, kept for a native listener (CC BY-NC 4.0, non-commercial; see Sound). `VOICE.md` is the record of that voice, `respell.json` how it is given Spanish names and numbers, `silent.json` what it must not say. A person's recordings will not live in the repository: `make-sound.mjs` turns either kind into `project/gn-sound-*.js`. |
 | `brief/` | The design brief the boards were built from: `BRIEF-core.md` (format, wiring, typefaces, tokens, engine, content shape), `BRIEF-design.md` (language, look, mascot, the verified Guarani glossary), `BOARDS.md` (every board's spec), `CONTENT-BRIEF.md` (how the lessons are written), the font link, and `mascot/` (Kaguare's final art: `SPEC.md`, `spec.json` with every SVG, and `sheet.png`). |
 | `notes/` | The research the design rests on. Y1 to Y5 map the Yaoki suite (plan and engine, the lesson loop, skills and tests, the satellites, platform and brand). G1 to G8 are the Guarani research, with a source and a confidence mark on every claim: sounds, spelling, fonts and keyboards; a verified grammar reference; learners and prior art; data, audio and licences; culture, naming and UI words; the CEFR and the level exam; the six-level syllabus; and G8, the second mascot (Kaguare: which anteater, its names, three slang screens). |
 | `epua-app/` | The installable app around the screens: `src/` (Yaoki's runtime, the shell, the first-visit page, the offline worker, the page and the manifest), `studio/` (the recording studio page), `build.mjs`, `fonts.py`, `fetch-fonts.sh` and `check/app-check.js`. |
 | `docs/` | The built app, for GitHub Pages. This is all a phone needs. `docs/estudio/` is the recording studio, next to the app and not part of it. |
-| `check/` | Two checks of the built app in Chromium, as GitHub Pages serves it: `flows-test.js` (a learner's flows by taps, saved progress, two tabs, saved data that does not fit, the last written week to its end, the review put in front of the day and its size, the plan made again, the days with study and the return after days away, the end of the written path with the first mini exam, an exam closed on its result page, the voice of the clips (the tag «voz sintética» wherever a synthetic clip is offered, a clip really playing, the speaker named by the clip's cues, the clips the voice must not say and a build without sound, Progreso's page on the voice and its switch; the words lesson's note per word; a sound file held back or refused by the test's own server on each of the eight screens that play clips: waiting, arrived, failed, too long in coming; what the worker has stored once there is a plan and when the learner moves on to the next unit; what each screen says with the voice off; the model's strip of the speaking game's comparison really playing its clip; the placement check's line when a clip that is there will not start, played with an audio output that never runs), and the app around the screens: an Android phone's way in, the system's back, focus and zoom, a paste taken back, the screens that load later) and `platform-test.js` (phone sizes, iPhone and Android, the install page in each browser, the Home Screen, the page's first paint, offline (with the sound that is stored ahead: the unit in use, the next one and the speaking game's, each downloaded once and no other file of the level; the two screens whose sound comes only when they open going without it), updates, the manifest and icons, the typefaces, every screen's frame, tap targets, headings, languages; the screens with a learner in unit 1, with one in the last written week, with one back after days and behind the plan (Progreso's list measured against its fold) and with one at the end of the written path, and the shell's own notices). Their screenshots go to `check/out/`, which is not kept. |
+| `check/` | Two checks of the built app in Chromium, as GitHub Pages serves it: `flows-test.js` (a learner's flows by taps, saved progress, two tabs, saved data that does not fit, the last written week to its end, the review put in front of the day and its size, the plan made again, the days with study and the return after days away, the end of the written path with the first mini exam, an exam closed on its result page, saying it yourself and the good moments (the drill's «Decir» round by taps and its speaker in each state of its clip, a right answer's sheet with its button in view on every drill item of every written day, «¿Algo raro? Avisar» with a share menu, a clipboard and neither, a day sealed with what it came to and its mission, the «lo usé» log and a save from before it, «Acerca de» and the progress erased and taken back, the unit complete, the first thread on its sheet), what an independent test of those found (part R, each check failing on the build it was found on: the day's page with the round left for later measured on every written day, the words written counted by their lesson, a paste taken back while Safari's notice is due, the erasing still taken back after the app is opened again, a second tab, a save that an older build wrote last, an earlier unit's own petal, a week test that went badly, and smaller things), the voice of the clips (the tag «voz sintética» wherever a synthetic clip is offered, a clip really playing, the speaker named by the clip's cues, the clips the voice must not say and a build without sound, Progreso's page on the voice and its switch; the words lesson's note per word; a sound file held back or refused by the test's own server on each of the eight screens that play clips: waiting, arrived, failed, too long in coming; what the worker has stored once there is a plan and when the learner moves on to the next unit; what each screen says with the voice off; the model's strip of the speaking game's comparison really playing its clip; the placement check's line when a clip that is there will not start, played with an audio output that never runs), and the app around the screens: an Android phone's way in, the system's back, focus and zoom, a paste taken back, the screens that load later) and `platform-test.js` (phone sizes, iPhone and Android, the install page in each browser, the Home Screen, the page's first paint, offline (with the sound that is stored ahead: the unit in use, the next one and the speaking game's, each downloaded once and no other file of the level; the two screens whose sound comes only when they open going without it), updates, the manifest and icons, the typefaces, every screen's frame, tap targets, headings, languages; the screens with a learner in unit 1, with one in the last written week, with one back after days and behind the plan (Progreso's list measured against its fold) and with one at the end of the written path, the shell's own notices, and the states of «saying it yourself, and the good moments» (the round, the answer sheets, every written day sealed with its mission, the week path with the mission's row, Progreso's «Acerca de» and its pages, the first thread's sheet, every written unit whole), each looked at on the 390x844 phone and measured for cut-offs at 375x667). Their screenshots go to `check/out/`, which is not kept. |
 
 ## Build and check
 
@@ -65,8 +65,8 @@ bash fetch-fonts.sh        # Nunito and Andika, into ../fonts-src (once)
 node build.mjs             # checks the content, writes dist/ and replaces ../docs with it
 node check/app-check.js    # the app in Chromium: the first-visit page, every screen, a first day, saved progress, phone sizes, offline, updates
 cd ..
-node check/flows-test.js   # a learner's flows, by taps, against docs/ (about 16 minutes; ONLY=I, or any of its part letters, runs some parts)
-node check/platform-test.js   # phones, offline, updates, fonts, frames, tap targets and languages, against docs/ (about 10 minutes)
+node check/flows-test.js   # a learner's flows, by taps, against docs/ (about 20 minutes; ONLY=I, or any of its part letters, runs some parts)
+node check/platform-test.js   # phones, offline, updates, fonts, frames, tap targets and languages, against docs/ (about 12 minutes)
 for d in 1 3 4 5 6; do ONLY=screens FAR_DAY=$d node check/platform-test.js; done   # after a new unit: its screens with each of its days open (the line above looks at day 2)
 ```
 
@@ -132,8 +132,8 @@ tried on a phone.)
 A first visit shows something at once and downloads the app once. The page carries its own first paint (the icon, the
 name, «Cargando…») and asks for the four faces of the first screen straight away. Only the screens a visit starts on
 are loaded with the page (`assets/screens.js`: the shell, the install page, the goal screen, the week path and the
-day, about 57 kB as the web host sends them); the other eighteen and the spelling pad (`assets/screens-more.js`, about
-310 kB) come in once the page is up, and a screen asked for sooner gets a waiting note (with the way back, «Tapykue ·
+day, about 67 kB as the web host sends them); the other eighteen and the spelling pad (`assets/screens-more.js`, about
+337 kB) come in once the page is up, and a screen asked for sooner gets a waiting note (with the way back, «Tapykue ·
 Volver», after five seconds: on a connection that stalls an app from the Home Screen has no back of its own), or, if
 the file cannot be fetched, a note that says so with a way to try again. A first paint that never ends says so too:
 when one of the page's own scripts cannot be fetched, «Cargando…» gives way to «No se pudo cargar. Revisá tu conexión
@@ -174,7 +174,18 @@ button, «Qué hacer», that opens the install page again (the steps to the Home
 progress there; that page is one step from the week path, and the system's back leads back with nothing chosen). A
 pasted progress code can be taken back («Deshacer», on the week path and the goal screen) until something is studied
 on the pasted progress or the app is opened again: the first thing done withdraws the offer, so taking a paste back
-never throws study away. A save written by a newer build is read as far as this build understands it and never
+never throws study away. The progress can also be erased, from Progreso's «Acerca de»: the page asks first and
+offers the progress code before anything else; the app then starts again on the goal screen as on a first visit, and
+the same notice offers to take the erasing back («Progreso borrado», «Deshacer»); the switch of
+the synthetic voice, a setting, is kept. Unlike a paste's, that offer is still there when the app is opened again:
+an erase would leave nothing behind, so what was erased is kept beside the save (under the save's key with
+`.erased`) until the erasing is taken back, the notice is closed, or something is saved on the new start, and it is
+cleared then. An empty save is
+written, the key is not removed, so another tab of the app takes the fresh start, on the goal screen, instead of
+writing what it holds over it. Two steps of a day that came after the first public build (the «Decir» round said, and
+how many words the words lesson had written) are saved twice, inside `done` and beside it as `doneMore`: that build
+drops what it does not know inside `done` and carries what it does not know beside it, so a save that it wrote last
+(an old tab still open, a code pasted into a copy not yet updated) comes home with both. A save written by a newer build is read as far as this build understands it and never
 written over (the week path asks to open the app again; a progress code pasted then is refused with that reason),
 and fields a newer build added to the save are kept as they are. These notices cover no control: on the week path
 the notice is laid exactly over the week's card (the box the screen marks `data-gn-note`), on the goal screen it
@@ -212,6 +223,36 @@ from zooming.
   result page is left, or the app closed on it, the exam stays taken. Left part way, a week test or a mini exam with
   something answered asks first («¿Salir de la prueba? Si salís ahora se pierden tus respuestas…»), by its cross and
   by the system's back alike; a day's three questions are left at once.
+- **Saying it yourself.** A day's drill ends with a short round, «Decir»: up to three of the day's own example
+  sentences, one at a time, in Spanish; the learner says it aloud in Guarani, taps «Ver cómo se dice» to see it (and
+  to hear it, where it has a clip), and marks how it went: «Me salió», «Casi», «No me salió» (that one comes back once).
+  Nothing is typed and nothing is listened to: no phone recognises spoken Guarani, and the screen says so («Nadie te
+  escucha: la app no reconoce la voz.»). The round can be left for later («Ahora no puedo hablar · Saltar»): the day
+  goes on without it and its page offers it once more, beside «Al examen». No content was written for it: the
+  phrases are the lessons' own examples, those that are one speaker's single line (a dialogue, or a question with its
+  answer after it, is read on the teach page, not said); the review day's round is made of the week's.
+- **The good moments say what was done.** A right answer in the drill is met by Kaguare and by the reason of the
+  right option alone; why the others are wrong is one tap away («Ver por qué las otras no»). A sealed day shows
+  Kaguare cheering, the week's stamp card with the new stamp, what the day came to («Hoy: 2 formas, 7 palabras, 3
+  escritas y 3 frases dichas.»: the words written are the ones its lesson had written, not the day's list, of which
+  a word typed before is not asked again), what waits in the notebook and what follows, and gives one thing to do
+  outside the app: the mission, one phrase of the day for a place the goal screen was given («Mandá algo en guaraní
+  por WhatsApp. Por ejemplo: …»), with «Copiar» and «Lo usé». The phrase is picked by rule from the day's examples,
+  or named by the day's content where the rule's choice reads oddly (the optional `mission` of a day file,
+  `brief/CONTENT-BRIEF.md`). The week path carries the mission of a day sealed today. «Lo usé» and
+  Progreso's chips («Hoy usé el guaraní») write a dated log that nobody checks; Progreso counts it («esta semana 2 ·
+  en total 5»), and what a learner marked in the week before the log existed is counted in. The week test that makes
+  a unit whole shows the level's ñandutí with the unit's petal («¡Tejiste el pétalo 1 de 8!») and, one tap away, the
+  ñandutí large with the unit's days as what the learner now knows (under the 60 % line, as what the unit held:
+  «En esta unidad viste»; with two weak areas or more the unit is told in one line, so that the result still shows
+  where the mistakes went); the goal's first thread is woven on a sheet that shows the ñandutí large.
+- **About the app, and something odd.** Progreso's «Acerca de» says which build this is, what is written of each
+  level (counted from the course), that the lessons still wait for a native teacher's review, whose voice the audio
+  is (one sentence, with the way to the page that explains it) and the licences, and it is where the progress can be
+  erased (above). Every explanation of an answer (the drill, the review, an exam's result) ends with «¿Algo raro?
+  Avisar»: the app has nowhere to send a report, so it hands the phone a short text (the build, the question's id,
+  what was answered) for the learner to send to whoever gave them the app, through the share menu, else the
+  clipboard, else shown to copy.
 - **The review that waits is put in front of the day.** The Cuaderno tab carries the number due today on the four tab
   bars, and the week path's callout and the day's page a row, «Antes de empezar: 3 para repasar · unos 2 min», that
   opens the review; the review ends with «Seguir con el día 4». A day's review has a size: a third of the minutes a day
@@ -437,14 +478,14 @@ node check/sound-test.js                           # the whole path in Chromium,
   time (the unit in use, the unit after it, the speaking game's: «The app», above), under a hash of its content, so a
   new build keeps the unchanged ones. The canvas's other boards keep their stand-ins.
 - **The screens** follow the state of a clip, which the engine says in one word (`gnCourse.soundState(key)`), on all
-  eight boards that play clips (Teach, Words, Spell, Listening, Review, Placement, LevelExam, Hablar). *in*: they play
+  nine boards that play clips (Teach, Drill, Words, Spell, Listening, Review, Placement, LevelExam, Hablar). *in*: they play
   it and keep time with it. *none* (nothing is recorded, or the voice must not say it): the stand-in, with «todavía no
   está grabado». *coming* (its sound file is asked for and not in yet: a slow line, the first lesson of a unit): the
   control waits, with a dashed grey look of its own and «cargando el audio…» where the tag goes; tapped, it says
   «Cargando el audio…» in its own line, politely, and gives nothing away: no stand-in runs, no transcript and no word
   shows, no answer opens, and no clock runs (the placement check counts no play, the level exam's pause holds its
   sound check and its start button, «Escuchá y elegí» lets nothing fall). When the file arrives the control is ready
-  with no note left; where a play is free and can be repeated (an example, a word, a pair, «Escuchar» in the spelling
+  with no note left; where a play is free and can be repeated (an example, a phrase of the drill's «Decir» round, a word, a pair, «Escuchar» in the spelling
   pad, the listening lesson, the notebook's play card) the clip that was tapped then plays by itself, as a player
   does after loading, and a second tap or anything else calls that off; where plays are counted or the audio sets the
   pace (the placement check, the level exam, the model in Hablar, which counts as help) the learner starts it.
@@ -459,8 +500,8 @@ node check/sound-test.js                           # the whole path in Chromium,
   lesson whose clip has no slower take, says «Todavía no hay versión lenta», not that something is not recorded.
   **Every screen that offers a synthetic clip says so**, with one small grey tag, «voz
   sintética», next to the control and there before anything is tapped (`gnCourse.synth(key)`, true when
-  `gnSound.kind(key)` is `synthetic`): in the head of Teach's examples, of each sound pair and of the notebook's play
-  card, beside a scene word's meaning, under «Escuchar» in the spelling pad, at the end of the status line in
+  `gnSound.kind(key)` is `synthetic`): in the head of Teach's examples, of each sound pair, of the notebook's play
+  card and of the phrase of the drill's «Decir» round, beside a scene word's meaning, under «Escuchar» in the spelling pad, at the end of the status line in
   Listening and the placement check, in the level exam's pause and listening part, and in Hablar's dock and
   comparison. It is never in a live region: a screen reader hears what it means once a visit, from the shell, when a
   tag is really drawn (not when a screen merely asks about a clip), and the shell's region is emptied again eight

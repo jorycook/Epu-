@@ -22,10 +22,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 a{color:#2F4FD0;text-decoration:none}a:hover{color:#1B2440}
 rt{font-size:9px;font-weight:500;color:#5A6382}
 @keyframes gn-stamp{0%{opacity:0;transform:scale(1.8) rotate(-20deg)}55%{opacity:1;transform:scale(.92) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-9deg)}}
+@keyframes gn-fade{from{opacity:0}to{opacity:1}}
+@keyframes gn-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 50px 16px 34px; background: #F4F5F9; color: #1B2440; font-family: 'Nunito', 'Avenir Next', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 50px 16px 34px; background: #F4F5F9; color: #1B2440; font-family: 'Nunito', 'Avenir Next', sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
 <div style="display: flex; align-items: center; height: 44px; flex-shrink: 0">
 <a href="Main.dc.html" onClick="{{ toMain }}" aria-label="Cerrar" data-gn-back="screen" style="width: 44px; height: 44px; margin-left: -10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
@@ -86,10 +88,29 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 
 <div style="flex-grow: 1; min-height: 0; overflow-y: auto; margin: 0 -16px; padding: 0 16px 8px; display: flex; flex-direction: column">
+<sc-if value="{{ r.unitOpen }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 14px; flex-shrink: 0; padding: 10px 14px; border-radius: 16px; background: #FCE4EE; display: flex; align-items: center; gap: 10px">
 <div aria-hidden="true" style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 2.5px solid #C2336F; display: flex; align-items: center; justify-content: center; transform: rotate(-8deg); flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <div style="font-size: 13px; font-weight: 800; line-height: 1.4">{{ r.cardLine }}</div>
 </div>
+</sc-if>
+<sc-if value="{{ r.unitDone }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 14px; flex-shrink: 0; padding: 8px 14px 8px 12px; border-radius: 20px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; display: flex; align-items: center; gap: 12px">
+<svg viewBox="-24 -24 48 48" width="72" height="72" role="img" aria-label="{{ ro.label }}" style="flex-shrink: 0"><circle r="19.5" fill="none" stroke="#C9D0E3" stroke-width="1" stroke-dasharray="1.6 2.2" opacity="{{ ro.frameOpacity }}"/><path d="{{ ro.rimD }}" fill="#FCE4EE" stroke="#C2336F" stroke-width="1.4" stroke-linejoin="round" opacity="{{ ro.rimOpacity }}"/><path d="{{ ro.off }}" fill="#FFFFFF" stroke="#DDE1EC" stroke-width="0.9"/><path d="{{ ro.before }}" fill="#F8D3E2" stroke="#C2336F" stroke-width="1.1"/><path d="{{ ro.on }}" fill="#F8D3E2" stroke="#C2336F" stroke-width="1.1" style="animation: gn-fade 900ms ease-out 500ms both"/><path d="{{ ro.spokes }}" stroke="#C2336F" stroke-width="0.8" stroke-linecap="round"/><circle r="4" fill="#C2336F" stroke="#C2336F" stroke-width="1.2"/></svg>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="font-size: 11px; font-weight: 800; color: #B02A63; white-space: nowrap">{{ r.unitKicker }}</div>
+<div style="font-weight: 800; line-height: 1.25; white-space: nowrap; font-size: {{ r.unitHeadSize }}">{{ r.unitHead }}</div>
+<div style="font-size: 12px; font-weight: 700; line-height: 1.4; color: #5A6382">{{ r.cardLine }}</div>
+<sc-if value="{{ r.hasCan }}" hint-placeholder-val="{{ true }}"><button aria-haspopup="dialog" onClick="{{ r.openCan }}" style="align-self: flex-start; min-height: 44px; margin: -8px 0 -10px; padding: 0; border: 0; background: none; color: #2F4FD0; font-size: 13px; font-weight: 800; text-align: left">{{ r.canAsk }}</button></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ r.unitSmall }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 14px; flex-shrink: 0; padding: 8px 14px; border-radius: 16px; background: #FCE4EE; display: flex; align-items: center; gap: 10px">
+<svg viewBox="-24 -24 48 48" width="34" height="34" role="img" aria-label="{{ ro.label }}" style="flex-shrink: 0"><circle r="19.5" fill="none" stroke="#C9D0E3" stroke-width="1" stroke-dasharray="1.6 2.2" opacity="{{ ro.frameOpacity }}"/><path d="{{ ro.rimD }}" fill="#FCE4EE" stroke="#C2336F" stroke-width="1.4" stroke-linejoin="round" opacity="{{ ro.rimOpacity }}"/><path d="{{ ro.off }}" fill="#FFFFFF" stroke="#DDE1EC" stroke-width="0.9"/><path d="{{ ro.before }}" fill="#F8D3E2" stroke="#C2336F" stroke-width="1.1"/><path d="{{ ro.on }}" fill="#F8D3E2" stroke="#C2336F" stroke-width="1.1" style="animation: gn-fade 900ms ease-out 500ms both"/><path d="{{ ro.spokes }}" stroke="#C2336F" stroke-width="0.8" stroke-linecap="round"/><circle r="4" fill="#C2336F" stroke="#C2336F" stroke-width="1.2"/></svg>
+<div style="font-size: 13px; font-weight: 800; line-height: 1.3">{{ r.smallLine }}</div>
+</div>
+</sc-if>
 <sc-if value="{{ r.waived }}" hint-placeholder-val="{{ false }}">
 <div role="note" style="margin-top: 10px; flex-shrink: 0; padding: 10px 14px; border-radius: 16px; background: #E0F3EF; display: flex; align-items: center; gap: 10px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -125,6 +146,25 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ r.noWrong }}" hint-placeholder-val="{{ false }}">
 <a href="Main.dc.html" onClick="{{ toMain }}" style="margin-top: 8px; flex-shrink: 0; height: 54px; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center"><span><sc-if value="{{ r.hasOnwardGn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ r.onwardGn }}</span> · </sc-if>{{ r.onward }}</span></a>
 </sc-if>
+</sc-if>
+
+<sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 5; display: flex; flex-direction: column; background: rgba(27, 36, 64, 0.5); animation: gn-fade 160ms ease-out">
+<button aria-label="Cerrar" onClick="{{ r.closeCan }}" style="flex-grow: 1; min-height: 60px; border: 0; padding: 0; background: transparent"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="gn-unidad" style="padding: 20px 20px 34px; border-radius: 26px 26px 0 0; border-top: 2px solid #1B2440; background: #F4F5F9; display: flex; flex-direction: column; gap: 10px; animation: gn-up 240ms ease-out">
+<svg viewBox="-24 -24 48 48" width="128" height="128" role="img" aria-label="{{ ro.label }}" style="align-self: center"><circle r="19.5" fill="none" stroke="#C9D0E3" stroke-width="1" stroke-dasharray="1.6 2.2" opacity="{{ ro.frameOpacity }}"/><path d="{{ ro.rimD }}" fill="#FCE4EE" stroke="#C2336F" stroke-width="1.4" stroke-linejoin="round" opacity="{{ ro.rimOpacity }}"/><path d="{{ ro.off }}" fill="#FFFFFF" stroke="#DDE1EC" stroke-width="0.9"/><path d="{{ ro.before }}" fill="#F8D3E2" stroke="#C2336F" stroke-width="1.1"/><path d="{{ ro.on }}" fill="#F8D3E2" stroke="#C2336F" stroke-width="1.1" style="animation: gn-fade 900ms ease-out 500ms both"/><path d="{{ ro.spokes }}" stroke="#C2336F" stroke-width="0.8" stroke-linecap="round"/><circle r="4" fill="#C2336F" stroke="#C2336F" stroke-width="1.2"/></svg>
+<div style="margin-top: 2px; font-size: 11px; font-weight: 800; color: #B02A63; text-align: center">{{ r.unitKicker }}</div>
+<h2 id="gn-unidad" style="margin: -6px 0 0; font-size: 22px; font-weight: 800; line-height: 1.25; text-align: center">{{ r.unitHead }}</h2>
+<div style="padding: 10px 14px 12px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; display: flex; flex-direction: column; gap: 5px">
+<div style="font-size: 11px; font-weight: 800; color: #5A6382">{{ r.canHead }}</div>
+<sc-for list="{{ r.can }}" as="c" hint-placeholder-count="5">
+<div style="display: flex; align-items: flex-start; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div style="min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere"><sc-for list="{{ c.segs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></div></div>
+</sc-for>
+</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 1.45; color: #5A6382; text-align: center; text-wrap: balance">{{ r.canLine }}</div>
+<button onClick="{{ r.closeCan }}" style="flex-shrink: 0; margin-top: 2px; height: 54px; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px"><span lang="gn">Oĩma</span> · Listo</button>
+</div>
+</div>
 </sc-if>
 
 </div>
@@ -164,6 +204,11 @@ function fmt(sec) {
 }
 function questions(n) { return n === 1 ? '1 pregunta' : n + ' preguntas'; }
 class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    /* can: the sheet that shows the unit's ñandutí large and what the unit taught is open */
+    this.state = { can: false };
+  }
   renderVals() {
     const C = window.gnCourse;
     const nav = (to) => (e) => { const go = this.props.go; if (go) { e.preventDefault(); go(to); } };
@@ -179,7 +224,9 @@ class Component extends DCLogic {
       const test = (Array.isArray(unit.test) ? unit.test : []).map((x) => (typeof x === 'string' ? C.item(x) : x)).filter((x) => x && typeof x === 'object');
       const counts = {};
       test.forEach((it) => { const k = C.area(it.area).key; counts[k] = (counts[k] || 0) + 1; });
-      let r = { cheer: false, waived: false, waiveLine: '', score: 0, of: 0, usedLine: '', hasGn: false, stampGn: '', stampEs: [], esSize: '13px', stampLabel: '', cardLine: '', areas: [], hasAreas: false, anyWrong: false, noWrong: false, wrongLine: '', onward: '', hasOnwardGn: false, onwardGn: '' };
+      /* the level's ñandutí as this result leaves it, for the unit that is whole: its petals, this unit's own drawn apart */
+      let ro = { label: '', frameOpacity: 1, rimOpacity: 0, rimD: 'M0 0', off: 'M0 0', on: 'M0 0', before: 'M0 0', spokes: 'M0 0' };
+      let r = { unitOpen: false, unitDone: false, unitSmall: false, smallLine: '', canAsk: '', canHead: '', unitKicker: '', unitHead: '', unitHeadSize: '16px', hasCan: false, can: [], canOpen: false, canLine: '', openCan: () => {}, closeCan: () => {}, cheer: false, waived: false, waiveLine: '', score: 0, of: 0, usedLine: '', hasGn: false, stampGn: '', stampEs: [], esSize: '13px', stampLabel: '', cardLine: '', areas: [], hasAreas: false, anyWrong: false, noWrong: false, wrongLine: '', onward: '', hasOnwardGn: false, onwardGn: '' };
       if (res) {
         const of = Math.max(0, res.of || 0);
         const score = Math.max(0, Math.min(of, res.score || 0));
@@ -204,7 +251,56 @@ class Component extends DCLogic {
         /* the placement's waiver (gnCourse.waives): with comprensión above producción and 80 % or more, the week's
            readings and listenings count as done, and the result says so (a week already whole had nothing left to waive) */
         const waived = !!(C.waives && C.waives(app.placement, score, of)) && C.waived(sid).length > 0 && !(pu && pu.full);
+        /* The unit complete (its seven stamps, this test the last of them or not): in the strip's place a card with
+           the level's ñandutí, the unit's petal coming in, and which petal it is of how many; one tap («Ver lo que ya
+           sabés») opens a sheet with the ñandutí large and what the unit's days were about, as things the learner now
+           knows. The card is no taller than the room the strip left (the result still fits with a weak area and the
+           line about the notebook: nothing goes under the fold). Everything is counted from the course and the progress.
+           The petal is the unit's own: its place among the units that are whole (the same result opened again later,
+           with later units whole by then, still weaves this unit's petal and not the newest).
+           Two things follow the result itself. With two weak areas or more their chips leave the card no room (the
+           line about the notebook went under the fold): the unit is then told in the strip's own size, the ñandutí
+           small beside one line, and there is no sheet. And under the 60 % line («Seguí practicando») the sheet does
+           not say «ya sabés»: its button reads «Ver lo que viste» and its list is headed «EN ESTA UNIDAD VISTE». */
+        const unitsAll = ((prog && prog.units) || []).length;
+        const unitsDone = (prog && prog.unitsDone) || 0;
+        const whole = !!(pu && pu.full) && unitsAll > 0 && unitsDone > 0;
+        const place = whole ? prog.units.filter((u) => u.full && u.n <= n).length : 0;
+        const last = whole && unitsDone >= unitsAll && place >= unitsAll;
+        if (whole) {
+          const passed = !!prog.passed;
+          /* the petals of k units, as one path: each longer path begins with the shorter one */
+          const onOf = (k) => (k > 0 ? C.rosette(unitsAll, k, { hub: true }).on : '');
+          const upTo = onOf(place);
+          const under = onOf(place - 1);
+          ro = Object.assign(C.rosette(unitsAll, unitsDone, { hub: true, rim: passed }), {
+            /* this unit's petal comes in over the petals of the other whole units, before it and after it */
+            on: upTo.slice(under.length) || 'M0 0',
+            before: under + onOf(unitsDone).slice(upTo.length) || 'M0 0',
+            frameOpacity: passed ? 0 : 1, rimOpacity: passed ? 1 : 0,
+            label: 'Ñandutí del nivel ' + lv + ': ' + unitsDone + ' de ' + unitsAll + ' unidades' + (passed ? ', nivel aprobado' : ''),
+          });
+        }
+        const small = whole && areas.filter((a) => a.weak).length >= 2;
+        const low = share < STAMPS[1].from;
+        const can = whole && !small ? (Array.isArray(unit.days) ? unit.days : []).slice(0, 5).map((d) => C.plain((d && d.title) || '')).filter(Boolean).map((t) => ({ segs: C.mixed(t) })) : [];
         r = {
+          unitOpen: !whole,
+          unitDone: whole && !small,
+          unitSmall: small,
+          smallLine: '¡Unidad ' + n + ' completa! ' + (last ? 'Tejiste el último pétalo.' : 'Tejiste el pétalo ' + place + ' de ' + unitsAll + '.'),
+          canAsk: low ? 'Ver lo que viste' : 'Ver lo que ya sabés',
+          canHead: low ? 'EN ESTA UNIDAD VISTE' : 'YA SABÉS',
+          unitKicker: 'UNIDAD ' + n + (unitsAll ? ' DE ' + unitsAll : '') + ' · COMPLETA',
+          unitHead: last ? '¡Tejiste el último pétalo!' : '¡Tejiste el pétalo ' + place + ' de ' + unitsAll + '!',
+          hasCan: can.length > 0,
+          can,
+          /* the head stays on one line beside the ñandutí (two figures in a level of ten units) */
+          unitHeadSize: (last ? 26 : String(place).length + String(unitsAll).length + 24) > 26 ? '15px' : '16px',
+          canOpen: whole && !small && !!this.state.can,
+          canLine: 'Cada unidad que terminás le suma un pétalo al ñandutí de tu nivel ' + lv + '.',
+          openCan: () => this.setState({ can: true }),
+          closeCan: () => this.setState({ can: false }),
           /* the top band, as the stamp's ¡Iporãiterei!: Kaguare cheers beside it (the brief's «¡Vy'apavẽ!» pose) */
           cheer: share >= STAMPS[0].from,
           waived,
@@ -244,6 +340,7 @@ class Component extends DCLogic {
         introLine: questions(test.length) + ' en formato de examen, con un solo reloj de ' + Math.round(TEST_SECONDS / 60) + ' minutos. Sin pistas ni glosas: las respuestas y las explicaciones, al final. Cada error va a tu cuaderno.',
         plan: AREA_KEYS.filter((k) => counts[k]).map((k) => ({ es: C.area(k).es, count: questions(counts[k]) })),
         r,
+        ro,
         start: (e) => {
           if (this.props.save) this.props.save({ cur: sid, tp: 0, set: 'test' });
           nav('Exam')(e);

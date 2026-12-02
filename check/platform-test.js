@@ -11,6 +11,12 @@
 // request leaving the app's address, the licences, and the page's languages (lang="es", lang="gn" on the Guarani).
 // The screens are looked at fresh, with a learner part way through unit 1, and with a second learner in the last
 // written week (found from the course itself), whose longer words, titles and explanations unit 1 does not have.
+// The states of «saying it yourself, and the good moments» (the drill's round and answer sheets, every written day
+// sealed with its mission, the week path's mission row, Progreso's «Acerca de», the unit whole, the first thread) are
+// looked at the same way and then measured on the small phone (375x667) too, where the design's top zone gives way.
+// With them, what an independent test found there: the day's page with the round left for later, measured on every
+// written day (a review row or none, both phones), the week test's result with the unit whole and weak areas, the
+// exam result's «Avisar» on its last row, and the goal screen after the progress was erased.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -375,7 +381,11 @@ const INSPECT = (name) => {
       const el = n.parentElement;
       if (s.trim().length < 3 || !shown(el) || srOnly(el)) continue;
       const holder = el.closest('[lang]');
-      if (!(holder && /^gn/.test(holder.getAttribute('lang'))) && !GNTEXT.test(s)) continue;
+      /* text in a language of its own that is not the page's Spanish (the licences' English): an apostrophe there is
+         that language's (app's, exam's) and a hyphenated word may break at its hyphen; only the letters no such word
+         has say Guarani */
+      const other = !!holder && !/^(gn|es)\b/i.test(holder.getAttribute('lang'));
+      if (!(holder && /^gn/.test(holder.getAttribute('lang'))) && !(other ? /[ãẽĩõũỹÃẼĨÕŨỸ]|[gG]̃/ : GNTEXT).test(s)) continue;
       const range = document.createRange();
       range.selectNodeContents(n);
       if (range.getClientRects().length < 2) continue;
@@ -478,6 +488,9 @@ const LANG = (name) => {
     if (!r.width || !r.height) continue;
     const holder = el.closest('[lang]');
     if (holder && /^gn\b/i.test(holder.getAttribute('lang'))) continue;
+    /* inside text marked as another language than the page's Spanish (the licences, lang="en") an apostrophe in a
+       word is that language's own (app's, exam's), not a puso: there only the letters no such word has count */
+    if (holder && !/^es\b/i.test(holder.getAttribute('lang')) && !/[ãẽĩõũỹÃẼĨÕŨỸýÝ]|[gG]̃/.test(text)) continue;
     out.untagged.push(text.trim().replace(/\s+/g, ' ').slice(0, 60));
   }
   for (const el of rootEl.querySelectorAll('[aria-label]')) if (GN.test(el.getAttribute('aria-label'))) out.labels.push(el.getAttribute('aria-label').slice(0, 60));
@@ -1839,10 +1852,13 @@ async function fontsUsed(page, cdp, facts) {
       await page.evaluate((list) => {
         const box = document.createElement('div');
         box.id = 'pt-fields';
-        box.style.cssText = 'position:fixed;left:0;top:0;width:390px;z-index:99;background:#F4F5F9;padding:8px;display:flex;flex-direction:column;gap:6px';
-        list.forEach((f, i) => { const el = document.createElement(f.tag); if (f.tag === 'input') el.type = 'text'; el.setAttribute('style', f.style); el.setAttribute('data-field', String(i)); box.appendChild(el); });
+        /* the fields of every screen, one under the other, each at its own size: more of them than one screen holds
+           (the box scrolls, so that a click reaches the last one too) */
+        box.style.cssText = 'position:fixed;left:0;top:0;width:390px;max-height:100vh;box-sizing:border-box;overflow-y:auto;z-index:99;background:#F4F5F9;padding:8px;display:flex;flex-direction:column;gap:6px';
+        list.forEach((f, i) => { const el = document.createElement(f.tag); if (f.tag === 'input') el.type = 'text'; el.setAttribute('style', f.style); el.style.flexShrink = '0'; el.setAttribute('data-field', String(i)); box.appendChild(el); });
         const plain = document.createElement('input');
         plain.type = 'text';
+        plain.style.flexShrink = '0';
         plain.setAttribute('data-field', 'plain');
         box.appendChild(plain);
         document.body.appendChild(box);
@@ -2157,6 +2173,315 @@ async function fontsUsed(page, cdp, facts) {
       const asks = await page.evaluate(() => { const d = document.querySelector('#gn-stage [role="dialog"]'); return d ? d.innerText.replace(/\s+/g, ' ').trim() : ''; });
       const fresh = await look('Exam', 'Exam (a week test left part way)');
       ok(/¿Salir de la prueba\?/.test(asks) && /Seguir con la prueba/.test(asks) && /Salir sin guardar/.test(asks) && fresh, 'a week test left part way should ask first, in a sheet of its own', asks.slice(0, 200));
+    }
+    /* ---------- saying it yourself, and the good moments: the states these screens gained ----------
+       The drill's «Decir» round (a phrase asked, shown, at its second go, the round's last page) and a right answer's
+       sheet (folded, with the other reasons open, with «Avisar» answered), on the first written day and where the
+       course's text is longest; the day with the round still to do, and sealed today (every written day, its mission
+       open with the place that makes the longest line and two mistakes waiting; the review day that closes its unit;
+       the mission used; a phrase that could not be copied); Progreso's log counted, «Acerca de», its licences, and the
+       page that asks before erasing (as it opens, the code copied, the code to copy by hand); the first thread woven
+       on its sheet; the week test's result with the unit whole (every written unit, and its sheet); the week path with the
+       mission's row (a day next, a review due as well, the week test next, the end of the written path), the callout
+       still on its floor; «Avisar» on the review and on the exam's result. Each is looked at as the other states are
+       (frame, taps, cut text, faces, languages, headings), and then on the small phone (375x667, where the top 42 px
+       of the design give way): nothing a learner sees may be cut by the screen's edge. What exists is taken from the
+       course: the days, the units, the longest question, phrase and mission. */
+    {
+      const t0 = Date.now();
+      const smallCtx = await phone(browser, 375, 667, { label: 'screens, the small phone', reducedMotion: 'reduce' });
+      const sp = await smallCtx.newPage();
+      watch(sp, logs);
+      const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const whole = (t) => new RegExp('^\\s*' + escRe(t) + '\\s*$');
+      const tapOn = (what, wait = 450) => async (pg) => {
+        const loc = what && what.sel ? pg.locator(what.sel).first() : what && what.aria ? pg.locator(`#gn-stage [aria-label="${what.aria}"]`).first() : pg.locator('#gn-stage').locator('button, a').filter({ hasText: what }).first();
+        await loc.click({ timeout: 5000 });
+        await pg.waitForTimeout(wait);
+      };
+      /* what the phone does with a text handed to it: 'copy' (a clipboard that takes it) or 'none' (no share menu, and
+         the clipboard refuses: the screen must show the text) */
+      const hand = (how) => (pg) => pg.evaluate((how) => {
+        Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => (how === 'copy' ? Promise.resolve() : Promise.reject(new Error('no clipboard here'))) } });
+      }, how);
+      const answerIt = (it, right) => async (pg) => {
+        if (it.kind === 'choice') { const k = right ? it.answer : (it.answer % it.options.length) + 1; await tapOn(new RegExp('^\\s*' + k + '\\s*' + escRe(it.options[k - 1]) + '\\s*$'), 250)(pg); }
+        else for (const t of it.tiles) await tapOn({ sel: `#gn-stage button[aria-label="${t}"]` }, 180)(pg);
+      };
+      await page.goto(L.base + '?gntest&screen=Main');
+      await ready(page, 200);
+      const W = await page.evaluate(() => {
+        const C = window.gnCourse;
+        C.setLevel('A1');
+        const all = C.sessions();
+        const ready = all.filter((s) => s.ready);
+        const item = (x) => { const it = typeof x === 'string' ? C.item(x) : x; return { id: it.id, kind: it.kind, answer: it.answer, options: (it.options || []).map((o) => C.plain(o)), tiles: (it.tiles || []).map((t) => C.plain(t)), long: C.plain(it.q || '').length + (Array.isArray(it.why) ? it.why : []).reduce((n, w) => n + C.plain(w || '').length, 0) }; };
+        const days = ready.filter((s) => s.kind !== 'test').map((s) => {
+          const d = C.day(s.id);
+          const says = C.sayings(s.id);
+          const m = C.mission(s.id, { where: ['calle'] });
+          const before = ready.slice(0, ready.findIndex((x) => x.id === s.id));
+          return { id: s.id, unit: s.unit, day: s.day, kind: s.kind, drill: d.grammar.drill.map(item), exam: d.grammar.exam.map(item), says: says.length, sayLong: says.reduce((n, x) => Math.max(n, C.plain(x.gn).length + C.plain(x.es).length), 0), mission: m ? C.plain(m.gn).length + C.plain(m.es).length : 0, spell: (d.words && d.words.spell ? d.words.spell : []).length, before: before.filter((x) => x.kind !== 'test').map((x) => x.id), tests: before.filter((x) => x.kind === 'test').map((x) => x.id) };
+        });
+        const units = C.units().map((u) => u.n).filter((n) => all.filter((s) => s.unit === n).every((s) => s.ready));
+        return { days, of: C.units().length, units: units.map((n) => ({ n, last: all.filter((s) => s.unit === n && s.kind === 'review')[0].id, test: all.filter((s) => s.unit === n && s.kind === 'test')[0].id })) };
+      });
+      const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - 864e5 });
+      const SAID = { g: 3, k: 1, r: 1, say: 1 };
+      /* …and every word of the day's list written in its lesson (kn), so that the sealed day's sentence is at its longest */
+      const saidOf = (d) => Object.assign({}, SAID, d.spell ? { kn: d.spell } : {});
+      const WHERE = { why: ['familia'], work: null, where: ['calle'], understand: 3, speak: 1 };
+      /* a learner who has done everything before a day, and of that day what `own` says */
+      const upTo = (d, own, more) => {
+        const done = {};
+        d.before.forEach((id) => { done[id] = FULL; });
+        done[d.id] = own;
+        const tests = {};
+        d.tests.forEach((id) => { tests[id] = result(id); });
+        return Object.assign({ level: 'A1', plan: { start: day(-(d.before.length + d.tests.length)), target: null, pace: 'fit', minutes: 30 }, done, tests, cur: d.id }, more || {});
+      };
+      const sealedNow = (d, more) => upTo(d, saidOf(d), Object.assign({ sealed: { id: d.id, on: day(0) }, profile: WHERE }, more || {}));
+      /* the same learner on the week path: no day held open */
+      const onPath = (st) => { const o = Object.assign({}, st); delete o.cur; return o; };
+      const byId = (id) => W.days.filter((d) => d.id === id)[0];
+      const most = (list, f) => list.reduce((a, b) => (f(b) > f(a) ? b : a), list[0]);
+      let n = 0;
+      let cutAll = 0;
+      /* one state: reached on the 390x844 phone and looked at, then reached again on the small phone and measured */
+      const seeState = async (scr, label, url, steps, says, fits) => {
+        const reach = async (pg) => { await pg.goto(L.base + url); await ready(pg, 250); for (const st of steps || []) await st(pg); await pg.waitForTimeout(150); };
+        let t = '';
+        try { await reach(page); t = await stageText(page); } catch (e) { ok(false, `${scr} (${label}): the state should be reached`, String(e.message).split('\n')[0]); return; }
+        const said = says instanceof RegExp ? says.test(t) : t.includes(says);
+        ok(said && (await screenName(page)) === scr, `${scr} (${label}): the screen should be in that state (it says «${says}»)`, t.slice(0, 240));
+        await look(scr, `${scr} (${label})`);
+        if (fits) { const wrong = await page.evaluate(fits); ok(!wrong, `${scr} (${label}): what it shows should fit`, wrong); }
+        const slug = (scr + '-' + label).replace(/[^\w]+/g, '_').slice(0, 70);
+        await shot(page, 'new-' + slug);
+        try { await reach(sp); } catch (e) { ok(false, `${scr} (${label}) at 375x667: the state should be reached`, String(e.message).split('\n')[0]); return; }
+        /* an open sheet's scrim (the transparent button just before the dialog, which the app presses for «back»)
+           covers the screen from its very top: nothing of it is drawn, and its top edge lies in the zone a short
+           phone leaves out. It is the one thing let through here, by its name and only at the top; the sheet itself
+           and everything on it is measured like the rest */
+        const scrim = await sp.evaluate(() => [...document.querySelectorAll('#gn-stage [role="dialog"][aria-modal="true"]')].map((d) => d.previousElementSibling).filter((b) => b && b.tagName === 'BUTTON' && !b.textContent.trim() && !b.querySelector('svg, img')).map((b) => 'button "' + (b.getAttribute('aria-label') || '').slice(0, 32) + '" cut off at the top by '));
+        const cut = (await sp.evaluate(CUT, [375, 667])).filter((c) => !scrim.some((x) => c.startsWith(x) && !/, /.test(c.slice(x.length))));
+        cutAll += cut.length;
+        ok(cut.length === 0, `${scr} (${label}) at 375x667: nothing a learner sees may be cut off by the screen's edge`, cut.slice(0, 6).join(' ; '));
+        await shot(sp, 'new-' + slug + '-375x667');
+        n += 1;
+      };
+      const D1 = W.days[0];
+      const hook = (scr, sample) => '?gntest&screen=' + scr + address(sample);
+
+      /* the drill: a right answer's sheet, on the first day and on the choice with the most to read (question and
+         reasons); the button to go on must end above the phone's own bar with everything open */
+      const sheetFits = () => {
+        const a = [...document.querySelectorAll('#gn-stage a[href="Today.dc.html"]')].filter((x) => /Siguiente|Terminar la práctica/.test(x.textContent)).pop();
+        if (!a) return 'no button to go on';
+        const host = document.querySelector('#gn-stage > .sc-host');
+        const k = host.getBoundingClientRect().height / 844;
+        const r = a.getBoundingClientRect();
+        const top = (r.top - host.getBoundingClientRect().top) / k;
+        const bottom = (r.bottom - host.getBoundingClientRect().top) / k;
+        return bottom > 844 - 34 + 0.5 || top < 50 ? `the button to go on spans ${top.toFixed(1)}…${bottom.toFixed(1)} of the 844` : '';
+      };
+      const longest = most(W.days, (d) => Math.max(...d.drill.filter((it) => it.kind === 'choice').map((it) => it.long)));
+      const longAt = longest.drill.findIndex((it) => it.kind === 'choice' && it.long === Math.max(...longest.drill.filter((x) => x.kind === 'choice').map((x) => x.long)));
+      for (const [d, at, tag] of [[D1, 0, 'the first day'], [longest, longAt, 'the longest question, ' + longest.drill[longAt].id]]) {
+        const url = hook('Drill', upTo(d, { g: 1 }));
+        const walk = [];
+        for (let i = 0; i < at; i++) walk.push(answerIt(d.drill[i], true), tapOn('Respondé', 300), tapOn('Siguiente', 350));
+        const right = walk.concat([answerIt(d.drill[at], true), tapOn('Respondé', 400)]);
+        await seeState('Drill', `a right answer, ${tag}`, url, right, 'Por qué es esta', sheetFits);
+        await seeState('Drill', `a right answer, the other reasons open, ${tag}`, url, right.concat([tapOn('Ver por qué las otras no', 300)]), 'Por qué cada opción', sheetFits);
+        await seeState('Drill', `a right answer, «Avisar» with the line to copy by hand, ${tag}`, url, right.concat([tapOn('Ver por qué las otras no', 300), hand('none'), tapOn('¿Algo raro? Avisar', 450)]), 'No se pudo copiar', sheetFits);
+        await seeState('Drill', `a wrong answer, «Avisar» copied, ${tag}`, url, walk.concat([answerIt(d.drill[at], false), tapOn('Respondé', 400), hand('copy'), tapOn('¿Algo raro? Avisar', 450)]), 'Copiado. Pegalo en un mensaje', sheetFits);
+      }
+      /* the day's page while its lessons are open: its column must not run past its box, and its foot («Terminá las
+         tres lecciones…») must end above the phone's own bar */
+      const dayFits = () => {
+        const host = document.querySelector('#gn-stage .sc-host[data-sc-name="Today"]');
+        const col = host && [...host.querySelectorAll('div')].filter((d) => /auto|scroll/.test(getComputedStyle(d).overflowY))[0];
+        const strip = host && [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^Terminá las tres lecciones/.test(d.textContent.trim()))[0];
+        if (!col || !strip) return 'no column or no foot found';
+        const box = document.querySelector('#gn-stage > .sc-host').getBoundingClientRect();
+        const bottom = (strip.parentElement.getBoundingClientRect().bottom - box.top) / (box.height / 844);
+        return col.scrollHeight > col.clientHeight || bottom > 844 - 34 + 0.5 ? `the day's column is ${col.scrollHeight - col.clientHeight} px longer than its box, and its foot ends at ${bottom.toFixed(1)} of the 844 (810 are the screen's)` : '';
+      };
+      /* the «Decir» round: on the first day, and on the day whose phrase is the longest */
+      const wordy = most(W.days.filter((d) => d.says > 0), (d) => d.sayLong);
+      for (const [d, tag] of [[D1, 'the first day']].concat(wordy && wordy.id !== D1.id ? [[wordy, 'the longest phrase, ' + wordy.id]] : [])) {
+        if (!d.says) continue;
+        const url = hook('Today', upTo(d, { g: 2 }));
+        const open = [tapOn('Antes, decilo vos', 600)];
+        const show = tapOn('Ver cómo se dice', 350);
+        await seeState('Today', `the round still to do, ${tag}`, url, [], 'Antes, decilo vos', dayFits);
+        await seeState('Drill', `the «Decir» round, a phrase asked, ${tag}`, url, open, 'Decilo en guaraní, en voz alta');
+        await seeState('Drill', `the «Decir» round, the phrase shown, ${tag}`, url, open.concat([show]), 'ASÍ SE DICE');
+        const rest = [];
+        for (let i = 1; i < d.says; i++) rest.push(show, tapOn(whole('Me salió'), 350));
+        await seeState('Drill', `the «Decir» round, a phrase once more, ${tag}`, url, open.concat([show, tapOn(whole('No me salió'), 350)], rest), 'Una vez más');
+        await seeState('Drill', `the «Decir» round, its last page, ${tag}`, url, open.concat([show, tapOn(whole('No me salió'), 350)], rest, [show, tapOn(whole('Casi'), 400)]), '¡Lo dijiste vos!');
+      }
+
+      /* the day sealed today: every written day, with the place whose line is the longest and two of its mistakes
+         due tomorrow; the foot must end above the phone's own bar */
+      const footFits = () => {
+        const host = document.querySelector('#gn-stage > .sc-host');
+        const box = host.getBoundingClientRect();
+        const k = box.height / 844;
+        const low = [...host.querySelectorAll('a, button, [role="status"], [role="img"]')].filter((el) => el.getBoundingClientRect().width > 0).map((el) => ({ what: (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 28), bottom: (el.getBoundingClientRect().bottom - box.top) / k })).filter((x) => x.bottom > 844 - 34 + 0.5);
+        return low.length ? 'under the line the phone keeps for its own bar (810): ' + low.map((x) => `«${x.what}» ends at ${x.bottom.toFixed(1)}`).join(', ') : '';
+      };
+      for (const d of W.days) {
+        const two = d.drill.slice(0, 2).map((it) => ({ src: it.id, wrong: 'x', at: Date.now(), step: 0, due: day(1) }));
+        await seeState('Today', `sealed today, ${d.id}`, hook('Today', sealedNow(d, { m: two })), [], d.mission ? 'MISIÓN DE HOY' : '¡Día ' + d.day + ' completo!', footFits);
+      }
+      for (const u of W.units) {
+        const d = byId(u.last);
+        const st = sealedNow(d);
+        st.tests[u.test] = result(u.test);
+        await seeState('Today', `sealed today, the day that closes unit ${u.n}`, hook('Today', st), [], '¡Unidad ' + u.n + ' completa! Tejiste el pétalo', footFits);
+      }
+      const told = most(W.days, (d) => d.mission);
+      if (told.mission) {
+        await seeState('Today', `sealed three days ago, the mission still open, ${told.id}`, hook('Today', upTo(told, saidOf(told), { sealed: { id: told.id, on: day(-3) }, profile: WHERE })), [], 'MISIÓN DEL DÍA ' + told.day, footFits);
+        await seeState('Today', `the mission used, ${told.id}`, hook('Today', sealedNow(told, { used: { log: [{ w: 'calle', d: day(0), s: told.id }], more: 0 } })), [], 'Lo usaste', footFits);
+        await seeState('Today', `the mission's phrase could not be copied, ${told.id}`, hook('Today', sealedNow(told)), [hand('none'), tapOn(whole('Copiar'), 400)], 'No se pudo copiar sola', footFits);
+        await seeState('Today', `the mission's phrase copied, ${told.id}`, hook('Today', sealedNow(told)), [hand('copy'), tapOn(whole('Copiar'), 300)], 'Copiada', footFits);
+      }
+
+      /* the week path with the mission's row: the callout keeps its floor, 4 px above the week-test node */
+      const gapFits = () => {
+        const node = document.querySelector('#gn-stage a[href="WeekTest.dc.html"][aria-label^="Día 7"]');
+        const path = node && node.parentElement;
+        const card = path && [...path.children].find((el) => el.tagName === 'DIV' && el.style.left === '150px' && el.style.width === '224px');
+        if (!node || !card) return 'no callout or no week-test node found';
+        const k = path.getBoundingClientRect().height / path.offsetHeight;
+        const gap = (node.getBoundingClientRect().top - card.getBoundingClientRect().bottom) / k;
+        const top = (card.getBoundingClientRect().top - path.getBoundingClientRect().top) / k;
+        return gap < 3.95 || top < -0.5 ? `the callout starts at ${top.toFixed(1)} and ends ${gap.toFixed(1)} px above the week-test node (4 are kept)` : '';
+      };
+      {
+        const mid = W.days[Math.min(2, W.days.length - 1)];
+        const due = [{ src: D1.drill[0].id, wrong: 'x', at: Date.now() - 864e5, step: 0, due: day(0) }];
+        await seeState('Main', `the mission of a day sealed today, ${mid.id}`, hook('Main', onPath(sealedNow(mid))), [], 'Misión de hoy', gapFits);
+        await seeState('Main', `the mission, and a review due, ${mid.id}`, hook('Main', onPath(sealedNow(mid, { m: due }))), [], 'Misión de hoy', gapFits);
+        const lastOf = W.units.length ? byId(W.units[0].last) : null;
+        if (lastOf) await seeState('Main', `the mission, the week test next, ${lastOf.id}`, hook('Main', onPath(sealedNow(lastOf))), [], 'Misión de hoy', gapFits);
+        const end = W.days[W.days.length - 1];
+        const st = onPath(sealedNow(end));
+        W.units.forEach((u) => { st.tests[u.test] = result(u.test); });
+        await seeState('Main', `the mission at the end of the written path, ${end.id}`, hook('Main', st), [], 'Misión de hoy', gapFits);
+      }
+
+      /* Progreso: the log counted in two and three figures; «Acerca de» and its pages */
+      {
+        const log = W.days.slice(0, 12).map((d) => ({ w: 'familia', d: day(0), s: d.id }));
+        const st = Object.assign({}, SAMPLE, { used: { log, more: 345 - log.length } });
+        const url = hook('Progress', st);
+        await seeState('Progress', 'the log counted', url, [], `esta semana ${log.length} · en total 345`);
+        const about = [tapOn(whole('Acerca de'), 500)];
+        const ask = about.concat([tapOn('Borrar mi progreso', 450)]);
+        await seeState('Progress', '«Acerca de»', url, about, 'Acerca de Epu\'ã');
+        await seeState('Progress', '«Acerca de», the licences', url, about.concat([tapOn({ aria: 'Ver el texto de las licencias' }, 900)]), 'SIL');
+        await seeState('Progress', 'before erasing', url, ask, '¿Borrar tu progreso?');
+        await seeState('Progress', 'before erasing, the code copied', url, ask.concat([hand('copy'), tapOn({ sel: '#gn-stage [role="dialog"] button:has-text("Copiar mi progreso")' }, 450)]), 'Listo, ya está copiado.');
+        await seeState('Progress', 'before erasing, the code to copy by hand', url, ask.concat([hand('none'), tapOn({ sel: '#gn-stage [role="dialog"] button:has-text("Copiar mi progreso")' }, 450)]), 'No se pudo copiar solo.');
+      }
+
+      /* the first thread woven: the sheet with the level's ñandutí */
+      await seeState('Goal', 'the first thread woven', '?gntest&screen=Goal', [tapOn('Siguiente', 400), tapOn(whole('Empezar en A1'), 400), tapOn('Tejé el primer hilo', 1300)], 'Primer hilo tejido');
+
+      /* the week test's result with the unit whole: every written unit, with the most a result carries (a weak
+         area's chip, the line about the notebook): nothing of it may lie under a fold; and the sheet that shows the
+         ñandutí large with what the unit taught */
+      const resultFits = () => {
+        const host = document.querySelector('#gn-stage .sc-host[data-sc-name="WeekTest"]');
+        const box = host && [...host.querySelectorAll('div')].filter((d) => /auto|scroll/.test(getComputedStyle(d).overflowY))[0];
+        if (!box) return 'no scrolling box found';
+        return box.scrollHeight > box.clientHeight ? `the result is ${box.scrollHeight - box.clientHeight} px longer than the ${box.clientHeight} px it has` : '';
+      };
+      for (const u of W.units) {
+        const d = byId(u.last);
+        const st = upTo(d, FULL, { cur: u.test });
+        st.tests[u.test] = Object.assign(result(u.test), { score: 15, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 6, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 1, of: 3 } } });
+        await seeState('WeekTest', `unit ${u.n} complete`, hook('WeekTest', st), [], `UNIDAD ${u.n} DE ${W.of} · COMPLETA`, resultFits);
+        await seeState('WeekTest', `unit ${u.n} complete, what it taught`, hook('WeekTest', st), [tapOn('Ver lo que ya sabés', 500)], 'YA SABÉS');
+      }
+
+      /* «¿Algo raro? Avisar» on the review's answer and on the exam's result, with the line to copy by hand */
+      {
+        const src = D1.drill.filter((it) => it.kind === 'choice')[0];
+        const st = upTo(W.days[Math.min(1, W.days.length - 1)], { g: 1 }, { m: [{ src: src.id, wrong: src.options[src.answer % src.options.length], at: Date.now() - 864e5, step: 0, due: day(0) }] });
+        const pick = tapOn(new RegExp('^\\s*\\d+\\s*' + escRe(src.options[src.answer - 1]) + '\\s*$'), 500);
+        await seeState('Review', 'an answer explained, «Avisar» with the line to copy by hand', hook('Review', st), [pick, hand('none'), tapOn('¿Algo raro? Avisar', 450)], 'No se pudo copiar');
+        await seeState('Review', 'an answer explained, «Avisar» copied', hook('Review', st), [pick, hand('copy'), tapOn('¿Algo raro? Avisar', 450)], 'Copiado. Pegalo en un mensaje');
+        const answers = [];
+        D1.exam.forEach((it, i) => answers.push(answerIt(it, i !== 0), tapOn(i < D1.exam.length - 1 ? 'Siguiente' : whole('Terminar'), 450)));
+        const exam = hook('Exam', upTo(D1, { g: 2 }));
+        await seeState('Exam', 'the result, «Avisar» with the line to copy by hand', exam, answers.concat([hand('none'), tapOn({ aria: '¿Algo raro en la pregunta 1? Avisar' }, 450)]), 'No se pudo copiar');
+        await seeState('Exam', 'the result, «Avisar» copied', exam, answers.concat([hand('copy'), tapOn({ aria: '¿Algo raro en la pregunta 1? Avisar' }, 450)]), 'Copiado. Pegalo en un mensaje');
+      }
+      /* ---------- what an independent test of these states found, and what was done ----------
+         The round left for later (the questions done, the phrases not said): «Antes, decilo vos» stood on a line of
+         its own under «Al examen», and on most days the page's foot was cut by the screen's edge. It now sits in that
+         button's row; the page is measured on every written day, with a review row and without, on both phones (a
+         measure, not the whole look: 4 pages a day). The week test's result with the unit whole and two weak areas
+         or more, where the unit is told in the strip's own size; the same result under the 60 % line, and its sheet;
+         the exam's result with «Avisar» answered on its last row, the line to copy in view; and the goal screen after
+         the progress was erased, with the notice that offers the way back. */
+      {
+        const cutDays = [];
+        let pages = 0;
+        for (const d of W.days) {
+          for (const review of [false, true]) {
+            const m = review ? [{ src: (d.id === D1.id ? W.days[W.days.length - 1] : D1).drill[0].id, wrong: 'x', at: Date.now() - 864e5, step: 0, due: day(0) }] : [];
+            const url = hook('Today', upTo(d, { g: 2 }, { m }));
+            for (const [pg, size] of [[page, '390x844'], [sp, '375x667']]) {
+              await pg.goto(L.base + url);
+              await ready(pg, 200);
+              pages += 1;
+              const offered = /Antes, decilo vos/.test(await stageText(pg));
+              const wrong = (await screenName(pg)) !== 'Today' ? 'not on the day\'s page' : d.says > 0 && !offered ? 'the round is not offered' : await pg.evaluate(dayFits);
+              const cut = size === '375x667' ? await pg.evaluate(CUT, [375, 667]) : [];
+              if (wrong || cut.length) cutDays.push(`${d.id}${review ? ' with a review row' : ''} at ${size}: ${wrong || cut.slice(0, 2).join(' ; ')}`);
+            }
+          }
+        }
+        cutAll += cutDays.length;
+        ok(cutDays.length === 0, `Today (the round left for later): on each of the ${W.days.length} written days the page should fit, with a review row and without, on both phones (${pages} pages)`, cutDays.slice(0, 8).join(' | '));
+        /* the same state looked at whole, where the page has the most to hold: a review row, on the day with the longest phrase */
+        const tight = wordy || D1;
+        await seeState('Today', `the round still to do, a review waiting, ${tight.id}`, hook('Today', upTo(tight, { g: 2 }, { m: [{ src: (tight.id === D1.id ? W.days[W.days.length - 1] : D1).drill[0].id, wrong: 'x', at: Date.now() - 864e5, step: 0, due: day(0) }] })), [], 'También hoy', dayFits);
+        if (W.units.length) {
+          const u = W.units[0];
+          const d = byId(u.last);
+          const withResult = (areas) => { const st = upTo(d, FULL, { cur: u.test }); st.tests[u.test] = Object.assign(result(u.test), { score: areas.reduce((a, b) => a + b, 0), areas: { vocab: { right: areas[0], of: 6 }, grammar: { right: areas[1], of: 8 }, reading: { right: areas[2], of: 3 }, listening: { right: areas[3], of: 3 } } }); return hook('WeekTest', st); };
+          await seeState('WeekTest', `unit ${u.n} complete, two weak areas: the unit in the strip's size`, withResult([6, 8, 1, 1]), [], `¡Unidad ${u.n} completa! Tejiste el pétalo`, resultFits);
+          await seeState('WeekTest', `unit ${u.n} complete, under the 60 % line`, withResult([3, 4, 2, 1]), [], 'Ver lo que viste', resultFits);
+          await seeState('WeekTest', `unit ${u.n} complete, under the 60 % line, what the unit held`, withResult([3, 4, 2, 1]), [tapOn('Ver lo que viste', 500)], 'EN ESTA UNIDAD VISTE');
+        }
+        /* the exam's result, «Avisar» on its last row with the line to copy by hand: that line must lie inside the list */
+        {
+          const last = D1.exam.length;
+          const saidFits = () => {
+            const line = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((el) => /No se pudo copiar/.test(el.textContent))[0];
+            const list = line && line.closest('div[style*="overflow-y"]');
+            if (!line || !list) return 'no answer to «Avisar» found';
+            const under = line.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
+            return under > 0.5 ? `the line to copy ends ${under.toFixed(1)} px under the list's fold` : '';
+          };
+          const answers = [];
+          D1.exam.forEach((it, i) => answers.push(answerIt(it, false), tapOn(i < D1.exam.length - 1 ? 'Siguiente' : whole('Terminar'), 450)));
+          await seeState('Exam', 'the result, «Avisar» on the last row with the line to copy by hand', hook('Exam', upTo(D1, { g: 2 })), answers.concat([hand('none'), tapOn({ aria: `¿Algo raro en la pregunta ${last}? Avisar` }, 900)]), 'No se pudo copiar', saidFits);
+        }
+        /* the progress erased: the goal screen's first step under the notice that offers the way back */
+        await seeState('Goal', 'the progress erased, the way back offered', hook('Progress', SAMPLE), [tapOn(whole('Acerca de'), 500), tapOn('Borrar mi progreso', 450), tapOn('Sí, borrar todo', 1100)], 'Progreso borrado');
+      }
+      await smallCtx.close();
+      note(`${n} states of «saying it yourself, and the good moments» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);
     }
     /* one tap deeper: each control of each screen (part way, then in the later week), once, and what it leads to */
     let crawled = 0;

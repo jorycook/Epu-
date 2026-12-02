@@ -68,7 +68,9 @@ board named in your spec and do what it does.
     marks none is read by the recipe's negative left margin, so nothing else on a screen may have one; a state with no
     way back of its own, a tab or a result page, leads to the screen above it.)
   - A sheet is `role="dialog" aria-modal="true"`, and its scrim a `<button>` placed just before that element, which
-    closes it: the system's back presses the scrim. A sheet with no scrim asks for an answer; if one of its buttons is
+    closes it: the system's back presses the scrim. The app gives the sheet's heading the focus when it opens, and
+    again when a tap turns the sheet to another page and takes its own button away (keep one heading element for the
+    sheet, its text following the page). A sheet with no scrim asks for an answer; if one of its buttons is
     what back should mean (a pause's «Continuar»), that button carries `data-gn-back="sheet"`; if none does, back
     leaves the sheet open.
   - `data-gn-note="place"` on a box of the screen that holds no control and may be covered for a while: the app lays
@@ -147,6 +149,8 @@ Keyframes (prefix gn-):
 `@keyframes gn-stamp{0%{opacity:0;transform:scale(1.8) rotate(-20deg)}55%{opacity:1;transform:scale(.92) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-9deg)}}` (500ms ease-out both) ·
 `@keyframes gn-wait{0%,100%{opacity:1}50%{opacity:.3}}` (the icon of a sound control that was tapped while its clip was on its way and will play by itself, 1.4s ease-in-out infinite: §6) ·
 and always `@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}`.
+Copy them exactly: in the app every board's rules land in one style sheet, where a board that declares one of these
+differently changes it for all (`tools/lint-board.mjs` stops such a board).
 
 Icons (24×24 viewBox, `fill="none" stroke-linecap="round" stroke-linejoin="round"`): back `M15 5l-7 7 7 7` (2.6) · next `M9 5l7 7-7 7` ·
 close `M6 6l12 12M18 6L6 18` (2.6) · calendar `<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>` ·
@@ -176,7 +180,7 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   `.e1…` (exam-style), `.k1` (words check), `.r1` (skill item), `a1u01t.1…` (week test). `C.sid(unit, day|'t')`, `C.parse(id)` → `{ level, unit, day }`.
 - Course: `C.units()`, `C.unit(n)` → `{ n, gn, es, days[6], test[ids] }`, `C.sessions()` → `[{ id, unit, day, kind: 'study'|'review'|'test', ready, title }]`,
   `C.session(id)`, `C.day(id)`, `C.item(id)`.
-- Progress: `done[sid] = { g: 0..3, ks, kw, k, r }`; `C.complete(state, s)`; `C.progress(state, lv)` → `{ units: [{ n, es, gn, of, done, full }], unitsDone, stamps, exam, passed }`.
+- Progress: `done[sid] = { g: 0..3, ks, kw, k, r, say, kn }` (`say: 1` once the «Decir» round of the day's drill was marked; a day is complete without it. `kn`: how many words the day's words lesson had written, one more with each word it finished, never past the day's list: the sealed day's «3 escritas». The installed app saves these two a second time beside `done`, as `doneMore`, because a build from before them drops what it does not know inside `done` and carries what it does not know beside it: gn-app.js puts them back when such a save comes home); `C.complete(state, s)`; `C.progress(state, lv)` → `{ units: [{ n, es, gn, of, done, full }], unitsDone, stamps, exam, passed }`.
 - Plan: `plan = { start, target: 'YYYY-MM-DD' | null, pace: 'fit'|'steady', minutes: 15|30|45, from? }`. No target = one session a day.
   `from` (a plan made again part way through a level: the goal screen reached from Main's date chip or from Progreso)
   is how many sessions were already behind the learner: they keep the days just before `start`, and only the rest is
@@ -206,6 +210,40 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   one day and not the days around it. A screen that counts days over a stretch that reaches back before `first`
   (the week path's last seven days) counts only the days on record and says since when («… desde el 16 de
   noviembre; de antes no hay registro»): a day of kind 'none' is not a day without study.
+- Saying it yourself: `C.sayings(sid)` → the phrases to say aloud at the end of a day's drill, up to three, `[{ key,
+  gn, es }]`, taken in turn from the day's teach points: only an example that is one line in both languages, no
+  line of a dialogue («Who: …») and no question with its answer after it («…? Héẽ, …»: two speakers on one line);
+  `key` is the example's clip key (Teach's). A review day has no points of its own: its
+  phrases are the last such example of up to three study days of its unit (the first, the middle one, the last).
+  `C.mission(sid, profile)` → one of them to use outside the app that day, `{ sid, key, gn, es, w, place }`, or null:
+  a single sentence that names nobody is preferred; `place` is a Spanish line for one of the places the goal screen
+  asked for (`profile.where`: casa, trabajo, calle, whatsapp, campo; another one from day to day; with none of them
+  «Decile algo en guaraní a alguien hoy.») and `w` the word the log files it under (familia, trabajo, calle,
+  whatsapp, campo, otro). No content is written for either: both read the lessons' own examples. Where the rule's
+  choice reads oddly as something to tell someone, the day's content names its own: the optional day field `mission`,
+  the clip key of one example («a1u04d3.p1.x1»: a study day's own, or on the review day one of its unit's;
+  CONTENT-BRIEF.md), which `C.mission` takes when that example can be said.
+- «Lo usé», the log of Guarani used outside the app (self-reported, never checked): `used` in the state is `{ log:
+  [{ w, d, s? }…], more }`, oldest first: where, the day, and the session whose mission it was; one entry for a day, a
+  place and a mission. The log keeps its last 400 entries and `more` counts the older ones, so the total stays true.
+  `save({ used: { w, s? } })` adds today's entry and `save({ used: { w, off: true } })` takes today's entries of that
+  place back (`C.useAdd`): the log is never handed over whole. It does not put today in `seen` (using Guarani outside
+  is not study in the app). Until the log existed the state kept the current week's chips, `exposure: { week, with }`:
+  `C.usedLog(used, exposure)` reads either, and of such a week it knows the week and not the days (entries with `week`
+  in place of `d`: they count in their week and in the total; no day is made up). The old field is left as it was.
+  `C.usage(used, now)` → `{ week, total, today: [w…], sids: [s…] }` (the week runs Monday to Sunday,
+  `C.weekStart(iso)`); screens read it as `app.used`.
+- The day sealed last: `sealed: { id, on }`, written by the `prog` that completes a study or review day (its three
+  lessons done now and not before) with the date, so that Today can tell a day sealed today from one opened again
+  later and Main can carry that day's mission; screens read it as `app.sealed`. A week test writes none, and neither
+  does a week test's waiver when it completes a day.
+- «¿Algo raro? Avisar»: `C.build()` → the installed app's version line (`gnApp.version`), or "Epu'ã · lienzo de diseño"
+  on the canvas; `C.reportText(id, answered, short)` → the text a learner sends about a question (the build, the
+  item's id, what was answered, «Qué vi: » left open; `short`: one line, for a screen that must show it to be copied
+  by hand); `C.tell(text, title)` → a promise of `'shared'` (the phone's share menu took it), `'copied'` (the
+  clipboard did), `'manual'` (neither: the screen shows the text) or `'cancelled'` (the share menu was closed: there
+  is nothing to say). Call it from the tap itself, which is what lets a browser open the share menu. The app has
+  nowhere to send a report: the learner sends it to whoever gave them the app.
 - Mini exams: `C.minis(lv)` → the level's two, `[{ n, id: 'a1m1', units, after, ready, items: [20 item ids], seconds }]`:
   20 of the week-test questions of its half of the level (6 vocab, 8 grammar, 3 reading, 3 listening, as many from each
   unit), ready once those week tests are written. `C.mini('a1m1' | 'mini1')`. Exam runs it with `set: 'mini1'` and saves
@@ -227,7 +265,7 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
 - State: `C.fresh()` → `{ screen: 'Goal', started, level, plans, plan, cur, done, tests, exams, mistakes, tp, set, placement, typed, seen, seenLate, voice }`;
   `save` keys: plain keys are copied (`cur`, `tp`, `set` ('day', 'test', 'mini1', 'mini2'), `level`, `plan`, `placement`, `screen`, `voice`: the synthetic voice's switch, on unless it is `false`); `prog` merges into the current session
   with Math.max; `result` stores a week test (or a mini exam) at `tests[result.id]`; `exam` stores a level exam result at `exams[level]` (a pass is never replaced
-  by a fail); `typed` adds words spelled with the Guarani keyboard. A `prog`, a `result`, `typed`, a part of the level exam handed in,
+  by a fail); `typed` adds words spelled with the Guarani keyboard; `used` adds an entry to the «lo usé» log, and a `prog` that completes a day also writes `sealed` (both above). A `prog`, a `result`, `typed`, a part of the level exam handed in,
   `miss` and `reviewed` also put today in `seen`, and so does `go` to Leer, Escribir or Hablar.
   `go` also remembers the screen a practice section (Leer, Escribir, Hablar) was opened from (`opener`, in the host's
   state while the app is open; it is not a saved field): the section's own ways out call `go('Progress')`, and from a
@@ -235,7 +273,7 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   review has three doors too (the notebook, Main's row, Today's row) and its door is kept the same way, but its two
   ways out differ, so the board asks by name: «Volver al cuaderno» calls `go('Notebook')`, and the cross
   `go(app.opener)`.
-- `C.view(state)` → `{ status, plan, plans, sid, session, unit, day, prog, done, tests, exams, exam, tp, set, opener, mistakes, review, seen, days, typed, voice, placement, profile, exposure, level, meta, levels, progress }` (`plans`: the other levels' plans; `profile`: the goal's answers; `exposure`: the «lo usé» marks; `voice`: the synthetic voice is on;
+- `C.view(state)` → `{ status, plan, plans, sid, session, unit, day, prog, done, tests, exams, exam, tp, set, opener, mistakes, review, seen, days, typed, voice, placement, profile, exposure, used, sealed, level, meta, levels, progress }` (`plans`: the other levels' plans; `profile`: the goal's answers; `exposure`: the week's «lo usé» chips of a save from before the log, which no screen reads now; `used`: `C.usage` of the log; `sealed`: the day sealed last and its date, or null; `voice`: the synthetic voice is on;
   `review`: `{ n, due, size, done, minutes }` of today's sitting for this level; `days`: `C.days(seen)` and `since`;
   `opener`: the screen that opened the one on show, while that is a practice section or the review, else null).
   `sid` is the session picked on the week path (`cur`), else the next one due; with every written session done it is the last
@@ -269,7 +307,7 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   `C.synth` is false for a person's recording, for a key without a clip, on the canvas alone and when the learner has
   turned the voice off, so the tag never stands beside a silent control and the canvas shows none. Where it goes: at
   the right end of the line that heads the control's card (Teach's «Ejemplos», a pair's «PAR 1 DE 3», the notebook's
-  «Ehendu · Escuchar», the level exam's «LA PARTE QUE SIGUE») or of the player's own status line (Listening, the
+  «Ehendu · Escuchar», the level exam's «LA PARTE QUE SIGUE», the «ASÍ SE DICE» of the drill's «Decir» round) or of the player's own status line (Listening, the
   placement check; the live text and the tag are siblings in a flex row, the tag outside the `aria-live` element),
   beside the meaning under a word's speaker (Words), under the button when the control is a labelled button in a row
   of buttons (the spelling pad's «Escuchar»), and at the end of the dock's second line in Hablar. A screen reader

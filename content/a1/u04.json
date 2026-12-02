@@ -719,6 +719,7 @@
   },
   "2": {
    "title": "Más de uno: ogakuéra, mitãnguéra",
+   "mission": "a1u04d2.p2.x2",
    "grammar": {
     "points": [
      {
@@ -1397,6 +1398,7 @@
   },
   "3": {
    "title": "Este, ese, aquel: ko, pe, amo",
+   "mission": "a1u04d3.p1.x1",
    "grammar": {
     "points": [
      {
@@ -2037,6 +2039,7 @@
   },
   "4": {
    "title": "Quién y qué: máva, mba'e",
+   "mission": "a1u04d4.p2.x1",
    "grammar": {
     "points": [
      {
@@ -2700,6 +2703,7 @@
   },
   "5": {
    "title": "Contar hasta cinco: de peteĩ a po",
+   "mission": "a1u04d5.p1.x1",
    "grammar": {
     "points": [
      {

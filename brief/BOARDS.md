@@ -61,7 +61,11 @@ alone has no sound index: every key is *none* there, and the designed wording st
   (salud, justicia, atención al público, docencia, campo) · vivo en Paraguay · mis raíces · música y cultura · viajar · un
   requisito; then "¿Dónde lo vas a usar?": casa · trabajo · calle y mercado · WhatsApp · música · campo. One line in a muted info
   box: "Te enseñamos el guaraní paraguayo que se habla hoy, con las palabras del castellano que todos usan, y te mostramos
-  la forma académica al lado." Next → step 2. Answers never lock content (they order examples and work scenes).
+  la forma académica al lado." Next → step 2. Answers never lock content. The line under the heading says what they
+  do: on the canvas the designed wording, "Elegí hasta dos. Con esto elegimos tus ejemplos; ninguna lección queda
+  cerrada."; in the app, where no example is chosen by them yet, "Elegí hasta dos. Con el «dónde» de abajo armamos tu
+  misión de cada día; ninguna lección queda cerrada." (the places are where the day's mission sends the learner,
+  `gnCourse.mission`; the reasons are kept with the progress and nothing reads them yet).
 - Step 2 "¿Desde dónde empezás?": two separate 5-step scales with can-do wording (G3 §Recommendations 3):
   Entender: nada · saludos y palabras sueltas · sé de qué se habla en casa · casi todo, pero me cuesta hablar · todo;
   Hablar: nada · frases hechas · me defiendo · converso · con fluidez. Each step a 44-px row button. A gap of two steps or
@@ -78,6 +82,12 @@ alone has no sound index: every key is *none* there, and the designed wording st
   pair "Meter todo" / "Una por día" with the note). The ritual: Kaguare 104 px with the level's rosette as a frame only;
   CTA (accent text colour) "Tejé el primer hilo" → the first ring appears (300 ms) and the line "Primer hilo tejido.
   Cada unidad suma uno; el examen de nivel lo completa."; then "Empezar" (indigo) → `save({ level, plan: { start: T, target, pace, minutes }, cur: null })` + `go('Main')`.
+  On the brooch the first thread is a change of a few pixels, so the weave also opens a sheet (a dialog) that shows it
+  large: the level's ñandutí at 128 px, its warp as it was and the hub with its ring coming in over it, the heading
+  "Primer hilo tejido", "Es el ñandutí de tu nivel A1. Cada unidad que termines le suma un pétalo, 8 en total, y el
+  examen de nivel lo completa." (the level and the count are the course's), "Ñepyrũ · Empezar" (the screen's own
+  button: the one on step 3 is not drawn while the sheet is open) and the quiet "Ajustar el plan", which like the
+  scrim closes the sheet onto step 3 as the weave left it.
   Opened again on a plan that exists (Main's date chip, Progreso's «Rearmar mi plan»: the app only), step 3 is the way
   to change the plan: the line under the heading reads "El plan se arma de nuevo desde hoy. Lo que ya hiciste queda
   hecho." (its second sentence only once a session is done), the plan box counts what is left ("Te quedan 48 de 56 sesiones", its note worked out on those), and the
@@ -117,6 +127,7 @@ dos veces.»), outside that line's live region.
 | 470 | `Today.dc.html` | 7 · Today's spread | `$Y/Today.dc.html` ($N/Y1 §5.4) |
 | 940 | `Levels.dc.html` | 8 · Six levels in one app | the Shell menu's level box ($N/Y1 §5.6) grown into a full screen |
 | 1410 | `Progress.dc.html` | 9 · How am I doing | `$Y/Readiness.dc.html` ($N/Y1 §5.5, §6.4) |
+| 1880 | `TodaySealed.dc.html` | 7b · The day sealed, and its mission | moment board: Today `view="sealed"` |
 
 **Main**: Yaoki's layout and SPOTS exactly. The unit's title on the card is the screen's `<h1>`. Level chip "A1" (→ `go('Levels')`); stamps chip with the mini ✓ stamp; the
 date chip, an ink-bordered link like the level chip, is the door back to the plan ("faltan 60 días", or "a tu ritmo"
@@ -140,6 +151,11 @@ sit on top of it where they meet). Its height is reckoned from its lines before 
 the path, 4 px above the week-test node:
 - The review that waits (`app.review.n` > 0): a row above the button, accent tint, 44 px, "Antes de empezar · 2 min" over
   "3 para repasar", → Review.
+- The mission of a day sealed today (`app.sealed`, of this level and dated today; `gnCourse.mission` has a phrase
+  for that day; its «Lo usé» is not marked): one more row above the button, indigo tint (`#E8ECFB`), 44 px, "Misión de
+  hoy" over "Una frase del día 3", → that day's page, where the phrase, «Copiar» and «Lo usé» are. The card with no
+  button carries the row too, under its line. Once «Lo usé» is marked the row is gone, and the next day too (the day's
+  own page keeps its mission). The callout's height counts the row (54 px) and its floor holds.
 - A day of return (`app.days.away` ≥ 2: two days or more without study and nothing done yet today): the kicker gives way
   to the comeback mark (the up arrow in a teal ring) and "Opu'ã · Se levantó", the title is "¡Volviste!", the line
   offers something short ("Empezá con algo corto: 4 para repasar, 2 minutos."; a sitting of more than five minutes is
@@ -169,18 +185,62 @@ from before the app kept the days) the name counts only the days on record and s
 and with no day on record yet it counts none ("…: todavía no hay ningún día registrado. Hoy todavía no.").
 
 **Today**: Yaoki's layout. Header "Semana 1 · Día 4" (derive from `app.session`, not the id). Kicker "HOY · TRES LECCIONES",
-h1 the day title (in the pieces of `C.mixed`, its Guarani words in `<span lang="gn">`, as on the week path), sub "Aprendé la regla, practicala con ayuda y después respondé como en el examen." Cards:
+h1 the day title (in the pieces of `C.mixed`, its Guarani words in `<span lang="gn">`, as on the week path), sub: a line that follows the day (below). Cards:
 1 Gramática (tile 46×46 indigo tint with "-pa" in Andika 700? no: a short glyph-free icon is clearer: the grammar tile shows
 the day's first form, e.g. "-pa", in Andika 700 18px; 15 px for four or five letters, 13 px when five letters hold a
 wide one, an M or a w, so that «Moõpa» is not cut by the tile's edges, 12 px beyond), "Gramática · 2 formas", the points' forms as title; pills Aprender ·
-Practicar · Examen (done ✓ teal / now indigo / todo); CTAs "Empezar con la regla" / "Seguir con la práctica" / "Al examen".
+Practicar · Decir · Examen (done ✓ teal / now indigo / todo; «Decir» when the day has phrases to say, below); CTAs "Empezar con la regla" / "Seguir con la práctica" / "Al examen".
 2 Palabras (accent tint tile showing the day's hard letter, e.g. "'" or "ẽ"): "Palabras · 7 · Sonido y letra: el puso";
 title the scene; pills Sonido · Aprender · Escribir · Examen at A1-A2 (Sonido only when `words.sound`).
 3 Lectura or Escucha (gold tint tile with the book or speaker icon). Footer: dashed stamp + "Terminá las tres lecciones para
-sellar el día 4." / done: stamp animated + "¡Día 4 completo!" + "Volver", and under it "¿Un rato más?" with three tiles
+sellar el día 4." / done: the sealed day's foot (below), which ends with "¿Un rato más?" and three tiles
 (Emoñe'ẽ Leer · Ehai Escribir · Eñe'ẽ Hablar). With a review waiting, the line under the title gives way to the same
 row as Main's, 48 px with the notebook icon: "Antes de empezar" (nothing of the day done yet) or "También hoy", over
 "3 para repasar · unos 2 min", → Review. Designed moment: SAMPLE (grammar at g=1: Practicar now; one to review).
+
+**Today: the line under the title, the round to say, the sealed day and its mission.** The line under the title
+follows the day: a study day says what it holds, counted from the day ("Dos formas nuevas, 8 palabras y una escucha.
+Aprendé, practicá y respondé como en el examen."), the review day what it goes over ("Repasá la semana: las formas
+lado a lado, las palabras difíciles otra vez y una lectura."); a sealed day has none, and a review that waits takes the
+line's place as before. The grammar card's fourth pill, «Decir», stands between Practicar and Examen when the day has
+phrases to say (`gnCourse.sayings`): done once the drill's round is marked (`done[sid].say`), else still to do, and
+never the step in turn, because the day goes on without it. With the drill's questions done and the round not (g = 2)
+the card's button row holds two: at the left a white button (the card CTA's size, ink edge and shadow), "Antes, decilo
+vos" over "3 frases en voz alta" (named whole for a screen reader: "Antes, decilo vos: 3 frases en voz alta"), and
+beside it "Al examen". The offer takes no row of its own: under the button it did, and the day's page then ran past
+the screen's edge on most days; in the row the page is as tall as with the round said. It opens the drill at the
+round (a note in memory that the drill reads once, `window.__gnDrillAt`, which names its day: only that day's drill
+takes it, and a day's page that opens clears a note that never reached its drill).
+A sealed day is drawn round what the day came to. The kicker reads "HOY · DÍA COMPLETO" on the date the day was
+sealed (`app.sealed`) and "DÍA SELLADO" later. The three cards give way to one row, "TUS TRES LECCIONES · HECHAS"
+over three 48-px tiles (Gramática · Palabras · Escucha or Lectura, each with a small stamp and each a way back into
+its lesson), so that the foot fits whatever the title and a review row take. The foot card: Kaguare cheering, 72 px
+(the pose of `brief/mascot/spec.json`, named for a screen reader: "Kaguare festeja: día 4 sellado"), "¡Día 4
+completo!" over "Quedó sellado en tu tarjeta." ("Está sellado en tu tarjeta." on a later day) and "Volver"; the
+week's stamp card as the week path draws it, the day's stamp landing on it (`gn-stamp`) on the date it was sealed;
+what the day came to ("Hoy: 2 formas, 7 palabras, 3 escritas y 3 frases dichas.", "En este día: …" later): the
+forms and the words are the day's own; the words written are the ones its words lesson had written, as that lesson
+counted them (`done[sid].kn`: a word typed before, on an earlier day or in Escribir, is not asked again, so the count
+can be under the day's list; a day done before the count was kept has none, and the sentence leaves the written words
+out); the phrases only when the round was done. Then what waits ("1 error vuelve mañana al cuaderno.", "2 errores de
+este día siguen en tu cuaderno.", or "Ningún error fue al cuaderno." when none of the day's ever went there: a
+mistake learnt since did go) and what follows ("Sigue el día 5.", "Sigue la prueba de la semana."); on the date a day
+closes its unit (the week test taken before it) a first line in bold, "¡Unidad 1 completa! Tejiste el pétalo 1 de
+8." (the unit's own petal: its place among the units that are whole); then the mission; then "¿Un rato más?".
+The mission (`gnCourse.mission`): a tinted box (`#E8ECFB`), "MISIÓN DE HOY" ("MISIÓN DEL DÍA 4" when the day is
+opened again on a later date), a line for one of the places the goal
+screen was given ("Mandá algo en guaraní por WhatsApp. Por ejemplo:"; with no place, "Decile algo en guaraní a
+alguien hoy. Por ejemplo:"), one phrase of the day in Andika with its Spanish under it (the one the day's content
+names, `mission`, else the engine's choice among the round's phrases; the review day's is one of its week's), and two
+buttons: "Copiar" (the phrase alone, to the clipboard; its label reads "Copiada" for a moment while a status line of
+its own says "Frase copiada." once, and its name stays "Copiar la frase": a live label was said twice; when the phone
+refuses, "No se pudo copiar sola: mantené apretada la frase y copiala.") and "Lo usé" (`save({ used: { w, s } })`: an
+entry in the log Progreso counts). Marked, the box gives way to a teal line, "¡Iporã! Lo usaste: …" over "Quedó
+anotado: esta semana 2, en total 5." Nobody checks it; a day's mission stays open on its page until it is marked.
+On the canvas the sealed day is a moment board of its own, `TodaySealed` (Today with `view="sealed"`): the sample
+learner an hour later, day 4 sealed today, its round said and its words written, one mistake of the day coming back
+tomorrow, and WhatsApp among the places, so the mission names one; there «Lo usé» is kept by the board only. Today
+alone keeps its designed moment, the day part way.
 
 **Levels** (the one-app level menu, from the level chip; also reachable from the menu): title "Seis niveles, una app"
 (+ "Niveles de referencia para el guaraní" 12/500 muted), a vertical list of six level cards A1…C2, each: code 22/800,
@@ -213,8 +273,8 @@ the week tests' `tests[*].areas`; a mini exam asks their questions again and is 
 before the first week test ("Después de tu primera prueba de la semana vas a ver acá cómo te va en cada área."); "Próximo
 paso" card linking to the weakest area (red CTA "Practicar"), else to the next session, else, with no day left to do,
 to a mini exam that is open and not taken yet ("Sigue: Mini examen 1 · 20 preguntas, 20 min", "Abrir" → the Examen
-tab); the exposure log (G6 §6, G3 "Lo usé"): "Esta semana usé el
-guaraní con alguien" toggle chips (familia · trabajo · calle · WhatsApp), self-reported, never checked; footnote "Es una
+tab); the «lo usé» log (G6 §6, G3 "Lo usé"): "Hoy usé el guaraní", toggle chips for today (familia · trabajo ·
+calle · WhatsApp), self-reported, never checked, with the count at the right of the heading (below); footnote "Es una
 guía, calculada con tus pruebas de la semana." Designed moment: show the empty state? No: show a sample with week-test
 areas from a1u01t (vocab 5/6, grammar 6/8, reading 3/3, listening 1/3 under the line) so the bars and the red chip are designed.
 **Voz sintética, the one place that explains the voice.** While the sound index names a voice model
@@ -240,6 +300,48 @@ scrolls (11 px, `lang="en"`, its paragraphs joined again so that the box wraps t
 file, which the offline copy holds), and «Tapykue · Volver». One step back from it is the sheet's first page: by
 «Volver», by a tap on the scrim, and by the system's back, which presses the scrim (so the scrim's handler steps
 back a page before it closes the sheet).
+**The «lo usé» log, «Acerca de», and the progress erased.** A chip marks today's entry for its place (`save({ used:
+{ w } })`) and a second tap takes it back (`{ w, off: true }`); the day's mission marked on Today is an entry too.
+`app.used` counts them (`gnCourse.usage`): "esta semana 2 · en total 5" stands at the right of the heading once there
+is an entry (the week runs Monday to Sunday). The chips are free again each day and the counts stay, which is what
+the week's chips could not do. A save from before the log kept only the week's chips (`exposure`): they are read as
+entries of that week, with no day made up for them, so they count in the week and in the total and no chip shows as
+today's. On the canvas alone the board keeps a sample log of its own.
+Above the tab bar, one row: "Acerca de" at the left (always) and, in the app, the group «Tu progreso» at the right
+(named for a screen reader) with "Copiar mi progreso" and "Pegar un progreso". «Acerca de» opens a sheet: "Acerca de
+Epu'ã" and under it the build (`gnCourse.build()`: the app's own version line; on the canvas "Epu'ã · lienzo de
+diseño"); a white card "Qué hay escrito", counted from the course ("A1 · Acceso: 4 de 8 unidades", a unit being
+written when its six days and its week test are, then "En preparación: A2, B1, B2, C1, C2."); "Las lecciones pasaron
+dos revisiones y todavía esperan la de un docente nativo. Si ves algo raro, tocá «¿Algo raro? Avisar» en la
+explicación de la pregunta."; one sentence on the voice, "Los audios los dice un programa, no una persona.", with the
+button "Voz sintética" that opens the sheet above, so nothing is explained twice (where the sound index names no
+voice model, as on the canvas alone: "Los audios todavía no están grabados." and no button); the typefaces by the
+names they have where the board is drawn, "Tipografías: Nunito y Andika, con licencia SIL Open Font License 1.1." on
+the canvas and, in the app, "Tipografías: Nunito y EpuaText (hecha a partir de Andika, de SIL), con licencia SIL Open
+Font License 1.1." (the app ships a cut-down Andika under another name, because «Andika» is reserved for SIL's own
+files: its licences say so) with, in the app, "Licencias" (a second page like the voice sheet's: the whole
+`licenses.txt`, "Tapykue · Volver"); in the app, "Mboguete · Borrar mi progreso" (white, red edge); "Oĩma · Listo".
+In the app a sheet that turns to another page (the licences, the question below, and back) gives that page's heading
+the focus, as when it opened (gn-app.js: the tapped button is gone, and the focus would lie behind the sheet).
+«Borrar mi progreso» erases nothing by itself. It turns the sheet to a page that asks, "¿Borrar tu progreso?", says
+what goes ("Se borra todo lo que hiciste en este iPhone: tu plan, los días sellados, las pruebas, el cuaderno de
+errores y las palabras que escribiste. La app empieza de nuevo, desde la primera pantalla."; the device's word is the
+app's) and offers the progress code first, in a tinted box: "Antes, guardá tu progreso. Es un código de texto: con
+él lo recuperás después, acá o en otro teléfono, con «Pegar un progreso»." and "Copiar mi progreso" ("Listo, ya está
+copiado. Pegalo en una nota o en un mensaje para vos, así no se pierde."; when the phone will not copy, "No se pudo
+copiar solo. Mantené apretado el código, elegí «Seleccionar todo» y después «Copiar»." over the code in a box). Then
+"Sí, borrar todo" (white, red) and "Heja · Cancelar" (indigo). Erased (`gnApp.erase()`), the app opens again on the
+goal screen's first step as on a first visit, under the shell's notice "Progreso borrado · Si fue sin querer,
+todavía podés recuperarlo." with "Deshacer", which stores the progress again to the letter. The voice's switch is a
+setting and not progress: turned off, it stays off on the fresh start. The notice comes up where "Sí, borrar todo"
+was a moment before, so for 700 ms after the erase it hears no tap: the second tap of a double tap neither closes
+the offer nor takes the erasing back. The offer lasts until it is taken, the notice is closed, or something is saved
+on the new start, and, unlike a paste's, it is still there when the app is opened again: an erase would leave
+nothing behind, and the fresh goal screen is one step from leaving the app, so what was erased is kept in the
+phone's storage beside the save (`<key>.erased`) for as long as the offer stands, and cleared with it. Another tab
+of the app takes the fresh start at its next quiet moment, on the goal screen, whatever tab's screen it was on. A
+build that reads a newer build's save erases nothing and says so. One step back from the licences and from the
+question is the sheet's first page (its button, the scrim, the system's back).
 
 ## Row 3 · y 2568 · "Learn, drill, then exam-style"
 
@@ -280,15 +382,50 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   (one line up to 190 px, the tag wrapping in what is left).
 - Drill: the header's "PRÁCTICA" is the screen's `<h1>` (a build item's title is a second one, under it). Choice and build items; build items render as morpheme or word tiles (bank 2 columns; slots; for `join: 'word'` the
   slots sit tight with a hairline between, the joined spelling `full` shown in the answer sheet); verdicts "¡Correcto!" /
-  "Casi" (+ Guarani from the glossary if verified); sheet head "Por qué cada opción" / "La palabra" / "La oración"; wrong →
-  `miss({ src, wrong })` and "Guardado en tu cuaderno de errores. Vuelve mañana."; last → "Terminar la práctica" +
-  `save({ prog: { g: 2 } })`. Designed moment: a1u01d4 item 1 answered wrong and explained. The sheet is at most 522 px
+  "Casi" (+ Guarani from the glossary if verified); sheet head "Por qué cada opción" ("Por qué es esta" on a right choice, below) / "La palabra" / "La oración"; wrong →
+  `miss({ src, wrong })` and "Guardado en tu cuaderno de errores. Vuelve mañana."; last → `save({ prog: { g: 2 } })` and
+  "Upeigua · Siguiente: decilo vos" into the «Decir» round (below), or "Terminar la práctica" on a day with nothing
+  to say. Designed moment: a1u01d4 item 1 answered wrong and explained. The sheet is at most 522 px
   tall: longer reasons scroll inside their white box and the button to go on stays in view under them. Options sit two
   by two only while every option's longest word fits its half-width button with the mark in (`gnCourse.wordEms`).
+  A right answer is met by Kaguare, glad (the standing pose with its happy eye and mouth and the sparks, 72 px, a
+  result's size; decoration: the verdict is the text), and its sheet shows the reason of the right option alone,
+  under "Por qué es esta". A text button in the same box, "Ver por qué las otras no" (44 px), opens the others where
+  they were ("Por qué cada opción"): a success is not followed by three crosses, and every reason stays one tap away.
+  A wrong answer shows them all, as before. Every sheet ends, in that box, with a quiet "¿Algo raro? Avisar": the
+  lessons still wait for a native teacher and the app has nowhere to send a report, so the tap hands the phone a
+  short text (`gnCourse.reportText`: the build, the question's id, what was answered, a line left open) through the
+  share menu, else the clipboard, else on the screen (`gnCourse.tell`), and says under the button what it did,
+  scrolled into view: "Aguyje · Gracias por avisar.", "Copiado. Pegalo en un mensaje para quien te pasó la app y
+  contale qué viste.", or "No se pudo copiar. Mandale esto a quien te pasó la app:" over the line to copy. The same
+  button stands under the explanation of Review's answer and on each row of Exam's result.
+  The «Decir» round follows the last question when the day has phrases to say (`gnCourse.sayings`: up to three of
+  the day's own teach examples, each a speaker's own line: no dialogue, no line with its speaker's name in front,
+  and no question with its answer after it on the same line; on the review day, one from each of up to three days of
+  the week). One phrase at a time: the kicker "Decir · Frase 1 de 3", the heading "Decilo en guaraní, en voz alta",
+  the Spanish on a card ("EN CASTELLANO") and "Nadie te escucha: la app no reconoce la voz. Decilo, mirá cómo se dice
+  y marcá vos cómo te salió."; "Ver cómo se dice" shows the Guarani on a second card ("ASÍ SE DICE", Andika 22) with
+  a speaker ("Escuchar la frase") and asks "¿Cómo te salió?": "Me salió" · "Casi" · "No me salió". Nothing is typed
+  and nothing is listened to. A phrase marked "No me salió" comes back once, at the end ("Decir · Una vez más"). The
+  last mark saves `{ prog: { g: 2, say: 1 } }` and shows the round's last page: Kaguare glad (72 px), "¡Lo dijiste
+  vos!", the count ("3 frases en voz alta: 2 te salieron y una casi."), the phrases with their marks, "Lo marcás vos
+  y nadie lo revisa. Si una no te salió, mañana decila de nuevo." and "Terminar la práctica". "Ahora no puedo hablar
+  · Saltar" (under "Ver cómo se dice") and the header's cross leave the round undone and the drill done: the day's
+  page offers it once more, until the exam-style step is taken (after that the pill stays «por hacer», and the round is
+  reached by opening the lesson again). The bar on top counts the questions and the phrases together.
+  The phrase's speaker follows the one pattern of every clip control (BRIEF-core §6). The card's head carries the tag
+  «voz sintética» when the clip is a voice model's, or «cargando el audio…» while its file is on its way: the button
+  then waits in `SOUND_WAIT`'s look, says «Cargando el audio…» under the phrase when tapped and plays by itself when
+  the file is in (a second tap, a mark or leaving calls that off). A phrase with no clip to play lights up in silence
+  for a moment and says why under itself (`gnCourse.soundNote`). The play is free and can be repeated, and nothing
+  plays before the learner asks. The board loads `gn-sound.js`; on the canvas alone every phrase is silent.
 - Build: the build item showcase, data-driven (first build item of a1u01d4's drill), two tiles placed and the hint open.
 - Exam: day set 150 s "EXAMEN · SIN AYUDAS" (the ink band's title, the screen's `<h1>`; the result's score is a second heading under it), "Sin pistas ni glosas. Las respuestas, al final."; week test set 1200 s; clock pill
   `role="timer"`; build items asked as tiles in order (the whole order counts here, not a single starred tile: Guarani words
-  are short in tiles); result view: score, "1:48 de 2:30", rows with ✓/✗, the full sentence, explain; "Siguiente"
+  are short in tiles); result view: score, "1:48 de 2:30", rows with ✓/✗, the full sentence, explain, and under each row's
+  explanation Drill's "¿Algo raro? Avisar" (named for a screen reader by its row, "¿Algo raro en la pregunta 2?
+  Avisar", with its own line for what the tap did, brought into view inside the list as Drill and Review bring
+  theirs: the last row's lay under the list's fold); "Siguiente"
   leads on. Everything is saved when the exam ends ("Terminar", or the clock at 0), in one moment: the misses to the
   notebook and `save({ prog: { g: 3 } })` (day) or `save({ result })` (test, mini exam). The result page only shows
   it, and goes on showing the exam that was taken while the app's memory moves on: left by its button, by its cross,
@@ -390,6 +527,24 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   cuaderno", "Ver errores", "A la semana 2"). Designed moment: the result of a1u01t, 16/20 with Escucha weak. The
   onward button names the next week only when this week is whole and the next session due is in another week; a test
   taken early, or the test of the last written week, reads "Tapykue · Volver" and leads back to its own week.
+  When the result leaves the unit whole (`progress.units[n].full`: its six days sealed and this test taken), the pink
+  strip that says how far the week is ("Semana 1: 2 de 7 sellos.") gives way to a white card in its place: the
+  level's ñandutí at 72 px, the unit's petal coming in over the others (`gn-fade`; named "Ñandutí del nivel A1:
+  1 de 8 unidades"), the kicker "UNIDAD 1 DE 8 · COMPLETA", "¡Tejiste el pétalo 1 de 8!" ("¡Tejiste el último
+  pétalo!" when it is the level's last), "¡Semana 1 completa! 7 de 7 sellos." and a text button, "Ver lo que ya
+  sabés" (44 px). The petal is the unit's own: its place among the units that are whole, so an earlier unit's result
+  opened again later still weaves its own petal, the ñandutí showing them all. The card is 98 px, no taller than the
+  room the strip left: with a weak area's chip and the line about the notebook the result still fits, 15 px to
+  spare, and nothing lies under a fold. The button opens a sheet: the ñandutí at 128 px, the kicker and the heading
+  again, a white card "YA SABÉS" with the titles of the unit's five study days (in the pieces of `C.mixed`), each
+  with a teal tick, "Cada unidad que terminás le suma un pétalo al ñandutí de tu nivel A1." and "Oĩma · Listo". Every
+  number is the course's and the progress's. A test taken early keeps the strip. Two things follow the result
+  itself. Under the 60 % line (the stamp "Seguí practicando") nothing says «ya sabés»: the button reads "Ver lo que
+  viste" and the sheet's card is headed "EN ESTA UNIDAD VISTE". And with two weak areas or more their chips leave the
+  card no room (the line about the notebook went wholly under the list's fold): the unit is then told in the
+  strip's own size, a pink strip with the ñandutí at 34 px and one line, "¡Unidad 1 completa! Tejiste el pétalo 1 de
+  8.", and there is no sheet; the result is then exactly as tall as with the plain strip of a week still open. (The
+  canvas's designed moment has its unit whole and one weak area, so the board alone shows the card.)
 - Notebook: "Cuaderno de errores": "Para repasar hoy" count + "Repasar ahora"; the track (mañana · en 3 días · en 1 semana ·
   ¡aprendido!); rows with the quote (grapheme-safe `C.cut`, ~32 characters), "Elegiste: …" → ✓ "…", the due label; caught-up
   state. Designed moment: 3 mistakes from a1u01d2-d3 (one due today). The count is today's sitting (`gnCourse.sitting`:
@@ -401,7 +556,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   Each piece of a row's quote carries its own `lang`, worked out on the whole question before it is cut: a line's own
   language, Guarani inside « » on a Spanish line, and the words that can only be Guarani (`gnCourse.mixed`).
 - Review: the header's "REPASO" is the screen's `<h1>`. One due item at a time (choice / build asked in order / spell typed with a small pad), verdict, the track note
-  ("Ahora en 3 días. Si acertás: en 1 semana."), summary. Designed moment: item 1 of 2 answered right. It asks today's
+  ("Ahora en 3 días. Si acertás: en 1 semana."), summary; under an answer's explanation, Drill's "¿Algo raro?
+  Avisar" (its text names the question by its id in the lesson and the option by the number the lesson gives it,
+  whatever place it had here). Designed moment: item 1 of 2 answered right. It asks today's
   sitting (or one more, when today's is done). Inside the prototype and the app a choice's options come in another
   order than the lesson's, and the right answer's place is set by rule: never the place the lesson gave it and, with
   three options or more, never the place it had at the question's last turn on the track. The track's steps (1, 3

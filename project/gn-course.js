@@ -310,6 +310,106 @@
     return null;
   };
 
+  /* ---------- saying it yourself ----------
+     The «Decir» round that ends a day's drill and the day's mission are made from the day's own teach examples: nothing
+     is written for them. C.sayings(sid) → the examples to say aloud, SAY_N at most, [{ key, gn, es }] (key: the
+     example's clip, as the teach page plays it; gn keeps its markup). Only an example that is one speaker's own words
+     is taken: a dialogue, a line with its speaker's name in front («Who: …»), or a question with its answer after it
+     on the same line («…? Héẽ, …»: two speakers too) is read on the teach page, not said.
+     They are taken in turn from the day's points, each point's first one first, so every form of the day is said.
+     The review day has no points of its own: its round is made of the week's, the last such example of up to SAY_N of
+     the unit's study days (the first, the middle one and the last), so the week is said again from end to end.
+     C.mission(sid, profile) → the one phrase to use outside the app that day, { sid, key, gn, es, w, place }, or
+     null: the first saying that is one sentence and names nobody (a capital inside it, or a first word that its
+     Spanish line begins with too, is a name or a town, and the learner has their own), else the one that comes
+     nearest. It is an example, not a script: a lesson's sentence is not always true of the learner («Soy profesora»),
+     so the screen offers it with «Por ejemplo» under `place`, the line that says where to use Guarani today, made
+     from one of the places the goal screen asked for (profile.where, another one from day to day); `w` is that
+     place as the «lo usé» log keeps it. With no such answer the line names no place.
+     Where the rule's choice reads oddly as something to tell someone («Esta vaca tiene hambre»), the day's content
+     names its own: `mission`, the clip key of one example of the unit («a1u04d3.p1.x1»; CONTENT-BRIEF.md). It writes
+     no Guarani either: it points at an example the lessons already hold, and is taken when that example can be said. */
+  var SAY_N = 3;
+  var SAY_PLACE = {
+    casa: { w: 'familia', line: 'Decile algo en guaraní a alguien en casa.' },
+    trabajo: { w: 'trabajo', line: 'Decile algo en guaraní a alguien en el trabajo.' },
+    calle: { w: 'calle', line: 'Decí algo en guaraní en la calle o en el mercado.' },
+    whatsapp: { w: 'whatsapp', line: 'Mandá algo en guaraní por WhatsApp.' },
+    campo: { w: 'campo', line: 'Decile algo en guaraní a alguien en el campo.' }
+  };
+  var SAY_ANYWHERE = { w: 'otro', line: 'Decile algo en guaraní a alguien hoy.' };
+  function sayable(x) {
+    var gn = x && typeof x.gn === 'string' ? C.plain(x.gn).trim() : '';
+    var es = x && typeof x.es === 'string' ? C.plain(x.es).trim() : '';
+    if (!gn || !es || /\n/.test(gn) || /\n/.test(es)) return false;
+    /* «Who: text»: a speaker's name, of one word or two, in front of the line */
+    if (/^[^\s:]+(?:\s[^\s:]+)?:\s/.test(gn)) return false;
+    /* words after a question mark on the same line («…? Héẽ, …»): a question and its answer, two speakers again */
+    return !/\?\s*\S/.test(gn);
+  }
+  /* a day's sayable examples, point by point */
+  function sayingsOf(day) {
+    var pts = day && day.grammar && Array.isArray(day.grammar.points) ? day.grammar.points : [];
+    return pts.map(function (p) {
+      return (p && Array.isArray(p.examples) ? p.examples : []).map(function (x, n) {
+        return sayable(x) ? { key: (typeof x.clip === 'string' && x.clip) || (p.id ? p.id + '.x' + n : ''), gn: x.gn, es: x.es } : null;
+      }).filter(Boolean);
+    });
+  }
+  /* the example a clip key names («a1u04d3.p1.x1»: day, point, example), as a saying, when it is one of the unit `at`
+     is in and can be said; else null */
+  function sayingAt(key, at) {
+    var m = typeof key === 'string' ? /^([a-z]\d+u\d+d\d+)\.p(\d+)\.x(\d+)$/.exec(key) : null;
+    var from = m ? C.parse(m[1]) : null;
+    if (!from || !at || from.level !== at.level || from.unit !== at.unit) return null;
+    var day = C.day(m[1]);
+    var p = day && day.grammar && Array.isArray(day.grammar.points) ? day.grammar.points.filter(function (x) { return x && x.id === m[1] + '.p' + m[2]; })[0] : null;
+    var x = p && Array.isArray(p.examples) ? p.examples[+m[3]] : null;
+    return x && sayable(x) ? { key: (typeof x.clip === 'string' && x.clip) || key, gn: x.gn, es: x.es } : null;
+  }
+  C.sayings = function (sid) {
+    var at = C.parse(sid);
+    var day = at && at.day !== 't' ? C.day(sid) : null;
+    if (!day || !day.grammar) return [];
+    var out = [];
+    var by = sayingsOf(day);
+    if (by.length) {
+      for (var n = 0; out.length < SAY_N && by.some(function (l) { return l.length > n; }); n++) by.forEach(function (l) { if (l[n] && out.length < SAY_N) out.push(l[n]); });
+      return out;
+    }
+    /* the review day: the week's study days that have something to say, each with its last such example */
+    var days = [];
+    C.withLevel(at.level, function () {
+      C.sessions().forEach(function (s) {
+        if (s.unit !== at.unit || s.kind !== 'study' || !s.ready) return;
+        var all = [].concat.apply([], sayingsOf(C.day(s.id)));
+        if (all.length) days.push(all[all.length - 1]);
+      });
+    });
+    if (days.length <= SAY_N) return days;
+    for (var k = 0; k < SAY_N; k++) out.push(days[Math.round((k * (days.length - 1)) / (SAY_N - 1))]);
+    return out;
+  };
+  C.mission = function (sid, profile) {
+    var list = C.sayings(sid);
+    if (!list.length) return null;
+    function first(t) { var m = /^[¿¡"«(]*([^\s.,;:!?»")]+)/.exec(t); return m ? m[1].toLowerCase() : ''; }
+    function rank(x) {
+      var t = C.plain(x.gn).trim();
+      var named = /[A-ZÁÉÍÓÚÝÑÃẼĨÕŨỸ]/.test(t.slice(1)) || (!!first(t) && first(t) === first(C.plain(x.es).trim()));
+      return (/[.?!…]\s+\S/.test(t) ? 1 : 0) + (named ? 2 : 0);
+    }
+    var pick = list[0];
+    list.forEach(function (x) { if (rank(x) < rank(pick)) pick = x; });
+    var at = C.parse(sid) || { unit: 0, day: 0 };
+    /* the content's own choice (day.mission: an example's clip key), when it names an example of this unit that can be said */
+    var named = sayingAt((C.day(sid) || {}).mission, at);
+    if (named) pick = named;
+    var places = (profile && Array.isArray(profile.where) ? profile.where : []).filter(function (k) { return !!SAY_PLACE[k]; });
+    var where = places.length ? SAY_PLACE[places[(at.unit * DAYS_PER_UNIT + (+at.day || 0)) % places.length]] : SAY_ANYWHERE;
+    return { sid: sid, key: pick.key, gn: pick.gn, es: pick.es, w: where.w, place: where.line };
+  };
+
   /* ---------- progress ----------
      done[sessionId] = { g: grammar step 0-3 (teach read, drill done, exam-style done), ks, kw, k: words learnt, written,
      answered (k is the lesson done), r: reading or listening 0/1 }; a week test is done when tests[id] holds its result */
@@ -598,6 +698,101 @@
     var out = Array.isArray(had) ? had.slice() : [];
     (Array.isArray(add) ? add : [add]).forEach(function (w) { var t = C.norm(w); if (t && out.indexOf(t) < 0) out.push(t); });
     return out;
+  };
+  /* ---------- «lo usé»: the log of Guarani used outside the app ----------
+     Self-reported and never checked: where the learner says they used Guarani with someone (Progreso's chips), and the
+     day's mission marked as done (Today's «Lo usé»). `used` in the state is { log: [entry…], more }, oldest first:
+     an entry is { w: where ('familia', 'trabajo', 'calle', 'whatsapp', 'campo', 'otro'), d: the day ('YYYY-MM-DD'),
+     s?: the session whose mission it was }; one entry for a day, a place and a mission, however often it is tapped.
+     The log keeps its last USED_KEEP entries and `more` counts the older ones it dropped, so the total stays true.
+     Until this log existed the state kept only the current week's chips, as exposure: { week: its Monday, with: [w…] }.
+     C.usedLog(used, exposure) reads either: of such a week it knows the week and not the days, so its entries carry
+     `week` in place of `d` (no day is made up for them; they count in their week and in the total).
+     C.useAdd(used, { w, s?, off? }, now) → the log with today's entry added (off: today's entries of that place taken
+     out again, a tap taken back). C.usage(used, now) → { week: entries of this week (Monday to Sunday), total,
+     today: the places marked today, sids: the sessions whose mission is marked }. */
+  var USED_KEEP = 400;
+  var USED_W = /^[a-z]{1,16}$/;
+  C.weekStart = function (isoDate) { var n = dayNo(isoDate); return n == null ? '' : iso(n - ((n + 3) % 7)); };
+  C.usedLog = function (used, exposure) {
+    var log = [];
+    var seen = {};
+    var more = 0;
+    var from = used && typeof used === 'object' && Array.isArray(used.log) ? used.log : null;
+    if (from) {
+      more = Math.max(0, Math.floor(+used.more || 0));
+      from.forEach(function (e) {
+        if (!e || typeof e !== 'object' || typeof e.w !== 'string' || !USED_W.test(e.w)) return;
+        var d = dayNo(e.d) != null ? e.d : null;
+        var week = !d && dayNo(e.week) != null ? e.week : null;
+        var s = typeof e.s === 'string' && C.parse(e.s) ? e.s : null;
+        var id = (d || 'w' + week) + '|' + e.w + '|' + (s || '');
+        if ((!d && !week) || seen[id]) return;
+        seen[id] = true;
+        var out = { w: e.w };
+        if (d) out.d = d; else out.week = week;
+        if (s) out.s = s;
+        log.push(out);
+      });
+    } else if (exposure && typeof exposure === 'object' && dayNo(exposure.week) != null && Array.isArray(exposure.with)) {
+      exposure.with.forEach(function (w) { if (typeof w === 'string' && USED_W.test(w) && !seen[w]) { seen[w] = true; log.push({ w: w, week: exposure.week }); } });
+    }
+    if (log.length > USED_KEEP) { more += log.length - USED_KEEP; log = log.slice(-USED_KEEP); }
+    return { log: log, more: more };
+  };
+  C.useAdd = function (used, entry, now) {
+    var u = C.usedLog(used);
+    var today = C.today(now);
+    var e = entry || {};
+    if (typeof e.w !== 'string' || !USED_W.test(e.w)) return u;
+    if (e.off) return { log: u.log.filter(function (x) { return !(x.d === today && x.w === e.w); }), more: u.more };
+    var one = { w: e.w, d: today };
+    if (typeof e.s === 'string' && C.parse(e.s)) one.s = e.s;
+    return C.usedLog({ log: u.log.concat([one]), more: u.more });
+  };
+  C.usage = function (used, now) {
+    var u = C.usedLog(used);
+    var today = C.today(now);
+    var week = C.weekStart(today);
+    var out = { week: 0, total: u.more + u.log.length, today: [], sids: [] };
+    u.log.forEach(function (e) {
+      if ((e.d ? C.weekStart(e.d) : e.week) === week) out.week += 1;
+      if (e.d === today && out.today.indexOf(e.w) < 0) out.today.push(e.w);
+      if (e.s && out.sids.indexOf(e.s) < 0) out.sids.push(e.s);
+    });
+    return out;
+  };
+  /* ---------- «¿Algo raro? Avisar» ----------
+     The lessons still wait for a native teacher's review, and the first learners understand Guarani: an answer sheet
+     lets them say that something looks wrong. The app has nowhere to send that to, so it hands the phone a short
+     text for the learner to send to whoever gave them the app. C.reportText(id, answered) is that text: the build
+     (the installed app's own, window.gnApp.version; the canvas has none), the question's id and what was answered,
+     and a line left open for what the learner saw; with `short` it is one line, for a screen that must show it to be
+     copied by hand. C.tell(text, title) hands a text over: the phone's share menu when there is one, else the
+     clipboard. Called from the tap itself, which is what lets a browser open the share menu. → a promise of 'shared',
+     'copied', 'manual' (neither worked: the screen shows the text) or 'cancelled' (the learner closed the share
+     menu: nothing went out, and nothing is wrong). */
+  C.build = function () {
+    var kit = window.gnApp;
+    return kit && typeof kit.version === 'string' && kit.version ? kit.version : "Epu'ã · lienzo de diseño";
+  };
+  C.reportText = function (id, answered, short) {
+    if (short) return C.build() + ' · ' + id + (answered ? ' · respondí: ' + answered : '');
+    return "Epu'ã: algo raro en una pregunta.\nVersión: " + C.build() + '\nPregunta: ' + id + (answered ? '\nRespondí: ' + answered : '') + '\nQué vi: ';
+  };
+  C.tell = function (text, title) {
+    var nav = window.navigator || {};
+    function copy() {
+      var p = null;
+      try { p = nav.clipboard && nav.clipboard.writeText ? nav.clipboard.writeText(text) : null; } catch (e) { p = null; }
+      return p ? Promise.resolve(p).then(function () { return 'copied'; }, function () { return 'manual'; }) : Promise.resolve('manual');
+    }
+    var can = typeof nav.share === 'function';
+    if (can && typeof nav.canShare === 'function') { try { can = nav.canShare({ title: title, text: text }) !== false; } catch (e) { can = false; } }
+    if (!can) return copy();
+    var p;
+    try { p = nav.share({ title: title, text: text }); } catch (e) { p = Promise.reject(e); }
+    return Promise.resolve(p).then(function () { return 'shared'; }, function (e) { return e && e.name === 'AbortError' ? 'cancelled' : copy(); });
   };
   /* the session a screen works on: the one picked on the week path, else the next one due. With nothing written left to
      do (every written week whole), it is the last day written, never the first: the path then stays on the last week
@@ -907,6 +1102,11 @@
       /* what the goal screen asked (why, where, the two self-ratings) and the weekly "lo usé" log, kept as given */
       profile: state.profile || null,
       exposure: state.exposure || null,
+      /* the «lo usé» log, counted (C.usage: this week, in all, the places marked today, the sessions whose mission is
+         marked): from the log, or, for a state from before the log existed, from the week's chips it kept */
+      used: C.usage(C.usedLog(state.used, state.exposure), C.now()),
+      /* the last day sealed and the date it was sealed on, { id, on }, or null (handlers.save writes it) */
+      sealed: state.sealed || null,
       level: LEVEL,
       meta: C.meta(LEVEL),
       levels: C.levels(),
@@ -958,6 +1158,8 @@
           Object.keys(patch).forEach(function (k) { if (k !== 'prog' && k !== 'result' && k !== 'typed' && k !== 'exam') out[k] = patch[k]; });
           /* words spelled are added to what is kept, never put in its place */
           if (patch.typed) out.typed = C.addTyped(st.typed, patch.typed);
+          /* «lo usé»: an entry is added to the log (or today's is taken back), the log is never put in its place */
+          if (patch.used) out.used = C.useAdd(st.used || C.usedLog(null, st.exposure), patch.used, C.now());
           /* the goal screen can set a new level: the old level's plan is kept for a return */
           if (patch.level && patch.level !== (st.level || 'A1')) {
             var plans = Object.assign({}, st.plans || {});
@@ -974,6 +1176,10 @@
             Object.keys(patch.prog).forEach(function (k) { next[k] = Math.max(had[k] || 0, patch.prog[k]); });
             done[sid] = next;
             out.done = done;
+            /* the step that seals the day (its three lessons are done now, and were not before): which day, and on
+               what date, so that the day's screen and the week path know a day sealed today from one sealed earlier */
+            var sealing = C.session(sid);
+            if (sealing && sealing.kind !== 'test' && !C.complete(st, sealing) && C.complete({ done: done, tests: st.tests }, sealing)) out.sealed = { id: sid, on: C.today(C.now()) };
           }
           if (patch.result) {
             var tests = Object.assign({}, st.tests || {});

@@ -5,6 +5,7 @@
  "days": {
   "1": {
    "title": "Decir quién hace qué: a-, re-, o-",
+   "mission": "a1u02d1.p2.x1",
    "grammar": {
     "points": [
      {
@@ -1395,6 +1396,7 @@
   },
   "3": {
    "title": "Dónde y adónde: ógape, tetãme",
+   "mission": "a1u02d3.p2.x0",
    "grammar": {
     "points": [
      {
@@ -3567,6 +3569,7 @@
   },
   "6": {
    "title": "Repaso de la semana",
+   "mission": "a1u02d5.p2.x2",
    "grammar": {
     "points": [],
     "compare": {

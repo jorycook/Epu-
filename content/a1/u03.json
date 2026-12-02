@@ -656,6 +656,7 @@
   },
   "2": {
    "title": "Yo hago o me pasa: a- o che-",
+   "mission": "a1u03d2.p1.x3",
    "grammar": {
     "points": [
      {
@@ -1950,6 +1951,7 @@
   },
   "4": {
    "title": "Preguntar con piko, decir sí o no",
+   "mission": "a1u03d4.p1.x3",
    "grammar": {
     "points": [
      {
@@ -2634,6 +2636,7 @@
   },
   "5": {
    "title": "Cuándo va la tilde y cuándo no",
+   "mission": "a1u03d5.p1.x3",
    "grammar": {
     "points": [
      {
@@ -3206,6 +3209,7 @@
   },
   "6": {
    "title": "Repaso de la semana",
+   "mission": "a1u03d5.p2.x2",
    "grammar": {
     "points": [],
     "compare": {

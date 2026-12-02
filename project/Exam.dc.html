@@ -29,7 +29,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 50px 16px 34px; background: #F4F5F9; color: #1B2440; font-family: 'Nunito', 'Avenir Next', sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
 
-<div aria-live="polite" style="position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{ live }}</div>
+<div aria-live="polite" style="position: absolute; top: 50px; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{ live }}</div>
 
 <div style="display: flex; align-items: center; gap: 10px; height: 44px; flex-shrink: 0">
 <a href="{{ leaveHref }}" onClick="{{ toLeave }}" aria-label="{{ leaveLabel }}" data-gn-back="screen" style="width: 44px; height: 44px; margin-left: -10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
@@ -129,7 +129,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 <div style="font-size: 12px; font-weight: 700; color: #5A6382; text-align: right; line-height: 1.5; padding-bottom: 6px">{{ usedLine }}</div>
 </div>
-<div style="margin-top: 10px; flex-grow: 1; min-height: 0; overflow-y: auto; margin-left: -16px; margin-right: -16px; padding: 0 16px 8px; display: flex; flex-direction: column; gap: 8px">
+<div ref="{{ listRef }}" style="margin-top: 10px; flex-grow: 1; min-height: 0; overflow-y: auto; margin-left: -16px; margin-right: -16px; padding: 0 16px 8px; display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
 <div style="flex-shrink: 0; padding: 10px 14px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800">
@@ -143,6 +143,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ r.hasEs }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 500; line-height: 1.4; color: #5A6382; white-space: pre-line">{{ r.es }}</div></sc-if>
 <sc-if value="{{ r.hasAns }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 800; line-height: 1.4">La correcta: <span lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700">{{ r.ans }}</span></div></sc-if>
 <sc-if value="{{ r.hasWhy }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; font-weight: 500; line-height: 1.45">{{ r.why }}</div></sc-if>
+<button onClick="{{ r.tell }}" aria-label="{{ r.tellAria }}" style="align-self: flex-start; min-height: 44px; margin: -8px 0 -12px; padding: 0; border: 0; background: none; color: #5A6382; font-size: 12px; font-weight: 800; text-align: left">¿Algo raro? Avisar</button>
+<sc-if value="{{ r.said }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 12px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere"><sc-if value="{{ r.thanks }}" hint-placeholder-val="{{ false }}"><span lang="gn">Aguyje</span> · </sc-if>{{ r.tellText }}<sc-if value="{{ r.manual }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 2px; font-weight: 500; user-select: all; -webkit-user-select: all"><sc-for list="{{ r.code }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></sc-if></div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -245,10 +247,26 @@ return w.indexOf("'") >= 0 ? w.replace("'", '') : C.chars(w).slice(0, -1).join('
 }
 return right ? it.answer : it.answer === 1 ? 2 : 1;
 }
+/* what a tap on a row of the result made the row say (its «Avisar»): the result's list moves down, smoothly, until that
+   line shows whole (Review's recipe; the last row's line lay under the list's fold) */
+function bring(box, el) {
+if (!box || !el || !box.getBoundingClientRect || !el.getBoundingClientRect) return;
+const b = box.getBoundingClientRect();
+const k = box.offsetHeight > 0 && b.height > 0 ? b.height / box.offsetHeight : 1;
+const at = (r) => (r - b.top) / k + box.scrollTop;
+const r = el.getBoundingClientRect();
+const top = Math.round(Math.min(at(r.bottom) + 12 - box.clientHeight, at(r.top) - 4));
+if (!(top > box.scrollTop + 1)) return;
+let calm = false;
+try { calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { calm = false; }
+try { box.scrollTo({ top, behavior: calm ? 'auto' : 'smooth' }); } catch (e) { box.scrollTop = top; }
+}
 
 class Component extends DCLogic {
 constructor(props) {
 super(props);
+/* the result's list, which scrolls */
+this.listRef = (el) => { this.listEl = el; };
 const list = this.list(props);
 /* inside the prototype the clock starts at the full time on question 1; on its own the artboard shows a designed
    moment: question 2 of 3 with an option pressed at 1:42, or (view "result") 2 of 3 in 1:48 with the build item wrong */
@@ -583,6 +601,37 @@ hasWhy: !!why,
 why,
 };
 });
+/* «¿Algo raro? Avisar», on every row of the result: the question's id and what was answered, handed to the phone
+   (gnCourse.reportText, gnCourse.tell) for the learner to send to whoever gave them the app. told: what it did, by row */
+const told = s.told || {};
+rows.forEach((r, k) => {
+const item = list[k];
+const how = told[k] || '';
+Object.assign(r, {
+tellAria: '¿Algo raro en la pregunta ' + (k + 1) + '? Avisar',
+tell: () => {
+if (!item || this.telling) return;
+this.telling = true;
+C.tell(C.reportText(item.id, this.yours(item, answers[k])), "Epu'ã: algo raro en una pregunta").then((did) => {
+this.telling = false;
+if (did === 'cancelled') return;
+this.setState({ told: Object.assign({}, this.state.told, { [k]: did }) });
+/* what it did is said under the row: brought into view inside the list, once it is drawn */
+setTimeout(() => {
+const box = this.listEl;
+const asked = box ? [...box.querySelectorAll('button[aria-label]')].filter((b) => b.getAttribute('aria-label') === r.tellAria)[0] : null;
+const said = asked && asked.parentElement ? asked.parentElement.querySelector('[role="status"]') : null;
+if (said) bring(box, said);
+}, 80);
+});
+},
+said: !!how,
+thanks: how === 'shared',
+manual: how === 'manual',
+tellText: how === 'shared' ? 'Gracias por avisar.' : how === 'copied' ? 'Copiado. Pegalo en un mensaje para quien te pasó la app y contale qué viste.' : 'No se pudo copiar. Mandale esto a quien te pasó la app:',
+code: how === 'manual' && item ? C.mixed(C.reportText(item.id, this.yours(item, answers[k]), true)) : [],
+});
+});
 const wrongCount = rows.filter((r) => r.bad).length;
 const done = n > 0 && !!s.done;
 const low = !done && s.t <= 30;
@@ -635,6 +684,7 @@ score: rows.length - wrongCount,
 total: '/ ' + rows.length,
 usedLine: fmt(Math.max(0, set.seconds - s.t)) + ' de ' + fmt(set.seconds),
 rows,
+listRef: this.listRef,
 anyWrong: wrongCount > 0,
 savedLine: wrongCount === 1 ? '1 error guardado en tu cuaderno. Vuelve mañana.' : wrongCount + ' errores guardados en tu cuaderno. Vuelven mañana.',
 live: done ? doneLabel + ': ' + (rows.length - wrongCount) + ' de ' + rows.length : '',

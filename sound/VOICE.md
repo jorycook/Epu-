@@ -1647,7 +1647,8 @@ whole.
 17 November, after a review of the voice in the app). `make-sound.mjs` marks every
 one of these clips `synthetic`, with the model and the licence in each file's header and in the index, and every
 screen that offers such a clip carries the same small tag, «voz sintética», next to the control and before anything is
-tapped (`gnCourse.synth`): Teach, Words (the pairs of its sound step, the words of its scene, the spelling pad),
+tapped (`gnCourse.synth`): Teach, the drill's «Decir» round (which plays Teach's own examples, by their keys: no clip
+was added for it), Words (the pairs of its sound step, the words of its scene, the spelling pad),
 Listening, the notebook's review, the placement check, the level exam (in the pause before its listening part and in
 the part itself) and Hablar. So the placement's and the exam's listening items that stay (`pl.1`, `pl.5`, `a1x.4`,
 `a1x.5`) say it too. A screen reader hears what the tag means once a visit, when a tag is really drawn (the level
@@ -1674,7 +1675,7 @@ A screen says why a clip does not sound, in one of four ways, and no longer one 
 «todavía no está grabado», which is true of a person's recording; why some stay silent is said once, on Progreso's
 page. Where the clip's sound file is still on its way (a slow line, the first lesson of a unit) the control waits and
 says «Cargando el audio…»: it runs no stand-in, shows no transcript and no word, opens no answer, and no clock of a
-game or an exam runs meanwhile; a clip the learner tapped then plays by itself where a play is free (Teach, Words, the
+game or an exam runs meanwhile; a clip the learner tapped then plays by itself where a play is free (Teach, the drill's «Decir» round, Words, the
 spelling pad, Listening, the notebook) and waits for a tap where plays are counted or the audio sets the pace (the
 placement check, the level exam, the model in Hablar). Where the file could not be fetched, or is not in 20 seconds
 after a control began to wait, the written stand-in says «No se pudo cargar el audio», and what it has shown stays

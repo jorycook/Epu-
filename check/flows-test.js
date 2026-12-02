@@ -30,6 +30,28 @@
 //      accessible name spells the day out and leaves nothing out; the week path's seven days count only what is on
 //      record; the week path's callout ends on its floor; and a week test's result page shows the test taken when
 //      the session in use moves under it (the test hook with no session picked).
+//   Y  saying it yourself, and the good moments: the «Decir» round that ends a day's drill, by taps (a phrase asked,
+//      shown, heard and marked; one that comes back; the round left for later and taken up from the day's page; the
+//      review day's phrases, from the week's days); a right answer's sheet (Kaguare, the right option's reason alone,
+//      the others one tap away) with its button in view on every drill item of every written day; «¿Algo raro?
+//      Avisar» on the drill, the review and the exam's result, with a share menu, with a clipboard, and with
+//      neither; a day sealed by taps (what the day came to, counted from the course; the stamp card; the mission,
+//      «Copiar», «Lo usé»; the mission's row on the week path); the «lo usé» log on Progreso, a save from before the
+//      log, and one that does not fit; «Acerca de» (the build, what is written, the voice's sheet, the licences) and
+//      the progress erased (asked first, the code offered, taken back to the letter, a second tab); the unit
+//      complete on the week test's result; the first thread woven on its sheet; and the round's speaker in each
+//      state of its clip (on its way, refused, the voice off), this test's own server holding the sound file back.
+//   R  what an independent test of part Y's features found, each check failing on the build it was found on: the
+//      day's page with the round left for later (the offer beside «Al examen»; the page measured on every written
+//      day, with a review row and without); the words written counted by the lesson that had them written; a paste
+//      taken back while Safari's weekly notice is due; the progress erased (a sheet's pages keep the focus; a second
+//      tap where the button was; the way back still offered when the app is opened again, until the notice is closed
+//      or something is saved on the new start; a second tab on a tab's screen); the note for the drill's round that
+//      never reached its drill; an earlier unit's result weaving its own petal; a week test that went badly, the unit
+//      whole; the exam result's «Avisar» answered in view; a save that an older build wrote last (the round said and
+//      the words written kept beside `done`); the typefaces by their shipped names, a cleared mistake, «Copiar» said
+//      once, one definition for each keyframe, no exchange in a round, a day's mission as its content names it, and
+//      the sealed day's board alone.
 //   V  the voice of the clips: the tag «voz sintética» on every screen that offers a synthetic clip (there before
 //      the tap, outside every live region; what it means said once a visit), a clip really playing and its control
 //      back at rest, Listening's status line and the notebook's play card naming the speaker by the clip's cues, the
@@ -55,9 +77,10 @@
 //      after the first ones, slow (with a way back) or missing, the unit's sound waiting for them, and a first paint
 //      that says so when the app cannot load.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 16 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 20 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
-//   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V; I and V take about three minutes each.)
+//   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=Y part Y, ONLY=R part R; I and V take about three
+//   minutes each, Y about five, R about two.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -74,6 +97,10 @@ const want = (part) => !ONLY.length || ONLY.includes(part);
 /* saved progress is kept under the folder the app is served from */
 const KEY = 'epua.v1:/';
 const FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
+/* used: the «lo usé» log; sealed: the day sealed last and its date (part Y) */
+FIELDS.push('used', 'sealed');
+/* doneMore: the later steps of a day (the round said, the words written), saved a second time beside `done` (part R) */
+FIELDS.push('doneMore');
 const SCREENS = ['Goal', 'Placement', 'Main', 'Today', 'Levels', 'Progress', 'Teach', 'Compare', 'Drill', 'Exam', 'Words', 'Reading', 'Listening', 'WeekTest', 'Notebook', 'Review', 'ExamTab', 'LevelExam', 'Leer', 'Escribir', 'Hablar'];
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
 const DAY = 864e5;
@@ -372,7 +399,7 @@ async function partA(browser) {
   check(s && s.v === 1 && s.started === true && s.level === 'A1', 'Empezar saves a started learner at A1', s);
   check(s && s.plan && s.plan.start === today && s.plan.target === in3 && s.plan.pace === 'fit' && s.plan.minutes === 45, 'the plan is saved as chosen: from today, a target in 3 months, 45 minutes', s && s.plan);
   check(s && s.profile && s.profile.why.join() === 'familia,trabajo' && s.profile.work === 'salud' && s.profile.where.join() === 'casa,whatsapp' && s.profile.understand === 3 && s.profile.speak === 1, 'the goal screen\'s answers are saved as the profile', s && s.profile);
-  check(s && Object.keys(s).sort().join() === ['v'].concat(FIELDS).sort().join(), 'only the 18 fields (and v) are saved', s && Object.keys(s));
+  check(s && Object.keys(s).sort().join() === ['v'].concat(FIELDS).sort().join(), 'only the ' + FIELDS.length + ' fields (and v) are saved', s && Object.keys(s));
   check(await has(page, 'Semana 1 de 8') && await has(page, "Mba'éichapa") && await has(page, 'faltan ' + left + ' días'), 'Main shows week 1 of 8 and the days left to the target', h.head);
 
   part = 'A3 tabs and levels';
@@ -550,8 +577,8 @@ async function partA9(ctx, page) {
   await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
   let h = await look(page, 'tab → Progress', { expect: 'Progress', shot: 'A48-progress' });
   await tap(page, exact('familia'), 400);
-  const x = (await saved(page)).exposure;
-  check(x && (x.with || []).join() === 'familia' && /^\d{4}-\d\d-\d\d$/.test(x.week), 'Progress: "lo usé" with familia is saved for the week', x);
+  const x = (await saved(page)).used;
+  check(x && x.log.length === 1 && x.log[0].w === 'familia' && x.log[0].d === (await isoIn(page, 0)), 'Progress: "lo usé" with familia is saved as today\'s entry of the log', x);
 
   part = 'A10 progress kept';
   const before = await saved(page);
@@ -565,7 +592,7 @@ async function partA9(ctx, page) {
   const s = await saved(page);
   check(s.plan && s.plan.target === before.plan.target && s.plan.minutes === 45 && s.level === 'A1', 'after the reload: the plan and the level are kept', [s.plan, s.level]);
   check(s.done.a1u01d1 && s.done.a1u01d1.g === 3 && s.done.a1u01d1.k === 1 && s.done.a1u01d1.r === 1 && s.done.a1u01d2.r === 1, 'after the reload: the days done are kept', s.done);
-  check(s.mistakes.length === 5 && s.tests.a1u01t.score === 18 && s.exams.A1.partial === true && s.typed.length === 4 && s.exposure.with[0] === 'familia', 'after the reload: the mistakes, the week test, the exam sitting, the words typed and the week\'s "lo usé" are kept', { m: s.mistakes.length, t: s.tests, typed: s.typed });
+  check(s.mistakes.length === 5 && s.tests.a1u01t.score === 18 && s.exams.A1.partial === true && s.typed.length === 4 && s.used.log[0].w === 'familia', 'after the reload: the mistakes, the week test, the exam sitting, the words typed and the "lo usé" log are kept', { m: s.mistakes.length, t: s.tests, typed: s.typed });
   check((await page.locator('#gn-stage a[aria-label="Día 1, sellado. Abrilo de nuevo"]').count()) === 1 && (await page.locator('#gn-stage a[aria-label^="Día 7, prueba de la semana, hecha"]').count()) === 1, 'after the reload: day 1 and the week test are stamped on the path', await controls(page));
   check((await page.locator('#gn-stage a[aria-label="Nivel A1, cambiar de nivel"]').count()) === 1, 'after the reload: the level box says A1');
   await tap(page, { sel: '#gn-stage nav a:has-text("Cuaderno")' }, 600);
@@ -661,10 +688,14 @@ async function partA4(page) {
       await shot(page, 'A15-drill-build');
       check(!(await has(page, 'Guardado en tu cuaderno')), 'drill: the tiles in order are right', (await text(page)).slice(0, 300));
     }
-    await tap(page, i < drill.length - 1 ? 'Siguiente' : 'Terminar la práctica', 600);
+    /* the last question's button reads «Siguiente: decilo vos» and opens the «Decir» round */
+    await tap(page, 'Siguiente', 600);
   }
+  check((await screenOf(page)) === 'Drill' && await has(page, 'Decilo en guaraní, en voz alta') && ((await saved(page)).done.a1u01d1 || {}).g === 2, 'the drill\'s questions done, the practice counts (g 2) and the «Decir» round opens on the same screen', { on: await screenOf(page), done: (await saved(page)).done });
+  await shot(page, 'A15b-drill-decir');
+  await sayRound(page, 'a1u01d1', ['ok', 'near', 'ok']);
   h = await look(page, 'end of drill', { expect: 'Today' });
-  check(((await saved(page)).done.a1u01d1 || {}).g === 2 && (await saved(page)).mistakes.length === 1, 'the drill done is saved (g 2), with its one mistake', (await saved(page)).done);
+  check(((await saved(page)).done.a1u01d1 || {}).g === 2 && ((await saved(page)).done.a1u01d1 || {}).say === 1 && (await saved(page)).mistakes.length === 1, 'the drill done is saved (g 2) with the round said (say 1) and its one mistake', (await saved(page)).done);
   await tap(page, exact('Al examen'), 700);
   h = await look(page, 'Today → Exam', { expect: 'Exam', shot: 'A16-exam' });
   check(await has(page, 'EXAMEN · SIN AYUDAS') && /2:[0-9]{2}/.test(await text(page)), 'the exam-style step opens with its clock', h.head);
@@ -1329,9 +1360,11 @@ async function partH(browser) {
     const b = await page.evaluate(() => { const a = [...document.querySelectorAll('#gn-stage a[href="Today.dc.html"]')].filter((x) => /Siguiente|Terminar la práctica/.test(x.textContent)).pop(); const r = a && a.getBoundingClientRect(); return r ? { top: Math.round(r.top), bottom: Math.round(r.bottom), label: a.textContent.trim() } : null; });
     if (!b || b.bottom > 844 - 34 + 1 || b.top < 0) low.push({ item: drill[i].id, button: b });
     if (i === 0) await shot(page, 'H03-drill-wrong');
-    await tap(page, i < drill.length - 1 ? 'Siguiente' : 'Terminar la práctica', 550);
+    await tap(page, 'Siguiente', 550);
   }
   check(low.length === 0, `drill of ${D6}: after each of the ${drill.length} answers the button to go on is in view, above the bottom 34 px`, low);
+  /* the review day's «Decir» round is made of the week's phrases */
+  await sayRound(page, D6, ['ok', 'ok', 'ok']);
   h = await look(page, 'end of drill', { expect: 'Today' });
   await tap(page, exact('Al examen'), 700);
   const exam = await itemsOf(page, await page.evaluate((id) => window.gnCourse.day(id).grammar.exam, D6));
@@ -1562,7 +1595,7 @@ async function partI(browser) {
     check(await has(page, 'Repaso terminado') && await has(page, 'Seguir con el día 4') && await has(page, 'Volver al cuaderno'), 'the review ends with the way on to the day, and the way back to the notebook', (await text(page)).slice(0, 300));
     await tap(page, 'Seguir con el día 4', 700);
     h = await look(page, 'Review → Today', { expect: 'Today' });
-    check(await has(page, 'Semana 1 · Día 4') && !(await has(page, 'para repasar')) && await has(page, 'Aprendé la regla'), '«Seguir con el día 4» opens day 4, with nothing left to review', h.head);
+    check(await has(page, 'Semana 1 · Día 4') && !(await has(page, 'para repasar')) && await has(page, 'Aprendé, practicá y respondé como en el examen.'), '«Seguir con el día 4» opens day 4, with nothing left to review', h.head);
     const s = await saved(page);
     check(s.mistakes.every((x) => x.step === 1 && x.due === iso(3)) && s.cur === 'a1u01d4' && s.seen.join() === [iso(-3), iso(-2), iso(-1), iso(0)].join(), 'saved: the three answers moved on, day 4 is the day in use, and today is a day with study', { m: s.mistakes.map((x) => [x.step, x.due]), cur: s.cur, seen: s.seen });
     await tap(page, { aria: 'Volver al camino de la semana' }, 600);
@@ -2044,6 +2077,1186 @@ async function partI(browser) {
 }
 
 
+/* ---------- Y: saying it yourself, and the good moments ----------
+   The «Decir» round that ends a day's drill (made from the day's own teach examples, said aloud and marked by the
+   learner; its phrase's speaker follows the one pattern of every clip control); a right answer's sheet (Kaguare, the
+   reason of the right option, the others one tap away) with its button in view on every drill item of every written
+   day; «¿Algo raro? Avisar» on the three answer sheets; a day sealed by taps (what the day came to, counted from the
+   course; the stamp card; the mission, «Copiar» and «Lo usé»; the mission's row on the week path); the «lo usé» log
+   on Progreso, and a save from before the log; «Acerca de» with what is written, the licences and «Borrar mi
+   progreso» (asked first, the code offered, a way back); the unit complete on the week test's result; the goal's
+   first thread woven large. Every number is worked out from the course on the page. */
+/* the «Decir» round, walked: each phrase is shown and marked (marks: 'ok', 'near', 'no', by the round's own order; a
+   phrase marked 'no' comes back once at the end and is then marked 'ok'), then «Terminar la práctica» */
+async function sayRound(page, sid, marks) {
+  const LABEL = { ok: 'Me salió', near: 'Casi', no: 'No me salió' };
+  const says = await page.evaluate((id) => window.gnCourse.sayings(id).map((x) => ({ es: window.gnCourse.plain(x.es), gn: window.gnCourse.plain(x.gn) })), sid);
+  const queue = says.map((x, k) => ({ k, mark: marks[k] || 'ok' }));
+  for (let n = 0; n < queue.length; n++) {
+    const q = queue[n];
+    const t = await text(page);
+    ok(t.includes(says[q.k].es) && !t.includes('ASÍ SE DICE'), `the «Decir» round of ${sid} asks phrase ${q.k + 1} in Spanish and keeps its Guarani back`, t.slice(0, 260));
+    await tap(page, 'Ver cómo se dice', 350);
+    ok((await has(page, says[q.k].gn)) && await has(page, '¿Cómo te salió?'), `«Ver cómo se dice» shows phrase ${q.k + 1} of ${sid} in Guarani and asks how it went`, (await text(page)).slice(0, 300));
+    await tap(page, exact(LABEL[q.mark]), 350);
+    if (q.mark === 'no' && !q.again) queue.push({ k: q.k, mark: 'ok', again: true });
+  }
+  ok(await has(page, '¡Lo dijiste vos!'), `the «Decir» round of ${sid} ends on its last page`, (await text(page)).slice(0, 200));
+  await tap(page, 'Terminar la práctica', 600);
+  return says;
+}
+async function partY(browser) {
+  const iso = (n) => { const d = new Date(Date.now() + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const FULL = { g: 3, k: 1, r: 1 };
+  const q = (o) => Object.keys(o).map((k) => '&' + k + '=' + encodeURIComponent(typeof o[k] === 'string' ? o[k] : JSON.stringify(o[k]))).join('');
+  /* a learner whose progress is saved on the phone (the app from the Home Screen); stubs: what the phone offers for a
+     text handed over ('share': a share menu, 'copy': a clipboard that takes it; neither: nothing works) */
+  const learner = async (label, state, stubs) => {
+    const ctx = await phone(browser);
+    const page = await newPage(ctx, label);
+    await page.addInitScript(([k, v, stubs]) => {
+      Object.defineProperty(navigator, 'standalone', { get: () => true });
+      if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+      window.__shared = [];
+      window.__copied = [];
+      if (stubs.indexOf('share') >= 0) Object.defineProperty(navigator, 'share', { configurable: true, value: (d) => { window.__shared.push(d); return Promise.resolve(); } });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => (stubs.indexOf('copy') >= 0 ? (window.__copied.push(t), Promise.resolve()) : Promise.reject(new Error('no clipboard here'))) } });
+    }, [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)), stubs || []]);
+    await go(page, '');
+    return { ctx, page };
+  };
+  const stub = (ctx, stubs) => ctx.addInitScript((stubs) => {
+    window.__shared = [];
+    window.__copied = [];
+    if (stubs.indexOf('share') >= 0) Object.defineProperty(navigator, 'share', { configurable: true, value: (d) => { window.__shared.push(d); return Promise.resolve(); } });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => (stubs.indexOf('copy') >= 0 ? (window.__copied.push(t), Promise.resolve()) : Promise.reject(new Error('no clipboard here'))) } });
+  }, stubs);
+  /* the course, as the page has it: the written days in order, the first study day with a reading, the first review
+     day, how many units are written at each level */
+  const course = (page) => page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const all = C.sessions();
+    const ready = all.filter((s) => s.ready);
+    const days = ready.filter((s) => s.kind !== 'test');
+    const reading = days.filter((s) => s.kind === 'study' && C.day(s.id).skill && C.day(s.id).skill.kind === 'reading')[0];
+    const review = days.filter((s) => s.kind === 'review')[0];
+    const written = (lv) => C.withLevel(lv, () => { const by = {}; C.sessions().forEach((s) => { by[s.unit] = by[s.unit] !== false && s.ready; }); return Object.keys(by).filter((k) => by[k]).length; });
+    return {
+      units: C.units().length,
+      first: days[0].id,
+      days: days.map((s) => s.id),
+      reading: reading ? { id: reading.id, unit: reading.unit, day: reading.day, spell: (C.day(reading.id).words.spell || []).length, earlier: ready.slice(0, ready.findIndex((s) => s.id === reading.id)).map((s) => ({ id: s.id, test: s.kind === 'test' })), next: ready[ready.findIndex((s) => s.id === reading.id) + 1] || null } : null,
+      review: review ? review.id : '',
+      levels: C.ORDER.map((lv) => ({ lv, name: C.meta(lv).name, units: written(lv), of: C.withLevel(lv, () => C.units().length) })),
+      sound: (window.__gnSoundFiles || []).length > 0,
+    };
+  });
+  const plan = { start: iso(0), target: null, pace: 'fit', minutes: 30 };
+  const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - DAY });
+  /* the answer sheet of the drill: its button to go on, the reasons on show, the two quiet buttons */
+  const sheet = (page) => page.evaluate(() => {
+    const a = [...document.querySelectorAll('#gn-stage a[href="Today.dc.html"]')].filter((x) => /Siguiente|Terminar la práctica/.test(x.textContent)).pop();
+    const r = a ? a.getBoundingClientRect() : null;
+    const box = a ? a.parentElement : null;
+    const seen = (el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+    return {
+      button: r ? { top: Math.round(r.top), bottom: Math.round(r.bottom) } : null,
+      right: box ? [...box.querySelectorAll('svg[aria-label="Correcta"]')].filter(seen).length : 0,
+      wrong: box ? [...box.querySelectorAll('svg[aria-label="Incorrecta"]')].filter(seen).length : 0,
+      more: box ? [...box.querySelectorAll('button')].filter((b) => /Ver por qué las otras no/.test(b.textContent)).length : 0,
+      tell: box ? [...box.querySelectorAll('button')].filter((b) => /¿Algo raro\? Avisar/.test(b.textContent)).map((b) => Math.round(b.getBoundingClientRect().height))[0] || 0 : 0,
+      kaguare: box ? box.querySelectorAll('svg[viewBox="0 0 100 100"]').length : 0,
+    };
+  });
+  let ctx;
+  let page;
+  let s;
+  let t;
+
+  part = 'Y1 the «Decir» round';
+  ({ ctx, page } = await learner('saying it: the round', { plan, done: {} }));
+  const W = await course(page);
+  await ctx.close();
+  {
+    /* the round by taps, from a drill a learner comes to: the first written day, its teach page read */
+    const D = W.first;
+    ({ ctx, page } = await learner('saying it: the round', { plan, cur: D, done: { [D]: { g: 1 } } }));
+    await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+    const pills = () => page.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="img"][aria-label^="Pasos:"]')][0]; return el ? el.getAttribute('aria-label') : ''; });
+    const nSay = await page.evaluate((id) => window.gnCourse.sayings(id).length, D);
+    check(nSay > 0 && /Decir, por hacer/.test(await pills()), `the day's grammar card has a fourth step, «Decir», still to do (${D} has ${nSay} phrases to say)`, await pills());
+    await tap(page, 'Seguir con la práctica', 700);
+    const drill = await itemsOf(page, await page.evaluate((id) => window.gnCourse.day(id).grammar.drill, D));
+    for (let i = 0; i < drill.length; i++) {
+      await answerOne(page, drill[i], true);
+      await tap(page, 'Respondé', 400);
+      if (i === 0) {
+        /* a right answer: Kaguare, the reason of the right option alone, the others one tap away */
+        const whys = await page.evaluate((id) => { const it = window.gnCourse.item(id); return (it.why || []).filter((w) => w).length; }, drill[0].id);
+        const sh = await sheet(page);
+        check(sh.kaguare === 1 && sh.right === 1 && sh.wrong === 0 && sh.more === 1 && (await has(page, 'Por qué es esta')), 'a right answer is met by Kaguare and by the reason of the right option alone, with «Ver por qué las otras no»', sh);
+        await shot(page, 'Y01-drill-right');
+        await tap(page, 'Ver por qué las otras no', 300);
+        const all = await sheet(page);
+        check(all.right === 1 && all.wrong === whys - 1 && all.more === 0 && all.button && all.button.bottom <= 844 - 34 + 1 && (await has(page, 'Por qué cada opción')), `one tap opens the reasons of the other options (${whys - 1} of them), and the button to go on stays in view`, all);
+      }
+      if (i === drill.length - 1) check(await has(page, 'Siguiente: decilo vos'), 'the last question\'s button says what comes next: «Siguiente: decilo vos»', (await text(page)).slice(-120));
+      await tap(page, 'Siguiente', 500);
+    }
+    s = await saved(page);
+    check((await screenOf(page)) === 'Drill' && s.done[D].g === 2 && !s.done[D].say, 'the questions done, the practice counts (g 2) before a phrase is said; the round is not done yet', s.done[D]);
+    await look(page, 'the round', { expect: 'Drill', shot: 'Y02-decir' });
+    check(await has(page, 'Nadie te escucha: la app no reconoce la voz.'), 'the round says that nobody listens: the app does not recognise speech', (await text(page)).slice(0, 300));
+    /* the first phrase: shown, heard, and marked «No me salió»: it comes back at the end */
+    const says = await page.evaluate((id) => window.gnCourse.sayings(id).map((x) => ({ key: x.key, es: window.gnCourse.plain(x.es), gn: window.gnCourse.plain(x.gn) })), D);
+    await tap(page, 'Ver cómo se dice', 400);
+    const SP = { aria: 'Escuchar la frase' };
+    if (W.sound) await page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', says[0].key, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    const st0 = await page.evaluate((k) => ({ state: window.gnCourse.soundState(k), synth: window.gnCourse.synth(k) }), says[0].key);
+    const tag = await page.evaluate(() => [...document.querySelectorAll('#gn-stage span[data-gn-voice]')].filter((el) => el.getBoundingClientRect().width > 0).map((el) => ({ live: !!el.closest('[aria-live], [role="status"], [role="alert"]'), text: el.textContent.trim() })));
+    check(tag.length === (st0.synth ? 1 : 0) && tag.every((x) => !x.live && x.text === 'voz sintética'), st0.synth ? 'the phrase\'s card carries the tag «voz sintética», outside every live region, before anything is played' : 'a phrase without a synthetic clip carries no tag', { st0, tag });
+    await tap(page, SP, 300);
+    t = await text(page);
+    if (st0.state === 'in') {
+      const at = await page.evaluate(async () => { const snd = window.gnSound; snd.on(); await new Promise((r) => setTimeout(r, 200)); return snd.at(); });
+      check((await pressed(page, SP)) && at > 0 && !/no está grabado|No se pudo cargar/.test(t), 'the phrase\'s speaker plays its clip and lights up while it sounds', { at, t: t.slice(0, 200) });
+    } else check((await pressed(page, SP)) && t.includes(await page.evaluate((x) => window.gnCourse.soundNote(x), st0.state)), `a phrase without a clip (${st0.state}) lights up in silence and says why`, t.slice(0, 300));
+    await shot(page, 'Y03-decir-shown');
+    await tap(page, exact('No me salió'), 400);
+    for (let k = 1; k < says.length; k++) { await tap(page, 'Ver cómo se dice', 300); await tap(page, exact(k % 2 ? 'Casi' : 'Me salió'), 350); }
+    t = await text(page);
+    check(/Decir · Una vez más/.test(t) && t.includes(says[0].es) && !(await saved(page)).done[D].say, 'a phrase marked «No me salió» comes back once, at the end of the round («Una vez más»)', t.slice(0, 200));
+    await tap(page, 'Ver cómo se dice', 300);
+    await tap(page, exact('Me salió'), 450);
+    s = await saved(page);
+    t = await text(page);
+    check(s.done[D].say === 1 && s.done[D].g === 2 && /¡Lo dijiste vos!/.test(t) && says.every((x) => t.includes(x.gn) && t.includes(x.es)) && t.includes((says.length === 1 ? 'Una frase' : says.length + ' frases') + ' en voz alta'), 'the last phrase marked, the round is saved as done (say 1) and its last page lists what was said', { done: s.done[D], t: t.slice(0, 260) });
+    await shot(page, 'Y04-decir-done');
+    await tap(page, 'Terminar la práctica', 600);
+    check((await screenOf(page)) === 'Today' && /Decir, hecho/.test(await pills()) && await has(page, 'Al examen') && !(await has(page, 'Antes, decilo vos')), 'back on the day the step «Decir» is done and the exam is next', await pills());
+    await ctx.close();
+
+    /* the round left for later: «Ahora no puedo hablar · Saltar», and the way back to it from the day's page */
+    ({ ctx, page } = await learner('saying it: the round left for later', { plan, cur: D, done: { [D]: { g: 1 } } }));
+    await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+    await tap(page, 'Seguir con la práctica', 700);
+    for (let i = 0; i < drill.length; i++) { await answerOne(page, drill[i], true); await tap(page, 'Respondé', 350); await tap(page, 'Siguiente', 450); }
+    await tap(page, 'Ahora no puedo hablar', 600);
+    s = await saved(page);
+    check((await screenOf(page)) === 'Today' && s.done[D].g === 2 && !s.done[D].say && await has(page, 'Antes, decilo vos ' + (nSay === 1 ? 'una frase' : nSay + ' frases') + ' en voz alta') && /Decir, por hacer/.test(await pills()), '«Saltar» leaves the round undone and the drill done: the day offers the phrases once more, before the exam', { done: s.done[D], pills: await pills() });
+    await shot(page, 'Y05-today-say-later');
+    await tap(page, 'Antes, decilo vos', 600);
+    check((await screenOf(page)) === 'Drill' && await has(page, 'Decilo en guaraní, en voz alta') && await has(page, says[0].es), '«Antes, decilo vos» opens the drill at the round, not at its questions', (await text(page)).slice(0, 200));
+    await tap(page, { aria: 'Cerrar la lección' }, 500);
+    check((await screenOf(page)) === 'Today' && !(await saved(page)).done[D].say && await has(page, 'Antes, decilo vos'), 'the cross leaves the round undone as well', (await saved(page)).done[D]);
+    await tap(page, 'Antes, decilo vos', 500);
+    await sayRound(page, D, []);
+    check((await screenOf(page)) === 'Today' && (await saved(page)).done[D].say === 1 && !(await has(page, 'Antes, decilo vos')), 'said later, the round counts and the offer is gone', (await saved(page)).done[D]);
+    await ctx.close();
+
+    /* the review day has no points of its own: its round is made of the week's phrases */
+    if (W.review) {
+      ctx = await phone(browser);
+      page = await newPage(ctx, 'saying it: the review day');
+      await go(page, '?gntest&screen=Today&level=A1&cur=' + W.review + q({ plan, done: { [W.review]: { g: 2 } } }));
+      const wk = await page.evaluate((id) => window.gnCourse.sayings(id).map((x) => ({ key: x.key, es: window.gnCourse.plain(x.es) })), W.review);
+      check(wk.length > 0 && wk.every((x) => x.key.indexOf(W.review + '.') !== 0) && new Set(wk.map((x) => x.key.split('.')[0])).size === wk.length, `the review day's round (${W.review}) takes its phrases from the week's days, one day each`, wk.map((x) => x.key));
+      await tap(page, 'Antes, decilo vos', 600);
+      check(await has(page, wk[0].es), 'and asks the first of them', (await text(page)).slice(0, 200));
+      await ctx.close();
+    }
+  }
+
+  part = 'Y2 the right answer\'s sheet on every drill item';
+  {
+    /* every item of every written day, through the test hook: answered right (every third one wrong), its sheet keeps
+       the button to go on in view; a choice answered right shows one reason and opens the others at one tap */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'the drill\'s sheets');
+    const low = [];
+    const odd = [];
+    let seen = 0;
+    for (const D of W.days) {
+      await go(page, '?gntest&screen=Drill&level=A1&cur=' + D + q({ plan, done: { [D]: { g: 1 } } }));
+      const drill = await itemsOf(page, await page.evaluate((id) => window.gnCourse.day(id).grammar.drill, D));
+      const whys = await page.evaluate((id) => window.gnCourse.day(id).grammar.drill.map((it) => (Array.isArray(it.why) ? it.why.filter((w) => w).length : 0)), D);
+      for (let i = 0; i < drill.length; i++) {
+        const right = i % 3 !== 2;
+        await answerOne(page, drill[i], right);
+        await tap(page, 'Respondé', 260);
+        let sh = await sheet(page);
+        seen += 1;
+        if (!sh.button || sh.button.bottom > 844 - 34 + 1 || sh.button.top < 50) low.push({ item: drill[i].id, right, button: sh.button });
+        if (sh.tell < 44) odd.push({ item: drill[i].id, tell: sh.tell });
+        if (right && drill[i].kind === 'choice' && whys[i] > 1) {
+          if (sh.right !== 1 || sh.wrong !== 0 || sh.more !== 1) odd.push({ item: drill[i].id, folded: sh });
+          await tap(page, 'Ver por qué las otras no', 200);
+          sh = await sheet(page);
+          if (sh.right !== 1 || sh.wrong !== whys[i] - 1) odd.push({ item: drill[i].id, open: sh, whys: whys[i] });
+          if (!sh.button || sh.button.bottom > 844 - 34 + 1 || sh.button.top < 50) low.push({ item: drill[i].id, opened: true, button: sh.button });
+        } else if (!right && drill[i].kind === 'choice' && whys[i] > 1 && (sh.more !== 0 || sh.wrong !== whys[i] - 1)) odd.push({ item: drill[i].id, wrongSheet: sh });
+        if (i < drill.length - 1) await tap(page, 'Siguiente', 220);
+      }
+    }
+    check(seen > 0 && low.length === 0, `on all ${seen} drill items of the ${W.days.length} written days the button to go on is in view under the answer sheet, with the other reasons open too`, low.slice(0, 6));
+    check(odd.length === 0, 'a right choice shows the right option\'s reason alone and opens the others at one tap; a wrong one shows them all; «¿Algo raro? Avisar» is 44 px tall on every sheet', odd.slice(0, 6));
+    await ctx.close();
+  }
+
+  part = 'Y3 «¿Algo raro? Avisar»';
+  {
+    const D = W.first;
+    const id0 = await (async () => { ctx = await phone(browser); page = await newPage(ctx, 'avisar: ids'); await go(page, '?gntest&screen=Main' + q({ plan })); const x = await page.evaluate((id) => { const C = window.gnCourse; const g = C.day(id).grammar; const it = g.drill[0]; return { drill: it.id, answer: it.answer, option: C.plain(it.options[it.answer - 1]), wrong: (it.answer % it.options.length) + 1, wrongOption: C.plain(it.options[it.answer % it.options.length]), exam: g.exam[0].id, version: window.gnApp.version }; }, D); await ctx.close(); return x; })();
+    /* a phone with a share menu: the text goes there, with the build, the question and what was answered */
+    ctx = await phone(browser);
+    await stub(ctx, ['share']);
+    page = await newPage(ctx, 'avisar: a share menu');
+    await go(page, '?gntest&screen=Drill&level=A1&cur=' + D + q({ plan, done: { [D]: { g: 1 } } }));
+    await tap(page, new RegExp('^\\s*' + id0.wrong + '\\s*' + esc(id0.wrongOption) + '\\s*$'), 250);
+    await tap(page, 'Respondé', 400);
+    await tap(page, '¿Algo raro? Avisar', 500);
+    let sent = await page.evaluate(() => window.__shared);
+    check(sent.length === 1 && sent[0].text.includes(id0.version) && sent[0].text.includes('Pregunta: ' + id0.drill) && sent[0].text.includes('Respondí: ' + id0.wrong + ' ' + id0.wrongOption) && /Qué vi: $/.test(sent[0].text) && await has(page, 'Gracias por avisar.'), 'the drill\'s «Avisar» hands the phone a text with the build, the question\'s id and what was answered, and thanks', { sent, t: (await text(page)).slice(-260) });
+    await shot(page, 'Y06-avisar-shared');
+    /* the exam's result: each row has its own */
+    await go(page, '?gntest&screen=Exam&level=A1&cur=' + D + q({ plan, done: { [D]: { g: 2 } } }));
+    const exam = await itemsOf(page, await page.evaluate((id) => window.gnCourse.day(id).grammar.exam, D));
+    for (let i = 0; i < exam.length; i++) { await answerOne(page, exam[i], true); await tap(page, i < exam.length - 1 ? 'Siguiente' : exact('Terminar'), 400); }
+    const rows = await page.locator('#gn-stage button:has-text("¿Algo raro? Avisar")').count();
+    await tap(page, { aria: '¿Algo raro en la pregunta 1? Avisar' }, 500);
+    sent = await page.evaluate(() => window.__shared);
+    check(rows === exam.length && sent.length === 1 && sent[0].text.includes('Pregunta: ' + id0.exam) && sent[0].text.includes(id0.version), `the exam's result has «Avisar» on each of its ${exam.length} rows, and a row's text names its own question`, { rows, sent });
+    await ctx.close();
+    /* no share menu, a clipboard: copied, and the screen says where to paste it */
+    ctx = await phone(browser);
+    await stub(ctx, ['copy']);
+    page = await newPage(ctx, 'avisar: a clipboard');
+    const mk = [{ src: id0.drill, wrong: id0.wrongOption, at: Date.now() - DAY, step: 0, due: iso(0) }];
+    await go(page, '?gntest&screen=Review&level=A1' + q({ plan, done: { [D]: FULL }, m: mk }));
+    await tap(page, new RegExp('^\\s*\\d+\\s*' + esc(id0.option) + '\\s*$'), 500);
+    await tap(page, '¿Algo raro? Avisar', 500);
+    const copied = await page.evaluate(() => window.__copied);
+    check(copied.length === 1 && copied[0].includes('Pregunta: ' + id0.drill) && copied[0].includes('Respondí: ' + id0.answer + ' ' + id0.option) && await has(page, 'Copiado. Pegalo en un mensaje para quien te pasó la app y contale qué viste.'), 'the review\'s «Avisar», with no share menu: the text is copied (the option by its own number in the lesson), and the screen says what to do with it', { copied, t: (await text(page)).slice(-300) });
+    await shot(page, 'Y07-avisar-copied');
+    await ctx.close();
+    /* neither: the line to copy by hand, with the app's name marked as Guarani */
+    ctx = await phone(browser);
+    await stub(ctx, []);
+    page = await newPage(ctx, 'avisar: by hand');
+    await go(page, '?gntest&screen=Drill&level=A1&cur=' + D + q({ plan, done: { [D]: { g: 1 } } }));
+    await tap(page, new RegExp('^\\s*' + id0.answer + '\\s*' + esc(id0.option) + '\\s*$'), 250);
+    await tap(page, 'Respondé', 400);
+    await tap(page, '¿Algo raro? Avisar', 500);
+    const hand = await page.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((x) => /No se pudo copiar/.test(x.textContent))[0]; return el ? { text: el.textContent.replace(/\s+/g, ' ').trim(), gn: [...el.querySelectorAll('[lang="gn"]')].map((x) => x.textContent), seen: el.getBoundingClientRect().bottom <= el.closest('div[style*="overflow-y"]').getBoundingClientRect().bottom + 1 } : null; });
+    check(hand && hand.text.includes(id0.version + ' · ' + id0.drill + ' · respondí: ' + id0.answer + ' ' + id0.option) && hand.gn.join(' ').includes("Epu'ã") && hand.seen, 'with neither, the sheet shows the line to send, in view, the app\'s name marked as Guarani', hand);
+    await ctx.close();
+  }
+
+  part = 'Y4 a day sealed: what it came to, the mission, «Lo usé»';
+  if (!W.reading) ok(false, 'a written study day with a reading should exist for this part');
+  else {
+    const R = W.reading;
+    const done = {};
+    const tests = {};
+    R.earlier.forEach((x) => { if (x.test) tests[x.id] = result(x.id); else done[x.id] = FULL; });
+    /* (the words lesson done here, every word of the day's list written in it: kn) */
+    done[R.id] = Object.assign({ g: 3, k: 1, say: 1 }, R.spell ? { kn: R.spell } : {});
+    const facts = async (pg) => pg.evaluate(([id]) => {
+      const C = window.gnCourse;
+      const d = C.day(id);
+      const m = C.mission(id, { where: ['whatsapp'] });
+      return { forms: d.grammar.points.length, words: d.words.words.length, written: (d.words.spell || []).length, says: C.sayings(id).length, item: { id: d.skill.item.id, kind: 'choice', answer: d.skill.item.answer, options: d.skill.item.options.map((o) => C.plain(o)) }, drill0: d.grammar.drill[0].id, gn: C.plain(m.gn), es: C.plain(m.es), place: m.place, w: m.w, stamps: C.sessions().filter((x) => x.unit === C.parse(id).unit).length, stamped: C.sessions().filter((x) => x.unit === C.parse(id).unit && x.kind !== 'test' && x.day <= C.parse(id).day).length };
+    }, [R.id]);
+    ({ ctx, page } = await learner('a day sealed', { plan, cur: R.id, done, tests, profile: { why: ['familia'], work: null, where: ['whatsapp'], understand: 3, speak: 1 } }, ['copy']));
+    const F = await facts(page);
+    /* one mistake of the day waits in the notebook, due tomorrow */
+    await page.evaluate(([k, src, due]) => { const st = JSON.parse(localStorage.getItem(k)); st.mistakes = [{ src, wrong: 'x', at: Date.now(), step: 0, due }]; localStorage.setItem(k, JSON.stringify(st)); }, [KEY, F.drill0, iso(1)]);
+    await reload(page);
+    await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+    check(!(await has(page, '¡Día ' + R.day + ' completo!')) && await has(page, 'Terminá las tres lecciones'), 'the day is open: two lessons done, the reading to do', (await text(page)).slice(-160));
+    await tap(page, { sel: '#gn-stage a[href="Reading.dc.html"]' }, 700);
+    await answerOne(page, F.item, true);
+    await tap(page, 'Respondé', 500);
+    await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Siguiente")' }, 800);
+    await look(page, 'the day sealed', { expect: 'Today', shot: 'Y08-today-sealed' });
+    s = await saved(page);
+    t = await text(page);
+    check(s.sealed && s.sealed.id === R.id && s.sealed.on === iso(0), 'the step that seals the day writes which day it was and the date (sealed)', s.sealed);
+    const did = [F.forms + (F.forms === 1 ? ' forma' : ' formas'), F.words + ' palabras', F.written ? F.written + (F.written === 1 ? ' escrita' : ' escritas') : '', F.says + (F.says === 1 ? ' frase dicha' : ' frases dichas')].filter(Boolean);
+    const recap = 'Hoy: ' + did.slice(0, -1).join(', ') + ' y ' + did[did.length - 1] + '.';
+    check(t.includes('HOY · DÍA COMPLETO') && t.includes('¡Día ' + R.day + ' completo!') && t.includes(recap), `the sealed day says what it came to, counted from the course («${recap}»)`, t.slice(-520));
+    check(t.includes('1 error vuelve mañana al cuaderno.') && (!R.next || t.includes(R.next.kind === 'test' ? 'Sigue la prueba de la semana.' : 'Sigue el día ' + R.next.day + (R.next.unit !== R.unit ? ' de la semana ' + R.next.unit : '') + '.')), 'and what waits: the day\'s mistake comes back tomorrow, and which day follows', t.slice(-520));
+    const foot = await page.evaluate(() => ({
+      kaguare: [...document.querySelectorAll('#gn-stage svg[role="img"][aria-label^="Kaguare festeja"]')].map((x) => x.getAttribute('aria-label')),
+      card: [...document.querySelectorAll('#gn-stage [role="img"][aria-label^="Tarjeta de sellos"]')].map((x) => x.getAttribute('aria-label')),
+      lessons: [...document.querySelectorAll('#gn-stage [aria-labelledby="tres-lecciones"] a')].map((a) => a.getAttribute('href')),
+      bottom: Math.round(Math.max(...[...document.querySelectorAll('#gn-stage a, #gn-stage button')].filter((x) => x.getBoundingClientRect().width > 0).map((x) => x.getBoundingClientRect().bottom))),
+    }));
+    check(foot.kaguare.join() === 'Kaguare festeja: día ' + R.day + ' sellado' && foot.card.length === 1 && new RegExp('^Tarjeta de sellos de la semana ' + R.unit + ': ' + F.stamped + ' de ' + F.stamps + ' sellos?$').test(foot.card[0]) && foot.lessons.join() === 'Teach.dc.html,Words.dc.html,Reading.dc.html' && foot.bottom <= 844 - 34 + 1, 'Kaguare cheers, the week\'s stamp card shows the new stamp, the three lessons are three tiles, and nothing ends under the phone\'s own bar', foot);
+    check(t.includes('MISIÓN DE HOY') && t.includes(F.place + ' Por ejemplo:') && t.includes(F.gn) && t.includes(F.es) && /whatsapp/i.test(F.place), `the mission is one phrase of the day, with the place the goal screen was given («${F.place}»)`, t.slice(-400));
+    await tap(page, exact('Copiar'), 400);
+    check((await page.evaluate(() => window.__copied)).join('|') === F.gn && await has(page, 'Copiada'), '«Copiar» puts the phrase, and nothing else, on the clipboard and says so', await page.evaluate(() => window.__copied));
+    /* the week path names the mission of a day sealed today */
+    await tap(page, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Volver")' }, 600);
+    t = await text(page);
+    check((await screenOf(page)) === 'Main' && t.includes('Misión de hoy') && t.includes('Una frase del día ' + R.day), 'the week path\'s callout carries the mission of the day sealed today', t.slice(0, 400));
+    await shot(page, 'Y09-main-mission');
+    await tap(page, { sel: '#gn-stage a[aria-label^="Misión de hoy"]' }, 600);
+    check((await screenOf(page)) === 'Today' && await has(page, '¡Día ' + R.day + ' completo!') && await has(page, F.gn), 'its row opens that day\'s page, where the phrase is', (await text(page)).slice(0, 120));
+    const seenWas = (await saved(page)).seen.join();
+    await tap(page, exact('Lo usé'), 500);
+    s = await saved(page);
+    t = await text(page);
+    check(s.used && s.used.log.length === 1 && s.used.log[0].w === F.w && s.used.log[0].d === iso(0) && s.used.log[0].s === R.id && s.seen.join() === seenWas, '«Lo usé» writes the day\'s entry in the log (the place, today, the day whose mission it was)', s.used);
+    check(/¡Iporã! Lo usaste/.test(t) && t.includes('Quedó anotado: esta semana 1, en total 1.') && !(await has(page, 'MISIÓN DE HOY')), 'and is met with «¡Iporã!» and the count; the mission is done', t.slice(-300));
+    await shot(page, 'Y10-today-used');
+    await tap(page, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Volver")' }, 600);
+    check(!(await has(page, 'Misión de hoy')), 'the week path no longer names a mission that is done', (await text(page)).slice(0, 300));
+    /* Progreso counts it, and the chips are today's */
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    t = await text(page);
+    check(t.includes('Hoy usé el guaraní') && t.includes('esta semana 1 · en total 1') && await pressed(page, exact('WhatsApp')) && !(await pressed(page, exact('familia'))), 'Progreso shows the log: this week 1, in all 1, and today\'s place pressed', t.slice(-260));
+    await tap(page, exact('familia'), 400);
+    s = await saved(page);
+    check(s.used.log.length === 2 && await has(page, 'esta semana 2 · en total 2') && await pressed(page, exact('familia')), 'a chip adds today\'s entry for its place', s.used);
+    await tap(page, exact('familia'), 400);
+    s = await saved(page);
+    check(s.used.log.length === 1 && s.used.log[0].s === R.id && await has(page, 'esta semana 1 · en total 1') && !(await pressed(page, exact('familia'))), 'a second tap takes it back, and nothing else', s.used);
+    await shot(page, 'Y11-progress-log');
+    await reload(page);
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    check(await has(page, 'esta semana 1 · en total 1') && await pressed(page, exact('WhatsApp')), 'the log is kept across a reload', (await text(page)).slice(-200));
+    /* eight days on: the week has changed, the total stays; the sealed day says so, the week path names no mission */
+    await setDay(page, 8);
+    await reload(page);
+    check(!(await has(page, 'Misión de hoy')), 'on a later day the week path names no mission (none was sealed that day)', (await text(page)).slice(0, 300));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    check(await has(page, 'esta semana 0 · en total 1') && !(await pressed(page, exact('WhatsApp'))), 'eight days on the chips are free again and the total stays: the week left its trace', (await text(page)).slice(-200));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Camino")' }, 500);
+    await tap(page, { sel: `#gn-stage a[aria-label="Día ${R.day}, sellado. Abrilo de nuevo"]` }, 600);
+    t = await text(page);
+    check(t.includes('DÍA SELLADO') && t.includes('En este día: ') && !t.includes('Hoy: ') && /¡Iporã! Lo usaste/.test(t), 'opened again on a later day, the sealed day says «En este día» and keeps its mission done', t.slice(-420));
+    await setDay(page, 0);
+    await ctx.close();
+    /* a day sealed three days ago whose mission was never marked: it is still open on its page, and is called that
+       day's, not today's */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'a mission left open');
+    await go(page, '?gntest&screen=Today&level=A1&cur=' + R.id + q({ plan, done: Object.assign({}, done, { [R.id]: { g: 3, k: 1, r: 1, say: 1 } }), tests, sealed: { id: R.id, on: iso(-3) }, profile: { why: [], work: null, where: ['casa'], understand: 2, speak: 1 } }));
+    t = await text(page);
+    check(t.includes('DÍA SELLADO') && t.includes('MISIÓN DEL DÍA ' + R.day) && !t.includes('MISIÓN DE HOY') && t.includes('En este día: ') && t.includes(F.gn) && await has(page, 'Lo usé'), 'a day sealed earlier keeps its mission open, named as that day\'s («MISIÓN DEL DÍA N»), with «Lo usé»', t.slice(-420));
+    await ctx.close();
+  }
+
+  part = 'Y5 a save from before the log, and one that does not fit';
+  {
+    const monday = await (async () => { ctx = await phone(browser); page = await newPage(ctx, 'the log: the week'); await go(page, '?gntest&screen=Main' + q({ plan })); const x = await page.evaluate(() => { const C = window.gnCourse; return C.weekStart(C.today(C.now())); }); await ctx.close(); return x; })();
+    ({ ctx, page } = await learner('a save from before the log', { plan, done: { [W.first]: FULL }, exposure: { week: monday, with: ['familia', 'whatsapp'] } }));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    t = await text(page);
+    check(t.includes('esta semana 2 · en total 2') && !(await pressed(page, exact('familia'))) && !(await pressed(page, exact('WhatsApp'))), 'the chips a learner marked this week before the log existed count in the week and in the total; no day is made up for them, so no chip is today\'s', t.slice(-200));
+    await tap(page, exact('trabajo'), 400);
+    s = await saved(page);
+    check(s.used.log.length === 3 && s.used.log.filter((e) => e.week === monday && !e.d).length === 2 && s.used.log.filter((e) => e.d === iso(0) && e.w === 'trabajo').length === 1 && s.exposure && s.exposure.week === monday && await has(page, 'esta semana 3 · en total 3'), 'the first mark after the update is added to them: nothing marked this week is lost, and the old field is left as it was', { used: s.used, exposure: s.exposure });
+    await ctx.close();
+    /* an older week's chips are a week that left its trace */
+    ({ ctx, page } = await learner('a save from before the log, last month', { plan, done: { [W.first]: FULL }, exposure: { week: '2026-01-05', with: ['calle'] } }));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    check(await has(page, 'esta semana 0 · en total 1'), 'chips of an earlier week count in the total alone', (await text(page)).slice(-200));
+    await ctx.close();
+    /* two tabs of the app: what each marks is added to what the other marked, and a mark taken back stays taken back */
+    ({ ctx, page } = await learner('the log, two tabs', { plan, done: { [W.first]: FULL } }));
+    {
+      const two = await newPage(ctx, 'the log, the other tab');
+      await two.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { get: () => true }); });
+      await go(two, '');
+      await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(two, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(page, exact('familia'), 500);
+      await tap(two, exact('trabajo'), 500);
+      s = await saved(two);
+      check(s.used.log.map((e) => e.w).sort().join() === 'familia,trabajo', 'two tabs: a place marked in each is in the log, neither written over', s.used);
+      await tap(two, exact('trabajo'), 500);
+      s = await saved(two);
+      check(s.used.log.map((e) => e.w).join() === 'familia', 'a mark taken back in one tab goes, and the other tab\'s mark stays', s.used);
+      await tap(page, { sel: '#gn-stage nav a:has-text("Camino")' }, 500);
+      await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      check(await has(page, 'esta semana 1 · en total 1') && await pressed(page, exact('familia')) && !(await pressed(page, exact('trabajo'))), 'and the first tab shows the log as both left it', (await text(page)).slice(-200));
+    }
+    await ctx.close();
+    /* a log and a sealed day that do not fit: the app opens, keeps what reads and drops the rest */
+    ({ ctx, page } = await learner('a log that does not fit', { plan, done: { [W.first]: FULL }, used: { log: [{ w: '<b>', d: iso(0) }, 5, { w: 'familia', d: '2026-02-30' }, { w: 'calle', d: iso(-1), s: 'zzz' }, { w: 'trabajo', d: iso(-2), s: W.first }, { w: 'trabajo', d: iso(-2), s: W.first }], more: -4 }, sealed: { id: 'a1u99d1', on: 'x' } }));
+    check((await screenOf(page)) === 'Main', 'a log and a sealed day that do not fit do not stop the app', await screenOf(page));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('familia'), 400);
+    s = await saved(page);
+    check(s.sealed === null && s.used.more === 0 && s.used.log.map((e) => e.w + (e.s ? ':' + e.s : '')).join() === 'trabajo:' + W.first + ',familia' && await has(page, 'en total 2'), 'an entry is kept when all of it reads (a place, a real day, a session of the course) and once; one with a part that does not read is dropped whole, and so is a sealed day that is none', { used: s.used, sealed: s.sealed });
+    await ctx.close();
+    for (const [label, bad] of [['a text', 'x'], ['a list', [1, 2]], ['a log that is no list', { log: 'x', more: 'y' }]]) {
+      ({ ctx, page } = await learner('a log that is ' + label, { plan, done: { [W.first]: FULL }, used: bad, sealed: bad }));
+      await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 500);
+      await tap(page, exact('calle'), 400);
+      s = await saved(page);
+      check(s.used && s.used.log.length === 1 && s.used.log[0].w === 'calle' && s.sealed === null, `a save whose log is ${label}: the app starts an empty log and goes on`, { used: s.used, sealed: s.sealed });
+      await ctx.close();
+    }
+  }
+
+  part = 'Y6 «Acerca de», and the progress erased';
+  {
+    const days = W.days.slice(0, 2);
+    const done = {};
+    days.forEach((id) => { done[id] = FULL; });
+    ({ ctx, page } = await learner('acerca de', { plan, done, typed: ['maitei'], used: { log: [{ w: 'familia', d: iso(0) }], more: 0 }, profile: { why: ['familia'], work: null, where: ['casa'], understand: 3, speak: 1 } }, ['copy']));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    const row = await page.evaluate(() => { const b = [...document.querySelectorAll('#gn-stage button')].filter((x) => /^(Acerca de|Copiar mi progreso|Pegar un progreso)$/.test(x.textContent.trim())).map((x) => { const r = x.getBoundingClientRect(); return { t: x.textContent.trim(), l: Math.round(r.left), r: Math.round(r.right), h: Math.round(r.height) }; }); return b; });
+    check(row.length === 3 && row.every((b, i) => b.h >= 44 && b.l >= 16 && b.r <= 390 - 16 && (i === 0 || b.l >= row[i - 1].r + 4)), 'the row above the tab bar holds «Acerca de» and the two progress buttons, each whole and 44 px tall', row);
+    await tap(page, exact('Acerca de'), 500);
+    const about = async () => page.evaluate(() => { const d = document.querySelector('#gn-stage [role="dialog"]'); return d ? { text: d.innerText.replace(/\s+/g, ' ').trim(), top: Math.round(d.getBoundingClientRect().top), gn: [...d.querySelectorAll('h2 [lang="gn"]')].map((x) => x.textContent) } : null; });
+    let ab = await about();
+    const version = await page.evaluate(() => window.gnApp.version);
+    const lv = W.levels.filter((x) => x.units > 0);
+    const rest = W.levels.filter((x) => !x.units).map((x) => x.lv);
+    check(ab && ab.text.startsWith("Acerca de Epu'ã") && ab.gn.join() === "Epu'ã" && ab.text.includes(version) && ab.top >= 50, '«Acerca de» opens a sheet that names the build as the app has it', ab);
+    check(ab && lv.every((x) => ab.text.includes(x.lv + ' · ' + x.name + ': ' + x.units + ' de ' + x.of + (x.of === 1 ? ' unidad' : ' unidades'))) && (!rest.length || ab.text.includes(rest.length === 1 ? rest[0] + ' está en preparación.' : 'En preparación: ' + rest.join(', ') + '.')), `it says what is written, counted from the course (${lv.map((x) => x.lv + ' ' + x.units + '/' + x.of).join(', ')})`, ab && ab.text.slice(0, 300));
+    check(ab && ab.text.includes('todavía esperan la de un docente nativo') && ab.text.includes('«¿Algo raro? Avisar»'), 'it says that the lessons still wait for a native teacher\'s review, and how to say that something looks wrong', ab && ab.text.slice(0, 500));
+    await shot(page, 'Y12-acerca');
+    if (W.sound) {
+      check(ab.text.includes('Los audios los dice un programa, no una persona.'), 'it names the voice in one sentence', ab.text.slice(-300));
+      await tap(page, { sel: '#gn-stage [role="dialog"] button:has-text("Voz sintética")' }, 500);
+      ab = await about();
+      check(ab && /^Voz sintética/.test(ab.text) && ab.text.includes('Qué hace mal'), 'and its button opens the sheet that explains the voice (it does not repeat it)', ab && ab.text.slice(0, 120));
+      await tap(page, { sel: '#gn-stage [role="dialog"] button:has-text("Listo")' }, 400);
+      await tap(page, exact('Acerca de'), 500);
+    }
+    /* the licences, the same text the voice's sheet shows; one step back is «Acerca de» */
+    await tap(page, { aria: 'Ver el texto de las licencias' }, 900);
+    ab = await about();
+    check(ab && /^Licencias/.test(ab.text) && /SIL Open Font License|SIL OPEN FONT LICENSE/.test(ab.text) && ab.text.length > 2000, 'its «Licencias» shows the whole of the app\'s licenses.txt', ab && ab.text.slice(0, 160));
+    await page.locator('#gn-stage [role="dialog"]').evaluate((d) => d.previousElementSibling.click());
+    await page.waitForTimeout(350);
+    ab = await about();
+    check(ab && ab.text.startsWith("Acerca de Epu'ã"), 'a tap outside the licences steps back to «Acerca de»', ab && ab.text.slice(0, 60));
+    /* erasing asks first, and offers the code before anything else */
+    const before = await page.evaluate((k) => localStorage.getItem(k), KEY);
+    await tap(page, 'Borrar mi progreso', 500);
+    ab = await about();
+    check(ab && ab.text.startsWith('¿Borrar tu progreso?') && ab.text.includes('Antes, guardá tu progreso.') && ab.text.includes('Sí, borrar todo') && ab.text.includes('Cancelar') && (await page.evaluate((k) => localStorage.getItem(k), KEY)) === before, '«Borrar mi progreso» asks first and erases nothing yet', ab && ab.text.slice(0, 200));
+    await shot(page, 'Y13-borrar');
+    await tap(page, { sel: '#gn-stage [role="dialog"] button:has-text("Copiar mi progreso")' }, 500);
+    const code = (await page.evaluate(() => window.__copied))[0] || '';
+    check(/^EPUA1:/.test(code) && await has(page, 'Listo, ya está copiado.'), 'the page offers the progress code first, and copying it says so', code.slice(0, 40));
+    await tap(page, 'Cancelar', 400);
+    ab = await about();
+    check(ab && ab.text.startsWith("Acerca de Epu'ã") && (await page.evaluate((k) => localStorage.getItem(k), KEY)) === before, '«Cancelar» steps back with nothing changed', ab && ab.text.slice(0, 60));
+    await tap(page, 'Borrar mi progreso', 400);
+    await tap(page, 'Sí, borrar todo', 1000);
+    await look(page, 'erased', { expect: 'Goal', shot: 'Y14-borrado' });
+    s = await saved(page);
+    t = await text(page);
+    check((await screenOf(page)) === 'Goal' && t.includes('¿Para qué querés aprender guaraní?') && s && s.started === false && !s.plan && Object.keys(s.done).length === 0 && s.mistakes.length === 0 && s.typed.length === 0 && s.used.log.length === 0 && s.profile === null, 'erased, the app starts again on the goal screen\'s first step, and what is saved holds nothing', { on: await screenOf(page), saved: s });
+    check(/Progreso borrado/.test(await noticeOf(page)) && /Deshacer/.test(await noticeOf(page)) && (await noticeOver(page)).join() === '' && !(await has(page, 'Pegá tu progreso')), 'the goal screen says the progress was erased and offers to take that back; the notice covers no control', { notice: await noticeOf(page), over: await noticeOver(page) });
+    await reload(page);
+    check((await screenOf(page)) === 'Goal' && /Progreso borrado/.test(await noticeOf(page)) && /Deshacer/.test(await noticeOf(page)), 'opened again on the fresh start, the app still offers to take the erasing back (part R looks at that way back)', { on: await screenOf(page), notice: await noticeOf(page) });
+    await tap(page, { aria: 'Cerrar el aviso' }, 400);
+    check((await screenOf(page)) === 'Goal' && !(await noticeOf(page)) && await has(page, 'Pegá tu progreso'), 'the notice closed, the app is a first visit\'s: the goal screen, no notice, and the way to paste a progress code', { on: await screenOf(page), notice: await noticeOf(page) });
+    /* the code that was offered brings everything back */
+    await tap(page, 'Pegá tu progreso', 500);
+    await page.locator('#gn-stage textarea').first().fill(code);
+    await tap(page, 'Usar este progreso', 900);
+    s = await saved(page);
+    check((await screenOf(page)) === 'Main' && Object.keys(s.done).length === days.length && s.typed.join() === 'maitei' && s.used.log.length === 1 && s.profile && s.profile.where.join() === 'casa', 'the code copied before erasing brings the progress back, the log and the goal\'s answers with it', { on: await screenOf(page), done: Object.keys(s.done), used: s.used });
+    await ctx.close();
+    /* «Deshacer», right after erasing: the save is stored again as it was */
+    ({ ctx, page } = await learner('erased and taken back', { plan, done, typed: ['maitei'], voice: false }));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('Acerca de'), 500);
+    await tap(page, 'Borrar mi progreso', 400);
+    /* what is stored at the moment of the erase, to the letter */
+    const was = await page.evaluate((k) => localStorage.getItem(k), KEY);
+    await tap(page, 'Sí, borrar todo', 1000);
+    const gone = await saved(page);
+    await tap(page, 'Deshacer', 1000);
+    s = await saved(page);
+    check(gone.voice === false && gone.started === false, 'the voice\'s switch is a setting, not progress: turned off before, it is still off on the fresh start', { voice: gone.voice, started: gone.started });
+    check(Object.keys(gone.done).length === 0 && (await screenOf(page)) === 'Main' && (await page.evaluate((k) => localStorage.getItem(k), KEY)) === was && Object.keys(s.done).length === days.length && s.typed.join() === 'maitei' && !(await noticeOf(page)), '«Deshacer» stores the erased progress again, to the letter, and opens the app on it', { on: await screenOf(page), same: (await page.evaluate((k) => localStorage.getItem(k), KEY)) === was, days: Object.keys(s.done).length, notice: await noticeOf(page) });
+    /* a second tab of the app takes the fresh start, and does not write its own progress back over it */
+    const other = await newPage(ctx, 'erased, the other tab');
+    await other.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { get: () => true }); });
+    await go(other, '');
+    check((await screenOf(other)) === 'Main', 'a second tab of the app opens on the same progress', await screenOf(other));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('Acerca de'), 500);
+    await tap(page, 'Borrar mi progreso', 400);
+    await tap(page, 'Sí, borrar todo', 1000);
+    await other.waitForTimeout(900);
+    check((await screenOf(other)) === 'Goal' && await has(other, '¿Para qué querés aprender guaraní?'), 'another tab of the app takes the fresh start by itself: it shows the goal screen too', { on: await screenOf(other), head: (await text(other)).slice(0, 80) });
+    await tap(other, 'Siguiente', 500);
+    s = await saved(other);
+    check(s && s.started === false && Object.keys(s.done).length === 0 && !s.plan, 'and what it does there does not write the erased progress back', { started: s && s.started, done: s && Object.keys(s.done) });
+    await ctx.close();
+  }
+
+  part = 'Y7 the unit complete, and the first thread woven';
+  {
+    /* the week test's result, with the unit whole: the ñandutí, the petal, what the unit's days were */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'the unit complete');
+    const U = await (async () => { await go(page, '?gntest&screen=Main' + q({ plan })); return page.evaluate(() => { const C = window.gnCourse; const u = C.units()[0]; const ss = C.sessions().filter((x) => x.unit === u.n); return { n: u.n, of: C.units().length, days: ss.filter((x) => x.kind !== 'test').map((x) => x.id), test: ss.filter((x) => x.kind === 'test')[0].id, titles: ss.filter((x) => x.kind === 'study').map((x) => C.plain(x.title)) }; }); })();
+    const done = {};
+    U.days.forEach((id) => { done[id] = FULL; });
+    /* the result with the most on it: a weak area (its chip) and mistakes sent to the notebook */
+    const weakest = Object.assign(result(U.test), { score: 15, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 6, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 1, of: 3 } } });
+    const under = () => page.evaluate(() => { const host = document.querySelector('#gn-stage .sc-host[data-sc-name="WeekTest"]'); const box = host && [...host.querySelectorAll('div')].filter((d) => /auto|scroll/.test(getComputedStyle(d).overflowY))[0]; return box ? box.scrollHeight - box.clientHeight : null; });
+    await go(page, '?gntest&screen=WeekTest&level=A1&cur=' + U.test + q({ plan, done, tests: { [U.test]: weakest } }));
+    t = await text(page);
+    const ros = await page.evaluate(() => [...document.querySelectorAll('#gn-stage svg[viewBox="-24 -24 48 48"]')].map((el) => ({ w: Math.round(el.getBoundingClientRect().width), label: el.getAttribute('aria-label') })));
+    check(t.includes('UNIDAD ' + U.n + ' DE ' + U.of + ' · COMPLETA') && t.includes('¡Tejiste el pétalo 1 de ' + U.of + '!') && ros.length === 1 && ros[0].w >= 70 && ros[0].label === 'Ñandutí del nivel A1: 1 de ' + U.of + ' unidades', `the result that holds the unit's seventh stamp shows the level's ñandutí and the petal woven (1 of ${U.of})`, { t: t.slice(0, 300), ros });
+    check(t.includes('Punto débil') && t.includes('fueron a tu cuaderno') && (await under()) === 0, 'with the unit\'s card, a weak area and the line about the notebook, the result still fits: nothing of it lies under a fold', { under: await under(), t: t.slice(0, 200) });
+    await tap(page, 'Ver lo que ya sabés', 500);
+    const big = await page.evaluate(() => { const d = document.querySelector('#gn-stage [role="dialog"]'); const svg = d && d.querySelector('svg[viewBox="-24 -24 48 48"]'); return d ? { text: d.innerText.replace(/\s+/g, ' ').trim(), w: svg ? Math.round(svg.getBoundingClientRect().width) : 0, top: Math.round(d.getBoundingClientRect().top) } : null; });
+    check(big && big.w >= 120 && big.top >= 50 && big.text.includes('YA SABÉS') && U.titles.length > 0 && U.titles.every((x) => big.text.includes(x)), `«Ver lo que ya sabés» opens a sheet: the ñandutí large, and the unit's ${U.titles.length} study days as what the learner now knows`, big);
+    await look(page, 'the unit complete', { expect: 'WeekTest', how: 'hook', shot: 'Y15-unit-complete' });
+    await tap(page, { sel: '#gn-stage [role="dialog"] button:has-text("Listo")' }, 400);
+    check(!(await page.locator('#gn-stage [role="dialog"]').count()) && await has(page, 'Ver lo que ya sabés'), '«Listo» closes the sheet onto the result', (await text(page)).slice(0, 120));
+    /* a test taken early: the unit is not whole, and nothing says it is */
+    await go(page, '?gntest&screen=WeekTest&level=A1&cur=' + U.test + q({ plan, done: { [U.days[0]]: FULL }, tests: { [U.test]: result(U.test) } }));
+    t = await text(page);
+    check(!t.includes('COMPLETA') && !t.includes('Tejiste') && !t.includes('Ver lo que ya sabés') && t.includes('Semana ' + U.n + ': 2 de ' + (U.days.length + 1) + ' sellos.'), 'a test taken early says how far the week is, and weaves no petal', t.slice(0, 300));
+    await ctx.close();
+    /* the goal's ritual: the first thread woven on a sheet, the ñandutí large */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'the first thread');
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { get: () => true }); });
+    await go(page, '');
+    check(await has(page, 'Con el «dónde» de abajo armamos tu misión de cada día'), 'step 1 says what its answers do today: the places choose the day\'s mission (no example depends on them)', (await text(page)).slice(0, 200));
+    await tap(page, 'Siguiente', 400);
+    await tap(page, exact('Empezar en A1'), 400);
+    await tap(page, 'Tejé el primer hilo', 1300);
+    const rit = await page.evaluate(() => { const d = document.querySelector('#gn-stage [role="dialog"]'); const svg = d && d.querySelector('svg[viewBox="-24 -24 48 48"]'); const ring = svg && [...svg.querySelectorAll('g path')].map((p) => p.getAttribute('d')).join(' '); return d ? { text: d.innerText.replace(/\s+/g, ' ').trim(), w: svg ? Math.round(svg.getBoundingClientRect().width) : 0, ring: /A15\.4 15\.4/.test(ring || ''), start: [...d.querySelectorAll('a[href="Main.dc.html"]')].length, under: [...document.querySelectorAll('#gn-stage a[href="Main.dc.html"]')].length } : null; });
+    check(rit && rit.text.startsWith('Primer hilo tejido') && rit.w >= 120 && rit.ring && rit.text.includes(W.units + ' en total') && rit.start === 1 && rit.under === 1, `weaving the first thread opens a sheet with the level's ñandutí at ${rit && rit.w} px, its ring woven, and the one «Empezar»`, rit);
+    await shot(page, 'Y16-primer-hilo');
+    s = await saved(page);
+    check(s && s.started === true && s.plan && s.plan.start === iso(0), 'the goal is saved when the thread is woven, as before', s && s.plan);
+    await tap(page, 'Ajustar el plan', 500);
+    check(!(await page.locator('#gn-stage [role="dialog"]').count()) && (await page.locator('#gn-stage a[href="Main.dc.html"]:has-text("Empezar")').count()) === 1 && await has(page, 'Primer hilo tejido.'), '«Ajustar el plan» closes the sheet onto step 3, woven, with its «Empezar»', (await text(page)).slice(0, 160));
+    await tap(page, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Empezar")' }, 700);
+    check((await screenOf(page)) === 'Main', 'and «Empezar» leads to the week path', await screenOf(page));
+    await ctx.close();
+  }
+
+  if (W.sound) {
+    part = 'Y8 the round\'s speaker follows the clip\'s state';
+    const D = W.first;
+    const U1 = new RegExp('/' + (await (async () => { ctx = await phone(browser); page = await newPage(ctx, 'the round: its file'); await go(page, '?gntest&screen=Main' + q({ plan })); const f = await page.evaluate((id) => window.gnCourse.soundFileOf(window.gnCourse.sayings(id)[0].key), D); await ctx.close(); return f; })()).replace(/\./g, '\\.') + '$');
+    const open = async (mode, extra, label) => {
+      net.hold = mode === 'hold' ? U1 : null;
+      net.fail = mode === 'fail' ? U1 : null;
+      const c = await phone(browser);
+      const pg = await newPage(c, 'the round: ' + label);
+      if (mode === 'fail') pg.__expect = /503|Failed to load resource|gn-sound-/;
+      await pg.goto(BASE + '?gntest&screen=Today&level=A1&cur=' + D + q({ plan, done: { [D]: { g: 2 } } }) + (extra || ''), { waitUntil: 'domcontentloaded' });
+      await ready(pg);
+      await tap(pg, 'Antes, decilo vos', 600);
+      await tap(pg, 'Ver cómo se dice', 400);
+      return { ctx: c, page: pg };
+    };
+    const key = await (async () => { const o = await open('', '', 'its key'); const k = await o.page.evaluate((id) => window.gnCourse.sayings(id)[0].key, D); await o.ctx.close(); return k; })();
+    const SP = { aria: 'Escuchar la frase' };
+    const lives = (pg) => pg.evaluate(() => [...document.querySelectorAll('#gn-stage [aria-live], #gn-stage [role="status"]')].map((el) => (el.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean));
+    const tags = (pg) => pg.evaluate(() => [...document.querySelectorAll('#gn-stage span[data-gn-voice]')].filter((el) => el.getBoundingClientRect().width > 0).length);
+    /* on its way: the card says so where the tag goes, a tap waits and gives nothing; then it plays by itself */
+    ({ ctx, page } = await open('hold', '', 'its sound file held back'));
+    t = await text(page);
+    check((await page.evaluate((k) => window.gnCourse.soundState(k), key)) === 'coming' && /cargando el audio…/.test(t) && (await tags(page)) === 0 && !/no está grabado/.test(t), 'the round, the unit\'s sound still on its way: the card says «cargando el audio…» where the tag goes', t.slice(0, 300));
+    await tap(page, SP, 350);
+    check(!(await pressed(page, SP)) && (await lives(page)).includes('Cargando el audio…') && !/no está grabado/.test(await text(page)), 'a tap waits: nothing lights up, no stand-in runs, and its line says «Cargando el audio…»', await lives(page));
+    release();
+    await page.waitForFunction((k) => !!(window.__gnClips && window.__gnClips[k]), key, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    const at = await page.evaluate(async () => { const snd = window.gnSound; snd.on(); await new Promise((r) => setTimeout(r, 220)); return snd.at(); });
+    t = await text(page);
+    check(at > 0 && (await pressed(page, SP)) && (await tags(page)) === 1 && !/[Cc]argando el audio/.test(t), 'when the file arrives the phrase that waited plays by itself, and the tag stands where «cargando…» was', { at, t: t.slice(0, 260) });
+    release(); net.fail = null; await ctx.close();
+    /* refused: the stand-in, and the reason */
+    ({ ctx, page } = await open('fail', '', 'its sound file refused'));
+    await page.waitForFunction((k) => window.gnCourse.soundState(k) === 'failed', key, { timeout: 8000 }).catch(() => {});
+    await tap(page, SP, 350);
+    t = await text(page);
+    check((await pressed(page, SP)) && /No se pudo cargar el audio\./.test(t) && !/no está grabado/.test(t) && (await tags(page)) === 0, 'the file could not be fetched: the phrase lights up in silence and says the audio could not be loaded', t.slice(0, 300));
+    release(); net.fail = null; await ctx.close();
+    /* the voice turned off */
+    ({ ctx, page } = await open('', '&voice=off', 'the voice off'));
+    await tap(page, SP, 350);
+    t = await text(page);
+    check(/Apagaste la voz sintética: la activás de nuevo en Progreso\./.test(t) && (await tags(page)) === 0, 'with the voice turned off the phrase says so, and where to turn it on again; no tag', t.slice(0, 300));
+    await ctx.close();
+    /* a phrase the voice must not say: «todavía no está grabado» (looked for among the written days' phrases) */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'the round: a silent phrase');
+    await go(page, '?gntest&screen=Main' + q({ plan }));
+    let silent = null;
+    for (const d of W.days) {
+      await go(page, '?gntest&screen=Today&level=A1&cur=' + d + q({ plan, done: { [d]: { g: 2 } } }));
+      const list = await page.evaluate((id) => window.gnCourse.sayings(id).map((x) => x.key), d);
+      await page.waitForFunction((ks) => ks.every((k) => window.gnCourse.soundState(k) !== 'coming'), list, { timeout: 15000 }).catch(() => {});
+      const states = await page.evaluate((ks) => ks.map((k) => window.gnCourse.soundState(k)), list);
+      if (states.indexOf('none') >= 0) { silent = { d, k: states.indexOf('none') }; break; }
+    }
+    if (!silent) console.log('  ..   no phrase of a written day\'s round is one without a clip: nothing to look at');
+    else {
+      await tap(page, 'Antes, decilo vos', 600);
+      for (let i = 0; i < silent.k; i++) { await tap(page, 'Ver cómo se dice', 300); await tap(page, exact('Me salió'), 350); }
+      await tap(page, 'Ver cómo se dice', 400);
+      await tap(page, SP, 350);
+      t = await text(page);
+      check(/Este audio todavía no está grabado\./.test(t) && (await tags(page)) === 0 && (await pressed(page, SP)), `a phrase without a clip (${silent.d}, phrase ${silent.k + 1}): the stand-in, «todavía no está grabado», and no tag`, t.slice(0, 300));
+    }
+    await ctx.close();
+  }
+  return {};
+}
+
+/* ---------- R: what an independent test of «saying it yourself, and the good moments» found ----------
+   Each check here stood on a fault the build of 22 November had, and fails on that build: the day's page cut off by
+   «Antes, decilo vos» once the round was left for later (now beside «Al examen», measured on every written day, with
+   and without a review row); «N escritas» counted from the day's list instead of from what its lesson had written;
+   the way back from a paste lost to Safari's weekly notice; a second tap on «Sí, borrar todo» landing on the notice
+   that had just come up there; the way back from an erase gone with the page, and a second tab left on a tab's screen
+   with no plan; the note that opens the drill at its round outliving its tap; an earlier unit's result numbering the
+   newest petal; a failed week test offered «Ver lo que ya sabés», and its card pushing the notebook's line under the
+   fold; the exam result's «Avisar» answered out of sight; the round said and the words written dropped from a save
+   that an older build wrote last; «Andika» named where the app ships EpuaText; «Ningún error fue al cuaderno» said
+   of a day whose mistake had been learnt since; two definitions of one keyframe in the style sheet; the focus lost
+   when a sheet turned to another page, and «Copiar» said twice to a screen reader; a question and its answer taken
+   for one phrase to say; the mission the content names for a day; and the sealed day's designed moment, which no
+   board showed. What exists is asked of the course on the page: days, units, words, phrases. */
+async function partR(browser) {
+  const iso = (n) => { const d = new Date(Date.now() + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const FULL = { g: 3, k: 1, r: 1 };
+  const q = (o) => Object.keys(o).map((k) => '&' + k + '=' + encodeURIComponent(typeof o[k] === 'string' ? o[k] : JSON.stringify(o[k]))).join('');
+  const plan = { start: iso(0), target: null, pace: 'fit', minutes: 30 };
+  /* a learner whose progress is saved on the phone (the app from the Home Screen; opts.safari: a tab of Safari);
+     opts.hand: what the phone does with a text handed to it ('copy': a clipboard that takes it; 'none': it refuses) */
+  const learner = async (label, state, opts) => {
+    opts = opts || {};
+    const ctx = await phone(browser);
+    const page = await newPage(ctx, label);
+    await page.addInitScript(([k, v, safari, hand]) => {
+      if (!safari) Object.defineProperty(navigator, 'standalone', { get: () => true });
+      if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+      window.__copied = [];
+      if (hand) Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => (hand === 'copy' ? (window.__copied.push(t), Promise.resolve()) : Promise.reject(new Error('no clipboard here'))) } });
+    }, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '', !!opts.safari, opts.hand || '']);
+    await go(page, '');
+    return { ctx, page };
+  };
+  const stored = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
+  const result = (id, areas) => { const a = areas || [5, 7, 3, 3]; return { id, score: a[0] + a[1] + a[2] + a[3], of: 20, used: 700, areas: { vocab: { right: a[0], of: 6 }, grammar: { right: a[1], of: 8 }, reading: { right: a[2], of: 3 }, listening: { right: a[3], of: 3 } }, at: Date.now() - DAY }; };
+  const pills = (page) => page.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="img"][aria-label^="Pasos:"]')][0]; return el ? el.getAttribute('aria-label') : ''; });
+  const toDay = (page) => tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+  /* how far the day's column runs past its box, and where its foot ends (the design's own pixels) */
+  const dayFit = (page) => page.evaluate(() => {
+    const host = document.querySelector('#gn-stage .sc-host[data-sc-name="Today"]');
+    const box = host && [...host.querySelectorAll('div')].filter((d) => /auto|scroll/.test(getComputedStyle(d).overflowY))[0];
+    const strip = host && [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^Terminá las tres lecciones/.test(d.textContent.trim()))[0];
+    return { over: box ? box.scrollHeight - box.clientHeight : -1, foot: strip ? Math.round(strip.parentElement.getBoundingClientRect().bottom) : -1 };
+  });
+  let ctx;
+  let page;
+  let s;
+  let t;
+  /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
+  const step = async (name, fn) => {
+    part = name;
+    try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
+    try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
+  };
+
+  part = 'R0 the course';
+  ctx = await phone(browser);
+  page = await newPage(ctx, 're-test: the course');
+  await go(page, '?gntest&screen=Main' + q({ plan }));
+  const W = await page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const all = C.sessions();
+    const ready = all.filter((x) => x.ready);
+    const days = ready.filter((x) => x.kind !== 'test').map((x) => { const d = C.day(x.id); return { id: x.id, unit: x.unit, day: x.day, kind: x.kind, d0: d.grammar.drill[0].id, spell: (d.words.spell || []).map((id) => d.words.words.filter((w) => w.id === id)[0].gn), mission: typeof d.mission === 'string' ? d.mission : '' }; });
+    const whole = C.units().map((u) => u.n).filter((n) => all.filter((x) => x.unit === n).every((x) => x.ready));
+    return {
+      of: C.units().length, days,
+      units: whole.map((n) => ({ n, days: all.filter((x) => x.unit === n && x.kind !== 'test').map((x) => x.id), test: all.filter((x) => x.unit === n && x.kind === 'test')[0].id })),
+      sound: (window.__gnSoundFiles || []).length > 0,
+    };
+  });
+  await ctx.close();
+  const D1 = W.days[0];
+  const study = W.days.filter((d) => d.kind === 'study');
+  check(W.days.length > 1 && study.length > 1 && W.units.length > 0, `the course has days to look at (${W.days.length} written days, ${W.units.length} whole units of ${W.of})`, { days: W.days.length, units: W.units.length });
+
+  await step('R1 the round left for later fits the day\'s page', async () => {
+    /* by taps: the drill's questions done and the round skipped; the day's page offers the round beside «Al examen» */
+    ({ ctx, page } = await learner('the round left for later', { plan, cur: D1.id, done: { [D1.id]: { g: 2 } } }));
+    await toDay(page);
+    const row = await page.evaluate(() => {
+      const box = (el) => { const r = el.getBoundingClientRect(); return { top: Math.round(r.top), left: Math.round(r.left), right: Math.round(r.right), h: Math.round(r.height), name: el.getAttribute('aria-label') || '', text: el.innerText.replace(/\s+/g, ' ').trim() }; };
+      const say = [...document.querySelectorAll('#gn-stage a[href="Drill.dc.html"]')].filter((a) => /Antes, decilo vos/.test(a.textContent))[0];
+      const exam = [...document.querySelectorAll('#gn-stage a[href="Exam.dc.html"]')].filter((a) => /Al examen/.test(a.textContent))[0];
+      return { say: say ? box(say) : null, exam: exam ? box(exam) : null };
+    });
+    const nSay = await page.evaluate((id) => window.gnCourse.sayings(id).length, D1.id);
+    const line = (nSay === 1 ? 'una frase' : nSay + ' frases') + ' en voz alta';
+    check(row.say && row.exam && Math.abs(row.say.top - row.exam.top) <= 1 && row.say.right < row.exam.left && row.say.h >= 44 && row.exam.h >= 44 && row.say.text === 'Antes, decilo vos ' + line && row.say.name === 'Antes, decilo vos: ' + line, 'with the round left for later, the day\'s page offers it in the row of «Al examen», to its left, each 44 px tall or more, and names it whole for a screen reader', row);
+    t = await dayFit(page);
+    check(t.over === 0 && t.foot > 0 && t.foot <= 844 - 34, 'and the page still fits: its column does not run past its box, and «Terminá las tres lecciones…» ends above the phone\'s own bar', t);
+    await shot(page, 'R01-today-say-later');
+    await tap(page, 'Antes, decilo vos', 600);
+    check((await screenOf(page)) === 'Drill' && await has(page, 'Decilo en guaraní, en voz alta'), 'the offer still opens the drill at its round', (await text(page)).slice(0, 160));
+    await ctx.close();
+    /* every written day, the round left for later, with and without a review that waits */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'the round left for later, every day');
+    const cut = [];
+    let seen = 0;
+    for (const d of W.days) {
+      for (const review of [false, true]) {
+        const m = review ? [{ src: (d.id === D1.id ? W.days[1] : D1).d0, wrong: 'x', at: Date.now() - DAY, step: 0, due: iso(0) }] : [];
+        await go(page, '?gntest&screen=Today&level=A1&cur=' + d.id + q({ plan, done: { [d.id]: { g: 2 } }, m }));
+        const f = await dayFit(page);
+        const offered = await has(page, 'Antes, decilo vos');
+        const has1 = await page.evaluate((id) => window.gnCourse.sayings(id).length > 0, d.id);
+        seen += 1;
+        if (f.over !== 0 || f.foot <= 0 || f.foot > 844 - 34 || offered !== has1 || (review && !(await has(page, 'También hoy')))) cut.push({ day: d.id, review, over: f.over, foot: f.foot, offered });
+      }
+    }
+    check(seen === W.days.length * 2 && cut.length === 0, `on all ${W.days.length} written days, the questions done and the round not, the day's page fits, with a review row and without (${seen} pages)`, cut.slice(0, 8));
+    await ctx.close();
+  });
+
+  await step('R2 the words written are the ones the lesson asked for', async () => {
+    /* a learner who typed one of the day's words before (in Escribir, or on an earlier day): the words lesson does not
+       ask for it again, and the sealed day counts what was written here, not the day's list */
+    const d = study.filter((x) => x.spell.length >= 2)[0];
+    if (!d) ok(false, 'a written study day with two words or more to write should exist for this part');
+    else {
+      const before = d.spell[0];
+      ({ ctx, page } = await learner('one word typed before', { plan, cur: d.id, done: { [d.id]: { g: 3, ks: 1, r: 1 } }, typed: [before] }));
+      await toDay(page);
+      await tap(page, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+      const todo = (await spellList(page, d.id)).filter((w) => w.gn !== before);
+      for (let n = 0; n < todo.length; n++) {
+        await spellOne(page, todo[n]);
+        await tap(page, n < todo.length - 1 ? 'Siguiente:' : 'Siguiente: la pregunta', 600);
+      }
+      s = await saved(page);
+      check(s.done[d.id].kw === 1 && s.done[d.id].kn === todo.length && todo.length === d.spell.length - 1 && s.doneMore && s.doneMore[d.id] && s.doneMore[d.id].kn === todo.length, `the words lesson asks for the ${todo.length} words not typed before (of the day's ${d.spell.length}) and saves how many it had written (kn ${todo.length})`, { done: s.done[d.id], doneMore: s.doneMore });
+      const kc = await page.evaluate((id) => { const C = window.gnCourse; const it = C.day(id).words.check; return { answer: it.answer, options: it.options.map((o) => C.plain(o)) }; }, d.id);
+      await tap(page, exact(kc.answer + ' ' + kc.options[kc.answer - 1]), 500);
+      await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Siguiente")' }, 800);
+      t = await text(page);
+      const wrote = (n) => n + (n === 1 ? ' escrita' : ' escritas');
+      check(t.includes('¡Día ' + d.day + ' completo!') && t.includes(wrote(todo.length)) && !t.includes(wrote(d.spell.length)), `the sealed day says «${wrote(todo.length)}»: what was written today, not the ${d.spell.length} of the day's list`, t.slice(-420));
+      await shot(page, 'R02-today-written');
+      await ctx.close();
+      /* a day done before the count was kept has none: the sentence leaves the written words out; a count larger than
+         the day's list is cut to it */
+      ctx = await phone(browser);
+      page = await newPage(ctx, 'a day done before the count');
+      await go(page, '?gntest&screen=Today&level=A1&cur=' + d.id + q({ plan, done: { [d.id]: FULL }, sealed: { id: d.id, on: iso(0) } }));
+      t = await text(page);
+      check(t.includes('Hoy: ') && !/\d+ escritas?/.test(t), 'a day sealed without that count (an older save) says what it came to without the written words', t.slice(-420));
+      await go(page, '?gntest&screen=Today&level=A1&cur=' + d.id + q({ plan, done: { [d.id]: Object.assign({ kn: 99 }, FULL) }, sealed: { id: d.id, on: iso(0) } }));
+      t = await text(page);
+      check(t.includes(wrote(d.spell.length)) && !t.includes('99'), 'a count that does not fit the day is cut to the day\'s own list when the save is read', t.slice(-420));
+      await ctx.close();
+    }
+  });
+
+  await step('R3 a paste and Safari\'s week notice, both due', async () => {
+    const week = {};
+    W.days.slice(0, 3).forEach((d) => { week[d.id] = FULL; });
+    const big = JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, done: week, typed: ['maitei'] });
+    const small = 'EPUA1:' + Buffer.from(JSON.stringify({ v: 1, started: true, level: 'A1', plan, done: { [D1.id]: FULL } })).toString('base64');
+    ({ ctx, page } = await learner('paste, the week notice due', null, { safari: true }));
+    /* a tab of Safari kept open: it chose the browser, and was last told of Safari's week eight days ago */
+    await page.evaluate(([k, v]) => { localStorage.setItem(k, v); sessionStorage.setItem(k + '.browser', '1'); sessionStorage.setItem(k + '.told', String(Date.now() - 8 * 864e5)); }, [KEY, big]);
+    await reload(page);
+    check((await screenOf(page)) === 'Main' && /Safari puede borrar tu progreso/.test(await noticeOf(page)), 'the week path says what Safari does with a page left for a week (the notice is due)', await noticeOf(page));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 500);
+    await tap(page, 'Pegar un progreso', 500);
+    await page.locator('#gn-stage textarea').first().fill(small);
+    const was = await stored(page);
+    await tap(page, 'Usar este progreso', 900);
+    s = await saved(page);
+    t = await noticeOf(page);
+    check((await screenOf(page)) === 'Main' && Object.keys(s.done).length === 1 && /Progreso reemplazado/.test(t) && /Deshacer/.test(t) && !/Safari/.test(t), 'a code pasted while Safari\'s notice is due: the week path offers the way back from the paste (it is not replaced by the week\'s notice)', t);
+    await shot(page, 'R03-pasted-week-due');
+    await tap(page, 'Deshacer', 900);
+    s = await saved(page);
+    check((await stored(page)) === was && Object.keys(s.done).length === 3 && /Safari puede borrar tu progreso/.test(await noticeOf(page)), '«Deshacer» stores the old progress again to the letter, and Safari\'s notice, still due, is said after it', { same: (await stored(page)) === was, notice: await noticeOf(page) });
+    await ctx.close();
+  });
+
+  /* the progress erased (findings on the sheet's focus, a second tap, the app opened again, a second tab) */
+  const twoDays = {};
+  W.days.slice(0, 2).forEach((d) => { twoDays[d.id] = FULL; });
+  const held = { plan, done: twoDays, typed: ['maitei'] };
+  const toErase = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600); await tap(pg, exact('Acerca de'), 500); await tap(pg, 'Borrar mi progreso', 500); };
+  const kept = (pg) => pg.evaluate((k) => localStorage.getItem(k + '.erased') !== null, KEY);
+
+  await step('R4 a sheet that turns to another page keeps the focus', async () => {
+    ({ ctx, page } = await learner('acerca de: the focus', held));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('Acerca de'), 500);
+    const f0 = await focusOf(page);
+    await tap(page, { aria: 'Ver el texto de las licencias' }, 800);
+    const f1 = [await focusOf(page), (await sheetOf(page)).focusIn];
+    await tap(page, { sel: '#gn-stage [role="dialog"] button:has-text("Volver")' }, 500);
+    const f2 = [await focusOf(page), (await sheetOf(page)).focusIn];
+    await tap(page, 'Borrar mi progreso', 500);
+    const f3 = [await focusOf(page), (await sheetOf(page)).focusIn];
+    check(/^h2:Acerca de/.test(f0) && /^h2:Licencias/.test(f1[0]) && f1[1] && /^h2:Acerca de/.test(f2[0]) && f2[1] && /^h2:¿Borrar tu progreso\?/.test(f3[0]) && f3[1], 'a sheet that turns to another page gives that page\'s heading the focus (it used to be left on the page behind the sheet): the licences, back, and the question before erasing', { f0, f1, f2, f3 });
+    await ctx.close();
+  });
+
+  await step('R4b a second tap where «Sí, borrar todo» was', async () => {
+    /* two taps a quarter of a second apart on the button: at its right end (where the notice's cross comes up a
+       moment later) and further left (where its «Deshacer» does) */
+    for (const [at, where] of [[0.97, 'its right end, under the notice\'s cross'], [0.72, 'the place where «Deshacer» comes up']]) {
+      ({ ctx, page } = await learner('erased: a second tap at ' + at, held));
+      await toErase(page);
+      const was = await stored(page);
+      const b = await control(page, 'Sí, borrar todo').boundingBox();
+      await page.touchscreen.tap(b.x + b.width * at, b.y + b.height / 2);
+      await page.waitForTimeout(250);
+      await page.touchscreen.tap(b.x + b.width * at, b.y + b.height / 2);
+      await page.waitForTimeout(900);
+      s = await saved(page);
+      t = await noticeOf(page);
+      check((await screenOf(page)) === 'Goal' && /Progreso borrado/.test(t) && /Deshacer/.test(t) && s.started === false && Object.keys(s.done).length === 0, `a second tap where «Sí, borrar todo» was (${where}) neither closes the offer nor takes the erasing back`, { on: await screenOf(page), notice: t, started: s.started, days: Object.keys(s.done).length });
+      if (at === 0.97 && /Deshacer/.test(t)) {
+        /* once the notice has been up a moment it answers */
+        await tap(page, 'Deshacer', 900);
+        check((await stored(page)) === was && (await screenOf(page)) === 'Main', 'a moment later «Deshacer» answers: the progress is stored again to the letter', { on: await screenOf(page), same: (await stored(page)) === was });
+      }
+      await ctx.close();
+    }
+  });
+
+  await step('R4c the progress erased, and the app opened again', async () => {
+    ({ ctx, page } = await learner('erased, and opened again', held));
+    await toErase(page);
+    const was = await stored(page);
+    await tap(page, 'Sí, borrar todo', 1000);
+    check(await kept(page), 'what was erased is kept beside the save while the offer stands', await storageKeys(page));
+    await reload(page);
+    t = await noticeOf(page);
+    check((await screenOf(page)) === 'Goal' && /Progreso borrado/.test(t) && /Deshacer/.test(t) && (await noticeOver(page)).join() === '', 'opened again on the fresh start, the app still offers to take the erasing back (the offer used to be gone with the page)', { on: await screenOf(page), notice: t, over: await noticeOver(page) });
+    await shot(page, 'R04-erased-reopened');
+    if (/Deshacer/.test(t)) await tap(page, 'Deshacer', 900);
+    s = await saved(page);
+    check((await stored(page)) === was && (await screenOf(page)) === 'Main' && Object.keys(s.done).length === 2 && !(await kept(page)) && !(await noticeOf(page)), 'and «Deshacer» stores the erased progress again, to the letter; nothing of it is kept beside the save after that', { on: await screenOf(page), same: (await stored(page)) === was, kept: await kept(page) });
+    await ctx.close();
+    /* the notice closed: the erasing stands, also when the app is opened again */
+    ({ ctx, page } = await learner('erased, the notice closed', held));
+    await toErase(page);
+    await tap(page, 'Sí, borrar todo', 1700);
+    await tap(page, { aria: 'Cerrar el aviso' }, 500);
+    check(!(await noticeOf(page)) && !(await kept(page)), 'the notice closed, the erasing stands: nothing is kept', { notice: await noticeOf(page), keys: await storageKeys(page) });
+    await reload(page);
+    check((await screenOf(page)) === 'Goal' && !(await noticeOf(page)) && await has(page, 'Pegá tu progreso'), 'and opened again the app is a first visit\'s: the goal screen, no notice, the way to paste a code', { on: await screenOf(page), notice: await noticeOf(page) });
+    await ctx.close();
+    /* something saved on the new start: the offer ends, and with it what was kept */
+    ({ ctx, page } = await learner('erased, then a new start', held));
+    await toErase(page);
+    await tap(page, 'Sí, borrar todo', 1000);
+    await reload(page);
+    check(/Progreso borrado/.test(await noticeOf(page)) && await kept(page), 'erased and opened again: the offer stands', { notice: await noticeOf(page), keys: await storageKeys(page) });
+    await tap(page, exact('casa'), 400);
+    await tap(page, 'Siguiente', 500);
+    s = await saved(page);
+    check(!(await noticeOf(page)) && !(await kept(page)) && s.profile && s.profile.where.join() === 'casa', 'the first thing saved on the new start ends the offer («Deshacer» would throw it away), and nothing of the old progress is kept', { notice: await noticeOf(page), keys: await storageKeys(page), profile: s.profile });
+    await reload(page);
+    check(!(await noticeOf(page)), 'nor is it offered when the app is opened again', await noticeOf(page));
+    await ctx.close();
+  });
+
+  await step('R4d the progress erased, a second tab on a tab\'s screen', async () => {
+    /* a second tab of the app on a tab's screen takes the fresh start as the week path does: the goal screen */
+    for (const tab of ['Progreso', 'Cuaderno', 'Examen']) {
+      ({ ctx, page } = await learner('erased, a tab on ' + tab, held));
+      const two = await newPage(ctx, 'erased, the other tab on ' + tab);
+      await two.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { get: () => true }); });
+      await go(two, '');
+      await tap(two, { sel: `#gn-stage nav a:has-text("${tab}")` }, 600);
+      await toErase(page);
+      await tap(page, 'Sí, borrar todo', 1000);
+      await two.waitForTimeout(900);
+      const on = await screenOf(two);
+      const head = (await text(two)).slice(0, 60);
+      if (on === 'Goal') { await tap(two, exact('casa'), 300); await tap(two, 'Siguiente', 500); }
+      else await tap(two, { sel: '#gn-stage nav a:has-text("Camino")' }, 600);
+      s = await saved(two);
+      check(on === 'Goal' && /¿Para qué querés aprender guaraní\?/.test(head) && s.started === false && !s.plan && Object.keys(s.done).length === 0, `another tab of the app, on ${tab} when the progress is erased, takes the fresh start on the goal screen and writes no plan of its own over it`, { on, head, started: s.started, plan: s.plan });
+      await ctx.close();
+    }
+  });
+
+  await step('R5 the note that opens the drill at its round', async () => {
+    if (study.length < 2) { ok(false, 'two written study days should exist for this part'); return; }
+    /* day 1 with its round left for later; the later screens cannot be fetched when «Antes, decilo vos» is tapped, and
+       the learner turns back. Day 1 is then finished the ordinary way and day 2 begun: its drill opens at its questions */
+    const A = study[0];
+    const B = study[1];
+    ctx = await phone(browser);
+    /* this page's failed request is the test's own doing: it is not written down with the others */
+    page = await ctx.newPage();
+    let fail = true;
+    await page.route('**/assets/screens-more.js', (route) => (fail ? route.abort() : route.continue().catch(() => {})));
+    await page.addInitScript(([k, v]) => { Object.defineProperty(navigator, 'standalone', { get: () => true }); if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); } }, [KEY, JSON.stringify({ v: 1, started: true, level: 'A1', plan, cur: A.id, done: { [A.id]: { g: 2, k: 1, r: 1 } } })]);
+    await go(page, '');
+    await toDay(page);
+    await tap(page, 'Antes, decilo vos', 700);
+    check(/No llegó esta parte de la app/.test(await noticeOf(page)), 'the round asked for while the later screens cannot be fetched: the app says so', await noticeOf(page));
+    await tap(page, exact('Tapykue · Volver'), 500);
+    fail = false;
+    await toDay(page);
+    await tap(page, exact('Al examen'), 500);
+    if (/No llegó esta parte/.test(await noticeOf(page))) await tap(page, 'Intentá de nuevo', 300);
+    await page.waitForFunction(() => { const el = document.querySelector('#gn-stage .sc-host .sc-host'); return !!el && el.getAttribute('data-sc-name') === 'Exam'; }, null, { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    const exam = await itemsOf(page, await page.evaluate((id) => window.gnCourse.day(id).grammar.exam, A.id));
+    for (let i = 0; i < exam.length; i++) { await answerOne(page, exam[i], true); await tap(page, i < exam.length - 1 ? 'Siguiente' : exact('Terminar'), 450); }
+    await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Siguiente")' }, 700);
+    await tap(page, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Volver")' }, 600);
+    await toDay(page);
+    await tap(page, 'Empezar con la regla', 700);
+    await tap(page, 'Siguiente', 500);
+    await tap(page, exact('Comparar'), 600);
+    await tap(page, 'A la práctica', 700);
+    t = await text(page);
+    s = await saved(page);
+    check((await screenOf(page)) === 'Drill' && /Respondé/.test(t) && !/Decilo en guaraní|Decir · Frase/.test(t) && (s.done[B.id] || {}).g === 1, `a note for day ${A.day}'s round that never reached its drill does not send day ${B.day}'s drill past its questions`, { on: await screenOf(page), t: t.slice(0, 160), done: s.done[B.id] });
+    await ctx.close();
+  });
+
+  await step('R6 the unit\'s own petal, and a week test that went badly', async () => {
+    if (!W.units.length) { ok(false, 'a whole written unit should exist for this part'); return; }
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'the unit complete, again');
+    const done = {};
+    const tests = {};
+    W.units.forEach((u) => { u.days.forEach((id) => { done[id] = FULL; }); tests[u.test] = result(u.test); });
+    const card = () => page.evaluate(() => {
+      const host = document.querySelector('#gn-stage .sc-host[data-sc-name="WeekTest"]');
+      const box = host && [...host.querySelectorAll('div')].filter((d) => /auto|scroll/.test(getComputedStyle(d).overflowY))[0];
+      const svg = host && host.querySelector('svg[viewBox="-24 -24 48 48"]');
+      const coming = svg ? [...svg.querySelectorAll('path')].filter((p) => /gn-fade/.test(p.getAttribute('style') || ''))[0] : null;
+      return { text: host ? host.innerText.replace(/\s+/g, ' ') : '', over: box ? box.scrollHeight - box.clientHeight : -1, w: svg ? Math.round(svg.getBoundingClientRect().width) : 0, label: svg ? svg.getAttribute('aria-label') : '', coming: coming ? coming.getAttribute('d') : '' };
+    });
+    const petal = (k) => page.evaluate(([n, k]) => { const C = window.gnCourse; const on = (j) => (j > 0 ? C.rosette(n, j, { hub: true }).on : ''); return on(k).slice(on(k - 1).length); }, [W.of, k]);
+    const all = W.units.length;
+    if (all < 2) console.log('  ..   one whole unit only: an earlier unit\'s result cannot be opened after a later one');
+    else {
+      /* the first unit's result opened again with every written unit whole: its own petal, not the newest */
+      const u = W.units[0];
+      await go(page, '?gntest&screen=WeekTest&level=A1&cur=' + u.test + q({ plan, done, tests }));
+      t = await card();
+      const said = '¡Tejiste el pétalo 1 de ' + W.of + '!';
+      check(t.text.includes('UNIDAD ' + u.n + ' DE ' + W.of + ' · COMPLETA') && t.text.includes(said) && t.label === 'Ñandutí del nivel A1: ' + all + ' de ' + W.of + ' unidades' && t.coming === await petal(1), `unit ${u.n}'s result, opened with ${all} units whole, weaves its own petal («${said}»): the ñandutí shows the ${all}, and the first is the one that comes in`, { text: t.text.slice(0, 220), label: t.label, coming: t.coming.slice(0, 40) });
+      await shot(page, 'R06-unit1-later');
+      const z = W.units[all - 1];
+      await go(page, '?gntest&screen=WeekTest&level=A1&cur=' + z.test + q({ plan, done, tests }));
+      t = await card();
+      check(t.text.includes(all >= W.of ? '¡Tejiste el último pétalo!' : '¡Tejiste el pétalo ' + all + ' de ' + W.of + '!') && t.coming === await petal(all), `and the newest whole unit (${z.n}) weaves petal ${all}`, t.text.slice(0, 220));
+    }
+    /* a week test that went badly, the unit whole: under the 60 % line the sheet does not say «ya sabés» … */
+    const u = W.units[0];
+    const only = {};
+    u.days.forEach((id) => { only[id] = FULL; });
+    const at = (areas, open) => { const dn = Object.assign({}, only); if (open) delete dn[u.days[0]]; return '?gntest&screen=WeekTest&level=A1&cur=' + u.test + q({ plan, done: dn, tests: { [u.test]: result(u.test, areas) } }); };
+    await go(page, at([3, 4, 2, 1]));
+    t = await card();
+    check(t.text.includes('Seguí practicando') && t.text.includes('Ver lo que viste') && !t.text.includes('Ver lo que ya sabés') && t.over === 0, 'under the 60 % line («Seguí practicando») the unit\'s card offers «Ver lo que viste», not «Ver lo que ya sabés»', t.text.slice(0, 260));
+    await tap(page, 'Ver lo que', 500);
+    const sheetText = await page.evaluate(() => { const d = document.querySelector('#gn-stage [role="dialog"]'); return d ? d.innerText.replace(/\s+/g, ' ') : ''; });
+    check(sheetText.includes('EN ESTA UNIDAD VISTE') && !sheetText.includes('YA SABÉS'), 'and its sheet heads the unit\'s days «EN ESTA UNIDAD VISTE»', sheetText.slice(0, 200));
+    await shot(page, 'R06-week-test-low');
+    /* … and with two weak areas or more the unit is told in the strip's own size: the result runs no further past
+       its box than the same result does with the plain strip of a week still open */
+    const worse = [];
+    for (const areas of [[6, 8, 1, 1], [2, 8, 1, 1], [2, 2, 1, 1]]) {
+      await go(page, at(areas, true));
+      const open = await card();
+      await go(page, at(areas, false));
+      const whole = await card();
+      const weak = areas.filter((n, i) => n / [6, 8, 3, 3][i] < 0.5).length;
+      if (!(whole.over <= open.over && whole.w > 0 && whole.w <= 40 && whole.text.includes('¡Unidad ' + u.n + ' completa! Tejiste el pétalo 1 de ' + W.of + '.') && !/Ver lo que/.test(whole.text) && whole.text.includes('fueron a tu cuaderno'))) worse.push({ weak, whole: { over: whole.over, w: whole.w, text: whole.text.slice(0, 200) }, open: open.over });
+      if (weak === 4) await shot(page, 'R06-week-test-four-weak');
+    }
+    check(worse.length === 0, 'with two, three or four weak areas the unit complete is told in the strip\'s size (the ñandutí small, one line, no sheet): the line about the notebook lies no further under the fold than with the plain strip', worse);
+    await ctx.close();
+  });
+
+  await step('R7 the exam result\'s «Avisar», answered in view', async () => {
+    ctx = await phone(browser);
+    await ctx.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('no clipboard here')) } }); });
+    page = await newPage(ctx, 'avisar: the exam\'s last row');
+    await go(page, '?gntest&screen=Exam&level=A1&cur=' + D1.id + q({ plan, done: { [D1.id]: { g: 2 } } }));
+    const exam = await itemsOf(page, await page.evaluate((id) => window.gnCourse.day(id).grammar.exam, D1.id));
+    for (let i = 0; i < exam.length; i++) { await answerOne(page, exam[i], false); await tap(page, i < exam.length - 1 ? 'Siguiente' : exact('Terminar'), 400); }
+    await control(page, { aria: '¿Algo raro en la pregunta ' + exam.length + '? Avisar' }).scrollIntoViewIfNeeded();
+    await tap(page, { aria: '¿Algo raro en la pregunta ' + exam.length + '? Avisar' }, 1300);
+    const seenRow = await page.evaluate((n) => {
+      const b = [...document.querySelectorAll('#gn-stage button[aria-label]')].filter((x) => x.getAttribute('aria-label') === '¿Algo raro en la pregunta ' + n + '? Avisar')[0];
+      const said = b && b.parentElement.querySelector('[role="status"]');
+      const list = said && said.closest('div[style*="overflow-y"]');
+      if (!said || !list) return null;
+      const r = said.getBoundingClientRect();
+      const l = list.getBoundingClientRect();
+      return { text: said.textContent.replace(/\s+/g, ' ').trim().slice(0, 60), under: Math.round(r.bottom - l.bottom), above: Math.round(l.top - r.top) };
+    }, exam.length);
+    check(seenRow && /No se pudo copiar/.test(seenRow.text) && seenRow.under <= 0 && seenRow.above <= 0, 'on the exam\'s result, what «Avisar» answers on the last row (the line to copy by hand) is brought into view inside the list', seenRow);
+    await shot(page, 'R07-exam-avisar-last-row');
+    await ctx.close();
+  });
+
+  await step('R9 a save that an older build wrote last', async () => {
+    /* The build that was public before the «Decir» round keeps of a day's progress the steps it knows (g, ks, kw, k,
+       r) and carries what it does not know beside `done` as it is. This is its hand, played on the stored text: the
+       steps it drops are gone from `done`, everything else is left */
+    const older = (pg) => pg.evaluate((k) => { const st = JSON.parse(localStorage.getItem(k)); Object.keys(st.done).forEach((id) => { const p = {}; ['g', 'ks', 'kw', 'k', 'r'].forEach((x) => { if (st.done[id][x]) p[x] = st.done[id][x]; }); st.done[id] = p; }); localStorage.setItem(k, JSON.stringify(st)); return st; }, KEY);
+    const A = study[0];
+    const B = study[1] || study[0];
+    ({ ctx, page } = await learner('a save an older build wrote last', { plan, cur: B.id, done: { [A.id]: Object.assign({ say: 1 }, A.spell.length ? { kn: 1 } : {}, FULL), [B.id]: { g: 2, say: 1 } } }));
+    const knA = A.spell.length ? 1 : undefined;
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('familia'), 400);
+    s = await saved(page);
+    check(s.doneMore && s.doneMore[A.id] && s.doneMore[A.id].say === 1 && s.doneMore[A.id].kn === knA && s.doneMore[B.id] && s.doneMore[B.id].say === 1 && s.done[B.id].say === 1 && Object.keys(s.doneMore[B.id]).join() === 'say', 'the round said and the words written are saved twice: inside `done`, and beside it (doneMore), where an older build carries what it does not know', { done: s.done, doneMore: s.doneMore });
+    const left = await older(page);
+    await reload(page);
+    await toDay(page);
+    t = await pills(page);
+    check(!left.done[B.id].say && /Decir, hecho/.test(t) && !(await has(page, 'Antes, decilo vos')), 'read back from a save that an older build wrote last (the round gone from `done`), the day still shows «Decir, hecho» and does not offer the round again', { left: left.done[B.id], pills: t });
+    await tap(page, { aria: 'Volver al camino de la semana' }, 500);
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('trabajo'), 400);
+    s = await saved(page);
+    check(s.done[B.id].say === 1 && s.done[A.id].say === 1 && s.done[A.id].kn === knA && s.used.log.length === 2, 'and the next save puts both back inside `done`', { done: s.done, doneMore: s.doneMore });
+    await ctx.close();
+    /* what stands beside `done` is read as carefully as `done` itself: only steps of a day that is in `done`, only
+       the later steps, never more than a step can be */
+    ({ ctx, page } = await learner('doneMore that does not fit', { plan, cur: B.id, done: { [B.id]: { g: 2 } }, doneMore: { [B.id]: { say: 7, g: 3, k: 1, kn: 99, x: 1 }, [A.id]: { say: 1 }, zzz: { say: 1 }, [W.units.length ? W.units[0].test : 'a1u01t']: { say: 1 } } }));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('familia'), 400);
+    s = await saved(page);
+    const spellB = B.spell.length;
+    check(Object.keys(s.done).join() === B.id && s.done[B.id].g === 2 && s.done[B.id].say === 1 && !s.done[B.id].k && (s.done[B.id].kn || 0) === Math.min(40, spellB) && Object.keys(s.doneMore).join() === B.id, 'a doneMore that does not fit: only a day that is in `done` takes from it, only the later steps (not g or k), and none past what the step can be', { done: s.done, doneMore: s.doneMore });
+    await ctx.close();
+  });
+
+  await step('R10 small things said right', async () => {
+    /* «Acerca de» names the text typeface as the build ships it */
+    ({ ctx, page } = await learner('acerca de: the typefaces', { plan, done: { [D1.id]: FULL } }));
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('Acerca de'), 500);
+    const about = await page.evaluate(() => { const d = document.querySelector('#gn-stage [role="dialog"]'); const line = d ? (d.innerText.match(/Tipografías:[^\n]*/) || [''])[0] : ''; const el = d ? [...d.querySelectorAll('div')].filter((x) => x.children.length === 0 && /^Tipografías:/.test(x.textContent))[0] : null; return { line, faces: [...document.fonts].map((f) => f.family.replace(/["']/g, '')).filter((v, i, a) => a.indexOf(v) === i), top: d ? Math.round(d.getBoundingClientRect().top) : -1, lineBottom: el ? Math.round(el.getBoundingClientRect().bottom) : -1 }; });
+    check(/Nunito y EpuaText \(hecha a partir de Andika, de SIL\)/.test(about.line) && about.faces.includes('EpuaText') && !about.faces.includes('Andika') && about.top >= 50, '«Acerca de» names the text typeface by the name the app ships it under, EpuaText, and says it is made from Andika (the build has no face called Andika)', about);
+    await ctx.close();
+
+    /* a day sealed today whose one mistake has been learnt since: nothing says that no mistake went to the notebook */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'a cleared mistake');
+    const sealedAt = (m) => '?gntest&screen=Today&level=A1&cur=' + D1.id + q({ plan, done: { [D1.id]: FULL }, sealed: { id: D1.id, on: iso(0) }, m });
+    await go(page, sealedAt([{ src: D1.d0, wrong: 'x', at: Date.now() - 20 * DAY, step: 3, due: iso(-9), cleared: true, last: 'right' }]));
+    t = await text(page);
+    check(t.includes('HOY · DÍA COMPLETO') && !t.includes('Ningún error fue al cuaderno.') && !/errores? (vuelven?|de este día)/.test(t), 'a day sealed today whose mistake was learnt since does not say «Ningún error fue al cuaderno.»', t.slice(-360));
+    await go(page, sealedAt([]));
+    check(await has(page, 'Ningún error fue al cuaderno.'), 'a day with no mistake at all still says so', (await text(page)).slice(-360));
+    /* «Copiar»: said once, in a line of its own; the button keeps its name */
+    await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.resolve() } }); });
+    const lives = () => page.evaluate(() => ({ inButton: document.querySelectorAll('#gn-stage button [aria-live], #gn-stage button[aria-live], #gn-stage button [role="status"]').length, said: [...document.querySelectorAll('#gn-stage [aria-live], #gn-stage [role="status"]')].map((el) => (el.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean), name: (document.querySelector('#gn-stage button[aria-label="Copiar la frase"]') || { textContent: '' }).textContent.trim() }));
+    await tap(page, exact('Copiar'), 400);
+    const now = await lives();
+    await page.waitForTimeout(3000);
+    const later = await lives();
+    check(now.inButton === 0 && now.name === 'Copiada' && now.said.join('|') === 'Frase copiada.' && later.name === 'Copiar' && later.said.length === 0, '«Copiar» says «Frase copiada.» once, in a status line of its own: its label is no live region, and going back to «Copiar» says nothing', { now, later });
+    await ctx.close();
+
+    /* every keyframe the screens declare is declared one way (two boards used to disagree on gn-up, and the later won) */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'the style sheet');
+    await go(page, '?gntest&screen=Main' + q({ plan }));
+    const frames = await page.evaluate(async () => {
+      const css = await (await fetch('./assets/screens.css')).text();
+      const by = {};
+      const re = /@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g;
+      let m;
+      while ((m = re.exec(css))) (by[m[1]] = by[m[1]] || []).push(m[2].replace(/\s+/g, ''));
+      return Object.keys(by).map((k) => ({ name: k, ways: [...new Set(by[k])] }));
+    });
+    check(frames.length > 0 && frames.every((f) => f.ways.length === 1) && frames.filter((f) => f.name === 'gn-up').every((f) => /translateY\(28px\)/.test(f.ways[0])), `each of the ${frames.length} keyframes of the screens' style sheet is defined one way, and a sheet rises from 28 px as the brief says`, frames.filter((f) => f.ways.length > 1 || f.name === 'gn-up'));
+
+    /* the round asks for one speaker's own line: no question with its answer after it; and a day's mission is the
+       example its content names, when it names one */
+    const odd = await page.evaluate(() => {
+      const C = window.gnCourse;
+      C.setLevel('A1');
+      const out = { days: 0, two: [], named: 0, wrong: [] };
+      C.sessions().filter((x) => x.ready && x.kind !== 'test').forEach((x) => {
+        out.days += 1;
+        C.sayings(x.id).forEach((p) => { if (/\?\s*\S/.test(C.plain(p.gn).trim()) || /\n/.test(p.gn)) out.two.push(p.key); });
+        const want = C.day(x.id).mission;
+        const m = C.mission(x.id, null);
+        if (typeof want === 'string') { out.named += 1; if (!m || m.key !== want || /\n/.test(m.gn)) out.wrong.push({ day: x.id, want, got: m && m.key }); }
+        else if (m && !C.sayings(x.id).some((p) => p.key === m.key)) out.wrong.push({ day: x.id, got: m.key });
+      });
+      /* the engine takes a day's own choice: a study day pointed at each of its examples in turn (the field put in
+         and taken out again here). One that can be said is the mission; a dialogue or an exchange is not, and the
+         rule's choice stands */
+      const first = C.sessions().filter((x) => x.ready && x.kind === 'study')[0];
+      const day = first ? C.day(first.id) : null;
+      out.tried = 0;
+      out.refused = 0;
+      if (day) {
+        const had = day.mission;
+        delete day.mission;
+        const rule = C.mission(first.id, null);
+        day.grammar.points.forEach((p) => p.examples.forEach((e, n) => {
+          const key = p.id + '.x' + n;
+          const gn = C.plain(e.gn).trim();
+          const can = !/\n/.test(gn) && !/\n/.test(C.plain(e.es)) && !/^[^\s:]+(?:\s[^\s:]+)?:\s/.test(gn) && !/\?\s*\S/.test(gn);
+          day.mission = key;
+          const m = C.mission(first.id, null);
+          if (can) { out.tried += 1; if (!m || m.key !== key || m.gn !== e.gn) out.wrong.push({ day: first.id, named: key, got: m && m.key }); }
+          else { out.refused += 1; if (!m || !rule || m.key !== rule.key) out.wrong.push({ day: first.id, named: key, refused: true, got: m && m.key }); }
+        }));
+        if (had === undefined) delete day.mission; else day.mission = had;
+      }
+      return out;
+    });
+    check(odd.days === W.days.length && odd.two.length === 0, 'no phrase of any written day\'s round is a question with its answer after it (two speakers): each is one speaker\'s line', odd.two);
+    check(odd.wrong.length === 0 && odd.tried > 0, `a day's mission is the example its content names (${odd.named} of the ${odd.days} written days name one; ${odd.tried} examples of a day tried as its mission, ${odd.refused} exchanges refused), else one of the day's own phrases`, { wrong: odd.wrong.slice(0, 6), tried: odd.tried });
+
+    /* the sealed day as the canvas shows it alone (the moment board TodaySealed mounts Today with view "sealed"): no
+       props, no app around it, its own sample */
+    await page.evaluate(() => new Promise((done) => { const stage = document.getElementById('gn-stage'); preact.render(null, stage); window.gnApp = null; window.YK.mount('Today', { view: 'sealed' }, stage); setTimeout(done, 500); }));
+    t = await text(page);
+    const alone = await page.evaluate(() => ({ errors: document.querySelectorAll('.sc-logic-error,.sc-placeholder-error').length, holes: document.querySelectorAll('.sc-interp.sc-missing,.sc-interp.sc-unresolved').length, kaguare: document.querySelectorAll('#gn-stage svg[role="img"][aria-label^="Kaguare festeja"]').length }));
+    check(alone.errors === 0 && alone.holes === 0 && alone.kaguare === 1 && t.includes('HOY · DÍA COMPLETO') && /Hoy: \d+ formas?, \d+ palabras, \d+ escritas? y \d+ frases? dichas?\./.test(t) && t.includes('MISIÓN DE HOY') && t.includes('Mandá algo en guaraní por WhatsApp. Por ejemplo:') && t.includes('1 error vuelve mañana al cuaderno.'), 'the day\'s board alone, asked for its sealed moment, shows it whole: Kaguare, what the day came to, the mistake that comes back, the mission with its place', { alone, t: t.slice(0, 420) });
+    await page.locator('#gn-stage button', { hasText: 'Lo usé' }).first().tap({ timeout: 3000 });
+    await page.waitForTimeout(400);
+    check(/¡Iporã! Lo usaste/.test(await text(page)), 'and its «Lo usé» answers there, kept by the board alone', (await text(page)).slice(-300));
+    await shot(page, 'R10-today-sealed-alone');
+    await ctx.close();
+  });
+  return {};
+}
+
 /* ---------- S: the app around the screens ----------
    An Android phone's way in; the system's back; what a screen reader and a keyboard are given; saved progress that is
    not lost to a paste or to Safari's week; the screens that load after the first ones. (The system's back is played
@@ -2227,7 +3440,7 @@ async function partS(browser) {
     await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 400);
     await tap(page, exact('familia'), 400);
     s = await saved(page);
-    check(Object.keys(s.done).length === 6 && s.typed.join() === 'maitei' && s.exposure && s.exposure.with.join() === 'familia', 'after the way back the app saves on from the old progress', { days: Object.keys(s.done).length, typed: s.typed, exposure: s.exposure });
+    check(Object.keys(s.done).length === 6 && s.typed.join() === 'maitei' && s.used && s.used.log.map((e) => e.w).join() === 'familia', 'after the way back the app saves on from the old progress', { days: Object.keys(s.done).length, typed: s.typed, used: s.used });
     await tap(page, { sel: '#gn-stage nav a:has-text("Camino")' }, 400);
     /* The offer stands while nothing is studied on the pasted progress: a look at a day is no study. The first thing
        done on it (here the week's «lo usé») withdraws the offer: «Deshacer» stores the old save again as it was, and
@@ -2241,7 +3454,7 @@ async function partS(browser) {
     await tap(page, exact('trabajo'), 400);
     await tap(page, { sel: '#gn-stage nav a:has-text("Camino")' }, 400);
     s = await saved(page);
-    check(!(await noticeOf(page)) && !(await page.evaluate(() => window.gnApp.pasted())) && Object.keys(s.done).length === 1 && s.exposure && s.exposure.with.join() === 'trabajo', 'the first thing done on the pasted progress withdraws the offer: nothing studied can be thrown away by «Deshacer»', { notice: await noticeOf(page), days: Object.keys(s.done).length, exposure: s.exposure });
+    check(!(await noticeOf(page)) && !(await page.evaluate(() => window.gnApp.pasted())) && Object.keys(s.done).length === 1 && s.used && s.used.log.map((e) => e.w).join() === 'trabajo', 'the first thing done on the pasted progress withdraws the offer: nothing studied can be thrown away by «Deshacer»', { notice: await noticeOf(page), days: Object.keys(s.done).length, exposure: s.exposure });
     await paste();
     await tap(page, { aria: 'Cerrar el aviso' }, 400);
     check(!(await noticeOf(page)) && !(await page.evaluate(() => window.gnApp.pasted())), 'closing the notice keeps the pasted progress: no way back is offered after that', await noticeOf(page));
@@ -3480,6 +4693,8 @@ async function partVmore(browser, h) {
   const browser = await chromium.launch();
   const parts = [['A', partA], ['B', partB], ['C', partC], ['D', partD], ['F', partF], ['G', partG], ['H', partH]];
   parts.push(['I', partI]);
+  parts.push(['Y', partY]);
+  parts.push(['R', partR]);
   parts.push(['V', partV]);
   parts.push(['S', partS]);
   for (const [name, fn] of parts) {

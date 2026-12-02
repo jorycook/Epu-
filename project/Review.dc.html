@@ -31,7 +31,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 50px 16px 34px; background: #F4F5F9; color: #1B2440; font-family: 'Nunito', 'Avenir Next', sans-serif; display: flex; flex-direction: column; overflow: hidden">
-<div aria-live="polite" style="position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap"><span lang="gn">{{ live.gn }}</span>{{ live.es }}<span lang="{{ live.lang }}">{{ live.answer }}</span>{{ live.end }}</div>
+<div aria-live="polite" style="position: absolute; top: 50px; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap"><span lang="gn">{{ live.gn }}</span>{{ live.es }}<span lang="{{ live.lang }}">{{ live.answer }}</span>{{ live.end }}</div>
 
 <div style="display: flex; align-items: center; gap: 10px; height: 44px; flex-shrink: 0">
 <a href="{{ leaveHref }}" onClick="{{ toLeave }}" aria-label="Salir del repaso" data-gn-back="screen" style="width: 44px; height: 44px; margin-left: -10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
@@ -152,6 +152,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span lang="gn" style="font-size: 13px; font-weight: 800">Epu'ã ha eñepyrũjey</span><span style="font-size: 12px; font-weight: 700; color: #5A6382">Levantate y empezá de nuevo.</span></div>
 </div>
 </sc-if>
+<button onClick="{{ tell.go }}" style="align-self: flex-start; min-height: 44px; margin: -6px 0 -10px; padding: 0; border: 0; background: none; color: #5A6382; font-size: 12px; font-weight: 800; text-align: left">¿Algo raro? Avisar</button>
+<sc-if value="{{ tell.said }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 12px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere"><sc-if value="{{ tell.thanks }}" hint-placeholder-val="{{ false }}"><span lang="gn">Aguyje</span> · </sc-if>{{ tell.text }}<sc-if value="{{ tell.manual }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 2px; font-weight: 500; user-select: all; -webkit-user-select: all"><sc-for list="{{ tell.code }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></sc-if></div></sc-if>
 </div>
 </sc-if>
 </div>
@@ -500,6 +502,8 @@ class Component extends DCLogic {
     this.linesRef = (el) => { this.linesEl = el; };
     this.optsRef = (el) => { this.optsEl = el; };
     this.verdictRef = (el) => { this.verdictEl = el; };
+    /* what «¿Algo raro? Avisar» did, by item ('shared', 'copied', 'manual') */
+    this.state.told = {};
   }
   componentDidMount() {
     document.addEventListener('gnsound', this.onSound);
@@ -842,6 +846,29 @@ class Component extends DCLogic {
       linesRef: this.linesRef,
       optsRef: this.optsRef,
       verdictRef: this.verdictRef,
+      /* «¿Algo raro? Avisar», under the explanation: the question's id and what was answered now, handed to the phone
+         (gnCourse.reportText, gnCourse.tell) for the learner to send to whoever gave them the app */
+      tell: ((how) => {
+        /* what was answered: a choice by the number and the text the lesson gives it, a word as typed, tiles as placed */
+        const yours = () => (kind === 'choice' ? (a.pick ? a.pick + ' ' + C.plain(options[a.pick - 1] || '') : '') : kind === 'spell' ? C.norm(a.typed || '') : placed.map((t) => (t === null || t === undefined ? '…' : C.plain(tiles[t]))).join(word ? '·' : ' '));
+        return {
+        go: () => {
+          if (!entry.src || this.telling) return;
+          this.telling = true;
+          C.tell(C.reportText(entry.src, yours()), "Epu'ã: algo raro en una pregunta").then((did) => {
+            this.telling = false;
+            if (did === 'cancelled') return;
+            this.setState({ told: Object.assign({}, this.state.told, { [k]: did }) });
+            setTimeout(() => { if (this.verdictEl) bring(this.boxEl, this.verdictEl); }, 80);
+          });
+        },
+        said: !!how,
+        thanks: how === 'shared',
+        manual: how === 'manual',
+        text: how === 'shared' ? 'Gracias por avisar.' : how === 'copied' ? 'Copiado. Pegalo en un mensaje para quien te pasó la app y contale qué viste.' : 'No se pudo copiar. Mandale esto a quien te pasó la app:',
+        code: how === 'manual' ? C.mixed(C.reportText(entry.src, yours(), true)) : [],
+        };
+      })((s.told || {})[k] || ''),
       cols: wide ? '1fr' : 'repeat(2, minmax(0, 1fr))',
       opts,
       slots,

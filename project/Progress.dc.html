@@ -109,7 +109,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 
 <div style="flex-shrink: 0; padding: 10px 14px 12px; border-radius: 18px; background: #FFFFFF; border: 2px solid #DDE1EC; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-direction: column; gap: 1px">
-<h2 id="lo-use" style="margin: 0; font-size: 14px; font-weight: 800">Esta semana usé el guaraní con alguien</h2>
+<div style="display: flex; align-items: baseline; gap: 8px"><h2 id="lo-use" style="margin: 0; flex-grow: 1; min-width: 0; font-size: 14px; font-weight: 800; white-space: nowrap">Hoy usé el guaraní</h2><sc-if value="{{ log.has }}" hint-placeholder-val="{{ true }}"><div style="flex-shrink: 0; font-size: 12px; font-weight: 700; color: #5A6382; white-space: nowrap">{{ log.line }}</div></sc-if></div>
 <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; font-weight: 500; color: #5A6382">Lo marcás vos y nadie lo revisa.</div></sc-if>
 </div>
 <div role="group" aria-labelledby="lo-use" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
@@ -121,13 +121,15 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 
 </div>
 
+<div style="flex-shrink: 0; padding: 0 16px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<button aria-haspopup="dialog" onClick="{{ ab.open }}" style="flex-shrink: 0; height: 44px; padding: 0 7px; border-radius: 12px; border: 2px solid #DDE1EC; background: #FFFFFF; color: #1B2440; font-size: 12px; font-weight: 800; white-space: nowrap">Acerca de</button>
 <sc-if value="{{ mv.on }}" hint-placeholder-val="{{ false }}">
-<div role="group" aria-labelledby="tu-progreso" style="flex-shrink: 0; padding: 0 16px 8px; display: flex; align-items: center; gap: 8px">
-<div id="tu-progreso" style="flex-grow: 1; min-width: 0; font-size: 13px; font-weight: 800; line-height: 1.2">Tu progreso</div>
-<button onClick="{{ mv.copy }}" style="flex-shrink: 0; height: 44px; padding: 0 10px; border-radius: 12px; border: 2px solid #DDE1EC; background: #FFFFFF; color: #1B2440; font-size: 12px; font-weight: 800; white-space: nowrap">Copiar mi progreso</button>
-<button aria-haspopup="dialog" onClick="{{ mv.openPaste }}" style="flex-shrink: 0; height: 44px; padding: 0 10px; border-radius: 12px; border: 2px solid #DDE1EC; background: #FFFFFF; color: #1B2440; font-size: 12px; font-weight: 800; white-space: nowrap">Pegar un progreso</button>
+<div role="group" aria-label="Tu progreso" style="flex-shrink: 0; display: flex; align-items: center; gap: 8px">
+<button onClick="{{ mv.copy }}" style="flex-shrink: 0; height: 44px; padding: 0 7px; border-radius: 12px; border: 2px solid #DDE1EC; background: #FFFFFF; color: #1B2440; font-size: 12px; font-weight: 800; white-space: nowrap">Copiar mi progreso</button>
+<button aria-haspopup="dialog" onClick="{{ mv.openPaste }}" style="flex-shrink: 0; height: 44px; padding: 0 7px; border-radius: 12px; border: 2px solid #DDE1EC; background: #FFFFFF; color: #1B2440; font-size: 12px; font-weight: 800; white-space: nowrap">Pegar un progreso</button>
 </div>
 </sc-if>
+</div>
 
 <nav aria-label="Principal" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 30px; background: #FFFFFF; border-top: 2px solid #DDE1EC; flex-shrink: 0">
 <a href="Main.dc.html" onClick="{{ toMain }}" style="height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #5A6382; font-size: 11px; font-weight: 700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><path d="M8.5 19h9a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15.5"/><circle cx="18" cy="5" r="2.5"/></svg>Camino</a>
@@ -173,7 +175,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div role="dialog" aria-modal="true" aria-labelledby="gn-voz" style="min-height: 0; overflow-y: auto; padding: 18px 20px 34px; border-radius: 26px 26px 0 0; border-top: 2px solid #1B2440; background: #F4F5F9; display: flex; flex-direction: column; gap: 10px; animation: gn-up 240ms ease-out">
 <h2 id="gn-voz" style="margin: 0; font-size: 18px; font-weight: 800">{{ vz.title }}</h2>
 <sc-if value="{{ vz.lic }}" hint-placeholder-val="{{ false }}">
-<div lang="en" tabIndex="0" role="document" aria-label="Texto de las licencias" style="min-height: 120px; max-height: 520px; overflow-y: auto; padding: 10px 12px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; font-size: 11px; font-weight: 500; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere">{{ vz.licText }}</div>
+<div lang="en" tabIndex="0" role="document" aria-label="Texto de las licencias" style="min-height: 120px; max-height: 520px; overflow-y: auto; padding: 10px 12px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; font-size: 11px; font-weight: 500; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere"><sc-for list="{{ vz.licSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></div>
 <button onClick="{{ vz.back }}" style="flex-shrink: 0; margin-top: 2px; height: 54px; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px"><span lang="gn">Tapykue</span> · Volver</button>
 </sc-if>
 <sc-if value="{{ vz.main }}" hint-placeholder-val="{{ true }}">
@@ -200,6 +202,49 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 </sc-if>
 
+<sc-if value="{{ ab.sheet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 5; display: flex; flex-direction: column; background: rgba(27, 36, 64, 0.5); animation: gn-fade 160ms ease-out">
+<button aria-label="Cerrar" onClick="{{ ab.close }}" style="flex-grow: 1; min-height: 60px; border: 0; padding: 0; background: transparent"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="gn-acerca" style="min-height: 0; overflow-y: auto; padding: 18px 20px 34px; border-radius: 26px 26px 0 0; border-top: 2px solid #1B2440; background: #F4F5F9; display: flex; flex-direction: column; gap: 10px; animation: gn-up 240ms ease-out">
+<h2 id="gn-acerca" style="margin: 0; font-size: 18px; font-weight: 800"><sc-for list="{{ ab.title }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></h2>
+<sc-if value="{{ ab.main }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: -6px; font-size: 12px; font-weight: 700; color: #5A6382; line-height: 1.4; overflow-wrap: anywhere"><sc-for list="{{ ab.build }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></div>
+<div style="padding: 10px 14px 12px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 800; color: #5A6382">Qué hay escrito</h3>
+<sc-for list="{{ ab.written }}" as="w" hint-placeholder-count="1"><div style="font-size: 14px; font-weight: 800; line-height: 1.4">{{ w.t }}</div></sc-for>
+<sc-if value="{{ ab.hasRest }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; font-weight: 500; color: #5A6382; line-height: 1.4">{{ ab.rest }}</div></sc-if>
+</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 1.5">Las lecciones pasaron dos revisiones y todavía esperan la de un docente nativo. Si ves algo raro, tocá «¿Algo raro? Avisar» en la explicación de la pregunta.</div>
+<div style="display: flex; align-items: center; gap: 10px"><div style="flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 500; line-height: 1.45">{{ ab.voice }}</div><sc-if value="{{ ab.hasVoice }}" hint-placeholder-val="{{ false }}"><button aria-haspopup="dialog" onClick="{{ ab.toVoice }}" style="flex-shrink: 0; height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid #DDE1EC; background: #FFFFFF; color: #1B2440; font-size: 12px; font-weight: 800; white-space: nowrap">Voz sintética</button></sc-if></div>
+<div style="display: flex; align-items: center; gap: 10px"><div style="flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1.45; color: #5A6382">{{ ab.faces }}</div><sc-if value="{{ ab.canLic }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ab.openLic }}" aria-label="Ver el texto de las licencias" style="flex-shrink: 0; height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid #DDE1EC; background: #FFFFFF; color: #1B2440; font-size: 12px; font-weight: 800; white-space: nowrap">Licencias</button></sc-if></div>
+<sc-if value="{{ ab.canErase }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ ab.askErase }}" style="flex-shrink: 0; margin-top: 2px; height: 50px; border-radius: 16px; background: #FFFFFF; border: 2px solid #C7361E; color: #C7361E; font-weight: 800; font-size: 15px"><span lang="gn">Mboguete</span> · Borrar mi progreso</button>
+</sc-if>
+<button onClick="{{ ab.done }}" style="flex-shrink: 0; margin-top: 2px; height: 54px; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px"><span lang="gn">Oĩma</span> · Listo</button>
+</sc-if>
+<sc-if value="{{ ab.lic }}" hint-placeholder-val="{{ false }}">
+<div lang="en" tabIndex="0" role="document" aria-label="Texto de las licencias" style="min-height: 120px; max-height: 520px; overflow-y: auto; padding: 10px 12px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; font-size: 11px; font-weight: 500; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere"><sc-for list="{{ vz.licSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></div>
+<button onClick="{{ ab.back }}" style="flex-shrink: 0; margin-top: 2px; height: 54px; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px"><span lang="gn">Tapykue</span> · Volver</button>
+</sc-if>
+<sc-if value="{{ ab.erase }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 500; line-height: 1.5">Se borra todo lo que hiciste en este {{ mv.device }}: tu plan, los días sellados, las pruebas, el cuaderno de errores y las palabras que escribiste. La app empieza de nuevo, desde la primera pantalla.</div>
+<div style="padding: 10px 12px 12px; border-radius: 16px; background: #E8ECFB; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 700; line-height: 1.45"><span style="font-weight: 800">Antes, guardá tu progreso.</span> Es un código de texto: con él lo recuperás después, acá o en otro teléfono, con «Pegar un progreso».</div>
+<button onClick="{{ ab.copy }}" style="height: 44px; border-radius: 12px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #1B2440; font-size: 14px; font-weight: 800">Copiar mi progreso</button>
+<sc-if value="{{ ab.copied }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 13px; font-weight: 700; line-height: 1.45"><span style="font-weight: 800; color: #0B7A6B">Listo, ya está copiado.</span> Pegalo en una nota o en un mensaje para vos, así no se pierde.</div></sc-if>
+<sc-if value="{{ ab.manual }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="font-size: 13px; font-weight: 500; line-height: 1.45">No se pudo copiar solo. Mantené apretado el código, elegí «Seleccionar todo» y después «Copiar».</div>
+<textarea aria-label="El código de tu progreso" readonly="readonly" rows="3" value="{{ ab.code }}" onFocus="{{ mv.selectAll }}" style="flex-shrink: 0; height: 76px; box-sizing: border-box; padding: 8px 10px; border-radius: 12px; border: 2px solid #1B2440; background: #FFFFFF; color: #1B2440; font-family: 'Nunito', 'Avenir Next', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.35; resize: none; overflow-wrap: anywhere"></textarea>
+</sc-if>
+</div>
+<sc-if value="{{ ab.failed }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 13px; font-weight: 800; color: #C7361E; line-height: 1.45">Ahora no se puede borrar: hay una versión más nueva de la app. Cerrala y abrila de nuevo.</div></sc-if>
+<button onClick="{{ ab.eraseNow }}" style="flex-shrink: 0; margin-top: 2px; height: 50px; border-radius: 16px; background: #FFFFFF; border: 2px solid #C7361E; color: #C7361E; font-weight: 800; font-size: 15px">Sí, borrar todo</button>
+<button onClick="{{ ab.back }}" style="flex-shrink: 0; height: 54px; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px"><span lang="gn">Heja</span> · Cancelar</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"go":{"editor":null},"app":{"editor":null},"save":{"editor":null},"miss":{"editor":null},"reviewed":{"editor":null},"level":{"editor":null},"$preview":{"width":390,"height":844}}'>
@@ -216,7 +261,7 @@ listening: { to: 'Listening', href: 'Listening.dc.html', sub: 'Escuchá de nuevo
 sound: { to: 'Words', href: 'Words.dc.html', sub: 'Repasá el sonido y la letra.' },
 };
 const PACE = { good: ['#E0F3EF', '#0B7A6B'], late: ['#FDEBE6', '#C7361E'], wait: ['#E8ECFB', '#2F4FD0'] };
-/* where people use Guarani outside the app: self-reported, never checked */
+/* where people use Guarani outside the app: self-reported, never checked (the keys the «lo usé» log keeps) */
 const USES = [['familia', 'familia'], ['trabajo', 'trabajo'], ['calle', 'calle'], ['whatsapp', 'WhatsApp']];
 /* the installed app's way to move progress (gn-app.js): on an iPhone the app on the Home Screen and Safari keep theirs
    apart. The canvas has no window.gnApp, so there the row is not drawn */
@@ -232,6 +277,10 @@ super(props);
    (true), or its second page, the text of the licences ('lic'); lic: that text once it has been read from the app's
    licenses.txt, licBad: it could not be read; voiceOff: that voice's switch where nothing is saved (the board on its own) */
 this.state = { used: null, move: '', code: '', paste: '', bad: false, voz: false, lic: '', licBad: false, voiceOff: null };
+/* log: the «lo usé» log where nothing is saved (the board on its own); about: the sheet «Acerca de» is open (true),
+   or its page of the licences ('lic'), or the one that asks before the progress is erased ('erase'); kept: what
+   «Copiar mi progreso» did on that page ('ok', 'manual'), with the code in aboutCode; eraseBad: the app would not erase */
+Object.assign(this.state, { log: null, about: false, kept: '', aboutCode: '', eraseBad: false });
 }
 renderVals() {
 const C = window.gnCourse;
@@ -242,6 +291,8 @@ const nav = (to) => (e) => { const go = this.props.go; if (go) { e.preventDefaul
 const T = C.today(C.now());
 const full = { g: 3, k: 1, r: 1 };
 const SAMPLE = { level: 'A1', started: true, plan: { start: C.addDays(T, -3), target: C.addDays(T, 60), pace: 'fit', minutes: 30 }, done: { a1u01d1: full, a1u01d2: full, a1u01d3: full, a1u01d4: { g: 1 } }, tests: { a1u01t: { id: 'a1u01t', score: 15, of: 20, used: 1010, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 6, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 1, of: 3 } }, at: C.now() - 86400000 } }, exams: {}, mistakes: [{ src: 'a1u01d3.d1', wrong: '', at: C.now() - 86400000, step: 0, due: T }], cur: 'a1u01d4', placement: { comp: 'A2', prod: 'A1', start: 'A1' }, typed: [], seen: [C.addDays(T, -3), C.addDays(T, -2), C.addDays(T, -1)] };
+/* and five times Guarani was used with someone, two of them today */
+SAMPLE.used = { log: [{ w: 'familia', d: C.addDays(T, -16) }, { w: 'calle', d: C.addDays(T, -10) }, { w: 'familia', d: C.addDays(T, -9) }, { w: 'familia', d: T }, { w: 'whatsapp', d: T }], more: 0 };
 const alone = !this.props.app;
 const app = this.props.app || C.view(SAMPLE);
 const lv = app.level || C.level();
@@ -319,13 +370,13 @@ step = { kickerInk: '#2F4FD0', title: areas.length ? 'Todas las áreas pasan la 
    words that can only be Guarani carry lang="gn" */
 step.titleSegs = C.mixed(step.title);
 step.subSegs = C.mixed(step.sub || '');
-/* the exposure log: this week's answers ("Lo usé"), kept on this screen; the app's memory gets a copy */
-const wd = new Date(C.now()).getDay();
-const week = C.addDays(T, -((wd + 6) % 7));
-const kept = app.exposure && app.exposure.week === week && Array.isArray(app.exposure.with) ? app.exposure.with : null;
-const used = this.state.used || kept || (alone ? ['familia'] : []);
+/* «Lo usé»: the log of Guarani used outside the app (gnCourse.usage). The chips are today's: a tap writes today's
+   entry for that place, a second tap takes it back; the line beside the title counts what stays, this week and in
+   all, so a week that ends leaves its trace. A day's mission marked on its page («Lo usé») is in the same log. Nobody
+   checks any of it. The board on its own keeps its sample's log in its own state */
+const usage = this.state.log ? C.usage(this.state.log, C.now()) : app.used || { week: 0, total: 0, today: [] };
 const uses = USES.map(([key, label]) => {
-const on = used.indexOf(key) >= 0;
+const on = (usage.today || []).indexOf(key) >= 0;
 return {
 label, on,
 border: on ? '2px solid #1B2440' : '2px solid #DDE1EC',
@@ -333,12 +384,12 @@ bg: on ? '#2F4FD0' : '#FFFFFF',
 color: on ? '#FFFFFF' : '#1B2440',
 shadow: on ? '0 3px 0 #1B2440' : 'none',
 pick: () => {
-const nextUsed = on ? used.filter((x) => x !== key) : used.concat(key);
-this.setState({ used: nextUsed });
-if (this.props.save) this.props.save({ exposure: { week, with: nextUsed } });
+if (this.props.save) this.props.save({ used: { w: key, off: on } });
+else this.setState({ log: C.useAdd(this.state.log || SAMPLE.used, { w: key, off: on }, C.now()) });
 },
 };
 });
+const log = { has: usage.total > 0, line: 'esta semana ' + usage.week + ' · en total ' + usage.total };
 /* Tu progreso: the code of this copy's progress to the clipboard (or shown to copy by hand), and a pasted one taken in.
    Its row (the app only) stays in view above the tab bar, outside the list that scrolls, so a longer list (a fifth
    area) never pushes it under the tab bar: the list scrolls instead, and ends clear of the row */
@@ -393,20 +444,41 @@ close: () => this.setState({ move: '', bad: false }),
    (gnApp.licences reads the app's licenses.txt, which is stored for use without a connection): the sheet's second
    page, from which «Volver», a tap outside it and the system's back all lead to the first */
 const voiceOn = this.state.voiceOff == null ? app.voice !== false : !this.state.voiceOff;
+/* the text of the licences, read once from the app's licenses.txt (the file is wrapped at a wide page's width: its
+   paragraphs are joined again, so that the sheet wraps them itself) */
+/* The licences' text is English (the box says lang="en") and names the app: the words in it that only Guarani writes
+   (a nasal vowel, ý, g̃: «Epu'ã») are drawn as pieces of their own, in lang="gn". The text is cut once, when it changes,
+   and nothing of it is altered. */
+const licText = this.state.lic || (this.state.licBad ? 'No se pudo leer el texto de las licencias. Probá de nuevo cuando tengas conexión.' : 'Cargando…');
+if (this.licFor !== licText) {
+const segs = [];
+let at = 0;
+licText.replace(/[^\s"«»().,;:·=]*(?:[ãẽĩõũỹÃẼĨÕŨỸýÝ]|[gG]\u0303)[^\s"«»().,;:·=]*/g, (w, k) => {
+if (k > at) segs.push({ t: licText.slice(at, k), gn: false, es: true });
+segs.push({ t: w, gn: true, es: false });
+at = k + w.length;
+return w;
+});
+if (at < licText.length || !segs.length) segs.push({ t: licText.slice(at), gn: false, es: true });
+this.licFor = licText;
+this.licSegs = segs;
+}
+const readLic = () => {
+if (!this.state.lic && kit && kit.licences) kit.licences().then((t) => this.setState({ lic: String(t || '').trim().replace(/([^\n])\n(?=[^\n\s=])/g, '$1 ') }), () => this.setState({ licBad: true }));
+};
 const snd = kit && typeof kit.sound === 'function' ? kit.sound(lv) : null;
 const mb = (n) => (Math.round(n / 1e5) / 10).toFixed(1).replace('.', ',');
 const vz = {
 show: !!(C.synthVoice && C.synthVoice()),
-sheet: !!this.state.voz && !ms,
+sheet: !!this.state.voz && !ms && !this.state.about,
 main: this.state.voz !== 'lic',
 lic: this.state.voz === 'lic',
 title: this.state.voz === 'lic' ? 'Licencias' : 'Voz sintética',
 canLic: !!(kit && typeof kit.licences === 'function'),
-licText: this.state.lic || (this.state.licBad ? 'No se pudo leer el texto de las licencias. Probá de nuevo cuando tengas conexión.' : 'Cargando…'),
+licSegs: this.licSegs,
 openLic: () => {
 this.setState({ voz: 'lic', licBad: false });
-/* the file is wrapped at a wide page's width: its paragraphs are joined again, so that the sheet wraps them itself */
-if (!this.state.lic && kit && kit.licences) kit.licences().then((t) => this.setState({ lic: String(t || '').trim().replace(/([^\n])\n(?=[^\n\s=])/g, '$1 ') }), () => this.setState({ licBad: true }));
+readLic();
 },
 back: () => this.setState({ voz: true }),
 on: voiceOn,
@@ -438,6 +510,66 @@ flip: () => {
 if (this.props.save) this.props.save({ voice: !voiceOn });
 else this.setState({ voiceOff: voiceOn });
 },
+};
+/* Acerca de: what this app is at this moment, said plainly. The build (the installed app's own: gnCourse.build), what
+   is written of each level (counted from the course: a unit is written when every one of its days and its week test
+   are), that the lessons still wait for a native teacher's review and how to say that something looks wrong, the
+   voice in one sentence with the way to the sheet that explains it, the typefaces with the way to the licences (the
+   same text the voice's sheet shows), and, in the app, «Borrar mi progreso». Erasing asks first, on a page of its
+   own that offers the progress code before anything else; then the app starts again on the goal screen (gnApp.erase),
+   where its notice still offers to take the erasing back. */
+const ab0 = this.state.about;
+const levelsNow = (C.levels ? C.levels() : []).map((x) => {
+const units = C.withLevel(x.level, () => { const by = {}; C.sessions().forEach((ss) => { by[ss.unit] = by[ss.unit] !== false && ss.ready; }); return Object.keys(by).filter((k) => by[k]).length; });
+return { level: x.level, name: x.name, units, of: x.units };
+});
+const writtenLv = levelsNow.filter((x) => x.units > 0);
+const restLv = levelsNow.filter((x) => !x.units);
+const ab = {
+sheet: !!ab0 && !ms,
+main: ab0 === true,
+lic: ab0 === 'lic',
+erase: ab0 === 'erase',
+/* the app's name is Guarani: the title and the build's line are drawn in pieces (gnCourse.mixed) */
+title: C.mixed(ab0 === 'lic' ? 'Licencias' : ab0 === 'erase' ? '¿Borrar tu progreso?' : "Acerca de Epu'ã"),
+build: C.mixed(C.build ? C.build() : ''),
+written: writtenLv.length ? writtenLv.map((x) => ({ t: x.level + ' · ' + x.name + ': ' + x.units + ' de ' + x.of + (x.of === 1 ? ' unidad' : ' unidades') })) : [{ t: 'Todavía no hay unidades escritas.' }],
+hasRest: restLv.length > 0 && writtenLv.length > 0,
+rest: restLv.length === 1 ? restLv[0].level + ' está en preparación.' : restLv.length > 1 ? 'En preparación: ' + restLv.map((x) => x.level).join(', ') + '.' : '',
+hasVoice: !!(C.synthVoice && C.synthVoice()),
+voice: C.synthVoice && C.synthVoice() ? 'Los audios los dice un programa, no una persona.' : 'Los audios todavía no están grabados.',
+/* the typefaces by the names they have where the board is drawn: the canvas loads Nunito and Andika; the app ships a
+   cut-down Andika under another name, because «Andika» is reserved for SIL's own files (the app's licences say so) */
+faces: kit ? 'Tipografías: Nunito y EpuaText (hecha a partir de Andika, de SIL), con licencia SIL Open Font License 1.1.' : 'Tipografías: Nunito y Andika, con licencia SIL Open Font License 1.1.',
+canLic: !!(kit && typeof kit.licences === 'function'),
+canErase: !!(kit && typeof kit.erase === 'function'),
+copied: this.state.kept === 'ok',
+manual: this.state.kept === 'manual',
+code: this.state.aboutCode,
+failed: !!this.state.eraseBad,
+open: () => this.setState({ about: true, voz: false, kept: '', eraseBad: false }),
+toVoice: () => this.setState({ about: false, voz: true }),
+openLic: () => { this.setState({ about: 'lic', licBad: false }); readLic(); },
+askErase: () => this.setState({ about: 'erase', kept: '', eraseBad: false }),
+copy: () => {
+if (!kit) return;
+const code = kit.exportProgress();
+const manual = () => this.setState({ kept: 'manual', aboutCode: code });
+try {
+const pr = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(code) : null;
+if (pr && pr.then) pr.then(() => this.setState({ kept: 'ok', aboutCode: code }), manual);
+else manual();
+} catch (e) {
+manual();
+}
+},
+/* erased: the app opens again on the goal screen (false: a newer build's save is never touched) */
+eraseNow: () => { if (kit && kit.erase && !kit.erase()) this.setState({ eraseBad: true }); },
+/* one step back: from the licences or the question to the sheet's first page */
+back: () => this.setState({ about: true, eraseBad: false }),
+/* a tap outside the sheet, and the system's back (which presses that scrim): a step back from a second page, else out */
+close: () => this.setState({ about: this.state.about === true ? false : true, eraseBad: false }),
+done: () => this.setState({ about: false }),
 };
 /* the days with study (gnCourse.days): how many, and how many times the learner came back after days away */
 const dy = app.days || { count: 0, returns: 0 };
@@ -500,6 +632,8 @@ noAreas: areas.length === 0,
 areas,
 step,
 uses,
+log,
+ab,
 mv,
 vz,
 toMain: nav('Main'),

@@ -118,6 +118,23 @@ function checkPoint(where, p, prefix) {
   if (!p.watch || !p.watch.note) warn(where, 'point without watch note');
   walkText(where, p);
 }
+// the day's mission, where the content names it (optional): the clip key of ONE teach example, «a1u04d3.p1.x1», that a
+// learner can say to someone as it stands. A study day names one of its own examples, the review day (day 6) one of its
+// unit's. The example must be one the engine lets a learner say (gn-course.js sayable): one line in both languages, no
+// speaker's name in front, no answer after a question. It writes no Guarani: it points at an example that is there.
+function checkMission(where, d, n, sid, unitDays) {
+  if (d.mission === undefined) return;
+  const m = typeof d.mission === 'string' ? /^([a-z]\d+u\d+d([1-5]))\.p(\d+)\.x(\d+)$/.exec(d.mission) : null;
+  if (!m) { err(where, `mission must be the clip key of a teach example, like ${sid.replace(/d\d$/, 'd1')}.p1.x0 (got ${JSON.stringify(d.mission)})`); return; }
+  if (m[1].replace(/d\d$/, '') !== sid.replace(/d\d$/, '')) { err(where, `mission ${d.mission} is not an example of this unit`); return; }
+  if (n !== 6 && m[1] !== sid) { err(where, `mission ${d.mission}: a study day names one of its own examples (${sid}.pN.xN)`); return; }
+  const day = unitDays[+m[2] - 1];
+  const p = day && day.grammar && Array.isArray(day.grammar.points) ? day.grammar.points.find((x) => x && x.id === `${m[1]}.p${m[3]}`) : null;
+  const x = p && Array.isArray(p.examples) ? p.examples[+m[4]] : null;
+  if (!x) { err(where, `mission ${d.mission}: no such example`); return; }
+  const gn = plain(x.gn).trim();
+  if (/\n/.test(gn) || /\n/.test(plain(x.es)) || /^[^\s:]+(?:\s[^\s:]+)?:\s/.test(gn) || /\?\s*\S/.test(gn)) err(where, `mission ${d.mission} is a dialogue or an exchange: name an example that is one speaker's single line`);
+}
 function checkDay(where, d, n, sid, items, title) {
   if (!d.title) err(where, 'day without title');
   if (title && d.title !== title) err(where, `title ${JSON.stringify(d.title)} differs from the syllabus ${JSON.stringify(title)}`);
@@ -197,6 +214,8 @@ for (const lv of LEVELS) {
       if (w) { checkDay(`${pre}/u${String(u.n).padStart(2, '0')}.json day ${d}`, w, d, sid, items, title); days.push(w); }
       else days.push({ title });
     }
+    // a day's own choice of mission, once the unit's days are all at hand (the review day names another day's example)
+    days.forEach((w, i) => { if (w.grammar) checkMission(`${pre}/u${String(u.n).padStart(2, '0')}.json day ${i + 1}`, w, i + 1, `${pre}u${String(u.n).padStart(2, '0')}d${i + 1}`, days); });
     let test = [];
     if (written && Array.isArray(written.test)) {
       const tid = `${pre}u${String(u.n).padStart(2, '0')}t`;

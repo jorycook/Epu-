@@ -769,10 +769,13 @@ wi,
 wTask,
 wKey: item ? 'w:' + item.w.id + ':' + qi : 'none',
 wSize: 358,
-/* typed: kept at once, so leaving the lesson now loses nothing */
+/* typed: kept at once, so leaving the lesson now loses nothing. kn: one more word written in this day's lesson, for
+   the day's page (its «3 escritas» is what was written here, not the day's list); counted once a word, however often
+   the pad is played again, and never past the list */
 wFinished: () => {
 if (!item) return;
-save({ typed: [item.w.gn] });
+const had = ((this.props.app && this.props.app.prog) || {}).kn || 0;
+save(Object.assign({ typed: [item.w.gn] }, this.state.qDone ? {} : { prog: { kn: Math.min(L.spell.length, had + 1) } }));
 if (L.review) this.again(L.sid).push(item.w.gn);
 this.setState({ qDone: true });
 },

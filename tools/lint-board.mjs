@@ -10,6 +10,14 @@ const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..'
 const FONT = fs.existsSync(path.join(ROOT, 'fontlink-html.txt')) ? fs.readFileSync(path.join(ROOT, 'fontlink-html.txt'), 'utf8').trim() : null;
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const SVG_SELF = new Set(['path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'stop', 'use', 'feGaussianBlur', 'feOffset']);
+// the keyframes every board shares, as BRIEF-core §5 gives them (spaces taken out)
+const KEYFRAMES = {
+  'gn-in': 'from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}',
+  'gn-up': 'from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}',
+  'gn-fade': 'from{opacity:0}to{opacity:1}',
+  'gn-stamp': '0%{opacity:0;transform:scale(1.8)rotate(-20deg)}55%{opacity:1;transform:scale(.92)rotate(-9deg)}100%{opacity:1;transform:scale(1)rotate(-9deg)}',
+  'gn-wait': '0%,100%{opacity:1}50%{opacity:.3}',
+};
 let failed = false;
 
 for (const file of process.argv.slice(2)) {
@@ -39,6 +47,12 @@ for (const file of process.argv.slice(2)) {
     else if (FONT && fonts[0] !== FONT) E('the Google Fonts link differs from build/fontlink-html.txt (copy it exactly)');
     if (/\{\{/.test((/<style>([\s\S]*?)<\/style>/.exec(helmet) || [])[1] || '')) E('a {{ hole }} inside <style>');
     if (!/prefers-reduced-motion/.test(helmet) && /@keyframes/.test(helmet)) W('keyframes without a prefers-reduced-motion rule');
+    // the brief's keyframes (BRIEF-core §5) are one recipe each: in the app every board's rules land in one style
+    // sheet, where a board that declares one differently changes it for all of them (the later rule wins)
+    for (const m of helmet.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g)) {
+      const want = KEYFRAMES[m[1]];
+      if (want && m[2].replace(/\s+/g, '') !== want) E(`@keyframes ${m[1]} differs from the brief's (BRIEF-core §5): ${m[2].replace(/\s+/g, '')}`);
+    }
   }
   const logicTag = /<script type="text\/x-dc" data-dc-script data-props='([^']*)'>([\s\S]*?)<\/script>/.exec(src);
   if (!logicTag) E(`no <script type="text/x-dc" data-dc-script data-props='…'> block (single-quoted data-props)`);

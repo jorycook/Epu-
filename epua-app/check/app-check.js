@@ -285,7 +285,12 @@ const items = (page, sid, part) => page.evaluate(([sid, part]) => {
     await click(page, check, 400);
     await click(page, 'A la práctica', 600);
     ok((await screenName(page)) === 'Drill', 'the comparison should lead to the drill');
-    await answer(page, await items(page, 'a1u01d1', 'drill'), { wrong: true, check: 'Respondé', next: 'Siguiente', last: 'Terminar la práctica' });
+    await answer(page, await items(page, 'a1u01d1', 'drill'), { wrong: true, check: 'Respondé', next: 'Siguiente', last: 'Siguiente: decilo vos' });
+    /* the drill's questions lead to its «Decir» round: each of the day's phrases is shown and marked, then the practice ends */
+    const says = await page.evaluate(() => window.gnCourse.sayings('a1u01d1').length);
+    ok(says > 0 && (await text(page)).includes('Decilo en guaraní, en voz alta'), 'the drill\'s questions should lead to the «Decir» round, with ' + says + ' phrases');
+    for (let i = 0; i < says; i++) { await click(page, 'Ver cómo se dice', 350); await click(page, 'Me salió', 400); }
+    await click(page, 'Terminar la práctica', 500);
     ok((await screenName(page)) === 'Today', 'the drill should end on the day, at ' + (await screenName(page)));
     await click(page, 'Al examen', 600);
     ok((await screenName(page)) === 'Exam', 'the day should open the exam-style step');
@@ -297,8 +302,9 @@ const items = (page, sid, part) => page.evaluate(([sid, part]) => {
     await shot(page, 'flow-today-after');
     const s1 = await saved(page);
     ok(s1 && s1.done && s1.done.a1u01d1 && s1.done.a1u01d1.g === 3, 'the grammar lesson should be saved as done (g 3), got ' + JSON.stringify(s1 && s1.done));
+    ok(s1 && s1.done && s1.done.a1u01d1 && s1.done.a1u01d1.say === 1, 'the «Decir» round should be saved as done (say 1), got ' + JSON.stringify(s1 && s1.done));
     ok(s1 && s1.mistakes.length === 1 && s1.mistakes[0].src === 'a1u01d1.d1' && s1.mistakes[0].due === day(1), 'the drill\'s mistake should be saved, due tomorrow, got ' + JSON.stringify(s1 && s1.mistakes));
-    ok(s1 && Object.keys(s1).sort().join() === ['v', 'started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'].sort().join(), 'only the course\'s fields should be saved (seen, the days with study, and voice, the synthetic voice\'s switch, among them), got ' + Object.keys(s1 || {}).join());
+    ok(s1 && Object.keys(s1).sort().join() === ['v', 'started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice', 'used', 'sealed', 'doneMore'].sort().join(), 'only the course\'s fields should be saved (seen, the days with study, voice, the synthetic voice\'s switch, used, the «lo usé» log, and sealed, the day sealed last, among them), got ' + Object.keys(s1 || {}).join());
     await page.reload();
     await ready(page);
     ok((await screenName(page)) === 'Main', 'opened again, the app should be on the week path, at ' + (await screenName(page)));

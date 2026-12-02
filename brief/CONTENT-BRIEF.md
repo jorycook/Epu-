@@ -128,6 +128,18 @@ every unit; a line that names unit 1 gives an example.
 ```
 (a reading skill instead: `{ "kind": "reading", "es", "ask", "seconds": 60-90, "passage": "<Guarani, short, with ^clue^>", "strategy": "<Spanish tip>", "item": {…} }`)
 
+The day's mission (optional: `"mission": "a1u<NN>d<N>.p<P>.x<X>"`, on a line of its own after `"title"`). A sealed
+day gives the learner one phrase to use with someone that day («Mandá algo en guaraní por WhatsApp. Por ejemplo: …»).
+The app picks it by rule from the day's teach examples (the first that is one sentence and names nobody), and the
+rule is blind to sense: «Esta vaca tiene hambre» is nothing to send a friend. Where the day has an example a learner
+could really say to someone as it stands (a greeting, a question, a plan: «¿Venís esta noche?», «¿Qué hacemos esta
+tarde?») and the rule would not pick it, name it: the key is the point's id, `.x`, and the example's place in the
+point, counted from 0. The field writes no Guarani: it points at an example the unit already holds. A study day
+names one of its own examples; the review day (day 6), which has none, one of its unit's. The example must be one
+speaker's single line: no dialogue, no name in front, no answer after a question (the round «Decir» takes only such
+examples too). `build-course.mjs` checks all of it. When no example of the day fits better than the rule's, leave
+the field out.
+
 Sound pairs: only REAL minimal pairs you have verified (G1 lists them with sources). If a focus has no safe pair, give contrasting
 words instead and say so in the note, in plain words («Los pares de hoy son palabras para contrastar», not «pares
 mínimos»); never invent a word to make a pair. Where a day's focus is typing (unit 1, day 5), its
