@@ -138,8 +138,8 @@ tried on a phone.)
 A first visit shows something at once and downloads the app once. The page carries its own first paint (the icon, the
 name, «Cargando…») and asks for the four faces of the first screen straight away. Only the screens a visit starts on
 are loaded with the page (`assets/screens.js`: the shell, the install page, the goal screen, the week path and the
-day, about 67 kB as the web host sends them); the other eighteen and the spelling pad (`assets/screens-more.js`, about
-337 kB) come in once the page is up, and a screen asked for sooner gets a waiting note (with the way back, «Tapykue ·
+day, about 76 kB as the web host sends them); the other eighteen and the spelling pad (`assets/screens-more.js`, about
+361 kB) come in once the page is up, and a screen asked for sooner gets a waiting note (with the way back, «Tapykue ·
 Volver», after five seconds: on a connection that stalls an app from the Home Screen has no back of its own), or, if
 the file cannot be fetched, a note that says so with a way to try again. A first paint that never ends says so too:
 when one of the page's own scripts cannot be fetched, «Cargando…» gives way to «No se pudo cargar. Revisá tu conexión
