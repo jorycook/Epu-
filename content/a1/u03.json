@@ -230,6 +230,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Rosa habla de ^su papá^, que está cansado: «Che ru (   ).»",
       "options": [
        "chekane'õ",
@@ -250,6 +251,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Termina el partido. ^Juan dice cómo está él mismo^.)\nJuan: (   ).",
       "options": [
        "Akane'õ",
@@ -270,6 +272,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Rosa ve que Juan está enojado y ^se lo dice a él^: «(   ), Juan.»",
       "options": [
        "Chepochy",
@@ -290,6 +293,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Un nene pide chipá: tiene hambre.)\n^Mitã^ (   ).",
       "options": [
        "ivare'a",
@@ -310,6 +314,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Vicente habla de ^su mamá^, que está enferma: «Che sy (   ).»",
       "options": [
        "cherasy",
@@ -330,6 +335,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "(A Juan le duele la cabeza.)\nJuan: ",
       "after": ".",
@@ -353,6 +359,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "Rosa: ",
       "after": ", Vicente.",
@@ -376,6 +383,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p1",
       "q": "Vicente: _Chero'y ha chevare'a_.",
       "options": [
        "Tengo frío y hambre.",
@@ -391,6 +399,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Ana habla de su abuela, que está enojada.)\nAna: Che jarýi (   ).",
       "options": [
        "chepochy",
@@ -406,6 +415,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "Ana: Mba'éichapa reiko, Rosa?\nRosa: ",
       "after": ".",
@@ -898,6 +908,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Ana le cuenta a Vicente que ^está en su casa^.)\nAna: (   ) ógape.",
       "options": [
        "Akaru",
@@ -918,6 +929,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Vicente cuenta ^qué hace él^ a la mañana.)\nVicente: (   ) ha ^ajahu^.",
       "options": [
        "Chepu'ã",
@@ -938,6 +950,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Vicente comió bien y ^está contento^.)\nVicente: (   ), Ana.",
       "options": [
        "Chevy'a",
@@ -958,6 +971,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Ana cuenta que su papá ^trabaja^.)\nAna: Che ru (   ).",
       "options": [
        "amba'apo",
@@ -978,6 +992,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Ana le habla a Vicente de la fiesta, y Vicente ^se acuerda^.)\nVicente: (   ), Ana.",
       "options": [
        "Chemandu'a",
@@ -998,6 +1013,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Vicente vuelve de la cancha al mediodía.)\nVicente: ",
       "after": " ha akaru.",
@@ -1019,6 +1035,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Vicente ve una víbora.)\nVicente: ",
       "after": ".",
@@ -1042,6 +1059,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p2",
       "q": "Ana: _Avy'a_, Vicente.",
       "options": [
        "Me baño, Vicente.",
@@ -1057,6 +1075,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Vicente está enojado y se va. Lo cuenta él mismo.)\nVicente: (   ) ha aha.",
       "options": [
        "Apochy",
@@ -1072,6 +1091,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "(Vicente cuenta qué hace el lunes a la mañana.)\nVicente: Apu'ã ha ",
       "after": ".",
@@ -1525,6 +1545,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Vicente presenta a Rosa, ^su amiga^: «Rosa (   ) che angirũ.»",
       "options": [
        "ha'e",
@@ -1545,6 +1566,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(En la fiesta, Juan dice qué es: ^agricultor^.)\nJuan: Che (   ).",
       "options": [
        "aime chokokue",
@@ -1565,6 +1587,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Ana habla ^de un señor^ que conoce: él es médico.)\nAna: (   ) pohanohára.",
       "options": [
        "Ndaha'éi",
@@ -1585,6 +1608,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Rosa señala a un muchacho, ^el compañero de Vicente^.)\nRosa: Mávapa ha'e?\nVicente: (   ) che [irũ|compañero].",
       "options": [
        "Che",
@@ -1605,6 +1629,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Vicente muestra una foto. Rosa cree que es su mamá, pero ^es su abuela^.)\nVicente: (   ) che sy, ha'e che jarýi.",
       "options": [
        "Ndaha'éi",
@@ -1625,6 +1650,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Vicente no es profesor.)\nAna: Vicente ",
       "after": " mbo'ehára, ha'e pohanohára.",
@@ -1648,6 +1674,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "(En la fiesta, Vicente dice qué es.)\nVicente: Che ",
       "after": ".",
@@ -1671,6 +1698,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p2",
       "q": "(Rosa pregunta por un hombre de la foto.)\nVicente: _Ndaha'éi che angirũ_.",
       "options": [
        "Es mi amigo.",
@@ -1686,6 +1714,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(En la fiesta, una vecina dice qué es: vendedora.)\nVecina: Che (   ).",
       "options": [
        "añemuhára",
@@ -1701,6 +1730,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "(En la fiesta, Vicente presenta a Rosa.)\nVicente: Ha'e ",
       "after": ".",
@@ -2229,6 +2259,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la respuesta",
+      "point": "p2",
       "q": "(Juan es ^agricultor^.)\nMoisés: Ndépa ñemuhára?\nJuan: (   )",
       "options": [
        "Mba'éichapa?",
@@ -2249,6 +2280,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Vicente quiere saber si ^el papá de Ana está enfermo^.)\nVicente: (   ) nde ru?",
       "options": [
        "Rasýpa",
@@ -2269,6 +2301,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Ana quiere saber si Vicente es médico. ^Se lo pregunta a él^.)\nAna: (   ) pohanohára?",
       "options": [
        "Ndépa",
@@ -2289,6 +2322,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la respuesta",
+      "point": "p2",
       "q": "Juan: Nde piko pohanohára?\nAna: (   ), ^che mbo'ehára^.",
       "options": [
        "Héẽ",
@@ -2309,6 +2343,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Rosa le ofrece chipá, pero Juan ^no tiene hambre^.)\nRosa: [Reipotápa|¿querés?] chipa?\nJuan: Nahániri, (   ).",
       "options": [
        "chevare'a",
@@ -2329,6 +2364,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "(Ana pregunta si llegó el médico.)\nAna: ",
       "after": " pohanohára?",
@@ -2352,6 +2388,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Rosa pregunta por la fiesta, y Juan no se acuerda.)\nRosa: Nemandu'ápa?\nJuan: ",
       "after": ".",
@@ -2379,6 +2416,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p1",
       "q": "Vicente: Og̃uahẽ pohanohára.\nAna: _Añetépa?_",
       "options": [
        "¿Ahora?",
@@ -2394,6 +2432,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la respuesta",
+      "point": "p2",
       "q": "(La mamá de Vicente está cansada.)\nAna: Ikane'õpa nde sy?\nVicente: (   )",
       "options": [
        "Héẽ, kane'õ.",
@@ -2409,6 +2448,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Vicente comió hace un rato.)\nVicente: ",
       "after": ".",
@@ -2858,6 +2898,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Cuál está bien escrita",
+      "point": "p1",
       "q": "Vicente escribe en la pizarra: jaguá, óga, ikatupa. Se dicen ^ja-GUA, Ó-ga, i-ka-TÚ-pa^. ¿Cuál de las tres está _bien escrita_?",
       "options": [
        "jaguá",
@@ -2878,6 +2919,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Cuál está bien escrita",
+      "point": "p1",
       "q": "Rosa escribe cuatro palabras que se dicen ^con el acento en la última vocal^: ja-GUA, ka-ra-I, mi-TÃ, te-re-RE. Solo una está _bien escrita_. ¿Cuál?",
       "options": [
        "terere",
@@ -2898,6 +2940,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Cuál está bien escrita",
+      "point": "p1",
       "q": "Vicente escribe cuatro palabras que se dicen ^con el acento antes de la última vocal^: na-HÁ-ni-ri, mbo-'e-HÁ-ra, TÉ-ra, pu-ra-HÉI. Solo una está _bien escrita_. ¿Cuál?",
       "options": [
        "nahaniri",
@@ -2918,6 +2961,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Cuál está bien escrita",
+      "point": "p2",
       "q": "Vicente escribe cuatro lugares con -pe, «en». ^-pe no se lleva el acento^. Solo uno está _bien escrito_. ¿Cuál?",
       "options": [
        "kotype",
@@ -2938,6 +2982,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la respuesta",
+      "point": "p2",
       "q": "Ana escribe «Aju Paraguáigui», «vengo de Paraguay». ^Paraguái ya tenía tilde^. ¿Qué pasa con la _tilde_ al agregar -gui?",
       "options": [
        "Se queda en la á: -gui no se lleva el acento.",
@@ -2958,6 +3003,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Vicente va a Ypacaraí.)\nVicente: Aha ",
       "after": ".",
@@ -2979,6 +3025,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Ana le pregunta a Vicente si conoce Caacupé.)\nAna: ",
       "after": " Ka'akupe?",
@@ -3002,6 +3049,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Cuál está bien escrita",
+      "point": "p1",
       "q": "Rosa anota en su cuaderno cuatro palabras que ya conocés. Solo una está _bien escrita_. ¿Cuál?",
       "options": [
        "ndeve",
@@ -3017,6 +3065,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Cuál está bien escrita",
+      "point": "p2",
       "q": "Cuatro palabras con sufijo. Solo una está _bien escrita_. ¿Cuál?",
       "options": [
        "reikuaapa",
@@ -3032,6 +3081,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Vicente va a Caacupé.)\nAna: Vicente oho ",
       "after": ".",
@@ -3051,7 +3101,7 @@
    },
    "words": {
     "es": "Nombres que cambian de tilde en castellano",
-    "intro": "Un mapa del Paraguay y tres cosas muy paraguayas. Casi todas son agudas y van sin tilde en guaraní; el castellano les pone la suya. Solo Paraguái lleva tilde en guaraní y no en castellano. Tocá cada una.",
+    "intro": "Cinco nombres del mapa del Paraguay y tres cosas muy paraguayas. Casi todas son agudas y van sin tilde en guaraní; el castellano les pone la suya. Solo Paraguái lleva tilde en guaraní y no en castellano. Tocá cada palabra.",
     "sound": {
      "focus": "La tilde nasal (~) también es tilde",
      "letters": [
@@ -3249,6 +3299,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u03d3.p2",
       "q": "(Vicente muestra una foto. Rosa cree que es la mamá de Vicente, pero ^es su profesora^.)\nVicente: (   ) che sy, ha'e che mbo'ehára.",
       "options": [
        "Ha'e",
@@ -3269,6 +3320,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u03d1.p2",
       "q": "(Rosa habla de ^su papá^, que está enfermo.)\nRosa: Che ru (   ).",
       "options": [
        "cherasy",
@@ -3289,6 +3341,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u03d2.p1",
       "q": "(Vicente le cuenta a Ana ^qué hace él mismo^: trabaja.)\nVicente: Ko'ág̃a (   ), Ana.",
       "options": [
        "amba'apo",
@@ -3309,6 +3362,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u03d4.p1",
       "q": "(Rosa quiere saber si Juan está enojado. ^Se lo pregunta a él^.)\nRosa: (   ), Juan?",
       "options": [
        "Repochýpa",
@@ -3329,6 +3383,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u03d3.p1",
       "q": "(En la fiesta, ^Vicente dice qué es él mismo^: médico.)\nVicente: (   ) pohanohára.",
       "options": [
        "Aime",
@@ -3349,6 +3404,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "a1u03d2.p2",
       "join": "word",
       "before": "(Vicente ve que Ana sonríe.)\nVicente: ",
       "after": ", Ana?",
@@ -3372,6 +3428,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "a1u03d4.p1",
       "join": "word",
       "before": "(Rosa pregunta si la mamá de Juan está cansada.)\nRosa: ",
       "after": " nde sy, Juan?",
@@ -3397,6 +3454,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "a1u03d4.p2",
       "q": "Rosa: Nemandu'ápa, Juan?\nJuan: _Nachemandu'ái_.",
       "options": [
        "No me acuerdo.",
@@ -3412,6 +3470,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Cuál está bien escrita",
+      "point": "a1u03d5.p2",
       "q": "Vicente repasa cuatro palabras de la semana. Solo una está _bien escrita_. ¿Cuál?",
       "options": [
        "ndaha'ei",
@@ -3427,6 +3486,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "a1u03d3.p2",
       "join": "word",
       "before": "(En la fiesta, Rosa cree que la señora es la abuela de Vicente.)\nVicente: ",
       "after": " che jarýi, ha'e che sy.",
@@ -3756,6 +3816,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u03d1.p2",
    "q": "(Ana cuenta por qué su amigo no vino hoy a la escuela: está enfermo.)\nAna: Che angirũ (   ).",
    "options": [
     "nderasy",
@@ -3771,6 +3832,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u03d2.p1",
    "q": "(Es mediodía. Vicente cuenta qué hace él a esta hora.)\nVicente: (   ) ha ake.",
    "options": [
     "Chekaru",
@@ -3786,6 +3848,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u03d3.p2",
    "q": "(Vicente le muestra a Rosa una foto de su mamá, Teresa.)\nVicente: Teresa (   ) che sy.",
    "options": [
     "ha'e",
@@ -3801,6 +3864,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la respuesta",
+   "point": "a1u03d4.p2",
    "q": "(En el mercado, Juan conoce a Teresa.)\nJuan: Nde piko chokokue, Teresa?\nTeresa: (   ), che ñemuhára.",
    "options": [
     "Upéicha",
@@ -3816,6 +3880,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u03d2.p2",
    "q": "(Ana llega a la casa de su abuela, y la abuela está contenta. Ana se lo cuenta a Vicente.)\nAna: Che jarýi (   ).",
    "options": [
     "ivy'a",
@@ -3831,6 +3896,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la frase",
+   "point": "a1u03d4.p1",
    "q": "Vicente quiere saber si el papá de Ana _está cansado_. ¿Cómo se lo pregunta a ella?",
    "options": [
     "Nde ru ikane'õ.",
@@ -3846,6 +3912,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Cuál está bien escrita",
+   "point": "a1u03d5.p2",
    "q": "Ana anota cuatro palabras de la semana. Según la regla del acento del guaraní, solo una está _bien escrita_. ¿Cuál?",
    "options": [
     "Ypakaraí",
@@ -3861,6 +3928,7 @@
    "kind": "build",
    "area": "grammar",
    "label": "Armá la palabra",
+   "point": "a1u03d4.p2",
    "join": "word",
    "before": "(El médico está con la abuela. Juan quiere pasar.)\nJuan: Ikatúpa aike?\nRosa: Nahániri, ",
    "after": ".",

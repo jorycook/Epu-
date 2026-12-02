@@ -90,6 +90,18 @@ every unit; a line that names unit 1 gives an example.
 - `area` on every item: `vocab`, `grammar`, `reading`, `listening`, `mediation` or `sound`.
 - `label` on every item: a short Spanish label of the item type, e.g. "Elegí la forma", "Armá la palabra", "Armá la oración",
   "Qué significa", "Cómo se escribe", "Qué escuchaste", "Respuesta rápida", "Buscar el dato".
+- `point` on every grammar question (a day's compare check, its drill and exam-style items, the grammar items of a
+  week test): the teach page the question drills, so that «Ver la regla», under a mistake in the notebook and in its
+  review, opens that page and no other. On a study day it is `"p1"` or `"p2"`, the day's own point: the form the
+  right answer shows, or, where a question needs both, the one its explanation spends most words on. On the review
+  day and in a week test, which have no points of their own, it is the whole id of a point of the unit's study days
+  (`"a1u02d4.p1"`); a question may also name a point of an earlier unit when that page is the one that answers it
+  (a build item that only joins a place and -pe names the page on -pe and the accent). `"none"` says that no single
+  page answers the question. Read the two pages before you choose: the form is not always in the words of the
+  question (a question answered «Mbo'ehaópe» drills the page on Moõpa, not the one on -pa). The build checks that
+  the point exists and warns, unit by unit, of grammar questions that name none: for those the screens open the
+  day's pages without claiming a form, or, on a review day and in a week test, offer nothing. Words questions,
+  readings and listenings take no `point`.
 - Listening: `audio` is a list of lines `[speaker, text]` with speaker `N` (narrador, in Spanish at A1), `F` (mujer) or `M` (hombre);
   the item's `script` repeats the lines as `["Narrador: …", "Mujer: …"]`. No clips exist yet; the screens show a silent
   stand-in. Keep each line short.
@@ -109,12 +121,12 @@ every unit; a line that names unit 1 gives an example.
       { "id": "a1u<NN>d<N>.p2", … }
     ],
     "compare": { "intro": "…", "forms": [ { "form": "…", "tag": "…", "mark": "dot", "gn": "…", "es": "…" } ×3 ],
-                 "check": { "id": "a1u<NN>d<N>.c1", "kind": "choice", "area": "grammar", "label": "…", "q": "…", "options": [3], "answer": 1, "why": [3] } },
-    "drill": [ 4 choice + 2 build, ids a1u<NN>d<N>.d1 … d6 ],
-    "exam": [ 2 choice with explain + 1 build without hint, ids a1u<NN>d<N>.e1 … e3 ]
+                 "check": { "id": "a1u<NN>d<N>.c1", "kind": "choice", "area": "grammar", "label": "…", "point": "p1", "q": "…", "options": [3], "answer": 1, "why": [3] } },
+    "drill": [ 4 choice + 2 build, ids a1u<NN>d<N>.d1 … d6, each with its "point" ],
+    "exam": [ 2 choice with explain + 1 build without hint, ids a1u<NN>d<N>.e1 … e3, each with its "point" ]
   },
   "words": {
-    "gn": "<optional Guarani scene title>", "es": "<Spanish scene title>", "intro": "<one line: where we are>",
+    "gn": "<optional Guarani scene title>", "es": "<Spanish scene title>", "intro": "<one line: where we are, then what the screen is: «Tocá cada palabra»>",
     "sound": { "focus": "<the day's sound focus from the syllabus>", "letters": ["ẽ", "…"], "note": "<Spanish, 2-3 short sentences>",
                "pairs": [ ["<gn A>", "<es A>", "<gn B>", "<es B>"] ] },
     "words": [ { "id": "<ascii id>", "gn": "<word or short phrase>", "es": "<Spanish>", "parts": [["<piece>", "<meaning>"]], "note": "<optional>" } ×6-8 ],
@@ -148,12 +160,12 @@ mínimos»); never invent a word to make a pair. Where a day's focus is typing (
 ## The review day and the week test (`u<NN>-d6.json`, `u<NN>-test.json`)
 
 - Day 6 "Repaso de la semana": `points: []`; `compare.forms` holds the week's look-alikes (3-4 forms); drill 6 items mixing the
-  week; exam 3; words and skill as on any day (a reading: a short chat or sign using the week's forms; in unit 1, its
+  week; exam 3 (each of these ten with a `point` that is a whole id: `"a1u<NN>d3.p2"`); words and skill as on any day (a reading: a short chat or sign using the week's forms; in unit 1, its
   greetings). The syllabus gives day 6 no sound focus: its sound step looks back, with a `focus` that begins "Repaso:"
   and names the week's foci. Its `spell` names the week's hard words again (up to 4): the writing step asks for them
   once more, though they were typed on their own days, because writing them again is the review. On days 1 to 5 the
   screen leaves out a word typed on an earlier day, so list there words that are new to the learner's keyboard.
-- Week test: 20 items, ids `a1u<NN>t.1` … `a1u<NN>t.20`, each with `explain` (no `why`): 6 vocab, 8 grammar, 3 reading (with `passage`
+- Week test: 20 items, ids `a1u<NN>t.1` … `a1u<NN>t.20`, each with `explain` (no `why`): 6 vocab, 8 grammar (each with a `point`, a whole id), 3 reading (with `passage`
   repeated on each item that reads it, and `short` labels), 3 listening-as-text (a written "respuesta rápida": which reply fits),
   build items allowed. Answers spread over positions 1-4.
 

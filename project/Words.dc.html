@@ -25,10 +25,12 @@ a{color:#2F4FD0;text-decoration:none}a:hover{color:#1B2440}
 rt{font-size:9px;font-weight:500;color:#5A6382}
 @keyframes gn-pop{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
 @keyframes gn-wait{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes gn-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 50px 16px 34px; background: #F4F5F9; color: #1B2440; font-family: 'Nunito', 'Avenir Next', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{ rcSay }}</div>
 
 <div style="display: flex; align-items: center; gap: 10px; height: 44px; flex-shrink: 0">
 <a href="Today.dc.html" onClick="{{ toToday }}" aria-label="Cerrar la lección" data-gn-back="screen" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
@@ -104,16 +106,25 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 
 <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0">
 <h1 style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.3"><span lang="{{ titleLang }}">{{ titleMain }}</span> <span style="font-size: 15px; font-weight: 700; color: #5A6382">{{ titleSub }}</span></h1>
-<div style="font-size: 13px; font-weight: 500; line-height: 1.45; color: #5A6382">{{ intro }} Encontraste {{ count }} de {{ total }}.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 1.45; color: #5A6382">{{ sceneLine }}</div>
 </div>
 
-<div lang="gn" style="margin-top: 12px; padding: 12px; border-radius: 20px; background: #1B2440; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; flex-shrink: 0">
+<sc-if value="{{ rc.on }}" hint-placeholder-val="{{ false }}">
+<div style="order: 2; margin-top: 12px; padding: 12px 14px 14px; border-radius: 18px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
+<div style="display: flex; align-items: center; gap: 8px"><div style="flex-grow: 1; min-width: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: #B02A63">¿CÓMO SE DICE?</div><div role="img" aria-label="{{ rc.posAria }}" style="flex-shrink: 0; padding: 2px 8px; border-radius: 8px; background: #E8ECFB; color: #2F4FD0; font-size: 12px; font-weight: 800; white-space: nowrap">{{ rc.pos }}</div></div>
+<div style="font-size: 22px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere">«{{ rc.ask }}»</div>
+<div aria-live="polite" style="min-height: 24px; font-size: 13px; font-weight: 800; line-height: 24px; color: {{ rc.ink }}"><span lang="gn">{{ rc.vGn }}</span>{{ rc.vEs }}<span lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-size: 17px; font-weight: 700; color: #1B2440">{{ rc.vWord }}</span>{{ rc.vEnd }}</div>
+</div>
+</sc-if>
+
+<div lang="gn" style="order: 1; margin-top: 12px; padding: 12px; border-radius: 20px; background: #1B2440; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; flex-shrink: 0">
 <sc-for list="{{ words }}" as="w" hint-placeholder-count="8">
-<button onClick="{{ w.tap }}" aria-pressed="{{ w.on }}" style="position: relative; min-height: 46px; padding: 6px 10px; box-sizing: border-box; border-radius: 10px; font-size: 17px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; background: {{ w.bg }}; color: {{ w.ink }}; border: {{ w.edge }}; outline: {{ w.ring }}; box-shadow: {{ w.glow }}">{{ w.word }}<sc-if value="{{ w.badge }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; right: -7px; top: -7px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C2336F; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if></button>
+<button onClick="{{ w.tap }}" aria-pressed="{{ w.on }}" aria-disabled="{{ w.off }}" style="position: relative; min-height: 46px; padding: 6px 10px; box-sizing: border-box; border-radius: 10px; font-size: 17px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; background: {{ w.bg }}; color: {{ w.ink }}; border: {{ w.edge }}; outline: {{ w.ring }}; box-shadow: {{ w.glow }}; animation: {{ w.shake }}">{{ w.word }}<sc-if value="{{ w.tick }}" hint-placeholder-val="{{ false }}"><span role="img" lang="es" aria-label="Correcta" style="position: absolute; right: -7px; top: -7px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid #0B7A6B; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if><sc-if value="{{ w.cross }}" hint-placeholder-val="{{ false }}"><span role="img" lang="es" aria-label="No era esta" style="position: absolute; right: -7px; top: -7px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C7361E; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#C7361E" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></sc-if><sc-if value="{{ w.badge }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; right: -7px; top: -7px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C2336F; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if></button>
 </sc-for>
 </div>
 
-<div style="margin-top: 12px; padding: 12px 14px; border-radius: 18px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+<sc-if value="{{ rc.off }}" hint-placeholder-val="{{ true }}">
+<div style="order: 2; margin-top: 12px; padding: 12px 14px; border-radius: 18px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
 <div style="display: flex; align-items: flex-start; gap: 12px">
 <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <div lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; font-size: {{ d.size }}">{{ d.word }}</div>
@@ -137,13 +148,14 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-if>
 </div>
 
-<div style="margin-top: 12px; padding: 10px 14px; border-radius: 16px; background: #FFF4D6; display: flex; align-items: center; gap: 10px; flex-shrink: 0">
+<div style="order: 3; margin-top: 12px; padding: 10px 14px; border-radius: 16px; background: #FFF4D6; display: flex; align-items: center; gap: 10px; flex-shrink: 0">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
 <div style="font-size: 12.5px; font-weight: 700; line-height: 1.45">{{ writeLine }}<span lang="gn">{{ writeLetters }}</span>{{ writeEnd }}</div>
 </div>
+</sc-if>
 
 </div>
-<button onClick="{{ fromScene }}" style="flex-shrink: 0; margin-top: 10px; height: 54px; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Upeigua</span> · {{ fromSceneLabel }}</span></button>
+<button onClick="{{ fromScene }}" aria-disabled="{{ rc.wait }}" style="flex-shrink: 0; margin-top: 10px; height: 54px; border-radius: 16px; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: {{ rc.btn.border }}; background: {{ rc.btn.bg }}; color: {{ rc.btn.color }}; box-shadow: {{ rc.btn.shadow }}; cursor: {{ rc.btn.cursor }}"><span><span lang="gn">{{ rc.btnGn }}</span>{{ fromSceneLabel }}</span></button>
 </sc-if>
 
 <sc-if value="{{ atSpell }}" hint-placeholder-val="{{ false }}">
@@ -240,20 +252,37 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
              word has been shown in place of its clip stays read while the lesson is open, whatever arrives later.
              The scene's note belongs to the word it was true of: it shows on that word's card alone, for every word
              without a clip, and goes when another word is picked or a clip plays;
-     Aprender the scene: tap each word on the navy sign board to see it, its Spanish, its parts, and hear it;
+     Aprender the scene: tap each word on the navy sign board to see it, its Spanish, its parts, and hear it. Then
+             the same board asks the words back, before anything is written (the recall round): the card shows a
+             word's Spanish, the learner taps its chip; a right tap goes on by itself after a moment, a wrong one
+             shakes, the right chip lights up and «Siguiente» goes on. Every word once, in an order fixed for the
+             day (gnSpell.shuffle); the line under the title then says «Recordaste 7 de 8» and the chips missed
+             keep a dashed gold edge. The round's place is kept as it goes (prog kq: prompts answered, kc: of them
+             right, km: which of them were missed, a bit for each prompt in the day's order), so a lesson left in
+             it opens in it again, the words missed before it was left still marked; a lesson whose scene was done
+             before the round existed (ks, kw or k at 1) is never asked it. A chip is right when it is the word
+             asked for, or another word of the scene that means it too (che memby, «mi hijo, mi hija», for «mi
+             hijo»). For a screen reader the prompt comes before the board in the markup (drawn under it, by
+             order), and a line of its own says each new prompt and the round's count at the end;
      Escribir each word of words.spell typed three times with the Guarani keyboard (Spell.dc.html), one word after
              the other; Next stays shut until the word is typed. What was typed is kept (save: typed), so a word
              is never asked twice, here or in the typing game. The review day (día 6) is the exception: its list is
-             the week's hard words, and it asks for them again, because writing them once more is the review;
+             the week's hard words, and it asks for them again, because writing them once more is the review. There
+             `typed` cannot say where the writing stands (the words are in it from their own days), so the review
+             keeps its own count (prog kn: words written again), and a review left part way goes on from there,
+             also after the app was closed;
      Examen  the words check, one question as the exam asks it; once answered, its options stay with their marks
              and its blank holds the right answer, as in Drill and Exam.
-   Progress: ks 1 once the scene is read, kw 1 once everything is typed, k 1 when the lesson is done (Today).
+   Progress: ks 1 once the scene is read and its words asked back, kw 1 once everything is typed, k 1 when the
+   lesson is done (Today); kq, kc, km and kn as said above.
    The Sonido step keeps no progress of its own: a lesson left there opens there again, as Today shows it.
    props.view ('learn' | 'sound' | 'spell' | 'check') opens that step, for the moment boards: Sound.dc.html shows
    Sonido, WordsSpell.dc.html the writing step with its first word on its second time, part-way.
    On its own the artboard shows the designed moment: a1u01d4, Aprender, three words found, the third one open: the
    first word with parts after the first two (on a1u01d4 a question with -pa), so the card shows its Partes tiles.
    Lesson text comes only from the course (window.gnCourse); a day still unwritten shows "En preparación". */
+/* how many prompts of the round can carry a mark of their own in the day's progress (km) */
+const MISS_BITS = 30;
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -265,14 +294,30 @@ const alone = !(props && props.go);
 const steps = L.sound || view === 'sound' ? ['sound', 'learn', 'spell', 'check'] : ['learn', 'spell', 'check'];
 /* the words to type, worked out once: those typed before this lesson opened are left out. On the review day the
    week's words are asked again, whatever was typed on their own days; what counts as written there is only what
-   this review itself has written (all of it once its writing step is done, as on any day opened again) */
-const queue = this.queue(L, !L.review ? app.typed || [] : p.kw || p.k ? L.list.map((w) => w.gn) : this.again(L.sid));
+   this review itself has written: the first kn words of its list (kept with the day's progress, so the place holds
+   across a reload), all of it once its writing step is done, as on any day opened again */
+this.knBase = Math.max(0, Math.floor(+p.kn || 0));
+let queue = this.queue(L, !L.review ? app.typed || [] : p.kw || p.k ? L.list.map((w) => w.gn) : []);
+if (L.review) queue = queue.slice(Math.min(queue.length, this.knBase));
+/* the recall round (the words asked back on the board, after the scene): not for a lesson whose scene was done
+   before (rcSkip: such a day is never asked it, and a moment board shows none); one left part way opens where it
+   was (rc: the prompt on show, how many were right); one finished whose scene was not left yet shows its count */
+const asks = this.recallList(L).length;
+const kq = Math.min(asks, Math.max(0, Math.floor(+p.kq || 0)));
+const kc = Math.min(kq, Math.max(0, Math.floor(+p.kc || 0)));
+const rcSkip = !!(p.ks || p.kw || p.k) || !!view;
+/* the words missed so far, from the saved marks (km: a bit for each prompt answered wrong, in the day's order); a
+   save from before the marks were kept has none, and the count then says how many were missed without marking any */
+const dealt = this.recallList(L);
+const missedBefore = dealt.slice(0, kq).filter((w, i) => this.missBit(p.km, i)).map((w) => w.id);
+const rc = !rcSkip && !alone && kq > 0 && kq < asks ? { i: kq, right: kc, pick: null, ok: false, missed: missedBefore } : null;
+const rcDone = !rcSkip && !alone && asks > 0 && kq >= asks ? { n: asks, right: kc, missed: missedBefore } : null;
 /* a moment board opens its step; on its own the artboard opens the scene; in the app a lesson part-way through
    opens where it was left, a finished one from the start */
 let at = 0;
 if (view && steps.indexOf(view) >= 0) at = steps.indexOf(view);
 else if (alone) at = steps.indexOf('learn');
-else at = p.k ? 0 : p.kw ? steps.indexOf('check') : p.ks ? steps.indexOf('spell') : 0;
+else at = p.k ? 0 : p.kw ? steps.indexOf('check') : p.ks ? steps.indexOf('spell') : rc || rcDone ? steps.indexOf('learn') : 0;
 const first = L.list[0] ? L.list[0].id : null;
 /* inside the prototype the first word is open; on its own the artboard shows three words found, the third open:
    the first word that has parts, so the card shows its Partes tiles (else simply the third word) */
@@ -298,7 +343,7 @@ if (!this.has(this.pairKey(L, 0))) silentAt = 'p0';
    later); waitAt: the pair tapped while its clip was on its way; quietWord: the scene word whose speaker was tapped
    without a clip to play (its card says why: wordWhy is what the clip's state was then); wordWait: the scene word
    tapped while its clip was on its way */
-this.state = { ...base, quiz: null, playing: false, steps, step: steps[at], reached: at, queue, qi: 0, qDone: false, wPass: 0, heard, picks, pairOn: -1, silentAt, shown: {}, waitAt: -1, quietWord: null, wordWhy: '', wordWait: null };
+this.state = { ...base, quiz: null, playing: false, steps, step: steps[at], reached: at, queue, qi: 0, qDone: false, wPass: 0, heard, picks, pairOn: -1, silentAt, shown: {}, waitAt: -1, quietWord: null, wordWhy: '', wordWait: null, rc, rcDone, rcSkip };
 /* a sound file came in, failed or is late (the engine's `gnsound`): the pair or the word that waits for it plays */
 this.onSound = () => this.soundCame();
 }
@@ -366,12 +411,30 @@ const check = opts.length && +w.check.answer >= 1 && +w.check.answer <= opts.len
 const at = C && sid ? C.parse(sid) : null;
 return { sid, day, w, list, sound, pairs, spell, check, review: !!at && at.day === 6 };
 }
-/* the words a review day has written in this visit, by day: a review left part way goes on with those still to write
-   for as long as the app stays open (they are in `typed` already, from their own days, so `typed` cannot tell) */
-again(sid) {
-const bag = window.__gnAgain = window.__gnAgain || {};
-bag[sid] = bag[sid] || [];
-return bag[sid];
+/* the words the recall round asks, in the order it asks them: every word of the scene that has a meaning to show,
+   dealt by the day (the same order whenever the lesson is opened, so a round left part way goes on with the words
+   it had not asked yet); none when the scene has fewer than two */
+recallList(L) {
+const S = window.gnSpell;
+const list = (L.list || []).filter((w) => w && w.id && w.es);
+if (list.length < 2) return [];
+return S && S.shuffle ? S.shuffle(list, (L.sid || '') + '|recall') : list.slice().reverse();
+}
+/* the marks of the prompts answered wrong (km, kept with the day's progress): a bit for each prompt, by its place in
+   the day's order, up to MISS_BITS of them (no scene is that long; a prompt past them is counted, not marked) */
+missBit(km, i) {
+const n = Math.max(0, Math.floor(+km || 0));
+return i >= 0 && i < MISS_BITS && Math.floor(n / Math.pow(2, i)) % 2 === 1;
+}
+/* the round goes on to its next prompt, or ends: the scene is back, with the count and the words missed marked (the
+   first of them open on the card) */
+recallOn() {
+clearTimeout(this.rcTimer);
+const r = this.state.rc;
+if (!r || r.pick == null) return;
+const n = this.recallList(this.lesson(this.props)).length;
+if (r.i + 1 >= n) this.setState({ rc: null, rcDone: { n, right: r.right, missed: r.missed }, sel: r.missed[0] || this.state.sel, playing: false, quietWord: null, wordWait: null });
+else this.setState({ rc: { i: r.i + 1, right: r.right, pick: null, ok: false, missed: r.missed } });
 }
 queue(L, typed) {
 const C = window.gnCourse;
@@ -411,6 +474,7 @@ this.hush();
 hush() {
 clearTimeout(this.timer);
 clearTimeout(this.pairTimer);
+clearTimeout(this.rcTimer);
 this.waiting = null;
 if (window.gnSound) window.gnSound.stop();
 }
@@ -621,24 +685,104 @@ fromSound: () => goStep(at + 1),
 });
 
 /* ---------- the scene ---------- */
+/* the recall round: the words of the scene, asked back on the same board. r: the round under way (the prompt on
+   show, the chip tapped for it), rcOver: its count once it is over; rcAns: the prompt on show has its answer */
+const asks = this.recallList(L);
+const r = s.rc && asks[s.rc.i] ? s.rc : null;
+const rcOver = !r ? s.rcDone : null;
+const target = r ? asks[r.i] : null;
+const rcAns = !!r && r.pick != null;
+/* A chip is the answer when it is the word asked, or another word of the scene that means the same: with the very
+   same meaning, or with the meaning asked among its own (che memby, «mi hijo, mi hija», is right for «mi hijo»,
+   which asks for che ra'y: both are in the scene). A meaning that is a sentence («Bien, ¿y vos?») is one meaning,
+   not a list */
+const sense = (t) => (C ? C.fold(plain(t || '')) : plain(t || '').toLowerCase().trim());
+const senses = (t) => (/[¿?¡!]/.test(plain(t || '')) ? [] : plain(t || '').split(/\s*[,;]\s*/).map(sense).filter(Boolean));
+const fits = (w) => !!target && (w.id === target.id || sense(w.es) === sense(target.es) || senses(w.es).indexOf(sense(target.es)) >= 0);
+const pickRecall = (w) => () => {
+const now = this.state.rc;
+if (!now || now.pick != null || !target) return;
+const ok = fits(w);
+const right = now.right + (ok ? 1 : 0);
+/* kept at once, so a lesson left here opens on the next prompt, and a word missed stays marked (km) */
+const had = Math.max(0, Math.floor(+(this.app(this.props).prog || {}).km || 0));
+const km = ok || now.i >= MISS_BITS || this.missBit(had, now.i) ? had : had + Math.pow(2, now.i);
+save({ prog: km > 0 ? { kq: now.i + 1, kc: right, km } : { kq: now.i + 1, kc: right } });
+this.setState({ rc: { i: now.i, right, pick: w.id, ok, missed: ok ? now.missed : now.missed.concat(target.id) } });
+/* a right answer goes on by itself after a moment; a wrong one waits for «Siguiente», the right chip lit */
+if (ok) this.rcTimer = setTimeout(() => this.recallOn(), 900);
+};
+const missed = rcOver ? rcOver.missed : [];
 const words = L.list.map((w) => {
+if (r) {
+const mine = rcAns && r.pick === w.id;
+const lit = rcAns && !r.ok && w.id === target.id;
+return {
+word: w.gn,
+on: false,
+off: rcAns,
+badge: false,
+tick: mine && r.ok,
+cross: mine && !r.ok,
+bg: mine ? (r.ok ? '#E0F3EF' : '#FDEBE6') : lit ? '#2A3560' : 'transparent',
+ink: mine ? '#1B2440' : lit ? '#F2B43A' : '#FFFFFF',
+edge: mine ? (r.ok ? '2px solid #0B7A6B' : '2px solid #C7361E') : '2px solid #6E7BA8',
+ring: lit ? '3px solid #F2B43A' : 'none',
+glow: lit ? '0 0 0 5px #1B2440' : 'none',
+shake: mine && !r.ok ? 'gn-shake 320ms ease-out' : 'none',
+tap: pickRecall(w),
+};
+}
 const on = s.sel === w.id;
 const found = s.found.indexOf(w.id) >= 0;
+const again = missed.indexOf(w.id) >= 0;
 return {
 word: w.gn,
 on,
-badge: found && !on,
+off: false,
+badge: found && !on && !again,
+tick: false,
+cross: false,
 bg: on ? '#2A3560' : 'transparent',
 ink: on ? '#F2B43A' : '#FFFFFF',
-edge: found ? '2px solid #6E7BA8' : '2px dashed #6E7BA8',
+/* a word missed in the round keeps a dashed gold edge until the lesson is left: it is the one to look at again */
+edge: again ? '2px dashed #F2B43A' : found || rcOver ? '2px solid #6E7BA8' : '2px dashed #6E7BA8',
 ring: on ? '3px solid #F2B43A' : 'none',
 glow: on ? '0 0 0 5px #1B2440' : 'none',
+shake: 'none',
 tap: () => {
 this.hush();
 this.setState({ sel: w.id, found: found ? this.state.found : this.state.found.concat(w.id), playing: false, quietWord: null, wordWait: null });
 },
 };
 });
+/* the round is asked when the scene is left for the first time: not on a day whose scene was done before it existed */
+const askRecall = !r && !rcOver && !s.rcSkip && asks.length > 0;
+const SHUT = { border: '2px solid #C9D0E3', bg: '#DDE1EC', color: '#5A6382', shadow: 'none', cursor: 'default' };
+const OPEN = { border: '2px solid #1B2440', bg: '#2F4FD0', color: '#FFFFFF', shadow: '0 4px 0 #1B2440', cursor: 'pointer' };
+/* the count, and where to look again: the marks are spoken of only when every word missed carries one (a save from
+   before the marks were kept says how many came back and marks none: «La que faltó…» for two was the slip) */
+const lostN = rcOver ? rcOver.n - rcOver.right : 0;
+const recalled = rcOver ? (rcOver.right >= rcOver.n ? '¡Recordaste las ' + rcOver.n + '!' : 'Recordaste ' + rcOver.right + ' de ' + rcOver.n + '.') + (missed.length && missed.length === lostN ? (missed.length === 1 ? ' La que faltó tiene el borde punteado: mirala de nuevo.' : ' Las que faltaron tienen el borde punteado: miralas de nuevo.') : '') : '';
+/* the word tapped, where it was right without being the one the prompt had in mind (it is what the line then names) */
+const tapped = rcAns && r.ok ? L.list.filter((w) => w.id === r.pick)[0] || target : target;
+const rcView = {
+on: !!r,
+off: !r,
+wait: !!r && !rcAns,
+pos: r ? (r.i + 1) + ' / ' + asks.length : '',
+posAria: r ? 'Palabra ' + (r.i + 1) + ' de ' + asks.length : '',
+ask: target ? plain(target.es || '') : '',
+ink: !rcAns ? '#5A6382' : r.ok ? '#0B7A6B' : '#C7361E',
+vGn: rcAns && r.ok ? '¡Iporã!' : '',
+vEs: !r || !rcAns ? '' : r.ok ? ' ¡Correcto! · ' : 'Casi. Se dice ',
+vWord: rcAns && tapped ? tapped.gn : '',
+vEnd: rcAns && !r.ok ? '.' : '',
+/* for a screen reader, in a line of its own: each new prompt as it comes, and the count when the round is over */
+say: r && !rcAns ? 'Palabra ' + (r.i + 1) + ' de ' + asks.length + ': «' + (target ? plain(target.es || '') : '') + '»' : rcOver ? recalled : '',
+btn: r && !rcAns ? SHUT : OPEN,
+btnGn: r && !rcAns ? '' : 'Upeigua',
+};
 const cur = L.list.filter((w) => w.id === s.sel)[0] || L.list[0] || { id: '', gn: '', es: '', parts: [] };
 /* the open word's clip, and where it stands now (here, on its way, or why not) */
 const wordKey = L.sid && cur.id ? L.sid + '.w.' + cur.id : '';
@@ -666,10 +810,14 @@ Object.assign(base, {
 titleLang: L.w && L.w.gn ? 'gn' : 'es',
 titleMain: (L.w && (L.w.gn || L.w.es)) || 'Palabras',
 titleSub: L.w && L.w.gn ? titleEs : '',
-intro: (L.w && L.w.intro) || 'Tocá cada palabra para verla y escucharla.',
+/* the line under the title says what the screen is: the scene's own line and how many of its words were opened; in
+   the round, what to do; after it, how many came back */
+sceneLine: r ? '¿Te acordás? Ahora al revés: leé el significado y tocá la palabra en guaraní.' + (r.i > 0 || rcAns ? ' Vas ' + r.right + ' de ' + (r.i + (rcAns ? 1 : 0)) + '.' : '')
+: ((L.w && L.w.intro) || 'Tocá cada palabra para verla y escucharla.') + ' ' + (rcOver ? recalled : 'Viste ' + s.found.length + ' de ' + L.list.length + '.'),
 words,
-count: s.found.length,
-total: L.list.length,
+rc: rcView,
+/* the round's line for a screen reader (the scene's step only) */
+rcSay: s.step === 'learn' ? rcView.say : '',
 d: {
 word: cur.gn,
 gloss: cur.es || '',
@@ -725,9 +873,19 @@ wordLoading: wordComing,
 writeLine,
 writeLetters,
 writeEnd,
-/* with nothing to type (all of it typed before), straight on to the question */
-fromScene: () => { save({ prog: Q ? { ks: 1 } : { ks: 1, kw: 1 } }); goStep(Q ? at + 1 : at + 2); },
-fromSceneLabel: Q ? 'Siguiente: escribir' : 'Siguiente: la pregunta',
+/* the scene's button: first to the recall round, where there is one to ask; in the round it goes on from an answered
+   prompt; then on to the writing, or, with nothing to type (all of it typed before), straight to the question */
+fromScene: () => {
+if (r) { this.recallOn(); return; }
+if (askRecall) {
+this.hush();
+this.setState({ rc: { i: 0, right: 0, pick: null, ok: false, missed: [] }, playing: false, quietWord: null, wordWait: null });
+return;
+}
+save({ prog: Q ? { ks: 1 } : { ks: 1, kw: 1 } });
+goStep(Q ? at + 1 : at + 2);
+},
+fromSceneLabel: r ? (rcAns ? (r.i + 1 >= asks.length ? ' · Listo' : ' · Siguiente') : 'Tocá una palabra del tablero') : askRecall ? ' · Siguiente: ¿te acordás?' : Q ? ' · Siguiente: escribir' : ' · Siguiente: la pregunta',
 });
 
 /* ---------- typing the words ---------- */
@@ -774,9 +932,11 @@ wSize: 358,
    the pad is played again, and never past the list */
 wFinished: () => {
 if (!item) return;
-const had = ((this.props.app && this.props.app.prog) || {}).kn || 0;
-save(Object.assign({ typed: [item.w.gn] }, this.state.qDone ? {} : { prog: { kn: Math.min(L.spell.length, had + 1) } }));
-if (L.review) this.again(L.sid).push(item.w.gn);
+/* kn serves two readers: the day's page («3 escritas») and, on the review day, the place to go on from. It is how
+   many words this lesson's writing step has written: the place in the queue on top of what an earlier sitting wrote
+   (knBase), so a word counts once however often its pad is played again, and never past the list. On the review day
+   the word is in `typed` already, from its own day, and this count is all that says where the writing stands */
+save({ typed: [item.w.gn], prog: { kn: Math.min(L.spell.length, this.knBase + qi + 1) } });
 this.setState({ qDone: true });
 },
 /* the pad says which time is on: from memory, the word above it is hidden */

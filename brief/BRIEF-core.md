@@ -148,6 +148,7 @@ Keyframes (prefix gn-):
 `@keyframes gn-fade{from{opacity:0}to{opacity:1}}` (overlays, 160ms) ·
 `@keyframes gn-stamp{0%{opacity:0;transform:scale(1.8) rotate(-20deg)}55%{opacity:1;transform:scale(.92) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-9deg)}}` (500ms ease-out both) ·
 `@keyframes gn-wait{0%,100%{opacity:1}50%{opacity:.3}}` (the icon of a sound control that was tapped while its clip was on its way and will play by itself, 1.4s ease-in-out infinite: §6) ·
+`@keyframes gn-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}` (a chip tapped that was not the word asked for, once, 320ms ease-out: the words lesson's round) ·
 and always `@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}`.
 Copy them exactly: in the app every board's rules land in one style sheet, where a board that declares one of these
 differently changes it for all (`tools/lint-board.mjs` stops such a board).
@@ -180,7 +181,25 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   `.e1…` (exam-style), `.k1` (words check), `.r1` (skill item), `a1u01t.1…` (week test). `C.sid(unit, day|'t')`, `C.parse(id)` → `{ level, unit, day }`.
 - Course: `C.units()`, `C.unit(n)` → `{ n, gn, es, days[6], test[ids] }`, `C.sessions()` → `[{ id, unit, day, kind: 'study'|'review'|'test', ready, title }]`,
   `C.session(id)`, `C.day(id)`, `C.item(id)`.
-- Progress: `done[sid] = { g: 0..3, ks, kw, k, r, say, kn }` (`say: 1` once the «Decir» round of the day's drill was marked; a day is complete without it. `kn`: how many words the day's words lesson had written, one more with each word it finished, never past the day's list: the sealed day's «3 escritas». The installed app saves these two a second time beside `done`, as `doneMore`, because a build from before them drops what it does not know inside `done` and carries what it does not know beside it: gn-app.js puts them back when such a save comes home); `C.complete(state, s)`; `C.progress(state, lv)` → `{ units: [{ n, es, gn, of, done, full }], unitsDone, stamps, exam, passed }`.
+- Progress: `done[sid] = { g: 0..3, ks, kw, k, r, say, kn }` (`say: 1` once the «Decir» round of the day's drill was marked; a day is complete without it. `kn`: how many words the day's words lesson has written, one more with each word it finishes, never past the day's list: the sealed day's «3 escritas», and, on a review day, whose words were typed on their own days, the place its writing goes on from when the lesson is opened again. The installed app saves these two a second time beside `done`, as `doneMore`, because a build from before them drops what it does not know inside `done` and carries what it does not know beside it: gn-app.js puts them back when such a save comes home); `C.complete(state, s)`; `C.progress(state, lv)` → `{ units: [{ n, es, gn, of, done, full }], unitsDone, stamps, exam, passed }`.
+  Three more keys of a day's progress are places inside the words lesson, not steps (`C.complete` does not read them;
+  like the steps they only ever grow, and the app keeps the counts up to 60: gn-app.js `PROG`): `kq` and `kc`, the
+  prompts answered in the round that asks the scene's words back and how many of them right; and `km`, which of them
+  were missed, a bit for each of the round's first 30 prompts in the day's order (2 to the power of the prompt's
+  place; adding a mark only makes the number larger, so it merges like the rest). With `kn`, above, they say where a
+  lesson left part way opens.
+- The rule behind a question: `C.ruleOf(id)` → `{ sid, tp, form, more, day }` or null: the teach page (session, point)
+  a question came from, its form as plain text, and whether that day has another form. The content says which page:
+  a grammar question (a day's compare check, a drill item, an exam-style item; a grammar item of a week test) carries
+  `point`, the id of the point it drills (`a1u02d4.p1`, or `''` when no single page answers it; in the day files it
+  is written `"p1"`, a whole id or `"none"`: brief/CONTENT-BRIEF.md, and the build checks that the point exists).
+  Nothing is guessed: an id says the day and the step, not which of the day's two forms a question drills, and a
+  matcher that read the forms off the words of the question opened the wrong page for one question in six. A
+  question that names no point (a unit written before the field) is placed as far as its id places it: one of a
+  study day belongs to that day's pages, which of them is not known, so the answer is the day's first page with
+  `day: true`, and a screen then says «Ver las reglas del día» and claims no form; one of a review day or of a week
+  test, which have no pages of their own, gets null. Words, reading and listening items, the level exam and the
+  placement check have no rule page. Notebook and Review offer «Ver la regla» where it answers.
 - Plan: `plan = { start, target: 'YYYY-MM-DD' | null, pace: 'fit'|'steady', minutes: 15|30|45, from? }`. No target = one session a day.
   `from` (a plan made again part way through a level: the goal screen reached from Main's date chip or from Progreso)
   is how many sessions were already behind the learner: they keep the days just before `start`, and only the rest is
@@ -260,6 +279,26 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   and `C.wordEms(text, ui)` → its widest word: a screen asks before it draws whether a word fits its button, and steps the
   size down or stacks the options instead of breaking the word. `C.mixed(text)` → the pieces `{ t, gn, es }` of a Spanish
   line that quotes Guarani (a day's title, a sound focus), the words that can only be Guarani marked, for `lang="gn"`.
+- **Spanish or Guarani: one rule, in the engine.** A question of the course mixes the two (a Spanish question about
+  a Guarani word, a Guarani dialogue with a stage direction, four Spanish meanings as options), and the content
+  format does not say which is which. Every screen that draws a question outside its lesson asks the engine, so
+  that the question, each option and each result row carry their own `lang` (Review, Notebook, the exam-style
+  runner; a screen reader then reads each with the right voice):
+  `C.langOf(text, item)` → `'es'` or `'gn'` for one line, an option or an answer. A mediation item is Spanish. Else
+  the line is read without what it quotes (« », brackets, a speaker's label before a colon): "¿" or "¡" make it
+  Spanish; then its words vote, by the course's own vocabulary (every Guarani field of every loaded level against
+  every Spanish one: a word that can only be Guarani, or one seen at least twice as often on one side than on the
+  other; names and words too short to tell are left out; "a" before a capital is the Spanish preposition, «A
+  Itauguá.»); a line that is nothing but a stage direction is Spanish; a line with no vote takes the side of the
+  item's options together when they lean by two votes or more; failing that it is Spanish when the item's question
+  is one plain Spanish question and nothing else (it opens with "¿" and holds no blank, no quote and no Guarani:
+  «¿Adónde va la mujer?» answered with four towns, or with a name alone); and else Guarani, the language of the
+  course (a Guarani word misspelt on purpose, under a question that sets its scene in Spanish, stays Guarani).
+  `C.tongues(segs, item)` → the segments of `C.rich`, cut finer where the language changes, each with `lang`: the
+  rule is applied line by line; inside a Spanish line what stands in « » is asked on its own and the words that can
+  only be Guarani are marked (`C.mixed`); inside a Guarani line a stage direction in brackets is Spanish. A line
+  break is a piece of its own (`{ t: '\n', nl: true }`), and a blank or a ruby is never cut. Draw each piece in a
+  `<span lang="{{ g.lang }}">`, and give the box the language of the line as a whole.
 - Areas: `C.area(key)` → `{ key, es, tagBg, tagColor }` for `vocab` Palabras, `grammar` Gramática, `reading` Lectura, `listening` Escucha,
   `mediation` Mediación, `sound` Sonido y letra. Week test results store `areas: { vocab: { right, of }, … }`.
 - State: `C.fresh()` → `{ screen: 'Goal', started, level, plans, plan, cur, done, tests, exams, mistakes, tp, set, placement, typed, seen, seenLate, voice }`;
@@ -273,11 +312,26 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   review has three doors too (the notebook, Main's row, Today's row) and its door is kept the same way, but its two
   ways out differ, so the board asks by name: «Volver al cuaderno» calls `go('Notebook')`, and the cross
   `go(app.opener)`.
-- `C.view(state)` → `{ status, plan, plans, sid, session, unit, day, prog, done, tests, exams, exam, tp, set, opener, mistakes, review, seen, days, typed, voice, placement, profile, exposure, used, sealed, level, meta, levels, progress }` (`plans`: the other levels' plans; `profile`: the goal's answers; `exposure`: the week's «lo usé» chips of a save from before the log, which no screen reads now; `used`: `C.usage` of the log; `sealed`: the day sealed last and its date, or null; `voice`: the synthetic voice is on;
+  A rule looked up is kept the same way: `save({ look: { sid, tp, from: 'Notebook' | 'Review' } })` then
+  `go('Teach')` (`look` is the host's, never saved: the app's list of saved fields does not hold it, and nothing of
+  the lesson in use moves: not `cur`, not `tp`, no step, no day with study). `go` to any screen but Teach drops it,
+  and going back to the review from such a page leaves the review's own door as it was.
+  And so is a sealed session looked at again: `save({ peek: id, tp: 0, set })` then `go('Today')` (or `'WeekTest'`),
+  where a session to do is picked with `save({ cur: id, … })`. While the day's screens are up (its page, its
+  lessons, its week test, the review and the practice sections a day leads to and comes back from) `peek` is the
+  session in use (`C.current`): `app.sid`, `app.day`, `app.prog` and a `prog` saved are that day's. `go` to any
+  other screen drops it, and so does `save({ cur })` or a change of level; `cur`, which is saved, never moves for a
+  look back, so the learner's place survives it (the week path, «Hoy», Progreso's unit and the map go by the next
+  session). On the way back to the week path `go` leaves `wk`, that day's unit, for the path to open on once as a
+  week moved to with its arrows (`app.wk` on Main; any other screen forgets it). Neither is a saved field.
+- `C.view(state)` → `{ status, plan, plans, sid, session, unit, day, prog, done, tests, exams, exam, tp, set, opener, look, wk, mistakes, review, seen, days, typed, voice, placement, profile, exposure, used, sealed, level, meta, levels, progress }` (`plans`: the other levels' plans; `profile`: the goal's answers; `exposure`: the week's «lo usé» chips of a save from before the log, which no screen reads now; `used`: `C.usage` of the log; `sealed`: the day sealed last and its date, or null; `voice`: the synthetic voice is on;
   `review`: `{ n, due, size, done, minutes }` of today's sitting for this level; `days`: `C.days(seen)` and `since`;
-  `opener`: the screen that opened the one on show, while that is a practice section or the review, else null).
-  `sid` is the session picked on the week path (`cur`), else the next one due; with every written session done it is the last
-  day written, so the path stays on the last week done.
+  `opener`: the screen that opened the one on show, while that is a practice section or the review, else null;
+  `look`: on Teach, the rule that is being looked up, `{ sid, tp, from }`, when its session exists, else null: Teach
+  then shows that page and leads back to `from`).
+  `sid` is the sealed session being looked at again (`peek`, while its screens are up), else the session picked on the
+  week path (`cur`), else the next one due; with every written session done it is the last day written, so the path
+  stays on the last week done. `status.next` is where the learner stands in the plan, whatever is on show.
 - Sound: `window.gnSound` — `has(key)`, `ms(key)`, `kind(key)` ('human' | 'synthetic' | ''), `cues(key)` (where each line of a clip put
   together from lines ends, in ms; null for one recording), `any()`, `unlock()`, `play(key)`, `stop()`, `on()`, `at()`, `over()`,
   `synthetic(on)` (the learner's switch: off, a voice model's clips count as missing). A sound control
@@ -357,7 +411,8 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   skill: reading:   { kind: 'reading', es, ask, seconds, passage (gn, markup), strategy, item: Item }
          listening: { kind: 'listening', es, situation, ask, item: Item (+ script: [[speaker, gn]]), audio: [[N|M|F, gn]] } }
 Point = { id, form (gn), gloss (es), connect: [{ pos (es), rule (gn with {hl}) }], examples: [{ gn, es, parts?: [[gn, es]] }], watch: { note (es), bad (gn), good (gn) } }
-Item  = choice: { id, kind: 'choice', area, label, q (with "(   )" blank or _underlined_ word, ^clue^), options, answer (1-based), why[] | explain, short? }
+Item  = choice: { id, kind: 'choice', area, label, point? (a grammar question: the id of the teach point it drills, '' for none: §6, C.ruleOf),
+                  q (with "(   )" blank or _underlined_ word, ^clue^), options, answer (1-based), why[] | explain, short? }
         build:  { id, kind: 'build', area, label, join: 'word'|'sentence', before, after, tiles (right order), bank (display order), hint?, full, es, explain }
                 (Yaoki's ★ "star" item becomes Guarani "build": join 'word' glues morphemes into one word — nd + a + guata + i → ndaguatái;
                  the joined spelling to show is `full`, never the raw concatenation, because accents move; join 'sentence' puts word tiles in order)

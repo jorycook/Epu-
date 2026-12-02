@@ -175,12 +175,16 @@
     if (whole(p.from, 1, 2000) != null) out.from = p.from;
     return out;
   }
-  /* a study session's progress: g the grammar steps (0 to 3), ks kw k the words lesson, r the reading or listening */
-  var PROG = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+  /* a study session's progress: g the grammar steps (0 to 3), ks kw k the words lesson, r the reading or listening;
+     and where the words lesson stands inside its steps: kq, kc the recall round (prompts answered, of them right),
+     kn the writing (how many words this lesson has written: the day's page counts them, «3 escritas», and on the
+     review day, whose words were typed on their own days, the writing goes on from there). Counts of a scene's
+     words: never more than a scene could hold, and kn never more than the day's own list. km: which prompts of the
+     round were answered wrong, a bit for each of its first 30 (the words to look at again stay marked when a lesson
+     is left in the round). A save from before they existed has none, and its lessons open as they did */
+  var PROG = { g: 3, ks: 1, kw: 1, k: 1, r: 1, kq: 60, kc: 60, kn: 60, km: 1073741823 };
   /* say: the «Decir» round at the end of the drill, done (it seals nothing: a day from before the round is whole without it) */
   PROG.say = 1;
-  /* kn: how many words the day's words lesson had written (Today's «3 escritas»): at most the day's own list */
-  PROG.kn = 40;
   function spellCount(id) { var d = C.day(id); var w = d && d.words; return w && Array.isArray(w.spell) ? w.spell.length : 0; }
   function progOk(p, id) {
     p = obj(p);

@@ -42,49 +42,49 @@
   "explain": "Moõpa es «¿dónde?», y reiko, «vivís»: «¿dónde vivís?». ¿Cómo andás? es Mba'éichapa reiko?, ¿qué querés? es Mba'épa reipota? y ¿cuánto cuesta? es Mboýpa ovale?"
  },
  {
-  "id": "a1u01t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u01t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d2.p2",
   "q": "(Ana y Vicente son de Paraguay. Se lo cuentan a Moisés, un chico de Argentina.)\nAna: (   ) Paraguaigua.",
   "options": ["Ñande", "Ore", "Peẽ", "Ha'ekuéra"],
   "answer": 2,
   "explain": "Ana habla de ella y de Vicente, y Moisés, el que escucha, no está en el grupo: Ore Paraguaigua, «somos de Paraguay». Ñande incluiría a Moisés, que es de Argentina; peẽ es «ustedes» y ha'ekuéra, «ellos»."
  },
  {
-  "id": "a1u01t.8", "kind": "choice", "area": "grammar", "label": "Qué significa",
+  "id": "a1u01t.8", "kind": "choice", "area": "grammar", "label": "Qué significa", "point": "a1u01d2.p2",
   "q": "Rosa le dice a Juan: «Jajotopáta.» ¿Quiénes se van a ver?",
   "options": ["Rosa y otra persona, sin Juan", "Juan y otra persona", "Rosa y Juan", "Otras personas"],
   "answer": 3,
   "explain": "Jajotopáta empieza con ja-, el «nosotros» de ñande, que incluye al que escucha. Rosa se lo dice a Juan, así que los que se van a ver son Rosa y Juan. Sin Juan sería un «nosotros» como ore."
  },
  {
-  "id": "a1u01t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u01t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d3.p1",
   "q": "A: Mávapa ha'e?\nB: Che angirũ. (   ) Rosa.",
   "options": ["Che réra", "Nde réra", "Héẽ", "Héra"],
   "answer": 4,
   "explain": "A pregunta quién es (Mávapa ha'e?), y B habla de otra persona, su amiga: el nombre de ella es héra. Héra Rosa: se llama Rosa. Che réra sería el nombre de B, nde réra el de A, y héẽ es «sí»."
  },
  {
-  "id": "a1u01t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u01t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d5.p1",
   "q": "(Vicente y Teresa le sirven tereré a Ana.)\nAna: Aguyjevete (   ).",
   "options": ["peẽme", "ndéve", "chéve", "nde"],
   "answer": 1,
   "explain": "Ana les da las gracias a dos personas, Vicente y Teresa: «a ustedes» es peẽme. Ndéve es «a vos», para una sola persona; chéve es «a mí», y nde solo, sin -ve, no quiere decir «a vos»."
  },
  {
-  "id": "a1u01t.11", "kind": "choice", "area": "grammar", "label": "Elegí la respuesta",
+  "id": "a1u01t.11", "kind": "choice", "area": "grammar", "label": "Elegí la respuesta", "point": "a1u01d4.p1",
   "q": "A: Nde ru oñe'ẽpa guaraníme?\nB: (   ), oñe'ẽ guaraníme.",
   "options": ["Nahániri", "Mávapa", "Héẽ", "Jajotopáta"],
   "answer": 3,
   "explain": "B dice que su papá habla guaraní (oñe'ẽ guaraníme), así que responde que sí: Héẽ. Nahániri es «no», Mávapa pregunta «¿quién?» y Jajotopáta es para despedirse."
  },
  {
-  "id": "a1u01t.12", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u01t.12", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d4.p2",
   "q": "A: (   ) ovale ko so'o?\nB: Treinta mil.",
   "options": ["Mboýpa", "Mba'épa", "Moõpa", "Mávapa"],
   "answer": 1,
   "explain": "B responde con un precio, treinta mil: la pregunta es Mboýpa ovale?, «¿cuánto cuesta?». Mba'épa pregunta qué, moõpa dónde y mávapa quién."
  },
  {
-  "id": "a1u01t.13", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+  "id": "a1u01t.13", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u01d2.p2", "join": "word",
   "before": "(Rosa les habla a Juan y a Moisés.)\nRosa: ", "after": " guaraníme?",
   "tiles": ["pe", "ñe'ẽ", "pa"], "bank": [2, 0, 1],
   "full": "(Rosa les habla a Juan y a Moisés.)\nRosa: Peñe'ẽpa guaraníme?",
@@ -92,7 +92,7 @@
   "explain": "pe, ñe'ẽ, pa. Rosa les habla a dos personas, Juan y Moisés, así que el verbo lleva pe-, el de peẽ («ustedes»): pe- + ñe'ẽ = peñe'ẽ, «hablan». -pa va al final y hace la pregunta: peñe'ẽpa. El acento sigue en la ẽ, y la tilde nasal ya lo marca."
  },
  {
-  "id": "a1u01t.14", "kind": "build", "area": "grammar", "label": "Armá la oración", "join": "sentence",
+  "id": "a1u01t.14", "kind": "build", "area": "grammar", "label": "Armá la oración", "point": "a1u01d1.p1", "join": "sentence",
   "before": "Vicente: Mba'éichapa, Ana?\nAna:", "after": "?",
   "tiles": ["iporã", "ha", "nde"], "bank": [2, 0, 1],
   "full": "Vicente: Mba'éichapa, Ana?\nAna: Iporã, ha nde?",

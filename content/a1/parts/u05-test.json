@@ -42,49 +42,49 @@
   "explain": "Amomaitei, «saludo», está bien: va sin ninguna marca, porque el acento cae en la última vocal. A ahenoi le falta la tilde: el acento va en la o y no en la i del final, y se escribe ahenói, «llamo». A ame'e le falta la ~ de la última e: es ame'ẽ, «doy». Y a aporandú le sobra la tilde, que es la costumbre del castellano: se escribe aporandu, «pregunto»."
  },
  {
-  "id": "a1u05t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u05t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u05d1.p2",
   "q": "(Moisés les pregunta a Ana y a su mamá.)\nMoisés: Peikuaápa Ypakarai?\nAna: Héẽ, ore (   ).",
   "options": ["roikuaa", "jaikuaa", "peikuaa", "rokuaa"],
   "answer": 1,
   "explain": "Ana responde por ella y por su mamá, sin Moisés: ore, «nosotros sin vos», lleva roi- con estos verbos. Roikuaa, «conocemos». Jaikuaa es de ñande, que incluiría a Moisés; peikuaa es «ustedes conocen», la forma de la pregunta; y a rokuaa le falta la i."
  },
  {
-  "id": "a1u05t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u05t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u05d1.p1",
   "q": "Mamá: Reipotápa chipa?\nAna: Nahániri, (   ).",
   "options": ["naipotái", "ndaipota", "aipotái", "ndaipotái"],
   "answer": 4,
   "explain": "El «no» rodea al verbo, con nd- delante y -i detrás: nd- + aipota + -i = ndaipotái, «no quiero». La -i no se lleva el acento, y por eso aparece la tilde en la a. Naipotái empieza con n-, que va solo con una raíz nasal, y pota es oral. A ndaipota le falta la -i, y a aipotái, el nd-."
  },
  {
-  "id": "a1u05t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u05t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u05d2.p1",
   "q": "(Ana le habla a su mamá de las dos, de todos los días.)\nAna: Ñande (   ), jakaru ha ñamba'apo.",
   "options": ["japu'ã", "ñapu'ã", "ropu'ã", "apu'ã"],
   "answer": 2,
   "explain": "Ñande, «nosotros con vos», lleva ja-, y ja- pasa a ña- si la raíz es nasal. Pu'ã termina en ã: ñapu'ã, «nos levantamos», igual que ñamba'apo. Karu es oral, y por eso jakaru queda con ja-. Ropu'ã es de ore, «nosotros sin vos», y apu'ã es «me levanto», de una sola persona."
  },
  {
-  "id": "a1u05t.10", "kind": "choice", "area": "grammar", "label": "Elegí la palabra",
+  "id": "a1u05t.10", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u05d2.p2",
   "q": "(Ana cuenta su mediodía, paso por paso.)\nAna: Ajevy ógape, akaru ha (   ) apytu'u.",
   "options": ["ára", "arete", "upéi", "aravo"],
   "answer": 3,
   "explain": "Upéi, «después», pone los pasos en orden: Ajevy ógape, akaru ha upéi apytu'u, «vuelvo a casa, como y después descanso». Ára es «día»; arete, «feriado»; y aravo, «hora»: ninguna dice qué viene después."
  },
  {
-  "id": "a1u05t.11", "kind": "choice", "area": "grammar", "label": "Elegí la palabra",
+  "id": "a1u05t.11", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u05d3.p1",
   "q": "(A la siesta, los hijos de Ana descansan una hora.)\nAna: Asaje che membykuéra opytu'u peteĩ (   ).",
   "options": ["aravo", "aravo'i", "ára", "arete"],
   "answer": 1,
   "explain": "«Hora» es aravo: con un número delante dice cuánto dura algo. Peteĩ aravo, «una hora». Aravo'i es «minuto»; ára, «día»; y arete, «feriado»."
  },
  {
-  "id": "a1u05t.12", "kind": "choice", "area": "grammar", "label": "Elegí la pregunta",
+  "id": "a1u05t.12", "kind": "choice", "area": "grammar", "label": "Elegí la pregunta", "point": "a1u05d4.p1",
   "q": "Moisés: (   ) opyta nde róga, Ana?\nAna: Itauguápe.",
   "options": ["Araka'épa", "Mávapepa", "Moõpa", "Mba'e aravópa"],
   "answer": 3,
   "explain": "Ana responde con un lugar, Itauguápe, «en Itauguá»: la pregunta es dónde. Moõpa opyta nde róga?, «¿dónde queda tu casa?». Araka'épa pregunta cuándo; Mávapepa, a quién; y Mba'e aravópa, a qué hora."
  },
  {
-  "id": "a1u05t.13", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+  "id": "a1u05t.13", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u05d5.p1", "join": "word",
   "before": "(Ana ceba un mate.)\nAna: Ame'ẽ ka'ay che ", "after": ".",
   "tiles": ["sy", "pe"], "bank": [1, 0],
   "full": "(Ana ceba un mate.)\nAna: Ame'ẽ ka'ay che sýpe.",
@@ -92,7 +92,7 @@
   "explain": "sy, pe. Sy («mamá») + -pe («a») = sýpe: che sýpe, «a mi mamá». La persona que recibe lleva -pe, el mismo de ógape. Es -pe y no -me porque se mira la última sílaba, y sy, que acá es la única, es oral. Y -pe no se lleva el acento: queda en la y, que ya no es la última vocal, y por eso se escribe la tilde, ý."
  },
  {
-  "id": "a1u05t.14", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u05t.14", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u05d5.p2",
   "q": "(Tania y Genaro le hacen una pregunta a Ana. Ana lo cuenta.)\nAna: Che membykuéra oporandu (   ).",
   "options": ["chépe", "ichupe", "ndéve", "chéve"],
   "answer": 4,

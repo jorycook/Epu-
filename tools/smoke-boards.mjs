@@ -120,5 +120,70 @@ for (const f of files.sort()) {
     }
   }
 }
+// ---------- the week path names every day (Main.dc.html) ----------
+// «Every day keeps its name» is a property of the callout's layout and of the day titles together, so it is reckoned
+// here over every unit of every level as if all of them were written (the syllabus holds every title): each session
+// next in turn, and the week whole with its last session still the one in use (the callout that leads on to the next
+// week), each with and without a review waiting, on a plan of one session a day and on one that asks two. In no
+// state may a day of the week be left without its name (its label on the path, a row at the callout's foot, or the
+// callout's own title), and the callout stays between the week arrows and the week test's node. A title that breaks
+// this is found here when it is written, not on a learner's phone. (The greeting after days away and the card where
+// the written path ends are left out: they name the days they have room for: brief/BOARDS.md says so.)
+if (files.includes('Main.dc.html')) {
+  const ctx = makeWindow();
+  vm.runInContext(`Object.keys(window.__gnCourses).forEach(function (lv) { window.__gnCourses[lv].units.forEach(function (u) {
+    u.days = u.days.map(function (d) { return d && d.grammar ? d : Object.assign({}, d, { grammar: { points: [], compare: { forms: [] }, drill: [], exam: [] }, words: { es: '', words: [] }, skill: null }); });
+    if (!u.test || !u.test.length) u.test = ['stub'];
+  }); });`, ctx);
+  const logic = /<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(P, 'Main.dc.html'), 'utf8'))[1];
+  try {
+    const out = vm.runInContext(`${logic}\n;(function () {
+      const C = window.gnCourse;
+      const T = C.today(C.now());
+      const full = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+      const res = { states: 0, units: 0, rows: 0, pairs: 0, bad: [] };
+      C.ORDER.forEach(function (lv) {
+        C.setLevel(lv);
+        const ss = C.sessions();
+        const units = C.units().map(function (u) { return u.n; });
+        res.units += units.length;
+        units.forEach(function (u, at) {
+          for (let d = 1; d <= 8; d++) [0, 3].forEach(function (waits) { [1, 2].forEach(function (per) {
+            /* d 1 to 7: that session is next; 8: the week whole, its test still the session in use */
+            if (d === 8 && at === units.length - 1) return;
+            const done = {};
+            const tests = {};
+            ss.forEach(function (s) { if (s.unit < u || (s.unit === u && (d === 8 || (s.kind !== 'test' && s.day < d)))) { if (s.kind === 'test') tests[s.id] = { id: s.id, score: 15, of: 20 }; else done[s.id] = full; } });
+            if (waits && !Object.keys(done).length) return;
+            const plan = per === 2 ? { start: C.addDays(T, -2), target: C.addDays(T, Math.round(ss.length / 2) + 7), pace: 'fit', minutes: 30 } : { start: C.addDays(T, -30), target: null, pace: 'fit', minutes: 30 };
+            const app = C.view({ level: lv, started: true, plan: plan, done: done, tests: tests, exams: {}, mistakes: [], cur: d === 8 ? C.sid(u, 't') : null, typed: [], seen: [C.addDays(T, -1)] });
+            if (waits) app.review = { n: waits, due: waits, size: 16, done: 0, minutes: C.reviewMinutes(waits) };
+            const v = new Component({ app: app, go: function () {}, save: function () {} }).renderVals();
+            const card = v.card;
+            const named = (card.names || []).map(function (n) { return +n.n; });
+            /* the day the callout speaks for: the board says which (card.ownDay); a board that does not is asked by its title */
+            const own = card.ownDay != null ? card.ownDay : v.nodes.map(function (n) { return n.title; }).indexOf(C.plain(card.title || '')) + 1;
+            const lost = v.nodes.map(function (n, k) { return k < 6 && !n.showLabel && named.indexOf(k + 1) < 0 && own !== k + 1 ? k + 1 : 0; }).filter(Boolean);
+            const top = parseFloat(card.top);
+            const where = lv + ' unit ' + u + ', ' + (d === 8 ? 'the week whole' : d === 7 ? 'the test next' : 'day ' + d + ' next') + (waits ? ', a review waiting' : '') + (per === 2 ? ', two sessions a day' : '');
+            res.states += 1;
+            res.rows += named.length;
+            if (card.duePair) res.pairs += 1;
+            if (!card.open) res.bad.push(where + ': no callout that opens a session');
+            else if (!!waits !== !!card.hasDue) res.bad.push(where + ': the review that waits has ' + (waits ? 'no row' : 'a row'));
+            else if (lost.length) res.bad.push(where + ': no name for day ' + lost.join(', '));
+            else if (top < 52 || top + card.h > 404) res.bad.push(where + ': the callout runs from ' + top + ' to ' + (top + card.h) + ', outside 52 to 404');
+          }); });
+        });
+      });
+      return res;
+    })()`, ctx, { filename: 'Main.dc.html' });
+    if (out.bad.length) { bad++; console.log(`Main.dc.html [every day named]: ${out.bad.length} of ${out.states} states leave a day without its name, or the callout out of place:\n  ` + out.bad.slice(0, 12).join('\n  ') + (out.bad.length > 12 ? '\n  …' : '')); }
+    else console.log(`Main.dc.html [every day named]: ok (${out.states} states of the ${out.units} units of the six levels, as if all were written: ${out.rows} rows; the review stands beside the button in ${out.pairs})`);
+  } catch (e) {
+    bad++;
+    console.log(`Main.dc.html [every day named]: THROWS ${e && e.message ? e.message.split('\n')[0] : e}`);
+  }
+}
 console.log(bad ? `\n${bad} problem(s)` : '\nall boards ran');
 if (bad) process.exitCode = 1;

@@ -20,7 +20,7 @@
           "es": "Ana es mi mamá. Rosa no es mi mamá." }
       ],
       "check": {
-        "id": "a1u03d6.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u03d6.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d3.p2",
         "q": "(Vicente muestra una foto. Rosa cree que es la mamá de Vicente, pero ^es su profesora^.)\nVicente: (   ) che sy, ha'e che mbo'ehára.",
         "options": ["Ha'e", "Ndaha'éi", "Ndaikatúi"],
         "answer": 2,
@@ -33,7 +33,7 @@
     },
     "drill": [
       {
-        "id": "a1u03d6.d1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u03d6.d1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d1.p2",
         "q": "(Rosa habla de ^su papá^, que está enfermo.)\nRosa: Che ru (   ).",
         "options": ["cherasy", "irasy", "hasy", "nderasy"],
         "answer": 3,
@@ -45,7 +45,7 @@
         ]
       },
       {
-        "id": "a1u03d6.d2", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u03d6.d2", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d2.p1",
         "q": "(Vicente le cuenta a Ana ^qué hace él mismo^: trabaja.)\nVicente: Ko'ág̃a (   ), Ana.",
         "options": ["amba'apo", "chemba'apo", "omba'apo", "mba'apo"],
         "answer": 1,
@@ -57,7 +57,7 @@
         ]
       },
       {
-        "id": "a1u03d6.d3", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u03d6.d3", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d4.p1",
         "q": "(Rosa quiere saber si Juan está enojado. ^Se lo pregunta a él^.)\nRosa: (   ), Juan?",
         "options": ["Repochýpa", "Ipochýpa", "Nepochýpa", "Ndepochýpa"],
         "answer": 4,
@@ -69,7 +69,7 @@
         ]
       },
       {
-        "id": "a1u03d6.d4", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u03d6.d4", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d3.p1",
         "q": "(En la fiesta, ^Vicente dice qué es él mismo^: médico.)\nVicente: (   ) pohanohára.",
         "options": ["Aime", "Ha'e", "Che", "Ndaha'éi"],
         "answer": 3,
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "id": "a1u03d6.d5", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+        "id": "a1u03d6.d5", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u03d2.p2", "join": "word",
         "before": "(Vicente ve que Ana sonríe.)\nVicente: ", "after": ", Ana?",
         "tiles": ["re", "vy'a", "pa"], "bank": [1, 2, 0],
         "hint": "Vy'a va como una acción: el «vos» es re-, y va primero. -pa va al final.",
@@ -90,7 +90,7 @@
         "explain": "re- («vos») + vy'a («alegrarse») + -pa (pregunta) = Revy'ápa, «¿estás contenta?». Vy'a va como una acción: por eso lleva re-, el «vos» de las acciones, y no nde-. -pa no se lleva el acento: queda en la a de vy'a, que ya no es la última vocal, y se escribe á."
       },
       {
-        "id": "a1u03d6.d6", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+        "id": "a1u03d6.d6", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u03d4.p1", "join": "word",
         "before": "(Rosa pregunta si la mamá de Juan está cansada.)\nRosa: ", "after": " nde sy, Juan?",
         "tiles": ["i", "kane'õ", "pa"], "bank": [2, 1, 0],
         "hint": "Nde sy es otra persona: el estado empieza con la marca de «él, ella». -pa va al final.",
@@ -101,21 +101,21 @@
     ],
     "exam": [
       {
-        "id": "a1u03d6.e1", "kind": "choice", "area": "grammar", "label": "Qué significa",
+        "id": "a1u03d6.e1", "kind": "choice", "area": "grammar", "label": "Qué significa", "point": "a1u03d4.p2",
         "q": "Rosa: Nemandu'ápa, Juan?\nJuan: _Nachemandu'ái_.",
         "options": ["No me acuerdo.", "Me acuerdo.", "No sé.", "No tengo hambre."],
         "answer": 1,
         "explain": "Na-…-i es el «no» de dos partes alrededor de che- y mandu'a, «acordarse»: nachemandu'ái, «no me acuerdo». Mandu'a es nasal, por eso va na- y no nda-. «Me acuerdo» sería chemandu'a, sin negar; «no sé» es ndaikuaái; y «no tengo hambre», ndachevare'ái, con nda- porque vare'a es oral."
       },
       {
-        "id": "a1u03d6.e2", "kind": "choice", "area": "grammar", "label": "Cuál está bien escrita",
+        "id": "a1u03d6.e2", "kind": "choice", "area": "grammar", "label": "Cuál está bien escrita", "point": "a1u03d5.p2",
         "q": "Vicente repasa cuatro palabras de la semana. Solo una está _bien escrita_. ¿Cuál?",
         "options": ["ndaha'ei", "Ka'akupé", "añetepa", "hasýpa"],
         "answer": 4,
         "explain": "Hasýpa está bien: hasy es aguda, ha-SY, y sola va sin tilde, pero -pa no se lleva el acento, así que la y tónica ya no es la última vocal y se escribe ý. Por lo mismo les falta la tilde a añetepa y a ndaha'ei: son añetépa, con -pa, y ndaha'éi, con -i. Ka'akupé lleva la tilde del castellano: en guaraní es aguda y va sin tilde, Ka'akupe."
       },
       {
-        "id": "a1u03d6.e3", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+        "id": "a1u03d6.e3", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u03d3.p2", "join": "word",
         "before": "(En la fiesta, Rosa cree que la señora es la abuela de Vicente.)\nVicente: ", "after": " che jarýi, ha'e che sy.",
         "tiles": ["nda", "ha'e", "i"], "bank": [1, 0, 2],
         "full": "(En la fiesta, Rosa cree que la señora es la abuela de Vicente.)\nVicente: Ndaha'éi che jarýi, ha'e che sy.",

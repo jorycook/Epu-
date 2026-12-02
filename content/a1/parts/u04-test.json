@@ -42,49 +42,49 @@
   "explain": "Irundy es «cuatro»: Oĩ irundy apyka, «hay cuatro sillas». Tres es mbohapy, cinco es po y dos, mokõi. Después del número, apyka queda en singular."
  },
  {
-  "id": "a1u04t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u04t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u04d1.p2",
   "q": "Juan: Mba'éichapa héra (   ) ramói, Rosa?",
   "options": ["che", "nde", "ne", "héra"],
   "answer": 3,
   "explain": "Juan le pregunta a Rosa por el abuelo de ella: «tu abuelo». Ramói es una palabra nasal, con m, y delante de ella nde pierde la d: ne ramói. Che sería «mi», el abuelo de Juan. Nde queda igual solo ante una palabra oral, como nde sy. Y héra ya está en la pregunta: es «su nombre», no un posesivo."
  },
  {
-  "id": "a1u04t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u04t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u04d4.p2",
   "q": "(En la despensa.)\nVendedor: (   ) reipota?\nAna: Kamby ha kesu.",
   "options": ["Mba'épa", "Mávapa", "Mba'éichapa", "Mboýpa"],
   "answer": 1,
   "explain": "Ana responde con dos cosas: kamby ha kesu, «leche y queso». El vendedor le preguntó qué quiere: Mba'épa reipota? Mávapa pregunta por una persona, mba'éichapa pregunta cómo y mboýpa, cuánto."
  },
  {
-  "id": "a1u04t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u04t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u04d3.p1",
   "q": "(Rosa señala un árbol lejos, al final de la calle.)\nRosa: (   ) yvyra ituicha.",
   "options": ["Ko", "Amo", "Pe", "Ko'ã"],
   "answer": 2,
   "explain": "El árbol está lejos de los dos, pero a la vista: amo yvyra, «aquel árbol». Ko es «este», para algo cerca de Rosa, la que habla; pe es «ese», para algo cerca del que escucha; y ko'ã es «estos», para varios y cerca de quien habla."
  },
  {
-  "id": "a1u04t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u04t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u04d3.p2",
   "q": "(Vicente toca dos sillas que tiene al lado. Al fondo del patio hay otras.)\nVicente: (   ) apyka iporã.",
   "options": ["Ko", "Umi", "Pe", "Ko'ã"],
   "answer": 4,
   "explain": "Son dos sillas y Vicente las toca: están al lado del que habla. Por eso va ko'ã apyka, «estas sillas». Ko y pe son para una sola cosa. Umi es para varias, pero lejos de quien habla: «esas» o «aquellas», como las del fondo. El sustantivo puede quedar como está: ko'ã ya dice que son varias."
  },
  {
-  "id": "a1u04t.11", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u04t.11", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u04d4.p1",
   "q": "Vicente: (   ) pe karia'y?\nAna: Che angirũ.",
   "options": ["Mávapa", "Mba'épa", "Moõpa", "Mboýpa"],
   "answer": 1,
   "explain": "Ana responde con una persona, che angirũ, «mi amigo»: Vicente preguntó quién es ese muchacho, Mávapa pe karia'y? Mba'épa pregunta por una cosa, moõpa por un lugar y mboýpa por una cantidad."
  },
  {
-  "id": "a1u04t.12", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u04t.12", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u04d5.p1",
   "q": "(Rosa habla de su hija, que tiene cinco años.)\nRosa: Che memby oguereko po (   ).",
   "options": ["arykuéra", "arynguéra", "ary", "arýpa"],
   "answer": 3,
   "explain": "Ary es «año»: oguereko po ary, «tiene cinco años». Después de un número el sustantivo va sin plural: no van arykuéra ni arynguéra. Arynguéra, además, usa la forma de después de una sílaba nasal, y ry es oral. Arýpa lleva la -pa de pregunta, y Rosa no pregunta: cuenta."
  },
  {
-  "id": "a1u04t.13", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+  "id": "a1u04t.13", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u04d2.p1", "join": "word",
   "before": "(Ana le escribe a la escuela de sus hijos.)\nAna: Aguyje ", "after": ".",
   "tiles": ["mbo'ehára", "kuéra", "pe"], "bank": [2, 0, 1],
   "full": "(Ana le escribe a la escuela de sus hijos.)\nAna: Aguyje mbo'eharakuérape.",
@@ -92,7 +92,7 @@
   "explain": "mbo'ehára, kuéra, pe. Mbo'ehára («profesor») + -kuéra (plural, porque ra es una sílaba oral) + -pe («a») = mbo'eharakuérape, «a los profesores». -kuéra se lleva el acento y la tilde de hára desaparece: una palabra, una sola tilde. -pe va al final y no lo mueve: la tilde queda en la é. Es como Aguyje ndéve, «gracias a vos», pero con un sustantivo y -pe."
  },
  {
-  "id": "a1u04t.14", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+  "id": "a1u04t.14", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u04d5.p1", "join": "word",
   "before": "(Vicente le pregunta a Ana por el papá de ella.)\nVicente: Mboy ", "after": " oguereko nde ru?",
   "tiles": ["ary", "pa"], "bank": [1, 0],
   "full": "(Vicente le pregunta a Ana por el papá de ella.)\nVicente: Mboy arýpa oguereko nde ru?",

@@ -62,7 +62,7 @@
         { "form": "«nosotros»", "tag": "castellano: sirve para los dos", "mark": "dot", "gn": "che + nde = {ñande} · che + ha'e = {ore}", "es": "yo + vos = nosotros · yo + él (o ella) = nosotros" }
       ],
       "check": {
-        "id": "a1u01d2.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u01d2.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "p2",
         "q": "Ana y su hermano hablan guaraní. Ana se lo cuenta ^a una vecina nueva^: «(   ) guaraníme.»",
         "options": ["Ñande ñañe'ẽ", "Ore roñe'ẽ", "Ha'ekuéra oñe'ẽ"],
         "answer": 2,
@@ -75,7 +75,7 @@
     },
     "drill": [
       {
-        "id": "a1u01d2.d1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u01d2.d1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "p1",
         "q": "Ana habla de ^ella misma^: «(   ) añe'ẽ guaraníme.»",
         "options": ["Nde", "Che", "Ha'e", "Ore"],
         "answer": 2,
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "id": "a1u01d2.d2", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u01d2.d2", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "p1",
         "q": "Vicente habla de ^su mamá^: «(   ) oñe'ẽ guaraníme.»",
         "options": ["Che", "Nde", "Ha'ekuéra", "Ha'e"],
         "answer": 4,
@@ -99,7 +99,7 @@
         ]
       },
       {
-        "id": "a1u01d2.d3", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u01d2.d3", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "p2",
         "q": "Ana y Vicente hablan guaraní. Ana se lo dice ^a Vicente^: «(   ) guaraníme.»",
         "options": ["Ñande ñañe'ẽ", "Ore roñe'ẽ", "Che añe'ẽ", "Ha'ekuéra oñe'ẽ"],
         "answer": 1,
@@ -111,7 +111,7 @@
         ]
       },
       {
-        "id": "a1u01d2.d4", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u01d2.d4", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "p2",
         "q": "Un señor les pregunta a Ana y a Vicente qué idioma hablan. Ana le contesta ^al señor^: «(   ) guaraníme.»",
         "options": ["Ñande ñañe'ẽ", "Ore roñe'ẽ", "Peẽ peñe'ẽ", "Ha'ekuéra oñe'ẽ"],
         "answer": 2,
@@ -123,7 +123,7 @@
         ]
       },
       {
-        "id": "a1u01d2.d5", "kind": "build", "area": "grammar", "label": "Armá la palabra",
+        "id": "a1u01d2.d5", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "p1",
         "join": "word",
         "before": "Nde ",
         "after": " guaraníme.",
@@ -135,7 +135,7 @@
         "explain": "Con nde, «vos», este verbo lleva re- al principio: re + ñe'ẽ = reñe'ẽ, «hablás». El castellano marca la persona al final (hablás); el guaraní, al principio."
       },
       {
-        "id": "a1u01d2.d6", "kind": "build", "area": "grammar", "label": "Armá la oración",
+        "id": "a1u01d2.d6", "kind": "build", "area": "grammar", "label": "Armá la oración", "point": "p2",
         "join": "sentence",
         "before": "Vicente ha Teresa: Mba'éichapa reiko?\nAna:",
         "after": "?",
@@ -149,21 +149,21 @@
     ],
     "exam": [
       {
-        "id": "a1u01d2.e1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u01d2.e1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "p1",
         "q": "Vicente le pregunta a Ana si ella también habla guaraní: «Che añe'ẽ guaraníme, ha (   )?»",
         "options": ["nde", "ha'e", "che", "ore"],
         "answer": 1,
         "explain": "Vicente le habla a Ana, así que para él ella es nde, «vos»: ha nde, «¿y vos?». Ha'e sirve para hablar de otra persona, no para hablarle a Ana; che sería Vicente otra vez, y ore, «nosotros sin vos», dejaría afuera a Ana."
       },
       {
-        "id": "a1u01d2.e2", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+        "id": "a1u01d2.e2", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "p2",
         "q": "Dos alumnas descubren que las dos hablan guaraní. Una le dice a la otra, hablando de las dos: «(   ) guaraníme.»",
         "options": ["Ore roñe'ẽ", "Ha'ekuéra oñe'ẽ", "Ñande ñañe'ẽ", "Peẽ peñe'ẽ"],
         "answer": 3,
         "explain": "Una alumna le habla a la otra, y las dos hablan guaraní: la que escucha está en el grupo, y por eso va ñande ñañe'ẽ. Ore roñe'ẽ la dejaría afuera, ha'ekuéra oñe'ẽ hablaría de otras personas y peẽ peñe'ẽ, «ustedes hablan», dejaría afuera a la que habla."
       },
       {
-        "id": "a1u01d2.e3", "kind": "build", "area": "grammar", "label": "Armá la palabra",
+        "id": "a1u01d2.e3", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "p2",
         "join": "word",
         "before": "(Ana habla de su mamá y su papá.) ",
         "after": " oñe'ẽ guaraníme.",
@@ -177,7 +177,7 @@
   },
   "words": {
     "es": "Una foto de familia",
-    "intro": "Tocá a cada persona en la foto que te muestra Ana: su familia y sus amigos.",
+    "intro": "Ana mira una foto y te cuenta quién es quién: su familia y sus amigos. Tocá cada palabra.",
     "sound": {
       "focus": "Las vocales nasales",
       "letters": ["ã", "ẽ", "ĩ", "õ", "ũ", "ỹ"],

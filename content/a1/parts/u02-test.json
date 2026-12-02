@@ -42,56 +42,56 @@
   "explain": "Ndaikuaái es «no sé»: nd- al principio, ai-, el «yo» de kuaa, «saber», y -i al final. No voy es ndahái, no hay es ndaipóri y nada es mba'eve."
  },
  {
-  "id": "a1u02t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u02t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d1.p1",
   "q": "(Rosa habla de Juan.)\nRosa: Ha'e (   ) kokuépe.",
   "options": ["amba'apo", "remba'apo", "romba'apo", "omba'apo"],
   "answer": 4,
   "explain": "Ha'e, «él», es otra persona: el verbo lleva o-. Omba'apo kokuépe: trabaja en la chacra. Amba'apo es «trabajo», con a-, «yo»; remba'apo, «trabajás», con re-, «vos»; y romba'apo, «trabajamos, sin vos», con ro-."
  },
  {
-  "id": "a1u02t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u02t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d2.p1",
   "q": "(Vicente y Ana le hablan a la profesora.)\nVicente: Ore (   ) guaraníme.",
   "options": ["roñe'ẽ", "ñañe'ẽ", "peñe'ẽ", "oñe'ẽ"],
   "answer": 1,
   "explain": "Vicente habla de él y de Ana, y la profesora, que escucha, no está en el grupo: ore, y su prefijo es ro-. Ore roñe'ẽ guaraníme: hablamos guaraní, sin vos. Ñañe'ẽ es el «nosotros» de ñande e incluiría a la profesora; peñe'ẽ es «ustedes hablan»; y oñe'ẽ, «habla» o «hablan», otras personas."
  },
  {
-  "id": "a1u02t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u02t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d2.p2",
   "q": "(Juan les pregunta a Ana y a Rosa adónde van esta mañana.)\nJuan: Moõpa (   ) ko pyhareve?",
   "options": ["reho", "peho", "jaha", "oho"],
   "answer": 2,
   "explain": "Juan les pregunta a dos personas, Ana y Rosa: «ustedes», peẽ, lleva pe-. Moõpa peho ko pyhareve?: ¿adónde van esta mañana? Reho es «vas», para una sola persona; jaha es «vamos» e incluiría a Juan; y oho es «va» o «van», otras personas, no las dos que escuchan."
  },
  {
-  "id": "a1u02t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u02t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d3.p2",
   "q": "(Rosa cuenta dónde está su papá: en el campo.)\nRosa: Che ru oĩ (   ).",
   "options": ["ñúme", "ñúpe", "ñu", "ñúgui"],
   "answer": 1,
   "explain": "En el campo es ñúme: ñu, «campo», con -me, porque la ñ hace nasal su única sílaba. -me no se lleva el acento, y la u, que ya no es la última vocal, se escribe ú. Ñúpe pone -pe tras una sílaba nasal; ñu solo es «campo», sin el «en»; y ñúgui es «del campo», de donde viene alguien, y Rosa dice dónde está su papá."
  },
  {
-  "id": "a1u02t.11", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u02t.11", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d4.p1",
   "q": "(Vicente llega de la escuela.)\nAna: Moõguipa reju, Vicente?\nVicente: Aju (   ).",
   "options": ["mbo'ehaópe", "mbo'ehao", "mbo'ehaóme", "mbo'ehaógui"],
   "answer": 4,
   "explain": "Moõguipa pregunta «¿de dónde?», y se responde con el lugar y -gui: Aju mbo'ehaógui, «vengo de la escuela». -gui no se lleva el acento: queda en la o de mbo'ehao, que se escribe ó. Mbo'ehaópe es «a la escuela» o «en la escuela», con -pe; mbo'ehao solo es «escuela», sin el «de»; y mbo'ehaóme lleva -me, que va solo tras una sílaba nasal, y además diría «en»."
  },
  {
-  "id": "a1u02t.12", "kind": "choice", "area": "grammar", "label": "Elegí la respuesta",
+  "id": "a1u02t.12", "kind": "choice", "area": "grammar", "label": "Elegí la respuesta", "point": "a1u02d5.p1",
   "q": "(Llueve. Rosa le pregunta a Ana si va a Caacupé esta tarde.)\nRosa: Rehópa Ka'akupépe ko ka'aru?\nAna: Nahániri, (   ): oky.",
   "options": ["ndahái", "ndaha", "ahái", "nahái"],
   "answer": 1,
   "explain": "Rosa pregunta con re-, «vos», y Ana responde por ella, con a-: aha, «voy». El «no» lo rodea en dos partes, nd- al principio y -i al final: ndahái, «no voy». A ndaha le falta la -i, y a ahái le falta el nd-: con una sola parte la palabra queda a medias. Nahái lleva n-, que va solo delante de una raíz nasal, y ha es oral."
  },
  {
-  "id": "a1u02t.13", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u02t.13", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d5.p2",
   "q": "(La abuela de Vicente no habla guaraní.)\nVicente: Che jarýi (   ) guaraníme.",
   "options": ["ndoñe'ẽi", "oñe'ẽi", "noñe'ẽi", "noñe'ẽ"],
   "answer": 3,
   "explain": "Che jarýi, «mi abuela», es otra persona: o-. Y ñe'ẽ es una raíz nasal, así que la primera parte del «no» es n-, no nd-: n- + oñe'ẽ + -i = noñe'ẽi, «no habla». Ndoñe'ẽi no existe, porque delante de una raíz nasal no va nd-. A oñe'ẽi le falta la n- del principio, y a noñe'ẽ le falta la -i del final: el «no» necesita las dos partes."
  },
  {
-  "id": "a1u02t.14", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+  "id": "a1u02t.14", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u02d5.p1", "join": "word",
   "before": "(Llueve.)\nRosa: Vicente ", "after": " mbo'ehaópe ko ka'aru.",
   "tiles": ["nd", "o", "ho", "i"], "bank": [2, 0, 3, 1],
   "full": "(Llueve.)\nRosa: Vicente ndohói mbo'ehaópe ko ka'aru.",

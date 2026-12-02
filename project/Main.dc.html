@@ -42,7 +42,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div data-gn-note="place" style="margin: 12px 16px 8px; padding: 14px 16px 16px; border-radius: 20px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0">
 <div style="display: flex; align-items: center; gap: 12px">
 <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 12px; font-weight: 700; color: #5A6382">{{ weekLabel }}</div>
+<div aria-live="polite" style="font-size: 12px; font-weight: 700; color: #5A6382">{{ weekLabel }}</div>
 <sc-if value="{{ hasGn }}" hint-placeholder-val="{{ true }}">
 <h1 lang="gn" style="margin: 0; font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: {{ titleSize }}">{{ unitGn }}</h1>
 <div style="font-size: 13px; font-weight: 500; color: #5A6382">{{ unitEs }}</div>
@@ -66,12 +66,18 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="position: relative; flex-grow: 1; background-image: linear-gradient(#E6E9F3 1px, transparent 1px), linear-gradient(90deg, #E6E9F3 1px, transparent 1px); background-size: 26px 26px">
 <svg width="390" height="478" viewBox="0 0 390 478" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0"><polyline points="64,34 104,98 132,162 104,250 64,326 110,386 180,438" stroke="#C9D0E3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13"/><polyline points="{{ redPath }}" stroke="#C2336F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 
+<div role="group" aria-label="Semanas del nivel" style="position: absolute; right: 16px; top: 0; z-index: 2; display: flex; border-radius: 14px; border: 2px solid #DDE1EC; background: #FFFFFF; overflow: hidden">
+<button aria-label="{{ wkNav.prevAria }}" disabled="{{ wkNav.atFirst }}" onClick="{{ wkNav.prev }}" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; opacity: {{ wkNav.prevOp }}; cursor: {{ wkNav.prevCur }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<sc-if value="{{ wkNav.away }}" hint-placeholder-val="{{ false }}"><button aria-label="{{ wkNav.homeAria }}" onClick="{{ wkNav.home }}" style="width: 44px; height: 44px; border: 0; border-left: 2px solid #DDE1EC; padding: 0; background: #E8ECFB; color: #2F4FD0; font-size: 13px; font-weight: 800">Hoy</button></sc-if>
+<button aria-label="{{ wkNav.nextAria }}" disabled="{{ wkNav.atLast }}" onClick="{{ wkNav.next }}" style="width: 44px; height: 44px; border: 0; border-left: 2px solid #DDE1EC; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; opacity: {{ wkNav.nextOp }}; cursor: {{ wkNav.nextCur }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
 <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="7">
 <sc-if value="{{ n.isDone }}" hint-placeholder-val="{{ false }}"><a href="Today.dc.html" onClick="{{ n.open }}" aria-label="{{ n.aria }}" style="position: absolute; width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 3px solid #C2336F; background: #FFFFFF; z-index: 1; display: flex; align-items: center; justify-content: center; left: {{ n.x }}; top: {{ n.y }}; transform: rotate({{ n.tilt }})"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></sc-if>
 <sc-if value="{{ n.isToday }}" hint-placeholder-val="{{ false }}"><a href="Today.dc.html" onClick="{{ n.open }}" aria-label="{{ n.aria }}" style="position: absolute; width: 68px; height: 68px; box-sizing: border-box; border-radius: 50%; border: 3px solid #1B2440; background: #2F4FD0; box-shadow: 0 5px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 26px; z-index: 1; display: flex; align-items: center; justify-content: center; left: {{ n.x }}; top: {{ n.y }}">{{ n.label }}</a></sc-if>
 <sc-if value="{{ n.isLocked }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ n.aria }}" style="position: absolute; width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 3px solid #C9D0E3; background: #E6E9F3; z-index: 1; display: flex; align-items: center; justify-content: center; left: {{ n.x }}; top: {{ n.y }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6382" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div></sc-if>
 <sc-if value="{{ n.isTest }}" hint-placeholder-val="{{ false }}"><a href="WeekTest.dc.html" onClick="{{ n.open }}" aria-label="{{ n.aria }}" aria-disabled="{{ n.off }}" style="position: absolute; width: 60px; height: 60px; box-sizing: border-box; border-radius: 18px; border: 3px solid #1B2440; box-shadow: 0 4px 0 #1B2440; z-index: 1; display: flex; align-items: center; justify-content: center; left: {{ n.x }}; top: {{ n.y }}; background: {{ n.bg }}"><sc-if value="{{ n.testDone }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{ n.testOpen }}" hint-placeholder-val="{{ true }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="{{ n.iconInk }}"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></sc-if></a></sc-if>
-<sc-if value="{{ n.showLabel }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; display: flex; flex-direction: column; left: {{ n.lx }}; top: {{ n.ly }}; max-width: {{ n.lw }}">
+<sc-if value="{{ n.showLabel }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; display: flex; flex-direction: column; left: {{ n.lx }}; top: {{ n.ly }}; max-width: {{ n.lw }}; transform: {{ n.lshift }}">
 <div style="font-size: 11px; font-weight: 700; color: #5A6382">{{ n.dayLabel }}</div>
 <div style="font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: {{ n.lines }}; font-weight: {{ n.weight }}; color: {{ n.ink }}"><span><sc-for list="{{ n.titleSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></div>
 <sc-if value="{{ n.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; font-weight: 500; color: #5A6382">{{ n.note }}</div></sc-if>
@@ -93,10 +99,21 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ card.plain }}" hint-placeholder-val="{{ true }}"><div style="font-size: 11px; font-weight: 800; white-space: nowrap; color: {{ card.kickerInk }}">{{ card.kicker }}</div></sc-if>
 <div style="font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden"><span><sc-for list="{{ card.titleSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></div>
 <sc-if value="{{ card.hasSub }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 500; color: #5A6382; line-height: 1.45">{{ card.sub }}</div></sc-if>
-<sc-if value="{{ card.hasDue }}" hint-placeholder-val="{{ true }}"><a href="Review.dc.html" onClick="{{ toReview }}" aria-label="{{ card.dueAria }}" style="margin-top: 6px; min-height: 44px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #FCE4EE; color: #1B2440; display: flex; align-items: center; gap: 4px"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #B02A63; white-space: nowrap">{{ card.dueHead }}</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.dueLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
+<sc-if value="{{ card.dueRow }}" hint-placeholder-val="{{ true }}"><a href="Review.dc.html" onClick="{{ toReview }}" aria-label="{{ card.dueAria }}" style="margin-top: 6px; min-height: 44px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #FCE4EE; color: #1B2440; display: flex; align-items: center; gap: 4px"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #B02A63; white-space: nowrap">{{ card.dueHead }}</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.dueLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
 <sc-if value="{{ card.hasMission }}" hint-placeholder-val="{{ false }}"><a href="Today.dc.html" onClick="{{ card.toMission }}" aria-label="{{ card.missionAria }}" style="margin-top: 6px; min-height: 44px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #E8ECFB; color: #1B2440; display: flex; align-items: center; gap: 4px"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #2F4FD0; white-space: nowrap">Misión de hoy</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
-<a href="{{ card.href }}" onClick="{{ card.go }}" style="margin-top: 6px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap"><span><sc-if value="{{ card.hasCtaGn }}" hint-placeholder-val="{{ true }}"><span lang="gn">{{ card.ctaGn }}</span> · </sc-if>{{ card.cta }}</span></a>
+<sc-if value="{{ card.ctaWide }}" hint-placeholder-val="{{ true }}"><a href="{{ card.href }}" onClick="{{ card.go }}" style="margin-top: 6px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap"><span><sc-if value="{{ card.hasCtaGn }}" hint-placeholder-val="{{ true }}"><span lang="gn">{{ card.ctaGn }}</span> · </sc-if>{{ card.cta }}</span></a></sc-if>
+<sc-if value="{{ card.duePair }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; display: flex; gap: 6px"><a href="Review.dc.html" onClick="{{ toReview }}" aria-label="{{ card.dueAria }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 8px; border-radius: 12px; background: #FCE4EE; color: #1B2440; display: flex; flex-direction: column; justify-content: center; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #B02A63; white-space: nowrap">Antes</span><span style="font-size: 13px; font-weight: 800; white-space: nowrap">{{ card.dueShort }}</span></a><a href="{{ card.href }}" onClick="{{ card.go }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ card.cta }}</a></div></sc-if>
 <sc-for list="{{ card.more }}" as="m" hint-placeholder-count="0"><a href="{{ m.href }}" onClick="{{ m.go }}" style="margin-top: 4px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; border: 2px solid #DDE1EC; color: #1B2440; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ m.label }}</a></sc-for>
+<sc-if value="{{ card.hasNames }}" hint-placeholder-val="{{ false }}">
+<div role="list" aria-label="También en esta semana" style="margin-top: 4px; padding-top: 4px; border-top: 1px solid #DDE1EC; display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{ card.names }}" as="nm" hint-placeholder-count="2">
+<div role="listitem" style="display: flex; align-items: flex-start; gap: 6px; height: {{ nm.h }}">
+<div role="img" aria-label="{{ nm.aria }}" style="flex-shrink: 0; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%; font-size: 10px; font-weight: 800; line-height: 12px; text-align: center; border: {{ nm.ring }}; color: {{ nm.numInk }}">{{ nm.n }}</div>
+<div style="min-width: 0; font-size: 12px; line-height: 15px; overflow: hidden; height: {{ nm.h }}; font-weight: {{ nm.weight }}; color: {{ nm.ink }}"><span><sc-for list="{{ nm.segs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
 </div>
 </sc-if>
 <sc-if value="{{ card.shut }}" hint-placeholder-val="{{ false }}">
@@ -115,6 +132,16 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <a href="Leer.dc.html" onClick="{{ toLeer }}" aria-label="Leer" style="height: 44px; box-sizing: border-box; padding: 0 4px 0 7px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 19v2H6"/></svg><span style="min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span lang="gn" style="font-size: 13px; font-weight: 800">Emoñe'ẽ</span><span style="font-size: 11px; font-weight: 700; color: #5A6382">Leer</span></span></a>
 <a href="Escribir.dc.html" onClick="{{ toEscribir }}" aria-label="Escribir" style="height: 44px; box-sizing: border-box; padding: 0 4px 0 7px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span style="min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span lang="gn" style="font-size: 13px; font-weight: 800">Ehai</span><span style="font-size: 11px; font-weight: 700; color: #5A6382">Escribir</span></span></a>
 <a href="Hablar.dc.html" onClick="{{ toHablar }}" aria-label="Hablar" style="height: 44px; box-sizing: border-box; padding: 0 4px 0 7px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span style="min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span lang="gn" style="font-size: 13px; font-weight: 800">Eñe'ẽ</span><span style="font-size: 11px; font-weight: 700; color: #5A6382">Hablar</span></span></a>
+</div>
+</sc-if>
+<sc-if value="{{ card.hasNames }}" hint-placeholder-val="{{ false }}">
+<div role="list" aria-label="También en esta semana" style="margin-top: 4px; padding-top: 4px; border-top: 1px solid #DDE1EC; display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{ card.names }}" as="nm" hint-placeholder-count="2">
+<div role="listitem" style="display: flex; align-items: flex-start; gap: 6px; height: {{ nm.h }}">
+<div role="img" aria-label="{{ nm.aria }}" style="flex-shrink: 0; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%; font-size: 10px; font-weight: 800; line-height: 12px; text-align: center; border: {{ nm.ring }}; color: {{ nm.numInk }}">{{ nm.n }}</div>
+<div style="min-width: 0; font-size: 12px; line-height: 15px; overflow: hidden; height: {{ nm.h }}; font-weight: {{ nm.weight }}; color: {{ nm.ink }}"><span><sc-for list="{{ nm.segs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></div>
+</div>
+</sc-for>
 </div>
 </sc-if>
 </div>
@@ -158,7 +185,45 @@ const fits = (text, px, width, max) => Math.max(1, Math.min(max, Math.ceil((Stri
    stays on one and its end is never past the floor. */
 const SMALL = 12 * 1.45;
 const tall = (px) => Math.ceil(px - 1e-6);
+/* The week arrows: previous and next week, at the top right of the path, two buttons of 44 px in one 2-px edge (a
+   third, «Hoy», between them while another week than the learner's is on show). They cannot sit in the week's card:
+   the app lays its notice over that card, and a notice covers no control. The callout starts under them, and the
+   first day's label ends before them */
+const PILL_H = 48;
+const CARD_CEIL = PILL_H + 4;
+const pillW = (n) => 44 * n + 2 * (n - 1) + 4;
+/* A day whose label the callout covers is named inside the callout: a row of 12 px text, 15 px a line, beside a
+   15-px disc with the day's number (6 px between them, in the callout's 192 px). The rows stand 3 px apart under a
+   hairline: 13 px from the callout's last line to the first row (its 4-px gap, 4 above the hairline, the hairline,
+   4 under it). Set tight on purpose: every pixel a row takes pushes the callout over one more label */
+const ROW_W = 192 - 15 - 6;
+const ROW_LINE = 15;
+const ROW_GAP = 3;
+const ROWS_HEAD = 13;
+/* what the review's row adds to the callout (its 4-px gap, 6 above it, 44 px): what the callout gains when that row
+   and the button stand side by side */
+const DUE_H = 54;
+/* how many lines a text takes in a width, word by word (the engine knows how wide the interface face sets each) */
+const wrapLines = (C, text, px, width) => {
+let lines = 1;
+let at = 0;
+String(text || '').split(/\s+/).filter(Boolean).forEach((w) => {
+const ww = C.ems(w, true) * px;
+const sp = at > 0 ? C.ems(' ', true) * px : 0;
+if (at > 0 && at + sp + ww > width) { lines += 1 + Math.max(0, Math.ceil(ww / width) - 1); at = ww % width || ww; }
+else { at += sp + ww; if (at > width) { lines += Math.ceil(at / width) - 1; at = at % width || width; } }
+});
+return lines;
+};
 class Component extends DCLogic {
+constructor(props) {
+super(props);
+/* wk: the week on show when the learner has moved to another with the arrows (0: the week of the session in use).
+   It is this screen's own, and nothing saved: the path opens on the learner's week every time. The one exception
+   is the way back from a sealed day of another week that was looked at again: the path then opens on that day's
+   week, where the learner was (app.wk, kept by the host while the app is open: gnCourse handlers.go) */
+this.state = { wk: (props && props.app && props.app.wk) || 0 };
+}
 renderVals() {
 const C = window.gnCourse;
 const nav = (to) => (e) => { const go = this.props.go; if (go) { e.preventDefault(); go(to); } };
@@ -172,14 +237,25 @@ const app = this.props.app || C.view(SAMPLE);
 const lv = app.level || C.level();
 const st = app.status || { plan: [], stamps: 0, daysLeft: null, perDay: 1, today: T };
 const state = { done: app.done || {}, tests: app.tests || {} };
-const unit = app.unit || C.unit(1) || { n: 1, gn: '', es: '', days: [], test: [] };
+/* the week on show: the learner's (the week of the session in use), or the one the arrows have moved to. A week
+   ahead shows its days locked, with their names; a week behind, its stamps, each a way back into its day */
+const homeUnit = app.unit || C.unit(1) || { n: 1, gn: '', es: '', days: [], test: [] };
+const weeks = C.units().map((u) => u.n);
+const wkOn = this.state.wk && weeks.indexOf(this.state.wk) >= 0 ? this.state.wk : 0;
+const unit = (wkOn && C.unit(wkOn)) || homeUnit;
+const browsing = unit.n !== homeUnit.n;
 /* 0 while the level's syllabus has not loaded: the card then says "En preparación" instead of "Semana 1 de 0" */
 const unitCount = (app.progress && app.progress.units && app.progress.units.length) || C.units().length || 0;
 const sessions = (st.plan || []).filter((p) => p.unit === unit.n).slice(0, SPOTS.length);
 const nextId = st.next ? st.next.id : null;
 const today = st.today || T;
+/* A session that is sealed (a day stamped, a week test taken) is looked at again, not picked: it is the session in
+   use while its screens are up (peek, the host's), and the session picked, which is saved (cur), stays where the
+   learner stands. Picking a sealed day of another week used to move the learner there for good: the path, Progreso
+   and the map then gave that week as the learner's own, also after the app was closed and opened again */
 const open = (s) => (e) => {
-if (this.props.save) this.props.save({ cur: s.id, tp: 0, set: s.kind === 'test' ? 'test' : 'day' });
+const set = s.kind === 'test' ? 'test' : 'day';
+if (this.props.save) this.props.save(C.complete(state, s) ? { peek: s.id, tp: 0, set } : { cur: s.id, tp: 0, set });
 nav(s.kind === 'test' ? 'WeekTest' : 'Today')(e);
 };
 /* a link that leads nowhere yet: nothing happens in the app; on the canvas it still shows the board it names */
@@ -198,6 +274,13 @@ e.preventDefault();
 try { window.__gnGoalDraft = { step: 'plan', owner: go, from: 'Main' }; } catch (x) { /* the goal opens where it would */ }
 go('Goal');
 };
+/* a week ahead of the learner, looked at with the arrows: all of it is locked, its week test too (in the learner's own
+   week the test is open from the first day, for whoever wants to take it early) */
+/* the week that holds the day that is next: where «Hoy» and the Camino tab lead. It is the week on show when the path
+   opens, except when the session in use is the last one of a week just finished (its callout then leads on) */
+const nextUnit = st.next ? st.next.unit : homeUnit.n;
+const hoy = unit.n !== nextUnit;
+const ahead = browsing && unit.n > nextUnit;
 let todayIx = -1;
 let lastDone = -1;
 const nodes = sessions.map((s, k) => {
@@ -209,10 +292,15 @@ const spot = SPOTS[k];
 const big = isNow && s.kind !== 'test';
 const test = s.kind === 'test';
 const title = test ? 'Prueba de la semana' : C.plain(s.title || '');
-const lw = 366 - spot.lx;
-/* how many lines the title takes at 14 px (the engine knows how wide the interface face sets it) */
-const lines = Math.max(1, Math.min(LINES[k], Math.ceil((C.ems(title, true) * 14) / (lw - 2))));
-const ly = spot.ly - (lines > 1 ? LIFT[k] : 0);
+/* the first day's label ends before the week arrows, 8 px clear of them */
+const lw = Math.min(366 - spot.lx, k === 0 ? 374 - pillW(hoy ? 3 : 2) - 8 - spot.lx : 999);
+/* how many lines the title takes at 14 px (the engine knows how wide the interface face sets it). The first day's,
+   narrower beside the arrows, is counted word by word, on the safe side, and may have a third line («Mi mamá, tu
+   papá: che sy, nde ru» with «Hoy» in the arrows): such a label is held by its foot, where a title of two lines
+   ends (y 67, above the second day's label), and grows upward by the line it really needs, if it needs it */
+const lines = Math.max(1, k === 0 ? Math.min(3, wrapLines(C, title, 14, lw - 2)) : Math.min(LINES[k], Math.ceil((C.ems(title, true) * 14) / (lw - 2))));
+const upward = k === 0 && lines > 2;
+const ly = spot.ly - (lines > 1 ? LIFT[k] : 0) - (upward ? 18 : 0);
 const due = s.date && s.date <= today;
 return {
 isDone: done && !test,
@@ -221,19 +309,20 @@ isLocked: !done && !big && !test,
 isTest: test,
 testDone: test && done,
 testOpen: test && !done,
-off: test && !done && !s.ready,
+off: test && !done && (!s.ready || ahead),
 label: String(s.day),
-bg: done ? '#FFFFFF' : s.ready ? '#F2B43A' : '#E6E9F3',
-iconInk: s.ready ? '#1B2440' : '#5A6382',
+bg: done ? '#FFFFFF' : s.ready && !ahead ? '#F2B43A' : '#E6E9F3',
+iconInk: s.ready && !ahead ? '#1B2440' : '#5A6382',
 x: (big ? spot.x - 8 : spot.x) + 'px',
 y: (big ? spot.y - 8 : spot.y) + 'px',
 tilt: spot.tilt,
 lx: spot.lx + 'px',
-ly: ly + 'px',
+ly: (upward ? ly + 15 + 18 * lines : ly) + 'px',
+lshift: upward ? 'translateY(-100%)' : 'none',
 labelTop: ly,
 lw: lw + 'px',
 lines,
-labelH: 15 + 18 * lines + (test && s.ready ? 15 : 0),
+labelH: 15 + 18 * lines + (test && s.ready && !ahead ? 15 : 0),
 dayLabel: 'Día ' + s.day + (s.ready || done ? '' : ' · En preparación'),
 title,
 /* a day's title is Spanish that may quote Guarani (Más de uno: ogakuéra, mitãnguéra): its pieces, so the words that
@@ -241,11 +330,11 @@ title,
    and the room the callout leaves are reckoned from the whole title, as before */
 titleSegs: C.mixed(title),
 note: 'formato de examen',
-hasNote: test && s.ready,
+hasNote: test && s.ready && !ahead,
 weight: done || isNow || test ? 800 : 700,
 ink: done || isNow || test ? '#1B2440' : '#5A6382',
-aria: test ? 'Día 7, prueba de la semana' + (done ? ', hecha' : s.ready ? (isNow ? ', es lo que sigue' : '') : ', en preparación') : 'Día ' + s.day + (done ? ', sellado. Abrilo de nuevo' : isNow ? (due ? ', hoy. Abrí el día' : ', el próximo. Abrí el día') : s.ready ? ', bloqueado' : ', en preparación'),
-open: done || isNow || (test && s.ready) ? open(s) : later,
+aria: test ? 'Día 7, prueba de la semana' + (done ? ', hecha' : s.ready ? (isNow ? ', es lo que sigue' : ahead ? ', bloqueada' : '') : ', en preparación') : 'Día ' + s.day + (done ? ', sellado. Abrilo de nuevo' : isNow ? (due ? ', hoy. Abrí el día' : ', el próximo. Abrí el día') : s.ready ? ', bloqueado' : ', en preparación'),
+open: done || isNow || (test && s.ready && !ahead) ? open(s) : later,
 showLabel: true,
 };
 });
@@ -257,19 +346,35 @@ const testCount = (unit.test || []).length;
 /* the path shows the week of the session in use (app.sid); when nothing is left to do in it but the next session is
    written in another week (this week done, or its test not written yet), the callout leads there instead of a dead end */
 const away = !cur && st.next && st.next.unit !== unit.n ? st.next : null;
+/* how many lines the callout's own title takes (16 px, three at most), counted word by word on the safe side, as a
+   label's: a count by letters gave a line too many to many titles, and the room that line took cost a day its name */
+const headLines = (t) => Math.min(3, wrapLines(C, t, 16, 190));
+/* and its line of small print (12 px; the lighter weight sets narrower than the widths counted, so this errs on the
+   safe side): «Tu plan pide 2 sesiones por día.» is one line, where a count by letters took two */
+const subLines = (t) => wrapLines(C, t, 12, 190);
 let card;
-if (cur) {
+if (browsing && !cur) {
+/* another week, looked at with the arrows: no callout, so every day of it shows its name on the path; «Hoy» in the
+   arrows leads back */
+card = { none: true, hasFirst: false, firstLabel: '', toFirst: later, open: false, shut: false, h: 0, title: '', lang: 'es', sub: '', hasSub: false, kicker: '', kickerInk: '#5A6382', href: 'Today.dc.html', go: later, note: '' };
+} else if (cur) {
 const isTest = cur.kind === 'test';
 const title = isTest ? 'Prueba de la semana' : C.plain(cur.title || '');
 const sub = isTest ? (testCount ? testCount + ' preguntas · 20 minutos' : 'formato de examen') : st.perDay > 1 ? 'Tu plan pide ' + st.perDay + ' sesiones por día.' : '';
-const h = tall(103 + 20 * fits(title, 9, 192, 3) + (sub ? 4 + SMALL * fits(sub, 6.4, 192, 2) : 0));
-card = { hasFirst: false, firstLabel: '', toFirst: later, open: true, shut: false, h, title, lang: 'es', sub, hasSub: !!sub, kicker: (cur.date && cur.date <= today ? 'HOY' : 'SIGUIENTE') + (isTest ? ' · PRUEBA' : ' · 3 LECCIONES'), href: isTest ? 'WeekTest.dc.html' : 'Today.dc.html', go: open(cur), kickerInk: '#2F4FD0', note: '' };
+const h = tall(103 + 20 * headLines(title) + (sub ? 4 + SMALL * subLines(sub) : 0));
+card = { hasFirst: false, firstLabel: '', toFirst: later, open: true, shut: false, h, title, lang: 'es', sub, hasSub: !!sub, kicker: (cur.date && cur.date <= today ? 'HOY' : 'SIGUIENTE') + (isTest ? ' · PRUEBA' : ' · 3 LECCIONES'), href: isTest ? 'WeekTest.dc.html' : 'Today.dc.html', go: open(cur), kickerInk: '#2F4FD0', note: '',
+/* what the line of small print takes of the callout's height, and whether it is the first thing to give way to a day's
+   name (the week test's size, which the test's own page says again; the plan's line gives way last: see the
+   callout's place) */
+subH: sub ? h - tall(103 + 20 * headLines(title)) : 0, subSoft: isTest };
 } else if (away) {
 const there = C.unit(away.unit) || { gn: '', es: '' };
 const title = away.kind === 'test' ? 'Prueba de la semana' : 'Día ' + away.day + ' · ' + C.plain(away.title || '');
 const sub = C.plain(there.es || '');
-const h = tall(103 + 20 * fits(title, 9, 192, 3) + (sub ? 4 + SMALL * fits(sub, 6.4, 192, 2) : 0));
-card = { hasFirst: false, firstLabel: '', toFirst: later, open: true, shut: false, h, title, lang: 'es', sub, hasSub: !!sub, kicker: (away.date && away.date <= today ? 'HOY' : 'SIGUIENTE') + ' · SEMANA ' + away.unit, href: away.kind === 'test' ? 'WeekTest.dc.html' : 'Today.dc.html', go: open(away), kickerInk: '#2F4FD0', note: '' };
+const h = tall(103 + 20 * headLines(title) + (sub ? 4 + SMALL * subLines(sub) : 0));
+card = { hasFirst: false, firstLabel: '', toFirst: later, open: true, shut: false, h, title, lang: 'es', sub, hasSub: !!sub, kicker: (away.date && away.date <= today ? 'HOY' : 'SIGUIENTE') + ' · SEMANA ' + away.unit, href: away.kind === 'test' ? 'WeekTest.dc.html' : 'Today.dc.html', go: open(away), kickerInk: '#2F4FD0', note: '',
+/* the name of the unit it leads to (the kicker has its number) gives way first to a day's name */
+subH: sub ? h - tall(103 + 20 * headLines(title)) : 0, subSoft: true };
 } else if (cardAt >= 0) {
 const s = sessions[cardAt];
 const after = sessions[cardAt + 1] || null;
@@ -321,7 +426,7 @@ miniTitle: mini ? 'Mini examen ' + mini.n : '',
 miniLine: mini ? mini.items.length + ' preguntas · ' + miniMin + ' min' : '',
 miniAria: mini ? 'Mini examen ' + mini.n + ': ' + mini.items.length + ' preguntas, ' + miniMin + ' minutos. Abrir la pestaña Examen' : '',
 });
-if (card.hasDue) card.h += 54;
+if (card.hasDue) card.h += DUE_H;
 if (card.hasMeanwhile) card.h += 129;
 if (card.hasMini) card.h += 57;
 /* a day of return: two days or more without study, and nothing done yet today. The callout greets the learner back
@@ -372,20 +477,119 @@ if (card.hasMission) card.h += 54;
    and the box that holds it is lang="gn" already */
 card.titleSegs = card.lang === 'gn' ? [{ t: card.title, gn: true, es: false }] : C.mixed(card.title);
 const at = cardAt >= 0 ? cardAt : 2;
-/* what the callout gained (the review row, the greeting's buttons, the links) it gains upward, over the days already
-   done: the labels of the days to come stay in view under it */
-const lift = Math.max(0, card.h - plainH);
-const top = Math.max(0, Math.min(CARD_FLOOR - card.h, SPOTS[at].y - 26 - lift));
+/* the node the callout speaks for (its title is the callout's): today's, or the last one done where the path waits.
+   A callout that leads to another week, names the whole week or greets the learner back («¡Volviste!») carries no
+   day's title: it speaks for no node, and every label stays, or is named in it like the others */
+const own = card.back ? -1 : cur ? todayIx : card.shut && !allDone && cardAt >= 0 ? cardAt : -1;
+/* Every day of the week keeps its name. The callout lies over the labels' column, and whatever label it covers is
+   named inside it instead, in a row at its foot (the disc with the day's number, the title in the label's own ink),
+   which makes it taller, which may cover one more. So its place is looked for: every top from under the week
+   arrows to the floor, each with the rows it would need there. The place that leaves no day without its name wins,
+   then the one that needs fewest rows, then the one nearest to where the callout sat before (beside its node, what
+   it gained gained upward). It stays beside its node: the node's middle is within it, and the week test's callout
+   ends on the floor, above its node. A callout too tall to name all it covers (a greeting with its buttons, the
+   tiles where the path waits) names those it has room for: today's first, then the days to come, then the days
+   done, the nearest first, a study day before the review day (whose name says least). A label counts as covered
+   from 2 px away, so a callout never touches one. A row takes as many lines as its title needs: none is cut. */
+const rowOf = (k) => { const n = nodes[k]; const lines = Math.max(1, wrapLines(C, n.title, 12, ROW_W - 2)); return { k, lines, h: lines * ROW_LINE }; };
+const rowsH = (list) => (list.length ? ROWS_HEAD + list.reduce((a, k) => a + rowOf(k).h, 0) + ROW_GAP * (list.length - 1) : 0);
+const under = (top, h) => nodes.map((n, k) => k).filter((k) => k !== own && nodes[k].labelTop + nodes[k].labelH > top - 2 && nodes[k].labelTop < top + h + 2);
+const turnOf = (k) => (k === todayIx ? 0 : k > at ? 1 : 2);
+const isReview = (k) => !!sessions[k] && sessions[k].kind === 'review';
+const first = (a, b) => turnOf(a) - turnOf(b) || isReview(a) - isReview(b) || Math.abs(a - at) - Math.abs(b - at);
+const mid = SPOTS[at].y + 26;
+const seat = (h0) => {
+const natural = Math.max(CARD_CEIL, Math.min(CARD_FLOOR - h0, SPOTS[at].y - 26 - Math.max(0, h0 - plainH)));
+let found = null;
+for (let top = CARD_CEIL; top + h0 <= CARD_FLOOR; top++) {
+/* all it would cover here if it named them all (down to the floor at most) … */
+let all = [];
+for (let turn = 0; turn < 8; turn++) {
+const more = under(top, Math.min(h0 + rowsH(all), CARD_FLOOR - top)).filter((k) => all.indexOf(k) < 0);
+if (!more.length) break;
+all = all.concat(more);
+}
+/* … named as far as the room goes, by their turn; a row for a label left in view after all is taken out again */
+let list = [];
+all.sort(first).forEach((k) => { if (top + h0 + rowsH(list.concat(k)) <= CARD_FLOOR) list = list.concat(k); });
+for (let turn = 0; turn < 8; turn++) {
+const seen = under(top, h0 + rowsH(list));
+const kept = list.filter((k) => seen.indexOf(k) >= 0);
+if (kept.length === list.length) break;
+list = kept;
+}
+const h = h0 + rowsH(list);
+if (at >= 6 ? top + h < CARD_FLOOR - 6 : top > Math.max(CARD_CEIL, mid - 18) || top + h < Math.min(CARD_FLOOR, mid + 18)) continue;
+const gone = under(top, h).filter((k) => list.indexOf(k) < 0);
+const lost = gone.length;
+/* a name that cannot be kept costs more the sooner its day comes: today's most, then the days to come, then the days
+   done (so a callout too tall for all of them still names today's, where another place would name none), and the
+   review day's a little less than a study day's */
+const score = gone.reduce((a, k) => a + [8, 4, 2][turnOf(k)] - isReview(k), 0) * 1e6 + list.length * 1000 + Math.abs(top - natural);
+if (!found || score < found.score) found = { top, h, list: list.sort((a, b) => a - b), score, lost };
+}
+/* a callout with no such place (taller than the path has room under the arrows) stays where it sat */
+return found || { top: Math.max(0, Math.min(CARD_FLOOR - h0, natural)), h: h0, list: [], lost: under(Math.max(0, Math.min(CARD_FLOOR - h0, natural)), h0).length };
+};
+let best = card.none ? null : seat(card.h);
+/* What gives way when a day would be left without its name: the callout that opens a day or a test makes itself
+   shorter, a step at a time, and each step is taken only if it leaves fewer days unnamed.
+   1. Its line of small print, where another line says the same again: the week test's size («20 preguntas · 20
+      minutos», which the test's own page gives), the name of the unit an onward callout leads to (its number is in
+      the kicker).
+   2. With a review waiting, the review's row and the button stand side by side, in one row of two 44-px controls
+      («Antes · Repasar 3» and «Empezar»): the callout is 54 px shorter and both doors stay.
+   3. The plan's line («Tu plan pide 2 sesiones por día.»), which nothing else says.
+   With these, no state of any week of the six levels leaves a day unnamed, whatever its titles are today
+   (tools/smoke-boards.mjs reckons them all, with and without a review waiting, and fails when one would) */
+card.duePair = false;
+const give = (less, then) => {
+if (!best || !best.lost || !(less > 0)) return;
+const slim = seat(card.h - less);
+if (slim.lost < best.lost) { best = slim; card.h -= less; then(); }
+};
+const noSub = () => { card.sub = ''; card.hasSub = false; card.subH = 0; };
+if (card.open && !card.back) {
+if (card.subSoft) give(card.subH, noSub);
+give(card.hasDue ? DUE_H : 0, () => { card.duePair = true; });
+give(card.subH, noSub);
+}
+/* the review's row as it is drawn: on its own above the button, or beside it */
+card.dueRow = card.hasDue && !card.duePair;
+card.ctaWide = !card.duePair;
+card.dueShort = 'Repasar ' + rv.n;
+const top = best ? best.top : 0;
 card.top = top + 'px';
-/* labels the callout would cover are left out, and so is the label of the node it speaks for */
+card.names = (best ? best.list : []).map((k) => {
+const n = nodes[k];
+const s = sessions[k];
+const done = C.complete(state, s);
+const row = rowOf(k);
+return {
+n: String(s.day),
+h: row.h + 'px',
+segs: n.titleSegs,
+aria: 'Día ' + s.day + (done ? ', sellado' : s.ready ? ', bloqueado' : ', en preparación'),
+ring: done ? '1.5px solid #C2336F' : s.ready ? '1.5px solid #C9D0E3' : '1.5px dashed #C9D0E3',
+numInk: done ? '#B02A63' : '#5A6382',
+weight: done ? 800 : 700,
+ink: done ? '#1B2440' : '#5A6382',
+};
+});
+card.hasNames = card.names.length > 0;
+if (best) card.h = best.h;
+/* the day the callout speaks for (its title is that day's), 0 for none: for the check that reckons every state of
+   every week (tools/smoke-boards.mjs) */
+card.ownDay = own >= 0 && sessions[own] ? sessions[own].day : 0;
+/* labels under the callout are not drawn (those it has room for are named inside it), nor the label of the node it speaks for */
 nodes.forEach((n, k) => {
 const ly = n.labelTop;
-if (k === cardAt || (ly + n.labelH > top && ly < top + card.h)) n.showLabel = false;
+if (k === own || (!card.none && ly + n.labelH > top && ly < top + card.h)) n.showLabel = false;
 });
 const slots = sessions.map((s, k) => {
 const done = C.complete(state, s);
 const test = s.kind === 'test';
-return { stamped: done && !test, now: !done && k === todayIx && !test, later: !done && k !== todayIx && !test, test, testDone: test && done, testOpen: test && !done, label: String(s.day), bg: done ? '#FFFFFF' : s.ready ? '#F2B43A' : '#E6E9F3', ink: s.ready ? '#1B2440' : '#5A6382', tilt: SPOTS[k].tilt };
+return { stamped: done && !test, now: !done && k === todayIx && !test, later: !done && k !== todayIx && !test, test, testDone: test && done, testOpen: test && !done, label: String(s.day), bg: done ? '#FFFFFF' : s.ready && !ahead ? '#F2B43A' : '#E6E9F3', ink: s.ready && !ahead ? '#1B2440' : '#5A6382', tilt: SPOTS[k].tilt };
 });
 /* no week loaded yet: the card still shows its seven empty slots, the test slot not written */
 if (!slots.length) SPOTS.forEach((sp, k) => slots.push({ stamped: false, now: false, later: k < 6, test: k === 6, testDone: false, testOpen: k === 6, label: String(k + 1), bg: '#E6E9F3', ink: '#5A6382', tilt: sp.tilt }));
@@ -451,7 +655,31 @@ nb: { has: rv.n > 0, n: rv.n > 9 ? '9+' : String(rv.n), aria: rv.n > 0 ? 'Cuader
 toLeer: nav('Leer'),
 toEscribir: nav('Escribir'),
 toHablar: nav('Hablar'),
-weekLabel: 'Semana ' + unit.n + (unitCount ? ' de ' + unitCount : ''),
+/* the week on show says where it stands for the learner; the week that holds the day that is next says nothing
+   more: it is the learner's own (a week just finished, still on show, says «completa» while its callout leads on) */
+weekLabel: 'Semana ' + unit.n + (unitCount ? ' de ' + unitCount : '') + (!hoy || cur ? '' : allDone ? ' · completa' : ahead ? ' · más adelante' : ' · anterior'),
+wkNav: (() => {
+const ix = weeks.indexOf(unit.n);
+const prev = ix > 0 ? weeks[ix - 1] : 0;
+const next = ix >= 0 && ix < weeks.length - 1 ? weeks[ix + 1] : 0;
+return {
+atFirst: !prev,
+atLast: !next,
+prevAria: prev ? 'Semana anterior: semana ' + prev : 'No hay semana anterior',
+nextAria: next ? 'Semana siguiente: semana ' + next : 'No hay semana siguiente',
+prevOp: prev ? 1 : 0.35,
+nextOp: next ? 1 : 0.35,
+prevCur: prev ? 'pointer' : 'default',
+nextCur: next ? 'pointer' : 'default',
+prev: () => { if (prev) this.setState({ wk: prev }); },
+next: () => { if (next) this.setState({ wk: next }); },
+/* «Hoy» stands between the arrows while the week on show is not the one that holds the day that is next, and leads
+   there: to where the learner stands in the plan, whatever session was opened last */
+away: hoy,
+homeAria: 'Volver a tu semana: semana ' + nextUnit,
+home: () => this.setState({ wk: nextUnit === homeUnit.n ? 0 : nextUnit }),
+};
+})(),
 hasGn: !!gn,
 noGn: !gn,
 unitGn: gn,
@@ -463,7 +691,8 @@ cardLabel: 'Tarjeta de sellos: ' + stampedDays + ' de 6 días sellados' + (today
 nodes,
 redPath: POINTS.slice(0, run).join(' ') || '64,34',
 card,
-toMain: nav('Main'),
+/* the Camino tab, tapped on the path itself, leads back to the learner's week, as «Hoy» does */
+toMain: (e) => { const to = nextUnit === homeUnit.n ? 0 : nextUnit; if ((this.state.wk || 0) !== to) this.setState({ wk: to }); nav('Main')(e); },
 toNotebook: nav('Notebook'),
 toExamTab: nav('ExamTab'),
 toProgress: nav('Progress'),

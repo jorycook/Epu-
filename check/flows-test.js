@@ -76,11 +76,32 @@
 //      one step from the week path); the notice that covers no control and gives way to a sheet; the screens that load
 //      after the first ones, slow (with a way back) or missing, the unit's sound waiting for them, and a first paint
 //      that says so when the app cannot load.
+//   W  finding your way, and words: the week path's arrows (a week ahead, locked, every day with its name; a week
+//      behind, its stamps a way back into its days; «Hoy», which leads to the week of the day that is next; the
+//      Camino tab; the level's last week); a sealed day looked at again, from the map or a stamp, moves nothing
+//      (what is saved; the path, «Hoy», Progreso and the map after the app is closed and opened again); every day
+//      of the week named, in every state of every whole week (each session next in turn and the week whole, with
+//      and without a review waiting, on one session a day and on two: on the path, or at the foot of the callout
+//      that covers its label; the callout between the arrows and the test node, no label drawn under it, no name
+//      cut, its doors 44 px) and with a week of long titles served in the level data's place (the review's door
+//      beside the button); Progreso's ñandutí as the door to the level's map (its units, lines and marks worked out
+//      from the course, its wording as written here; it fits a 390 x 844 and a 375 x 667 screen; the system's back;
+//      a sealed day opened from it; no Guarani inside an aria-label); the notebook's three segments («Errores»;
+//      «Mis palabras», every word with its speaker by the one pattern of the clips: playing, silent, its sound
+//      file held back, refused, the voice off; «Reglas»; each list read from its top); a rule looked up from the
+//      notebook and from the review (the teach screen as «LA REGLA», its ways back to the segment or the answered
+//      question, nothing saved), and the page behind a question against a list of questions placed here by hand; a
+//      question that names no page; the scene's words asked back before the writing, a lesson left in that round
+//      with a word missed on each side of the reopening, the round as a screen reader meets it, two words for one
+//      meaning; a review day left part way through its writing; the language each piece of a question, each option
+//      and each result row is marked with, against answers named here by hand.
+//      (The walks through a words lesson in parts A, F and H go through that round too: see recallRound. They used
+//      to go from the scene straight to the writing.)
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 20 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 22 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
-//   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=Y part Y, ONLY=R part R; I and V take about three
-//   minutes each, Y about five, R about two.)
+//   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R; I and V take
+//   about three minutes each, W two, Y about five, R about two.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -312,6 +333,37 @@ async function spellOne(page, w) {
     await page.waitForTimeout(1250);
   }
   await page.waitForFunction(() => ![...document.querySelectorAll('#gn-stage button')].some((b) => /Escribí la palabra primero/.test(b.textContent)), null, { timeout: 4000 }).catch(() => {});
+}
+
+/* the recall round of a day's words lesson (the scene's words asked back before the writing): its prompts, in the
+   order the board asks them (dealt by the day, as Words.dc.html deals them) */
+const recallOf = (page, sid) => page.evaluate((sid) => {
+  const C = window.gnCourse;
+  const S = window.gnSpell;
+  const list = C.day(sid).words.words.filter((w) => w && w.id && w.es);
+  return list.length < 2 ? [] : S.shuffle(list, sid + '|recall').map((w) => ({ gn: w.gn, es: C.plain(w.es) }));
+}, sid);
+/* a word of the round that is wrong for prompt k: another meaning, and not a word that holds the meaning asked among
+   its own (che memby, «mi hijo, mi hija», is right for «mi hijo»: the round takes it) */
+const sensesOf = (es) => (/[¿?¡!]/.test(es) ? [] : es.split(/\s*[,;]\s*/).map((x) => x.trim().toLowerCase()).filter(Boolean));
+const wrongFor = (asks, k) => asks.filter((w) => w.es !== asks[k].es && sensesOf(w.es).indexOf(asks[k].es.trim().toLowerCase()) < 0)[0];
+/* where the round stands: the prompt's number as its chip names it («Palabra 3 de 8»), or '' outside the round */
+const recallPos = (page) => page.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="img"]')].filter((x) => /^Palabra \d+ de \d+$/.test(x.getAttribute('aria-label') || ''))[0]; return el ? el.getAttribute('aria-label') : ''; });
+/* From the scene: «Siguiente: ¿te acordás?», then every prompt answered by a tap on the board: the first `wrong` of
+   them with another word (the round then waits for «Siguiente»), the rest right (the round goes on by itself). Leaves
+   the lesson on the scene again, the round over. → the prompts (none: the scene has no round to ask) */
+async function recallRound(page, sid, wrong = 0) {
+  const asks = await recallOf(page, sid);
+  if (!asks.length) return asks;
+  await tap(page, '¿te acordás?', 400);
+  for (let k = 0; k < asks.length; k++) {
+    await page.waitForFunction((pos) => [...document.querySelectorAll('#gn-stage [role="img"]')].some((el) => el.getAttribute('aria-label') === pos), 'Palabra ' + (k + 1) + ' de ' + asks.length, { timeout: 6000 });
+    const other = wrongFor(asks, k);
+    await tap(page, exact(k < wrong ? other.gn : asks[k].gn), 150);
+    if (k < wrong) await tap(page, exact(k === asks.length - 1 ? 'Upeigua · Listo' : 'Upeigua · Siguiente'), 250);
+  }
+  await page.waitForFunction(() => [...document.querySelectorAll('#gn-stage button')].some((b) => /Siguiente: (escribir|la pregunta)/.test(b.textContent)), null, { timeout: 6000 });
+  return asks;
 }
 
 /* ---------- A: one learner, from the first visit to the next day ---------- */
@@ -734,6 +786,31 @@ async function partA4(page) {
   for (const w of words.slice(1)) await tap(page, exact(w), 200);
   await tap(page, { aria: 'Escuchar la palabra' }, 300);
   check(await has(page, 'Después vas a escribir 4 palabras'), 'the scene says four words are to be written next', (await text(page)).slice(0, 600));
+  /* the scene says what it is: a board of words, and how many of them were opened (it used to say «Encontraste») */
+  check(await has(page, 'Viste ' + words.length + ' de ' + words.length + '.') && !(await has(page, 'Encontraste')), 'the scene counts the words opened («Viste 8 de 8»), every one tapped', (await text(page)).slice(0, 300));
+  /* The words asked back before they are written (the recall round, new: the scene used to lead straight to the
+     writing): the first prompt answered with another word, the rest right */
+  const asked = await recallOf(page, 'a1u01d1');
+  await tap(page, '¿te acordás?', 500);
+  check((await recallPos(page)) === 'Palabra 1 de ' + asked.length && await has(page, '«' + asked[0].es + '»') && await shut(page, 'Tocá una palabra del tablero') && !(await has(page, 'Después vas a escribir')), 'the scene\'s button opens the recall round on the same board: the first word\'s meaning is asked, and the button waits for a tap on the board', { pos: await recallPos(page), text: (await text(page)).slice(0, 300) });
+  check(((await saved(page)).done.a1u01d1 || {}).ks !== 1, 'the scene step is not saved done before its words were asked back', (await saved(page)).done.a1u01d1);
+  await shot(page, 'A21b-words-recall');
+  const miss = wrongFor(asked, 0);
+  await tap(page, exact(miss.gn), 300);
+  let rc = await page.evaluate(() => ({ cross: [...document.querySelectorAll('#gn-stage [aria-label="No era esta"]')].length, live: [...document.querySelectorAll('#gn-stage [aria-live]')].map((el) => el.textContent.trim()).filter(Boolean) }));
+  check(rc.cross === 1 && rc.live.some((t) => t.includes('Casi. Se dice ' + asked[0].gn)) && (await recallPos(page)) === 'Palabra 1 de ' + asked.length, 'a wrong tap is marked on its chip, the card says how the word is said, and the round waits on that prompt', rc);
+  check(((await saved(page)).done.a1u01d1 || {}).kq === 1 && !((await saved(page)).done.a1u01d1 || {}).kc, 'the answer is kept at once with the day\'s progress (kq 1, none right yet)', (await saved(page)).done.a1u01d1);
+  await shot(page, 'A21c-words-recall-wrong');
+  await tap(page, exact('Upeigua · Siguiente'), 300);
+  for (let k = 1; k < asked.length; k++) {
+    await page.waitForFunction((pos) => [...document.querySelectorAll('#gn-stage [role="img"]')].some((el) => el.getAttribute('aria-label') === pos), 'Palabra ' + (k + 1) + ' de ' + asked.length, { timeout: 6000 });
+    await tap(page, exact(asked[k].gn), 150);
+    if (k === 1) check((await page.locator('#gn-stage [aria-label="Correcta"]').count()) === 1 && (await page.evaluate(() => [...document.querySelectorAll('#gn-stage [aria-live]')].some((el) => /¡Correcto!/.test(el.textContent)))), 'a right tap is marked on its chip and said in the card\'s live line', await recallPos(page));
+  }
+  await page.waitForFunction(() => [...document.querySelectorAll('#gn-stage button')].some((b) => /Siguiente: escribir/.test(b.textContent)), null, { timeout: 6000 });
+  s = await saved(page);
+  check(await has(page, 'Recordaste ' + (asked.length - 1) + ' de ' + asked.length + '.') && await has(page, 'La que faltó tiene el borde punteado') && s.done.a1u01d1.kq === asked.length && s.done.a1u01d1.kc === asked.length - 1, 'the round over, the scene is back and counts what came back («Recordaste 7 de 8»), the word missed marked; the round\'s count is saved', { text: (await text(page)).slice(0, 260), d: s.done.a1u01d1 });
+  await shot(page, 'A21d-words-recalled');
   await tap(page, 'Siguiente: escribir', 700);
   h = await look(page, 'Spell', { expect: 'Words', shot: 'A22-words-spell' });
   check(((await saved(page)).done.a1u01d1 || {}).ks === 1, 'leaving the scene saves the first words step (ks 1)', (await saved(page)).done.a1u01d1);
@@ -1085,6 +1162,8 @@ async function partF(browser) {
   await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar")' }, 600);
   await tap(page, { sel: '#gn-stage a[href="Words.dc.html"]' }, 600);
   await tap(page, 'Siguiente: las palabras', 500);
+  /* the scene's words asked back first (the recall round), all of them right */
+  await recallRound(page, 'a1u01d1');
   await tap(page, 'Siguiente: escribir', 600);
   const list = await spellList(page, 'a1u01d1');
   for (const w of list.slice(0, 2)) {
@@ -1388,6 +1467,8 @@ async function partH(browser) {
   const again = list.filter((w) => seed.typed.includes(w.gn)).length;
   check(again > 0 && await has(page, 'Después vas a escribir de nuevo ' + (list.length === 1 ? '1 palabra' : list.length + ' palabras') + ' de la semana'), `the review day asks for its ${list.length} words again (${again} of them were written on their own days)`, (await text(page)).slice(-260));
   await shot(page, 'H05-words-scene');
+  /* the scene's words asked back first (the recall round), all of them right */
+  await recallRound(page, D6);
   await tap(page, 'Siguiente: escribir', 700);
   for (let k = 0; k < list.length; k++) {
     if (k === 0) check(await has(page, '1 / ' + list.length) && await has(page, list[0].gn), 'the writing step opens on the first of them', (await text(page)).slice(0, 200));
@@ -4684,6 +4765,900 @@ async function partVmore(browser, h) {
   await ctx.close();
 }
 
+/* ---------- W: finding your way, and words ---------- */
+async function partW(browser) {
+  const sidOf = (u, d) => 'a1u' + String(u).padStart(2, '0') + (d === 't' ? 't' : 'd' + d);
+  const full = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+  const enc = (x) => encodeURIComponent(JSON.stringify(x));
+  const iso = (n) => { const d = new Date(Date.now() + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const seeded = (page, save) => page.addInitScript(([k, v]) => { Object.defineProperty(navigator, 'standalone', { get: () => true }); if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); } }, [KEY, JSON.stringify(save)]);
+  let ctx = await phone(browser);
+  let page = await newPage(ctx, 'way: the week path');
+  await go(page, '?gntest&screen=Main&level=A1');
+  /* the course as it is today (nothing here is tied to how many weeks are written): its units, which of them are
+     written whole, every session with its title, and the first day's drill for a review that waits */
+  const K = await page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const ss = C.sessions();
+    const units = C.units().map((u) => u.n);
+    return {
+      units,
+      whole: units.filter((n) => ss.filter((s) => s.unit === n).every((s) => s.ready)),
+      sessions: ss.map((s) => ({ id: s.id, unit: s.unit, day: s.day, kind: s.kind, ready: s.ready, title: C.plain(s.title || '') })),
+      drill: ss.filter((s) => s.ready && s.kind === 'study').slice(0, 1).map((s) => C.day(s.id).grammar.drill.map((x) => x.id))[0] || [],
+    };
+  });
+  part = 'W the course';
+  if (K.whole.length < 2 || K.whole[0] !== K.units[0] || K.whole[1] !== K.units[1]) { pass('fewer than two whole weeks open the level: this part has nothing to walk'); await ctx.close(); return; }
+  const N = K.units.length;
+  const result = (u, score) => ({ id: sidOf(u, 't'), score, of: 20, used: 640, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - 2 * DAY });
+  /* a learner at day d of unit u (d 7: its week test): every session before it done */
+  const at = (u, d) => {
+    const done = {};
+    const tests = {};
+    K.sessions.forEach((s) => { if (s.unit < u || (s.unit === u && s.kind !== 'test' && s.day < d)) { if (s.kind === 'test') tests[s.id] = result(s.unit, 14 + (s.unit % 5)); else done[s.id] = full; } });
+    return { done, tests };
+  };
+  const hook = (screen, st, extra) => '?gntest&screen=' + screen + '&level=A1&done=' + enc(st.done) + '&tests=' + enc(st.tests) + (extra || '');
+  const daysOf = (u) => K.sessions.filter((s) => s.unit === u && s.kind !== 'test');
+  const U = K.whole[1];
+  const prevU = K.units[K.units.indexOf(U) - 1];
+  const nextU = K.units[K.units.indexOf(U) + 1];
+  /* the week path, in the design's own pixels: the arrows, the callout, the labels drawn, the rows the callout names */
+  const pathFacts = (page) => page.evaluate(() => {
+    const g = document.querySelector('#gn-stage [role="group"][aria-label="Semanas del nivel"]');
+    if (!g) return null;
+    const path = g.parentElement;
+    const p = path.getBoundingClientRect();
+    const k = p.height / path.offsetHeight;
+    const box = (el) => { const r = el.getBoundingClientRect(); return { top: (r.top - p.top) / k, bottom: (r.bottom - p.top) / k, left: (r.left - p.left) / k, right: (r.right - p.left) / k }; };
+    const divs = [...path.querySelectorAll('div')];
+    const card = divs.find((el) => el.style.position === 'absolute' && el.style.left === '150px' && el.style.width === '224px');
+    const test = path.querySelector('a[href="WeekTest.dc.html"]');
+    const label = document.querySelector('#gn-stage [data-gn-note="place"] [aria-live]');
+    return {
+      label: label ? label.textContent.trim() : '',
+      arrows: [...g.querySelectorAll('button')].map((b) => ({ name: b.getAttribute('aria-label') || '', off: b.disabled, w: Math.round(b.getBoundingClientRect().width / k), h: Math.round(b.getBoundingClientRect().height / k) })),
+      pill: box(g),
+      card: card ? box(card) : null,
+      kicker: card ? card.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : '',
+      labels: divs.filter((el) => el.style.position === 'absolute' && el.style.maxWidth).map((el) => Object.assign(box(el), { text: el.innerText.replace(/\s+/g, ' ').trim(), cut: el.children[1] ? el.children[1].scrollHeight - el.children[1].clientHeight : 0 })),
+      rows: card ? [...card.querySelectorAll('[role="listitem"]')].map((el) => ({ text: el.innerText.replace(/\s+/g, ' ').trim(), name: (el.querySelector('[role="img"]') || el).getAttribute('aria-label') || '', cut: el.lastElementChild.scrollHeight - el.lastElementChild.clientHeight })) : [],
+      /* the callout's doors: the review that waits (its row, or its half of a row beside the button) and the button */
+      review: card ? [...card.querySelectorAll('a[href="Review.dc.html"]')].map((a) => Object.assign(box(a), { name: a.getAttribute('aria-label') || '', text: a.innerText.replace(/\s+/g, ' ').trim() })) : [],
+      cta: card ? [...card.querySelectorAll('a[href="Today.dc.html"], a[href="WeekTest.dc.html"]')].map((a) => Object.assign(box(a), { text: a.innerText.replace(/\s+/g, ' ').trim() })) : [],
+      testTop: test ? box(test).top : null,
+      testOff: test ? test.getAttribute('aria-disabled') : null,
+      links: path.querySelectorAll('a[href="Today.dc.html"]').length,
+      locks: [...path.querySelectorAll('[role="img"][aria-label^="Día "]')].filter((el) => !el.closest('[role="listitem"]') && /bloqueado|en preparación/.test(el.getAttribute('aria-label'))).length,
+      text: path.innerText.replace(/\s+/g, ' '),
+    };
+  });
+
+  part = 'W1 the week arrows';
+  await go(page, hook('Main', at(U, 3)));
+  let h = await look(page, 'the week path, week ' + U, { expect: 'Main', how: 'hook' });
+  let f = await pathFacts(page);
+  /* every week the arrows show on the way: a label whose title is cut short (a line clamp that holds more text than
+     it has lines for), and a label that runs under the arrows */
+  const cuts = [];
+  const weeksSeen = new Set();
+  const noteWeek = (f) => { weeksSeen.add(f.label + ' / ' + f.arrows.length); f.labels.forEach((l) => { if (l.cut > 1) cuts.push(f.label + ': «' + l.text + '» cut by ' + l.cut + ' px'); if (l.right > f.pill.left + 0.5 && l.top < f.pill.bottom - 0.5) cuts.push(f.label + ': «' + l.text + '» runs under the arrows'); }); };
+  noteWeek(f);
+  check(f.arrows.length === 2 && f.arrows[0].name === 'Semana anterior: semana ' + prevU && f.arrows[1].name === 'Semana siguiente: semana ' + nextU && f.arrows.every((b) => !b.off && b.w >= 44 && b.h >= 44), 'the week path has an arrow to the week before and one to the week after, each a target of 44 px', f.arrows);
+  check(!!f.card && f.card.top >= f.pill.bottom + 3.5 && f.label === 'Semana ' + U + ' de ' + N, 'the callout starts under the arrows, and the card names the learner\'s week and no more', { card: f.card, pill: f.pill, label: f.label });
+  await tap(page, { aria: 'Semana siguiente: semana ' + nextU }, 400);
+  f = await pathFacts(page);
+  noteWeek(f);
+  check(f.label === 'Semana ' + nextU + ' de ' + N + ' · más adelante' && daysOf(nextU).every((s) => f.text.includes(s.title)) && f.text.includes('Prueba de la semana'), `the next arrow shows week ${nextU}, ahead: the card says so, and every day of it shows its name`, { label: f.label, path: f.text.slice(0, 420) });
+  check(f.links === 0 && f.testOff === 'true' && f.locks === 6 && !f.card, 'a week ahead is all locked: no day opens, its week test neither, and no callout covers a name', { links: f.links, test: f.testOff, locks: f.locks, card: f.card });
+  check(f.arrows.length === 3 && f.arrows[1].name === 'Volver a tu semana: semana ' + U && f.arrows[1].w >= 44 && f.labels.every((l) => l.right <= f.pill.left + 0.5 || l.top >= f.pill.bottom - 0.5), 'while another week is on show a third button, «Hoy», stands between the arrows, and no label runs under them', { arrows: f.arrows, pill: f.pill, first: f.labels[0] });
+  await shot(page, 'W01-week-ahead');
+  await tap(page, { aria: 'Volver a tu semana: semana ' + U }, 400);
+  f = await pathFacts(page);
+  check(f.label === 'Semana ' + U + ' de ' + N && f.arrows.length === 2 && !!f.card && (await page.locator('#gn-stage a[href="Today.dc.html"]:has-text("Empezar")').count()) === 1, '«Hoy» leads back to the learner\'s week, its callout and its button', { label: f.label, arrows: f.arrows.length });
+  await tap(page, { aria: 'Semana anterior: semana ' + prevU }, 400);
+  f = await pathFacts(page);
+  noteWeek(f);
+  check(f.label === 'Semana ' + prevU + ' de ' + N + ' · completa' && daysOf(prevU).every((s) => f.text.includes(s.title)) && !f.card && f.links === 6, `the previous arrow shows week ${prevU}, whole: every day with its name, every stamp a way back into its day`, { label: f.label, links: f.links, path: f.text.slice(0, 420) });
+  if (prevU === K.units[0]) check(f.arrows[0].off && /^No hay semana anterior/.test(f.arrows[0].name), 'at the level\'s first week the previous arrow is shut, and says so', f.arrows[0]);
+  await shot(page, 'W02-week-behind');
+  /* a stamp of the week behind is the way back into its day */
+  const day3 = daysOf(prevU)[2];
+  await tap(page, { sel: '#gn-stage a[aria-label="Día 3, sellado. Abrilo de nuevo"]' }, 600);
+  h = await look(page, 'a sealed day of the week behind', { expect: 'Today' });
+  check(await has(page, 'DÍA SELLADO') && await has(page, 'Semana ' + prevU + ' · Día 3') && await has(page, day3.title), 'a stamp of the week behind opens its day again, sealed', h.head);
+  await tap(page, { aria: 'Volver al camino de la semana' }, 600);
+  f = await pathFacts(page);
+  check((await screenOf(page)) === 'Main' && f.label === 'Semana ' + prevU + ' de ' + N + ' · completa' && !f.card && f.arrows.length === 3 && f.arrows[1].name === 'Volver a tu semana: semana ' + U, 'back on the path the week of that day is still on show, as a week moved to with the arrows: «Hoy» stands between them and names the learner\'s own week', { label: f.label, card: !!f.card, arrows: f.arrows.map((a) => a.name) });
+  /* one arrow on: the learner's own week, with its day's callout and no «Hoy»: looking back moved nothing */
+  await tap(page, { aria: 'Semana siguiente: semana ' + U }, 400);
+  f = await pathFacts(page);
+  check(f.label === 'Semana ' + U + ' de ' + N && !!f.card && f.arrows.length === 2 && (await page.locator('#gn-stage a[href="Today.dc.html"]:has-text("Empezar")').count()) === 1, 'one arrow on, the learner\'s own week shows its day\'s callout and its button, and no «Hoy»: the look back at a sealed day moved nothing', { label: f.label, kicker: f.kicker, arrows: f.arrows.length });
+  await tap(page, { aria: 'Semana anterior: semana ' + prevU }, 400);
+  await tap(page, { sel: '#gn-stage nav a:has-text("Camino")' }, 400);
+  f = await pathFacts(page);
+  check(f.label === 'Semana ' + U + ' de ' + N && f.arrows.length === 2 && !!f.card, 'the Camino tab, tapped on the path while another week is on show, leads back to the learner\'s week', { label: f.label, arrows: f.arrows.length });
+  /* every week of the level by the arrows, from the first to the last, for two learners (one in each of the first two
+     whole weeks): between them every week is on show with «Hoy» in the arrows, where the first day's label is at
+     its narrowest. The arrows end at the last week, and a week not written shows its days with their names */
+  const sweep = async (st) => {
+    await go(page, hook('Main', st));
+    for (let k = 0; k < N + 2; k++) { f = await pathFacts(page); if (f.arrows[0].off) break; await tap(page, { aria: f.arrows[0].name }, 150); }
+    for (let k = 0; k < N + 2; k++) { f = await pathFacts(page); noteWeek(f); const nx = f.arrows[f.arrows.length - 1]; if (nx.off) break; await tap(page, { aria: nx.name }, 150); }
+    return pathFacts(page);
+  };
+  await sweep(at(prevU, 3));
+  f = await sweep(at(U, 3));
+  const lastU = K.units[N - 1];
+  check(cuts.length === 0 && K.units.every((u) => [...weeksSeen].some((w) => w.startsWith('Semana ' + u + ' de ' + N) && w.endsWith('/ 3'))), `on the way every one of the level's ${N} weeks was on show with «Hoy» between the arrows, where the first day's label is at its narrowest: no day's title is cut short, and none runs under the arrows`, cuts.length ? cuts.slice(0, 6) : [...weeksSeen]);
+  check([...weeksSeen].some((w) => w === 'Semana ' + U + ' de ' + N + ' / 2') && [...weeksSeen].some((w) => w === 'Semana ' + prevU + ' de ' + N + ' / 2') && ![...weeksSeen].some((w) => w.endsWith('/ 2') && w !== 'Semana ' + U + ' de ' + N + ' / 2' && w !== 'Semana ' + prevU + ' de ' + N + ' / 2'), '«Hoy» is missing from the arrows only on the week that holds the learner\'s next day', [...weeksSeen].filter((w) => w.endsWith('/ 2')));
+  check(f.label.startsWith('Semana ' + lastU + ' de ' + N) && f.arrows[f.arrows.length - 1].off && /^No hay semana siguiente/.test(f.arrows[f.arrows.length - 1].name) && daysOf(lastU).every((s) => f.text.includes(s.title)), `the arrows end at week ${lastU}, the level's last, every day of it with its name`, { arrows: f.arrows, label: f.label, path: f.text.slice(0, 300) });
+  if (daysOf(lastU).every((s) => !s.ready)) check(f.text.includes('Día 1 · En preparación') && f.links === 0, 'a week that is not written yet says so on each day, and opens nothing', f.text.slice(0, 200));
+  await shot(page, 'W03-last-week');
+
+  part = 'W1 a sealed day looked at again moves nothing';
+  /* The learner's place is the session picked or next, and it is saved. A sealed day opened again, from the level's
+     map or from a stamp of a week behind, is looked at: nothing saved moves, the day and its lessons open all the
+     same, and after the app is closed and opened again the path, «Hoy», Progreso and the map all give the learner's
+     own week. (Picking such a day used to move the learner there for good.) */
+  const mapDoor = '#gn-stage button[aria-haspopup="dialog"][aria-label$="Abrir el mapa del nivel"]';
+  {
+    const first = K.units[0];
+    const st = at(U, 2);
+    const save = { v: 1, started: true, level: 'A1', plan: { start: iso(-12), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done: st.done, tests: st.tests, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
+    const unitLine = async (pg) => ((await text(pg)).match(/Unidad \d+ de \d+/) || [''])[0];
+    /* the unit the map draws with the ink edge: the learner's */
+    const edged = (pg) => pg.evaluate(() => [...document.querySelectorAll('#gn-stage [role="dialog"] [role="group"]')].filter((g) => /rgb\(27, 36, 64\)/.test(getComputedStyle(g).borderTopColor)).map((g) => ((g.children[1] && g.children[1].children[0]) || g).textContent.replace(/\s+/g, ' ').trim()));
+    /* what that day's words lesson opens on: its sound step's focus, where it has one, else its scene */
+    const scene = await page.evaluate((id) => { const C = window.gnCourse; const w = C.day(id).words || {}; return C.plain((w.sound && w.sound.focus) || w.es || ''); }, sidOf(first, 2));
+    let c2 = await phone(browser);
+    let p2 = await newPage(c2, 'way: a sealed day looked at again');
+    await seeded(p2, save);
+    await go(p2, '');
+    await tap(p2, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    check((await unitLine(p2)) === 'Unidad ' + U + ' de ' + N, `Progreso gives the learner's unit: «Unidad ${U} de ${N}»`, await unitLine(p2));
+    await tap(p2, { sel: mapDoor }, 700);
+    check((await edged(p2)).join() === 'SEMANA ' + U, 'and the map marks that unit as the learner\'s', await edged(p2));
+    await tap(p2, { sel: `#gn-stage [role="dialog"] a[aria-labelledby="gn-map-${sidOf(first, 2)}"]` }, 800);
+    h = await look(p2, 'a sealed day of the first week, from the map', { expect: 'Today' });
+    let sv = await saved(p2);
+    check(await has(p2, 'DÍA SELLADO') && await has(p2, 'Semana ' + first + ' · Día 2') && !!sv && sv.cur === null && JSON.stringify(sv.done) === JSON.stringify(save.done) && !('peek' in sv), 'the map opens the sealed day again, and nothing saved moves: the session picked stays as it was (none), no step changes, the look itself is not saved', sv && { cur: sv.cur, peek: sv.peek });
+    await tap(p2, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+    check((await screenOf(p2)) === 'Words' && (!scene || await has(p2, scene)), 'its lessons are that day\'s own: the words lesson that opens is the sealed day\'s', (await text(p2)).slice(0, 100));
+    await tap(p2, { aria: 'Cerrar la lección' }, 600);
+    check((await screenOf(p2)) === 'Today' && await has(p2, 'Semana ' + first + ' · Día 2'), 'and closes back to the sealed day', (await text(p2)).slice(0, 60));
+    await tap(p2, { aria: 'Volver al camino de la semana' }, 600);
+    f = await pathFacts(p2);
+    check(f.label === 'Semana ' + first + ' de ' + N + ' · completa' && f.arrows.length === 3 && f.arrows[1].name === 'Volver a tu semana: semana ' + U && !f.card, 'back on the path that week is on show as a week moved to with the arrows, with «Hoy» to the learner\'s own', { label: f.label, arrows: f.arrows.map((a) => a.name) });
+    await reload(p2);
+    f = await pathFacts(p2);
+    sv = await saved(p2);
+    check(f.label === 'Semana ' + U + ' de ' + N && f.arrows.length === 2 && !!f.card && f.kicker.includes('3 LECCIONES') && f.kicker.includes(daysOf(U)[1].title) && sv.cur === null, `the app closed and opened again: the path opens on the learner's own week ${U}, with the callout of the day that is next`, { label: f.label, kicker: f.kicker, cur: sv.cur });
+    await tap(p2, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    const unitNow = await unitLine(p2);
+    await tap(p2, { sel: mapDoor }, 700);
+    check(unitNow === 'Unidad ' + U + ' de ' + N && (await edged(p2)).join() === 'SEMANA ' + U, 'Progreso and the map still give the learner\'s unit', { unit: unitNow, map: await edged(p2) });
+    await sysBack(p2);
+    await tap(p2, { sel: '#gn-stage nav a:has-text("Camino")' }, 600);
+    /* the same by the arrows and a stamp */
+    for (let k = 0; k < N; k++) { f = await pathFacts(p2); if (f.arrows[0].off) break; await tap(p2, { aria: f.arrows[0].name }, 200); }
+    await tap(p2, { sel: '#gn-stage a[aria-label="Día 3, sellado. Abrilo de nuevo"]' }, 700);
+    sv = await saved(p2);
+    check((await screenOf(p2)) === 'Today' && await has(p2, 'Semana ' + first + ' · Día 3') && sv.cur === null, 'a stamp of the first week, reached by the arrows, opens its day and moves nothing either', { on: await screenOf(p2), cur: sv.cur });
+    await sysBack(p2);
+    f = await pathFacts(p2);
+    const hoy = f.arrows.filter((a) => /^Volver a tu semana/.test(a.name))[0];
+    check((await screenOf(p2)) === 'Main' && f.label.startsWith('Semana ' + first + ' de ') && !!hoy && hoy.name === 'Volver a tu semana: semana ' + U, 'the system\'s back leads to the path on that week, and «Hoy» names the learner\'s week', { label: f.label, hoy });
+    if (hoy) await tap(p2, { aria: hoy.name }, 400);
+    f = await pathFacts(p2);
+    check(f.label === 'Semana ' + U + ' de ' + N && f.arrows.length === 2 && !!f.card, '«Hoy» leads to the week of the day that is next', f.label);
+    await tap(p2, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar")' }, 700);
+    sv = await saved(p2);
+    check(await has(p2, 'Semana ' + U + ' · Día 2') && sv.cur === sidOf(U, 2), 'and the day that is next, once opened, is the session picked: that is saved', { cur: sv.cur });
+    await c2.close();
+    /* a save that holds a sealed day of the first week as the session picked (a build from before this repair wrote
+       such saves): «Hoy» and Progreso go by the day that is next all the same */
+    c2 = await phone(browser);
+    p2 = await newPage(c2, 'way: a save with a sealed day picked');
+    await seeded(p2, Object.assign({}, save, { cur: sidOf(first, 2) }));
+    await go(p2, '');
+    f = await pathFacts(p2);
+    const hoy2 = f.arrows.filter((a) => /^Volver a tu semana/.test(a.name))[0];
+    check(!!hoy2 && hoy2.name === 'Volver a tu semana: semana ' + U, 'with such a save «Hoy» is in the arrows from the start and names the week of the day that is next', { label: f.label, arrows: f.arrows.map((a) => a.name) });
+    if (hoy2) await tap(p2, { aria: hoy2.name }, 400);
+    f = await pathFacts(p2);
+    await tap(p2, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    check(f.label === 'Semana ' + U + ' de ' + N && !!f.card && (await unitLine(p2)) === 'Unidad ' + U + ' de ' + N, 'it leads there, and Progreso gives that unit as the learner\'s', { label: f.label, unit: await unitLine(p2) });
+    await c2.close();
+  }
+
+  part = 'W2 every day of the week shows its name';
+  /* Every whole week, with each of its seven sessions next in turn, and whole with its test still the session in use
+     (the callout that leads on to the next week, where one is written): with no review waiting, with one, and with
+     one on a plan that asks two sessions a day (the callout at its tallest). The callout covers no label that is
+     drawn, stays between the arrows and the week test's node, cuts no name short, keeps its doors (the review that
+     waits, the button) at 44 px, and every day of the week is named: on the path, or at the callout's foot.
+     (tools/smoke-boards.mjs reckons the same over every unit of the six levels as if all were written.) */
+  const due = K.drill.slice(0, 3).map((src, k) => ({ src, wrong: 'x', at: Date.now() - (k + 1) * DAY, step: 0, due: iso(0) }));
+  const twoADay = { start: iso(-2), target: iso(Math.round(K.sessions.length / 2) + 7), pace: 'fit', minutes: 30 };
+  const bad = [];
+  let seen = 0;
+  let namedRows = 0;
+  let pairs = 0;
+  /* what is wrong with the path in a state, said into `bad`; titles: the names every day of the week must show */
+  const judge = (where, f, titles, waits) => {
+    seen += 1;
+    namedRows += f.rows.length;
+    if (!f.card) { bad.push(where + ': no callout'); return; }
+    if (waits !== (f.review.length === 1)) bad.push(where + ': the review that waits has ' + f.review.length + ' doors in the callout');
+    if (f.review.some((r) => !/^Antes de empezar: \d+ para repasar, /.test(r.name))) bad.push(where + ': the review\'s door does not say what waits: ' + f.review.map((r) => r.name).join(' | '));
+    if (f.cta.length !== 1) bad.push(where + ': the callout has ' + f.cta.length + ' buttons to its session');
+    const doors = f.review.concat(f.cta);
+    const small = doors.filter((x) => x.bottom - x.top < 43.5 || x.right - x.left < 43.5 || x.top < f.card.top || x.bottom > f.card.bottom || x.left < f.card.left || x.right > f.card.right);
+    if (small.length) bad.push(where + ': a door of the callout is under 44 px, or outside it: ' + small.map((x) => x.text + ' ' + Math.round(x.right - x.left) + 'x' + Math.round(x.bottom - x.top)).join(' | '));
+    if (f.review.length === 1 && f.cta.length === 1) {
+      const r = f.review[0];
+      const c = f.cta[0];
+      const beside = Math.abs(r.top - c.top) < 1;
+      if (beside) pairs += 1;
+      /* side by side they do not touch; one above the other, the review comes first */
+      if (beside ? r.right > c.left - 3 : r.bottom > c.top - 3) bad.push(where + ': the review\'s door and the button overlap ' + JSON.stringify([r, c]));
+    }
+    if (f.card.top < f.pill.bottom + 3.5 || f.card.bottom > f.testTop - 3.5) bad.push(where + ': the callout is not between the arrows and the test node ' + JSON.stringify(f.card));
+    const under = f.labels.filter((l) => l.bottom > f.card.top + 0.5 && l.top < f.card.bottom - 0.5 && l.right > f.card.left);
+    if (under.length) bad.push(where + ': a label is drawn under the callout: ' + under.map((l) => l.text).join(' | '));
+    if (f.rows.some((r) => r.cut > 0)) bad.push(where + ': a name is cut short at the callout\'s foot: ' + f.rows.filter((r) => r.cut > 0).map((r) => r.text).join(' | '));
+    if (f.rows.some((r) => !/^Día \d, (sellado|bloqueado|en preparación)$/.test(r.name))) bad.push(where + ': a row\'s disc does not say its day: ' + f.rows.map((r) => r.name).join(' | '));
+    const lost = titles.map((t, k) => (f.text.includes(t) ? 0 : k + 1)).filter(Boolean);
+    if (lost.length) bad.push(where + ': no name for day ' + lost.join(', '));
+    if (!f.text.includes('Prueba de la semana')) bad.push(where + ': the week test is not named');
+  };
+  const onPath = async (url) => {
+    await page.goto(BASE + url);
+    await page.waitForSelector('#gn-stage [role="group"][aria-label="Semanas del nivel"]', { timeout: 10000 });
+    await page.waitForTimeout(120);
+    return pathFacts(page);
+  };
+  for (const u of K.whole) {
+    const onward = K.sessions.some((s) => s.unit === K.units[K.units.indexOf(u) + 1] && s.ready);
+    for (let d = 1; d <= 8; d++) {
+      /* d 8: the week whole, test and all, the test still the session in use: the callout leads on */
+      if (d === 8 && !onward) continue;
+      for (const [waits, two] of [[false, false], [true, false], [true, true]]) {
+        /* nothing can wait for review before the first day of all is studied */
+        if (waits && (!due.length || (u === K.whole[0] && d === 1))) continue;
+        const st = at(u, Math.min(d, 7));
+        if (d === 8) st.tests[sidOf(u, 't')] = result(u, 15);
+        f = await onPath(hook('Main', st, (waits ? '&m=' + enc(due) : '') + (two ? '&plan=' + enc(twoADay) : '') + (d === 8 ? '&cur=' + sidOf(u, 't') : '')));
+        judge(`week ${u}, ${d === 8 ? 'whole, its test the session in use' : d === 7 ? 'the test next' : 'day ' + d + ' next'}${waits ? ', a review waiting' : ''}${two ? ', two sessions a day' : ''}`, f, daysOf(u).map((s) => s.title), waits);
+        if (u === K.whole[K.whole.length - 1] && d === 7 && waits && !two) await shot(page, 'W04-test-day-review-waiting');
+        if (u === K.whole[0] && d === 2 && waits && !two) await shot(page, 'W05-day-2-review-waiting');
+      }
+    }
+  }
+  check(bad.length === 0 && namedRows > 0, `in each of the ${seen} states of the ${K.whole.length} whole weeks (every session next in turn and the week whole, with and without a review waiting, on one session a day and on two) every day of the week shows its name: on the path, or at the foot of the callout that covers its label (${namedRows} rows in all; the review beside the button in ${pairs})`, bad.slice(0, 8));
+  /* The callout at its fullest, whatever titles the course has today: the level data is served with the titles of
+     the second whole week made long (two lines each in a row), its first day next, a plan of two sessions a day and
+     a review waiting. Every day is still named, and what gives way is seen: the review's door stands beside the
+     button, both 44 px, and it still opens the review */
+  {
+    const LONG = ['Decir lo que sabés y lo que querés hoy', 'Contar qué hacés cada día de la semana', 'La hora y los días se dicen en castellano', 'Preguntar dónde queda y cuándo abre', 'Decir a quién le das cada cosa'];
+    const file = '**/assets/gn-course-a1.js';
+    await page.route(file, async (route) => {
+      const res = await route.fetch();
+      const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => { const data = JSON.parse(json); data.units.filter((x) => x.n === U)[0].days.forEach((dd, i) => { if (i < LONG.length) dd.title = LONG[i]; }); return pre + JSON.stringify(data) + ';\n'; });
+      await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+    });
+    const before = { bad: bad.length, pairs };
+    f = await onPath(hook('Main', at(U, 1), '&m=' + enc(due) + '&plan=' + enc(twoADay)));
+    judge('week ' + U + ' with long titles, day 1 next, a review waiting, two sessions a day', f, LONG.slice(1).concat(daysOf(U)[5].title), true);
+    const beside = f.review.length === 1 && f.cta.length === 1 && Math.abs(f.review[0].top - f.cta[0].top) < 1;
+    check(bad.length === before.bad && f.text.includes(LONG[0]) && f.rows.length >= 3 && LONG.slice(1).every((t) => f.text.includes(t)), 'with a week of long titles, two sessions a day and a review waiting, every other day is still named, each whole, and the callout stays between the arrows and the test node', bad.slice(before.bad).concat(f.rows.map((r) => r.text)).slice(0, 6));
+    check(beside && pairs === before.pairs + 1 && /^Antes Repasar \d+$/.test(f.review[0].text) && f.cta[0].text === 'Empezar', 'what gives way there is seen: the review\'s door stands beside the button («Antes · Repasar 3», «Empezar»), in one row of two 44-px controls', { review: f.review, cta: f.cta });
+    await shot(page, 'W18-callout-review-beside-button');
+    await tap(page, { sel: '#gn-stage a[href="Review.dc.html"]' }, 700);
+    check((await screenOf(page)) === 'Review', 'and that door opens the review', await screenOf(page));
+    await page.unroute(file);
+  }
+
+  part = 'W3 the level\'s map';
+  const here = at(U, 3);
+  await go(page, hook('Progress', here));
+  h = await look(page, 'Progreso', { expect: 'Progress', how: 'hook' });
+  const door = '#gn-stage button[aria-haspopup="dialog"][aria-label$="Abrir el mapa del nivel"]';
+  const doorName = (await page.locator(door).count()) === 1 ? await page.locator(door).getAttribute('aria-label') : null;
+  check(!!doorName && doorName.startsWith('Ñandutí del nivel A1: ' + K.units.indexOf(U) + ' de ' + N + ' unidades') && await has(page, 'Mapa'), 'Progreso\'s ñandutí is a button, marked «Mapa», that says what it is and what it opens', doorName);
+  await tap(page, { sel: door }, 600);
+  const mapOf = (page) => page.evaluate(() => {
+    const d = document.querySelector('#gn-stage [role="dialog"]');
+    if (!d) return null;
+    const r = d.getBoundingClientRect();
+    const k = r.width / 390;
+    const btn = [...d.querySelectorAll('button')].pop();
+    const b = btn.getBoundingClientRect();
+    const list = d.querySelector('[role="group"]').parentElement.getBoundingClientRect();
+    /* a name as a screen reader builds it: the element's own label, or the text of what aria-labelledby names */
+    const nameOf = (el) => el.getAttribute('aria-label') || (el.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean).map((id) => (document.getElementById(id) || { textContent: '' }).textContent).join(' ').replace(/\s+/g, ' ').trim();
+    const GN = /[ãẽĩõũỹÃẼĨÕŨỸ]|g̃|[a-záéíóúý]'[a-záéíóúýãẽĩõũỹ]/;
+    return {
+      head: (d.querySelector('h2') || {}).textContent || '',
+      sub: d.querySelector('h2') ? d.querySelector('h2').nextElementSibling.textContent : '',
+      units: [...d.querySelectorAll('[role="group"]')].map((g) => { const q = g.getBoundingClientRect(); return { name: nameOf(g), line: (g.children[2] || { textContent: '' }).textContent.trim(), links: [...g.querySelectorAll('a')].map((a) => nameOf(a)), plain: g.querySelectorAll('[role="img"]').length, small: [...g.querySelectorAll('a')].filter((a) => a.getBoundingClientRect().width < 43.5 * k || a.getBoundingClientRect().height < 43.5 * k).length, inView: q.top >= list.top - 1 && q.bottom <= list.bottom + 1 }; }),
+      /* Guarani in a name: inside an aria-label (which cannot say its language), or in a named part with no lang="gn" */
+      gnInLabels: [...d.querySelectorAll('[aria-label]')].filter((el) => GN.test(el.getAttribute('aria-label'))).length,
+      gnUnmarked: [...d.querySelectorAll('[aria-labelledby]')].map((el) => document.getElementById(el.getAttribute('aria-labelledby'))).filter(Boolean).filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && GN.test(n.nodeValue))).length,
+      gnMarked: d.querySelectorAll('[id^="gn-map-"] [lang="gn"]').length,
+      fits: r.top >= -0.5 && r.bottom <= innerHeight + 0.5 && b.bottom <= innerHeight - 20 * k && b.top > r.top,
+      box: { top: Math.round(r.top), bottom: Math.round(r.bottom), button: Math.round(b.bottom), screen: innerHeight },
+    };
+  });
+  let mp = await mapOf(page);
+  const sealedIn = (u) => daysOf(u).filter((s) => here.done[s.id]).length;
+  const lineOf = (u) => { const r = here.tests[sidOf(u, 't')]; const d = daysOf(u); const testReady = K.sessions.some((s) => s.id === sidOf(u, 't') && s.ready); return d.every((s) => !s.ready) && !testReady ? 'En preparación' : sealedIn(u) + ' de ' + d.length + ' días ' + (sealedIn(u) === 1 ? 'sellado' : 'sellados') + ' · ' + (r ? 'Prueba: ' + r.score + ' de ' + r.of : testReady ? 'Prueba sin hacer' : 'Prueba en preparación'); };
+  check(!!mp && mp.head === 'El mapa del nivel A1' && mp.sub.includes(N + ' unidades') && mp.sub.includes(K.sessions.length + ' sesiones') && mp.units.length === N, `the button opens the level's map: a sheet with its ${N} units and ${K.sessions.length} sessions`, mp && { head: mp.head, sub: mp.sub, units: mp.units.length });
+  check(!!mp && K.units.every((u, k) => mp.units[k].name.startsWith('Semana ' + u + ': ') && mp.units[k].name.endsWith('. ' + lineOf(u))), 'each unit says how many of its days are sealed and its week test\'s score (or that it is not taken, or not written)', mp && mp.units.map((x) => x.name));
+  check(!!mp && mp.units[K.units.indexOf(prevU)].links.length === 7 && mp.units[K.units.indexOf(U)].links.length === 3 && mp.units[K.units.indexOf(nextU)].links.length === 0 && mp.units.every((x) => x.links.length + x.plain === 7 && x.small === 0), 'a unit\'s seven sessions are marks: those sealed and the one that is next are links of 44 px, the rest open nothing', mp && mp.units.map((x) => x.links.length + '+' + x.plain));
+  check(!!mp && mp.fits && mp.units[K.units.indexOf(U)].inView, 'the map fits the screen, its button to close in view, and opens with the learner\'s unit in view', mp && { box: mp.box, inView: mp.units.map((x) => x.inView) });
+  /* the words as they are written, not as the code builds them: two days of the learner's unit are sealed here, and
+     the day's name in a mark is its number, its title and how it stands */
+  const day3P = daysOf(prevU)[2];
+  check(!!mp && mp.units[K.units.indexOf(U)].line === '2 de ' + daysOf(U).length + ' días sellados · Prueba sin hacer' && mp.units[K.units.indexOf(prevU)].links[2] === 'Semana ' + prevU + ', día 3: ' + day3P.title + ', sellado. Abrilo de nuevo', `the learner's unit reads «2 de ${daysOf(U).length} días sellados · Prueba sin hacer», and a sealed day's mark is named «Semana ${prevU}, día 3: ${day3P.title}, sellado. Abrilo de nuevo»`, mp && { line: mp.units[K.units.indexOf(U)].line, mark: mp.units[K.units.indexOf(prevU)].links[2] });
+  check(!!mp && mp.gnInLabels === 0 && mp.gnUnmarked === 0 && mp.gnMarked > 0, 'no name in the map holds Guarani inside an aria-label: a title or a unit\'s name that is Guarani is named through text that carries lang="gn"', mp && { inLabels: mp.gnInLabels, unmarked: mp.gnUnmarked, marked: mp.gnMarked });
+  await shot(page, 'W06-map');
+  check((await sheetOf(page)).open && (await sheetOf(page)).focusIn, 'the open map takes the focus, as every sheet does', await sheetOf(page));
+  await sysBack(page);
+  check(!(await sheetOf(page)).open && (await screenOf(page)) === 'Progress', 'the system\'s back closes the map and stays on Progreso', await screenOf(page));
+  await tap(page, { sel: door }, 600);
+  await tap(page, { sel: '#gn-stage [role="dialog"] button:has-text("Listo")' }, 500);
+  check(!(await sheetOf(page)).open, '«Oĩma · Listo» closes it too', await sheetOf(page));
+  await tap(page, { sel: door }, 600);
+  await tap(page, { sel: `#gn-stage [role="dialog"] a[aria-labelledby="gn-map-${sidOf(prevU, 3)}"]` }, 700);
+  h = await look(page, 'a sealed day from the map', { expect: 'Today' });
+  check(await has(page, 'DÍA SELLADO') && await has(page, 'Semana ' + prevU + ' · Día 3'), 'a sealed day of the map opens that day again, sealed', h.head);
+  /* one day sealed: «1 de 6 días sellado», not «1 de 6 día sellado» */
+  await go(page, hook('Progress', at(U, 2)));
+  await tap(page, { sel: door }, 600);
+  mp = await mapOf(page);
+  check(!!mp && mp.units[K.units.indexOf(U)].line === '1 de ' + daysOf(U).length + ' días sellado · Prueba sin hacer', `with one day of the unit sealed its line reads «1 de ${daysOf(U).length} días sellado · Prueba sin hacer»`, mp && mp.units[K.units.indexOf(U)].line);
+  await ctx.close();
+  /* on a small phone the map still fits */
+  ctx = await phone(browser, { viewport: { width: 375, height: 667 } });
+  page = await newPage(ctx, 'way: the map on a small phone');
+  await go(page, hook('Progress', here));
+  await tap(page, { sel: door }, 600);
+  mp = await mapOf(page);
+  check(!!mp && mp.fits && mp.units.length === N && mp.units[K.units.indexOf(U)].inView, 'on a 375 by 667 phone the map fits too, the learner\'s unit in view', mp && mp.box);
+  await shot(page, 'W07-map-small-phone');
+  await ctx.close();
+
+  part = 'W4 the notebook\'s three segments';
+  /* a learner two days into the second whole week, with four mistakes: a drill question of the first week, due today
+     (its rule page is known), a words question (no rule page), and two more for later */
+  ctx = await phone(browser);
+  page = await newPage(ctx, 'way: the notebook');
+  await go(page, '?gntest&screen=Main&level=A1');
+  const facts = await page.evaluate(([u0, u1]) => {
+    const C = window.gnCourse;
+    const days = C.sessions().filter((s) => s.kind === 'study' && s.ready);
+    const withRule = [];
+    days.filter((s) => s.unit === u0).forEach((s) => C.day(s.id).grammar.drill.forEach((x) => { const r = C.ruleOf(x.id); const it = C.item(x.id); if (r && it.kind === 'choice' && withRule.length < 3) withRule.push({ id: x.id, form: r.form, sid: r.sid, tp: r.tp, more: r.more }); }));
+    const wordsItem = days.filter((s) => s.unit === u0).map((s) => C.day(s.id).words.check).filter((x) => x && x.id && x.kind === 'choice' && !C.ruleOf(x.id))[0];
+    /* what Mis palabras and Reglas list for a week's sealed days: each word once, in day order; each form of a day */
+    const wordsOf = (u, upTo) => { const seen = {}; const out = []; C.sessions().filter((s) => s.unit === u && s.kind !== 'test' && s.day <= upTo).forEach((s) => ((C.day(s.id).words || {}).words || []).forEach((w) => { if (!w || !w.id || !w.gn) return; const k = C.fold(w.gn); if (!seen[k]) { seen[k] = 1; out.push({ sid: s.id, gn: C.plain(w.gn), es: C.plain(w.es || ''), key: s.id + '.w.' + w.id }); } })); return out; };
+    const rulesOf = (u, upTo) => { const out = []; C.sessions().filter((s) => s.unit === u && s.kind !== 'test' && s.day <= upTo).forEach((s) => ((C.day(s.id).grammar || {}).points || []).forEach((p, k) => { if (p && typeof p === 'object' && p.form) out.push({ sid: s.id, tp: k, form: C.plain(p.form) }); })); return out; };
+    const file0 = C.soundFile('A1', u0);
+    return { withRule, wordsItem: wordsItem ? wordsItem.id : null, words0: wordsOf(u0, 6), words1: wordsOf(u1, 2), rules0: rulesOf(u0, 6), rules1: rulesOf(u1, 2), file0, listed: (window.__gnSoundFiles || []).indexOf(file0) >= 0 };
+  }, [prevU, U]);
+  check(facts.withRule.length === 3 && !!facts.wordsItem && facts.words0.length > 0 && facts.words1.length > 0 && facts.rules0.length > 0, 'the course gives this part what it needs: three drill questions with a rule page, a words question without one, words and forms in both weeks', { withRule: facts.withRule.length, wordsItem: facts.wordsItem, words: [facts.words0.length, facts.words1.length], rules: [facts.rules0.length, facts.rules1.length] });
+  const mk = (src, o) => Object.assign({ src, wrong: 'x', at: Date.now() - DAY, step: 0, due: iso(0) }, o || {});
+  const notes4 = [mk(facts.withRule[0].id, { at: Date.now() - 3 * DAY }), mk(facts.wordsItem, { at: Date.now() - 2 * DAY }), mk(facts.withRule[1].id, { step: 1, due: iso(3), last: 'right' }), mk(facts.withRule[2].id, { step: 1, due: iso(3), last: 'right' })];
+  const nbState = at(U, 3);
+  const nbUrl = hook('Notebook', nbState, '&m=' + enc(notes4));
+  await go(page, nbUrl);
+  h = await look(page, 'the notebook', { expect: 'Notebook', how: 'hook' });
+  const segs = () => page.evaluate(() => [...document.querySelectorAll('#gn-stage [role="group"][aria-label="Qué ver en el cuaderno"] button')].map((b) => b.textContent.trim() + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')));
+  const h1 = () => page.evaluate(() => ((document.querySelector('#gn-stage h1') || {}).textContent || '').replace(/\s+/g, ' ').trim());
+  check((await segs()).join() === 'Errores*,Mis palabras,Reglas' && /^Cuaderno de errores/.test(await h1()) && await has(page, 'En el cuaderno · 4'), 'the notebook opens on «Errores», its three segments under the title', { segs: await segs(), h1: await h1() });
+  const ruleLinks = await page.evaluate(() => [...document.querySelectorAll('#gn-stage a[href="Teach.dc.html"]')].map((a) => ({ name: a.textContent.replace(/\s+/g, ' ').trim(), label: a.getAttribute('aria-label'), gn: [...a.querySelectorAll('[lang="gn"]')].map((x) => x.textContent).join('|'), h: Math.round(a.getBoundingClientRect().height) })));
+  check(ruleLinks.length === 3 && ruleLinks.every((l) => l.h >= 44) && ruleLinks.some((l) => l.name === 'Ver la regla: ' + facts.withRule[0].form), 'a mistake whose question came from a rule page offers «Ver la regla» (a target of 44 px); the words question offers none', ruleLinks);
+  check(ruleLinks.every((l) => !l.label && /^Ver la regla: /.test(l.name) && l.name === 'Ver la regla: ' + l.gn), 'the link is named by its own text, «Ver la regla: <form>», the form in lang="gn" for a screen reader (no aria-label holds it)', ruleLinks);
+  await shot(page, 'W08-notebook-errores');
+  const book = () => page.evaluate(() => ({
+    h1: ((document.querySelector('#gn-stage h1') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
+    week: [...document.querySelectorAll('#gn-stage [aria-live="polite"]')].map((el) => el.innerText.replace(/\s+/g, ' ').trim()).filter((x) => /^SEMANA /.test(x))[0] || '',
+    cards: [...document.querySelectorAll('#gn-stage h2')].map((x) => x.textContent.trim()),
+    speakers: [...document.querySelectorAll('#gn-stage button[aria-labelledby^="gn-nb-escuchar "]')].map((b) => (document.getElementById(b.getAttribute('aria-labelledby').split(' ')[1]) || { textContent: '' }).textContent.trim()),
+    meanings: [...document.querySelectorAll('#gn-stage button[aria-labelledby^="gn-nb-escuchar "]')].map((b) => ((b.nextElementSibling.children[1] || {}).textContent || '').trim()),
+    /* a speaker's name as a screen reader builds it, and whether its word carries lang="gn" */
+    names: [...document.querySelectorAll('#gn-stage button[aria-labelledby^="gn-nb-escuchar "]')].map((b) => b.getAttribute('aria-labelledby').split(' ').map((id) => document.getElementById(id)).map((el) => (el ? el.textContent.trim() + (el.getAttribute('lang') === 'gn' ? ' [gn]' : '') : '?')).join(' ')),
+    labelled: document.querySelectorAll('#gn-stage button[aria-label^="Escuchar"]').length,
+    top: (() => { const b = document.querySelector('#gn-stage button[aria-labelledby^="gn-nb-escuchar "], #gn-stage h2'); let el = b; while (el && !(el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY))) el = el.parentElement; return el ? { at: Math.round(el.scrollTop), room: Math.round(el.scrollHeight - el.clientHeight) } : null; })(),
+    rules: [...document.querySelectorAll('#gn-stage a[href="Teach.dc.html"]')].map((a) => a.innerText.replace(/\s+/g, ' ').trim()),
+    tags: [...document.querySelectorAll('#gn-stage [data-gn-voice="tag"]')].filter((el) => el.getBoundingClientRect().width > 0).length,
+    loading: [...document.querySelectorAll('#gn-stage span')].filter((el) => !el.children.length && el.textContent.trim() === 'cargando el audio…').length,
+    status: [...document.querySelectorAll('#gn-stage [role="status"]')].map((x) => x.textContent.trim()),
+  }));
+  const weekIs = (bk, u) => new RegExp('^SEMANA ' + u + '( |$)').test(bk.week);
+  /* a word's speaker in «Mis palabras», by the word's clip key (the speaker is named by the word beside it) */
+  const speakerOf = (w) => ({ sel: `#gn-stage button[aria-labelledby="gn-nb-escuchar gn-nbw-${w.key}"]` });
+  const settled = (key) => page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', key, { timeout: 15000 }).catch(() => {});
+  await tap(page, exact('Mis palabras'), 700);
+  await settled(facts.words1[0].key);
+  await page.waitForTimeout(300);
+  let bk = await book();
+  check((await segs()).join() === 'Errores,Mis palabras*,Reglas' && /^Mis palabras/.test(bk.h1) && weekIs(bk, U) && bk.speakers.join('|') === facts.words1.map((w) => w.gn).join('|'), `«Mis palabras» opens on the last week with a sealed day (week ${U}) and lists the ${facts.words1.length} words of its sealed days, each with its speaker`, bk);
+  check(bk.meanings.join('|') === facts.words1.map((w) => w.es).join('|'), 'each word stands with its meaning', bk.meanings);
+  check(bk.labelled === 0 && bk.names.join('|') === facts.words1.map((w) => 'Escuchar ' + w.gn + ' [gn]').join('|'), 'each speaker is named by what stands on the screen, «Escuchar» and its word, the word in lang="gn" (not by an aria-label, which cannot say that the word is Guarani)', bk.names.slice(0, 4));
+  await shot(page, 'W09-mis-palabras');
+  /* the list read to its foot; another week, and then the other segment, are read from their top */
+  const toFoot = () => page.evaluate(() => { const b = document.querySelector('#gn-stage button[aria-labelledby^="gn-nb-escuchar "], #gn-stage h2'); let el = b; while (el && !(el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY))) el = el.parentElement; if (el) el.scrollTop = el.scrollHeight; return el ? Math.round(el.scrollTop) : -1; });
+  const foot1 = await toFoot();
+  await tap(page, { aria: 'Semana anterior: semana ' + prevU }, 600);
+  await settled(facts.words0[0].key);
+  await page.waitForTimeout(300);
+  bk = await book();
+  check(weekIs(bk, prevU) && bk.speakers.join('|') === facts.words0.map((w) => w.gn).join('|') && new Set(bk.speakers).size === bk.speakers.length, `the arrow leads to week ${prevU}: its ${facts.words0.length} words, none listed twice (the review day repeats none)`, { week: bk.week, n: bk.speakers.length });
+  if (foot1 > 40 && bk.top && bk.top.room > 40) check(bk.top.at === 0, `the list of week ${U} was read to its foot (${foot1} px down); the list of week ${prevU} opens at its top`, bk.top);
+  else pass('the lists of «Mis palabras» are too short to scroll here: where they open is not looked at');
+  /* a word's speaker follows the pattern of every clip control: a clip plays and its day carries the tag; a word the
+     voice does not say lights up in silence and says why under itself */
+  const sound0 = await page.evaluate((list) => { const C = window.gnCourse; const S = window.gnSound; return { loud: list.filter((w) => S.has(w.key)).map((w) => w.gn), mute: list.filter((w) => C.soundState(w.key) === 'none').map((w) => w.gn), synth: C.synth(list.map((w) => w.key)) }; }, facts.words0);
+  if (sound0.loud.length) {
+    check(bk.tags > 0 === !!sound0.synth && bk.loading === 0 && bk.status.length === 0, 'a day whose words have a synthetic clip carries the tag «voz sintética» in its head, before anything is tapped, and no note stands under any word', { tags: bk.tags, synth: sound0.synth, status: bk.status });
+    const loudBtn = speakerOf(facts.words0.filter((w) => w.gn === sound0.loud[0])[0]);
+    await tap(page, loudBtn, 250);
+    const lit = await pressed(page, loudBtn);
+    const on = await page.evaluate(async () => { const s = window.gnSound; s.on(); await new Promise((r) => setTimeout(r, 220)); return { on: s.on(), at: s.at() }; });
+    check(lit && on.at > 0 && (await book()).status.length === 0, 'a word with a clip plays it: its speaker lights up, sound comes out, and nothing is said about a missing recording', { lit, on });
+    await page.waitForFunction((a) => { const b = document.querySelector(a); return b && b.getAttribute('aria-pressed') !== 'true'; }, loudBtn.sel, { timeout: 8000 }).catch(() => {});
+    check(!(await pressed(page, loudBtn)), 'and its speaker is back at rest when the clip ends', await pressed(page, loudBtn));
+  } else pass('this build has no clip for the first week\'s words: the playing half is not run');
+  if (sound0.mute.length) {
+    const muteBtn = speakerOf(facts.words0.filter((w) => w.gn === sound0.mute[0])[0]);
+    await tap(page, muteBtn, 300);
+    const said = await page.evaluate((a) => { const b = document.querySelector(a); const row = b.parentElement; return { lit: b.getAttribute('aria-pressed') === 'true', note: [...row.querySelectorAll('[role="status"]')].map((x) => x.textContent.trim()), all: document.querySelectorAll('#gn-stage [role="status"]').length }; }, muteBtn.sel);
+    check(said.lit && said.note.join() === 'Este audio todavía no está grabado.' && said.all === 1, 'a word the voice does not say lights its speaker in silence and says under itself, and only there, that its audio is not recorded yet', said);
+    await shot(page, 'W10-mis-palabras-silent-word');
+  } else pass('every word of the first week has a clip in this build: the silent half is not run');
+  const foot2 = await toFoot();
+  await tap(page, exact('Reglas'), 600);
+  bk = await book();
+  check(/^Reglas/.test(bk.h1) && weekIs(bk, prevU) && bk.rules.length === facts.rules0.length && facts.rules0.every((r, k) => bk.rules[k].startsWith(r.form)) && bk.status.length === 0, `«Reglas» keeps the week and lists the ${facts.rules0.length} forms of its sealed days, each a link`, { week: bk.week, rules: bk.rules });
+  if (foot2 > 40) check(!bk.top || bk.top.at === 0, `«Mis palabras» was read to its foot (${foot2} px down); «Reglas» opens at its top`, bk.top);
+  await shot(page, 'W11-reglas');
+  /* a rule looked up: the teach screen on that page, which leads back to this segment and week */
+  const pick = facts.rules0[facts.rules0.length - 1];
+  await tap(page, { sel: `xpath=(//*[@id="gn-stage"]//a[@href="Teach.dc.html"])[${facts.rules0.length}]` }, 700);
+  h = await look(page, 'a rule looked up from the notebook', { expect: 'Teach' });
+  const teach = () => page.evaluate(() => ({ h1: ((document.querySelector('#gn-stage h1') || {}).textContent || '').trim(), text: document.querySelector('#gn-stage').innerText.replace(/\s+/g, ' '), back: (document.querySelector('#gn-stage [data-gn-back="screen"]') || { getAttribute: () => '' }).getAttribute('aria-label') }));
+  let tc = await teach();
+  const pickDay = K.sessions.filter((s) => s.id === pick.sid)[0];
+  check(tc.h1 === pick.form && tc.text.includes('LA REGLA') && tc.text.includes('Semana ' + pickDay.unit + ' · Día ' + pickDay.day) && tc.text.includes('Volver al cuaderno') && !tc.text.includes('Comparar') && tc.back === 'Volver al cuaderno', 'the link opens the teach screen on that form, as a rule looked up: it says «LA REGLA», names its week and day, and its ways out lead back to the notebook', { h1: tc.h1, back: tc.back, text: tc.text.slice(0, 160) });
+  check((await depthOf(page)) === 2, 'the rule looked up is one step under the notebook for the system\'s back', await depthOf(page));
+  await shot(page, 'W12-rule-looked-up');
+  await sysBack(page);
+  bk = await book();
+  check((await screenOf(page)) === 'Notebook' && /^Reglas/.test(bk.h1) && weekIs(bk, prevU), 'the system\'s back leads from the rule to the notebook, on «Reglas» and the week it was on', { on: await screenOf(page), h1: bk.h1, week: bk.week });
+  await tap(page, exact('Errores'), 500);
+  await tap(page, 'Ver la regla: ' + facts.withRule[0].form, 700);
+  tc = await teach();
+  check((await screenOf(page)) === 'Teach' && tc.h1 === facts.withRule[0].form && tc.text.includes('LA REGLA'), '«Ver la regla» under a mistake opens the page its question came from', tc.h1);
+  if (facts.withRule[0].more) {
+    await tap(page, 'La otra forma del día', 500);
+    const other = await teach();
+    check(other.h1 !== tc.h1 && other.text.includes('LA REGLA') && other.text.includes('La otra forma del día: ' + tc.h1), 'a day of two forms offers the other one under the page, and from there the first again', { was: tc.h1, now: other.h1 });
+  }
+  await tap(page, 'Volver al cuaderno', 600);
+  check((await screenOf(page)) === 'Notebook' && /^Cuaderno de errores/.test(await h1()), '«Volver al cuaderno» leads back to the notebook, on «Errores» where the link was', await h1());
+  /* The page behind a question, against a list written here by hand, question by question, from the lessons (not
+     from what the engine answers): questions of review days and of week tests, which belong to no day, and questions
+     of days whose two forms are easily mixed (-pa and Mba'épa, nd-…-i and n-…-i, the numbers in Guarani and in
+     Spanish). The engine used to guess the page from the words of a question, and opened another for every one of
+     these. A question → the id of the point (the teach page) it drills */
+  const PAGES = {
+    'a1u01t.9': 'a1u01d3.p1', 'a1u01d6.d5': 'a1u01d4.p1', 'a1u01d6.d6': 'a1u01d1.p1', 'a1u02d6.d4': 'a1u02d4.p2', 'a1u02t.11': 'a1u02d4.p1', 'a1u02t.12': 'a1u02d5.p1',
+    'a1u03d6.d6': 'a1u03d4.p1', 'a1u03t.9': 'a1u03d3.p2', 'a1u03t.12': 'a1u03d4.p1',
+    'a1u01d4.c1': 'a1u01d4.p2', 'a1u01d4.d3': 'a1u01d4.p2', 'a1u01d4.e2': 'a1u01d4.p2', 'a1u02d1.d5': 'a1u02d1.p2', 'a1u02d5.d1': 'a1u02d5.p1', 'a1u02d5.d4': 'a1u02d5.p1',
+    'a1u03d1.e1': 'a1u03d1.p1', 'a1u03d5.d4': 'a1u03d5.p2', 'a1u03d5.e3': 'a1u03d5.p2', 'a1u04d5.d3': 'a1u04d5.p2', 'a1u04d5.e2': 'a1u04d5.p2', 'a1u04d3.d5': 'a1u03d5.p2',
+  };
+  const pagesNow = await page.evaluate((ids) => { const C = window.gnCourse; return ids.map((id) => { const it = C.item(id); const r = it ? C.ruleOf(id) : null; const pt = r ? (C.day(r.sid).grammar.points[r.tp] || {}) : {}; return { id, has: !!it, got: r ? (r.day ? 'the day of ' : '') + (pt.id || '?') : 'none', form: r ? r.form : '', page: C.plain(pt.form || '') }; }); }, Object.keys(PAGES));
+  const pagesOff = pagesNow.filter((x) => x.has && (x.got !== PAGES[x.id] || x.form !== x.page));
+  check(pagesNow.filter((x) => x.has).length >= 9 && pagesOff.length === 0, `for ${pagesNow.filter((x) => x.has).length} questions placed by hand (of review days, of week tests, of days whose two forms are easily mixed), the engine gives the page each one drills`, pagesOff.map((x) => x.id + ' → ' + x.got + ' (it drills ' + PAGES[x.id] + ')'));
+  /* two of them by taps: a week test's question, and one of a day whose other form the guess used to open */
+  const viaNotebook = async (id) => {
+    const want = await page.evaluate((pid) => { const C = window.gnCourse; const sid = pid.replace(/\.p\d+$/, ''); const p = C.day(sid).grammar.points.filter((x) => x.id === pid)[0]; const at = C.parse(sid); return { form: C.plain(p.form), chip: 'Semana ' + at.unit + ' · Día ' + at.day }; }, PAGES[id]);
+    await go(page, hook('Notebook', nbState, '&m=' + enc([mk(id, { step: 1, due: iso(2), last: 'right' })])));
+    if (!(await control(page, 'Ver la regla: ' + want.form).count())) { ok(false, `a mistake at ${id} offers «Ver la regla: ${want.form}»`, await page.evaluate(() => [...document.querySelectorAll('#gn-stage a[href="Teach.dc.html"]')].map((a) => a.textContent.replace(/\s+/g, ' ').trim()))); await tap(page, { sel: '#gn-stage a[href="Teach.dc.html"]' }, 700); return; }
+    await tap(page, 'Ver la regla: ' + want.form, 700);
+    const tc = await teach();
+    check((await screenOf(page)) === 'Teach' && tc.h1 === want.form && tc.text.includes('LA REGLA') && tc.text.includes(want.chip), `a mistake at ${id} offers «Ver la regla: ${want.form}», and it opens that page (${want.chip})`, { h1: tc.h1, text: tc.text.slice(0, 90) });
+  };
+  for (const id of ['a1u01t.9', 'a1u01d4.c1']) if (pagesNow.some((x) => x.id === id && x.has)) await viaNotebook(id);
+  /* a question the content does not place (a unit written before questions named their page): of a study day, it is
+     offered the day's pages and no form is claimed; of a review day or a week test, nothing is offered. Nothing is
+     guessed. Seen here by taking the page's name off two questions in this tab's copy of the course */
+  {
+    const dayId = 'a1u01d4.c1';
+    const loose = await page.evaluate(([a, b]) => {
+      const C = window.gnCourse;
+      const out = {};
+      [a, b].forEach((id) => { const it = C.item(id); if (!it) return; delete it.point; const r = C.ruleOf(id); out[id] = r ? { sid: r.sid, tp: r.tp, day: r.day, more: r.more } : null; });
+      return out;
+    }, [dayId, 'a1u01t.9']);
+    check(!!loose[dayId] && loose[dayId].day === true && loose[dayId].sid === 'a1u01d4' && loose[dayId].tp === 0 && loose['a1u01t.9'] === null, 'a question that names no page: of a study day, the engine answers «that day\'s pages» (its first page, marked as the day\'s); of a week test, nothing', loose);
+    await tap(page, 'Volver al cuaderno', 600);
+    const links = await page.evaluate(() => [...document.querySelectorAll('#gn-stage a[href="Teach.dc.html"]')].map((a) => ({ name: a.textContent.replace(/\s+/g, ' ').trim(), gn: a.querySelectorAll('[lang="gn"]').length })));
+    check(links.length === 1 && links[0].name === 'Ver las reglas del día' && links[0].gn === 0, 'its link in the notebook reads «Ver las reglas del día» and names no form', links);
+    if (await control(page, 'Ver las reglas del día').count()) await tap(page, 'Ver las reglas del día', 700);
+    const tc = await teach();
+    check((await screenOf(page)) === 'Teach' && tc.text.includes('LA REGLA') && tc.text.includes('Semana 1 · Día 4') && tc.text.includes('La otra forma del día'), 'and opens the day\'s first page, which offers the day\'s other form', { h1: tc.h1, text: tc.text.slice(0, 90) });
+  }
+  await ctx.close();
+
+  /* the sound file of that week held back by this test's server, then refused, then the voice turned off: the words'
+     speakers wait, say why, and never give a missing recording as the reason */
+  if (facts.listed && sound0.loud.length) {
+    const FILE = new RegExp('/' + esc(facts.file0) + '$');
+    const loud = facts.words0.filter((w) => w.gn === sound0.loud[0])[0];
+    const loudBtn = speakerOf(loud);
+    const NOT = /no está grabado|Todavía no está grabado/;
+    const openBook = async (mode, extra, label) => {
+      net.hold = mode === 'hold' ? FILE : null;
+      net.fail = mode === 'fail' ? FILE : null;
+      const ctx = await phone(browser);
+      const page = await newPage(ctx, 'way: the notebook\'s words, ' + label);
+      if (mode === 'fail') page.__expect = /503|Failed to load resource|gn-sound-/;
+      await page.goto(BASE + nbUrl + (extra || ''), { waitUntil: 'domcontentloaded' });
+      await ready(page);
+      await tap(page, exact('Mis palabras'), 400);
+      await tap(page, { aria: 'Semana anterior: semana ' + prevU }, 400);
+      return { ctx, page };
+    };
+    const stateOf = (page) => page.evaluate((k) => window.gnCourse.soundState(k), loud.key);
+    ({ ctx, page } = await openBook('hold', '', 'its sound file held back'));
+    bk = await book();
+    check((await stateOf(page)) === 'coming' && bk.loading > 0 && bk.tags === 0 && !NOT.test(await text(page)), 'Mis palabras, the week\'s sound still on its way: the day says «cargando el audio…» where the tag goes, and nothing says the audio is not recorded', { state: await stateOf(page), loading: bk.loading, tags: bk.tags });
+    await tap(page, loudBtn, 350);
+    bk = await book();
+    check(!(await pressed(page, loudBtn)) && bk.status.join() === 'Cargando el audio…' && !NOT.test(await text(page)), 'a tapped word waits: nothing lights up, no stand-in runs, and the line under it says «Cargando el audio…»', bk.status);
+    await shot(page, 'W17-mis-palabras-waiting');
+    release();
+    await page.waitForFunction((k) => !!(window.__gnClips && window.__gnClips[k]), loud.key, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    const pl = await page.evaluate(async () => { const s = window.gnSound; s.on(); await new Promise((r) => setTimeout(r, 220)); return { at: s.at(), on: s.on() }; });
+    bk = await book();
+    check(pl.at > 0 && (await pressed(page, loudBtn)) && bk.tags > 0 && bk.loading === 0 && bk.status.length === 0, 'when the file arrives the word that waited plays by itself, the tag stands where «cargando…» was, and no note is left', { pl, tags: bk.tags, status: bk.status });
+    release(); net.fail = null; await ctx.close();
+    ({ ctx, page } = await openBook('fail', '', 'its sound file refused'));
+    await page.waitForFunction((k) => window.gnCourse.soundState(k) === 'failed', loud.key, { timeout: 8000 }).catch(() => {});
+    await tap(page, loudBtn, 350);
+    bk = await book();
+    check((await pressed(page, loudBtn)) && bk.status.join() === 'No se pudo cargar el audio.' && bk.tags === 0 && !NOT.test(await text(page)), 'the file could not be fetched: the word lights up in silence and says the audio could not be loaded, not that it is not recorded', bk.status);
+    release(); net.fail = null; await ctx.close();
+    ({ ctx, page } = await openBook('', '&voice=off', 'the voice turned off'));
+    await tap(page, loudBtn, 350);
+    bk = await book();
+    check((await stateOf(page)) === 'off' && (await pressed(page, loudBtn)) && bk.status.join() === 'Apagaste la voz sintética: la activás de nuevo en Progreso.' && bk.tags === 0 && bk.loading === 0, 'with the voice turned off the word lights up in silence and says so, and where to turn it on again; no tag, nothing loading', { state: await stateOf(page), status: bk.status, tags: bk.tags });
+    await ctx.close();
+  } else pass('this build has no sound file for the first week: the waiting, the refused file and the voice turned off are not run in Mis palabras');
+
+  /* the same with what is saved: looking a rule up studies nothing and moves nothing */
+  {
+    const save = { v: 1, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: sidOf(U, 3), done: Object.assign({}, nbState.done, { [sidOf(U, 3)]: { g: 1 } }), tests: nbState.tests, exams: {}, mistakes: notes4, tp: 1, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'way: a rule looked up, what is saved');
+    await seeded(page, save);
+    await go(page, '');
+    await tap(page, { sel: '#gn-stage nav a:has-text("Cuaderno")' }, 500);
+    await tap(page, 'Ver la regla: ' + facts.withRule[0].form, 700);
+    check((await screenOf(page)) === 'Teach' && await has(page, 'LA REGLA'), 'from the saved progress the rule opens the same way', await screenOf(page));
+    await tap(page, 'Volver al cuaderno', 600);
+    await tap(page, { sel: '#gn-stage nav a:has-text("Camino")' }, 500);
+    const s = await saved(page);
+    check(!!s && s.cur === save.cur && s.tp === 1 && JSON.stringify(s.done) === JSON.stringify(save.done) && JSON.stringify(s.seen) === JSON.stringify(save.seen) && !('look' in s), 'a rule looked up changes nothing that is saved: the session in use and its page stay, no step is marked, the day is not counted as a day with study, and the pointer itself is not saved', s && { cur: s.cur, tp: s.tp, seen: s.seen, look: s.look });
+    await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Seguir"), #gn-stage a[href="Today.dc.html"]:has-text("Empezar")' }, 600);
+    check(await has(page, 'Semana ' + U + ' · Día 3'), 'and the day in use is still the learner\'s own', (await text(page)).slice(0, 100));
+    await ctx.close();
+  }
+
+  part = 'W5 the rule behind a mistake, from the review';
+  ctx = await phone(browser);
+  page = await newPage(ctx, 'way: the review');
+  await go(page, nbUrl);
+  await tap(page, 'Repasar ahora', 700);
+  h = await look(page, 'the review', { expect: 'Review' });
+  /* the review asks today's two in an order of its own: each is answered as the one on show */
+  const two = await itemsOf(page, [facts.withRule[0].id, facts.wordsItem]);
+  const onShow = async () => { const t = await text(page); const hit = two.filter((it) => it.options.every((o) => t.includes(o))); return hit.length === 1 ? hit[0] : null; };
+  const ruleLink = () => page.evaluate(() => { const a = document.querySelector('#gn-stage a[href="Teach.dc.html"]'); return a ? { text: a.innerText.replace(/\s+/g, ' ').trim(), h: Math.round(a.getBoundingClientRect().height), lang: (a.querySelector('[lang]') || { getAttribute: () => '' }).getAttribute('lang') } : null; });
+  let asked = 0;
+  let sawRule = false;
+  let sawNone = false;
+  for (let turn = 0; turn < 2; turn++) {
+    const it = await onShow();
+    if (!it) { ok(false, 'the review shows one of the two questions due', (await text(page)).slice(0, 200)); break; }
+    asked += 1;
+    const pos = asked + ' / 2';
+    if (it.id === facts.withRule[0].id) {
+      check(await has(page, pos) && !(await ruleLink()), 'before the answer the review offers no rule: the question is asked first', (await text(page)).slice(0, 120));
+      await answerOne(page, it, false, true);
+      await page.waitForTimeout(400);
+      const link = await ruleLink();
+      check(!!link && link.text === 'Ver la regla: ' + facts.withRule[0].form && link.h >= 44 && link.lang === 'gn', 'once answered, the verdict offers the rule the question came from, its form marked as Guarani (a target of 44 px)', link);
+      await shot(page, 'W13-review-ver-la-regla');
+      await tap(page, 'Ver la regla', 700);
+      tc = await teach();
+      check((await screenOf(page)) === 'Teach' && tc.h1 === facts.withRule[0].form && tc.text.includes('Volver al repaso') && tc.back === 'Volver al repaso', 'the link opens that page, whose ways out lead back to the review', { h1: tc.h1, back: tc.back });
+      await tap(page, 'Volver al repaso', 700);
+      const t = await text(page);
+      check((await screenOf(page)) === 'Review' && t.includes(pos) && !!(await ruleLink()) && it.options.every((o) => t.includes(o)) && (await control(page, turn === 0 ? 'Siguiente' : 'Terminar').count()) >= 1, 'back from the rule the review is where it was: the same question, answered, its verdict on show', t.slice(0, 260));
+      /* the system's back from the rule does the same */
+      await tap(page, 'Ver la regla', 700);
+      await sysBack(page);
+      check((await screenOf(page)) === 'Review' && (await text(page)).includes(pos) && !!(await ruleLink()), 'and so does the system\'s back from the rule', await screenOf(page));
+      sawRule = true;
+    } else {
+      await answerOne(page, it, true, true);
+      await page.waitForTimeout(400);
+      check(!(await ruleLink()), 'a words question has no rule page: its verdict offers none', (await text(page)).slice(0, 200));
+      sawNone = true;
+    }
+    if (turn === 0) { await tap(page, 'Siguiente', 500); check(await has(page, '2 / 2'), 'and the review goes on with the question after it', (await text(page)).slice(0, 80)); }
+  }
+  check(sawRule && sawNone, 'both questions due were asked', { sawRule, sawNone });
+  await tap(page, { aria: 'Salir del repaso' }, 600);
+  check((await screenOf(page)) === 'Notebook', 'the review\'s cross still leads to the screen it was opened from (the notebook), after the rule was looked up', await screenOf(page));
+  await ctx.close();
+
+  part = 'W6 the words asked back, and a lesson left in the round';
+  {
+    /* a real save, on the first whole week's second day (its words lesson not begun) */
+    const d2 = sidOf(K.whole[0], 2);
+    const save = { v: 1, started: true, level: 'A1', plan: { start: iso(-1), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done: { [sidOf(K.whole[0], 1)]: full }, tests: {}, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'words: the round left part way');
+    await seeded(page, save);
+    await go(page, '');
+    const toWords = async () => {
+      await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+      await tap(page, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+    };
+    await toWords();
+    if (await control(page, 'Siguiente: las palabras').count()) await tap(page, 'Siguiente: las palabras', 500);
+    const asks = await recallOf(page, d2);
+    if (asks.length < 5) pass('the second day\'s scene has fewer than five words to ask back: nothing to leave part way');
+    else {
+      const chip = (k) => page.waitForFunction((pos) => [...document.querySelectorAll('#gn-stage [role="img"]')].some((el) => el.getAttribute('aria-label') === pos), 'Palabra ' + (k + 1) + ' de ' + asks.length, { timeout: 6000 });
+      const answer = async (k, right) => {
+        await chip(k);
+        await tap(page, exact(right ? asks[k].gn : wrongFor(asks, k).gn), 200);
+        if (!right) await tap(page, exact('Upeigua · Siguiente'), 300);
+      };
+      /* the round as a screen reader meets it: the line that says each prompt, and where the prompt stands in the page
+         (before the board of words it asks about, though it is drawn under it); the chips with the dashed gold edge */
+      const heard = () => page.evaluate(() => {
+        const st = document.querySelector('#gn-stage [role="status"]');
+        const card = [...document.querySelectorAll('#gn-stage [role="img"]')].filter((x) => /^Palabra \d+ de \d+$/.test(x.getAttribute('aria-label') || ''))[0];
+        const board = document.querySelector('#gn-stage div[lang="gn"] > button[aria-pressed]');
+        return {
+          status: st ? st.textContent.trim() : null,
+          before: !!(card && board && (card.compareDocumentPosition(board) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          under: !!(card && board && card.getBoundingClientRect().top > board.parentElement.getBoundingClientRect().bottom - 1),
+          dashed: [...document.querySelectorAll('#gn-stage div[lang="gn"] > button[aria-pressed]')].filter((b) => { const cs = getComputedStyle(b); return cs.borderTopStyle === 'dashed' && cs.borderTopColor === 'rgb(242, 180, 58)'; }).map((b) => b.textContent.trim()),
+        };
+      });
+      check(await has(page, 'Viste 0 de ' + asks.length + '.') || /Viste \d+ de \d+\./.test(await text(page)), 'the scene says how many of its words have been looked at', ((await text(page)).match(/Viste \d+ de \d+\./) || [''])[0]);
+      await tap(page, '¿te acordás?', 500);
+      await chip(0);
+      let hd = await heard();
+      check(hd.status === 'Palabra 1 de ' + asks.length + ': «' + asks[0].es + '»' && hd.before && hd.under, 'for a screen reader the round says its prompt in a line of its own («Palabra 1 de N: «…»»), and the prompt comes before the board of words in the page, though it is drawn under it', hd);
+      /* three prompts: right, wrong, right */
+      await answer(0, true);
+      await answer(1, false);
+      await answer(2, true);
+      await chip(3);
+      hd = await heard();
+      check(hd.status === 'Palabra 4 de ' + asks.length + ': «' + asks[3].es + '»', 'each new prompt is said in that line as it comes (a right answer goes on by itself: nothing else would say it)', hd.status);
+      let s = await saved(page);
+      check(s.done[d2] && s.done[d2].kq === 3 && s.done[d2].kc === 2 && s.done[d2].km === 2 && !s.done[d2].ks && s.seen.indexOf(iso(0)) >= 0, 'three prompts in, the round\'s place is saved with the day (three answered, two right, the second marked as missed), the scene step not yet done, and today is a day with study', { d: s.done[d2], seen: s.seen });
+      await reload(page);
+      await toWords();
+      let t = await text(page);
+      check((await recallPos(page)) === 'Palabra 4 de ' + asks.length && t.includes('«' + asks[3].es + '»') && t.includes('Vas 2 de 3.'), 'closed and opened again, the lesson opens in the round, on the prompt it was left at, with its count', { pos: await recallPos(page), text: t.slice(0, 260) });
+      await shot(page, 'W14-recall-reopened');
+      /* one more missed after the reopening: two in all, one on each side of it */
+      await answer(3, false);
+      for (let k = 4; k < asks.length; k++) await answer(k, true);
+      await page.waitForFunction(() => [...document.querySelectorAll('#gn-stage button')].some((b) => /Siguiente: (escribir|la pregunta)/.test(b.textContent)), null, { timeout: 6000 });
+      hd = await heard();
+      const twoGone = 'Recordaste ' + (asks.length - 2) + ' de ' + asks.length + '. Las que faltaron tienen el borde punteado: miralas de nuevo.';
+      check(await has(page, twoGone) && hd.dashed.slice().sort().join('|') === [asks[1].gn, asks[3].gn].sort().join('|'), 'the round ends with the count of the whole of it, and both words missed are marked, the one from before the lesson was closed too («Las que faltaron…»: it used to say «La que faltó» and mark one)', { line: (await text(page)).match(/Recordaste[^.]*\.[^.]*\./), dashed: hd.dashed });
+      check(hd.status === twoGone, 'and the count is said for a screen reader in the round\'s line', hd.status);
+      await shot(page, 'W19-recall-two-missed');
+      await reload(page);
+      await toWords();
+      hd = await heard();
+      check((await recallPos(page)) === '' && await has(page, twoGone) && hd.dashed.length === 2 && (await control(page, 'Siguiente: escribir').count()) + (await control(page, 'Siguiente: la pregunta').count()) === 1 && (await control(page, '¿te acordás?').count()) === 0, 'opened again after the round, the lesson is on its scene with the count and the two marks, and does not ask the round a second time', (await text(page)).slice(0, 260));
+    }
+    await ctx.close();
+    /* a day whose scene was done before the round existed (ks 1 in an older save): never asked */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'words: a scene done before the round existed');
+    await go(page, '?gntest&screen=Words&level=A1&cur=' + d2 + '&done=' + enc({ [sidOf(K.whole[0], 1)]: full, [d2]: { g: 3, ks: 1 } }));
+    check(await has(page, 'ESCRIBIR'), 'a lesson whose scene was done opens at the writing, as before', (await text(page)).slice(0, 80));
+    await tap(page, { aria: 'Las palabras' }, 500);
+    check((await control(page, '¿te acordás?').count()) === 0 && (await control(page, 'Siguiente: escribir').count()) === 1 && (await recallPos(page)) === '', 'back on its scene by the step bar, such a lesson offers the writing and no round', (await controls(page)).slice(-3));
+    await ctx.close();
+    /* a scene with two words for one meaning (one word whose meanings hold another word's whole meaning: «mi hijo,
+       mi hija» beside «mi hijo»): asked the narrower meaning, the wider word is right too. Found from the course */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'words: two words for one meaning');
+    await go(page, '?gntest&screen=Main&level=A1');
+    const twin = await page.evaluate(() => {
+      const C = window.gnCourse;
+      const sense = (t) => C.fold(C.plain(t || ''));
+      const senses = (t) => (/[¿?¡!]/.test(C.plain(t || '')) ? [] : C.plain(t || '').split(/\s*[,;]\s*/).map(sense).filter(Boolean));
+      for (const x of C.sessions().filter((y) => y.ready && y.kind === 'study')) {
+        const ws = ((C.day(x.id).words || {}).words || []).filter((w) => w && w.id && w.es);
+        for (const a of ws) for (const b of ws) if (a !== b && sense(a.es) !== sense(b.es) && senses(a.es).indexOf(sense(b.es)) >= 0) return { sid: x.id, unit: x.unit, day: x.day, wide: a.gn, narrow: b.gn, ask: C.plain(b.es) };
+      }
+      return null;
+    });
+    if (!twin) pass('no scene of the written days has two words for one meaning: that half is not run');
+    else {
+      const st = at(twin.unit, twin.day);
+      await go(page, '?gntest&screen=Words&level=A1&cur=' + twin.sid + '&done=' + enc(st.done) + '&tests=' + enc(st.tests));
+      if (await control(page, 'Siguiente: las palabras').count()) await tap(page, 'Siguiente: las palabras', 500);
+      const asks = await recallOf(page, twin.sid);
+      await tap(page, '¿te acordás?', 500);
+      let judged = null;
+      for (let k = 0; k < asks.length; k++) {
+        await page.waitForFunction((pos) => [...document.querySelectorAll('#gn-stage [role="img"]')].some((el) => el.getAttribute('aria-label') === pos), 'Palabra ' + (k + 1) + ' de ' + asks.length, { timeout: 6000 });
+        if (asks[k].es === twin.ask) {
+          await tap(page, exact(twin.wide), 250);
+          judged = await page.evaluate(() => ({ live: [...document.querySelectorAll('#gn-stage [aria-live]')].map((el) => el.textContent.trim()).filter(Boolean).join(' | '), tick: document.querySelectorAll('#gn-stage [aria-label="Correcta"]').length, cross: document.querySelectorAll('#gn-stage [aria-label="No era esta"]').length }));
+          /* marked wrong, the round waits for its button: go on, so that the check below says what happened */
+          if (judged.cross) await tap(page, exact(k === asks.length - 1 ? 'Upeigua · Listo' : 'Upeigua · Siguiente'), 250);
+        } else await tap(page, exact(asks[k].gn), 150);
+      }
+      await page.waitForFunction(() => [...document.querySelectorAll('#gn-stage button')].some((b) => /Siguiente: (escribir|la pregunta)/.test(b.textContent)), null, { timeout: 6000 });
+      check(!!judged && judged.tick === 1 && judged.cross === 0 && /¡Correcto!/.test(judged.live) && judged.live.includes(twin.wide) && await has(page, '¡Recordaste las ' + asks.length + '!'), `asked «${twin.ask}», the word of the scene that means it too (${twin.wide}, beside ${twin.narrow}) is taken as right: its chip gets the tick, the line names the word tapped, and the round counts it`, judged);
+    }
+    await ctx.close();
+    /* a save whose places do not fit (more prompts answered than any scene has, a count that is no number, one below
+       nothing): taken for what they can mean, and the lesson opens */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'words: places in a save that do not fit');
+    await seeded(page, Object.assign({}, save, { done: { [sidOf(K.whole[0], 1)]: full, [d2]: { kq: 999, kc: 'x', kn: -3 } } }));
+    await go(page, '');
+    await toWords();
+    const odd = await look(page, 'a words lesson whose saved places do not fit', { expect: 'Words' });
+    const n2 = (await recallOf(page, d2)).length;
+    check(n2 > 0 && (await recallPos(page)) === '' && await has(page, 'Recordaste 0 de ' + n2 + '.') && (await control(page, '¿te acordás?').count()) === 0 && (await control(page, 'Siguiente: escribir').count()) + (await control(page, 'Siguiente: la pregunta').count()) === 1, 'a save whose places in the round do not fit (999 prompts answered, a count that is no number) opens the lesson on its scene, the round taken as over with none right, and goes on to the writing', odd.head);
+    await ctx.close();
+  }
+
+  part = 'W7 a review day left part way through its writing';
+  {
+    /* the first whole week's five study days done, every word they asked for typed: its review day asks for the
+       week's words again */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'words: the review day left part way');
+    await go(page, '?gntest&screen=Main&level=A1');
+    const u = K.whole[0];
+    const D6 = sidOf(u, 6);
+    const typed = await page.evaluate((u) => {
+      const C = window.gnCourse;
+      const typed = [];
+      C.sessions().filter((s) => s.unit === u && s.kind === 'study' && s.day < 6).forEach((s) => { const w = C.day(s.id).words; (w.spell || []).forEach((id) => { const x = w.words.filter((y) => y.id === id)[0]; if (x && typed.indexOf(x.gn) < 0) typed.push(x.gn); }); });
+      return typed;
+    }, u);
+    const list = await spellList(page, D6);
+    await ctx.close();
+    if (list.length < 3) pass('the review day of the first week asks for fewer than three words: nothing to leave part way');
+    else {
+      const done = {};
+      daysOf(u).filter((s) => s.day < 6).forEach((s) => { done[s.id] = full; });
+      const save = { v: 1, started: true, level: 'A1', plan: { start: iso(-6), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done, tests: {}, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed, profile: null, exposure: null, seen: [iso(-1)] };
+      ctx = await phone(browser);
+      page = await newPage(ctx, 'words: the review day, saved');
+      await seeded(page, save);
+      await go(page, '');
+      const toWords = async () => {
+        await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+        await tap(page, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+      };
+      await toWords();
+      if (await control(page, 'Siguiente: las palabras').count()) await tap(page, 'Siguiente: las palabras', 500);
+      await recallRound(page, D6);
+      await tap(page, 'Siguiente: escribir', 600);
+      check(await has(page, '1 / ' + list.length) && await has(page, list[0].gn), `the review day asks for its ${list.length} words again`, (await text(page)).slice(0, 120));
+      for (const w of list.slice(0, 2)) { await spellOne(page, w); await tap(page, 'Siguiente:', 600); }
+      let s = await saved(page);
+      check(s.done[D6].kn === 2 && s.done[D6].ks === 1 && !s.done[D6].kw, 'two of them written: the review keeps how many it has written again (kn 2) with the day\'s progress', s.done[D6]);
+      await reload(page);
+      await toWords();
+      const t = await text(page);
+      check(t.includes('ESCRIBIR') && t.includes('1 / ' + (list.length - 2)) && t.includes(list[2].gn), `after a reload the review day goes on with the ${list.length - 2} left (${list[2].gn} first): it used to ask for all ${list.length} again`, t.slice(0, 200));
+      await shot(page, 'W15-review-day-reopened');
+      for (const w of list.slice(2)) { await spellOne(page, w); await tap(page, 'Siguiente:', 600); }
+      s = await saved(page);
+      check(s.done[D6].kw === 1 && s.done[D6].kn === list.length && s.typed.length === typed.length + list.filter((w) => !typed.includes(w.gn)).length, 'the last of them written: the writing step is saved, and no word is kept twice', { d: s.done[D6], typed: s.typed.length });
+      await ctx.close();
+    }
+  }
+
+  part = 'W8 Spanish and Guarani, each marked as what it is';
+  ctx = await phone(browser);
+  page = await newPage(ctx, 'words: the languages of a question');
+  const week1 = {};
+  daysOf(K.whole[0]).forEach((s) => { week1[s.id] = full; });
+  await go(page, '?gntest&screen=Exam&level=A1&set=test&done=' + enc(week1));
+  /* the engine's rule on the course itself: the first week test's first question that asks what a Guarani word means
+     (its options are Spanish: the runner used to mark them all Guarani), and what the rule says of every option of
+     every written week test */
+  const lg = await page.evaluate((u) => {
+    const C = window.gnCourse;
+    const ids = C.unit(u).test;
+    const tests = C.sessions().filter((s) => s.kind === 'test' && s.ready);
+    const k = ids.findIndex((id) => { const it = C.item(id); return it.kind === 'choice' && C.langOf(C.plain(it.q || ''), it) === 'es' && C.tongues(C.rich(it.q || '', { ruby: false, hl: false }), it).some((g) => g.lang === 'gn' && /\S/.test(g.t || '')) && it.options.every((o) => C.langOf(C.plain(o), it) === 'es'); });
+    const it = k >= 0 ? C.item(ids[k]) : null;
+    const wrong = it ? (it.answer % it.options.length) + 1 : 0;
+    return {
+      at: k, total: ids.length,
+      options: it ? it.options.map((o) => ({ t: C.plain(o), lang: C.langOf(C.plain(o), it) })) : [],
+      pieces: it ? C.tongues(C.rich(it.q || '', { ruby: false, hl: false }), it).filter((g) => !g.blank && /\S/.test(g.t || '')).map((g) => ({ t: g.t.trim(), lang: g.lang })) : [],
+      yours: it ? C.plain((Array.isArray(it.short) && it.short[wrong - 1]) || it.options[wrong - 1] || '') : '',
+      all: ids,
+      /* a Spanish answer to a question about Guarani, a Guarani answer to a Spanish one: the tests hold both kinds */
+      kinds: (() => { const n = { es: 0, gn: 0 }; tests.forEach((s) => C.unit(s.unit).test.forEach((id) => { const x = C.item(id); (x.options || []).forEach((o) => { n[C.langOf(C.plain(o), x)] += 1; }); })); return n; })(),
+    };
+  }, K.whole[0]);
+  /* the rule against answers written here, not against itself: Spanish answers that are a preposition and a town, or a
+     name alone, to a Spanish question (the rule gave them as Guarani), and Guarani answers that are a word misspelt
+     on purpose under a question that sets its scene in Spanish (they must stay Guarani) */
+  const LANGS = { 'a1u02d4.r1': 'es', 'a1u03d5.r1': 'es', 'a1u04d1.r1': 'es', 'a1u01d1.k1': 'gn', 'a1u04d2.d1': 'gn', 'a1u03t.2': 'gn' };
+  const said = await page.evaluate((ids) => { const C = window.gnCourse; return ids.map((id) => { const it = C.item(id); return it && it.kind === 'choice' ? { id, langs: it.options.map((o) => C.langOf(C.plain(o), it)), options: it.options.map((o) => C.plain(o)) } : { id, langs: null }; }); }, Object.keys(LANGS));
+  const saidOff = said.filter((x) => x.langs && x.langs.some((l) => l !== LANGS[x.id]));
+  check(said.filter((x) => x.langs).length >= 4 && saidOff.length === 0, `the engine's rule on ${said.filter((x) => x.langs).length} questions whose answers are named here by hand: «A <town>.» and a name alone, under a Spanish question, are Spanish; a Guarani word misspelt on purpose stays Guarani`, saidOff.map((x) => x.id + ': ' + x.options.map((o, k) => x.langs[k] + ' ' + o).join(' | ')));
+  check(lg.at >= 0 && lg.options.length > 1 && lg.pieces.some((p) => p.lang === 'gn') && lg.pieces.some((p) => p.lang === 'es') && lg.kinds.es > 0 && lg.kinds.gn > 0, 'the engine\'s rule (gnCourse.langOf, gnCourse.tongues) on the first week test: a question that asks in Spanish about a Guarani word has Spanish options, the word itself Guarani inside the Spanish line; over all the written tests there are options of both languages', { at: lg.at, options: lg.options, pieces: lg.pieces, kinds: lg.kinds });
+  if (lg.at >= 0) {
+    const items = await itemsOf(page, lg.all);
+    for (let i = 0; i < lg.at; i++) { await answerOne(page, items[i], true); await tap(page, 'Siguiente', 300); }
+    const dom = await page.evaluate(() => {
+      const q = [...document.querySelectorAll('#gn-stage div[lang]')].filter((el) => el.getBoundingClientRect().width > 0 && !el.closest('button') && [...el.children].some((c) => c.tagName === 'SPAN' && c.hasAttribute('lang')))[0];
+      return {
+        options: [...document.querySelectorAll('#gn-stage button[aria-pressed] span[lang]')].map((el) => ({ t: el.textContent.trim(), lang: el.getAttribute('lang') })),
+        qLang: q ? q.getAttribute('lang') : null,
+        question: q ? [...q.children].filter((c) => c.tagName === 'SPAN' && c.hasAttribute('lang') && /\S/.test(c.textContent)).map((el) => ({ t: el.textContent.trim(), lang: el.getAttribute('lang') })) : [],
+      };
+    });
+    check(JSON.stringify(dom.options) === JSON.stringify(lg.options) && JSON.stringify(dom.question) === JSON.stringify(lg.pieces) && dom.qLang === 'es', 'the exam-style runner marks them so: each option carries its own lang, and so does each piece of the question', dom);
+    await shot(page, 'W16-exam-languages');
+    /* its result row: answered wrong here, the row's «Tu respuesta» and its sentence carry their languages */
+    for (let i = lg.at; i < items.length; i++) { await answerOne(page, items[i], i !== lg.at); await tap(page, i < items.length - 1 ? 'Siguiente' : exact('Terminar'), 300); }
+    await look(page, 'the result page of the week test', { expect: 'Exam', how: 'hook' });
+    const row = await page.evaluate((n) => {
+      const mark = document.querySelector('#gn-stage svg[aria-label="Incorrecta"]');
+      const el = mark ? mark.parentElement.parentElement : null;
+      if (!el) return null;
+      const spans = [...el.querySelectorAll('span[lang]')].filter((x) => /\S/.test(x.textContent));
+      const said = (lead) => spans.filter((x) => (x.parentElement.textContent || '').trim().startsWith(lead)).map((x) => ({ t: x.textContent.trim(), lang: x.getAttribute('lang') }));
+      return { head: el.innerText.replace(/\s+/g, ' ').trim().slice(0, 80), yours: said('Tu respuesta:'), right: said('La correcta:'), full: spans.filter((x) => x.parentElement.tagName === 'DIV' && x.parentElement.hasAttribute('lang')).map((x) => ({ t: x.textContent.trim(), lang: x.getAttribute('lang') })) };
+    }, lg.at);
+    check(!!row && row.head.startsWith((lg.at + 1) + ' · ') && row.yours.length === 1 && row.yours[0].t === lg.yours && row.yours[0].lang === 'es' && row.right.every((x) => x.lang === 'es') && row.full.some((x) => x.lang === 'gn') && row.full.some((x) => x.lang === 'es'), 'and on the result page the row of that question marks «Tu respuesta» Spanish (and «La correcta», where the row has one), the word asked about Guarani inside its Spanish sentence', row);
+  }
+  /* and in the review, where a learner meets them: the options of a Spanish question about a town carry lang="es" */
+  if (said.some((x) => x.id === 'a1u02d4.r1' && x.langs)) {
+    await go(page, '?gntest&screen=Review&level=A1&done=' + enc(week1) + '&m=' + enc([{ src: 'a1u02d4.r1', wrong: 'x', at: Date.now() - DAY, step: 0, due: iso(0) }]));
+    const opts = await page.evaluate(() => [...document.querySelectorAll('#gn-stage button[aria-pressed] span[lang]')].map((el) => el.getAttribute('lang') + ' ' + el.textContent.trim()));
+    check(opts.length >= 3 && opts.every((o) => /^es A /.test(o)), 'the review marks the four «A <town>.» answers of a Spanish question as Spanish (each option carried lang="gn")', opts);
+  }
+  await ctx.close();
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIR, 'index.html'))) throw new Error('no app in ' + DIR);
   fs.mkdirSync(OUT, { recursive: true });
@@ -4697,6 +5672,7 @@ async function partVmore(browser, h) {
   parts.push(['R', partR]);
   parts.push(['V', partV]);
   parts.push(['S', partS]);
+  parts.push(['W', partW]);
   for (const [name, fn] of parts) {
     if (!want(name)) continue;
     try {

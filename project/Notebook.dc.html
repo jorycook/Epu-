@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Cuaderno de errores</title>
 <script src="./support.js"></script>
+<script src="./gn-sound.js"></script>
 <script src="./gn-course-a1.js"></script>
 <script src="./gn-course-a2.js"></script>
 <script src="./gn-course-b1.js"></script>
@@ -23,15 +24,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 a{color:#2F4FD0;text-decoration:none}a:hover{color:#1B2440}
 rt{font-size:9px;font-weight:500;color:#5A6382}
 @keyframes gn-stamp{0%{opacity:0;transform:scale(1.8) rotate(-20deg)}55%{opacity:1;transform:scale(.92) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-9deg)}}
+@keyframes gn-wait{0%,100%{opacity:1}50%{opacity:.3}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding-top: 50px; background: #F4F5F9; color: #1B2440; font-family: 'Nunito', 'Avenir Next', sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
 <div style="display: flex; align-items: center; padding: 0 16px; height: 44px; flex-shrink: 0">
-<h1 style="margin: 0; font-size: 22px; font-weight: 800">Cuaderno de errores <span style="font-size: 14px; font-weight: 700; color: #5A6382">{{ levelLabel }}</span></h1>
+<h1 style="margin: 0; font-size: 22px; font-weight: 800">{{ headTitle }} <span style="font-size: 14px; font-weight: 700; color: #5A6382">{{ levelLabel }}</span></h1>
 </div>
 
+<div role="group" aria-label="Qué ver en el cuaderno" style="margin: 2px 16px 0; flex-shrink: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ segs }}" as="sg" hint-placeholder-count="3">
+<button aria-pressed="{{ sg.on }}" onClick="{{ sg.pick }}" style="height: 44px; box-sizing: border-box; padding: 0 4px; border-radius: 12px; font-size: 13px; font-weight: 800; white-space: nowrap; border: {{ sg.border }}; background: {{ sg.bg }}; color: {{ sg.color }}; box-shadow: {{ sg.shadow }}">{{ sg.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ at.err }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ due }}" hint-placeholder-val="{{ true }}">
 <div style="margin: 8px 16px 0; flex-shrink: 0; padding: 14px 16px 16px; border-radius: 20px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px">
@@ -84,7 +93,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div lang="{{ r.qLang }}" style="font-family: 'Andika', 'Nunito', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere"><sc-for list="{{ r.segs }}" as="g" hint-placeholder-count="1"><sc-if value="{{ g.text }}" hint-placeholder-val="{{ true }}"><span lang="{{ g.lang }}" style="border-bottom: {{ g.line }}">{{ g.t }}</span></sc-if><sc-if value="{{ g.blank }}" hint-placeholder-val="{{ false }}"><span lang="es" role="img" aria-label="espacio en blanco" style="display: inline-block; width: 28px; height: 16px; margin: 0 3px; border-bottom: 2px solid #1B2440; vertical-align: text-bottom"></span></sc-if></sc-for></div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: 13px; font-weight: 800">
 <span style="display: inline-flex; align-items: center; gap: 6px; max-width: 100%"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true" style="flex-shrink: 0; margin: -9px -4px -9px -6px"><g transform="translate(4.4 4.6) scale(0.9)"><path d="M20.18 68.37C18.65 69.75 16.7 71.49 15.6 72.51C14.5 73.53 14.05 74.11 13.58 74.48C13.12 74.85 13.08 74.69 12.8 74.72C12.52 74.75 12.12 74.79 11.92 74.66C11.73 74.53 11.73 74.3 11.64 73.96C11.55 73.62 11.47 72.74 11.38 72.6C11.29 72.46 10.66 73.36 11.09 73.13C11.53 72.9 13.46 72.48 13.97 71.25C14.48 70.02 15.01 66.89 14.16 65.74C13.3 64.6 10.09 64.4 8.83 64.35C7.57 64.3 7.64 64.54 6.61 65.44C5.57 66.35 3.36 68.14 2.62 69.8C1.88 71.46 1.85 73.49 2.16 75.42C2.47 77.34 3.27 79.76 4.48 81.34C5.69 82.91 7.44 84.18 9.43 84.88C11.42 85.57 14.13 85.92 16.42 85.52C18.7 85.12 21.23 83.47 23.13 82.49C25.03 81.51 26.25 80.58 27.82 79.63Z" fill="#EDC27C" stroke="#1B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M33.4 51.6 C30.6 47.4 27.4 44.6 23.6 43.4 C19.6 42.2 17.8 38.6 19.8 35.4 C21.8 32.2 26.4 32 29.6 34.2 C34.4 37.6 38 43.2 40.6 48.6 Z" fill="#EDC27C" stroke="#1B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 71C17.8 67.17 18.23 60.67 20.4 56.6C22.57 52.53 27.07 48.77 31 46.6C34.93 44.43 39.83 43.67 44 43.6C48.17 43.53 52.73 44.4 56 46.2C59.27 48 62.03 51.17 63.6 54.4C65.17 57.63 65.77 61.7 65.4 65.6C65.03 69.5 64.13 74.67 61.4 77.8C58.67 80.93 53.83 83.33 49 84.4C44.17 85.47 36.97 85 32.4 84.2C27.83 83.4 24 81.8 21.6 79.6C19.2 77.4 18.2 74.83 18 71Z" fill="#EDC27C"/><path d="M60.55 49.89C61.57 52.13 62.78 54.58 63.6 56.6C64.42 58.62 64.84 60.19 65.46 61.98C65.53 63.19 65.51 64.4 65.4 65.6C65.03 69.5 64.13 74.67 61.4 77.8C58.67 80.93 53.83 83.33 49 84.4C44.17 85.47 36.97 85 32.4 84.2C30.19 83.81 28.14 83.24 26.35 82.49C26.57 78.66 27.03 74.75 27 71C26.97 67.25 25.79 63.91 26.2 60C26.61 56.09 28.36 51.68 29.44 47.52C29.97 47.19 30.49 46.88 31 46.6C34.93 44.43 39.83 43.67 44 43.6C48.17 43.53 52.73 44.4 56 46.2C57.68 47.13 59.23 48.42 60.55 49.89Z" fill="#2A2120"/><path d="M18 71C17.8 67.17 18.23 60.67 20.4 56.6C22.57 52.53 27.07 48.77 31 46.6C34.93 44.43 39.83 43.67 44 43.6C48.17 43.53 52.73 44.4 56 46.2C59.27 48 62.03 51.17 63.6 54.4C65.17 57.63 65.77 61.7 65.4 65.6C65.03 69.5 64.13 74.67 61.4 77.8C58.67 80.93 53.83 83.33 49 84.4C44.17 85.47 36.97 85 32.4 84.2C27.83 83.4 24 81.8 21.6 79.6C19.2 77.4 18.2 74.83 18 71Z" fill="none" stroke="#1B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M51.97 55.43C53.42 55.77 55.5 55.42 56.74 54.65C57.98 53.88 58.88 52.48 59.43 50.83C59.98 49.18 59.65 46.73 60.05 44.75C60.45 42.77 61.65 40.63 61.84 38.94C62.03 37.25 61.92 35.77 61.2 34.61C60.48 33.45 58.9 32.28 57.54 31.96C56.19 31.64 54.23 31.97 53.07 32.69C51.91 33.41 51.34 34.71 50.56 36.26C49.78 37.81 48.91 40.03 48.38 41.98C47.85 43.93 47.43 46.2 47.37 47.97C47.32 49.74 47.28 51.35 48.05 52.59C48.82 53.83 50.52 55.09 51.97 55.43Z" fill="#EDC27C" stroke="#1B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M61.63 36.24C61.31 34.94 60.16 33.42 59.03 32.74C57.9 32.06 56.15 32.16 54.84 32.17C53.53 32.18 52.35 32.42 51.17 32.78C49.99 33.15 48.84 33.72 47.74 34.36C46.64 35 45.19 35.6 44.56 36.65C43.93 37.7 43.66 39.45 43.96 40.66C44.26 41.87 45.33 43.29 46.38 43.92C47.43 44.55 49.03 44.55 50.26 44.44C51.5 44.33 52.57 43.49 53.79 43.25C55.01 43.02 56.36 43.48 57.56 43.03C58.76 42.58 60.3 41.69 60.98 40.56C61.66 39.43 61.96 37.54 61.63 36.24Z" fill="#EDC27C" stroke="#1B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(70.6 70.2) rotate(-6) scale(1.12)"><path d="M-9.8 -6.6 C-16.2 -9.4 -17.0 -16.8 -11.6 -18.4 C-6.4 -19.8 -3.2 -14.0 -4.8 -9.2 Z" fill="#EDC27C" stroke="#1B2440" stroke-width="4.02" stroke-linejoin="round" stroke-linecap="round"/><path d="M-9.4 -7.2 C-13.6 -9.6 -13.8 -14.8 -11.0 -15.4 C-8.2 -16.0 -5.8 -12.2 -6.8 -8.6 Z" fill="#D49A55"/><path d="M-12.4 2C-12.4 -0.13 -12.4 -3.83 -11.4 -6C-10.4 -8.17 -8.4 -9.9 -6.4 -11C-4.4 -12.1 -1.57 -12.7 0.6 -12.6C2.77 -12.5 4.93 -11.5 6.6 -10.4C8.27 -9.3 9.67 -7.57 10.6 -6C11.53 -4.43 11.2 -2.1 12.2 -1C13.2 0.1 15.13 0.03 16.6 0.6C18.07 1.17 19.8 1.68 21 2.4C22.2 3.12 24.03 4.32 24.6 5.4C25.17 6.48 25.25 8.55 24.8 9.6C24.35 10.65 22.86 11.98 21.6 12.4C20.34 12.82 18.23 12.37 16.4 12.4C14.57 12.43 12.5 12.4 10.6 12.6C8.7 12.8 7.1 13.5 5 13.6C2.9 13.7 0.1 13.7 -2 13.2C-4.1 12.7 -6.03 11.67 -7.6 10.6C-9.17 9.53 -10.6 8.23 -11.4 6.8C-12.2 5.37 -12.4 4.13 -12.4 2Z" fill="#EDC27C" stroke="#1B2440" stroke-width="4.46" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="3.4" cy="-1.2" rx="4.5" ry="4.4" fill="#C98E4E"/><path d="M3.97 -1.36C4.01 -1.33 4.06 -1.31 4.1 -1.27C4.14 -1.23 4.18 -1.18 4.2 -1.13C4.23 -1.07 4.25 -1.01 4.26 -0.94C4.27 -0.87 4.27 -0.79 4.26 -0.72C4.24 -0.64 4.22 -0.56 4.18 -0.49C4.14 -0.41 4.08 -0.33 4.02 -0.27C3.95 -0.2 3.87 -0.14 3.78 -0.09C3.7 -0.04 3.59 0 3.49 0.02C3.38 0.05 3.26 0.06 3.14 0.05C3.02 0.04 2.9 0.02 2.78 -0.02C2.66 -0.07 2.54 -0.13 2.43 -0.2C2.32 -0.28 2.21 -0.38 2.12 -0.49C2.03 -0.6 1.94 -0.74 1.88 -0.88C1.82 -1.02 1.78 -1.17 1.75 -1.33C1.73 -1.49 1.73 -1.66 1.75 -1.83C1.77 -2 1.82 -2.18 1.89 -2.34C1.96 -2.5 2.05 -2.67 2.17 -2.82C2.28 -2.96 2.42 -3.1 2.58 -3.22C2.74 -3.34 2.92 -3.44 3.11 -3.52C3.3 -3.59 3.51 -3.65 3.72 -3.67C3.93 -3.69 4.16 -3.69 4.38 -3.65C4.6 -3.62 4.82 -3.56 5.03 -3.46C5.24 -3.37 5.45 -3.24 5.64 -3.09C5.83 -2.94 6 -2.76 6.15 -2.56C6.29 -2.36 6.42 -2.13 6.51 -1.89C6.6 -1.65 6.67 -1.38 6.69 -1.12C6.72 -0.85 6.71 -0.57 6.67 -0.3C6.62 -0.03 6.51 0.23 6.43 0.5" fill="none" stroke="#1B2440" stroke-width="2.32" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="4.6" cy="5.4" rx="3" ry="1.9" fill="#F08CA5"/><ellipse cx="21.2" cy="7.4" rx="1.7" ry="2" transform="rotate(15 21.2 7.4)" fill="#1B2440"/></g><circle cx="41.4" cy="64.6" r="11.6" fill="#FFFFFF" stroke="#1B2440" stroke-width="4.2"/><path d="M41.4 55.32V73.88M32.12 64.6H50.68M34.79 57.99L48.01 71.21M48.01 57.99L34.79 71.21" fill="none" stroke="#C2336F" stroke-width="2.6" stroke-linecap="round"/><circle cx="41.4" cy="64.6" r="3.6" fill="#C2336F"/></g></svg><span style="min-width: 0; color: #5A6382; overflow-wrap: anywhere">{{ r.youLabel }} <span lang="{{ r.wrongLang }}" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700">{{ r.wrong }}</span></span></span>
-<sc-if value="{{ r.shown }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; max-width: 100%"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A6382" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Respuesta correcta" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span lang="{{ r.rightLang }}" style="min-width: 0; font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700; overflow-wrap: anywhere">{{ r.right }}</span></span></sc-if><sc-if value="{{ r.held }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; max-width: 100%; font-size: 12px; font-weight: 700; color: #5A6382"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A6382" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12h14M13 6l6 6-6 6"/></svg>la respuesta, al repasar</span></sc-if>
+<sc-if value="{{ r.shown }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; max-width: 100%"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A6382" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Respuesta correcta" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span lang="{{ r.rightLang }}" style="min-width: 0; font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700; overflow-wrap: anywhere">{{ r.right }}</span></span></sc-if><sc-if value="{{ r.held }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; max-width: 100%; font-size: 12px; font-weight: 700; color: #5A6382"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A6382" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12h14M13 6l6 6-6 6"/></svg>la respuesta, al repasar</span></sc-if><sc-if value="{{ r.hasRule }}" hint-placeholder-val="{{ false }}"><a href="Teach.dc.html" onClick="{{ r.toRule }}" style="position: relative; margin: -13px 0 -13px auto; min-height: 44px; display: inline-flex; align-items: center; gap: 3px; color: #2F4FD0; font-size: 12px; font-weight: 800; white-space: nowrap">{{ r.ruleText }}<sc-if value="{{ r.ruleOne }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">: <span lang="gn">{{ r.ruleForm }}</span></span></sc-if><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
 </div>
 </div>
 </sc-for>
@@ -98,6 +107,51 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 </sc-if>
 </div>
+</sc-if>
+
+<sc-if value="{{ at.book }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ bk.some }}" hint-placeholder-val="{{ true }}">
+<div style="margin: 10px 16px 0; flex-shrink: 0; display: flex; align-items: center; gap: 8px">
+<button aria-label="{{ bk.prevAria }}" disabled="{{ bk.atFirst }}" onClick="{{ bk.prev }}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 2px solid #DDE1EC; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center; opacity: {{ bk.prevOp }}; cursor: {{ bk.prevCur }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div aria-live="polite" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #5A6382">{{ bk.kicker }}</span><span lang="{{ bk.titleLang }}" style="max-width: 100%; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: {{ bk.titleSize }}">{{ bk.title }}</span></div>
+<button aria-label="{{ bk.nextAria }}" disabled="{{ bk.atLast }}" onClick="{{ bk.next }}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: 2px solid #DDE1EC; background: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center; opacity: {{ bk.nextOp }}; cursor: {{ bk.nextCur }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</sc-if>
+<div ref="{{ bk.listRef }}" style="margin: 8px 0 0; padding: 0 16px 12px; flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ bk.none }}" hint-placeholder-val="{{ false }}">
+<div style="flex-shrink: 0; margin-top: 6px; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 2px dashed #C9D0E3; font-size: 13px; font-weight: 500; line-height: 1.45; color: #5A6382">{{ bk.emptyLine }}</div>
+</sc-if>
+<sc-if value="{{ at.words }}" hint-placeholder-val="{{ false }}">
+<span id="gn-nb-escuchar" style="display: none">Escuchar</span>
+<sc-for list="{{ wordDays }}" as="wd" hint-placeholder-count="2">
+<div style="flex-shrink: 0; padding: 10px 14px 12px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><h2 style="margin: 0; flex-grow: 1; min-width: 0; font-size: 12px; font-weight: 800; line-height: 1.35; color: #5A6382">{{ wd.head }}</h2><sc-if value="{{ wd.synth }}" hint-placeholder-val="{{ false }}"><span data-gn-voice="tag" style="flex-shrink: 0; padding: 1px 8px; border-radius: 8px; background: #EEF0F6; color: #5A6382; font-size: 11px; font-weight: 800; line-height: 16px; white-space: nowrap">voz sintética</span></sc-if><sc-if value="{{ wd.loading }}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; padding: 1px 8px; border-radius: 8px; background: #EEF0F6; color: #5A6382; font-size: 11px; font-weight: 800; line-height: 16px; white-space: nowrap">cargando el audio…</span></sc-if></div>
+<sc-for list="{{ wd.words }}" as="w" hint-placeholder-count="4">
+<div style="display: flex; align-items: flex-start; gap: 10px">
+<button aria-labelledby="{{ w.named }}" aria-pressed="{{ w.on }}" onClick="{{ w.play }}" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: {{ w.edge }}; background: {{ w.bg }}; transition: background 150ms; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ w.ink }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="animation: {{ w.pulse }}"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg></button>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding-top: 1px">
+<div id="{{ w.wid }}" lang="gn" style="align-self: flex-start; margin: 0 -4px; padding: 0 4px; border-radius: 8px; font-family: 'Andika', 'Nunito', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; transition: background 150ms; background: {{ w.say }}">{{ w.gn }}</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 1.35; color: #5A6382">{{ w.es }}</div>
+<sc-if value="{{ w.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 500; line-height: 1.4; color: #5A6382"><sc-for list="{{ w.noteSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></div></sc-if>
+<sc-if value="{{ w.noted }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 12px; font-weight: 800; line-height: 1.4; color: {{ w.whyInk }}">{{ w.why }}</div></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ at.rules }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ ruleDays }}" as="rd" hint-placeholder-count="2">
+<div style="flex-shrink: 0; padding: 10px 14px 14px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 800; line-height: 1.35; color: #5A6382">{{ rd.kicker }}<span style="color: #1B2440"><sc-for list="{{ rd.titleSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></h2>
+<sc-for list="{{ rd.points }}" as="pt" hint-placeholder-count="2">
+<a href="Teach.dc.html" onClick="{{ pt.go }}" style="min-height: 48px; box-sizing: border-box; padding: 6px 8px 6px 12px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; align-items: center; gap: 8px"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 700; overflow-wrap: anywhere">{{ pt.form }}</span><span style="font-size: 12px; font-weight: 500; color: #5A6382; overflow-wrap: anywhere">{{ pt.gloss }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a>
+</sc-for>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</sc-if>
 
 <nav aria-label="Principal" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 30px; background: #FFFFFF; border-top: 2px solid #DDE1EC">
 <a href="Main.dc.html" onClick="{{ toMain }}" style="height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #5A6382; font-size: 11px; font-weight: 700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><path d="M8.5 19h9a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15.5"/><circle cx="18" cy="5" r="2.5"/></svg>Camino</a>
@@ -109,11 +163,28 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"go":{"editor":null},"app":{"editor":null},"save":{"editor":null},"miss":{"editor":null},"reviewed":{"editor":null},"level":{"editor":null},"$preview":{"width":390,"height":844}}'>
-/* The mistake notebook, the second tab: what is due today, the spacing rule (C.STEPS: 1, 3, 7 days, three right in a
-   row clears an entry) and every open mistake with what was chosen and the right answer. Pure render: the entries come
-   from app.mistakes (this level's only), C.due says which are due and C.sitting how many of them today's review asks
-   (a third of the plan's minutes a day: the oldest first, the rest wait for the next days). An entry that is due keeps
-   what was answered and holds its right answer back until it has been reviewed: the review asks it first. */
+/* The notebook, the second tab, in three segments (the buttons under its title):
+     Errores       what is due today, the spacing rule (C.STEPS: 1, 3, 7 days, three right in a row clears an entry)
+                   and every open mistake with what was chosen and the right answer. The entries come from
+                   app.mistakes (this level's only), C.due says which are due and C.sitting how many of them today's
+                   review asks (a third of the plan's minutes a day: the oldest first, the rest wait for the next
+                   days). An entry that is due keeps what was answered and holds its right answer back until it has
+                   been reviewed: the review asks it first. A mistake whose question came from a rule page offers
+                   «Ver la regla» (gnCourse.ruleOf: the page the content names for the question), which opens the
+                   teach screen on it and comes back here; «Ver las reglas del día» where the content names none;
+     Mis palabras  the words of the days the learner has sealed, a week at a time (the arrows): each day's scene with
+                   its words, their meaning, their note and their speaker. A word sealed on an earlier day of the
+                   week is not listed again on the review day;
+     Reglas        the forms of the sealed days of that week, each a link to its teach page.
+   Nothing is written for the last two: they read the course data that is loaded, for the days that are sealed.
+   A word's speaker follows the one pattern of every clip control (BRIEF-core §6): the engine says where its clip
+   stands (gnCourse.soundState); a day's card carries one tag «voz sintética» while any of its words has a synthetic
+   clip, or «cargando el audio…» while the week's sound is on its way (the speakers then wait, a tapped one says
+   «Cargando el audio…» under its word and plays by itself when the file is in); a word without a clip lights up
+   for as long as it takes to say and says why under itself (not recorded yet, could not be loaded, the voice is
+   off), the note of that tap, until another word is played. A week's sound is asked for when its words are shown.
+   The segment and the week are the screen's own (they open on Errores and the last sealed week); they are kept
+   across a rule looked up from here (window.__gnNotebookKeep), so the way back lands where the learner was. */
 const DAY = 864e5;
 const YOU = { choice: 'Elegiste:', build: 'Armaste:', spell: 'Escribiste:' };
 /* a mistake's question, from the lesson data or, for a level-exam or placement item, from the extras when loaded;
@@ -134,56 +205,12 @@ function extraItem(src) {
 function itemOf(C, src) { return (src && C.item(src)) || extraItem(src); }
 /* what a board saves when nothing was answered (Exam: 'Sin respuesta', the level exam: 'Sin responder') */
 const BLANK = ['', 'Sin respuesta', 'Sin responder'];
-/* Spanish or Guarani, for lang (the rule Reading and Listening use, with a few more small words): mediation is relayed in
-   Spanish; a line that opens with ¿ or ¡ or has small words Guarani never uses is Spanish, even when it quotes Guarani */
-const ES_MARK = /[¿¡]|(^|[^\p{L}\p{M}'])(el|la|las|los|lo|le|les|una?|del?|al|en|es|son|soy|sos|se|que|qué|cómo|cuál|quién|quiénes|dónde|cuándo|cuánto|y|con|por|para|su|sus|no|sí|si|me|te|tu|vos|yo|nos|esta|este|ellos|ellas|hola|bien|buen|buenas|gracias|perdón|mañana|tarde|noche|hasta|señor|doña|otro|otra|otras)(?![\p{L}\p{M}'])/iu;
-function langOf(it, s) { return (it && it.area === 'mediation') || ES_MARK.test(window.gnCourse.norm(s)) ? 'es' : 'gn'; }
-/* The language of each piece of a question, worked out on the whole question before the row cuts it (as Review does):
-   a question can open with a stage direction in Spanish and go on in Guarani, so each line takes its own language
-   (a line that is all in brackets is a stage direction, and those are written in Spanish); and a Spanish line quotes
-   Guarani between « », so what is inside a quote is Guarani unless it reads as Spanish by the same rule; and inside
-   what is Spanish, a word that can only be Guarani is told apart. Without this a row cut to «…ella misma: «___ añe'ẽ…»
-   would be read whole in one voice. → the pieces, each with lang */
-function tongues(segs, it) {
-  const C = window.gnCourse;
-  const rows = [[]];
-  segs.forEach((g) => {
-    if (g.blank) { rows[rows.length - 1].push(g); return; }
-    String(g.t || '').split('\n').forEach((part, i) => {
-      if (i) rows.push([]);
-      if (part) rows[rows.length - 1].push(Object.assign({}, g, { t: part }));
-    });
-  });
-  const out = [];
-  let q = -1;
-  let n = 0;
-  rows.forEach((row, k) => {
-    const said = row.map((g) => (g.blank ? ' ' : g.t || '')).join('');
-    const base = /^\s*\([^()]*\)\s*$/.test(said) ? 'es' : langOf(it, said);
-    row.forEach((g) => {
-      if (g.blank) { out.push(Object.assign({}, g, { base, q })); return; }
-      let piece = '';
-      Array.from(g.t || '').forEach((ch) => {
-        if (ch === '«' && q < 0) { piece += ch; out.push(Object.assign({}, g, { t: piece, base, q: -1 })); piece = ''; q = n++; return; }
-        if (ch === '»' && q >= 0) { if (piece) out.push(Object.assign({}, g, { t: piece, base, q })); piece = ch; q = -1; return; }
-        piece += ch;
-      });
-      if (piece) out.push(Object.assign({}, g, { t: piece, base, q }));
-    });
-    if (k < rows.length - 1) out.push({ t: '\n', blank: false, line: 'none', base, q });
-  });
-  const inside = {};
-  out.forEach((g) => { if (g.q >= 0) inside[g.q] = (inside[g.q] || '') + (g.blank ? ' ' : g.t); });
-  const done = [];
-  out.forEach((g) => {
-    const lang = g.q < 0 ? g.base : ES_MARK.test(C.norm(inside[g.q] || '')) ? 'es' : 'gn';
-    if (g.blank || lang !== 'es' || !C.mixed) { done.push(Object.assign(g, { lang })); return; }
-    /* a Spanish piece can still hold Guarani with no quote marks round it («…saludás: Mba'éichapa nde ___?»): the words
-       that can only be Guarani (a nasal vowel, ý, g̃, a puso between two letters: gnCourse.mixed) are told apart */
-    C.mixed(g.t).forEach((m) => done.push(Object.assign({}, g, { t: m.t, lang: m.gn ? 'gn' : 'es' })));
-  });
-  return done;
-}
+/* Spanish or Guarani, for lang: the engine's one rule (gnCourse.langOf), which the review and the exam-style runner
+   share. The language of each piece of a question is worked out on the whole question before the row cuts it
+   (gnCourse.tongues): each line takes its own language (a stage direction in brackets is Spanish), what a Spanish
+   line quotes between « » is Guarani unless it reads as Spanish, and inside what is Spanish a word that can only be
+   Guarani is told apart. Without this a row cut to «…ella misma: «___ añe'ẽ…» would be read whole in one voice */
+function langOf(it, s) { return window.gnCourse.langOf(s, it); }
 /* the question as the notebook quotes it: one line of about 36 letters at Andika 15 px, cut word by word and never
    inside a letter (C.chars and C.cut count graphemes: g̃ and ẽ are one each). A choice item quotes its sentence with
    the blank and the underlined word kept (no glosses); when the blank comes late, the quote starts a little before
@@ -201,7 +228,7 @@ function quoteOf(C, it) {
     segs = [{ t: '«' + C.plain(it.prompt || '').trim() + '»', line: 'none', lang: 'es' }];
     lang = 'es';
   } else {
-    segs = tongues(C.rich(it.q || '', { ruby: false, hl: false }), it);
+    segs = C.tongues(C.rich(it.q || '', { ruby: false, hl: false }), it);
     lang = '';
   }
   /* the words as a reader sees them (a word may hold pieces with and without the underline), the spaces between
@@ -328,13 +355,65 @@ function sample(C) {
   ].filter(Boolean);
   return { screen: 'Notebook', started: true, level: 'A1', plans: {}, plan: { start: C.addDays(T, -3), target: C.addDays(T, 60), pace: 'fit', minutes: 30 }, cur: 'a1u01d4', done: { a1u01d1: full, a1u01d2: full, a1u01d3: full, a1u01d4: { g: 1 } }, tests: {}, exams: {}, mistakes, tp: 0, set: 'day', placement: { comp: 'A2', prod: 'A1', start: 'A1' }, typed: [] };
 }
+const SEGS = [['err', 'Errores'], ['words', 'Mis palabras'], ['rules', 'Reglas']];
 class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    /* back from a rule looked up from here: the segment and the week the learner was on (kept once, for that way back) */
+    let kept = null;
+    try { kept = window.__gnNotebookKeep || null; window.__gnNotebookKeep = null; } catch (x) { kept = null; }
+    if (!(props && props.go) || !kept || !SEGS.some((g) => g[0] === kept.seg)) kept = null;
+    /* seg: the segment on show; wk: the week of Mis palabras and Reglas (0: the last one with a sealed day);
+       playing: the word whose speaker is lit; quiet: the one whose stand-in ran last, and why its clip did not play
+       ('none', 'failed', 'off'); wait: the one tapped while its clip was on its way */
+    this.state = { seg: kept ? kept.seg : 'err', wk: kept ? kept.wk | 0 : 0, playing: '', quiet: '', why: '', wait: '' };
+    /* a sound file came in, failed or is late (the engine's `gnsound`): the word that waits for it plays, or says why not */
+    this.onSound = () => this.soundCame();
+    /* the list of Mis palabras and Reglas (one box that scrolls for both): another week, or the other segment, is
+       read from its top, not from where the list before it was left */
+    this.bookRef = (el) => { this.bookEl = el; };
+    this.toTop = () => { if (this.bookEl) this.bookEl.scrollTop = 0; };
+  }
+  componentDidMount() {
+    document.addEventListener('gnsound', this.onSound);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('gnsound', this.onSound);
+    this.hush();
+  }
+  hush() {
+    clearTimeout(this.timer);
+    this.waiting = null;
+    if (window.gnSound && window.gnSound.stop) window.gnSound.stop();
+  }
+  /* a word's clip, or its silent stand-in. st: where the clip stands (gnCourse.soundState), never 'coming' here */
+  sound(key, said, st) {
+    const C = window.gnCourse;
+    const snd = window.gnSound;
+    clearTimeout(this.timer);
+    const real = !!(st === 'in' && key && snd && snd.has(key) && snd.unlock() && snd.play(key));
+    if (!real && snd && snd.stop) snd.stop();
+    this.setState({ playing: key, wait: '', quiet: real ? '' : key, why: real ? '' : st === 'in' ? 'failed' : st });
+    this.timer = setTimeout(() => this.setState({ playing: '' }), real ? snd.ms(key) + 150 : 600 + C.plain(said || '').length * 120);
+  }
+  /* the word that waits for its clip (tapped while the week's sound file was on its way): the clip plays by itself
+     once it is in; if the file failed or is too long in coming, the note says so and the next tap runs the stand-in */
+  soundCame() {
+    const w = this.waiting;
+    if (!w || this.state.wait !== w.key) return;
+    const st = window.gnCourse.soundState(w.key);
+    if (st === 'coming') return;
+    this.waiting = null;
+    if (st === 'in') this.sound(w.key, w.said, st);
+    else this.setState({ wait: '', quiet: w.key, why: st });
+  }
   renderVals() {
     const C = window.gnCourse;
+    const s = this.state;
     const nav = (to) => (e) => { const go = this.props.go; if (go) { e.preventDefault(); go(to); } };
     const now = C.now();
     const today = C.today(now);
-    const app = this.props.app || C.view(sample(C));
+    const app = this.props.app || this.sampleApp || (this.sampleApp = C.view(sample(C)));
     const level = app.level || C.level();
     const list = (Array.isArray(app.mistakes) ? app.mistakes : []).filter((m) => m && itemOf(C, m.src));
     const due = C.due(list, now);
@@ -347,6 +426,17 @@ class Component extends DCLogic {
       const d = C.daysBetween(today, m.due);
       return d <= 0 ? (asked.indexOf(m.src) >= 0 ? 'para hoy' : 'en espera') : d === 1 ? 'vuelve mañana' : d === 7 ? 'en 1 semana' : 'en ' + d + ' días';
     };
+    /* a rule looked up: the teach screen on its page (the app's memory keeps the pointer: save({ look })), and the way
+       back to this segment and week. On the canvas alone the link shows the Teach board */
+    const toRule = (rule) => (e) => {
+      const go = this.props.go;
+      if (!go) return;
+      e.preventDefault();
+      this.hush();
+      try { window.__gnNotebookKeep = { seg: this.state.seg, wk: this.state.wk }; } catch (x) { /* the notebook opens on Errores */ }
+      if (this.props.save) this.props.save({ look: { sid: rule.sid, tp: rule.tp, from: 'Notebook' } });
+      go('Teach');
+    };
     const rows = open.slice().sort((x, y) => (y.at || 0) - (x.at || 0)).map((m) => {
       const it = itemOf(C, m.src);
       const area = C.area(it.area);
@@ -357,7 +447,17 @@ class Component extends DCLogic {
       const blank = BLANK.indexOf(wrong) >= 0;
       /* due for review: the right answer waits for the review */
       const held = due.indexOf(m) >= 0;
+      /* the rule page the question came from, where the course has one (gnCourse.ruleOf) */
+      const rule = C.ruleOf ? C.ruleOf(m.src) : null;
       return {
+        hasRule: !!rule,
+        /* the link's name is its own text: «Ver la regla» and, for a screen reader, the form it opens (in lang="gn",
+           which an aria-label could not carry); «Ver las reglas del día» where the content does not say which of
+           the day's forms the question drills (no form is claimed) */
+        ruleText: rule && rule.day ? 'Ver las reglas del día' : 'Ver la regla',
+        ruleOne: !!rule && !rule.day,
+        ruleForm: rule ? rule.form : '',
+        toRule: rule ? toRule(rule) : nav('Teach'),
         shown: !held,
         held,
         tag: area.es,
@@ -384,7 +484,142 @@ class Component extends DCLogic {
     /* the day's sitting is done and more are due: they wait for the next days (or for a learner who asks for more) */
     const waiting = sit.n === 0 ? sit.due : sit.due - sit.n;
     const extra = sit.more.length;
+
+    /* ---------- Mis palabras and Reglas: the sealed days, a week at a time ---------- */
+    const seg = SEGS.some((g) => g[0] === s.seg) ? s.seg : 'err';
+    const state = { done: app.done || {}, tests: app.tests || {} };
+    const sealed = C.withLevel(level, () => C.sessions().filter((x) => x.kind !== 'test' && x.ready && C.complete(state, x)));
+    const weeks = [];
+    sealed.forEach((x) => { if (weeks.indexOf(x.unit) < 0) weeks.push(x.unit); });
+    const wk = weeks.indexOf(s.wk) >= 0 ? s.wk : weeks[weeks.length - 1] || 0;
+    const wkAt = weeks.indexOf(wk);
+    const unit = wk ? C.withLevel(level, () => C.unit(wk)) : null;
+    const days = sealed.filter((x) => x.unit === wk);
+    const WAIT = C.SOUND_WAIT || { border: '2px dashed #9AA1B5', bg: '#F4F5F9', ink: '#5A6382' };
+    /* a word's speaker: the clip, or while its file is on its way the wait (it plays when it is in; a second tap calls
+       that off), or the stand-in */
+    const play = (key, said) => () => {
+      clearTimeout(this.timer);
+      const snd = window.gnSound;
+      this.waiting = null;
+      if (this.state.playing === key) { if (snd && snd.stop) snd.stop(); this.setState({ playing: '' }); return; }
+      const st = C.soundState(key);
+      if (st === 'coming') {
+        if (snd && snd.stop) snd.stop();
+        if (this.state.wait === key) { this.setState({ wait: '' }); return; }
+        /* inside the tap: the audio output is woken now, so that the clip may start by itself when it is in */
+        if (snd && snd.unlock) snd.unlock();
+        this.waiting = { key, said };
+        this.setState({ playing: '', quiet: '', why: '', wait: key });
+        return;
+      }
+      this.sound(key, said, st);
+    };
+    const listed = {};
+    const wordDays = seg !== 'words' ? [] : days.map((x) => {
+      const day = C.day(x.id);
+      const w = day && day.words ? day.words : null;
+      const list = (w && Array.isArray(w.words) ? w.words : []).filter((it) => {
+        if (!it || !it.id || !it.gn) return false;
+        const k = C.fold(it.gn);
+        if (listed[k]) return false;
+        listed[k] = true;
+        return true;
+      });
+      if (!list.length) return null;
+      const words = list.map((it) => {
+        const key = x.id + '.w.' + it.id;
+        const st = C.soundState(key);
+        const coming = st === 'coming';
+        const pending = coming && s.wait === key;
+        const on = s.playing === key;
+        return {
+          key,
+          coming,
+          gn: C.plain(it.gn),
+          es: C.plain(it.es || ''),
+          hasNote: !!it.note,
+          /* a word's note is Spanish that may quote Guarani: its pieces, the words that can only be Guarani in lang="gn" */
+          noteSegs: it.note ? C.mixed(it.note) : [],
+          /* the speaker's name: «Escuchar» and the word as it stands beside it, in lang="gn" (aria-labelledby: an
+             aria-label would hold the Guarani word inside a Spanish attribute, which cannot say what language it is) */
+          wid: 'gn-nbw-' + key,
+          named: 'gn-nb-escuchar gn-nbw-' + key,
+          on,
+          bg: on ? '#F2B43A' : coming ? WAIT.bg : '#E8ECFB',
+          edge: !on && coming ? WAIT.border : '2px solid #1B2440',
+          ink: !on && coming ? WAIT.ink : '#1B2440',
+          pulse: pending ? 'gn-wait 1.4s ease-in-out infinite' : 'none',
+          say: on ? '#FFF4D6' : 'transparent',
+          /* under the word: «Cargando el audio…» while it waits to play; after a stand-in, why its clip did not play */
+          noted: pending || s.quiet === key,
+          why: pending ? C.SOUND_COMING : C.soundNote(s.why || 'none'),
+          whyInk: pending ? '#5A6382' : '#B02A63',
+          play: play(key, it.gn),
+        };
+      });
+      const scene = w ? C.plain(w.es || '') : '';
+      return {
+        head: 'DÍA ' + x.day + (scene ? ' · ' + scene : ''),
+        words,
+        synth: C.synth(words.map((it) => it.key)),
+        loading: words.some((it) => it.coming),
+      };
+    }).filter(Boolean);
+    const ruleDays = seg !== 'rules' ? [] : days.map((x) => {
+      const day = C.day(x.id);
+      const pts = day && day.grammar && Array.isArray(day.grammar.points) ? day.grammar.points.filter((p) => p && typeof p === 'object' && p.form) : [];
+      if (!pts.length) return null;
+      return {
+        kicker: 'DÍA ' + x.day + ' · ',
+        /* a day's title is Spanish that may quote Guarani: its pieces, as on the week path */
+        titleSegs: C.mixed(x.title || day.title || ''),
+        points: pts.map((p, k) => ({ form: C.plain(p.form), gloss: C.plain(p.gloss || ''), go: toRule({ sid: x.id, tp: k, form: C.plain(p.form) }) })),
+      };
+    }).filter(Boolean);
+    const unitGn = unit && unit.gn ? C.plain(unit.gn) : '';
+    const emptyBook = seg === 'words' ? !wordDays.length : seg === 'rules' ? !ruleDays.length : false;
+    const bkTitle = unit ? unitGn || C.plain(unit.es || '') : '';
+    const bk = {
+      some: weeks.length > 0,
+      none: seg !== 'err' && emptyBook,
+      emptyLine: !weeks.length
+        ? (seg === 'words' ? 'Cuando selles un día, sus palabras aparecen acá: cada una con su significado y su audio.' : 'Cuando selles un día, sus reglas aparecen acá, para volver a mirarlas cuando quieras.')
+        : seg === 'words' ? 'Los días sellados de esta semana no tienen palabras nuevas.' : 'Los días sellados de esta semana no tienen reglas nuevas: son de repaso.',
+      kicker: wk ? 'SEMANA ' + wk : '',
+      title: bkTitle,
+      /* the unit's name keeps to one line between the two arrows (254 px): a long one is set smaller */
+      titleSize: Math.max(11, Math.min(15, Math.floor(252 / Math.max(1, C.ems(bkTitle, true))))) + 'px',
+      titleLang: unitGn ? 'gn' : 'es',
+      atFirst: wkAt <= 0,
+      atLast: wkAt < 0 || wkAt >= weeks.length - 1,
+      prevAria: wkAt > 0 ? 'Semana anterior: semana ' + weeks[wkAt - 1] : 'No hay semana anterior con días sellados',
+      nextAria: wkAt >= 0 && wkAt < weeks.length - 1 ? 'Semana siguiente: semana ' + weeks[wkAt + 1] : 'No hay semana siguiente con días sellados',
+      prevOp: wkAt > 0 ? 1 : 0.35,
+      nextOp: wkAt >= 0 && wkAt < weeks.length - 1 ? 1 : 0.35,
+      prevCur: wkAt > 0 ? 'pointer' : 'default',
+      nextCur: wkAt >= 0 && wkAt < weeks.length - 1 ? 'pointer' : 'default',
+      prev: () => { if (wkAt > 0) { this.hush(); this.toTop(); this.setState({ wk: weeks[wkAt - 1], playing: '', quiet: '', why: '', wait: '' }); } },
+      next: () => { if (wkAt >= 0 && wkAt < weeks.length - 1) { this.hush(); this.toTop(); this.setState({ wk: weeks[wkAt + 1], playing: '', quiet: '', why: '', wait: '' }); } },
+      listRef: this.bookRef,
+    };
     return {
+      headTitle: seg === 'words' ? 'Mis palabras' : seg === 'rules' ? 'Reglas' : 'Cuaderno de errores',
+      segs: SEGS.map(([key, label]) => {
+        const on = seg === key;
+        return {
+          label, on,
+          border: on ? '2px solid #1B2440' : '2px solid #DDE1EC',
+          bg: on ? '#2F4FD0' : '#FFFFFF',
+          color: on ? '#FFFFFF' : '#1B2440',
+          shadow: on ? '0 3px 0 #1B2440' : 'none',
+          pick: () => { if (this.state.seg !== key) { this.hush(); this.toTop(); this.setState({ seg: key, playing: '', quiet: '', why: '', wait: '' }); } },
+        };
+      }),
+      at: { err: seg === 'err', book: seg !== 'err', words: seg === 'words', rules: seg === 'rules' },
+      bk,
+      wordDays,
+      ruleDays,
       levelLabel: 'Nivel ' + level,
       rows,
       due: sit.n > 0,

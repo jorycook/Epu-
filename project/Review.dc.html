@@ -140,6 +140,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ it.hasNotes }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ it.notes }}" as="x" hint-placeholder-count="1"><div style="padding: 4px 10px; border-radius: 10px; background: #FDEBE6; font-size: 12px; font-weight: 800">{{ x.t }}</div></sc-for></div></sc-if>
 <sc-if value="{{ it.hasWhy }}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; font-weight: 500; line-height: 1.45">{{ it.why }}</div></sc-if>
 <div style="font-size: 12px; font-weight: 700; line-height: 1.45; color: #5A6382; overflow-wrap: anywhere">{{ it.lastHead }} <span lang="{{ it.lastLang }}" style="font-family: 'Andika', 'Nunito', sans-serif">{{ it.last }}</span></div>
+<sc-if value="{{ rule.show }}" hint-placeholder-val="{{ false }}"><a href="Teach.dc.html" onClick="{{ rule.go }}" style="align-self: flex-start; max-width: 100%; min-height: 44px; display: flex; align-items: center; gap: 6px; color: #2F4FD0; font-size: 13px; font-weight: 800; line-height: 1.3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 19v2H6"/></svg><span style="min-width: 0; overflow-wrap: anywhere"><sc-if value="{{ rule.one }}" hint-placeholder-val="{{ true }}">Ver la regla: <span lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700">{{ rule.form }}</span></sc-if><sc-if value="{{ rule.day }}" hint-placeholder-val="{{ false }}">Ver las reglas del día</sc-if></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
 <sc-if value="{{ rose }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 2px; align-self: flex-start; display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 18px; background: #E0F3EF">
 <div aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2.5px solid #0B7A6B; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
@@ -207,7 +208,13 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
    clears it), and a summary that leads on to the day. A choice's options come in another order than the lesson's, the
    right answer never where the lesson had it nor where it stood at its last turn on that track (orderOf), so what is
    remembered is the answer and not its place. The session is the sitting as it stood when it opened; each answer is recorded at
-   once with reviewed(src, right). Its cross leaves for the screen it was opened from (app.opener). */
+   once with reviewed(src, right). Its cross leaves for the screen it was opened from (app.opener).
+   Once a question is answered its verdict offers the rule it came from, where the course has such a page (the
+   engine's gnCourse.ruleOf, which reads the page the content names for the question): «Ver la regla: che · nde ·
+   ha'e» opens the teach screen on that page (save({ look })) and that screen leads back here. A question of a study
+   day that names no page is offered «Ver las reglas del día», the day's first page, with no form claimed. The review then goes on where it was: its place is put aside for the visit
+   (window.__gnReviewKeep: the sitting's entries, the question on show, the answers given) and taken up again when the
+   review opens next; the answers themselves were recorded when they were given. */
 const TRACK = ['mañana', 'en 3 días', 'en 1 semana', '¡aprendido!'];
 const SPAN = ['1 día', '3 días', '1 semana'];
 const DAY = 864e5;
@@ -240,52 +247,11 @@ const SAID = { 'Qué escuchaste': 'Qué se dice' };
 const saidLabel = (label) => SAID[String(label == null ? '' : label).trim()] || label;
 /* what a board saves when nothing was answered (Exam: 'Sin respuesta', the level exam: 'Sin responder') */
 const BLANK = ['', 'Sin respuesta', 'Sin responder'];
-/* Spanish or Guarani, for lang (the rule Reading and Listening use, with a few more small words): mediation is relayed in
-   Spanish; a line that opens with ¿ or ¡ or has small words Guarani never uses is Spanish, even when it quotes Guarani */
-const ES_MARK = /[¿¡]|(^|[^\p{L}\p{M}'])(el|la|las|los|lo|le|les|una?|del?|al|en|es|son|soy|sos|se|que|qué|cómo|cuál|quién|quiénes|dónde|cuándo|cuánto|y|con|por|para|su|sus|no|sí|si|me|te|tu|vos|yo|nos|esta|este|ellos|ellas|hola|bien|buen|buenas|gracias|perdón|mañana|tarde|noche|hasta|señor|doña|otro|otra|otras)(?![\p{L}\p{M}'])/iu;
-function langOf(it, s) { return (it && it.area === 'mediation') || ES_MARK.test(window.gnCourse.norm(s)) ? 'es' : 'gn'; }
-/* the prompt's pieces with their language: a Spanish prompt quotes Guarani between « », and a quote is Guarani unless it
-   reads as Spanish by the same rule (a gloss such as «¿dónde?» stays Spanish). The quote marks go with the text around */
-function quoted(segs, base) {
-  const out = [];
-  let q = -1;
-  let n = 0;
-  segs.forEach((g) => {
-    if (!g.text) { out.push(Object.assign({}, g, { q })); return; }
-    let piece = '';
-    Array.from(g.t || '').forEach((ch) => {
-      if (ch === '«' && q < 0) { piece += ch; out.push(Object.assign({}, g, { t: piece, q: -1 })); piece = ''; q = n++; return; }
-      if (ch === '»' && q >= 0) { if (piece) out.push(Object.assign({}, g, { t: piece, q })); piece = ch; q = -1; return; }
-      piece += ch;
-    });
-    if (piece) out.push(Object.assign({}, g, { t: piece, q }));
-  });
-  const words = {};
-  out.forEach((g) => { if (g.q >= 0) words[g.q] = (words[g.q] || '') + (g.text || g.ruby ? g.t : ' '); });
-  return out.map((g) => Object.assign(g, { lang: g.q < 0 ? g.base || base : ES_MARK.test(window.gnCourse.norm(words[g.q] || '')) ? 'es' : 'gn' }));
-}
-/* a question can open with a stage direction in Spanish and go on in Guarani («(Ana le habla a Vicente.)», then
-   «Ana: Ñande ___ ko ka'aru.»): its pieces are cut at the line ends, and each line takes its own language (`base`) by
-   the same rule, so the Guarani lines are not marked Spanish for the sake of the first one */
-function lined(segs, it) {
-  const rows = [[]];
-  segs.forEach((g) => {
-    if (!g.text) { rows[rows.length - 1].push(g); return; }
-    String(g.t || '').split('\n').forEach((part, i) => {
-      if (i) rows.push([]);
-      if (part) rows[rows.length - 1].push(Object.assign({}, g, { t: part }));
-    });
-  });
-  const out = [];
-  rows.forEach((row, n) => {
-    const said = row.map((g) => (g.blank ? ' ' : g.t || '')).join('');
-    /* a line that is all in brackets is a stage direction, and those are written in Spanish */
-    const base = /^\s*\([^()]*\)\s*$/.test(said) ? 'es' : langOf(it, said);
-    row.forEach((g) => out.push(Object.assign({}, g, { base })));
-    if (n < rows.length - 1) out.push({ t: '\n', r: '', ruby: false, text: true, blank: false, line: 'none', base });
-  });
-  return out;
-}
+/* Spanish or Guarani, for lang: the engine's one rule (gnCourse.langOf), which the notebook and the exam-style runner
+   share: mediation is relayed in Spanish, a line's own words say which it is, and an option whose words settle
+   nothing takes the language of the question's options together. The question's pieces, each with its language
+   (a stage direction, a line of Guarani, what a Spanish line quotes between « »), come from gnCourse.tongues */
+function langOf(it, s) { return window.gnCourse.langOf(s, it); }
 /* a tile in the right place: its own slot, or a slot whose tile reads the same (two equal tiles can swap), as in Drill and Exam */
 function inPlace(tiles, t, k) {
   const C = window.gnCourse;
@@ -476,12 +442,17 @@ class Component extends DCLogic {
     /* the day the options' order is drawn for */
     this.day = C.today(now);
     const demo = !(props && props.go);
+    /* back from a rule looked up («Ver la regla»): the review as it was left, the same day (kept once, for that way back) */
+    let kept = null;
+    try { kept = window.__gnReviewKeep || null; window.__gnReviewKeep = null; } catch (x) { kept = null; }
+    if (demo || !kept || kept.day !== this.day || !Array.isArray(kept.items) || !kept.items.length || !Array.isArray(kept.ans) || kept.ans.length !== kept.items.length || !kept.items.every((m) => m && itemOf(C, m.src))) kept = null;
+    if (kept) this.items = kept.items;
     this.state = {
-      i: 0,
-      ans: this.items.map((m, k) => (demo && k === 0 ? solved(itemOf(C, m.src)) : fresh(itemOf(C, m.src)))),
+      i: kept ? Math.max(0, Math.min(kept.items.length - 1, kept.i | 0)) : 0,
+      ans: kept ? kept.ans : this.items.map((m, k) => (demo && k === 0 ? solved(itemOf(C, m.src)) : fresh(itemOf(C, m.src)))),
       summary: false,
       playing: false,
-      played: demo,
+      played: demo || !!(kept && kept.played),
       line: -1,
       /* why the item on show is read from its transcript, once it is: 'none' (no clip is recorded), 'failed' (it could
          not be loaded), 'off' (the voice is turned off). It then stays read, whatever arrives; the next item starts afresh */
@@ -682,7 +653,7 @@ class Component extends DCLogic {
     });
     const qPlain = C.plain(q.q || '');
     /* glosses stay as in the lesson, highlights do not; once answered, the clue is underlined in gold */
-    const segs = kind === 'choice' ? quoted(lined(C.rich(q.q || '', answered ? { hl: false, clue: 'line' } : { hl: false }).map((g) => ({ t: g.t, r: g.r, ruby: !!g.ruby, text: !g.ruby && !g.blank, blank: !!g.blank, line: g.line })), q), langOf(q, qPlain)) : [];
+    const segs = kind === 'choice' ? C.tongues(C.rich(q.q || '', answered ? { hl: false, clue: 'line' } : { hl: false }).map((g) => ({ t: g.t, r: g.r, ruby: !!g.ruby, blank: !!g.blank, line: g.line })), q).map((g) => Object.assign(g, { r: g.r || '', text: !g.ruby && !g.blank })) : [];
 
     /* a build: the tiles go in order into the slots (tap a placed tile to take it back), then Comprobar; the whole order counts */
     const tiles = kind === 'build' && Array.isArray(q.tiles) ? q.tiles : [];
@@ -775,6 +746,28 @@ class Component extends DCLogic {
     });
     const count = (x) => results.filter((r) => r === x).length;
     const stat = (n, label, sub, first) => ({ n, es: label, sub, rule: first ? 'none' : '2px solid #EEF0F6' });
+    /* the rule behind the question on show, once it is answered: the Teach page it came from (none for a words
+       question, a reading, a listening; none where the content names none). Where the content does not say which of
+       its day's forms the question drills, the link says «Ver las reglas del día» and names no form. In the
+       prototype and the app the link keeps the review's place for the way back and opens the teach screen on that
+       page; on the canvas alone it shows the Teach board */
+    const found = answered && C.ruleOf ? C.ruleOf(entry.src) : null;
+    const rule = {
+      show: !!found,
+      one: !!found && !found.day,
+      day: !!found && !!found.day,
+      form: found ? found.form : '',
+      go: (e) => {
+        const go = this.props.go;
+        if (!go || !found) return;
+        e.preventDefault();
+        clearTimeout(this.tm);
+        clearInterval(this.lt);
+        try { window.__gnReviewKeep = { day: this.day, items: this.items, i: this.state.i, ans: this.state.ans, played: this.state.played }; } catch (x) { /* the review starts from what is left */ }
+        if (this.props.save) this.props.save({ look: { sid: found.sid, tp: found.tp, from: 'Review' } });
+        go('Teach');
+      },
+    };
     const playText = ctx ? ctx.text : '';
     /* after the review, the day: the next session of the plan (the week test opens on its own page) */
     const app = this.props.app || this.sampleApp || {};
@@ -794,6 +787,7 @@ class Component extends DCLogic {
     const waiting = total > 0 ? C.due((Array.isArray(app.mistakes) ? app.mistakes : []).filter((m) => m && itemOf(C, m.src)), C.now()).length : 0;
     return {
       onward,
+      rule,
       it: {
         tag: area.es,
         tagBg: area.tagBg,

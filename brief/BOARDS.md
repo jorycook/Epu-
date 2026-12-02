@@ -145,10 +145,10 @@ words that can only be Guarani in `<span lang="gn">`, and all the pieces inside 
 (`display: -webkit-box`) keeps a single child; the label's line count and the callout's height are still reckoned from the
 whole title (`C.ems`), which the pieces spell letter for letter. Tabs: Camino (Main) · Cuaderno (Notebook) · Examen
 (ExamTab) · Progreso (Progress). Designed moment: SAMPLE.
-What the callout adds (it grows upward, over the days done, so the labels of the days to come stay in view; the nodes
-sit on top of it where they meet). Its height is reckoned from its lines before it is drawn (20 px a line of title,
-17.4 px a line of small print: 12 px at 1.45; the sum rounded up to a whole pixel), and it never ends below y 404 of
-the path, 4 px above the week-test node:
+What the callout adds (the nodes sit on top of it where they meet; where it stands, and what becomes of the labels
+it covers, is said under "Every day keeps its name" below). Its height is reckoned from its lines before it is drawn
+(20 px a line of title, 17.4 px a line of small print: 12 px at 1.45; the sum rounded up to a whole pixel), and it
+never ends below y 404 of the path, 4 px above the week-test node:
 - The review that waits (`app.review.n` > 0): a row above the button, accent tint, 44 px, "Antes de empezar · 2 min" over
   "3 para repasar", → Review.
 - The mission of a day sealed today (`app.sealed`, of this level and dated today; `gnCourse.mission` has a phrase
@@ -183,6 +183,71 @@ not a day without study: when any of the seven days is before the record began (
 from before the app kept the days) the name counts only the days on record and says since when, the month as a word
 ("…: 1 día con estudio desde el 16 de noviembre; de antes no hay registro. Hoy ya estudiaste.", `gnCourse.dayEs`),
 and with no day on record yet it counts none ("…: todavía no hay ningún día registrado. Hoy todavía no.").
+
+The week arrows (Main). At the top right of the path, a white pill (`2px solid #DDE1EC`, radius 14) of two 44-px
+buttons, the chevrons left and right (`role="group"`, "Semanas del nivel"; each button's name says where it leads,
+"Semana anterior: semana 1", or that there is none, "No hay semana siguiente", and such a button is `disabled`).
+They are not in the unit card: the app lays its notice over that card, and a notice covers no control. They move the
+week on show (`state.wk`, the board's own: nothing is saved, and the path opens on the week of the session in use
+every time), and the card's kicker (`aria-live="polite"`) says where that week stands for the learner: "Semana 3 de
+8 · más adelante", "Semana 1 de 8 · completa" ("· anterior" for a week behind that is not whole: its test not
+written); the week that holds the day that is next says its number and no more. A week ahead shows its days locked,
+each with its name ("Día 2 · En preparación" where it is not written), and its week test locked too (grey,
+`aria-disabled`: in the learner's own week the test is open from the first day); a week behind shows its stamps,
+each a way back into its day. While the week on show is not the one that holds the day that is next, a third button
+stands between the arrows, "Hoy" (indigo tint, "Volver a tu semana: semana 2"), which leads to that week, and there
+is no callout unless the week on show is the one of the session in use (a week just finished, whose callout leads
+on to the next) or holds the day that is next, so every label is in view. The Camino tab, tapped on the path, leads
+where "Hoy" leads. The first day's label ends 8 px before the pill: narrower there, its title is counted word by
+word (on the safe side) and may have a third line; such a label is held by its foot, where a title of two lines
+ends, and grows upward by the line it needs. The callout starts under the pill (y 52).
+
+A sealed day opened again is looked at, not picked (Main, Progress). A stamp of the path, a mark of the level's map
+and a week test taken open their session with `save({ peek: id })` where a session to do is picked with `save({ cur:
+id })`. `peek` is the host's (the engine's `go` keeps it while the day's screens are up and drops it on any other
+screen; it is not a saved field): the day's page and its lessons show that day, and the session picked, which is
+saved, stays where the learner stands. So nothing moves behind a look back: closed and opened again, the app shows
+the learner's own week on the path, "Hoy" leads to the week of the day that is next, and Progreso and the map give
+that unit as the learner's (they take it from the next session, never from the session opened last). On the way back
+from such a day (its arrow, the system's back) the path opens once on that day's week, as a week moved to with the
+arrows, with "Hoy" in the pill (`app.wk`, the host's too).
+
+Every day keeps its name (Main). The callout lies over the labels' column, so a label it covers is not drawn, and
+its day is named inside the callout instead: under a hairline at its foot (`role="list"`, "También en esta
+semana"), a row for each, the day's number in a 15-px disc (accent ring when sealed, grey when locked, dashed when
+not written; `role="img"`, "Día 3, sellado") and its title at 12 px, 15 px a line, in the label's own ink, in the
+pieces of `C.mixed`, on as many lines as it needs: none is cut. A row makes the callout taller, which may cover one
+more label, so its place is looked for: every top from y 52 to the floor, each with the rows it would need there.
+The place that costs the fewest names wins (a name that cannot be kept costs more the sooner its day comes: today's,
+then the days to come, then the days done, a study day's before the review day's), then the one with the fewest
+rows, then the one nearest to where the callout sat before (beside its node: the node's middle stays within it, and
+the week test's callout ends on the floor). A label counts as covered from 2 px away. The callout's own day (its
+title is the callout's) needs no row; a callout that speaks for no day (the greeting, a week that is whole, the one
+that leads on to the next week) names today's first. The callout's height is reckoned line by line (its title and
+its small print counted word by word, as the labels are), since every line it is thought to have and has not costs
+a day its name.
+When the rows still do not fit, the callout that opens a day or a test makes itself shorter, a step at a time, and
+takes a step only if it leaves fewer days unnamed:
+1. its line of small print, where another line says the same again: the week test's size ("20 preguntas · 20
+   minutos", which the test's own page gives) and the name of the unit an onward callout leads to (the kicker has
+   its number);
+2. with a review waiting, the review's row and the button stand side by side, one row of two 44-px controls: the
+   review's door on the accent tint, "Antes" over "Repasar 3" (its name is the row's: "Antes de empezar: 3 para
+   repasar, unos 2 minutos. Abrir el repaso"), and the button, "Empezar". The callout is 54 px shorter and both
+   doors stay;
+3. the plan's line ("Tu plan pide 2 sesiones por día."), which nothing else says.
+With these no state leaves a day unnamed: each session of a week next in turn, and the week whole with its callout
+leading on, with and without a review waiting, on a plan of one session a day and of two. That is a property of the
+layout and of the titles together, so it is checked wherever a title can change it: `tools/smoke-boards.mjs`
+reckons every unit of the six levels as if all were written (it prints how many states that is, and in how many of
+them step 2 is taken) and fails when a title would cost a day its name; `check/flows-test.js` measures the same in
+the browser on every whole week, and once more with a week of long titles served in the level data's place, where
+the review's door stands beside the button. What this does not reach: the two tall callouts,
+the greeting with its buttons ("¡Volviste!") and the card where the written path ends (its tiles, and the mini
+exam's), have no room for every row and name the days they can, in the order above (in A1's first four weeks:
+after a week or more away with a review waiting, three or four of the six days stay unnamed; after fewer days, one
+or two; where the path ends with a mini exam open, four). Naming them all needs those two cards made shorter, which
+is their own design and was not touched.
 
 **Today**: Yaoki's layout. Header "Semana 1 · Día 4" (derive from `app.session`, not the id). Kicker "HOY · TRES LECCIONES",
 h1 the day title (in the pieces of `C.mixed`, its Guarani words in `<span lang="gn">`, as on the week path), sub: a line that follows the day (below). Cards:
@@ -253,7 +318,8 @@ A1 current (3 days stamped), A2 to C2 en preparación except the syllabus counts
 
 **Progress** ("¿Cómo voy?", replaces Readiness, computed, never hard-coded): header "¿Cómo voy?" with "Progreso · A1"
 beside it; hero card: the level's rosette 96 px with its rings (88 px while the row "Rearmar mi plan" shows, below),
-the kicker "Ñandutí del nivel A1", "Unidad 1 de 8" over "3 de 56 sesiones", a pace line (with a target: "Vas al día" /
+the kicker "Ñandutí del nivel A1", "Unidad 1 de 8" (the unit that holds the session that is next: where the learner
+stands in the plan, not the unit of the session opened last) over "3 de 56 sesiones", a pace line (with a target: "Vas al día" /
 "2 días atrás"; without: "A tu ritmo"; beside it "faltan 40 días", "falta 1 día", "hoy es la fecha" or "fecha
 pasada", as the week path's chip says it), the days with study on one line ("12 días con estudio · volviste 2
 veces", from `app.days`; the returns only while they fit beside the count: the line has 216 px, 224 with the row)
@@ -277,6 +343,26 @@ tab); the «lo usé» log (G6 §6, G3 "Lo usé"): "Hoy usé el guaraní", toggle
 calle · WhatsApp), self-reported, never checked, with the count at the right of the heading (below); footnote "Es una
 guía, calculada con tus pruebas de la semana." Designed moment: show the empty state? No: show a sample with week-test
 areas from a1u01t (vocab 5/6, grammar 6/8, reading 3/3, listening 1/3 under the line) so the bars and the red chip are designed.
+**The level's map** (Progress). The hero card's ñandutí is a button (`aria-haspopup="dialog"`; its name is the
+rosette's and ends ". Abrir el mapa del nivel") with a small white tag at its foot, "Mapa" and a chevron. It opens a
+sheet, "El mapa del nivel A1" over "8 unidades, una por semana · 56 sesiones" (both counted from the course): the
+level's units in a list that scrolls inside the sheet and opens with the learner's unit in view (its card has the
+ink edge: the unit of the session that is next). A unit is a card of 96 px: "SEMANA 2" and the unit's title (the
+Guarani one when it has one, `lang="gn"`; on one line, set smaller when it is long: 14 px down to 11), a line that
+says where it stands ("1 de 6 días sellado · Prueba sin hacer", "2 de 6 días sellados · Prueba sin hacer", "6 de 6
+días sellados · Prueba: 15 de 20", "… · Prueba en preparación", or "En preparación" for a unit with nothing
+written), and its seven sessions as marks, each 44 px tall: a sealed day (accent ring on the tint: a link, "Semana
+1, día 3: <its title>, sellado. Abrilo de nuevo", to that day's Today, whose kicker then reads "DÍA SELLADO"), a
+week test taken (the tick: a link to its result), the session that is next (dashed indigo: a link to it), and the
+rest, locked (grey) or not written (dashed), which open nothing (`role="img"`, "…, bloqueado", "…, en
+preparación"). A sealed day and a test taken are looked at, not picked (`save({ peek })`: see Main), so the map
+moves nothing. A mark and a unit take their names from a part of themselves that is not drawn (`aria-labelledby`, a
+`<span style="display: none">`): a day's title is Spanish that may quote Guarani, a unit may have a Guarani name,
+and an `aria-label` could not say so; there the title stands in the pieces of `C.mixed`, its Guarani in
+`<span lang="gn">`. Under the list, "Tocá un día sellado para abrirlo de nuevo." and "Oĩma · Listo"; the scrim and
+the system's back close the sheet too. Everything in it is counted from the plan and the course, whatever number of
+weeks is written.
+
 **Voz sintética, the one place that explains the voice.** While the sound index names a voice model
 (`gnCourse.synthVoice()`: the prototype and the app; a board on its own loads no index and draws none of this), the
 header carries a quiet button at its right end, the speaker and «Voz sintética» (44 px, `2px solid #DDE1EC`; the
@@ -374,6 +460,15 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   the watch note and bad ✗ / good ✓ lines. Progress segments sized from the data (2 points + compare = 3). Designed moment:
   a1u01d4 point 1. Next "Siguiente: <next form>" / "Comparar"; the next form is named only when it fits the button
   whole (at 17 px, or 15 for a longer one: `gnCourse.ems`), else the button says "Siguiente" alone.
+  A rule looked up (`app.look`, in the prototype and the app: «Ver la regla» under a mistake in the notebook or
+  in its review, or a form of the notebook's «Reglas»): the same page, of the day and the form the pointer names,
+  outside any lesson. Which page a question leads to is the content's word, not a guess (`gnCourse.ruleOf` reads
+  the question's `point`: BRIEF-core §6); a question of a study day that names none opens the day's first page
+  under a link that claims no form, «Ver las reglas del día», and the page's own button offers the other one. The header reads "LA REGLA" where it reads "APRENDER", the chip names the week and the day
+  ("Semana 1 · Día 5"), and nothing is saved: no step, not the session in use nor its page, not the day as a day
+  with study. Its ways on are a text button to the day's other form where the day has two ("La otra forma del día:
+  <form>") and "Tapykue · Volver al repaso" or "Tapykue · Volver al cuaderno"; the cross says and does the same, and
+  so does the system's back. There is no "Siguiente" and no "Comparar".
 - Compare: canvas title says "ñande and ore": its designed moment is a1u01d2 (pronouns: ñande includes the listener, ore
   excludes them) with the check unanswered. Kicker "COMPARAR" (red as in Yaoki); forms with dot/down/up tags; "Pregunta
   rápida" check (re-pickable, records nothing); "A la práctica" → Drill, `save({ prog: { g: 1 } })`. No word is broken
@@ -441,6 +536,11 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   exam ends, and both ways out of the result page (the cross and "Siguiente") lead back to the Examen tab.
   A question that comes with a text to read (the week test's reading items) is set tighter (text 14 px, question 17 px,
   answers 48 px), so the text, the question and its four answers open in view together.
+  Spanish and Guarani are each marked as what they are, by the engine's one rule (`gnCourse.langOf`,
+  `gnCourse.tongues`: BRIEF-core §6): the question's box carries the question's language and each of its pieces its
+  own (a Guarani word quoted in a Spanish question is `lang="gn"` inside it), each option's label its own (the four
+  Spanish meanings of "¿Qué significa…?" are `lang="es"`), a build item's lines before and after the slots theirs,
+  and on the result page each row's "Tu respuesta", its sentence piece by piece and "La correcta".
 
 ## Row 4 · y 3852 · "Words: sound and letter, the scene, spelling with the Guarani keyboard"
 
@@ -452,7 +552,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
 | 1410 | `Spell.dc.html` | 19 · Spelling pad (part of 18) | `$Y/Write.dc.html` ($N/Y3 §8.3), frame 358×470, radius 24 |
 
 - Words steps: Sonido (A1-A2 days with `words.sound`) → Aprender → Escribir → Examen; step chips at the top right
-  ("SONIDO", "APRENDER", …); progress `ks` (learnt), `kw` (written), `k` (done).
+  ("SONIDO", "APRENDER", …); progress `ks` (learnt), `kw` (written), `k` (done), and four places kept inside a
+  step: `kq`, `kc` and `km` (the round that asks the words back: prompts answered, how many of them right, and
+  which were missed) and `kn` (the review day's writing: words written again).
 - Sonido: the focus title (e.g. "El puso (')"), the letters big (Andika 700 40px tiles), the note, and the pairs as
   listen-and-choose cards: two words side by side with their Spanish, a big play button that plays one of them (stand-in), the
   learner taps which one they heard (✓/✗, no notebook); "Seguir" → Aprender. The two words of a pair are set at one
@@ -473,10 +575,40 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   `#C7361E` (from `gnSpell` helpers if present, else omit), the Spanish 13/500, play button, "Partes" tiles (2 columns: piece
   in Andika 22/700, meaning 12/500). The Spanish has a line of its own under the word and the speaker; the tag «voz
   sintética» stands at that line's right end, under the speaker, when the word's clip is a voice model's. Found badge ✓. "Después vas a escribir 3 palabras con letras nuevas: ', ẽ."
+  The line under the title is the scene's intro (one line of the content: where we are, then "Tocá cada palabra":
+  it promises no picture, the board is words) and a count that is true, "Viste 3 de 7."
+- ¿Te acordás? (the round that asks the words back, between the scene and the writing; the scene's button reads
+  "Upeigua · Siguiente: ¿te acordás?"). The board stays; the word card gives way to
+  a prompt card: the kicker "¿CÓMO SE DICE?", a chip "3 / 7" (`role="img"`, "Palabra 3 de 7"), and a meaning in « »,
+  the scene's words one by one in an order dealt by the day (`gnSpell.shuffle`). The learner taps the word on the
+  board. Right: its chip turns teal with a tick, the live line says "¡Iporã! ¡Correcto! · <word>", and the next prompt
+  comes by itself after 0.9 s. Wrong: the chip tapped shakes once (`gn-shake`) and takes a cross ("No era esta"), the
+  right one takes the gold edge, the line says "Casi. Se dice <word>.", and the round waits for "Upeigua · Siguiente"
+  (the button reads "Tocá una palabra del tablero", shut, while a prompt waits). Nothing goes to the notebook: it is
+  practice, not an exam. A chip is right when it is the word asked for, or another word of the scene that means it
+  too: one with the very same meaning, or with the meaning asked among its own (che memby, "mi hijo, mi hija", for
+  "mi hijo"; a meaning that is a sentence, "Bien, ¿y vos?", is one meaning); the line then names the word tapped.
+  The line under the title counts as it goes ("¿Te acordás? Ahora al revés: leé el significado y tocá la palabra en
+  guaraní. Vas 2 de 3.") and at the end says "Recordaste 6 de 7. La que faltó tiene el borde punteado: mirala de
+  nuevo." ("Recordaste 5 de 7. Las que faltaron tienen el borde punteado: miralas de nuevo."; "¡Recordaste las 7!"),
+  over the scene again, where the words missed keep a dashed gold edge and the button reads "Upeigua · Siguiente:
+  escribir". The round's place is saved at every answer (`save({ prog: { kq, kc, km } })`: the prompts answered, how
+  many right, and which were missed, a bit for each prompt in the day's order): a lesson left in it opens on the
+  prompt it was left at, and one whose round is over opens on its scene with the count, the words missed before the
+  lesson was left still marked (a save from before the marks were kept gives the count and speaks of no mark).
+  For a screen reader the prompt card comes before the board in the markup (it is drawn under it: `order`), so
+  the question is met before the words to choose from, and a line of its own (`role="status"`, the 1-px recipe)
+  says each new prompt as it comes, "Palabra 3 de 7: «mi hija»" (a right answer goes on by itself after 0.9 s, and
+  nothing else would say it), and the count when the round is over. A day whose scene was done before the round existed (`ks`, `kw` or `k` in its
+  progress) is never asked it, and a scene of fewer than two words has none. The moment boards (`view`) show none;
+  the Words board on the canvas alone still opens on its designed moment, the scene, and its button leads into the
+  round as in the app.
 - Escribir: imports `Spell` with a task per `words.spell` word; Next stays shut until written ("Escribí la palabra primero").
   A word typed before is not asked again, except on the review day (día 6): its list is the week's hard words, and it
   asks for them once more ("Después vas a escribir de nuevo 4 palabras de la semana."); once its writing step is done
-  it asks for none.
+  it asks for none. The review day keeps its own place, since `typed` cannot (its words are in it already): how many
+  it has written again (`save({ prog: { kn } })` with each word), so a review left part way goes on with the words
+  that are left.
 - Examen: the words check (`words.check`), one exam-format question; then `save({ prog: { k: 1 } })` → Today. Its options
   take as many columns (all in a row, two, or one) as let every label, number and word, stay on one line.
 - Spell (the pad; $N/Y3 §8.3 for every detail): props `task` (`{ kind: 'word', w, es }`), `tkey`, `finished({ misses, helped })`,
@@ -554,7 +686,37 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   sitting is done the card says "listo por hoy · Quedan 29 para los próximos días." with a quiet "Repasar 16 más". A row
   that is due keeps "Elegiste: …" and holds the right answer back ("→ la respuesta, al repasar") until it is reviewed.
   Each piece of a row's quote carries its own `lang`, worked out on the whole question before it is cut: a line's own
-  language, Guarani inside « » on a Spanish line, and the words that can only be Guarani (`gnCourse.mixed`).
+  language, Guarani inside « » on a Spanish line, and the words that can only be Guarani (`gnCourse.mixed`). The
+  rule is the engine's (`gnCourse.langOf`, `gnCourse.tongues`: BRIEF-core §6), the same in the review and in the
+  exam-style runner.
+  Three segments under the title (`role="group"`, "Qué ver en el cuaderno"; three buttons of 44 px with
+  `aria-pressed`): **Errores** (all of the above; the notebook opens on it), **Mis palabras** and **Reglas**. The
+  screen's `<h1>` follows the segment ("Cuaderno de errores", "Mis palabras", "Reglas"). The two new ones are a
+  place to look things up: they show what the learner's sealed days taught, a week at a time, read from the course
+  data that is loaded already and nothing else. A bar under the segments names the week ("SEMANA 2" over the unit's
+  title, `aria-live="polite"`; the title on one line, set smaller when long) between two 44-px arrows that step
+  through the weeks that have a sealed day ("Semana anterior: semana 1", or "No hay semana anterior con días
+  sellados", `disabled`); it opens on the last such week. Under it, a card for each sealed day:
+  in Mis palabras, "DÍA 1 · <the scene's title>" and the scene's words (each word once in the week: the review day
+  repeats none): a 44-px speaker, the word (Andika 700 17 px, `lang="gn"`), its meaning, and its note where the
+  course has one (in the pieces of `C.mixed`). The speaker is named by what stands on the screen, "Escuchar" and
+  the word beside it (`aria-labelledby`: a part kept out of the drawing that says "Escuchar", and the word's own
+  element, which carries `lang="gn"`; an `aria-label` would hold the Guarani word inside a Spanish attribute). The
+  list of a week is read from its top: another week, or the other segment, does not open where the list before it
+  was left. The speaker follows the one pattern of the clips
+  (BRIEF-core §6): the day's head carries the tag «voz sintética» while any of its words has a synthetic clip, or
+  «cargando el audio…» while the week's sound file is on its way (the speakers then wear the waiting look; a tapped
+  one says «Cargando el audio…» under its word and plays by itself when the file is in); a word without a clip
+  lights up for the time its reading takes and says why under itself («Este audio todavía no está grabado.», «No se
+  pudo cargar el audio.», «Apagaste la voz sintética: la activás de nuevo en Progreso.»), the note of that tap, which
+  goes with the next one. In Reglas, "DÍA 3 · <the day's title>" and a link for each form of the day (the form in
+  Andika 700 16 px, `lang="gn"`, over its gloss): it opens the teach screen on that page as a rule looked up
+  (`save({ look: { sid, tp, from: 'Notebook' } })`: see Teach), which leads back to this segment and this week. With
+  no sealed day yet the segment says what will be there ("Cuando selles un día, sus palabras aparecen acá: cada una
+  con su significado y su audio."). In Errores, a row whose question came from a rule page (`gnCourse.ruleOf`: the
+  page the content names for the question) ends with a link, "Ver la regla" (44 px tall; for a screen reader its
+  text goes on, kept in a 1-px box, with ": " and the form in `lang="gn"`), to that page; a question of a study day
+  that names no page gets "Ver las reglas del día", the day's first page, with no form claimed.
 - Review: the header's "REPASO" is the screen's `<h1>`. One due item at a time (choice / build asked in order / spell typed with a small pad), verdict, the track note
   ("Ahora en 3 días. Si acertás: en 1 semana."), summary; under an answer's explanation, Drill's "¿Algo raro?
   Avisar" (its text names the question by its id in the lesson and the option by the number the lesson gives it,
@@ -577,6 +739,13 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   end of its title when the clip is a voice model's, and while the clip plays its note names who is speaking, by the
   clip's cues («Sonando… Línea 2 de 5 · Hombre»: two items can only be answered by knowing it): the name stands beside
   the note, outside its live region.
+  The verdict of a question that came from a rule page ends with a link, "Ver la regla: <form>" (44 px tall, the
+  form `lang="gn"`; "Ver las reglas del día" where the content does not say which of its day's forms the question
+  drills): the teach screen on that page (`save({ look: { sid, tp, from: 'Review' } })`), from which
+  "Volver al repaso", the cross and the system's back lead to the review as it was left: the same question,
+  answered, its verdict on show, and the review's own door (`app.opener`) still the one it was opened by. A words
+  question has no such page and offers none. The question, each option and the verdict's lines carry their own
+  `lang` by the engine's rule (`gnCourse.langOf`, `gnCourse.tongues`).
 
 ## Row 6 · y 6420 · "Level exam: five parts, from the briefing to the constancia"
 

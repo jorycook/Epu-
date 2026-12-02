@@ -37,7 +37,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 
 <div style="flex-shrink: 0; border-radius: 20px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; display: flex; flex-direction: column; padding: {{ hero.pad }}; gap: {{ hero.gap }}">
 <div style="display: flex; align-items: center; gap: 14px">
-<svg viewBox="-24 -24 48 48" width="{{ hero.size }}" height="{{ hero.size }}" role="img" aria-label="{{ ro.label }}" style="flex-shrink: 0"><circle r="19.5" fill="none" stroke="#C9D0E3" stroke-width="1" stroke-dasharray="1.6 2.2" opacity="{{ ro.frameOpacity }}"/><path d="{{ ro.rimD }}" fill="#FCE4EE" stroke="#C2336F" stroke-width="1.4" stroke-linejoin="round" opacity="{{ ro.rimOpacity }}"/><path d="{{ ro.off }}" fill="#FFFFFF" stroke="#DDE1EC" stroke-width="0.9"/><path d="{{ ro.on }}" fill="#F8D3E2" stroke="#C2336F" stroke-width="1.1"/><path d="{{ ro.spokes }}" stroke="#C2336F" stroke-width="0.8" stroke-linecap="round"/><circle r="4" fill="{{ ro.hubFill }}" stroke="#C2336F" stroke-width="1.2"/></svg>
+<button aria-haspopup="dialog" aria-label="{{ mp.aria }}" onClick="{{ mp.open }}" style="position: relative; flex-shrink: 0; padding: 0; border: 0; background: none; display: flex; width: {{ hero.px }}; height: {{ hero.px }}"><svg viewBox="-24 -24 48 48" width="{{ hero.size }}" height="{{ hero.size }}" aria-hidden="true" style="flex-shrink: 0"><circle r="19.5" fill="none" stroke="#C9D0E3" stroke-width="1" stroke-dasharray="1.6 2.2" opacity="{{ ro.frameOpacity }}"/><path d="{{ ro.rimD }}" fill="#FCE4EE" stroke="#C2336F" stroke-width="1.4" stroke-linejoin="round" opacity="{{ ro.rimOpacity }}"/><path d="{{ ro.off }}" fill="#FFFFFF" stroke="#DDE1EC" stroke-width="0.9"/><path d="{{ ro.on }}" fill="#F8D3E2" stroke="#C2336F" stroke-width="1.1"/><path d="{{ ro.spokes }}" stroke="#C2336F" stroke-width="0.8" stroke-linecap="round"/><circle r="4" fill="{{ ro.hubFill }}" stroke="#C2336F" stroke-width="1.2"/></svg><span aria-hidden="true" style="position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); padding: 0 8px 0 9px; border-radius: 9px; background: #FFFFFF; border: 2px solid #1B2440; color: #1B2440; font-size: 11px; font-weight: 800; line-height: 15px; white-space: nowrap; display: flex; align-items: center; gap: 2px">Mapa<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
 <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
 <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; font-weight: 700; color: #5A6382">{{ kicker }}</div></sc-if>
 <div style="font-size: 20px; font-weight: 800; line-height: 1.2">{{ big }}</div>
@@ -244,6 +244,34 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ mp.sheet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 5; display: flex; flex-direction: column; background: rgba(27, 36, 64, 0.5); animation: gn-fade 160ms ease-out">
+<button aria-label="Cerrar" onClick="{{ mp.close }}" style="flex-grow: 1; min-height: 60px; border: 0; padding: 0; background: transparent"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="gn-mapa" style="min-height: 0; padding: 18px 20px 34px; border-radius: 26px 26px 0 0; border-top: 2px solid #1B2440; background: #F4F5F9; display: flex; flex-direction: column; gap: 8px; animation: gn-up 240ms ease-out">
+<div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 2px">
+<h2 id="gn-mapa" style="margin: 0; font-size: 18px; font-weight: 800">{{ mp.title }}</h2>
+<div style="font-size: 12px; font-weight: 500; line-height: 1.4; color: #5A6382">{{ mp.sub }}</div>
+</div>
+<div ref="{{ mp.listRef }}" style="min-height: 0; overflow-y: auto; margin: 0 -20px; padding: 2px 20px 4px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ mp.units }}" as="mu" hint-placeholder-count="4">
+<div role="group" aria-labelledby="{{ mu.lid }}" style="flex-shrink: 0; box-sizing: border-box; height: 96px; padding: 7px 0 6px; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 1px; border: {{ mu.border }}">
+<span id="{{ mu.lid }}" style="display: none">{{ mu.pre }}<sc-if value="{{ mu.hasGn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ mu.gn }}</span>, </sc-if>{{ mu.post }}</span>
+<div style="padding: 0 12px; display: flex; align-items: baseline; gap: 8px"><div style="flex-shrink: 0; font-size: 11px; font-weight: 800; color: #5A6382">{{ mu.kicker }}</div><div lang="{{ mu.titleLang }}" style="flex-grow: 1; min-width: 0; font-weight: 800; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: {{ mu.titleSize }}">{{ mu.title }}</div></div>
+<div style="padding: 0 12px; font-size: 11px; font-weight: 700; line-height: 15px; color: #5A6382; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ mu.line }}</div>
+<div style="padding: 0 3px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+<sc-for list="{{ mu.days }}" as="md" hint-placeholder-count="7">
+<sc-if value="{{ md.link }}" hint-placeholder-val="{{ false }}"><a href="{{ md.href }}" onClick="{{ md.go }}" aria-labelledby="{{ md.lid }}" style="height: 44px; display: flex; align-items: center; justify-content: center"><span id="{{ md.lid }}" style="display: none">{{ md.pre }}<sc-for list="{{ md.segs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for>{{ md.post }}</span><span style="width: 34px; height: 34px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; border-radius: {{ md.radius }}; border: {{ md.ring }}; background: {{ md.bg }}; color: {{ md.ink }}"><sc-if value="{{ md.num }}" hint-placeholder-val="{{ true }}">{{ md.label }}</sc-if><sc-if value="{{ md.tick }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{ md.clock }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ md.ink }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></sc-if></span></a></sc-if>
+<sc-if value="{{ md.plain }}" hint-placeholder-val="{{ true }}"><div role="img" aria-labelledby="{{ md.lid }}" style="height: 44px; display: flex; align-items: center; justify-content: center"><span id="{{ md.lid }}" style="display: none">{{ md.pre }}<sc-for list="{{ md.segs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for>{{ md.post }}</span><span style="width: 34px; height: 34px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; border-radius: {{ md.radius }}; border: {{ md.ring }}; background: {{ md.bg }}; color: {{ md.ink }}"><sc-if value="{{ md.num }}" hint-placeholder-val="{{ true }}">{{ md.label }}</sc-if><sc-if value="{{ md.clock }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ md.ink }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></sc-if></span></div></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="flex-shrink: 0; font-size: 12px; font-weight: 500; line-height: 1.4; color: #5A6382">{{ mp.hint }}</div>
+<button onClick="{{ mp.close }}" style="flex-shrink: 0; margin-top: 2px; height: 54px; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px"><span lang="gn">Oĩma</span> · Listo</button>
+</div>
+</div>
+</sc-if>
 
 </div>
 </x-dc>
@@ -276,11 +304,13 @@ super(props);
    paste: what was pasted, bad: the pasted code did not read; voz: the sheet that explains the synthetic voice is open
    (true), or its second page, the text of the licences ('lic'); lic: that text once it has been read from the app's
    licenses.txt, licBad: it could not be read; voiceOff: that voice's switch where nothing is saved (the board on its own) */
-this.state = { used: null, move: '', code: '', paste: '', bad: false, voz: false, lic: '', licBad: false, voiceOff: null };
+this.state = { used: null, move: '', code: '', paste: '', bad: false, voz: false, lic: '', licBad: false, voiceOff: null, map: false };
 /* log: the «lo usé» log where nothing is saved (the board on its own); about: the sheet «Acerca de» is open (true),
    or its page of the licences ('lic'), or the one that asks before the progress is erased ('erase'); kept: what
    «Copiar mi progreso» did on that page ('ok', 'manual'), with the code in aboutCode; eraseBad: the app would not erase */
 Object.assign(this.state, { log: null, about: false, kept: '', aboutCode: '', eraseBad: false });
+/* the map's list opens on the learner's unit (this.mapAt: its place in the list; each unit is 96 px and 6 px apart) */
+this.mapRef = (el) => { if (el) el.scrollTop = Math.max(0, (this.mapAt || 0) - 1) * 102; };
 }
 renderVals() {
 const C = window.gnCourse;
@@ -311,7 +341,10 @@ const ro = Object.assign(C.rosette(unitCount || 8, unitsDone, { hub, rim: passed
 frameOpacity: passed ? 0 : 1, rimOpacity: passed ? 1 : 0, hubFill: hub ? '#C2336F' : '#FFFFFF',
 label: 'Ñandutí del nivel ' + lv + (unitCount ? ': ' + unitsDone + ' de ' + unitCount + ' unidades' : '') + (passed ? ', nivel aprobado' : ''),
 });
-const unitN = app.unit ? app.unit.n : 1;
+/* the learner's unit: the one that holds the session that is next, where the learner stands in the plan (not the unit
+   of the session opened last: a sealed day of an earlier week looked at again is no move back); with nothing left
+   to do, the unit of the session in use (the last one written) */
+const unitN = st.next ? st.next.unit : app.unit ? app.unit.n : 1;
 /* the pace: with a target date, behind or on time (the next session against its date); without one, your own pace */
 const target = st.target || (app.plan && app.plan.target) || null;
 const behind = st.behind || 0;
@@ -347,8 +380,11 @@ const weakest = areas.filter((a) => a.weak).sort((a, b) => a.share - b.share || 
 const next = st.next || null;
 /* a mini exam that is open (the week test it waits for is done) and not taken yet */
 const mini = !next && C.minis ? C.minis(lv).filter((x) => x.ready && state.tests[C.withLevel(lv, () => C.sid(x.after, 't'))] && !state.tests[x.id])[0] || null : null;
+/* a session that is sealed (the map's stamped days, a week test taken) is looked at again, not picked (peek: the
+   host's; the session picked, which is saved, does not move), as on the week path */
 const open = (s) => (e) => {
-if (this.props.save) this.props.save({ cur: s.id, tp: 0, set: s.kind === 'test' ? 'test' : 'day' });
+const set = s.kind === 'test' ? 'test' : 'day';
+if (this.props.save) this.props.save(C.complete(state, s) ? { peek: s.id, tp: 0, set } : { cur: s.id, tp: 0, set });
 nav(s.kind === 'test' ? 'WeekTest' : 'Today')(e);
 };
 let step;
@@ -571,6 +607,85 @@ back: () => this.setState({ about: true, eraseBad: false }),
 close: () => this.setState({ about: this.state.about === true ? false : true, eraseBad: false }),
 done: () => this.setState({ about: false }),
 };
+/* The level's map: the ñandutí of the hero card is its door. A sheet lists the level's units (weeks), each with its
+   title, how many of its six days are sealed, its week test's score, and its seven sessions as marks: a sealed day
+   is a link that opens that day again (its Today says «DÍA SELLADO»), a week test taken a link to its result, the
+   session that is next a link to it, as on the week path; the rest are locked, or still being written. The list
+   scrolls inside the sheet and opens on the learner's unit. Everything is counted from the plan and the course */
+const planned = st.plan && st.plan.length ? st.plan : C.withLevel(lv, () => C.sessions());
+const nextId = next ? next.id : null;
+const mapUnits = (pg.units || []).map((u, k) => {
+const list = planned.filter((x) => x.unit === u.n);
+const days = list.filter((x) => x.kind !== 'test');
+const test = list.filter((x) => x.kind === 'test')[0] || null;
+const sealed = days.filter((x) => C.complete(state, x)).length;
+const written = days.filter((x) => x.ready).length;
+const result = test ? state.tests[test.id] : null;
+const gn = C.plain(u.gn || '');
+const marks = list.map((x) => {
+const isTest = x.kind === 'test';
+const done = C.complete(state, x);
+const now = !done && x.ready && x.id === nextId;
+const link = done || now;
+const title = !isTest && x.title ? C.plain(x.title) : '';
+return {
+link, plain: !link,
+href: isTest ? 'WeekTest.dc.html' : 'Today.dc.html',
+go: link ? (e) => { this.setState({ map: false }); open(x)(e); } : (e) => { if (e && e.preventDefault) e.preventDefault(); },
+/* the mark's name, in three parts kept in a part of the mark that is not drawn (aria-labelledby): what it is, the
+   day's title in the pieces of C.mixed (a title quotes Guarani, and an aria-label could not say so), and how it
+   stands: «Semana 1, día 3: <title>, sellado. Abrilo de nuevo» */
+lid: 'gn-map-' + x.id,
+pre: (isTest ? 'Prueba de la semana ' + u.n : 'Semana ' + u.n + ', día ' + x.day) + (title ? ': ' : ''),
+segs: title ? C.mixed(title) : [],
+post: done ? (isTest ? ', hecha. Ver el resultado' : ', sellado. Abrilo de nuevo') : now ? ', es lo que sigue. Abrir' : x.ready ? (isTest ? ', todavía no' : ', bloqueado') : ', en preparación',
+label: String(x.day),
+num: !isTest,
+tick: isTest && done,
+clock: isTest && !done,
+radius: isTest ? '11px' : '50%',
+ring: done ? '2.5px solid #C2336F' : now ? '2.5px dashed #2F4FD0' : x.ready ? '2px solid #DDE1EC' : '2px dashed #DDE1EC',
+bg: done ? (isTest ? '#FFFFFF' : '#FCE4EE') : now ? '#E8ECFB' : isTest && x.ready ? '#FFF4D6' : '#FFFFFF',
+ink: done ? '#B02A63' : now ? '#2F4FD0' : '#5A6382',
+};
+});
+const here = u.n === unitN;
+if (here) this.mapAt = k;
+const line = !written && !(test && test.ready)
+? 'En preparación'
+: sealed + ' de ' + days.length + (days.length === 1 ? ' día ' : ' días ') + (sealed === 1 ? 'sellado' : 'sellados') + ' · ' + (result ? 'Prueba: ' + result.score + ' de ' + result.of : test && test.ready ? 'Prueba sin hacer' : 'Prueba en preparación');
+/* the title keeps to one line: a long one is set smaller (the row has 322 px, less the kicker and the gap; the
+   longest unit title of the six levels then takes 12 px), and only one longer still would end in «…» */
+const title = gn || C.plain(u.es || '');
+const room = 322 - Math.ceil(C.ems('SEMANA ' + u.n, true) * 11) - 8 - 2;
+return {
+kicker: 'SEMANA ' + u.n,
+title,
+titleSize: Math.max(11, Math.min(14, Math.floor(room / Math.max(1, C.ems(title, true))))) + 'px',
+titleLang: gn ? 'gn' : 'es',
+line,
+/* the unit's name for a screen reader, in a part of the card that is not drawn (aria-labelledby): its Guarani title,
+   where it has one, in lang="gn" */
+lid: 'gn-map-u' + u.n,
+pre: 'Semana ' + u.n + ': ',
+hasGn: !!gn,
+gn,
+post: C.plain(u.es || '') + '. ' + line,
+border: here ? '2px solid #1B2440' : '2px solid #DDE1EC',
+days: marks,
+};
+});
+const mp = {
+aria: ro.label + '. Abrir el mapa del nivel',
+sheet: !!this.state.map && !ms && !this.state.voz,
+open: () => this.setState({ map: true }),
+close: () => this.setState({ map: false }),
+listRef: this.mapRef,
+title: 'El mapa del nivel ' + lv,
+sub: unitCount ? unitCount + (unitCount === 1 ? ' unidad' : ' unidades') + ', una por semana · ' + sessions + (sessions === 1 ? ' sesión' : ' sesiones') : 'En preparación',
+units: mapUnits,
+hint: 'Tocá un día sellado para abrirlo de nuevo.',
+};
 /* the days with study (gnCourse.days): how many, and how many times the learner came back after days away */
 const dy = app.days || { count: 0, returns: 0 };
 const rv = app.review || { n: 0 };
@@ -613,7 +728,8 @@ return {
 days: { show: dy.count > 0, line: C.ems(counted + came, true) * 12 <= daysRoom ? counted + came : counted, aria: daysAria },
 replan: { show: offer },
 roomy: !offer,
-hero: { pad: offer ? '8px 14px' : '10px 14px', gap: offer ? '6px' : '8px', size: offer ? 88 : 96 },
+hero: { pad: offer ? '8px 14px' : '10px 14px', gap: offer ? '6px' : '8px', size: offer ? 88 : 96, px: (offer ? 88 : 96) + 'px' },
+mp,
 toPlan,
 /* the Cuaderno tab says what today's review asks */
 nb: { has: rv.n > 0, n: rv.n > 9 ? '9+' : String(rv.n), aria: rv.n > 0 ? 'Cuaderno, ' + rv.n + ' para repasar hoy' : 'Cuaderno' },

@@ -19,7 +19,7 @@
       "es": "Ana: ¿Vos sos Vicente?\nVicente: Sí, soy Vicente." }
    ],
    "check": {
-    "id": "a1u01d6.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u01d6.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d2.p1",
     "q": "Ana: ^Reñe'ẽpa^ guaraníme?\nVicente: ^Héẽ^, (   ) guaraníme.",
     "options": ["reñe'ẽpa", "añe'ẽ", "oñe'ẽ"],
     "answer": 2,
@@ -32,7 +32,7 @@
   },
   "drill": [
    {
-    "id": "a1u01d6.d1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u01d6.d1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d2.p2",
     "q": "Vicente cuenta de dónde son ^sus abuelos^: «(   ) Paraguaigua.»",
     "options": ["Ha'e", "Ore", "Peẽ", "Ha'ekuéra"],
     "answer": 4,
@@ -44,7 +44,7 @@
     ]
    },
    {
-    "id": "a1u01d6.d2", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u01d6.d2", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d2.p2",
     "q": "Ana le habla a la profesora. Para decir «nosotros: ^Vicente y yo^», Ana dice (   ).",
     "options": ["ore", "ñande", "peẽ", "ha'ekuéra"],
     "answer": 1,
@@ -56,7 +56,7 @@
     ]
    },
    {
-    "id": "a1u01d6.d3", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u01d6.d3", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d3.p1",
     "q": "Rosa: Mba'éichapa? Che réra Rosa. ^[Ha nde|¿y vos?]^?\nVicente: Iporã. (   ) Vicente.",
     "options": ["Nde réra", "Héra", "Che réra", "Ha nde"],
     "answer": 3,
@@ -68,7 +68,7 @@
     ]
    },
    {
-    "id": "a1u01d6.d4", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u01d6.d4", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d4.p1",
     "q": "Rosa: Ikatúpa aike, ña Ramona?\nRamona: (   ), Rosa. ^[Eike|pasá]^.",
     "options": ["Nahániri", "Héẽ", "Jajotopáta", "Ha nde"],
     "answer": 2,
@@ -80,7 +80,7 @@
     ]
    },
    {
-    "id": "a1u01d6.d5", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+    "id": "a1u01d6.d5", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u01d4.p1", "join": "word",
     "before": "Nde sy ", "after": " guaraníme?",
     "tiles": ["o", "ñe'ẽ", "pa"], "bank": [2, 0, 1],
     "hint": "Nde sy, «tu mamá», es otra persona, como ha'e: el verbo empieza con o-. -pa va al final.",
@@ -89,7 +89,7 @@
     "explain": "Nde sy, «tu mamá», es otra persona: o- + ñe'ẽ = oñe'ẽ, «habla». -pa va al final y hace la pregunta: oñe'ẽpa. El acento sigue en la ẽ, y la tilde nasal ya lo marca."
    },
    {
-    "id": "a1u01d6.d6", "kind": "build", "area": "grammar", "label": "Armá la oración", "join": "sentence",
+    "id": "a1u01d6.d6", "kind": "build", "area": "grammar", "label": "Armá la oración", "point": "a1u01d1.p1", "join": "sentence",
     "before": "(Son las nueve de la mañana.)\nRosa:", "after": ", Juan?",
     "tiles": ["mba'éichapa", "nde", "pyhareve"], "bank": [1, 2, 0],
     "hint": "Empezá por la palabra que pregunta. Nde va antes de pyhareve, como en nde réra.",
@@ -100,21 +100,21 @@
   ],
   "exam": [
    {
-    "id": "a1u01d6.e1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u01d6.e1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u01d2.p2",
     "q": "Ana le habla a Vicente. Para decir «nosotros: vos y yo», Ana dice (   ).",
     "options": ["ore", "peẽ", "ñande", "ha'ekuéra"],
     "answer": 3,
     "explain": "Vicente es el que escucha, y Ana lo incluye: «vos y yo» es ñande. Ore dejaría afuera a Vicente, peẽ es «ustedes» y ha'ekuéra, «ellos»."
    },
    {
-    "id": "a1u01d6.e2", "kind": "choice", "area": "grammar", "label": "Elegí la frase",
+    "id": "a1u01d6.e2", "kind": "choice", "area": "grammar", "label": "Elegí la frase", "point": "a1u01d1.p2",
     "q": "(Sara se va de la casa de doña Ramona.)\nSara: Aguyjevete, ña Ramona. (   )",
     "options": ["Tereg̃uahẽ porãite.", "Ikatúpa aike?", "Mba'éichapa?", "Jajotopáta."],
     "answer": 4,
     "explain": "Sara se va: después de dar las gracias, se despide con Jajotopáta, «nos vemos». Tereg̃uahẽ porãite es para recibir a quien llega, Ikatúpa aike? pide permiso para entrar y Mba'éichapa? saluda al llegar."
    },
    {
-    "id": "a1u01d6.e3", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+    "id": "a1u01d6.e3", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u01d3.p1", "join": "word",
     "before": "", "after": " nde réra?",
     "tiles": ["mba'e", "icha", "pa"], "bank": [2, 0, 1],
     "full": "Mba'éichapa nde réra?",

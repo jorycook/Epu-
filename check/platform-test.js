@@ -237,13 +237,20 @@ const PLACE = () => {
   return { x: b.left, y: b.top, w: b.width, h: b.height, right: b.right, bottom: b.bottom, t: m ? { tx: +m[1], ty: +m[2], sx: +m[3], sy: +m[4] } : null, vw: innerWidth, vh: innerHeight, docW: sc.scrollWidth, docH: sc.scrollHeight, scrolled, boxed: cls.contains('gn-boxed'), sideways: cls.contains('gn-sideways'), fluid: cls.contains('gn-fluid') };
 };
 /* what a learner can see of the screen that the phone's screen cuts off: text, controls, icons and pictures whose
-   visible part (inside every box of the screen that clips) runs past the window */
+   visible part (inside every box of the screen that clips) runs past the window. Two things a learner cannot see are
+   left out, as the screens' own inspection (INSPECT) leaves the first out: text kept for screen readers only (a box
+   of a pixel that hides what overflows it, at the screen's corner: a verdict's live line), and a control that draws
+   nothing at all (no text, no picture, no ground, no edge: the scrim of a sheet, which starts at the design's top,
+   in the empty zone a small phone leaves out) */
 const CUT = ([vw, vh]) => {
   const host = document.querySelector('#gn-stage > .sc-host');
   const rootEl = host && host.firstElementChild;
   if (!rootEl) return ['no root'];
   const out = [];
   const shown = (el) => { for (let p = el; p && p !== rootEl.parentElement; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false; } return true; };
+  const srOnly = (el) => { for (let p = el; p && p !== rootEl; p = p.parentElement) { const cs = getComputedStyle(p); const r = p.getBoundingClientRect(); if ((cs.clip && cs.clip !== 'auto' && cs.position === 'absolute') || (r.width <= 1.5 && r.height <= 1.5 && cs.overflow !== 'visible')) return true; } return false; };
+  const clear = (c) => !c || c === 'transparent' || /^rgba\(\d+, \d+, \d+, 0\)$/.test(c);
+  const draws = (el) => { const cs = getComputedStyle(el); return !!el.textContent.trim() || !!el.querySelector('svg, img') || !clear(cs.backgroundColor) || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].some((k) => parseFloat(cs['border' + k + 'Width']) > 0 && cs['border' + k + 'Style'] !== 'none' && !clear(cs['border' + k + 'Color'])); };
   const seen = (from, r) => {
     let l = r.left; let t = r.top; let rr = r.right; let bb = r.bottom;
     for (let p = from; p && p !== rootEl.parentElement; p = p.parentElement) {
@@ -268,13 +275,13 @@ const CUT = ([vw, vh]) => {
   const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const text = n.nodeValue.trim();
-    if (!text || !shown(n.parentElement)) continue;
+    if (!text || !shown(n.parentElement) || srOnly(n.parentElement)) continue;
     const range = document.createRange();
     range.selectNodeContents(n);
     for (const r of range.getClientRects()) if (r.width > 0.5 && r.height > 0.5) check('text "' + text.slice(0, 32) + '"', n.parentElement, r);
   }
   for (const el of rootEl.querySelectorAll('button, a, input, textarea, select, svg, img')) {
-    if (!shown(el)) continue;
+    if (!shown(el) || ((el.tagName === 'BUTTON' || el.tagName === 'A') && !draws(el))) continue;
     const r = el.getBoundingClientRect();
     if (r.width > 0.5 && r.height > 0.5) check(el.tagName.toLowerCase() + ' "' + (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32) + '"', el.parentElement, r);
   }
@@ -527,6 +534,97 @@ const CONTROLS = (max) => {
   });
   return out;
 };
+
+/* ---------- the states that finding one's way and the words lesson add ----------
+   The week path moved by its arrows (a week ahead, a week behind), its callout on the week test's day with a review
+   waiting (the days it covers named at its foot), the level's map over Progreso, the notebook's «Mis palabras» (and a
+   word that says why it is silent) and «Reglas», a rule looked up from there and from the review, and the round of
+   the words lesson that asks the scene's words back (a prompt, a wrong answer, the round over). Each is reached from
+   the test hook by a tap or two, with a learner two days into the second whole week of A1 (whichever week that is:
+   read from the course), and is looked at twice: in the fit section (the smallest iPhone and the design's own size:
+   nothing cut off by the screen's edge) and in the screens section (frame, taps, cut text, fonts, languages).
+   → [{ scr, label, url, taps, says, sel }]: `says` is text the state must show, `sel` an element it must have;
+   [] when the course has fewer than two whole weeks at its start */
+async function wayStates(page) {
+  const k = await page.evaluate(() => {
+    const C = window.gnCourse;
+    const S = window.gnSpell;
+    C.setLevel('A1');
+    const ss = C.sessions();
+    const units = C.units().map((u) => u.n);
+    const whole = units.filter((n) => ss.filter((s) => s.unit === n).every((s) => s.ready));
+    if (whole.length < 2 || whole[0] !== units[0] || whole[1] !== units[1]) return null;
+    const P = whole[0];
+    const U = whole[1];
+    const rules = [];
+    ss.filter((s) => s.unit === P && s.kind === 'study').forEach((s) => (C.day(s.id).grammar.drill || []).forEach((x) => { const it = typeof x === 'string' ? C.item(x) : x; if (it && it.kind === 'choice' && C.ruleOf && C.ruleOf(it.id) && rules.length < 2) rules.push({ src: it.id, wrong: C.plain(it.options[it.answer % it.options.length]) }); }));
+    const d2 = C.sid(P, 2);
+    const list = ((C.day(d2).words || {}).words || []).filter((w) => w && w.id && w.es);
+    const asks = list.length < 2 ? [] : S.shuffle(list, d2 + '|recall').map((w) => ({ gn: w.gn, es: C.plain(w.es) }));
+    return { P, U, X: units[units.indexOf(U) + 1] || 0, sessions: ss.length, rules, d1: C.sid(P, 1), d2, asks, before: ss.filter((s) => s.unit < U && s.kind !== 'test').map((s) => s.id), tests: ss.filter((s) => s.unit < U && s.kind === 'test').map((s) => s.id), week: ss.filter((s) => s.unit === U && s.kind !== 'test').map((s) => s.id) };
+  });
+  if (!k || k.rules.length < 2) return [];
+  const whole = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+  const fill = (ids) => { const d = {}; ids.forEach((id) => { d[id] = whole; }); return d; };
+  const tests = {};
+  k.tests.forEach((id) => { tests[id] = { id, score: 17, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 2, of: 3 } }, at: Date.now() - 2 * 864e5 }; });
+  const m = [{ src: k.rules[0].src, wrong: k.rules[0].wrong, at: Date.now() - 2 * 864e5, step: 0, due: day(0) }, { src: k.rules[1].src, wrong: k.rules[1].wrong, at: Date.now() - 864e5, step: 1, due: day(3), last: 'right' }];
+  const plan = { start: day(-9), target: day(60), pace: 'fit', minutes: 30 };
+  const WAY = { level: 'A1', plan, done: fill(k.before.concat(k.week.slice(0, 2))), tests, m, seen: [day(-1)] };
+  const TEST = Object.assign({}, WAY, { done: fill(k.before.concat(k.week)) });
+  const at = (scr, o) => '?gntest&screen=' + scr + address(o);
+  const round = (kq, kc, km) => at('Words', { level: 'A1', plan, done: Object.assign(fill([k.d1]), { [k.d2]: km ? { kq, kc, km } : { kq, kc } }), cur: k.d2 });
+  /* the week path's callout at its fullest: the level data served with the titles of the learner's week made long
+     (two lines each in a row of the callout), its first day next, two sessions a day and a review waiting: the
+     review's door then stands beside the button (what gives way for a day's name). No week of the course needs it
+     today, so the state is made here; `edit` is what enterWay does to the level data on its way to the page */
+  const LONG = ['Decir lo que sabés y lo que querés hoy', 'Contar qué hacés cada día de la semana', 'La hora y los días se dicen en castellano', 'Preguntar dónde queda y cuándo abre', 'Decir a quién le das cada cosa'];
+  const longTitles = (js) => js.replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m0, pre, json) => { const data = JSON.parse(json); data.units.filter((x) => x.n === k.U)[0].days.forEach((d, i) => { if (i < LONG.length) d.title = LONG[i]; }); return pre + JSON.stringify(data) + ';\n'; });
+  const twoADay = { start: day(-2), target: day(Math.round(k.sessions / 2) + 7), pace: 'fit', minutes: 30 };
+  const out = [
+    { scr: 'Main', label: 'a week behind, by the arrows', url: at('Main', WAY), taps: [{ aria: 'Semana anterior: semana ' + k.P }], says: 'Semana ' + k.P + ' de ', sel: '[aria-label^="Volver a tu semana"]' },
+    { scr: 'Main', label: 'the week test next, a review waiting: the days named in the callout', url: at('Main', TEST), taps: [], says: 'para repasar', sel: '[role="list"][aria-label="También en esta semana"] [role="listitem"]' },
+    { scr: 'Main', label: 'a week of long titles, two sessions a day, a review waiting: the review beside the button', url: at('Main', Object.assign({}, WAY, { plan: twoADay, done: fill(k.before) })), edit: longTitles, taps: [], says: 'Repasar ' + m.filter((x) => x.due <= day(0)).length, sel: '[role="list"][aria-label="También en esta semana"] [role="listitem"]' },
+    { scr: 'Progress', label: 'the map of the level', url: at('Progress', WAY), taps: [{ sel: 'button[aria-haspopup="dialog"][aria-label$="Abrir el mapa del nivel"]' }], says: 'El mapa del nivel A1', sel: '[role="dialog"] [role="group"] a' },
+    { scr: 'Notebook', label: 'Mis palabras', url: at('Notebook', WAY), taps: [{ text: 'Mis palabras' }], says: 'SEMANA ' + k.U, sel: 'button[aria-labelledby^="gn-nb-escuchar "]' },
+    { scr: 'Notebook', label: 'Mis palabras, the voice off, a word tapped', url: at('Notebook', Object.assign({}, WAY, { voice: 'off' })), taps: [{ text: 'Mis palabras' }, { sel: 'button[aria-labelledby^="gn-nb-escuchar "]' }], says: 'Apagaste la voz sintética', sel: '[role="status"]' },
+    { scr: 'Notebook', label: 'Reglas', url: at('Notebook', WAY), taps: [{ text: 'Reglas' }], says: 'SEMANA ' + k.U, sel: 'a[href="Teach.dc.html"] [lang="gn"]' },
+    { scr: 'Teach', label: 'a rule looked up from the notebook', url: at('Notebook', WAY), taps: [{ text: 'Reglas' }, { sel: 'a[href="Teach.dc.html"]' }], says: 'LA REGLA', sel: '[aria-label="Volver al cuaderno"]' },
+    { scr: 'Review', label: 'the rule offered under a verdict', url: at('Review', WAY), taps: [{ sel: 'button[aria-pressed]' }], says: 'Ver la regla', sel: 'a[href="Teach.dc.html"]' },
+  ];
+  if (k.X) out.unshift({ scr: 'Main', label: 'a week ahead, by the arrows', url: at('Main', WAY), taps: [{ aria: 'Semana siguiente: semana ' + k.X }], says: '· más adelante', sel: '[aria-label^="Volver a tu semana"]' });
+  if (k.asks.length > 3) {
+    const n = k.asks.length;
+    /* a word that is wrong for the third prompt: another meaning, and not one that holds the meaning asked among its own */
+    const senses = (es) => (/[¿?¡!]/.test(es) ? [] : es.split(/\s*[,;]\s*/).map((x) => x.trim().toLowerCase()));
+    const other = k.asks.filter((w) => w.es !== k.asks[2].es && senses(w.es).indexOf(k.asks[2].es.trim().toLowerCase()) < 0)[0];
+    out.push({ scr: 'Words', label: 'the words asked back, a prompt', url: round(2, 1), taps: [], says: '¿CÓMO SE DICE?', sel: '[role="img"][aria-label="Palabra 3 de ' + n + '"]' });
+    out.push({ scr: 'Words', label: 'the words asked back, a wrong word tapped', url: round(2, 1), taps: [{ text: other.gn }], says: 'Casi. Se dice', sel: '[role="img"][aria-label="No era esta"]' });
+    out.push({ scr: 'Words', label: 'the words asked back, the round over', url: round(n, n - 1), taps: [], says: 'Recordaste ' + (n - 1) + ' de ' + n + '.', sel: 'button' });
+    /* two words missed (the second and the fourth prompt: their marks are kept with the round's place) */
+    out.push({ scr: 'Words', label: 'the words asked back, the round over, two missed and marked', url: round(n, n - 2, 10), taps: [], says: 'Las que faltaron tienen el borde punteado', sel: 'button' });
+  }
+  return out;
+}
+/* into one of those states: its address, then its taps (a control by its accessible name, by a selector, or a
+   button by its whole text). → what is wrong, or '' */
+async function enterWay(page, base, st) {
+  /* a state that needs other level data than the course has (st.edit): the file is changed on its way to the page */
+  const file = '**/assets/gn-course-a1.js';
+  if (st.edit) await page.route(file, async (route) => { const res = await route.fetch(); await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body: st.edit(await res.text()) }); });
+  await page.goto(base + st.url);
+  await ready(page, 250);
+  if (st.edit) await page.unroute(file);
+  for (const t of st.taps) {
+    const c = t.aria ? page.locator('#gn-stage [aria-label="' + t.aria + '"]') : t.sel ? page.locator('#gn-stage ' + t.sel) : page.locator('#gn-stage button').filter({ hasText: new RegExp('^\\s*' + t.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$') });
+    try { await c.first().click({ timeout: 4000 }); } catch (e) { return 'no control to tap: ' + JSON.stringify(t); }
+    await page.waitForTimeout(500);
+  }
+  if ((await screenName(page)) !== st.scr) return 'on ' + (await screenName(page)) + ', not ' + st.scr;
+  if (st.says && !(await stageText(page)).includes(st.says)) return 'it does not say «' + st.says + '»: ' + (await stageText(page)).slice(0, 160);
+  if (st.sel && !(await page.locator('#gn-stage ' + st.sel).count())) return 'it has no ' + st.sel;
+  return '';
+}
 
 /* ---------- small helpers in Node ---------- */
 function pngInfo(file) {
@@ -928,6 +1026,40 @@ async function fontsUsed(page, cdp, facts) {
     const items = SCREENS.map((s) => [s + ' 375x667', path.join(OUT, `fit-375x667-${s}.png`)]);
     await sheet(browser, 'sheet-fit-375x667', items);
     await sheet(browser, 'sheet-fit-main', PHONES.map(([n, w, h]) => [`${n} ${w}x${h}`, path.join(OUT, `fit-${w}x${h}-Main.png`)]), 9, 150);
+
+    /* the states the arrows, the map, the notebook's segments, a rule looked up and the words asked back add (see
+       wayStates): on the smallest iPhone and on the design's own size, nothing a learner sees is cut off */
+    {
+      let ways = [];
+      for (const [name, w, h] of [['iPhone SE', 375, 667], ['iPhone 14', 390, 844]]) {
+        const ctx = await phone(browser, w, h, { label: 'fit way ' + w + 'x' + h, reducedMotion: 'reduce' });
+        const page = await ctx.newPage();
+        const logs = [];
+        watch(page, logs);
+        await page.goto(L.base + '?gntest&screen=Main');
+        await ready(page, 200);
+        ways = await wayStates(page);
+        const e = rule(w, h);
+        const cuts = [];
+        for (let i = 0; i < ways.length; i++) {
+          const st = ways[i];
+          const wrong = await enterWay(page, L.base, st);
+          ok(!wrong, `${name} ${w}x${h} ${st.scr} (${st.label}): the screen should be in that state`, wrong);
+          const r = await page.evaluate(PLACE);
+          if (Math.abs((r.t || {}).sy - e.sy) > 0.0002 || r.scrolled.moved || r.docH > h + 0.5) placeOk(`${name} ${w}x${h} ${st.scr} (${st.label})`, r, e, w, h);
+          const cut = await page.evaluate(CUT, [w, h]);
+          if (cut.length) cuts.push(`${st.scr} (${st.label}): ` + cut.slice(0, 3).join(' ; '));
+          await shot(page, `fit-way-${w}x${h}-${String(i + 1).padStart(2, '0')}-${st.scr}`);
+        }
+        ok(cuts.length === 0, `${name} ${w}x${h}: in the ${ways.length} states of finding one's way and of the words asked back, nothing a learner sees may be cut off by the screen's edge`, cuts.slice(0, 6).join(' | '));
+        ok(logs.length === 0, `${name} ${w}x${h}, those states: console problems`, logs.slice(0, 3).join(' ; '));
+        await ctx.close();
+      }
+      if (ways.length) {
+        for (const [w, h] of [[375, 667], [390, 844]]) await sheet(browser, `sheet-fit-way-${w}x${h}`, ways.map((st, i) => [`${st.scr}: ${st.label}`, path.join(OUT, `fit-way-${w}x${h}-${String(i + 1).padStart(2, '0')}-${st.scr}.png`)]), 6, 230);
+        pass(`fit: ${ways.length} more states (the week arrows, the callout's names, the level's map, the notebook's segments, a rule looked up, the words asked back) on 375x667 and 390x844`);
+      } else note('fewer than two whole weeks open the level: the states of finding one\'s way are not looked at');
+    }
 
     /* from the Home Screen the status bar keeps its strip: the empty top zone gives way, every screen stays clear */
     for (const [name, w, full, bar] of STRIPS) {
@@ -2162,6 +2294,19 @@ async function fontsUsed(page, cdp, facts) {
         if (said && fresh) seenNew += 1;
       }
       note(`${seenNew} more states looked at: a learner back after days and behind the plan (with a weak area, and past the date), and one at the end of the written path (with a long review)`);
+    }
+    /* the states that finding one's way and the words asked back add (see wayStates), looked at like the others; each
+       must be a state not seen before */
+    {
+      const ways = await wayStates(page);
+      let seenNew = 0;
+      for (const st of ways) {
+        const wrong = await enterWay(page, L.base, st);
+        const fresh = await look(st.scr, `${st.scr} (${st.label})`);
+        ok(!wrong && fresh, `${st.scr} (${st.label}): the screen should be in that state, one not seen before`, wrong || 'a state already looked at');
+        if (!wrong && fresh) seenNew += 1;
+      }
+      if (ways.length) note(`${seenNew} more states looked at: the week path by its arrows and its callout's names, the level's map, the notebook's «Mis palabras» and «Reglas», a rule looked up, the words asked back`);
     }
     /* a week test left part way: its cross asks first (a sheet), and the system's back, which presses it, does too */
     {

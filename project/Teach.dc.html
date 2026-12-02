@@ -29,11 +29,11 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 50px 16px 34px; background: #F4F5F9; color: #1B2440; font-family: 'Nunito', 'Avenir Next', sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
 <div style="display: flex; align-items: center; gap: 10px; height: 44px; flex-shrink: 0">
-<a href="Today.dc.html" onClick="{{ toToday }}" aria-label="Cerrar la lección" data-gn-back="screen" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<a href="{{ closeHref }}" onClick="{{ toClose }}" aria-label="{{ closeAria }}" data-gn-back="screen" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
 <div role="img" aria-label="{{ pageLabel }}" style="flex-grow: 1; min-width: 0; display: flex; gap: 6px">
 <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3"><div style="flex: 1 1 0; min-width: 0; height: 10px; border-radius: 5px; background: {{ d.bg }}"></div></sc-for>
 </div>
-<div style="font-size: 12px; font-weight: 800; color: #2F4FD0; white-space: nowrap; flex-shrink: 0">APRENDER</div>
+<div style="font-size: 12px; font-weight: 800; color: #2F4FD0; white-space: nowrap; flex-shrink: 0">{{ stepLabel }}</div>
 </div>
 
 <div ref="{{ scrollRef }}" style="flex-grow: 1; min-height: 0; overflow-y: auto; margin: 0 -16px; padding: 0 16px 12px; display: flex; flex-direction: column">
@@ -134,13 +134,24 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
 <a href="Today.dc.html" onClick="{{ toToday }}" style="flex-shrink: 0; margin-top: 10px; height: 54px; box-sizing: border-box; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Tapykue</span> · Volver</span></a>
 </sc-if>
+<sc-if value="{{ lk.on }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ lk.hasOther }}" hint-placeholder-val="{{ false }}"><button onClick="{{ lk.other }}" style="flex-shrink: 0; margin-top: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #2F4FD0; font-size: 14px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere"><span>La otra forma del día: <span lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700">{{ lk.otherForm }}</span></span></button></sc-if>
+<a href="{{ closeHref }}" onClick="{{ toClose }}" style="flex-shrink: 0; margin-top: {{ lk.top }}; height: 54px; box-sizing: border-box; border-radius: 16px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Tapykue</span> · {{ lk.back }}</span></a>
+</sc-if>
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"go":{"editor":null},"app":{"editor":null},"save":{"editor":null},"miss":{"editor":null},"reviewed":{"editor":null},"level":{"editor":null},"$preview":{"width":390,"height":844}}'>
 /* Teach: the first contact with each of the day's points, one point per page; the next point replaces this one on the
    same screen, and the last page leads to Compare. Everything comes through window.gnCourse; the lessons are being
-   written while the canvas is in use, so every lookup is guarded and a day not written yet says "En preparación". */
+   written while the canvas is in use, so every lookup is guarded and a day not written yet says "En preparación".
+   The same page is where a rule is looked up again: «Ver la regla» under a mistake (the notebook, its review) and
+   the notebook's «Reglas» put a pointer in the app's memory (app.look: { sid, tp, from }, the engine's C.ruleOf says
+   which page) and open this screen. It then shows that day's page, whatever day the learner is on, and changes
+   nothing of the lesson in use (no step is saved, the session in use and its page stay): the header says «LA REGLA»,
+   the bars are the day's forms alone, and the screen's way back, its cross and its button, lead to the screen that
+   asked. A day of two forms offers the other one under the page. */
+const BACK = { Review: ['Review', 'Volver al repaso'], Notebook: ['Notebook', 'Volver al cuaderno'] };
 const SID = 'a1u01d4';
 const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const text = (v) => (typeof v === 'string' ? v : '');
@@ -199,7 +210,8 @@ super(props);
 /* tp: the page shown when there is no save() to keep it in the shared state (the board on its own on the canvas) */
 /* playing: the example whose button is lit; quiet: the one whose stand-in ran last, and why its clip did not play
    ('none', 'failed', 'off': the note under it); wait: the one tapped while its clip was on its way */
-this.state = { playing: -1, tp: 0, quiet: -1, why: '', wait: -1 };
+/* ltp: the page of a rule looked up, once the learner has turned to the day's other form (null: the page asked for) */
+this.state = { playing: -1, tp: 0, quiet: -1, why: '', wait: -1, ltp: null };
 this.scrollRef = (el) => { this.scrollEl = el; };
 /* a sound file came in, failed or is late (the engine's `gnsound`): the example that waits for it plays, or says why not */
 this.onSound = () => this.soundCame();
@@ -262,17 +274,22 @@ const C = window.gnCourse;
 const s = this.state;
 const nav = (to) => (e) => { const go = this.props.go; if (go) { e.preventDefault(); go(to); } };
 const app = this.app();
-const sid = app.sid || '';
-const where = app.session || C.parse(sid) || {};
-const day = app.day || null;
+/* a rule looked up: the page the app's memory points at (never on the canvas alone) */
+const look = this.props.go && app.look && BACK[app.look.from] && C.day(app.look.sid) ? app.look : null;
+const sid = look ? look.sid : app.sid || '';
+const where = (look ? C.session(sid) : app.session) || C.parse(sid) || {};
+const day = look ? C.day(sid) : app.day || null;
 const grammar = (day && day.grammar) || null;
 const points = list(grammar && grammar.points).filter((p) => typeof p === 'object');
-/* inside the app the page lives in the shared state (save); without save the board pages by itself */
+/* inside the app the page lives in the shared state (save); without save the board pages by itself, and so does a
+   rule looked up */
 const own = !this.props.save;
-const tp = Math.max(0, Math.min((own ? s.tp : app.tp) || 0, points.length - 1));
+const tp = Math.max(0, Math.min((look ? (s.ltp == null ? look.tp : s.ltp) : own ? s.tp : app.tp) || 0, points.length - 1));
 const pt = points[tp] || {};
 const last = tp >= points.length - 1;
-const pages = points.length ? points.length + 1 : 3;
+const pages = look ? Math.max(1, points.length) : points.length ? points.length + 1 : 3;
+const back = look ? BACK[look.from] : null;
+const otherAt = look && points.length > 1 ? (tp + 1) % points.length : -1;
 /* each example is a short clip: its button stays lit while it plays, and a second tap stops it.
    Without a clip (a day not recorded, or a line the synthetic voice must not say) it lights up for about as long as
    the sentence takes to say. When a clip of the card is a voice model's, the card's head carries the tag «voz
@@ -356,11 +373,24 @@ return {
 has,
 none,
 review,
-showNext: !none,
-dots: Array.from({ length: pages }, (v, i) => ({ bg: has && i <= tp ? '#2F4FD0' : '#DDE1EC' })),
-pageLabel: has ? 'Página ' + (tp + 1) + ' de ' + pages : review ? 'Repaso de la semana' : 'Lección en preparación',
+showNext: !none && !look,
+stepLabel: look ? 'LA REGLA' : 'APRENDER',
+/* the screen's way back: the day, or, from a rule looked up, the screen that asked for it */
+closeHref: back ? back[0] + '.dc.html' : 'Today.dc.html',
+closeAria: back ? back[1] : 'Cerrar la lección',
+toClose: nav(back ? back[0] : 'Today'),
+lk: {
+on: !!look && !none,
+back: back ? back[1] : '',
+hasOther: otherAt >= 0,
+otherForm: otherAt >= 0 ? C.plain(text(points[otherAt].form)) : '',
+other: () => { this.turned(); this.setState({ ltp: otherAt }); },
+top: otherAt >= 0 ? '4px' : '10px',
+},
+dots: Array.from({ length: pages }, (v, i) => ({ bg: has && (look ? i === tp : i <= tp) ? '#2F4FD0' : '#DDE1EC' })),
+pageLabel: has ? (look ? 'Forma ' + (tp + 1) + ' de ' + pages + ' de este día' : 'Página ' + (tp + 1) + ' de ' + pages) : review ? 'Repaso de la semana' : 'Lección en preparación',
 levelLabel: app.level || C.levelOf(sid),
-weekLabel: where.unit ? 'Semana ' + where.unit : '',
+weekLabel: where.unit ? 'Semana ' + where.unit + (look && where.day && where.day !== 't' ? ' · Día ' + where.day : '') : '',
 hasWeek: !!where.unit,
 form: C.plain(text(pt.form)),
 gloss: text(pt.gloss),

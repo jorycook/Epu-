@@ -49,6 +49,27 @@ function walkText(where, v) {
 
 // ---------- items ----------
 const seen = new Map();
+// The rule page a grammar question drills, said by the content: "point" on a compare check, a drill item, an
+// exam-style item or a grammar item of a week test. "p1" or "p2" names a point of the question's own day; a whole
+// point id ("a1u02d4.p1") a point of any day of the level (a review day and a week test have no points of their
+// own); "none" says that no single page answers it. The screens' «Ver la regla» opens that page (gnCourse.ruleOf):
+// they used to guess it from the words of the question, and opened the wrong page for one question in six. The
+// built item carries the whole id, or '' for "none". placed: every question that names a point, checked against the
+// level's points once all its units are read; unplaced: the grammar questions of written lessons that name none.
+const placed = [];
+const unplaced = new Map();
+function checkPointOf(where, it, ctx) {
+  const grammar = ['compare', 'drill', 'exam'].includes(ctx.tag.step) || (ctx.tag.step === 'test' && it.area === 'grammar');
+  if (it.point == null) { if (grammar && ctx.unit) unplaced.set(ctx.unit, (unplaced.get(ctx.unit) || 0) + 1); return undefined; }
+  if (!grammar) { err(where, 'point is for a grammar question (a compare check, a drill item, an exam-style item, a grammar item of a week test)'); return undefined; }
+  if (it.point === 'none') return '';
+  const own = /^p[1-9]$/.test(it.point);
+  if (own && !ctx.sid) { err(where, `point ${JSON.stringify(it.point)}: a week test names the whole point, as in "a1u02d4.p1"`); return undefined; }
+  if (!own && !/^[abc][12]u\d\dd[1-5]\.p[1-9]$/.test(String(it.point))) { err(where, `point must be "p1", "p2", a point id such as "a1u02d4.p1", or "none" (got ${JSON.stringify(it.point)})`); return undefined; }
+  const id = own ? `${ctx.sid}.${it.point}` : it.point;
+  placed.push({ where, id, level: (ctx.sid || ctx.prefix).slice(0, 2) });
+  return id;
+}
 function checkItem(where, it, ctx, opts = {}) {
   if (!it || typeof it !== 'object') { err(where, 'item missing'); return null; }
   if (!it.id || typeof it.id !== 'string') err(where, 'item without id');
@@ -102,7 +123,8 @@ function checkItem(where, it, ctx, opts = {}) {
     err(where, `unknown kind ${it.kind}`);
   }
   walkText(where, it);
-  return { ...it, ...ctx.tag };
+  const point = checkPointOf(where, it, ctx);
+  return point === undefined ? { ...it, ...ctx.tag } : { ...it, point, ...ctx.tag };
 }
 
 // ---------- days ----------
@@ -135,7 +157,7 @@ function checkMission(where, d, n, sid, unitDays) {
   const gn = plain(x.gn).trim();
   if (/\n/.test(gn) || /\n/.test(plain(x.es)) || /^[^\s:]+(?:\s[^\s:]+)?:\s/.test(gn) || /\?\s*\S/.test(gn)) err(where, `mission ${d.mission} is a dialogue or an exchange: name an example that is one speaker's single line`);
 }
-function checkDay(where, d, n, sid, items, title) {
+function checkDay(where, d, n, sid, items, title, unit) {
   if (!d.title) err(where, 'day without title');
   if (title && d.title !== title) err(where, `title ${JSON.stringify(d.title)} differs from the syllabus ${JSON.stringify(title)}`);
   const g = d.grammar;
@@ -148,13 +170,13 @@ function checkDay(where, d, n, sid, items, title) {
   else {
     g.compare.forms.forEach((f, i) => { if (!f.form || !f.gn || !f.es || !['dot', 'down', 'up'].includes(f.mark)) err(`${where}.compare.forms[${i}]`, 'form needs form, gn, es, mark dot|down|up'); });
     walkText(`${where}.compare`, { intro: g.compare.intro, forms: g.compare.forms });
-    const c = checkItem(`${where}.compare.check`, g.compare.check, { prefix: sid + '.c', tag: { step: 'compare' } }, { options: 3 });
+    const c = checkItem(`${where}.compare.check`, g.compare.check, { prefix: sid + '.c', sid: review ? '' : sid, unit, tag: { step: 'compare' } }, { options: 3 });
     if (c) items[c.id] = c;
   }
   if (!Array.isArray(g.drill) || g.drill.length < 4) err(where, 'drill needs 4+ items');
-  else g.drill.forEach((it, i) => { const c = checkItem(`${where}.grammar.drill[${i}]`, it, { prefix: sid + '.d', tag: { step: 'drill' } }); if (c) items[c.id] = c; });
+  else g.drill.forEach((it, i) => { const c = checkItem(`${where}.grammar.drill[${i}]`, it, { prefix: sid + '.d', sid: review ? '' : sid, unit, tag: { step: 'drill' } }); if (c) items[c.id] = c; });
   if (!Array.isArray(g.exam) || g.exam.length !== 3) err(where, 'exam needs exactly 3 items');
-  else g.exam.forEach((it, i) => { const c = checkItem(`${where}.grammar.exam[${i}]`, it, { prefix: sid + '.e', tag: { step: 'exam' } }, { exam: true }); if (c) items[c.id] = c; });
+  else g.exam.forEach((it, i) => { const c = checkItem(`${where}.grammar.exam[${i}]`, it, { prefix: sid + '.e', sid: review ? '' : sid, unit, tag: { step: 'exam' } }, { exam: true }); if (c) items[c.id] = c; });
   const w = d.words;
   if (!w) err(where, 'day without words');
   else {
@@ -211,7 +233,7 @@ for (const lv of LEVELS) {
       const title = d === 6 ? (u.review || 'Repaso de la semana') : titles[d - 1];
       const w = written && written.days && written.days[String(d)];
       const sid = `${pre}u${String(u.n).padStart(2, '0')}d${d}`;
-      if (w) { checkDay(`${pre}/u${String(u.n).padStart(2, '0')}.json day ${d}`, w, d, sid, items, title); days.push(w); }
+      if (w) { checkDay(`${pre}/u${String(u.n).padStart(2, '0')}.json day ${d}`, w, d, sid, items, title, `${pre}/u${String(u.n).padStart(2, '0')}.json`); days.push(w); }
       else days.push({ title });
     }
     // a day's own choice of mission, once the unit's days are all at hand (the review day names another day's example)
@@ -220,7 +242,7 @@ for (const lv of LEVELS) {
     if (written && Array.isArray(written.test)) {
       const tid = `${pre}u${String(u.n).padStart(2, '0')}t`;
       if (written.test.length < 12) warn(`${pre}/u${String(u.n).padStart(2, '0')}.json test`, `only ${written.test.length} items (Yaoki's week tests have 24)`);
-      test = written.test.map((it, i) => { const c = checkItem(`${pre}/u${String(u.n).padStart(2, '0')}.json test[${i}]`, it, { prefix: tid + '.', tag: { step: 'test', unit: u.n } }, { free: true }); if (c) items[c.id] = c; return c ? c.id : null; }).filter(Boolean);
+      test = written.test.map((it, i) => { const c = checkItem(`${pre}/u${String(u.n).padStart(2, '0')}.json test[${i}]`, it, { prefix: tid + '.', unit: `${pre}/u${String(u.n).padStart(2, '0')}.json`, tag: { step: 'test', unit: u.n } }, { free: true }); if (c) items[c.id] = c; return c ? c.id : null; }).filter(Boolean);
     }
     if (written) {
       if (written.n !== u.n) err(`${pre}/u${String(u.n).padStart(2, '0')}.json`, `n ${written.n} differs from the syllabus ${u.n}`);
@@ -228,6 +250,10 @@ for (const lv of LEVELS) {
     }
     return { n: u.n, gn: u.gn || '', es: u.es, days, test };
   });
+  // every question that names its rule page names a point that is written, at this level
+  const points = new Set();
+  units.forEach((u) => u.days.forEach((d) => ((d.grammar && d.grammar.points) || []).forEach((p) => { if (p && p.id) points.add(p.id); })));
+  placed.filter((x) => x.level === pre).forEach((x) => { if (!points.has(x.id)) err(x.where, `point ${x.id}: no such point is written at ${lv}`); });
   const out = { level: lv, name: L.name, units, items };
   const written = units.reduce((a, u) => a + u.days.filter((d) => d.grammar).length, 0);
   report.push(`${lv}: ${units.length} units, ${written} days written, ${Object.keys(items).length} items`);
@@ -264,6 +290,9 @@ if (fs.existsSync(EXTRA)) {
     fs.writeFileSync(path.join(OUT, 'gn-extra.js'), `/* placement, level exams, reader library, typing and speaking lists: made by tools/build-course.mjs from content/extra — do not edit by hand */\nwindow.__gnExtra = ${JSON.stringify(bag)};\n`);
   }
 }
+// a unit whose grammar questions do not say which page they drill: «Ver la regla» then opens the day's pages for a
+// question of a study day, and is not offered for one of a review day or a week test (it never guesses)
+[...unplaced].forEach(([unit, n]) => warn(unit, `${n} grammar question${n === 1 ? ' names' : 's name'} no rule page ("point": "p1" | "p2" | a point id | "none"): «Ver la regla» cannot open the page they drill`));
 console.log(report.join('\n'));
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n` + warnings.map((w) => '  ! ' + w).join('\n'));
 if (errors.length) { console.log(`\n${errors.length} error(s):\n` + errors.map((e) => '  x ' + e).join('\n')); process.exitCode = 1; }

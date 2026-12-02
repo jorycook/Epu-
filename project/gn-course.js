@@ -191,6 +191,7 @@
   var TILDE = String.fromCharCode(0x303), ACCENT = String.fromCharCode(0x301); /* the combining tilde (of g̃) and acute */
   var LETTER = '[A-Za-záéíóúýüñÁÉÍÓÚÝÜÑãẽĩõũỹÃẼĨÕŨỸ' + TILDE + ACCENT + ']';
   var WORD = new RegExp(LETTER + '+(?:\'' + LETTER + '+)*', 'g');
+  var ANY_LETTER = new RegExp(LETTER);
   var GN_ONLY = new RegExp('[ãẽĩõũỹÃẼĨÕŨỸýÝ]|[gG]' + TILDE + '|\'');
   C.mixed = function (src) {
     var t = C.plain(src);
@@ -213,6 +214,209 @@
       return w;
     });
     push(t.slice(at), false);
+    return out;
+  };
+  /* ---------- Spanish or Guarani: one rule for every screen ----------
+     A question is asked in one language and answered in the other as often as not («Qué significa» has a Guarani word
+     and four Spanish meanings), so a screen that prints one (the exam-style runner, the notebook, its review) gives the
+     question, each option and each line of a result its own lang, and asks here which it is. C.langOf(text, item) →
+     'es' or 'gn'. item is the question the text belongs to, when there is one. The rule, in order:
+       1. what a mediation item prints is relayed in Spanish;
+       2. the language of a line is that of its own words: not of what it quotes between « » (a Spanish line quotes
+          Guarani), nor of a stage direction in brackets, nor of the speaker's name before a colon («Vendedor:»). A
+          line with ¿ or ¡ is Spanish;
+       3. its words vote. For Guarani: a word with a letter only Guarani writes (ã ẽ ĩ õ ũ ỹ, ý, g̃, a puso inside it),
+          two votes, and a word the course writes in its Guarani fields and not, or hardly, in its Spanish ones, one.
+          For Spanish: a small word Spanish cannot do without (el, de, que, con…), two votes, unless the course has
+          it as a Guarani word of its own (y, «agua»; the suffix -me), and a word of the Spanish fields alone, one. A
+          word both sides write (a loan) and a name (of a person, of a town: written with a capital inside a
+          sentence, never without) vote for neither. «a» before a capital is the Spanish preposition («A Itauguá.»),
+          two votes: Guarani writes its a- joined to the verb;
+       4. a text whose words settle nothing (a name alone, «pihareve», a line that is only a blank) takes the
+          language of the item's options together, when they lean one way by two votes or more: the options of one
+          question are nearly always in one language;
+       5. failing that, Spanish when the item's question is one Spanish question and nothing else (it opens with
+          ¿, and holds no blank to fill and no Guarani of its own): «¿Adónde va la mujer?» answered with the names
+          of four towns is answered in Spanish. A question that sets a scene in Spanish and asks for a Guarani
+          word («… ¿Cómo se escribe en guaraní?») is not that: its options, right or misspelt, are Guarani;
+       6. and failing that it is Guarani, as an answer of this course most often is.
+     The word lists are counted once from the course data that is loaded (every level): the Guarani fields (a word,
+     an example, a form, a tile, a passage, a line of a dialogue) and the Spanish ones (a gloss, a translation, a
+     scene's name), so a unit written later brings its own words. A Spanish gloss now and then cites the Guarani it
+     explains («casa, después de che»), and a Guarani field a Spanish note, so a word belongs to the side that writes
+     it more than twice as often as the other. */
+  var ES_SMALL = {};
+  'el la las los lo le les un una de del al en es son soy sos se que qué cómo cuál quién quiénes dónde cuándo cuánto y con por para su sus no sí si me te tu vos yo nos esta este ellos ellas hola bien buen buenas gracias perdón mañana tarde noche hasta señor doña otro otra otras'.split(' ').forEach(function (w) { ES_SMALL[w] = 1; });
+  var BRACKETS = /\([^()]*\)/g;
+  var SPEAKER = /(^|\n)\s*(?:[A-ZÑÁÉÍÓÚ][^\s:]*\s?){1,2}:(?=\s|$)/g;
+  var lexicon = null;
+  function wordsOf(s) { return C.plain(s == null ? '' : String(s)).match(WORD) || []; }
+  function lexiconOf() {
+    if (lexicon) return lexicon;
+    var gn = {}, es = {}, small = {}, cap = {}, low = {};
+    /* a name: a word that some sentence writes with a capital after its first word, and none without */
+    function cases(s) {
+      var t = C.plain(s == null ? '' : String(s));
+      t.replace(WORD, function (w, k) {
+        var first = w.charAt(0);
+        var key = w.toLowerCase();
+        if (first === first.toLowerCase()) low[key] = 1;
+        else if (!/(^|[.?!:«(\n¿¡…·\/]\s*|^\s*[¿¡"«(]*)$/.test(t.slice(0, k))) cap[key] = 1;
+        return w;
+      });
+    }
+    function addGn(s) {
+      var t = String(s == null ? '' : s).replace(BRACKETS, ' ').replace(SPEAKER, '$1');
+      cases(t);
+      var ws = wordsOf(t);
+      /* a small Spanish word that stands alone in a Guarani field is a Guarani word of its own (y, -me) */
+      ws.forEach(function (w) { var k = w.toLowerCase(); if (ES_SMALL[k] && ws.length === 1) small[k] = 1; gn[k] = (gn[k] || 0) + 1; });
+    }
+    function addEs(s) {
+      var t = String(s == null ? '' : s).replace(BRACKETS, ' ');
+      cases(t);
+      wordsOf(t).forEach(function (w) { var k = w.toLowerCase(); es[k] = (es[k] || 0) + 1; });
+    }
+    function pairs(list) { (Array.isArray(list) ? list : []).forEach(function (p) { if (Array.isArray(p)) { addGn(p[0]); addEs(p[1]); } }); }
+    var c = all();
+    Object.keys(c).forEach(function (lv) {
+      var d = c[lv] || {};
+      (d.units || []).forEach(function (u) {
+        addGn(u.gn); addEs(u.es);
+        (u.days || []).forEach(function (day) {
+          if (!day || typeof day !== 'object') return;
+          var g = day.grammar || {};
+          (g.points || []).forEach(function (p) {
+            addGn(p.form); addEs(p.gloss);
+            (p.connect || []).forEach(function (x) { addGn(x.rule); });
+            (p.examples || []).forEach(function (x) { addGn(x.gn); addEs(x.es); pairs(x.parts); });
+            if (p.watch) { addGn(p.watch.bad); addGn(p.watch.good); }
+          });
+          ((g.compare || {}).forms || []).forEach(function (f) { addGn(f.form); addGn(f.gn); addEs(f.es); addEs(f.tag); });
+          var w = day.words || {};
+          addGn(w.gn); addEs(w.es);
+          (w.words || []).forEach(function (x) { addGn(x.gn); addEs(x.es); pairs(x.parts); });
+          ((w.sound || {}).pairs || []).forEach(function (p) { if (Array.isArray(p)) { addGn(p[0]); addEs(p[1]); addGn(p[2]); addEs(p[3]); } });
+          var s = day.skill || {};
+          addEs(s.es);
+          if (s.kind === 'reading') addGn(s.passage);
+          /* a dialogue's lines; the narrator's are Spanish at the first levels, and are left out */
+          (Array.isArray(s.audio) ? s.audio : []).forEach(function (l) { if (Array.isArray(l) && String(l[0]).toUpperCase() !== 'N') addGn(l[1]); });
+        });
+      });
+      Object.keys(d.items || {}).forEach(function (id) {
+        var it = d.items[id] || {};
+        if (it.kind === 'build') { (it.tiles || []).forEach(addGn); addGn(it.full); addEs(it.es); }
+        else if (it.kind === 'spell') { addGn(it.answer); addEs(it.prompt); }
+      });
+    });
+    lexicon = { gn: gn, es: es, small: small, cap: cap, low: low };
+    return lexicon;
+  }
+  function tally(text) {
+    var L = lexiconOf();
+    var e = 0, g = 0;
+    (C.norm(text).toLowerCase().match(WORD) || []).forEach(function (w) {
+      var a = L.gn[w] || 0;
+      var b = L.es[w] || 0;
+      if (GN_ONLY.test(w)) g += 2;
+      else if (ES_SMALL[w]) { if (!L.small[w]) e += 2; }
+      else if (L.cap[w] && !L.low[w]) return;
+      else if (b > 2 * a) e += 1;
+      else if (a > 2 * b) g += 1;
+    });
+    return { e: e, g: g };
+  }
+  /* a line's own words: what it quotes, its stage directions and its speaker's name set aside (when anything is left) */
+  function ownWords(t) {
+    var out = t.replace(/«[^«»]*»/g, ' ').replace(BRACKETS, ' ').replace(SPEAKER, '$1');
+    if (ANY_LETTER.test(out)) return out;
+    out = t.replace(BRACKETS, ' ').replace(SPEAKER, '$1');
+    return out;
+  }
+  /* «a» before a capital: the Spanish preposition in front of a name («A Itauguá.», «Va a Caacupé») */
+  var A_NAME = /(^|[^A-Za-záéíóúýüñÁÉÍÓÚÝÜÑãẽĩõũỹÃẼĨÕŨỸ'])[Aa]\s+[A-ZÑÁÉÍÓÚ]/;
+  C.langOf = function (text, item) {
+    if (item && item.area === 'mediation') return 'es';
+    var t = C.plain(text == null ? '' : String(text));
+    var out = ownWords(t);
+    if (/[¿¡]/.test(out)) return 'es';
+    var v = tally(out);
+    if (A_NAME.test(out)) v.e += 2;
+    if (v.e !== v.g) return v.e > v.g ? 'es' : 'gn';
+    /* a line that is nothing but a stage direction is Spanish */
+    if (!ANY_LETTER.test(out) && /\([^()]*[A-Za-z][^()]*\)/.test(t)) return 'es';
+    if (item && Array.isArray(item.options) && item.options.length) {
+      var e = 0, g = 0;
+      item.options.forEach(function (o) {
+        var p = ownWords(C.plain(o));
+        if (/[¿¡]/.test(p)) e += 2;
+        var x = tally(p);
+        e += x.e;
+        g += x.g;
+      });
+      /* by two votes or more: one stray word among the options (a loan, a name the lists have on one side only) is
+         not enough to call them all Spanish */
+      if (Math.abs(e - g) >= 2) return e > g ? 'es' : 'gn';
+    }
+    /* nothing in the text or in its options says: the item's question does, when it is one Spanish question and
+       nothing else (a Spanish question whose options are names: «¿Adónde va la mujer?» and four towns) */
+    if (item && typeof item.q === 'string' && item.q !== text) {
+      var q = C.plain(item.q).trim();
+      if (/^¿[^¿?]*\?$/.test(q) && q.indexOf('(   )') < 0 && !/[«»]/.test(q) && !/guaran/i.test(q) && tally(q).g === 0) return 'es';
+    }
+    return 'gn';
+  };
+  /* The pieces of a question, each with its language (`lang`), for a screen that prints it. segs are C.rich's
+     segments, or a screen's own made from them: every field of a segment is kept, its text is cut where the language
+     turns. A question can open with a stage direction in Spanish and go on in Guarani, so each line takes its own
+     language (a line that is all in brackets is a stage direction: Spanish); a Spanish line quotes Guarani between
+     « », so what is inside a quote is Guarani unless it reads as Spanish by the rule above («¿dónde?»); and inside
+     what is Spanish, a word that can only be Guarani is told apart (C.mixed). A line break comes back as a piece of
+     its own ({ t: '\n', nl: true }); a blank and a glossed word are never cut. */
+  C.tongues = function (segs, item) {
+    var rows = [[]];
+    (Array.isArray(segs) ? segs : []).forEach(function (g) {
+      if (!g) return;
+      if (g.blank) { rows[rows.length - 1].push(g); return; }
+      String(g.t || '').split('\n').forEach(function (part, i) {
+        if (i) rows.push([]);
+        if (part) rows[rows.length - 1].push(Object.assign({}, g, { t: part }));
+      });
+    });
+    var cut = [];
+    var q = -1;
+    var n = 0;
+    rows.forEach(function (row, k) {
+      var said = row.map(function (g) { return g.blank ? ' ' : g.t || ''; }).join('');
+      var base = /^\s*\([^()]*\)\s*$/.test(said) ? 'es' : C.langOf(said, item);
+      var par = false;
+      row.forEach(function (g) {
+        if (g.blank) { cut.push(Object.assign({}, g, { base: base, q: q })); return; }
+        var piece = '';
+        Array.from(g.t || '').forEach(function (ch) {
+          if (ch === '«' && q < 0 && !par) { piece += ch; cut.push(Object.assign({}, g, { t: piece, base: base, q: -1 })); piece = ''; q = n++; return; }
+          if (ch === '»' && q >= 0 && !par) { if (piece) cut.push(Object.assign({}, g, { t: piece, base: base, q: q })); piece = ch; q = -1; return; }
+          /* a stage direction inside a line («(Llega un vecino.) Mba'éichapa?»): a piece of its own, in Spanish */
+          if (ch === '(' && q < 0 && !par && base !== 'es') { if (piece) cut.push(Object.assign({}, g, { t: piece, base: base, q: -1 })); piece = ch; par = true; return; }
+          if (ch === ')' && par) { cut.push(Object.assign({}, g, { t: piece + ch, base: 'es', q: -1 })); piece = ''; par = false; return; }
+          piece += ch;
+        });
+        if (piece) cut.push(Object.assign({}, g, { t: piece, base: par ? 'es' : base, q: q }));
+      });
+      if (k < rows.length - 1) cut.push({ t: '\n', nl: true, blank: false, line: 'none', base: base, q: q });
+    });
+    var inside = {};
+    cut.forEach(function (g) { if (g.q >= 0) inside[g.q] = (inside[g.q] || '') + (g.blank ? ' ' : g.t); });
+    var out = [];
+    cut.forEach(function (g) {
+      var lang = g.q < 0 ? g.base : C.langOf(inside[g.q] || '');
+      var one = Object.assign({}, g, { lang: lang });
+      delete one.base;
+      delete one.q;
+      if (g.blank || g.ruby || g.nl || lang !== 'es') { out.push(one); return; }
+      C.mixed(g.t).forEach(function (m) { out.push(Object.assign({}, one, { t: m.t, lang: m.gn ? 'gn' : 'es' })); });
+    });
     return out;
   };
 
@@ -308,6 +512,45 @@
     if (own) return own;
     for (var k in c) if (c[k].items && c[k].items[id]) return c[k].items[id];
     return null;
+  };
+  /* ---------- the rule behind a question ----------
+     C.ruleOf(id) → { sid, tp, form, more, day }: the Teach page a question came from, for «Ver la regla» (the
+     notebook, its review), or null where there is no page to show. The content says which page: a grammar question
+     (a day's compare check, a drill item, an exam-style item; a grammar item of a week test) carries `point`, the id
+     of the point it drills ('a1u02d4.p1'; '' when no single page answers it), written with the question and checked
+     by the build (tools/build-course.mjs; brief/CONTENT-BRIEF.md says how it is written). Nothing is guessed here:
+     an id says the day and the step, not which of the day's two forms a question drills, and a matcher that read
+     the forms' pieces off the words of the question opened the wrong page for one question in six.
+     A question that names no point (a unit written before the field existed) is still placed as far as its id
+     places it: one of a study day belongs to that day's pages, which of them is not known, so the answer is the
+     day's first page with `day: true`, and the screens say «Ver las reglas del día» and name no form (the page
+     itself offers the day's other form); one of a review day or of a week test, which has no pages of its own, gets
+     none. more: the day has other pages (the screen offers them beside this one). Words questions, readings and
+     listenings, the level exam and the placement check have no rule page. */
+  C.ruleOf = function (id) {
+    var it = C.item(id);
+    var at = C.parse(id);
+    if (!it || !at) return null;
+    var step = it.step;
+    if (!(step === 'compare' || step === 'drill' || step === 'exam' || (step === 'test' && C.area(it.area).key === 'grammar'))) return null;
+    return C.withLevel(at.level, function () {
+      function pointsOf(daySid) {
+        var day = C.day(daySid);
+        return day && day.grammar && Array.isArray(day.grammar.points) ? day.grammar.points.filter(function (p) { return p && typeof p === 'object'; }) : [];
+      }
+      if (typeof it.point === 'string') {
+        /* the content's own word: this page, or (empty) none */
+        var m = /^([abc][12]u\d+d\d)\.p\d+$/i.exec(it.point);
+        var pts = m ? pointsOf(m[1]) : [];
+        for (var k = 0; k < pts.length; k++) if (pts[k].id === it.point) return { sid: m[1], tp: k, form: C.plain(pts[k].form || ''), more: pts.length > 1, day: false };
+        return null;
+      }
+      if (at.day === 't') return null;
+      var own = sid(at.unit, at.day);
+      var mine = pointsOf(own);
+      if (!mine.length) return null;
+      return { sid: own, tp: 0, form: C.plain(mine[0].form || ''), more: mine.length > 1, day: true };
+    });
   };
 
   /* ---------- saying it yourself ----------
@@ -798,6 +1041,10 @@
      do (every written week whole), it is the last day written, never the first: the path then stays on the last week
      done, and a lesson screen opened from Progreso still has a day to show (a week test has none) */
   C.current = function (state, status) {
+    /* a sealed session looked at again (`peek`: the host's, never saved; see handlers.go) is the one in use while its
+       screens are up, and the session picked (`cur`) stays where the learner stands */
+    var p = state.peek ? C.session(state.peek) : null;
+    if (p && p.ready && C.levelOf(p.id) === LEVEL) return p.id;
     var s = state.cur ? C.session(state.cur) : null;
     if (s && s.ready && C.levelOf(s.id) === LEVEL) return s.id;
     if (status.next) return status.next.id;
@@ -1087,6 +1334,15 @@
       /* the screen that opened the one on show, for the two kinds of screen with more than one door (a practice section,
          the notebook's review: handlers.go keeps it); null on every other screen */
       opener: (PRACTICE[state.screen] || state.screen === 'Review') && state.opener ? state.opener : null,
+      /* a rule looked up (C.ruleOf: «Ver la regla» in the notebook and its review, the notebook's «Reglas»): the Teach
+         page to show, { sid, tp, from }, while the teach screen is up for it (handlers.save puts it, handlers.go takes
+         it away). Like `opener`, it lives in the host's state while the app is open and is not a saved field: the
+         session in use (`cur`) and its page (`tp`) stay where the learner left them */
+      look: state.screen === 'Teach' && state.look && state.look.sid && C.day(state.look.sid) ? state.look : null,
+      /* back on the week path from a sealed day of another week that was looked at again (handlers.go): the week of
+         that day, for the path to open on as a week moved to with its arrows (0: the path opens as always). The
+         host's, like `look`: after the app is closed the path opens on the learner's own week */
+      wk: state.screen === 'Main' && state.wk ? state.wk : 0,
       mistakes: mine,
       /* the review that waits today (the tab bars' mark on Cuaderno, the week path's and the day's «para repasar»): n is
          what today's sitting asks, of the `due` that are due; size is a sitting, done what was reviewed today */
@@ -1116,6 +1372,15 @@
   /* the practice sections outside the plan of days: they record nothing of their own, so opening one is what marks the
      day as a day with study */
   var PRACTICE = { Leer: 1, Escribir: 1, Hablar: 1 };
+  /* The screens of a day: its page, its lessons, its week test, and the places a day leads to and comes back from
+     (the review's row, the three practice sections of a sealed day). A sealed session opened again, from the week
+     path or from the level's map, is looked at and not picked: save({ peek: id }) makes it the session in use while
+     these screens are up (C.current), and the session picked (`cur`, which is saved) does not move. Looking back must
+     not change where the learner stands: when it moved `cur` to a sealed day of week 1, the week path, Progreso and
+     the map gave week 1 as the learner's own, also after the app was closed and opened again. `peek` lives in the
+     host's state while the app is open and is not a saved field (as `look` and `opener`); `go` to any other screen
+     drops it, and so does picking a session (save({ cur })) or changing level */
+  var DAY_SCREENS = { Today: 1, Teach: 1, Compare: 1, Drill: 1, Exam: 1, Words: 1, Reading: 1, Listening: 1, WeekTest: 1, Review: 1, Leer: 1, Escribir: 1, Hablar: 1 };
   /* today added to the days with study, as a change to merge into the state (nothing when today is there already) */
   function sawToday(st, out) {
     var seen = C.sawDay(st.seen, C.now());
@@ -1136,7 +1401,18 @@
           /* The notebook's review has three doors as well (the notebook, the week path's row, the day's row). Its door
              is kept the same way, but its two ways out differ: «Volver al cuaderno» asks for the notebook and gets it,
              and its cross asks for the door by name (C.view gives `opener` while the review is up). */
-          if (to === 'Review' && from && from !== 'Review') out.opener = from;
+          if (to === 'Review' && from && from !== 'Review' && !(from === 'Teach' && st.look)) out.opener = from;
+          /* a rule looked up from the review (C.view: `look`) comes back to the review, whose own door stays the one
+             it was opened by (above); the lookup ends with the teach screen */
+          if (st.look && to !== 'Teach') out.look = null;
+          /* a sealed day looked at again ends with the day's screens (DAY_SCREENS). Back on the week path, the path
+             opens on that day's week, as a week moved to with the arrows (C.view: `wk`); any other screen forgets it */
+          if (st.peek && !DAY_SCREENS[to]) {
+            var looked = C.parse(st.peek);
+            out.peek = null;
+            if (to === 'Main' && looked) out.wk = looked.unit;
+          }
+          if (st.wk && to !== 'Main') out.wk = 0;
           return PRACTICE[to] ? sawToday(st, out) : out;
         });
       },
@@ -1144,11 +1420,11 @@
       level: function (lv) {
         set(function (st) {
           var was = st.level || 'A1';
-          if (lv === was) return { screen: st.plan ? 'Main' : 'Goal' };
+          if (lv === was) return { screen: st.plan ? 'Main' : 'Goal', peek: null, wk: 0 };
           var plans = Object.assign({}, st.plans || {});
           plans[was] = st.plan;
           var back = plans[lv] || null;
-          return { level: lv, plans: plans, plan: back, cur: null, tp: 0, screen: back ? 'Main' : 'Goal' };
+          return { level: lv, plans: plans, plan: back, cur: null, peek: null, wk: 0, tp: 0, screen: back ? 'Main' : 'Goal' };
         });
       },
       save: function (patch) {
@@ -1156,6 +1432,8 @@
           C.setLevel(st.level || 'A1');
           var out = {};
           Object.keys(patch).forEach(function (k) { if (k !== 'prog' && k !== 'result' && k !== 'typed' && k !== 'exam') out[k] = patch[k]; });
+          /* a session picked is where the learner stands from now on: nothing is looked back at any more */
+          if ('cur' in patch && !('peek' in patch) && st.peek) out.peek = null;
           /* words spelled are added to what is kept, never put in its place */
           if (patch.typed) out.typed = C.addTyped(st.typed, patch.typed);
           /* «lo usé»: an entry is added to the log (or today's is taken back), the log is never put in its place */

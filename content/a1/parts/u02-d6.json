@@ -20,7 +20,7 @@
       "es": "No voy. No hablo." }
    ],
    "check": {
-    "id": "a1u02d6.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u02d6.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d1.p2",
     "q": "Rosa: ^Moõguipa^ reju, Juan?\nJuan: (   ) kokuégui.",
     "options": ["Aha", "Aju", "Ou"],
     "answer": 2,
@@ -33,7 +33,7 @@
   },
   "drill": [
    {
-    "id": "a1u02d6.d1", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u02d6.d1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d2.p2",
     "q": "(Rosa habla de sus papás: van a Asunción esta mañana.)\nRosa: ^Ha'ekuéra^ (   ) Paraguaýpe ko pyhareve.",
     "options": ["aha", "reho", "roho", "oho"],
     "answer": 4,
@@ -45,7 +45,7 @@
     ]
    },
    {
-    "id": "a1u02d6.d2", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u02d6.d2", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d2.p1",
     "q": "(Ana le habla a Vicente.)\nAna: ^Ñande^ (   ) guaraníme, Vicente.",
     "options": ["jañe'ẽ", "ñañe'ẽ", "roñe'ẽ", "oñe'ẽ"],
     "answer": 2,
@@ -57,7 +57,7 @@
     ]
    },
    {
-    "id": "a1u02d6.d3", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u02d6.d3", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d3.p2",
     "q": "(Rosa cuenta dónde está su papá: ^en el país^.)\nRosa: Che ru oĩ (   ).",
     "options": ["tetãpe", "tetãgui", "tetãme", "tetãgua"],
     "answer": 3,
@@ -69,7 +69,7 @@
     ]
    },
    {
-    "id": "a1u02d6.d4", "kind": "choice", "area": "grammar", "label": "Elegí la palabra",
+    "id": "a1u02d6.d4", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u02d4.p2",
     "q": "Ana: (   ) reho, Vicente?\nVicente: ^Aha Ka'akupépe^.",
     "options": ["Moõpa", "Moõguipa", "Mávapa", "Mba'épa"],
     "answer": 1,
@@ -81,7 +81,7 @@
     ]
    },
    {
-    "id": "a1u02d6.d5", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+    "id": "a1u02d6.d5", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u02d5.p1", "join": "word",
     "before": "(Llueve.)\nRosa: Che sy ", "after": " ko pyhare.",
     "tiles": ["nd", "ou", "i"], "bank": [2, 0, 1],
     "hint": "Che sy es otra persona, y «viene» es ou, entera. El «no» la rodea: nd- delante y -i al final.",
@@ -90,7 +90,7 @@
     "explain": "nd- (no) + ou (viene) + -i (no) = ndoúi, «no viene». Las dos partes del «no» rodean al verbo, como en ndohói. La -i no se lleva el acento: queda en la u de ou, que ya no es la última vocal, y se escribe ú."
    },
    {
-    "id": "a1u02d6.d6", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+    "id": "a1u02d6.d6", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u02d3.p1", "join": "word",
     "before": "(Ana cuenta dónde está su mamá: en la pieza.)\nAna: Che sy oĩ ", "after": ".",
     "tiles": ["koty", "pe"], "bank": [1, 0],
     "hint": "Koty, «pieza», va primero y el sufijo pegado atrás. La última sílaba de koty es oral: ¿-pe o -me? Después fijate dónde queda el acento.",
@@ -101,21 +101,21 @@
   ],
   "exam": [
    {
-    "id": "a1u02d6.e1", "kind": "choice", "area": "grammar", "label": "Qué significa",
+    "id": "a1u02d6.e1", "kind": "choice", "area": "grammar", "label": "Qué significa", "point": "a1u02d5.p1",
     "q": "Rosa: Che sy _ndohói_ Itauguápe ko ka'aru.",
     "options": ["Mi mamá no va a Itauguá esta tarde.", "Mi mamá va a Itauguá esta tarde.", "Mi mamá no viene de Itauguá esta tarde.", "Yo no voy a Itauguá esta tarde."],
     "answer": 1,
     "explain": "Ndohói es «no va»: nd- y -i rodean a oho, «va», con o- porque Rosa habla de su mamá. Sin el «no» sería oho; «no viene de» pediría ou y -gui, Itauguágui; y «yo no voy» sería ndahái, con a-."
    },
    {
-    "id": "a1u02d6.e2", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+    "id": "a1u02d6.e2", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u02d2.p1",
     "q": "(Ana le habla a Vicente: hacen chipá los dos.)\nAna: Ñande (   ) chipa ko ka'aru.",
     "options": ["ñajapo", "ajapo", "jajapo", "ojapo"],
     "answer": 3,
     "explain": "Ñande, «nosotros con vos», pide ja-, y japo no tiene ninguna letra nasal, así que ja- se queda: jajapo, «hacemos, vos y yo». Ña- va solo delante de una raíz nasal, como en ñañe'ẽ; ajapo es «hago», Ana sola; y ojapo, «hace», otra persona."
    },
    {
-    "id": "a1u02d6.e3", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+    "id": "a1u02d6.e3", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u02d5.p1", "join": "word",
     "before": "(Juan se queda en la chacra.)\nJuan: Ko ka'aru ", "after": " távape.",
     "tiles": ["nd", "a", "ha", "i"], "bank": [2, 3, 1, 0],
     "full": "(Juan se queda en la chacra.)\nJuan: Ko ka'aru ndahái távape.",

@@ -42,56 +42,56 @@
   "explain": "Cheakãrasy es che-, «yo, me pasa», más akã, «cabeza», y rasy, «dolor»: «me duele la cabeza», todo en una sola palabra. «Estoy enferma» sería cherasy, sin akã; «estoy cansada», chekane'õ; y «tengo hambre», chevare'a."
  },
  {
-  "id": "a1u03t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u03t.7", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d1.p2",
   "q": "(Ana cuenta por qué su amigo no vino hoy a la escuela: está enfermo.)\nAna: Che angirũ (   ).",
   "options": ["nderasy", "irasy", "tasy", "hasy"],
   "answer": 4,
   "explain": "Che angirũ, «mi amigo», es otra persona, y rasy es de las palabras con tres formas, como téra, che réra, héra: tasy, cherasy, hasy. Para él o ella va hasy: Che angirũ hasy, «mi amigo está enfermo». Irasy no existe: esta palabra no lleva i-. Nderasy es «estás enfermo», hablándole a él, y Ana habla de él. Y tasy es la palabra suelta, «dolor, enfermedad», que no dice de quién."
  },
  {
-  "id": "a1u03t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u03t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d2.p1",
   "q": "(Es mediodía. Vicente cuenta qué hace él a esta hora.)\nVicente: (   ) ha ake.",
   "options": ["Chekaru", "Akaru", "Ikaru", "Karu"],
   "answer": 2,
   "explain": "Comer es una acción y Vicente habla de él mismo: a- más karu, «comer». Akaru ha ake, «como y duermo». Che- es para los estados y las cualidades, como chekane'õ: chekaru no es «como». Dice una cualidad, «soy comilón», y no lo que Vicente hace a esta hora. Ikaru lleva i-: habla de otra persona, y tampoco dice una acción. Y karu sin prefijo no dice quién come."
  },
  {
-  "id": "a1u03t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u03t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d3.p2",
   "q": "(Vicente le muestra a Rosa una foto de su mamá, Teresa.)\nVicente: Teresa (   ) che sy.",
   "options": ["ha'e", "che", "ikane'õ", "ndépa"],
   "answer": 1,
   "explain": "Vicente dice quién es Teresa: entre Teresa y che sy, ha'e hace de «es». Teresa ha'e che sy, «Teresa es mi mamá». Che es «yo» y no une nada. Ikane'õ es un estado, «está cansada», y acá Vicente dice quién es ella, no cómo está. Ndépa, «¿vos…?», pregunta, y Vicente afirma."
  },
  {
-  "id": "a1u03t.10", "kind": "choice", "area": "grammar", "label": "Elegí la respuesta",
+  "id": "a1u03t.10", "kind": "choice", "area": "grammar", "label": "Elegí la respuesta", "point": "a1u03d4.p2",
   "q": "(En el mercado, Juan conoce a Teresa.)\nJuan: Nde piko chokokue, Teresa?\nTeresa: (   ), che ñemuhára.",
   "options": ["Upéicha", "Aguyje", "Nahániri", "Héẽ"],
   "answer": 3,
   "explain": "Juan pregunta con piko, que suele sumar sorpresa, si Teresa es agricultora, chokokue. Ella dice che ñemuhára, «soy vendedora»: es otra cosa, así que responde que no, Nahániri, y dice lo que sí es. Héẽ y Upéicha dirían que sí es agricultora, y Aguyje, «gracias», no responde ni que sí ni que no."
  },
  {
-  "id": "a1u03t.11", "kind": "choice", "area": "grammar", "label": "Elegí la forma",
+  "id": "a1u03t.11", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u03d2.p2",
   "q": "(Ana llega a la casa de su abuela, y la abuela está contenta. Ana se lo cuenta a Vicente.)\nAna: Che jarýi (   ).",
   "options": ["ivy'a", "chevy'a", "avy'a", "ovy'a"],
   "answer": 4,
   "explain": "Vy'a, «alegrarse», se conjuga como una acción: para otra persona lleva o-, como okaru. Che jarýi ovy'a, «mi abuela está contenta». Ivy'a le pone la i- de los estados, como en ikane'õ, y vy'a no va así. Chevy'a tampoco va: vy'a no lleva che-, y además Ana habla de su abuela. Y avy'a es «estoy contenta», de Ana misma."
  },
  {
-  "id": "a1u03t.12", "kind": "choice", "area": "grammar", "label": "Elegí la frase",
+  "id": "a1u03t.12", "kind": "choice", "area": "grammar", "label": "Elegí la frase", "point": "a1u03d4.p1",
   "q": "Vicente quiere saber si el papá de Ana _está cansado_. ¿Cómo se lo pregunta a ella?",
   "options": ["Nde ru ikane'õ.", "Ikane'õpa nde ru?", "Pa ikane'õ nde ru?", "Ikane'õpa che ru?"],
   "answer": 2,
   "explain": "-pa es un sufijo: va pegado a la palabra que preguntás, acá el estado, y la persona viene después. Ikane'õpa nde ru?, «¿está cansado tu papá?». Nde ru ikane'õ, sin -pa, no pregunta: afirma «tu papá está cansado». Pa ikane'õ pone -pa suelto y adelante, y -pa ni va suelto ni empieza la oración. Ikane'õpa che ru? pregunta por el papá de Vicente, che ru, y él quiere saber del papá de Ana: nde ru."
  },
  {
-  "id": "a1u03t.13", "kind": "choice", "area": "grammar", "label": "Cuál está bien escrita",
+  "id": "a1u03t.13", "kind": "choice", "area": "grammar", "label": "Cuál está bien escrita", "point": "a1u03d5.p2",
   "q": "Ana anota cuatro palabras de la semana. Según la regla del acento del guaraní, solo una está _bien escrita_. ¿Cuál?",
   "options": ["Ypakaraí", "Itauguápe", "Paraguaipe", "ñandutí"],
   "answer": 2,
   "explain": "Itauguápe está bien: Itaugua es aguda, I-tau-GUA, y sola va sin tilde, pero -pe no se lleva el acento, así que la a tónica ya no es la última vocal y se escribe á: Itauguápe, «a Itauguá». A Paraguaipe le falta la tilde: Paraguái ya la lleva en la á, y con -pe se queda donde estaba, Paraguáipe. Ypakaraí y ñandutí llevan la tilde del castellano; en guaraní son agudas y van sin marca: Ypakarai, ñanduti."
  },
  {
-  "id": "a1u03t.14", "kind": "build", "area": "grammar", "label": "Armá la palabra", "join": "word",
+  "id": "a1u03t.14", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u03d4.p2", "join": "word",
   "before": "(El médico está con la abuela. Juan quiere pasar.)\nJuan: Ikatúpa aike?\nRosa: Nahániri, ", "after": ".",
   "tiles": ["nda", "ikatu", "i"], "bank": [2, 0, 1],
   "full": "(El médico está con la abuela. Juan quiere pasar.)\nJuan: Ikatúpa aike?\nRosa: Nahániri, ndaikatúi.",

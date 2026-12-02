@@ -246,6 +246,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Juan le pregunta a Rosa cómo se llama ^la mamá de ella^.\nJuan: Mba'éichapa héra (   ) sy?",
       "options": [
        "che",
@@ -266,6 +267,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Ana le muestra a Juan una foto de ^la abuela de ella^.)\nJuan: Mávapa ha'e?\nAna: Ha'e (   ) jarýi.",
       "options": [
        "nde",
@@ -286,6 +288,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Juan: Mba'éichapa héra (   ) ^memby^, Rosa?",
       "options": [
        "nde",
@@ -306,6 +309,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí el orden",
+      "point": "p1",
       "q": "Vicente habla de ^la casa de su abuela^.\nVicente: (   ) iporã.",
       "options": [
        "Róga che jarýi",
@@ -326,6 +330,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Ana vive con su familia. Le muestra la casa a Juan.)\nAna: (   ) róga iporã. ^(nuestra casa)^",
       "options": [
        "Ore",
@@ -346,6 +351,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la oración",
+      "point": "p1",
       "join": "sentence",
       "before": "Aha",
       "after": ".",
@@ -369,6 +375,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la oración",
+      "point": "p2",
       "join": "sentence",
       "before": "Moõpa",
       "after": "?",
@@ -394,6 +401,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p1",
       "q": "Vicente: _Che sy ha che ru_ oñe'ẽ guaraníme.",
       "options": [
        "Tu mamá y tu papá hablan guaraní.",
@@ -409,6 +417,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Rosa le pregunta a Juan por el amigo de él.)\nRosa: Mba'éichapa héra (   ) angirũ, Juan?",
       "options": [
        "nde",
@@ -424,6 +433,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la oración",
+      "point": "p2",
       "join": "sentence",
       "before": "(Juan le pregunta a Rosa por la casa del papá de ella.)\nJuan: Moõpa",
       "after": "?",
@@ -445,7 +455,7 @@
    },
    "words": {
     "es": "La foto de la familia",
-    "intro": "La foto del domingo, en el patio y con tereré. Tocá cada persona: todas van con che, «mi». Fijate quién lo dice: «hijo» e «hija» cambian según quién habla. La mamá dice memby; el papá, ra'y y rajy.",
+    "intro": "La foto del domingo, en el patio y con tereré. Tocá cada palabra: todas van con che, «mi». Fijate quién lo dice: «hijo» e «hija» cambian según quién habla. La mamá dice memby; el papá, ra'y y rajy.",
     "sound": {
      "focus": "La tilde en dos vocales juntas: jarýi, ramói",
      "letters": [
@@ -997,6 +1007,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Ana habla de ^las mujeres^ del barrio: «(   ) opurahéi.»",
       "options": [
        "Kuñakuéra",
@@ -1017,6 +1028,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Ana habla de ^los pájaros^ del patio: «(   ) opurahéi ko pyhareve.»",
       "options": [
        "Guyrakuéra",
@@ -1037,6 +1049,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Ana le pregunta a Rosa dónde están ^los hijos de Rosa^: «Ne (   ) moõpa oĩ?»",
       "options": [
        "membynguéra",
@@ -1057,6 +1070,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Vicente habla de ^sus amigos^: «Che (   ) oĩ [ko'ápe|aquí].»",
       "options": [
        "angirũkuéra",
@@ -1077,6 +1091,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Rosa habla de ^las casas^ del barrio: «(   ) iporã.»",
       "options": [
        "Oganguéra",
@@ -1097,6 +1112,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "Mbo'ehára oñe'ẽ ",
       "after": ".",
@@ -1120,6 +1136,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "",
       "after": " oñe'ẽ guaraníme.",
@@ -1143,6 +1160,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p1",
       "q": "Ana: _Che membykuéra_ oho mbo'ehaópe.",
       "options": [
        "Mi hijo va a la escuela.",
@@ -1158,6 +1176,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Rosa habla de las niñas de la escuela.)\nRosa: (   ) opurahéi mbo'ehaópe.",
       "options": [
        "Mitãkuñakuéra",
@@ -1173,6 +1192,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "Che sy oñe'ẽ ",
       "after": ".",
@@ -1664,6 +1684,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Juan señala un perro que está ^al lado de Rosa^.)\nJuan: (   ) jagua iporã.",
       "options": [
        "Ko",
@@ -1684,6 +1705,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Ana tiene ^un gato en brazos^.)\nAna: (   ) mbarakaja iporã.",
       "options": [
        "Amo",
@@ -1704,6 +1726,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Vicente señala ^una casa lejos, al final de la calle^.)\nVicente: (   ) óga ituicha.",
       "options": [
        "Ko",
@@ -1724,6 +1747,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Ana tiene ^dos libros en la mano^.)\nAna: (   ) aranduka iporã.",
       "options": [
        "Ko'ã",
@@ -1744,6 +1768,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Juan habla de ^los chicos que están con Rosa^.)\nJuan: (   ) mitã oñe'ẽ guaraníme.",
       "options": [
        "Ko'ã",
@@ -1764,6 +1789,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "a1u03d5.p2",
       "join": "word",
       "before": "Umi kavaju oĩ ",
       "after": ".",
@@ -1785,6 +1811,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la oración",
+      "point": "p2",
       "join": "sentence",
       "before": "",
       "after": "umi mbarakaja iporã.",
@@ -1810,6 +1837,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p1",
       "q": "Rosa: _Amo óga_ ituicha.",
       "options": [
        "Esta casa",
@@ -1825,6 +1853,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "(Juan señala dos gallinas al fondo del patio, lejos de él y de Rosa.)\nJuan: (   ) ryguasu ituicha.",
       "options": [
        "Ko",
@@ -1840,6 +1869,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la oración",
+      "point": "p2",
       "join": "sentence",
       "before": "",
       "after": "ko'ã vaka oĩ korapýpe.",
@@ -2309,6 +2339,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Rosa quiere saber quién es ^la mujer de la foto^.\nRosa: (   ) pe kuña?",
       "options": [
        "Mba'épa",
@@ -2329,6 +2360,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Juan: (   ) ha'e?\nRosa: ^Che sy.^",
       "options": [
        "Moõpa",
@@ -2349,6 +2381,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Ana: (   ) reipota?\nVicente: ^Mandi'o.^",
       "options": [
        "Mávapa",
@@ -2369,6 +2402,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p2",
       "q": "Vicente: (   ) [he'ise|significa] «korapy»?\nAna: ^«Patio».^",
       "options": [
        "Mboýpa",
@@ -2389,6 +2423,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Cómo se escribe",
+      "point": "p1",
       "q": "Rosa pregunta ^quién^ es el muchacho de allá.\nRosa: (   ) amo [karia'y|muchacho]?",
       "options": [
        "Mãvapa",
@@ -2409,6 +2444,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "",
       "after": " he'ise «ramói»?",
@@ -2430,6 +2466,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "",
       "after": " ko mitã?",
@@ -2453,6 +2490,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p2",
       "q": "Rosa: _Mba'épa he'ise «kuñataĩ»?_",
       "options": [
        "¿Quién es esa chica?",
@@ -2468,6 +2506,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Juan: (   ) amo kuña?\nRosa: Che jarýi.",
       "options": [
        "Mba'épa",
@@ -2483,6 +2522,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p2",
       "join": "word",
       "before": "(Juan le pregunta a Rosa por el papá de ella.)\nJuan: ",
       "after": " héra nde ru?",
@@ -2969,6 +3009,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Vicente cuenta las sillas del patio: ^tres^.\nVicente: Oĩ (   ).",
       "options": [
        "mbohapy apyka",
@@ -2989,6 +3030,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Rosa tiene ^dos^ hijos.)\nAna: Mboýpa ne memby, Rosa?\nRosa: (   ).",
       "options": [
        "Mbohapy",
@@ -3009,6 +3051,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "(Ana cuenta las gallinas del patio: ^cinco^.)\nAna: Oĩ (   ) ryguasu korapýpe.",
       "options": [
        "irundy",
@@ -3029,6 +3072,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la respuesta",
+      "point": "p2",
       "q": "(El chipá cuesta ^dos mil^ guaraníes.)\nRosa: Mboýpa ovale ko chipa?\nVendedor: (   )",
       "options": [
        "Mokõi chipa.",
@@ -3049,6 +3093,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "p1",
       "q": "Rosa habla de ^sus dos hijos^.\nRosa: Areko mokõi (   ).",
       "options": [
        "membykuéra",
@@ -3069,6 +3114,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "Ana: Mboy ",
       "after": " rereko, Vicente?",
@@ -3090,6 +3136,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la oración",
+      "point": "p2",
       "join": "sentence",
       "before": "Rosa:",
       "after": " kesu?\nVendedor: Diez mil.",
@@ -3115,6 +3162,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "p1",
       "q": "Ramona: _Areko mbohapy memby._",
       "options": [
        "Tengo dos hijos.",
@@ -3130,6 +3178,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la respuesta",
+      "point": "p2",
       "q": "(En la despensa.)\nAna: Mboýpa ovale ko so'o?\nVendedor: (   )",
       "options": [
        "Pa.",
@@ -3145,6 +3194,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "p1",
       "join": "word",
       "before": "(Juan le pregunta a Rosa por el hijo de ella.)\nJuan: Mboy ",
       "after": " oguereko ne memby?",
@@ -3382,6 +3432,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u04d4.p1",
       "q": "Rosa pregunta por ^el muchacho de la foto^.\nRosa: (   ) amo karia'y?\nJuan: ^Che ra'y.^",
       "options": [
        "Mba'épa",
@@ -3402,6 +3453,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u04d1.p2",
       "q": "Vicente le pregunta a Juan cómo se llama ^la esposa de él^.\nVicente: Mba'éichapa héra (   ) rembireko, Juan?",
       "options": [
        "nde",
@@ -3422,6 +3474,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u04d2.p1",
       "q": "Rosa habla de ^las gallinas^ del patio.\nRosa: (   ) oĩ korapýpe.",
       "options": [
        "Ryguasunguéra",
@@ -3442,6 +3495,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u04d3.p1",
       "q": "(Juan y Rosa están en la puerta. Juan señala ^un caballo al fondo del patio, lejos de los dos^.)\nJuan: (   ) kavaju ituicha.",
       "options": [
        "Amo",
@@ -3462,6 +3516,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u04d5.p1",
       "q": "Vicente cuenta ^a los chicos^ del patio: son ^cuatro^.\nVicente: Oĩ irundy (   ).",
       "options": [
        "mitãnguéra",
@@ -3482,6 +3537,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "a1u04d2.p1",
       "join": "word",
       "before": "(Ana habla de las casas de su pueblo.)\nAna: Itauguápe ",
       "after": " iporã.",
@@ -3503,6 +3559,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "a1u04d4.p2",
       "join": "word",
       "before": "",
       "after": " oĩ korapýpe?",
@@ -3526,6 +3583,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Qué significa",
+      "point": "a1u04d1.p2",
       "q": "Rosa: _Ne membykuéra moõpa oĩ?_",
       "options": [
        "¿Dónde están tus hijos?",
@@ -3541,6 +3599,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
+      "point": "a1u04d3.p1",
       "q": "(Vicente tiene un chipá en la mano. Ana, desde la puerta, se lo señala.)\nAna: (   ) chipa iporã.",
       "options": [
        "Umi",
@@ -3556,6 +3615,7 @@
       "kind": "build",
       "area": "grammar",
       "label": "Armá la palabra",
+      "point": "a1u04d5.p1",
       "join": "word",
       "before": "Mboy ",
       "after": " rereko?",
@@ -3868,6 +3928,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u04d1.p2",
    "q": "Juan: Mba'éichapa héra (   ) ramói, Rosa?",
    "options": [
     "che",
@@ -3883,6 +3944,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u04d4.p2",
    "q": "(En la despensa.)\nVendedor: (   ) reipota?\nAna: Kamby ha kesu.",
    "options": [
     "Mba'épa",
@@ -3898,6 +3960,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u04d3.p1",
    "q": "(Rosa señala un árbol lejos, al final de la calle.)\nRosa: (   ) yvyra ituicha.",
    "options": [
     "Ko",
@@ -3913,6 +3976,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u04d3.p2",
    "q": "(Vicente toca dos sillas que tiene al lado. Al fondo del patio hay otras.)\nVicente: (   ) apyka iporã.",
    "options": [
     "Ko",
@@ -3928,6 +3992,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u04d4.p1",
    "q": "Vicente: (   ) pe karia'y?\nAna: Che angirũ.",
    "options": [
     "Mávapa",
@@ -3943,6 +4008,7 @@
    "kind": "choice",
    "area": "grammar",
    "label": "Elegí la forma",
+   "point": "a1u04d5.p1",
    "q": "(Rosa habla de su hija, que tiene cinco años.)\nRosa: Che memby oguereko po (   ).",
    "options": [
     "arykuéra",
@@ -3958,6 +4024,7 @@
    "kind": "build",
    "area": "grammar",
    "label": "Armá la palabra",
+   "point": "a1u04d2.p1",
    "join": "word",
    "before": "(Ana le escribe a la escuela de sus hijos.)\nAna: Aguyje ",
    "after": ".",
@@ -3980,6 +4047,7 @@
    "kind": "build",
    "area": "grammar",
    "label": "Armá la palabra",
+   "point": "a1u04d5.p1",
    "join": "word",
    "before": "(Vicente le pregunta a Ana por el papá de ella.)\nVicente: Mboy ",
    "after": " oguereko nde ru?",

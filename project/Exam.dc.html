@@ -62,10 +62,10 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ q.hasPassage }}" hint-placeholder-val="{{ false }}"><div lang="gn" style="margin-top: 8px; max-height: 260px; overflow-y: auto; flex-shrink: 0; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; font-family: 'Andika', 'Nunito', sans-serif; font-weight: 400; white-space: pre-line; overflow-wrap: anywhere; font-size: {{ q.passSize }}; line-height: {{ q.passLead }}">{{ q.passageText }}</div></sc-if>
 
 <sc-if value="{{ q.isChoice }}" hint-placeholder-val="{{ true }}">
-<div lang="gn" style="margin-top: 8px; flex-shrink: 0; border-radius: 18px; background: #FFFFFF; border: 2px solid #1B2440; font-family: 'Andika', 'Nunito', sans-serif; font-weight: 400; overflow-wrap: anywhere; padding: {{ q.qPad }}; font-size: {{ q.qSize }}; line-height: {{ q.qLead }}"><sc-for list="{{ q.segs }}" as="g" hint-placeholder-count="3"><sc-if value="{{ g.text }}" hint-placeholder-val="{{ true }}"><span style="white-space: pre-line; border-bottom: {{ g.line }}">{{ g.t }}</span></sc-if><sc-if value="{{ g.blank }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="espacio en blanco" style="display: inline-block; width: 40px; height: 22px; margin: 0 3px; border-bottom: 2px solid #1B2440; vertical-align: text-bottom"></span></sc-if></sc-for></div>
-<div lang="gn" style="flex-shrink: 0; display: flex; flex-direction: column; margin-top: {{ q.optTop }}; gap: {{ q.optGap }}">
+<div lang="{{ q.qLang }}" style="margin-top: 8px; flex-shrink: 0; border-radius: 18px; background: #FFFFFF; border: 2px solid #1B2440; font-family: 'Andika', 'Nunito', sans-serif; font-weight: 400; overflow-wrap: anywhere; padding: {{ q.qPad }}; font-size: {{ q.qSize }}; line-height: {{ q.qLead }}"><sc-for list="{{ q.segs }}" as="g" hint-placeholder-count="3"><sc-if value="{{ g.text }}" hint-placeholder-val="{{ true }}"><span lang="{{ g.lang }}" style="white-space: pre-line; border-bottom: {{ g.line }}">{{ g.t }}</span></sc-if><sc-if value="{{ g.blank }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="espacio en blanco" style="display: inline-block; width: 40px; height: 22px; margin: 0 3px; border-bottom: 2px solid #1B2440; vertical-align: text-bottom"></span></sc-if></sc-for></div>
+<div style="flex-shrink: 0; display: flex; flex-direction: column; margin-top: {{ q.optTop }}; gap: {{ q.optGap }}">
 <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
-<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height: {{ o.minH }}; padding: 6px 14px; border-radius: 14px; display: flex; align-items: center; gap: 10px; font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 700; text-align: left; overflow-wrap: anywhere; border: {{ o.border }}; background: {{ o.bg }}; box-shadow: {{ o.shadow }}; transform: {{ o.press }}"><span style="flex-shrink: 0; font-family: 'Nunito', 'Avenir Next', sans-serif; font-size: 12px; font-weight: 800; color: {{ o.numColor }}">{{ o.n }}</span><span style="min-width: 0">{{ o.label }}</span></button>
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height: {{ o.minH }}; padding: 6px 14px; border-radius: 14px; display: flex; align-items: center; gap: 10px; font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 700; text-align: left; overflow-wrap: anywhere; border: {{ o.border }}; background: {{ o.bg }}; box-shadow: {{ o.shadow }}; transform: {{ o.press }}"><span style="flex-shrink: 0; font-family: 'Nunito', 'Avenir Next', sans-serif; font-size: 12px; font-weight: 800; color: {{ o.numColor }}">{{ o.n }}</span><span lang="{{ o.lang }}" style="min-width: 0">{{ o.label }}</span></button>
 </sc-for>
 </div>
 </sc-if>
@@ -74,7 +74,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ q.hasEs }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 8px; flex-shrink: 0; font-size: 18px; font-weight: 800; line-height: 1.35; white-space: pre-line">{{ q.es }}</div></sc-if>
 <div style="margin-top: 2px; flex-shrink: 0; font-size: 12px; font-weight: 500; line-height: 1.45; color: #5A6382">{{ q.how }}</div>
 <div lang="gn" style="margin-top: 8px; flex-shrink: 0; padding: 14px 12px; border-radius: 18px; background: #FFFFFF; border: 2px solid #1B2440; display: flex; flex-direction: column; gap: 10px; font-family: 'Andika', 'Nunito', sans-serif; font-size: 17px; font-weight: 400">
-<sc-for list="{{ q.preLines }}" as="p" hint-placeholder-count="1"><div style="overflow-wrap: anywhere">{{ p.t }}</div></sc-for>
+<sc-for list="{{ q.preLines }}" as="p" hint-placeholder-count="1"><div lang="{{ p.lang }}" style="overflow-wrap: anywhere">{{ p.t }}</div></sc-for>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px">
 <sc-if value="{{ q.hasBefore }}" hint-placeholder-val="{{ false }}"><div style="overflow-wrap: anywhere">{{ q.before }}</div></sc-if>
 <sc-if value="{{ q.word }}" hint-placeholder-val="{{ true }}">
@@ -93,7 +93,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-if>
 <sc-if value="{{ q.hasAfter }}" hint-placeholder-val="{{ false }}"><div style="overflow-wrap: anywhere; margin-left: {{ q.afterPull }}">{{ q.after }}</div></sc-if>
 </div>
-<sc-for list="{{ q.postLines }}" as="p" hint-placeholder-count="1"><div style="overflow-wrap: anywhere">{{ p.t }}</div></sc-for>
+<sc-for list="{{ q.postLines }}" as="p" hint-placeholder-count="1"><div lang="{{ p.lang }}" style="overflow-wrap: anywhere">{{ p.t }}</div></sc-for>
 </div>
 <div style="margin-top: 14px; flex-shrink: 0; font-size: 12px; font-weight: 800; color: #5A6382">Fichas</div>
 <div lang="gn" style="margin-top: 6px; flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-family: 'Andika', 'Nunito', sans-serif">
@@ -136,12 +136,12 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ r.ok }}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Correcta" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
 <sc-if value="{{ r.bad }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C7361E" stroke-width="4" stroke-linecap="round" role="img" aria-label="Incorrecta" style="flex-shrink: 0"><path d="M6 6l12 12M18 6L6 18"/></svg></sc-if>
 <div style="flex-grow: 1; flex-shrink: 0">{{ r.title }}</div>
-<sc-if value="{{ r.answered }}" hint-placeholder-val="{{ false }}"><div style="min-width: 0; font-weight: 700; color: #5A6382; text-align: right; overflow-wrap: anywhere">Tu respuesta: <span lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif">{{ r.yours }}</span></div></sc-if>
+<sc-if value="{{ r.answered }}" hint-placeholder-val="{{ false }}"><div style="min-width: 0; font-weight: 700; color: #5A6382; text-align: right; overflow-wrap: anywhere">Tu respuesta: <span lang="{{ r.yoursLang }}" style="font-family: 'Andika', 'Nunito', sans-serif">{{ r.yours }}</span></div></sc-if>
 <sc-if value="{{ r.blankAnswer }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 700; color: #5A6382">Sin respuesta</div></sc-if>
 </div>
-<div lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere"><sc-for list="{{ r.full }}" as="g" hint-placeholder-count="3"><span style="border-radius: 4px; background: {{ g.bg }}; padding: {{ g.pad }}; border-bottom: {{ g.line }}">{{ g.t }}</span></sc-for></div>
+<div lang="{{ r.fullLang }}" style="font-family: 'Andika', 'Nunito', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere"><sc-for list="{{ r.full }}" as="g" hint-placeholder-count="3"><span lang="{{ g.lang }}" style="border-radius: 4px; background: {{ g.bg }}; padding: {{ g.pad }}; border-bottom: {{ g.line }}">{{ g.t }}</span></sc-for></div>
 <sc-if value="{{ r.hasEs }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 500; line-height: 1.4; color: #5A6382; white-space: pre-line">{{ r.es }}</div></sc-if>
-<sc-if value="{{ r.hasAns }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 800; line-height: 1.4">La correcta: <span lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700">{{ r.ans }}</span></div></sc-if>
+<sc-if value="{{ r.hasAns }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 800; line-height: 1.4">La correcta: <span lang="{{ r.ansLang }}" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700">{{ r.ans }}</span></div></sc-if>
 <sc-if value="{{ r.hasWhy }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; font-weight: 500; line-height: 1.45">{{ r.why }}</div></sc-if>
 <button onClick="{{ r.tell }}" aria-label="{{ r.tellAria }}" style="align-self: flex-start; min-height: 44px; margin: -8px 0 -12px; padding: 0; border: 0; background: none; color: #5A6382; font-size: 12px; font-weight: 800; text-align: left">¿Algo raro? Avisar</button>
 <sc-if value="{{ r.said }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 12px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere"><sc-if value="{{ r.thanks }}" hint-placeholder-val="{{ false }}"><span lang="gn">Aguyje</span> · </sc-if>{{ r.tellText }}<sc-if value="{{ r.manual }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 2px; font-weight: 500; user-select: all; -webkit-user-select: all"><sc-for list="{{ r.code }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></sc-if></div></sc-if>
@@ -430,12 +430,15 @@ return C.plain((Array.isArray(it.short) && it.short[a - 1]) || it.options[a - 1]
 /* the whole sentence or word with the answer in place, for the result row */
 fullOf(it) {
 const C = window.gnCourse;
-const look = (g) => ({ t: g.t, bg: g.bg, pad: g.pad, line: g.line });
-if (it.kind === 'build') return flush(C.rich(it.full || it.tiles.join(it.join === 'word' ? '' : ' '), { ruby: false })).map(look);
-if (it.kind === 'spell') return [{ t: C.norm(it.answer), bg: '#FFE9B0', pad: '0 2px', line: 'none' }];
-if (it.full) return flush(C.rich(it.full, { ruby: false })).map(look);
+const look = (g) => ({ t: g.t, bg: g.bg || 'transparent', pad: g.pad || '0', line: g.line || 'none', lang: g.lang || 'gn' });
+/* each piece of the row carries its own language (gnCourse.tongues, the rule the notebook and its review share): a
+   «Qué significa» question is a Spanish line that quotes a Guarani word, a dialogue opens with a stage direction */
+const said = (segs) => C.tongues(flush(segs), it).map(look);
+if (it.kind === 'build') return said(C.rich(it.full || it.tiles.join(it.join === 'word' ? '' : ' '), { ruby: false }));
+if (it.kind === 'spell') return [{ t: C.norm(it.answer), bg: '#FFE9B0', pad: '0 2px', line: 'none', lang: 'gn' }];
+if (it.full) return said(C.rich(it.full, { ruby: false }));
 const answer = C.plain(it.options[it.answer - 1] || '');
-return flush(C.rich(it.q || '', { ruby: false, clue: 'line' }).map((g) => (g.blank ? { t: answer, bg: '#FFE9B0', pad: '0 2px', line: 'none' } : g))).map(look);
+return said(C.rich(it.q || '', { ruby: false, clue: 'line' }).map((g) => (g.blank ? { t: answer, bg: '#FFE9B0', pad: '0 2px', line: 'none' } : g)));
 }
 /* right answers per area, for the week test's result */
 areas(list, answers) {
@@ -473,14 +476,17 @@ let keys = [];
 let typed = '';
 if (kind === 'choice') {
 ready = Number.isInteger(a);
-/* exam conditions: no glosses, no highlights; the underline of the word asked about stays */
-segs = C.rich(it.q || '', { ruby: false, hl: false }).map((g) => ({ t: g.t, text: !g.blank, blank: !!g.blank, line: g.line }));
+/* exam conditions: no glosses, no highlights; the underline of the word asked about stays. Each piece carries its
+   own language (gnCourse.tongues): the question is Spanish that quotes Guarani as often as it is Guarani */
+segs = C.tongues(C.rich(it.q || '', { ruby: false, hl: false }), it).map((g) => ({ t: g.t, text: !g.blank, blank: !!g.blank, line: g.line || 'none', lang: g.lang }));
 opts = it.options.map((label, k) => {
 const num = k + 1;
 const on = a === num;
 return {
 n: num,
 label: C.plain(label),
+/* an option is Spanish or Guarani by the engine's rule: the four meanings of «Qué significa» are Spanish */
+lang: C.langOf(C.plain(label), it),
 minH: it.passage ? '48px' : '50px',
 on,
 pick: () => this.setAnswer(num),
@@ -559,20 +565,21 @@ isSpell: kind === 'spell',
 hasPassage: !!(it && it.passage),
 passageText: it && it.passage ? C.plain(it.passage) : '',
 segs,
+qLang: kind === 'choice' ? C.langOf(C.plain(it.q || ''), it) : 'gn',
 hasEs: !!es,
 /* the Spanish meaning asked for: quoted when it is one line, as a little script when it is a dialogue */
 es: !es ? '' : es.indexOf('\n') >= 0 ? es : '«' + es.replace(/\.$/, '') + '»',
 how: word ? 'Ordená las fichas: juntas forman una sola palabra.' : 'Ordená las fichas para decirlo en guaraní.',
 word,
 sentence: kind === 'build' && !word,
-preLines: pre.slice(0, -1).filter((t) => t.trim()).map((t) => ({ t })),
+preLines: pre.slice(0, -1).filter((t) => t.trim()).map((t) => ({ t, lang: C.langOf(t, it) })),
 hasBefore: !!beforeText.trim(),
 before: beforeText,
 hasAfter: !!afterText.trim(),
 after: afterText,
 /* punctuation right after the slots sits close to the last tile */
 afterPull: /^[.,;:!?…»)]/.test(afterText) ? '-6px' : '0',
-postLines: post.slice(1).filter((t) => t.trim()).map((t) => ({ t })),
+postLines: post.slice(1).filter((t) => t.trim()).map((t) => ({ t, lang: C.langOf(t, it) })),
 prompt: kind === 'spell' ? C.plain(it.prompt || '') : '',
 };
 const last = ix >= n - 1;
@@ -585,6 +592,7 @@ if (!why && item.kind === 'spell' && !ok && mine) why = C.spell(mine, item.answe
 const hasBlank = item.kind === 'choice' && !item.full && C.rich(item.q || '').some((g) => g.blank);
 const extra = item.kind === 'choice' && !item.full && !hasBlank ? item.answer + ' ' + C.plain(item.options[item.answer - 1] || '') : '';
 const gloss = item.kind === 'build' ? C.plain(item.es || '') : item.kind === 'spell' ? C.plain(item.prompt || '') : '';
+const full = this.fullOf(item);
 return {
 ok,
 bad: !ok,
@@ -592,11 +600,14 @@ title: (k + 1) + ' · ' + C.area(item.area).es,
 answered: !ok && !!mine,
 blankAnswer: !ok && !mine,
 yours: mine,
-full: this.fullOf(item),
+yoursLang: C.langOf(mine, item),
+full,
+fullLang: (full.filter((g) => /\S/.test(g.t || ''))[0] || { lang: 'gn' }).lang,
 hasEs: !!gloss,
 es: gloss,
 hasAns: !!extra,
 ans: extra,
+ansLang: extra ? C.langOf(C.plain(item.options[item.answer - 1] || ''), item) : 'gn',
 hasWhy: !!why,
 why,
 };
