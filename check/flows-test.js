@@ -176,13 +176,18 @@ let BASE = '';
 const phone = (browser, extra) => browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: IPHONE, ...(extra || {}) });
 /* every page: console errors and warnings, page errors and failed requests are written down against the part */
 const problems = [];
+const late = [];
+const LATE_LINE = /was preloaded using link preload but not used within a few seconds/;
 async function newPage(ctx, label) {
   const page = await ctx.newPage();
   page.__label = label;
   /* page.__expect (a pattern): what a check has arranged itself and is not a problem (part V refuses a sound file on
      purpose: the 503, and the browser's line about it) */
   const noted = (what) => { if (!(page.__expect && page.__expect.test(what))) problems.push({ part, page: label, what }); };
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') noted(m.type() + ': ' + m.text().slice(0, 300)); });
+  /* Chromium's «… was preloaded using link preload but not used within a few seconds from the window's load event»
+     is a clock, not a fault (a page slow to draw its first word, as on a busy machine): counted apart, and said once
+     at the end. check/platform-test.js checks that each preloaded face is used */
+  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { if (LATE_LINE.test(m.text())) late.push(part + ', ' + label); else noted(m.type() + ': ' + m.text().slice(0, 300)); } });
   page.on('pageerror', (e) => noted('pageerror: ' + String(e).slice(0, 300)));
   page.on('response', (r) => { if (r.status() >= 400) noted('HTTP ' + r.status() + ' ' + r.url()); });
   page.on('requestfailed', (r) => noted('request failed ' + r.url() + ' ' + ((r.failure() && r.failure().errorText) || '')));
@@ -5659,9 +5664,25 @@ async function partW(browser) {
   await ctx.close();
 }
 
+/* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
+   run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
+   run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
+   says that the date changed. The whole run is given 45 minutes, one or two parts 15. */
+const dateOf = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+async function pastMidnight() {
+  const now = new Date();
+  const left = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
+  const need = (ONLY.length && ONLY.length <= 2 ? 15 : 45) * 6e4;
+  if (left > need || process.env.FLOWS_NOWAIT) return;
+  console.log(`midnight is ${Math.ceil(left / 6e4)} minute(s) away and this run counts days: it starts when the date has changed (FLOWS_NOWAIT=1 starts at once)`);
+  await new Promise((r) => setTimeout(r, left + 5000));
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIR, 'index.html'))) throw new Error('no app in ' + DIR);
   fs.mkdirSync(OUT, { recursive: true });
+  await pastMidnight();
+  const startedOn = dateOf(Date.now());
   const server = await serve();
   BASE = 'http://localhost:' + server.address().port + '/';
   console.log('serving ' + DIR + ' at ' + BASE);
@@ -5696,6 +5717,8 @@ async function partW(browser) {
   check(noisy.length === 0, 'no console error, console warning, page error or failed request on any page', noisy.slice(0, 12));
   await browser.close();
   server.close();
+  if (late.length) console.log(`\nnote: ${late.length} time(s) a preloaded typeface was not used within a few seconds of a page's load (a slow start: is the machine busy?): ${[...new Set(late)].slice(0, 6).join(' ; ')}`);
+  if (dateOf(Date.now()) !== startedOn) console.log(`\nnote: the date changed during this run (${startedOn} when it began): a check that counts days may have failed for that alone. Run it again.`);
   console.log('\n' + passes.length + ' checks passed, ' + failures.length + ' failed');
   if (failures.length) {
     console.log('FAILURES:');

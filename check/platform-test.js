@@ -172,9 +172,25 @@ function track(ctx, label) {
   ctx.on('requestfailed', (r) => { if (!ctx.__offline) BAD.push(label + ': failed ' + r.url() + ' ' + ((r.failure() && r.failure().errorText) || '')); });
   return ctx;
 }
+/* each line says where the page was when the browser spoke (the address after the folder), so that a warning of one
+   screen out of a section's hundred can be found.
+   Chromium's line «… was preloaded using link preload but not used within a few seconds from the window's load
+   event» is a clock, not a fault: a page that takes that long to draw its first word, as on a machine busy with
+   something else, gets it for each of the four faces. Those lines are kept apart from a section's console problems
+   and reported once at the end, as a warning with the pages they came from. That each preloaded face is asked for
+   at the address fonts.css uses and draws the first paint is checked by the static and the fonts sections, and the
+   screens section fails when a face that was late on one of its pages drew no glyph in the whole section */
+const LATE = [];
+const LATE_LINE = /was preloaded using link preload but not used within a few seconds/;
 const watch = (page, logs) => {
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.type() + ': ' + m.text().slice(0, 240)); });
-  page.on('pageerror', (e) => logs.push('pageerror: ' + String(e).slice(0, 240)));
+  const at = () => { try { const u = new URL(page.url()); return ' at ' + ((u.pathname.split('/').pop() || '') + u.search + u.hash || '/'); } catch (e) { return ''; } };
+  page.on('console', (m) => {
+    if (m.type() !== 'error' && m.type() !== 'warning') return;
+    const text = m.text();
+    if (LATE_LINE.test(text)) { LATE.push({ face: (text.match(/fonts\/([\w-]+)\.woff2/) || [])[1] || '', at: at().slice(4), section: SECTION }); return; }
+    logs.push(m.type() + at() + ': ' + text.slice(0, 240));
+  });
+  page.on('pageerror', (e) => logs.push('pageerror' + at() + ': ' + String(e).slice(0, 240)));
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
 };
 async function phone(browser, w, h, o = {}) {
@@ -2778,6 +2794,10 @@ async function fontsUsed(page, cdp, facts) {
       for (const k of noH1In.slice(0, 20)) console.log('       ' + k + '   [' + noH1.get(k) + ']');
     } else pass(`headings: all ${states.size} states start on an <h1>`);
     ok(logs.length === 0, 'screens: console problems', logs.slice(0, 5).join(' ; '));
+    /* a face that was late on a page of this section (see LATE) must still be one the section's glyphs came from */
+    const FACE = { 'nunito-500': 'Nunito-Medium', 'nunito-700': 'Nunito-Bold', 'nunito-800': 'Nunito-ExtraBold', 'epuatext-400': 'EpuaText-Regular', 'epuatext-700': 'EpuaText-Bold' };
+    const never = [...new Set(LATE.filter((l) => /^screens/.test(l.section)).map((l) => l.face))].filter((f) => !usedAll[FACE[f]]);
+    ok(never.length === 0, 'a preloaded face that a page of the screens did not use within seconds of its load should be used on some screen', never.join(', '));
     await ctx.close();
   }
 
@@ -2790,6 +2810,11 @@ async function fontsUsed(page, cdp, facts) {
   ok(BAD.length === 0, 'no request should fail or get an error status', [...new Set(BAD)].slice(0, 10).join(' ; '));
   pass(`${REQUESTS.length} requests, ${fontReq.length} for fonts, all on ${ORIGINS.join(', ')}`);
 
+  if (LATE.length) {
+    const where = [...new Set(LATE.map((l) => l.at))];
+    console.log('');
+    warn(`${LATE.length} time(s) a preloaded typeface was not used within a few seconds of a page's load (a slow start: is the machine busy?), on ${where.length} page load(s)`, where.slice(0, 6).join(' ; ') + ' [' + [...new Set(LATE.map((l) => l.face))].join(', ') + ']');
+  }
   await browser.close();
   L.server.close();
   if (P) P.server.close();

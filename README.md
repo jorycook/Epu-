@@ -81,6 +81,16 @@ last written week, so that a new unit's longer words, titles and passages are in
 out of the frame or cut, no line broken at a puso, no stop or comma starting a line without its word, taps of 44 px).
 `FAR_DAY` says which day of that week the second learner has open: unit 5 was landed with all six.
 
+Two things about the machine that runs the checks are kept out of their verdict. `flows-test.js` counts days (a mistake
+is due tomorrow, the day after a sealed day is the next one's), so a run that midnight would fall into waits for the
+date to change before its first tap (`FLOWS_NOWAIT=1` starts at once, and the run then says at its end that the date
+changed): a run begun at 23:58 once failed three checks for that alone. And Chromium warns when a preloaded typeface
+is not used within a few seconds of a page's load, which is what a page looks like on a machine busy with something
+else: the three checks count those lines apart from a page's console problems and say them once, with the pages they
+came from. That each preloaded face is asked for at the address the style sheet uses and draws the first paint is
+checked on its own, and `platform-test.js` still fails when a face that was late on one of the screens drew no glyph
+on any of them. Every console problem of `platform-test.js` now says which page it came from.
+
 The build makes Nunito's 500, 700 and 800 from its variable font, cuts both typefaces down to the characters the app
 shows, and stops if either lacks a Guarani letter. Andika's Reserved Font Names may not be used for a modified copy, so
 its subsets are named EpuaText, and the app's copies of the screens say `'EpuaText'` where the canvas says `'Andika'`.

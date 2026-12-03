@@ -60,8 +60,13 @@ const tap = async (page, what, wait = 450) => { await control(page, what).tap({ 
 const saved = async (page) => JSON.parse((await page.evaluate((k) => localStorage.getItem(k), KEY)) || 'null');
 const screenName = (page) => page.evaluate(() => { const h = document.querySelector('#gn-stage > .sc-host'); const inner = h && h.querySelector('.sc-host'); return inner ? inner.getAttribute('data-sc-name') : h ? h.getAttribute('data-sc-name') : null; });
 const logicErrors = (page) => page.evaluate(() => [...document.querySelectorAll('.sc-logic-error')].map((e) => e.textContent.slice(0, 200)));
+/* Chromium's «… was preloaded using link preload but not used within a few seconds from the window's load event» is a
+   clock, not a fault (a page slow to draw its first word, as on a busy machine): counted apart and said at the end.
+   check/platform-test.js checks that each preloaded face is used */
+const late = [];
+const LATE_LINE = /was preloaded using link preload but not used within a few seconds/;
 const watch = (page, logs) => {
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.type() + ': ' + m.text().slice(0, 200)); });
+  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { if (LATE_LINE.test(m.text())) late.push(m.text()); else logs.push(m.type() + ': ' + m.text().slice(0, 200)); } });
   page.on('pageerror', (e) => logs.push('pageerror: ' + String(e).slice(0, 200)));
 };
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name + '.png') });
@@ -542,6 +547,7 @@ const items = (page, sid, part) => page.evaluate(([sid, part]) => {
 
   await browser.close();
   server.close();
+  if (late.length) console.log(`note: ${late.length} time(s) a preloaded typeface was not used within a few seconds of a page's load (a slow start: is the machine busy?)`);
   console.log(fails ? `APP CHECK: ${fails} problem(s)` : 'APP CHECK PASS');
   process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
