@@ -71,8 +71,8 @@ bash fetch-fonts.sh        # Nunito and Andika, into ../fonts-src (once)
 node build.mjs             # checks the content, writes dist/ and replaces ../docs with it
 node check/app-check.js    # the app in Chromium: the first-visit page, every screen, a first day, saved progress, phone sizes, offline, updates
 cd ..
-node check/flows-test.js   # a learner's flows, by taps, against docs/ (about 20 minutes; ONLY=I, or any of its part letters, runs some parts)
-node check/platform-test.js   # phones, offline, updates, fonts, frames, tap targets and languages, against docs/ (about 12 minutes)
+node check/flows-test.js   # a learner's flows, by taps, against docs/ (about 27 minutes; ONLY=I, or any of its part letters, runs some parts)
+node check/platform-test.js   # phones, offline, updates, fonts, frames, tap targets and languages, against docs/ (about 14 minutes)
 for d in 1 3 4 5 6; do ONLY=screens FAR_DAY=$d node check/platform-test.js; done   # after a new unit: its screens with each of its days open (the line above looks at day 2)
 ```
 

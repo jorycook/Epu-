@@ -98,7 +98,7 @@
 //      (The walks through a words lesson in parts A, F and H go through that round too: see recallRound. They used
 //      to go from the scene straight to the writing.)
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 22 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R; I and V take
 //   about three minutes each, W two, Y about five, R about two.)

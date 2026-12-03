@@ -5,7 +5,7 @@
  * which replaces the stored copy. Each file is stored under a hash of its own content: the first install takes what
  * the browser has just downloaded for the page instead of downloading it again, and a new build downloads only the
  * files that changed (see fresh below). The sound files are stored when first used (see LAZY below). */
-const VERSION = '3e3497c5b5';
+const VERSION = '535ec9df35';
 /* the store is named after the folder this copy of the app lives in: a second copy under the same web
    address (a trial version, say) keeps its own store and never touches this one */
 const HOME = new URL('./', self.location.href).pathname;
@@ -52,29 +52,29 @@ const FILES = [
 const HASH = {
  "./": "7675dc12cf",
  "./assets/app.css": "7c9a25ed0e",
- "./assets/build.js": "33eb780d11",
+ "./assets/build.js": "9e2fab7980",
  "./assets/fonts.css": "44dc9ffc0f",
  "./assets/fonts/epuatext-400.woff2": "3926394b28",
  "./assets/fonts/epuatext-700.woff2": "14eec5dfbf",
  "./assets/fonts/nunito-500.woff2": "90e2d48816",
  "./assets/fonts/nunito-700.woff2": "622a9100d8",
  "./assets/fonts/nunito-800.woff2": "06145bc4f1",
- "./assets/gn-app.js": "a7fa45bfb7",
- "./assets/gn-course-a1.js": "d79e2d55f0",
+ "./assets/gn-app.js": "de4cb97ecc",
+ "./assets/gn-course-a1.js": "c9c71e40a2",
  "./assets/gn-course-a2.js": "7f2fb81af8",
  "./assets/gn-course-b1.js": "a17ba303f3",
  "./assets/gn-course-b2.js": "b4a16c82b8",
  "./assets/gn-course-c1.js": "83d989ed0a",
  "./assets/gn-course-c2.js": "89e7ec56cd",
- "./assets/gn-course.js": "1a6c5b6db5",
+ "./assets/gn-course.js": "8385893543",
  "./assets/gn-extra.js": "ee0880d89e",
  "./assets/gn-sound-index.js": "8e74fa0559",
  "./assets/gn-sound.js": "09f739bf8c",
  "./assets/gn-spell.js": "522c73fe5a",
  "./assets/preact.min.js": "25aa00978f",
- "./assets/screens-more.js": "72d208fd2f",
- "./assets/screens.css": "4f3dd4e360",
- "./assets/screens.js": "690c263b81",
+ "./assets/screens-more.js": "628c88a3bb",
+ "./assets/screens.css": "2e4b958ae7",
+ "./assets/screens.js": "0f2e19715d",
  "./assets/yk-runtime.js": "af6c627d76",
  "./icons/apple-touch-icon.png": "94b30db31a",
  "./icons/favicon-32.png": "bba21c3c2d",

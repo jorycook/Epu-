@@ -175,17 +175,48 @@
     if (whole(p.from, 1, 2000) != null) out.from = p.from;
     return out;
   }
-  /* a study session's progress: g the grammar steps (0 to 3), ks kw k the words lesson, r the reading or listening */
-  var PROG = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+  /* a study session's progress: g the grammar steps (0 to 3), ks kw k the words lesson, r the reading or listening;
+     and where the words lesson stands inside its steps: kq, kc the recall round (prompts answered, of them right),
+     kn the writing (how many words this lesson has written: the day's page counts them, «3 escritas», and on the
+     review day, whose words were typed on their own days, the writing goes on from there). Counts of a scene's
+     words: never more than a scene could hold, and kn never more than the day's own list. km: which prompts of the
+     round were answered wrong, a bit for each of its first 30 (the words to look at again stay marked when a lesson
+     is left in the round). A save from before they existed has none, and its lessons open as they did */
+  var PROG = { g: 3, ks: 1, kw: 1, k: 1, r: 1, kq: 60, kc: 60, kn: 60, km: 1073741823 };
+  /* say: the «Decir» round at the end of the drill, done (it seals nothing: a day from before the round is whole without it) */
+  PROG.say = 1;
+  function spellCount(id) { var d = C.day(id); var w = d && d.words; return w && Array.isArray(w.spell) ? w.spell.length : 0; }
   function progOk(p, id) {
     p = obj(p);
     if (!p || !sessionOk(id, false)) return null;
     var out = null;
     Object.keys(PROG).forEach(function (k) {
       var n = amount(p[k]);
-      if (n >= 1) { out = out || {}; out[k] = Math.min(PROG[k], Math.floor(n)); }
+      var most = k === 'kn' ? Math.min(PROG.kn, spellCount(id)) : PROG[k];
+      if (n >= 1 && most >= 1) { out = out || {}; out[k] = Math.min(most, Math.floor(n)); }
     });
     return out;
+  }
+  /* The steps of a day that came after the first public build (LATER). That build, and any copy of it still open in a
+     tab or stored on a phone, keeps of `done` only the steps it knows and drops the rest when it next saves; what it
+     does not know beside `done` it carries along untouched (extras, above). So these steps are saved twice: inside
+     `done`, where every screen reads them, and beside it as `doneMore` ({ session: { say, kn } }), from where they
+     are put back when a save comes home from such a build. The larger value counts: a step is never undone. */
+  var LATER = ['say', 'kn'];
+  function laterOf(done) {
+    var out = {};
+    Object.keys(obj(done) || {}).forEach(function (id) {
+      LATER.forEach(function (k) { if (done[id] && done[id][k] >= 1) { out[id] = out[id] || {}; out[id][k] = done[id][k]; } });
+    });
+    return out;
+  }
+  /* put back into `done` (already checked) what `more` holds of a day that is in it: each value checked as a step is */
+  function laterBack(done, more) {
+    Object.keys(obj(more) || {}).forEach(function (id) {
+      var p = Object.prototype.hasOwnProperty.call(done, id) ? progOk(more[id], id) : null;
+      if (p) LATER.forEach(function (k) { if (p[k] > (done[id][k] || 0)) done[id][k] = p[k]; });
+    });
+    return done;
   }
   /* a week test's result, or a mini exam's (a1m1: kept with the tests): the score, the time it took and the score by area */
   function testOk(t, id) {
@@ -303,6 +334,19 @@
     x = obj(x);
     return x && dateOk(x.week) ? { week: x.week, with: words(x.with, 8) } : null;
   }
+  /* the «lo usé» log (gnCourse.usedLog keeps what reads as an entry: a place, a real day, a session of the syllabus):
+     { log: [{ w, d, s? }…], more }. A save from before the log existed has only the week's chips (exposure): they are
+     taken over as that week's entries, so nothing a learner marked this week is lost */
+  function usedOk(x, exposure) {
+    x = obj(x);
+    var u = C.usedLog(x && Array.isArray(x.log) ? { log: x.log.filter(function (e) { e = obj(e); return !!e && (e.d === undefined || dateOk(e.d)) && (e.week === undefined || dateOk(e.week)) && (e.s === undefined || sessionOk(e.s, false)); }), more: whole(x.more, 0, 1e6) || 0 } : null, exposure);
+    return u;
+  }
+  /* the last day sealed and the date it was sealed on: a study or review day of the syllabus, a real date */
+  function sealedOk(x) {
+    x = obj(x);
+    return x && sessionOk(x.id, false) && dateOk(x.on) ? { id: x.id, on: x.on } : null;
+  }
   /* the days with study ('YYYY-MM-DD'): real dates, each once, oldest first, the last 800 at most (as the engine keeps them) */
   function seenOk(list) {
     var out = [];
@@ -319,6 +363,8 @@
     s.plans = each(from.plans, function (p, lv) { return levelOk(lv) ? planOk(p) : null; });
     s.cur = sessionOk(from.cur, false) || sessionOk(from.cur, true) ? from.cur : null;
     s.done = each(from.done, progOk);
+    /* the later steps, also from beside `done` (a save that an older build wrote last); doneMore is what is saved of them */
+    s.doneMore = laterOf(laterBack(s.done, from.doneMore));
     s.tests = each(from.tests, testOk);
     s.exams = each(from.exams, function (e, lv) { return levelOk(lv) ? examOk(e, lv, false) : null; });
     s.mistakes = mistakesOk(from.mistakes);
@@ -330,6 +376,8 @@
     s.typed = C.addTyped([], words(from.typed, 20000, 80));
     s.profile = profileOk(from.profile);
     s.exposure = exposureOk(from.exposure);
+    s.used = usedOk(from.used, s.exposure);
+    s.sealed = sealedOk(from.sealed);
     /* the days with study (a save from before the app kept them has none: the record starts today) */
     s.seen = seenOk(from.seen);
     /* …and when such a save already holds things studied, it is marked, for good: its count of days begins later than
@@ -348,6 +396,7 @@
     try {
       var from;
       var screen = null;
+      var opening = false;   /* the first start of this tab, from what is stored */
       if (restored) {
         /* the app opened again on a progress code (see importProgress) */
         from = restored;
@@ -361,13 +410,18 @@
         screen = query.get('screen') || 'Goal';
         from = { started: screen !== 'Goal', level: query.get('level') || null, plan: json('plan', null), plans: json('plans', {}), cur: query.get('cur') || null, done: json('done', {}), tests: json('tests', {}), exams: json('exams', {}), mistakes: json('m', []), tp: +(query.get('tp') || 0), set: query.get('set') || 'day', placement: json('placement', null), typed: json('typed', []), profile: json('profile', null), exposure: json('exposure', null), seen: json('seen', []), voice: query.get('voice') !== 'off' };
         if (from.started && !from.plan) from.plan = { start: C.today(C.now()), target: null, pace: 'fit', minutes: 30 };
+        /* …and used (the «lo usé» log) and sealed (the day sealed last, and when) */
+        from.used = json('used', undefined);
+        from.sealed = json('sealed', null);
       } else {
         var text = stored();
         from = load(text) || {};
         /* the first start of this tab: what it reads is where its own saving starts from (see remember) */
-        if (!begun) { lastSaved = text; newer = null; later = fromLater(from); extras = extrasOf(from); }
+        if (!begun) { lastSaved = text; newer = null; later = fromLater(from); extras = extrasOf(from); opening = true; }
       }
       s = checked(from);
+      /* a progress erased in an earlier visit, with nothing saved on the fresh start since: it can still be taken back */
+      if (opening && !later) before = erasedBefore(s);
       /* the app opens on the week path once the goal is set, else on the goal screen: never in the middle of a lesson */
       s.screen = screen && SCREENS.indexOf(screen) >= 0 ? screen : s.started && s.plan ? 'Main' : 'Goal';
     } catch (e) {
@@ -390,11 +444,15 @@
     return s;
   }
   var FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
+  /* used: the «lo usé» log; sealed: the day sealed last and its date */
+  FIELDS.push('used', 'sealed');
+  /* doneMore: the later steps of the days, a second time (LATER, above): always worked out from `done` as it is saved */
+  FIELDS.push('doneMore');
   /* each field as it is saved, in JSON (undefined: not saved) */
   function fieldTexts(s) {
     var out = {};
     FIELDS.forEach(function (k) {
-      var v = s[k];
+      var v = k === 'doneMore' ? laterOf(s.done) : s[k];
       /* a second sitting of the level exam that is still open is not a result yet: the last result is what is kept */
       if (k === 'exams' && obj(v)) v = each(v, function (e) { return e && e.again && !e.partial ? Object.assign({}, e, { again: false }) : e; });
       out[k] = v === undefined ? undefined : JSON.stringify(v);
@@ -461,6 +519,13 @@
       } else if (k === 'seen') {
         /* the days with study of both tabs */
         out.seen = seenOk((Array.isArray(base.seen) ? base.seen : []).concat(Array.isArray(mine) ? mine : []));
+      } else if (k === 'used') {
+        /* «lo usé»: the entries of both tabs, less the ones this tab took back (they were in its log before, and are
+           not now) */
+        var mineLog = (obj(mine) && Array.isArray(mine.log) ? mine.log : []).map(function (e) { return JSON.stringify(e); });
+        var gone = (obj(old) && Array.isArray(old.log) ? old.log : []).map(function (e) { return JSON.stringify(e); }).filter(function (t) { return mineLog.indexOf(t) < 0; });
+        var theirs = (obj(base.used) && Array.isArray(base.used.log) ? base.used.log : []).filter(function (e) { return gone.indexOf(JSON.stringify(e)) < 0; });
+        out.used = usedOk({ log: theirs.concat(obj(mine) && Array.isArray(mine.log) ? mine.log : []), more: Math.max((obj(base.used) && base.used.more) || 0, (obj(mine) && mine.more) || 0) });
       } else out[k] = mine;
     });
     return out;
@@ -533,7 +598,7 @@
        place in the course (PLACE: the session picked, a lesson's page, whose questions are asked) withdraws the offer:
        «Deshacer» stores the old save again as it was, and would throw away whatever was studied since. */
     var since = sent || now;
-    if (before && FIELDS.some(function (k) { return !PLACE[k] && now[k] !== since[k]; })) { before = null; say('gnnotice'); }
+    if (before && FIELDS.some(function (k) { return !PLACE[k] && now[k] !== since[k]; })) { before = null; dropErased(); say('gnnotice'); }
     if (TEST || !canSave || later) return;
     var was = sent || now;
     sent = now;
@@ -587,8 +652,10 @@
     if (!newer || !QUIET[screen]) return null;
     var next = {};
     FIELDS.forEach(function (k) { next[k] = newer[k]; });
-    /* the week path needs a plan: if the other tab left this level without one, its goal screen */
-    next.screen = screen === 'Main' && !(next.started && next.plan) ? 'Goal' : screen;
+    /* every one of these screens but the goal's is a learner's with a plan: if the other tab left this level without
+       one (it erased the progress, or took a code that has none), the goal screen, where a start would open the app.
+       Left on a tab's screen, this tab would go on as if there were a plan and write that over the fresh start */
+    next.screen = !(next.started && next.plan) ? 'Goal' : screen;
     newer = null;
     /* what this tab now holds is what is saved: taking it is no change of its own */
     sent = fieldTexts(next);
@@ -680,6 +747,8 @@
       lastSaved = text;
     }
     before = holdsSomething(had) ? was : null;
+    /* (a progress erased before this paste is no longer what «Deshacer» leads back to) */
+    dropErased();
     /* what this tab holds from now on is the code's progress, as saved */
     newer = null;
     sent = parts;
@@ -708,6 +777,7 @@
       } catch (e) { extras = mine; return false; }
       lastSaved = was.text;
     }
+    dropErased();
     var parts = fieldTexts(s);
     newer = null;
     sent = parts;
@@ -716,6 +786,62 @@
     wrote = false;
     try { window.__gnGoalDraft = null; } catch (e) {}
     restored = s;
+    setTimeout(function () { show('Shell'); }, 0);
+    return true;
+  }
+
+  /* ---------- erasing the progress ----------
+     «Borrar mi progreso» (Progreso's «Acerca de», after it has offered the progress code and asked once more): this
+     copy starts again as on a first visit, on the goal screen. What it held is kept as after a paste, so the shell
+     can offer to take the erasing back («Deshacer»: undoPaste stores it again as it was). An empty save is written,
+     the key is not removed: another tab of the app then takes the fresh start at its next quiet moment instead of
+     writing what it holds over it. A newer build's save is never touched (false: nothing changed).
+     A paste's offer ends when the app is closed: the pasted progress stays. An erase would leave nothing behind, and
+     the fresh goal screen is one step from leaving the app. So what was erased is also kept in storage, beside the
+     save (ERASED), for as long as the offer stands: until it is taken back, the notice is closed, or something is
+     saved on the new start. The app opened again on the fresh start finds it there and offers the way back once
+     more (start, above); found beside a save that has moved on, it is cleared away. */
+  var ERASED = KEY + '.erased';
+  function keepErased(was) {
+    if (TEST || !canSave || was.text == null) return;
+    try { localStorage.setItem(ERASED, JSON.stringify({ text: was.text, extras: was.extras })); } catch (e) {}
+  }
+  function dropErased() { if (!TEST && canSave) { try { localStorage.removeItem(ERASED); } catch (e) {} } }
+  /* what an erase left in storage, as `before` holds it, while the save beside it is still the fresh start; anything
+     else there (a text that does not read, a save that has moved on) is cleared away */
+  function erasedBefore(now) {
+    var kept = null;
+    try { kept = load(localStorage.getItem(ERASED)); } catch (e) { kept = null; }
+    if (!kept) return null;
+    var had = typeof kept.text === 'string' ? load(kept.text) : null;
+    var s = null;
+    try { s = had && !fromLater(had) && !holdsSomething(now) ? checked(had) : null; } catch (e) { s = null; }
+    if (!s || !holdsSomething(s)) { dropErased(); return null; }
+    return { text: kept.text, parts: fieldTexts(s), extras: typeof kept.extras === 'string' ? kept.extras : '', erased: true, at: 0 };
+  }
+  function erase() {
+    if (later) return false;
+    var had = holding();
+    /* at: when, for the shell (its notice comes up where the button that erased was, and is deaf to a second tap there) */
+    var was = { text: !TEST && canSave ? stored() : null, parts: fieldTexts(had), extras: extras, erased: true, at: Date.now() };
+    /* the progress goes; the voice's switch is a setting of the phone's owner, not something studied: it stays */
+    var s = checked({ voice: had.voice });
+    var parts = fieldTexts(s);
+    extras = '';
+    if (!TEST && canSave) {
+      var text = textOf(parts);
+      try { localStorage.setItem(KEY, text); } catch (e) { extras = was.extras; return false; }
+      lastSaved = text;
+    }
+    before = holdsSomething(had) ? was : null;
+    if (before) keepErased(was);
+    newer = null;
+    sent = parts;
+    held = parts;
+    wrote = true;
+    try { window.__gnGoalDraft = null; } catch (e) {}
+    restored = s;
+    /* the sheet that asked is still in its tap: the app opens again just after, on the goal screen */
     setTimeout(function () { show('Shell'); }, 0);
     return true;
   }
@@ -915,9 +1041,13 @@
     return false;
   }
   function focusAfter(c) {
-    if (focusMoved || openSheet || !c || (c.isConnected && inView(c)) || spoke()) return;
+    if (focusMoved || !c || (c.isConnected && inView(c)) || spoke()) return;
     var el = screenEl();
-    var head = el ? el.querySelector('h1') : null;
+    /* inside an open sheet the same holds for the sheet: a tap that turns it to another page (the licences, the
+       question before the progress is erased) takes its own button away, and the sheet's heading takes the focus as it
+       did when the sheet opened; left alone, the focus would lie on the page behind a modal sheet, and nothing would
+       say that the sheet now asks something else */
+    var head = openSheet ? openSheet.querySelector('h1, h2, h3') : el ? el.querySelector('h1') : null;
     var active = document.activeElement;
     if (head && inView(head) && (!active || active === document.body || active === head || !active.isConnected)) focusOn(head);
   }
@@ -1327,7 +1457,13 @@
        opens the app on it */
     pasted: function () { return !!before; },
     undoPaste: undoPaste,
-    keepPaste: function () { before = null; },
+    /* the progress erased for a fresh start (true: done, the app opens again on the goal screen), and whether what
+       can still be taken back (pasted, undoPaste) is an erasing and not a paste: the shell's notice says which */
+    erase: erase,
+    erased: function () { return !!(before && before.erased); },
+    /* when the progress was erased in this visit (0: it was not, or in an earlier visit) */
+    erasedAt: function () { return (before && before.erased && before.at) || 0; },
+    keepPaste: function () { before = null; dropErased(); },
     /* a sheet is open on the screen: the shell does not draw its notice over it. The document hears gnnotice when
        that changes, and when the offer to take a paste back is withdrawn */
     sheetOpen: function () { return !!openSheet; },
