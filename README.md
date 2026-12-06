@@ -314,6 +314,15 @@ from zooming.
   had reached, and lays out only what is left (`plan.from`). The door is one step from the screen that opened it: its
   arrow, «Cancelar» and the system's back lead back there in one press, with nothing saved (the first-run questions
   are not walked through again).
+- **The plan reckons with what is written.** While a level is written in part, the plan is laid out over its
+  written sessions only: the goal screen says so («5 de 8 unidades escritas · 35 sesiones», «Entra lo escrito, una
+  sesión por día. Las otras 3 unidades se abren cuando estén escritas.»), the week path asks for as many sessions a
+  day as those need, and a learner who has done everything written reads «Al día con lo escrito» on Progreso,
+  whatever the date, with no offer to make the plan again (the week path's chip then says «al día» where it would
+  say «fecha pasada»). The numbers are counted from the course (`gnCourse.written`), so a level written whole says
+  what it always said, and the saved plan is the same in both: when new units are published the plan is laid out
+  again with them, and a learner whose date held only what was written may then read that they are behind and be
+  offered «Rearmar mi plan».
 - **Days with study, and the return.** The app keeps the days on which something was done (a lesson step, a test, a
   review answer, a practice section opened); opening the app is not study. The week path shows the last seven days,
   Progreso counts them («12 días con estudio · volviste 2 veces»), and after two days or more away the week path

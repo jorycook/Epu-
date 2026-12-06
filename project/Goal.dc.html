@@ -577,14 +577,21 @@ const units = C.withLevel(lv, () => C.units().length);
 const sessions = C.withLevel(lv, () => C.sessions().length);
 /* what the learner has behind them at this level: the plan is for the rest (all of it, the first time) */
 const from = Math.min(sessions, this.reached(lv));
-const rest = sessions - from;
+/* a level written in part is reckoned on what is written of it, as the engine lays its plan out (C.written): the
+   written sessions are the ones counted, and the card says how much of the level they are. A level written whole
+   says what it always said */
+const wr = C.written(lv, from);
+const count = wr.part ? wr.sessions : sessions;
+const rest = wr.part ? wr.left : sessions - from;
+const those = wr.units === 1 ? 'la unidad escrita' : wr.units > 1 ? 'las ' + wr.units + ' unidades escritas' : 'lo escrito';
+const opens = units - wr.units === 1 ? 'La otra unidad se abre cuando esté escrita.' : 'Las otras ' + (units - wr.units) + ' unidades se abren cuando estén escritas.';
 const settings = { start: T, target, pace: s.pace, from };
 const fitsOneADay = C.withLevel(lv, () => C.fits(settings));
 const days = target ? C.daysBetween(T, target) : 0;
 /* as the engine does: the last week before the date is kept for review and the level exam */
 let room = days - C.EXAM_WEEK;
 if (room < 1) room = Math.max(1, days);
-const reach = Math.min(units, Math.floor((from + room) / C.DAYS_PER_UNIT));
+const reach = Math.min(wr.part ? wr.units : units, Math.floor((from + room) / C.DAYS_PER_UNIT));
 const most = Math.ceil(rest / room);
 const fits = [
 { id: 'fit', label: 'Meter todo' },
@@ -593,14 +600,14 @@ const fits = [
 let planNote;
 const weeks = Math.max(1, Math.ceil(rest / 7));
 if (!units) planNote = 'Las unidades de ' + lv + ' todavía no están cargadas.';
-else if (!rest) planNote = 'Ya hiciste todas las sesiones de ' + lv + '. Queda el examen de nivel, en la pestaña Examen.';
-else if (!target) planNote = 'Una sesión por día, a tu ritmo: ' + (weeks === 1 ? 'una semana.' : 'unas ' + weeks + ' semanas.');
-else if (fitsOneADay) planNote = 'Entra todo, una sesión por día, y queda la última semana para repasar y rendir el examen de nivel.';
+else if (!rest) planNote = wr.part ? 'Ya hiciste todo lo escrito de ' + lv + '. ' + opens : 'Ya hiciste todas las sesiones de ' + lv + '. Queda el examen de nivel, en la pestaña Examen.';
+else if (!target) planNote = 'Una sesión por día, a tu ritmo: ' + (weeks === 1 ? 'una semana' : 'unas ' + weeks + ' semanas') + (wr.part ? ' para ' + those : '') + '.';
+else if (fitsOneADay) planNote = wr.part ? 'Entra lo escrito, una sesión por día. ' + opens : 'Entra todo, una sesión por día, y queda la última semana para repasar y rendir el examen de nivel.';
 else if (s.pace === 'fit') planNote = most > 2
 ? rest + ' sesiones en ' + dayWord(room) + ': hasta ' + most + ' por día. Es mucho: probá una fecha más lejana.'
 : rest + ' sesiones en ' + dayWord(room) + ': algunos días tienen dos. La última semana queda para repasar y rendir el examen de nivel.';
 else planNote = reach > 0
-? 'Una sesión por día: para la fecha terminás ' + reach + ' de ' + units + ' unidades, y lo demás sigue después.'
+? 'Una sesión por día: para la fecha terminás ' + reach + ' de ' + (wr.part ? those : units + ' unidades') + ', y lo demás sigue después.'
 : 'Una sesión por día: para la fecha no llegás a terminar una unidad, y el plan sigue después.';
 
 /* a progress code from another copy of the app (Safari and the Home Screen app keep theirs apart): offered on step 1 while
@@ -718,7 +725,7 @@ const v = e && e.target ? e.target.value : '';
 if (/^\d{4}-\d\d-\d\d$/.test(v) && v > T) this.setPlan({ kind: 'custom', custom: v });
 },
 paces,
-planTitle: !units ? 'Plan en preparación' : from > 0 ? (rest === 1 ? 'Te queda 1 de ' : 'Te quedan ' + rest + ' de ') + sessions + ' sesiones' : units + ' unidades · ' + sessions + ' sesiones',
+planTitle: !units ? 'Plan en preparación' : from > 0 ? (rest === 1 ? 'Te queda 1 de ' : 'Te quedan ' + rest + ' de ') + count + ' sesiones' : wr.part ? wr.units + ' de ' + units + (wr.units === 1 ? ' unidades escrita · ' : ' unidades escritas · ') + count + (count === 1 ? ' sesión' : ' sesiones') : units + ' unidades · ' + sessions + ' sesiones',
 /* a plan opened again (the week path's date chip, Progreso's «Rearmar mi plan»): it is saved, or left as it was */
 first: s.woven && !(hasPlan && !s.wovenNow),
 startBelow: s.woven && !(hasPlan && !s.wovenNow) && !ritual,

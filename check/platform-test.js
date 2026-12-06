@@ -577,7 +577,7 @@ async function wayStates(page) {
     const d2 = C.sid(P, 2);
     const list = ((C.day(d2).words || {}).words || []).filter((w) => w && w.id && w.es);
     const asks = list.length < 2 ? [] : S.shuffle(list, d2 + '|recall').map((w) => ({ gn: w.gn, es: C.plain(w.es) }));
-    return { P, U, X: units[units.indexOf(U) + 1] || 0, sessions: ss.length, rules, d1: C.sid(P, 1), d2, asks, before: ss.filter((s) => s.unit < U && s.kind !== 'test').map((s) => s.id), tests: ss.filter((s) => s.unit < U && s.kind === 'test').map((s) => s.id), week: ss.filter((s) => s.unit === U && s.kind !== 'test').map((s) => s.id) };
+    return { P, U, X: units[units.indexOf(U) + 1] || 0, sessions: ss.length, laid: (function () { const w = C.written('A1'); return w.part ? w.sessions : w.of; })(), rules, d1: C.sid(P, 1), d2, asks, before: ss.filter((s) => s.unit < U && s.kind !== 'test').map((s) => s.id), tests: ss.filter((s) => s.unit < U && s.kind === 'test').map((s) => s.id), week: ss.filter((s) => s.unit === U && s.kind !== 'test').map((s) => s.id) };
   });
   if (!k || k.rules.length < 2) return [];
   const whole = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
@@ -596,7 +596,8 @@ async function wayStates(page) {
      today, so the state is made here; `edit` is what enterWay does to the level data on its way to the page */
   const LONG = ['Decir lo que sabés y lo que querés hoy', 'Contar qué hacés cada día de la semana', 'La hora y los días se dicen en castellano', 'Preguntar dónde queda y cuándo abre', 'Decir a quién le das cada cosa'];
   const longTitles = (js) => js.replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m0, pre, json) => { const data = JSON.parse(json); data.units.filter((x) => x.n === k.U)[0].days.forEach((d, i) => { if (i < LONG.length) d.title = LONG[i]; }); return pre + JSON.stringify(data) + ';\n'; });
-  const twoADay = { start: day(-2), target: day(Math.round(k.sessions / 2) + 7), pace: 'fit', minutes: 30 };
+  /* (two a day over the sessions the plan lays out: the written ones, while the level is written in part) */
+  const twoADay = { start: day(-2), target: day(Math.round(k.laid / 2) + 7), pace: 'fit', minutes: 30 };
   const out = [
     { scr: 'Main', label: 'a week behind, by the arrows', url: at('Main', WAY), taps: [{ aria: 'Semana anterior: semana ' + k.P }], says: 'Semana ' + k.P + ' de ', sel: '[aria-label^="Volver a tu semana"]' },
     { scr: 'Main', label: 'the week test next, a review waiting: the days named in the callout', url: at('Main', TEST), taps: [], says: 'para repasar', sel: '[role="list"][aria-label="También en esta semana"] [role="listitem"]' },
@@ -2640,6 +2641,45 @@ async function fontsUsed(page, cdp, facts) {
         }
         /* the progress erased: the goal screen's first step under the notice that offers the way back */
         await seeState('Goal', 'the progress erased, the way back offered', hook('Progress', SAMPLE), [tapOn(whole('Acerca de'), 500), tapOn('Borrar mi progreso', 450), tapOn('Sí, borrar todo', 1100)], 'Progreso borrado');
+      }
+      /* The numbers of a level written in part, and where its written path ends. The level is made here, so that
+         these states are there whatever is written on the day: A1's file is served, to both phones, with its last
+         whole unit and every unit after it as units still to be written (their titles only). The goal screen's plan
+         card with its longest notes, Progreso and the week path of a learner who has done everything written, the
+         date ahead and gone by. */
+      if (W.units.length >= 2) {
+        const FILE = '**/assets/gn-course-a1.js';
+        const kept = W.units.length - 1;
+        const cutCourse = async (route) => {
+          const res = await route.fetch();
+          const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => {
+            const data = JSON.parse(json);
+            data.units = data.units.map((u, i) => (i < kept ? u : Object.assign({}, u, { days: (u.days || []).map((d) => ({ title: d.title })), test: [] })));
+            return pre + JSON.stringify(data) + ';\n';
+          });
+          await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+        };
+        await page.route(FILE, cutCourse);
+        await sp.route(FILE, cutCourse);
+        const mine = W.units.slice(0, kept);
+        const done = {};
+        const tests = {};
+        W.days.filter((d) => mine.some((u) => u.n === d.unit)).forEach((d) => { done[d.id] = FULL; });
+        mine.forEach((u) => { tests[u.test] = result(u.test); });
+        const end = (start, target) => ({ level: 'A1', plan: { start: day(start), target: day(target), pace: 'fit', minutes: 30 }, done, tests });
+        const toStep3 = [tapOn('Siguiente', 400), tapOn(whole('Elegir mi nivel'), 500)];
+        const dateIn = (n) => [tapOn({ sel: '#gn-stage button[aria-haspopup="dialog"]' }, 500), tapOn('Elegir una fecha', 400), (pg) => pg.locator('#gn-stage input[type="date"]').fill(day(n)), tapOn('Listo', 500)];
+        const written = `${kept} de ${W.of} unidades escrita${kept === 1 ? '' : 's'} ·`;
+        await seeState('Goal', 'a level written in part, no date', '?gntest&screen=Goal&level=A1', toStep3, written);
+        await seeState('Goal', 'a level written in part, 20 days away, «Meter todo»', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(20)), /sesiones en 13 días: /);
+        await seeState('Goal', 'a level written in part, 20 days away, «Una por día»', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(20), [tapOn(whole('Una por día'), 400)]), /Una sesión por día: para la fecha /);
+        await seeState('Goal', 'a level written in part, a date that holds what is written', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(kept * 7 + 30)), 'Entra lo escrito, una sesión por día.');
+        await seeState('Goal', 'a level written in part, everything written done', hook('Goal', end(-60, 30)), [], 'Ya hiciste todo lo escrito de A1.');
+        await seeState('Progress', 'everything written done, the date ahead', hook('Progress', end(-60, 30)), [], 'Al día con lo escrito');
+        await seeState('Progress', 'everything written done, the date gone by', hook('Progress', end(-60, -5)), [], 'Al día con lo escrito');
+        await seeState('Main', 'everything written done, the date gone by', hook('Main', end(-60, -5)), [], /\bal día\b/);
+        await page.unroute(FILE, cutCourse);
+        await sp.unroute(FILE, cutCourse);
       }
       await smallCtx.close();
       note(`${n} states of «saying it yourself, and the good moments» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);

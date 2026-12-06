@@ -79,7 +79,15 @@ alone has no sound index: every key is *none* there, and the designed wording st
   faltan-N-días chip. Minutes a day: 15 / 30 / 45 ("Suave" / "Normal" / "Intenso"). Plan box (`#E8ECFB`): "8 unidades · 56 sesiones"
   and the plan sentence (no date: "Una sesión por día, a tu ritmo: unas 8 semanas."; with a date that fits: "Entra todo,
   una sesión por día, y queda la última semana para repasar y rendir el examen de nivel."; when it does not fit, Yaoki's
-  pair "Meter todo" / "Una por día" with the note). The ritual: Kaguare 104 px with the level's rosette as a frame only;
+  pair "Meter todo" / "Una por día" with the note). While the level is written in part the box counts what is
+  written (`gnCourse.written`: the plan is laid out over the written sessions) and says how much of the level that
+  is: "5 de 8 unidades escritas · 35 sesiones"; "Una sesión por día, a tu ritmo: unas 5 semanas para las 5 unidades
+  escritas."; with a date that holds them one a day, "Entra lo escrito, una sesión por día. Las otras 3 unidades se
+  abren cuando estén escritas." ("La otra unidad se abre cuando esté escrita." when one is left); when it does not,
+  the same pair with its notes on the written count ("35 sesiones en 13 días: hasta 3 por día. Es mucho: probá una
+  fecha más lejana.", "Una sesión por día: para la fecha terminás 1 de las 5 unidades escritas, y lo demás sigue
+  después."); with everything written done, "Ya hiciste todo lo escrito de A1. Las otras 3 unidades se abren cuando
+  estén escritas." Every number is the course's, so a level written whole reads as above. The ritual: Kaguare 104 px with the level's rosette as a frame only;
   CTA (accent text colour) "Tejé el primer hilo" → the first ring appears (300 ms) and the line "Primer hilo tejido.
   Cada unidad suma uno; el examen de nivel lo completa."; then "Empezar" (indigo) → `save({ level, plan: { start: T, target, pace, minutes }, cur: null })` + `go('Main')`.
   On the brooch the first thread is a change of a few pixels, so the weave also opens a sheet (a dialog) that shows it
@@ -131,7 +139,9 @@ dos veces.»), outside that line's live region.
 
 **Main**: Yaoki's layout and SPOTS exactly. The unit's title on the card is the screen's `<h1>`. Level chip "A1" (→ `go('Levels')`); stamps chip with the mini ✓ stamp; the
 date chip, an ink-bordered link like the level chip, is the door back to the plan ("faltan 60 días", or "a tu ritmo"
-with no date; on the canvas it shows GoalPlan, in the app the goal screen at step 3). Unit card: kicker "Semana 1 de 8", the unit's Guarani title big (`unit.gn`,
+with no date; "al día", named "Estás al día con lo escrito. Cambiar el plan", where it would say "fecha pasada" to a
+learner who has done everything written of a level written in part; on the canvas it shows GoalPlan, in the app the
+goal screen at step 3). Unit card: kicker "Semana 1 de 8", the unit's Guarani title big (`unit.gn`,
 Andika 700 26px, `lang="gn"`; 22 px from 14 letters on and 18 px from 18, two lines at most) when it has one, else the
 Spanish; the Spanish under it 13/500 muted; Kaguare 60 px with the level rosette (rings = units done). Stamp card of 7 slots (✓ stamps; test slot with the stopwatch). The card carries
 `data-gn-note="place"`: it holds no control, so the app lays its notice exactly over it (BRIEF-core §2; the path below
@@ -328,7 +338,10 @@ pasada", as the week path's chip says it), the days with study on one line ("12 
 veces", from `app.days`; the returns only while they fit beside the count: the line has 216 px, 224 with the row)
 and, behind the plan or past its date, an accent-tint row: "Epu'ã ha
 eñepyrũjey" over "Levantate y empezá de nuevo." with the button "Rearmar mi plan" (→ the goal screen at step 3, which
-closes back to Progreso; GoalPlan on the canvas). On time the five cards fill the screen to the pixel, so while that
+closes back to Progreso; GoalPlan on the canvas). Where the written path ends in a level written in part (no
+written session is left to do, and others are still to be written) the pace chip reads "Al día con lo escrito" and
+stands alone: no "Vas al día" against a plan with nothing to ask, no date beside it (it would not fit the line, and a
+date gone by is not the learner's lateness), and no "Rearmar mi plan" whatever the date. On time the five cards fill the screen to the pixel, so while that
 row shows the screen makes room for it and nothing is cut at the fold: the hero card draws in (no kicker, the
 rosette 88 px, padding 8 px) and the two lines of small print ("Es una guía…" under the bars, "Lo marcás vos…" over
 the chips) are left out; every control and number stays. A save from before the app kept the days (`app.days.since`,

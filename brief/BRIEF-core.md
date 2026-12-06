@@ -177,6 +177,11 @@ Graph paper (path regions, as in Yaoki): `background-image: linear-gradient(#E6E
 Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gnCourse;`
 - Levels: `C.ORDER` = `['A1','A2','B1','B2','C1','C2']`; `C.level()`, `C.setLevel(lv)`, `C.withLevel(lv, fn)`, `C.meta(lv)` → `{ name, can }`
   (Spanish CEFR name and a one-line can-do), `C.levels()` → `[{ level, name, can, ready, written, days, units }]`, `C.nextLevel(lv)`, `C.levelOf(id)`.
+  `C.written(lv, from?)` → `{ sessions, of, left, days, dayCount, units, unitCount, whole, none, part }` is the one
+  count of what is written of a level: its sessions (a day with its lessons, a week test with its questions), its
+  days, its units (a unit is written when its six days and its week test are), and whether the level is written
+  whole, in part or not at all; `left` is the written sessions from the place `from` on (what a plan made again
+  still lays out). `C.levels`, the plan and the screens' counts all read it.
 - Ids: sessions `a1u03d4` (unit 3 day 4), `a1u03t` (week test); items `a1u01d1.p1` (point), `.c1` (compare check), `.d1…` (drill),
   `.e1…` (exam-style), `.k1` (words check), `.r1` (skill item), `a1u01t.1…` (week test). `C.sid(unit, day|'t')`, `C.parse(id)` → `{ level, unit, day }`.
 - Course: `C.units()`, `C.unit(n)` → `{ n, gn, es, days[6], test[ids] }`, `C.sessions()` → `[{ id, unit, day, kind: 'study'|'review'|'test', ready, title }]`,
@@ -205,7 +210,12 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   is how many sessions were already behind the learner: they keep the days just before `start`, and only the rest is
   laid out from `start` (`C.reached(state, lv)` counts them; a first plan has none). `minutes` is the size of a day:
   a review sitting is a third of it (below).
-  With a target, the last 7 days are kept for review and the level exam. `C.plan(settings)`, `C.status(state, now)` →
+  With a target, the last 7 days are kept for review and the level exam. The plan reckons with what is written: in
+  a level written in part (`C.written(lv).part`) only the written sessions take room, so the room, the squeeze,
+  `C.fits`, `perDay` and `behind` are reckoned over them, and the sessions still to be written stay in the list,
+  one a day after the last written one (the map, «Semana 3 de 8» and the petals count them). A level written whole
+  is laid out over every session, and so is one with nothing written. Nothing of this is saved: when more is
+  written, the same saved plan is laid out again with it. `C.plan(settings)`, `C.status(state, now)` →
   `{ plan, next, dueToday, perDay, daysLeft (null without target), stamps, today, behind, target }`, `C.fits(settings)`, `C.today(now)`,
   `C.now()`, `C.addDays(iso, n)`, `C.daysBetween(a, b)`, `C.dateEs(iso, withYear)` ("domingo, 6 de diciembre de 2026"), `C.dayEs(iso, withYear)`
   ("16 de noviembre", "16 de noviembre de 2026": a day as it is said, for the accessible name of a line that prints it in figures), `C.dateGn(iso)` (Guarani, or '' until verified).

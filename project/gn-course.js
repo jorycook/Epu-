@@ -35,14 +35,33 @@
   C.meta = function (lv) { return META[lv || LEVEL] || META.A1; };
   /* run fn with another level current, for screens that compare levels (the goal screen, the level menu) */
   C.withLevel = function (lv, fn) { var was = LEVEL; C.setLevel(lv); try { return fn(); } finally { LEVEL = was; } };
+  /* What of a level is written, counted in one place for all who ask (the level menu's «30 de 48 días escritos», the
+     plan's arithmetic, the goal screen's plan card, the pace chips of the week path and of Progreso): its sessions (a
+     day with its lessons, a week test with its questions), its days, and its units (a unit is written when its six
+     days and its week test are). from: how many sessions a plan made again leaves behind it; left is then the
+     written sessions from that place on.
+     → { sessions, of, left, days, dayCount, units, unitCount,
+         whole: every session is written, none: no session is, part: some are and some are still to be written } */
+  C.written = function (lv, from) {
+    return C.withLevel(lv || LEVEL, function () {
+      var us = C.units();
+      var list = C.sessions();
+      var f = Math.max(0, Math.floor(+from || 0));
+      var n = 0, left = 0, days = 0, dayCount = 0, units = 0;
+      list.forEach(function (s, k) { if (s.ready) { n++; if (k >= f) left++; } });
+      us.forEach(function (u) {
+        (u.days || []).forEach(function (x) { dayCount++; if (x && x.grammar) days++; });
+        var own = list.filter(function (s) { return s.unit === u.n; });
+        if (own.length && own.every(function (s) { return s.ready; })) units++;
+      });
+      return { sessions: n, of: list.length, left: left, days: days, dayCount: dayCount, units: units, unitCount: us.length, whole: list.length > 0 && n === list.length, none: n === 0, part: n > 0 && n < list.length };
+    });
+  };
   /* the levels of the app, in course order: whether any of their days are written, and how big they are */
   C.levels = function () {
     return ORDER.map(function (lv) {
-      var d = all()[lv];
-      var ready = 0;
-      var days = 0;
-      if (d) d.units.forEach(function (u) { (u.days || []).forEach(function (x) { days++; if (x && x.grammar) ready++; }); });
-      return { level: lv, name: META[lv].name, can: META[lv].can, ready: ready > 0, written: ready, days: days, units: d ? d.units.length : 0 };
+      var w = C.written(lv);
+      return { level: lv, name: META[lv].name, can: META[lv].can, ready: w.days > 0, written: w.days, days: w.dayCount, units: w.unitCount };
     });
   };
   /* the level a session or item id belongs to */
@@ -689,7 +708,13 @@
                  or from Progreso) starts today at the session the learner had reached: from is how many sessions were
                  already behind them. Those keep the days just before start, one a day, and only the rest is laid out
                  from start. A first plan has none (0): every session from start, as before.
-     minutes:    the size of a day; a review sitting is a third of it (C.sitting) */
+     minutes:    the size of a day; a review sitting is a third of it (C.sitting)
+     The plan reckons with what is written. In a level written in part (C.written), only the written sessions take
+     room: the room, the squeeze, C.fits, perDay and behind are reckoned over them. The sessions still to be written
+     stay in the list (the map, «Semana 3 de 8» and the petals count them) and take none: they come one a day after
+     the last written one, and when they are written the same plan is laid out again with them. A level written whole
+     is laid out over every session, as it always was, and so is one with nothing written, where there is nothing to
+     reckon. */
   function dayNo(iso) {
     var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || '');
     if (!m) return null;
@@ -711,25 +736,38 @@
     var f = settings ? Math.floor(+settings.from || 0) : 0;
     return f > 0 ? Math.min(n, f) : 0;
   }
-  C.plan = function (settings) {
+  /* the plan laid out, with what it was reckoned over: rest, the sessions that take room from the start on (the
+     written ones in a level written in part, else all of them), and the days the first and the last of them fall on */
+  function laid(settings) {
     var list = C.sessions();
     var n = list.length;
     var start = dayNo(settings && settings.start) || dayNo(C.today(C.now()));
     var target = dayNo(targetOf(settings));
     var from = fromOf(settings, n);
-    var rest = n - from;
+    var ready = list.filter(function (s) { return s.ready; }).length;
+    var part = ready > 0 && ready < n;
+    var rest = part ? list.filter(function (s, k) { return k >= from && s.ready; }).length : n - from;
     var room = target != null ? target - start - EXAM_WEEK : rest;
     if (target != null && room < 1) room = Math.max(1, target - start);
     var squeeze = target != null && settings && settings.pace !== 'steady' && room < rest;
-    return list.map(function (s, k) {
-      var j = k - from;
-      var at = j < 0 ? start + j : squeeze ? start + Math.floor((j * room) / rest) : start + j;
-      return Object.assign({}, s, { date: iso(at) });
+    var j = 0;
+    var last = start - 1;
+    var plan = list.map(function (s, k) {
+      if (k < from) return Object.assign({}, s, { date: iso(start + k - from) });
+      if (part && !s.ready) return Object.assign({}, s, { date: null });
+      last = squeeze ? start + Math.floor((j * room) / rest) : start + j;
+      j++;
+      return Object.assign({}, s, { date: iso(last) });
     });
-  };
+    var after = last;
+    plan.forEach(function (s) { if (s.date == null) s.date = iso(++after); });
+    return { plan: plan, rest: rest, first: start, last: last };
+  }
+  C.plan = function (settings) { return laid(settings).plan; };
   /* how the plan stands today: the session to do next, how far ahead or behind, how many days are left */
   C.status = function (state, now) {
-    var plan = C.plan(state.plan || {});
+    var lay = laid(state.plan || {});
+    var plan = lay.plan;
     var today = C.today(now);
     var next = null;
     for (var i = 0; i < plan.length; i++) {
@@ -737,25 +775,22 @@
     }
     var dueToday = plan.filter(function (s) { return s.date <= today && s.ready && !C.complete(state, s); }).length;
     var perDay = 1;
-    /* sessions a day, over the part of the plan that is laid out from its start (all of it, for a first plan) */
-    var k0 = Math.min(fromOf(state.plan, plan.length), Math.max(0, plan.length - 1));
-    if (plan.length - k0 > 1) {
-      var span = C.daysBetween(plan[k0].date, plan[plan.length - 1].date) + 1;
-      perDay = Math.max(1, Math.round((plan.length - k0) / Math.max(1, span)));
-    }
+    /* sessions a day, over the sessions that take room from the plan's start (all of them, for a first plan in a
+       level written whole) and the days they are laid on */
+    if (lay.rest > 1) perDay = Math.max(1, Math.round(lay.rest / Math.max(1, lay.last - lay.first + 1)));
     var target = targetOf(state.plan);
     var left = target ? C.daysBetween(today, target) : null;
     var stamps = plan.filter(function (s) { return C.complete(state, s); }).length;
     var behind = next && next.date < today ? C.daysBetween(next.date, today) : 0;
     return { plan: plan, next: next, dueToday: dueToday, perDay: perDay, daysLeft: left, stamps: stamps, today: today, behind: behind, target: target };
   };
-  /* can the whole level (what is left of it, for a plan made again) be done one session a day before the target? */
+  /* can the whole level (what is left of it, for a plan made again; what is written of it, while it is written in
+     part) be done one session a day before the target? */
   C.fits = function (settings) {
     var target = targetOf(settings);
     if (!target) return true;
     var room = C.daysBetween((settings && settings.start) || C.today(C.now()), target) - EXAM_WEEK;
-    var n = C.sessions().length;
-    return room >= n - fromOf(settings, n);
+    return room >= laid(settings).rest;
   };
   /* the sessions a learner has behind them at a level: those complete in a row from the first (what a plan made again
      starts after) */

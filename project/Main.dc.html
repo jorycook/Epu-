@@ -637,6 +637,10 @@ const gn = C.plain(unit.gn || '');
 const es = C.plain(unit.es || '') || (gn ? '' : 'En preparación');
 const len = C.chars(gn || es).length;
 const left = st.daysLeft;
+/* where the written path ends in a level written in part (the engine's C.written: nothing written is left to do), a
+   date gone by is not the learner's lateness: the chip says they are up to date, as Progreso does, and stays the door
+   to the plan */
+const upToDate = C.written(lv).part && !st.next && left != null && left < 0;
 return {
 levelLabel: lv,
 levelAria: 'Nivel ' + lv + ', cambiar de nivel',
@@ -644,8 +648,8 @@ toLevels: nav('Levels'),
 stamps: st.stamps || 0,
 stampsAria: (st.stamps || 0) + ((st.stamps || 0) === 1 ? ' sesión sellada' : ' sesiones selladas'),
 /* the chip is the way back to the plan: with a date it counts the days, without one it says so */
-left: left == null ? 'a tu ritmo' : left > 1 ? 'faltan ' + left + ' días' : left === 1 ? 'falta 1 día' : left === 0 ? 'hoy es la fecha' : 'fecha pasada',
-leftAria: (left == null ? 'Vas a tu ritmo, sin fecha meta' : left > 1 ? 'Faltan ' + left + ' días para tu fecha meta' : left === 1 ? 'Falta 1 día para tu fecha meta' : left === 0 ? 'Hoy es tu fecha meta' : 'Tu fecha meta ya pasó') + '. Cambiar el plan',
+left: upToDate ? 'al día' : left == null ? 'a tu ritmo' : left > 1 ? 'faltan ' + left + ' días' : left === 1 ? 'falta 1 día' : left === 0 ? 'hoy es la fecha' : 'fecha pasada',
+leftAria: (upToDate ? 'Estás al día con lo escrito' : left == null ? 'Vas a tu ritmo, sin fecha meta' : left > 1 ? 'Faltan ' + left + ' días para tu fecha meta' : left === 1 ? 'Falta 1 día para tu fecha meta' : left === 0 ? 'Hoy es tu fecha meta' : 'Tu fecha meta ya pasó') + '. Cambiar el plan',
 toPlan,
 toReview,
 masc: { stand: !rise, rise },

@@ -97,11 +97,22 @@
 //      and each result row is marked with, against answers named here by hand.
 //      (The walks through a words lesson in parts A, F and H go through that round too: see recallRound. They used
 //      to go from the scene straight to the writing.)
+//   N  numbers that are true, and a place that is kept. The plan reckons with what is written: the engine's
+//      arithmetic asked in the app's page (one written session a day when the date holds them, the sessions a day
+//      when it does not, the unwritten sessions after the last written one), the goal screen's plan card by taps
+//      (no date, three months, 20 days with «Meter todo» and with «Una por día», the date that just holds one a
+//      day and the day before; a plan made again; everything written done), the week path's «Tu plan pide N
+//      sesiones por día.», and where the written path ends, the date ahead and gone by: «Al día con lo escrito» on
+//      Progreso and never «Rearmar mi plan», «al día» on the week path's chip. Each case stands on a level made by
+//      this part, so that it outlives the units being written: A1's file is served cut to its first units, some
+//      of them written and the others with their titles only (written in part, with several units to come and
+//      with one; written whole, from the course's whole units and no other; nothing written), and the course as
+//      it is on the day is asked the same questions.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
-//   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R; I and V take
-//   about three minutes each, W two, Y about five, R about two.)
+//   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
+//   part N; I and V take about three minutes each, W two, Y about five, R about two, N about two.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -427,7 +438,8 @@ async function partA(browser) {
   check(await has(page, 'En 3 meses') && await has(page, 'faltan ' + left + ' días'), `step 3: the target sheet sets "En 3 meses" (${in3}, faltan ${left} días)`, (await text(page)).slice(0, 400));
   await tap(page, /^\s*45 min/, 300);
   check(await pressed(page, /^\s*45 min/), 'step 3: 45 minutes a day is picked');
-  check(await has(page, 'Entra todo, una sesión por día'), 'step 3: the plan note says all of A1 fits one session a day', (await text(page)).slice(0, 500));
+  /* (while A1 is written in part the note speaks of what is written: part N has every case of it) */
+  check(await has(page, (await page.evaluate(() => window.gnCourse.written('A1').whole)) ? 'Entra todo, una sesión por día' : 'Entra lo escrito, una sesión por día'), 'step 3: the plan note says all of A1 fits one session a day', (await text(page)).slice(0, 500));
   /* the ñandutí on Kaguare's vest: before the goal only its frame (the radial threads, no ring, an empty hub); weaving
      the first thread brings the cross-thread ring and fills the hub */
   const brooch = () => page.evaluate(() => {
@@ -982,19 +994,21 @@ async function partB(browser) {
   check(way > 0, 'after a level switch to a level with no plan, the goal screen still has a way back to the path the learner came from', { step: (await text(page)).slice(0, 60), backControls: way, saved: { level: (await saved(page)).level, plan: (await saved(page)).plan } });
   await tap(page, 'Siguiente', 400);
   await tap(page, exact('Elegir mi nivel'), 500);
-  /* a date of the learner's own, 40 days away: too close for one session a day, so some days have two */
-  const mine = await isoIn(page, 40);
+  /* a date of the learner's own, too close for one session a day, so some days have two: half as many days as the
+     plan has sessions to lay out (the written ones, while A1 is written in part), and the last week */
+  const far = await page.evaluate(() => { const C = window.gnCourse; const w = C.written('A1'); return Math.ceil((w.part ? w.sessions : w.of) / 2) + C.EXAM_WEEK; });
+  const mine = await isoIn(page, far);
   await tap(page, { sel: '#gn-stage button[aria-haspopup="dialog"]' }, 500);
   await tap(page, 'Elegir una fecha', 400);
   await page.locator('#gn-stage input[type="date"]').fill(mine);
   await page.waitForTimeout(300);
   await shot(page, 'B08-goal-own-date');
   await tap(page, 'Listo', 500);
-  check(await has(page, 'Tu fecha') && await has(page, 'faltan 40 días') && await has(page, 'algunos días tienen dos'), `step 3: an own date (${mine}) is taken, and the plan says some days have two sessions`, (await text(page)).slice(0, 700));
+  check(await has(page, 'Tu fecha') && await has(page, `faltan ${far} días`) && await has(page, 'algunos días tienen dos'), `step 3: an own date (${mine}) is taken, and the plan says some days have two sessions`, (await text(page)).slice(0, 700));
   await tap(page, 'Tejé el primer hilo', 800);
   await tap(page, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Empezar")' }, 800);
   h = await look(page, 'A1 week path', { expect: 'Main', shot: 'B09-main-a1-two-a-day' });
-  check(await has(page, 'Tu plan pide 2 sesiones por día.') && await has(page, 'faltan 40 días'), 'Main: the card says the plan asks for 2 sessions a day, 40 days left', h.head);
+  check(await has(page, 'Tu plan pide 2 sesiones por día.') && await has(page, `faltan ${far} días`), `Main: the card says the plan asks for 2 sessions a day, ${far} days left`, h.head);
   s = await saved(page);
   check(s.level === 'A1' && s.plan && s.plan.target === mine && s.plan.pace === 'fit' && s.plans && s.plans.A2 && s.plans.A2.start === s.plan.start, 'saved: level A1 with its own date, and A2\'s plan kept', [s.level, s.plan, s.plans]);
   await reload(page);
@@ -4987,7 +5001,9 @@ async function partW(browser) {
      waits, the button) at 44 px, and every day of the week is named: on the path, or at the callout's foot.
      (tools/smoke-boards.mjs reckons the same over every unit of the six levels as if all were written.) */
   const due = K.drill.slice(0, 3).map((src, k) => ({ src, wrong: 'x', at: Date.now() - (k + 1) * DAY, step: 0, due: iso(0) }));
-  const twoADay = { start: iso(-2), target: iso(Math.round(K.sessions.length / 2) + 7), pace: 'fit', minutes: 30 };
+  /* (two a day over the sessions the plan lays out: the written ones, while the level is written in part) */
+  const laidOut = K.sessions.some((s) => !s.ready) && K.sessions.some((s) => s.ready) ? K.sessions.filter((s) => s.ready).length : K.sessions.length;
+  const twoADay = { start: iso(-2), target: iso(Math.round(laidOut / 2) + 7), pace: 'fit', minutes: 30 };
   const bad = [];
   let seen = 0;
   let namedRows = 0;
@@ -5664,6 +5680,228 @@ async function partW(browser) {
   await ctx.close();
 }
 
+/* ---------- N: numbers that are true, and a place that is kept ---------- */
+async function partN(browser) {
+  const full = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+  const enc = (x) => encodeURIComponent(JSON.stringify(x));
+  const ctx = await phone(browser);
+  const page = await newPage(ctx, 'numbers: the plan');
+  let h;
+  /* The level as a check needs it, whatever is written on the day the check runs. A1's file is served cut to its
+     first `total` units, of which the first `written` keep their lessons (the course's own units, written whole)
+     and the others only their titles, as a unit still to be written has them. made = null: the course as it is.
+     (The hook's pages run no service worker, so every visit asks the server for the file.) */
+  let made = null;
+  const FILE = '**/assets/gn-course-a1.js';
+  await page.route(FILE, async (route) => {
+    if (!made) return route.continue().catch(() => {});
+    const res = await route.fetch();
+    const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => {
+      const data = JSON.parse(json);
+      data.units = data.units.slice(0, made.total).map((u, i) => (i < made.written ? u : Object.assign({}, u, { days: (u.days || []).map((d) => ({ title: d.title })), test: [] })));
+      return pre + JSON.stringify(data) + ';\n';
+    });
+    await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+  });
+  /* what the page's course holds: its units, which are written whole, every session and whether it is written */
+  const facts = () => page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const ss = C.sessions();
+    const units = C.units().map((u) => u.n);
+    const K = { units, whole: units.filter((n) => ss.filter((s) => s.unit === n).every((s) => s.ready)), sessions: ss.map((s) => ({ id: s.id, unit: s.unit, day: s.day, kind: s.kind, ready: s.ready })), WEEK: C.EXAM_WEEK, PER: C.DAYS_PER_UNIT, T: C.today(C.now()) };
+    return K;
+  });
+  const count = (K) => { const n = K.sessions.length; const w = K.sessions.filter((s) => s.ready).length; return { n, w, part: w > 0 && w < n, rest: w > 0 && w < n ? w : n, U: K.units.length, W: K.whole.length }; };
+  const serveAs = async (m) => { made = m; await go(page, '?gntest&screen=Main&level=A1'); return facts(); };
+  const isoAt = (K, n) => { const [y, mo, d] = K.T.split('-').map(Number); const t = new Date(Date.UTC(y, mo - 1, d + n)); return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0'); };
+  const result = (id) => ({ id, score: 16, of: 20, used: 640, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - 2 * DAY });
+  /* a learner with the first k written sessions done */
+  const upTo = (K, k) => { const done = {}; const tests = {}; K.sessions.filter((s) => s.ready).slice(0, k).forEach((s) => { if (s.kind === 'test') tests[s.id] = result(s.id); else done[s.id] = full; }); return { done, tests }; };
+  const hook = (screen, st, plan, extra) => '?gntest&screen=' + screen + '&level=A1' + (st ? '&done=' + enc(st.done) + '&tests=' + enc(st.tests) : '') + (plan ? '&plan=' + enc(plan) : '') + (extra || '');
+  const planOf = (K, start, days, more) => Object.assign({ start: isoAt(K, start), target: days == null ? null : isoAt(K, days), pace: 'fit', minutes: 30 }, more || {});
+
+  part = 'N the course';
+  const REAL = await serveAs(null);
+  const U0 = REAL.units.length;
+  const W0 = REAL.whole.length;
+  if (W0 < 3 || U0 < 4 || REAL.whole.some((n, i) => n !== REAL.units[i])) { pass('fewer than three whole weeks open the level: this part has no level to cut its cases from'); await ctx.close(); return; }
+  /* the four levels the checks stand on: written in part with two units or more still to write; with one; written
+     whole; and with nothing written */
+  const PART = { written: Math.max(2, W0 - 2), total: U0 };
+  const ONE = { written: 2, total: 3 };
+  const WHOLE = { written: W0, total: W0 };
+  const NONE = { written: 0, total: U0 };
+
+  /* ----- 1 · the plan reckons with what is written ----- */
+  part = 'N1 the plan and what is written';
+  /* the engine, asked in the app's own page: the plan of a learner who starts today, as days from today */
+  const reckon = (list) => page.evaluate((list) => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const T = C.today(C.now());
+    return list.map((o) => {
+      const plan = { start: T, target: o.days == null ? null : C.addDays(T, o.days), pace: o.pace || 'fit', minutes: 30 };
+      if (o.from) plan.from = o.from;
+      const st = C.status({ plan, done: {}, tests: {} }, C.now());
+      return { offs: st.plan.map((s) => C.daysBetween(T, s.date)), perDay: st.perDay, fits: C.fits(plan) };
+    });
+  }, list);
+  /* a level written whole, as the engine has always laid it out (the rule restated here: every session takes room) */
+  const classic = (K, o) => {
+    const n = K.sessions.length;
+    const from = o.from || 0;
+    const rest = n - from;
+    let room = o.days != null ? o.days - K.WEEK : rest;
+    if (o.days != null && room < 1) room = Math.max(1, o.days);
+    const squeeze = o.days != null && o.pace !== 'steady' && room < rest;
+    const offs = K.sessions.map((s, k) => { const j = k - from; return j < 0 ? j : squeeze ? Math.floor((j * room) / rest) : j; });
+    const k0 = Math.min(from, Math.max(0, n - 1));
+    const perDay = n - k0 > 1 ? Math.max(1, Math.round((n - k0) / Math.max(1, offs[n - 1] - offs[k0] + 1))) : 1;
+    return { offs, perDay, fits: o.days == null || o.days - K.WEEK >= rest };
+  };
+  /* what a first plan asks for a day, from the counts: the sessions that take room over the days they are laid on */
+  const aDay = (K, days) => { const c = count(K); const room = days - K.WEEK; return !c.part ? classic(K, { days }).perDay : c.w > room ? Math.max(1, Math.round(c.w / (Math.floor(((c.w - 1) * room) / c.w) + 1))) : 1; };
+  const arithmetic = async (label, K) => {
+    const c = count(K);
+    if (!c.part) {
+      const asks = [{ days: null }, { days: 20 }, { days: 20, pace: 'steady' }, { days: c.n + K.WEEK }, { days: c.n + K.WEEK - 1 }, { days: 30, from: 10 }, { days: null, from: c.n }];
+      const got = await reckon(asks);
+      const off = asks.filter((o, i) => { const want = classic(K, o); return JSON.stringify(want.offs) !== JSON.stringify(got[i].offs) || want.perDay !== got[i].perDay || want.fits !== got[i].fits; });
+      check(off.length === 0, `${label}: a level written whole (${c.n} sessions) is laid out as it always was, to the day: every session takes room (no date; +20 days squeezed and one a day; the date that just holds it and the day before; a plan made again)`, off.slice(0, 3));
+      return;
+    }
+    const ready = K.sessions.map((s, k) => (s.ready ? k : -1)).filter((k) => k >= 0);
+    const lastOf = (offs) => Math.max(...ready.map((k) => offs[k]));
+    const holds = c.w + K.WEEK;
+    const [just, short, twenty, none] = await reckon([{ days: holds }, { days: holds - 1 }, { days: 20 }, { days: null }]);
+    check(just.fits && just.perDay === 1 && ready.every((k, j) => just.offs[k] === j), `${label}: with the date ${holds} days away (the ${c.w} written sessions and the last week), the plan is one written session a day and asks for one a day (not ${Math.round(c.n / c.w)}, as when the ${c.n - c.w} unwritten ones took room)`, { fits: just.fits, perDay: just.perDay, written: ready.map((k) => just.offs[k]).slice(0, 12) });
+    check(K.sessions.every((s, k) => s.ready || just.offs[k] > lastOf(just.offs)) && K.sessions.every((s, k) => s.ready || none.offs[k] > lastOf(none.offs)), `${label}: the sessions still to be written stay in the plan, after the last written one`, { last: lastOf(just.offs), unwritten: K.sessions.map((s, k) => (s.ready ? null : just.offs[k])).filter((x) => x != null).slice(0, 8) });
+    check(!short.fits && lastOf(short.offs) === c.w - 2, `${label}: a day less and the written sessions no longer fit one a day: they are squeezed into the ${c.w - 1} days before the last week`, { fits: short.fits, last: lastOf(short.offs) });
+    const want = aDay(K, 20);
+    check(twenty.perDay === want, `${label}: with the date 20 days away the plan asks for ${want} session${want === 1 ? '' : 's'} a day: the ${c.w} written ones over ${20 - K.WEEK} days`, { perDay: twenty.perDay, want });
+    check(ready.every((k, j) => none.offs[k] === j), `${label}: with no date, one written session a day from today`, ready.map((k) => none.offs[k]).slice(0, 12));
+  };
+
+  /* the goal screen's plan card, by taps on a first plan: no date, three months, 20 days («Meter todo», «Una por
+     día»), the date that just holds one session a day, and the day before it. What it must say, with the numbers of
+     the course on the page */
+  const card = (K, days, pace) => {
+    const c = count(K);
+    const others = c.U - c.W;
+    const opens = others === 1 ? 'La otra unidad se abre cuando esté escrita.' : `Las otras ${others} unidades se abren cuando estén escritas.`;
+    const those = c.W === 1 ? 'la unidad escrita' : `las ${c.W} unidades escritas`;
+    const weeks = Math.max(1, Math.ceil(c.rest / 7));
+    const title = c.part ? `${c.W} de ${c.U} unidades escrita${c.W === 1 ? '' : 's'} · ${c.w} sesiones` : `${c.U} unidades · ${c.n} sesiones`;
+    if (days == null) return { title, note: `Una sesión por día, a tu ritmo: ${weeks === 1 ? 'una semana' : 'unas ' + weeks + ' semanas'}${c.part ? ' para ' + those : ''}.` };
+    let room = days - K.WEEK;
+    if (room < 1) room = Math.max(1, days);
+    if (days - K.WEEK >= c.rest) return { title, note: c.part ? 'Entra lo escrito, una sesión por día. ' + opens : 'Entra todo, una sesión por día, y queda la última semana para repasar y rendir el examen de nivel.' };
+    if (pace !== 'steady') {
+      const most = Math.ceil(c.rest / room);
+      return { title, note: `${c.rest} sesiones en ${room} días: ` + (most > 2 ? `hasta ${most} por día. Es mucho: probá una fecha más lejana.` : 'algunos días tienen dos. La última semana queda para repasar y rendir el examen de nivel.') };
+    }
+    const reach = Math.min(c.part ? c.W : c.U, Math.floor(room / K.PER));
+    return { title, note: reach > 0 ? `Una sesión por día: para la fecha terminás ${reach} de ${c.part ? those : c.U + ' unidades'}, y lo demás sigue después.` : 'Una sesión por día: para la fecha no llegás a terminar una unidad, y el plan sigue después.' };
+  };
+  const sheet = { sel: '#gn-stage button[aria-haspopup="dialog"]' };
+  const ownDate = async (K, n) => { await tap(page, sheet, 500); await tap(page, 'Elegir una fecha', 400); await page.locator('#gn-stage input[type="date"]').fill(isoAt(K, n)); await page.waitForTimeout(300); await tap(page, 'Listo', 500); };
+  const says = async (label, want) => { const t = await text(page); check(t.includes(want.title) && t.includes(want.note), `${label}: «${want.title}» · «${want.note}»`, t.slice(t.indexOf('Minutos por día'), t.indexOf('Minutos por día') + 420)); };
+  const goalCard = async (label, K, shotName) => {
+    const c = count(K);
+    await go(page, '?gntest&screen=Goal&level=A1');
+    await tap(page, 'Siguiente', 400);
+    await tap(page, exact('Elegir mi nivel'), 500);
+    h = await look(page, label + ', the goal at step 3', { expect: 'Goal', how: 'hook' });
+    await says(`${label}, no date`, card(K, null));
+    await tap(page, sheet, 500);
+    await tap(page, 'En 3 meses', 400);
+    await tap(page, 'Listo', 500);
+    const m3 = +((/faltan (\d+) días/.exec(await text(page)) || [])[1] || 0);
+    await says(`${label}, in three months (${m3} days)`, card(K, m3, 'fit'));
+    await ownDate(K, 20);
+    await says(`${label}, 20 days away, «Meter todo»`, card(K, 20, 'fit'));
+    if (shotName) await shot(page, shotName);
+    await tap(page, exact('Una por día'), 400);
+    await says(`${label}, 20 days away, «Una por día»`, card(K, 20, 'steady'));
+    await tap(page, exact('Meter todo'), 400);
+    await ownDate(K, c.rest + K.WEEK);
+    await says(`${label}, ${c.rest + K.WEEK} days away (the date that just holds one a day)`, card(K, c.rest + K.WEEK, 'fit'));
+    await ownDate(K, c.rest + K.WEEK - 1);
+    await says(`${label}, a day less`, card(K, c.rest + K.WEEK - 1, 'fit'));
+  };
+
+  /* the course as it is today: written in part while units are still to come, whole once they are published */
+  await arithmetic('the course as it is', REAL);
+  const asks = (n) => (n > 1 ? `Tu plan pide ${n} sesiones por día.` : '');
+  const callout = async (label, K) => {
+    const n = aDay(K, 20);
+    await go(page, hook('Main', null, planOf(K, 0, 20)));
+    const t = await text(page);
+    check(n > 1 ? t.includes(asks(n)) : !t.includes('Tu plan pide'), `${label}, 20 days away: the week path's callout says ${n > 1 ? '«' + asks(n) + '»' : 'nothing of sessions a day (the plan asks for one)'}`, t.slice(0, 400));
+  };
+  await callout('the course as it is', REAL);
+  await goalCard('the course as it is', REAL, 'N01-goal-as-it-is-20-days');
+
+  /* a level written in part, made here: it stays so when the units being written are published */
+  let K = await serveAs(PART);
+  let c = count(K);
+  check(c.part && c.W === PART.written && c.U === U0 && c.w === PART.written * K.PER, `the level file served with its first ${PART.written} units written and the other ${U0 - PART.written} not: ${c.w} of ${c.n} sessions written`, c);
+  await arithmetic(`${c.W} of ${c.U} units written`, K);
+  await callout(`${c.W} of ${c.U} units written`, K);
+  await goalCard(`${c.W} of ${c.U} units written`, K, 'N02-goal-written-in-part');
+  /* a plan made again, and everything written done */
+  await go(page, hook('Goal', upTo(K, K.PER), planOf(K, -10, null)));
+  check(await has(page, `Te quedan ${c.w - K.PER} de ${c.w} sesiones`), `a plan made again with a week behind: «Te quedan ${c.w - K.PER} de ${c.w} sesiones» (of the written ones)`, (await text(page)).slice(0, 600));
+  await go(page, hook('Goal', upTo(K, c.w), planOf(K, -40, null)));
+  const allDone = `Ya hiciste todo lo escrito de A1. Las otras ${c.U - c.W} unidades se abren cuando estén escritas.`;
+  check(await has(page, allDone), `everything written done: «${allDone}»`, (await text(page)).slice(0, 600));
+
+  /* where the written path ends: Progreso and the week path, the date ahead and the date past */
+  const chipOf = () => page.evaluate(() => { const a = document.querySelector('#gn-stage a[href="GoalPlan.dc.html"]'); return a ? { text: a.innerText.replace(/\s+/g, ' ').trim(), name: a.getAttribute('aria-label') || '', h: Math.round(a.getBoundingClientRect().height) } : null; });
+  for (const [when, plan] of [['the date 30 days ahead', planOf(K, -40, 30)], ['the date 5 days past', planOf(K, -60, -5)]]) {
+    await go(page, hook('Progress', upTo(K, c.w), plan));
+    h = await look(page, 'Progreso, everything written done, ' + when, { expect: 'Progress', how: 'hook' });
+    let t = await text(page);
+    check(t.includes('Al día con lo escrito') && !t.includes('Vas al día') && !t.includes('Rearmar mi plan') && !t.includes('fecha pasada'), `everything written done in a level written in part, ${when}: Progreso says «Al día con lo escrito», not «Vas al día», not «fecha pasada», and does not offer «Rearmar mi plan»`, t.slice(0, 260));
+    const row = await page.evaluate(() => { const chip = [...document.querySelectorAll('#gn-stage div')].filter((d) => d.textContent.trim() === 'Al día con lo escrito').pop(); const page = [...document.querySelectorAll('#gn-stage *')].filter((e) => e.scrollHeight > e.clientHeight + 1 && getComputedStyle(e).overflowY !== 'visible').map((e) => e.scrollHeight - e.clientHeight); return { tops: chip ? [...chip.parentElement.children].map((x) => Math.round(x.getBoundingClientRect().top)) : null, past: page }; });
+    check(row.tops && row.tops.every((y) => y === row.tops[0]) && !row.past.length, 'and the chip stands on one line: the hero card is as tall as on any day, and the page ends on its floor', row);
+    if (/past/.test(when)) await shot(page, 'N03-progreso-al-dia-con-lo-escrito');
+    await go(page, hook('Main', upTo(K, c.w), plan));
+    t = await text(page);
+    const chip = await chipOf();
+    check(!t.includes('fecha pasada') && chip && chip.h >= 44 && (/past/.test(when) ? chip.text === 'al día' && /^Estás al día con lo escrito\./.test(chip.name) : chip.text === 'faltan 30 días'), `and the week path, ${when}: its chip, still the door to the plan, says ${/past/.test(when) ? '«al día» («Estás al día con lo escrito…»), not «fecha pasada»' : '«faltan 30 días»'}`, { chip, head: t.slice(0, 120) });
+    check(t.includes(`La semana ${c.W + 1} se abre cuando esté escrita.`) && t.includes(`Semana ${c.W} de ${c.U}`), `and it still says «Semana ${c.W} de ${c.U}» and «La semana ${c.W + 1} se abre cuando esté escrita.»`, t.slice(0, 300));
+  }
+
+  /* one unit still to write */
+  K = await serveAs(ONE);
+  c = count(K);
+  await go(page, '?gntest&screen=Goal&level=A1');
+  await tap(page, 'Siguiente', 400);
+  await tap(page, exact('Elegir mi nivel'), 500);
+  await tap(page, sheet, 500);
+  await tap(page, 'En 3 meses', 400);
+  await tap(page, 'Listo', 500);
+  await says(`${c.W} of ${c.U} units written, in three months`, { title: `${c.W} de ${c.U} unidades escritas · ${c.w} sesiones`, note: 'Entra lo escrito, una sesión por día. La otra unidad se abre cuando esté escrita.' });
+
+  /* a level written whole, made here from the course's whole units: what it says is what it said */
+  K = await serveAs(WHOLE);
+  c = count(K);
+  check(!c.part && c.w === c.n && c.U === W0, `the level file served as its ${W0} whole units and no other: ${c.n} sessions, all written`, c);
+  await arithmetic(`a level of ${c.U} units, written whole`, K);
+  await goalCard(`a level of ${c.U} units, written whole`, K, null);
+  await go(page, hook('Goal', upTo(K, K.PER), planOf(K, -10, null)));
+  check(await has(page, `Te quedan ${c.n - K.PER} de ${c.n} sesiones`), `written whole, a plan made again with a week behind: «Te quedan ${c.n - K.PER} de ${c.n} sesiones»`, (await text(page)).slice(0, 600));
+  for (const [when, plan, wants] of [['the date 30 days ahead', planOf(K, -40, 30), ['Vas al día', 'faltan 30 días']], ['the date 5 days past', planOf(K, -60, -5), ['Vas al día', 'fecha pasada', 'Rearmar mi plan']]]) {
+    await go(page, hook('Progress', upTo(K, c.n), plan));
+    const t = await text(page);
+    check(wants.every((w) => t.includes(w)) && !t.includes('Al día con lo escrito'), `written whole and every session done, ${when}: Progreso says ${wants.map((w) => '«' + w + '»').join(', ')}, as before`, t.slice(0, 260));
+  }
+  made = null;
+  await ctx.close();
+}
+
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
    run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
    run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
@@ -5694,6 +5932,7 @@ async function pastMidnight() {
   parts.push(['V', partV]);
   parts.push(['S', partS]);
   parts.push(['W', partW]);
+  parts.push(['N', partN]);
   for (const [name, fn] of parts) {
     if (!want(name)) continue;
     try {

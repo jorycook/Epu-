@@ -348,7 +348,13 @@ const unitN = st.next ? st.next.unit : app.unit ? app.unit.n : 1;
 /* the pace: with a target date, behind or on time (the next session against its date); without one, your own pace */
 const target = st.target || (app.plan && app.plan.target) || null;
 const behind = st.behind || 0;
-const paceKey = !target ? 'wait' : behind > 0 ? 'late' : 'good';
+/* Where the written path ends in a level written in part (the engine's C.written: sessions are still to be written,
+   and none of the written ones is left to do), the learner is up to date with what there is, whatever the date: the
+   chip says so and stands alone (the date beside it would not fit the line, and a date gone by is not to be held
+   against them: the week path's chip keeps the days that are left), and the plan is not offered to be made again */
+const wr = C.written(lv);
+const upToDate = wr.part && !st.next;
+const paceKey = upToDate ? 'good' : !target ? 'wait' : behind > 0 ? 'late' : 'good';
 const left = st.daysLeft;
 /* the areas: right and asked, summed over this level's week tests */
 const sum = {};
@@ -703,7 +709,7 @@ go('Goal');
    (the «lo usé» chips used to end up under the «Tu progreso» row): the hero card draws in (no kicker above the unit,
    a smaller ñandutí, tighter padding) and the two lines of small print under «Por área» and «Esta semana usé el
    guaraní» are left out. Every control and every number stays. */
-const offer = !passed && goalSet && (paceKey === 'late' || (left != null && left < 0));
+const offer = !passed && goalSet && !upToDate && (paceKey === 'late' || (left != null && left < 0));
 /* The days line, on one line of the hero's text column (the card has no room for a second): the count of days with
    study, and the returns as long as they fit beside it (the engine knows how wide the interface face sets a text).
    A save from before the app kept the days (app.days.since: such a learner's count starts on the day of the update)
@@ -739,8 +745,8 @@ kicker: 'Ñandutí del nivel ' + lv,
 /* while the level's syllabus has not loaded there is nothing to count yet */
 big: !unitCount ? 'En preparación' : unitsDone >= unitCount ? 'Las ' + unitCount + ' unidades, hechas' : 'Unidad ' + unitN + ' de ' + unitCount,
 sub: sessions ? stamps + ' de ' + sessions + (sessions === 1 ? ' sesión' : ' sesiones') : '',
-pace: passed ? { text: 'Examen de nivel: Apto', bg: PACE.good[0], ink: PACE.good[1] } : { text: paceKey === 'wait' ? 'A tu ritmo' : paceKey === 'late' ? (behind === 1 ? '1 día atrás' : behind + ' días atrás') : 'Vas al día', bg: PACE[paceKey][0], ink: PACE[paceKey][1] },
-hasLeft: left != null && !passed,
+pace: passed ? { text: 'Examen de nivel: Apto', bg: PACE.good[0], ink: PACE.good[1] } : { text: upToDate ? 'Al día con lo escrito' : paceKey === 'wait' ? 'A tu ritmo' : paceKey === 'late' ? (behind === 1 ? '1 día atrás' : behind + ' días atrás') : 'Vas al día', bg: PACE[paceKey][0], ink: PACE[paceKey][1] },
+hasLeft: left != null && !passed && !upToDate,
 /* short enough to stay on the pace chip's line («72 días atrás · fecha pasada»): the week path's chip says the same */
 left: left == null ? '' : left > 1 ? 'faltan ' + left + ' días' : left === 1 ? 'falta 1 día' : left === 0 ? 'hoy es la fecha' : 'fecha pasada',
 hasAreas: areas.length > 0,
