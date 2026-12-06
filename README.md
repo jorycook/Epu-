@@ -251,7 +251,11 @@ from zooming.
   step, a week test, a mini exam) is saved when it ends, its errors and its result in the same moment: however its
   result page is left, or the app closed on it, the exam stays taken. Left part way, a week test or a mini exam with
   something answered asks first («¿Salir de la prueba? Si salís ahora se pierden tus respuestas…»), by its cross and
-  by the system's back alike; a day's three questions are left at once.
+  by the system's back alike; a day's three questions are left at once. The run's clock counts only the time at the
+  screen: while the page is hidden (a call, the lock screen, another app) the seconds left stand still, a tick that
+  comes more than three seconds late gives the gap back, and on the return the band says once, in its note's place,
+  «El reloj esperó mientras no estabas.» The time a result keeps is the time at the screen. With the page in front
+  the clock runs out as it always did, and that ends the run.
 - **Saying it yourself.** A day's drill ends with a short round, «Decir»: up to three of the day's own example
   sentences, one at a time, in Spanish; the learner says it aloud in Guarani, taps «Ver cómo se dice» to see it (and
   to hear it, where it has a clip), and marks how it went: «Me salió», «Casi», «No me salió» (that one comes back once).

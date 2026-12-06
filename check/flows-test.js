@@ -97,11 +97,18 @@
 //      and each result row is marked with, against answers named here by hand.
 //      (The walks through a words lesson in parts A, F and H go through that round too: see recallRound. They used
 //      to go from the scene straight to the writing.)
+//   K  exams and the clock: a page put aside (a call, the lock screen: the page is told it is hidden, time passes
+//      while nothing of it runs, and it is told it is visible again) must not end an exam, hand a part in or throw
+//      answers away. The exam-style runner's clock counts only the time at the screen: a week test, a mini exam and
+//      a day's step put aside for 25 minutes are still on their question, the clock within a second, the band
+//      saying once that it waited, nothing saved; the return with the event before the late tick and after it, and
+//      a page frozen with no word of it; with the page in front the clock still runs out and the run ends; the time
+//      a result keeps is the time at the screen; the phone's clock moved an hour forward and back.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
-//   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R; I and V take
-//   about three minutes each, W two, Y about five, R about two.)
+//   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=K
+//   part K; I and V take about three minutes each, W two, Y about five, R about two, K about two.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -5664,6 +5671,245 @@ async function partW(browser) {
   await ctx.close();
 }
 
+/* ---------- K: exams and the clock ----------
+   A phone call, a locked screen or a page the phone dropped must not end an exam, hand a part in, or throw answers
+   away. Each check failed on the build it was written against, where every clock followed the wall: a week test put
+   aside for 25 minutes came back finished, with its unanswered questions in the notebook.
+   The page is «put aside» as a phone puts it aside: it is told that it is hidden (visibilityState and the event),
+   time passes while nothing of it runs (Playwright's clock jumps, and a timer that was due fires once, late), and it
+   is told that it is visible again. This Chromium never says «hidden» by itself. The sessions, the questions and
+   their counts are read from the course. */
+async function partK(browser) {
+  const iso = (n) => { const d = new Date(Date.now() + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const FULL = { g: 3, k: 1, r: 1 };
+  const q = (o) => Object.keys(o).map((k) => '&' + k + '=' + encodeURIComponent(typeof o[k] === 'string' ? o[k] : JSON.stringify(o[k]))).join('');
+  const MIN = 60e3;
+  const HOUR = 3600e3;
+  /* a learner whose progress is saved on the phone (the app from the Home Screen), on a clock this test can move:
+     it runs by itself, as a phone's does, until it is told to jump */
+  const learner = async (label, state) => {
+    const ctx = await phone(browser);
+    const page = await newPage(ctx, label);
+    await page.addInitScript(([k, v]) => {
+      Object.defineProperty(navigator, 'standalone', { get: () => true });
+      if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+    }, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '']);
+    await page.clock.install({ time: new Date() });
+    await go(page, '');
+    return { ctx, page };
+  };
+  const hide = (page) => page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+  const show = (page) => page.evaluate(() => { delete document.visibilityState; delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
+  const pageNow = (page) => page.evaluate(() => Date.now());
+  /* the page put aside for ms and brought back. The timer that was due while it was away fires once before the page
+     hears that it is visible again (a phone can bring them in either order); with eventFirst it fires after: the
+     timers are stopped, the wall jumps, the page hears that it is visible, and the timers run on */
+  const aside = async (page, ms, eventFirst) => {
+    if (eventFirst) {
+      await page.clock.pauseAt((await pageNow(page)) + 1000);
+      await hide(page);
+      await page.clock.setSystemTime((await pageNow(page)) + ms);
+      await show(page);
+      await page.clock.resume();
+    } else {
+      await hide(page);
+      await page.clock.fastForward(ms);
+      await show(page);
+    }
+    await page.waitForTimeout(700);
+  };
+  /* the phone's own clock moved by ms (forward, or back) while the page stays in front */
+  const wall = async (page, ms) => { await page.clock.setSystemTime((await pageNow(page)) + ms); await page.waitForTimeout(700); };
+  /* a clock on the screen, in seconds (-1: none) */
+  const leftOf = async (page) => { const m = /^(\d+):(\d\d)$/.exec(((await page.locator('#gn-stage [role="timer"]').first().textContent().catch(() => '')) || '').trim()); return m ? +m[1] * 60 + +m[2] : -1; };
+  /* the clock around something done to the page: what it showed before and after, and `off`, how far that is from
+     the time the page was at the screen meanwhile, by the page's own clock (`away`, the time it was aside or the
+     hours the phone's clock was moved by, is not time at the screen). The clock shows whole seconds: within one
+     second is `off` up to 1.5 */
+  const around = async (page, away, fn) => {
+    const left0 = await leftOf(page);
+    const t0 = await pageNow(page);
+    await fn();
+    const t1 = await pageNow(page);
+    const left1 = await leftOf(page);
+    const atScreen = (t1 - t0 - away) / 1000;
+    return { left0, left1, atScreen: Math.round(atScreen * 10) / 10, off: Math.round(Math.abs(left0 - left1 - atScreen) * 10) / 10 };
+  };
+  const dotsOf = (page) => page.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="img"]')].filter((x) => /^(Pregunta \d+ de \d+|Terminado)$/.test(x.getAttribute('aria-label') || ''))[0]; return el ? el.getAttribute('aria-label') : ''; });
+  /* the runner's band (its title and the note under it): its height, its words, and where the screen says that the
+     clock waited: in how many places, whether that place is in the band, and whether it is a polite status line */
+  const WAITED = 'El reloj esperó mientras no estabas.';
+  const bandOf = (page) => page.evaluate((say) => {
+    const h1 = document.querySelector('#gn-stage h1');
+    const band = h1 && h1.parentElement;
+    const own = [...document.querySelectorAll('#gn-stage *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes(say)));
+    const el = own[0];
+    return { h: band ? Math.round(band.getBoundingClientRect().height * 10) / 10 : -1, said: own.length, inBand: !!(el && band && band.contains(el)), polite: !!(el && el.closest('[role="status"], [aria-live="polite"]')) && !(el && el.closest('[role="alert"], [aria-live="assertive"]')), text: band ? band.innerText.replace(/\s+/g, ' ').trim() : '' };
+  }, WAITED);
+  const kept = (s) => JSON.stringify([s.tests, s.mistakes, s.done, s.exams]);
+  let ctx;
+  let page;
+  let s;
+  let t;
+  /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
+  const step = async (name, fn) => {
+    part = name;
+    try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
+    try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
+  };
+
+  part = 'K0 the course';
+  ctx = await phone(browser);
+  page = await newPage(ctx, 'exams and the clock: the course');
+  await go(page, '?gntest&screen=Main' + q({ plan: { start: iso(0), target: null, pace: 'fit', minutes: 30 } }));
+  /* the course as it is today: the first day with an exam-style step, the first week whose test is written, the first
+     mini exam that is ready, and the sessions before each */
+  const W = await page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const ready = C.sessions().filter((x) => x.ready);
+    const days = ready.filter((x) => x.kind !== 'test');
+    const day = days.filter((x) => ((C.day(x.id).grammar || {}).exam || []).length > 0)[0];
+    const test = ready.filter((x) => x.kind === 'test' && (C.unit(x.unit).test || []).length > 0)[0];
+    const mini = C.minis('A1').filter((m) => m.ready)[0] || null;
+    return {
+      day: day ? { id: day.id, exam: C.day(day.id).grammar.exam.map((x) => (typeof x === 'string' ? x : x.id)), before: days.slice(0, days.findIndex((x) => x.id === day.id)).map((x) => x.id) } : null,
+      test: test ? { id: test.id, unit: test.unit, items: C.unit(test.unit).test.slice(), days: days.filter((x) => x.unit <= test.unit).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit < test.unit).map((x) => x.id) } : null,
+      mini: mini ? { n: mini.n, id: mini.id, items: mini.items.slice(), seconds: mini.seconds, days: days.filter((x) => x.unit <= mini.after).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit <= mini.after).map((x) => x.id) } : null,
+    };
+  });
+  await ctx.close();
+  if (!W.day || !W.test) { pass('no day with an exam-style step, or no week test, is written: this part has nothing to walk'); return; }
+  const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - DAY });
+  const fill = (ids) => { const d = {}; ids.forEach((id) => { d[id] = FULL; }); return d; };
+  const results = (ids) => { const r = {}; ids.forEach((id) => { r[id] = result(id); }); return r; };
+  /* three learners: one whose next session is the week test, one with the first mini exam open, one at a day's exam-style step */
+  const atTest = () => ({ plan: { start: iso(-W.test.days.length), target: null, pace: 'fit', minutes: 30 }, done: fill(W.test.days), tests: results(W.test.tests), seen: [iso(-1)] });
+  const atMini = () => ({ plan: { start: iso(-W.mini.days.length - W.mini.tests.length), target: null, pace: 'fit', minutes: 30 }, done: fill(W.mini.days), tests: results(W.mini.tests), seen: [iso(-1)] });
+  const atDay = () => ({ plan: { start: iso(-W.day.before.length), target: null, pace: 'fit', minutes: 30 }, done: Object.assign(fill(W.day.before), { [W.day.id]: { g: 2 } }), cur: W.day.id, seen: [iso(-1)] });
+  const toTest = async (pg) => { await tap(pg, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700); await tap(pg, 'Empezar la prueba', 800); };
+  const toMini = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600); await tap(pg, { aria: 'Empezar el mini examen ' + W.mini.n }, 800); };
+  const toDayExam = async (pg) => { await tap(pg, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 700); await tap(pg, exact('Al examen'), 800); };
+  /* the first n questions answered (right), each left with «Siguiente»; then one more answered and not left */
+  const answerTo = async (pg, list, n) => {
+    for (let i = 0; i < n; i++) { await answerOne(pg, list[i], true); await tap(pg, 'Siguiente', 300); }
+    await answerOne(pg, list[n], true);
+  };
+
+  /* ----- item 1: the exam-style runner's clock counts only time at the screen ----- */
+  const runs = [['a week test', atTest, toTest, () => W.test.items, 2]];
+  if (W.mini) runs.push(['a mini exam', atMini, toMini, () => W.mini.items, 2]);
+  runs.push(['a day\'s exam-style step', atDay, toDayExam, () => W.day.exam, 1]);
+  for (const [name, state, enter, ids, n] of runs) {
+    await step('K1 ' + name + ' put aside for 25 minutes', async () => {
+      ({ ctx, page } = await learner(name + ' put aside', state()));
+      await enter(page);
+      const list = await itemsOf(page, ids());
+      await answerTo(page, list, n);
+      const at = 'Pregunta ' + (n + 1) + ' de ' + list.length;
+      const before = await saved(page);
+      const band0 = await bandOf(page);
+      const m = await around(page, 25 * MIN, () => aside(page, 25 * MIN));
+      t = await text(page);
+      check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && band0.said === 0 && !/terminad|Se acabó el tiempo/i.test(t), name + ', put aside for 25 minutes and opened again, is still on its question (' + at + ')', { dots: await dotsOf(page), head: t.slice(0, 160) });
+      check(m.left1 > 0 && m.off <= 1.5, name + ': its clock waited: it went down by the time at the screen, within a second', m);
+      const band1 = await bandOf(page);
+      check(band1.said === 1 && band1.inBand && band1.polite && band1.h === band0.h, name + ': the band says once, in its note\'s place and as a polite status line, «' + WAITED + '»', { before: band0, after: band1 });
+      s = await saved(page);
+      check(kept(s) === kept(before), name + ': nothing was saved meanwhile: no result, nothing in the notebook, the day as it was', { tests: s.tests, mistakes: (s.mistakes || []).length, done: s.done[W.day.id] });
+      /* the answer given before the page was put aside is still the question's: «Siguiente» takes it */
+      if (n + 1 < list.length) {
+        await tap(page, 'Siguiente', 350);
+        const band2 = await bandOf(page);
+        check((await dotsOf(page)) === 'Pregunta ' + (n + 2) + ' de ' + list.length && band2.said === 0 && band2.text === band0.text && band2.h === band0.h, name + ': the answer was kept, and on the next question the band has its own note again', { dots: await dotsOf(page), band: band2 });
+      }
+    });
+  }
+
+  await step('K1 the first tick after the return', async () => {
+    ({ ctx, page } = await learner('a week test, the two orders of the return', atTest()));
+    await toTest(page);
+    const list = await itemsOf(page, W.test.items);
+    await answerTo(page, list, 1);
+    const at = 'Pregunta 2 de ' + list.length;
+    const before = await saved(page);
+    /* the page hears that it is visible before the timer that was due fires */
+    let m = await around(page, 25 * MIN, () => aside(page, 25 * MIN, true));
+    let band = await bandOf(page);
+    check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && band.said === 1 && band.polite, 'back from 25 minutes aside with the event before the late tick: the question, the clock within a second, the sentence once', { m, dots: await dotsOf(page), band });
+    /* and again on the same question, the late tick first */
+    m = await around(page, 25 * MIN, () => aside(page, 25 * MIN));
+    band = await bandOf(page);
+    check((await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && band.said === 1, 'put aside a second time on the same question, the late tick before the event: the same, and the sentence is still there once', { m, band });
+    /* a page that was frozen with no word of it (no event at all): its next timer comes late, and gives the gap back */
+    m = await around(page, 10 * MIN, async () => { await page.clock.fastForward(10 * MIN); await page.waitForTimeout(700); });
+    check((await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5, 'a page frozen for 10 minutes with no word of it: the tick that comes more than 3 seconds late gives the gap back', m);
+    s = await saved(page);
+    check(kept(s) === kept(before), 'and none of the three saved anything', { tests: s.tests, mistakes: (s.mistakes || []).length });
+  });
+
+  await step('K1 with the page in front the clock still runs out', async () => {
+    ({ ctx, page } = await learner('a day\'s step left in front', atDay()));
+    await toDayExam(page);
+    const exam = await itemsOf(page, W.day.exam);
+    await answerOne(page, exam[0], true);
+    await page.clock.runFor(((await leftOf(page)) + 2) * 1000);
+    await page.waitForTimeout(500);
+    t = await text(page);
+    s = await saved(page);
+    check(/Se acabó el tiempo/.test(t) && (await dotsOf(page)) === 'Terminado' && s.done[W.day.id].g === 3 && s.mistakes.length === exam.length - 1, 'a day\'s step left in front for its whole time: the clock runs out, the run ends, the day moves on and the questions without an answer go to the notebook', { head: t.slice(0, 160), done: s.done[W.day.id], mistakes: s.mistakes.length });
+    await ctx.close();
+    ({ ctx, page } = await learner('a week test left in front', atTest()));
+    await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700);
+    const minutes = +((/reloj de (\d+) minutos/.exec(await text(page)) || [])[1] || 0);
+    await tap(page, 'Empezar la prueba', 800);
+    const list = await itemsOf(page, W.test.items);
+    await answerOne(page, list[0], true);
+    await page.clock.runFor(((await leftOf(page)) + 2) * 1000);
+    await page.waitForTimeout(500);
+    t = await text(page);
+    s = await saved(page);
+    const r = (s.tests || {})[W.test.id];
+    check(minutes > 0 && /Se acabó el tiempo/.test(t) && r && r.score === 1 && r.of === list.length && r.used === minutes * 60 && s.mistakes.length === list.length - 1, 'a week test left in front for its ' + minutes + ' minutes: the clock runs out and the run ends, its result saved with the whole time used', { head: t.slice(0, 160), r, mistakes: s.mistakes.length });
+  });
+
+  await step('K1 the time a result keeps is the time at the screen', async () => {
+    ({ ctx, page } = await learner('a week test, the time used', atTest()));
+    await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700);
+    const minutes = +((/reloj de (\d+) minutos/.exec(await text(page)) || [])[1] || 0);
+    await tap(page, 'Empezar la prueba', 300);
+    const t0 = await pageNow(page);
+    const list = await itemsOf(page, W.test.items);
+    await answerTo(page, list, 3);
+    await aside(page, 10 * MIN);
+    for (let i = 3; i < list.length; i++) {
+      if (i > 3) await answerOne(page, list[i], true);
+      if (i === list.length - 1) break;
+      await tap(page, 'Siguiente', 250);
+    }
+    const left = await leftOf(page);
+    await tap(page, exact('Terminar'), 500);
+    const atScreen = ((await pageNow(page)) - t0 - 10 * MIN) / 1000;
+    s = await saved(page);
+    const r = (s.tests || {})[W.test.id];
+    const fmt = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+    check(r && r.score === list.length && r.used >= minutes * 60 - left && r.used <= minutes * 60 - left + 1 && Math.abs(r.used - atScreen) <= 2.5 && await has(page, fmt(r.used) + ' de ' + fmt(minutes * 60)), 'a week test put aside for 10 minutes part way and then finished: the time its result keeps (`used`) is the time at the screen, and its result page says that time', { used: r && r.used, atScreen: Math.round(atScreen * 10) / 10, left, line: ((await text(page)).match(/\d+:\d\d de \d+:\d\d/) || [''])[0] });
+  });
+
+  await step('K1 the phone\'s clock moved in the middle of a week test', async () => {
+    ({ ctx, page } = await learner('a week test, the phone\'s clock moved', atTest()));
+    await toTest(page);
+    const list = await itemsOf(page, W.test.items);
+    await answerTo(page, list, 1);
+    const at = 'Pregunta 2 de ' + list.length;
+    const before = await saved(page);
+    let m = await around(page, HOUR, () => wall(page, HOUR));
+    check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && kept(await saved(page)) === kept(before), 'the phone\'s clock put forward an hour in the middle of a week test does not end it: the question stays and the clock goes on from where it was', { m, dots: await dotsOf(page) });
+    m = await around(page, -HOUR, () => wall(page, -HOUR));
+    check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && kept(await saved(page)) === kept(before), 'and put back an hour, nothing changes either', { m, dots: await dotsOf(page) });
+  });
+}
+
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
    run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
    run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
@@ -5694,6 +5940,7 @@ async function pastMidnight() {
   parts.push(['V', partV]);
   parts.push(['S', partS]);
   parts.push(['W', partW]);
+  parts.push(['K', partK]);
   for (const [name, fn] of parts) {
     if (!want(name)) continue;
     try {

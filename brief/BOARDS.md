@@ -534,6 +534,14 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   El reloj sigue mientras decidís.", "Eku'ejey · Seguir con la prueba" and "Salir sin guardar"; its scrim goes on
   with the test. The system's back presses the cross, so it asks too. (On the canvas alone the cross is a link, and
   the sheet shows in the prototype.) Designed moment: question 2 of 3 with an option pressed, 1:42.
+  The clock counts only the time at the screen, for all three sets. While the page is hidden the seconds left stand
+  still and the deadline is set again from them when the page is back; a tick that comes more than 3 seconds late (a
+  page frozen with no word of it) gives the gap back, and the clock set back takes the deadline back with it, as
+  before. The hold is one mechanism with a reason (`hold(why)`, `release(why)`; today the one reason is `'aside'`):
+  the clock stands while any reason holds it. On the return the band's note gives its place, until the next
+  question, to a polite status line said once, "El reloj esperó mientras no estabas."; the note keeps its room, so
+  nothing on the page moves. `used` in a saved result is the time at the screen. With the page in front the clock
+  at 0 still ends the run.
   A third set, the mini exams (`set: 'mini1'` or `'mini2'`, from the Examen tab): the band reads "MINI EXAMEN 1", the
   questions are `gnCourse.mini`'s 20 on a 20-minute clock, the result is saved under its own id (`a1m1`) when the
   exam ends, and both ways out of the result page (the cross and "Siguiente") lead back to the Examen tab.

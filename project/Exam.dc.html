@@ -43,7 +43,10 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 
 <div style="margin-top: 6px; flex-shrink: 0; padding: 8px 12px; border-radius: 12px; background: #1B2440; color: #FFFFFF; display: flex; flex-direction: column; gap: 1px">
 <h1 style="margin: 0; font-size: 12px; font-weight: 800">{{ bandTitle }}</h1>
-<div style="font-size: 11px; font-weight: 500; color: #DDE1EC">{{ bandNote }}</div>
+<div style="display: grid; font-size: 11px; font-weight: 500; color: #DDE1EC">
+<div style="grid-area: 1 / 1; visibility: {{ bandNoteShown }}">{{ bandNote }}</div>
+<div role="status" style="grid-area: 1 / 1">{{ bandSays }}</div>
+</div>
 </div>
 
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
@@ -176,6 +179,12 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
    unit, 20 minutes) and the mini exams of the Examen tab (20 questions of the week tests already taken, 20 minutes:
    gnCourse.mini; set 'mini1' or 'mini2', the result kept with the tests at a1m1 or a1m2, and back to the tab):
    one runner, one clock, no hints, no glosses, no highlights, answers only at the end.
+   The clock counts only the time at the screen. While the page is hidden (a call, the lock screen, another app)
+   the seconds left stand still, and the deadline is set again from them when the page is back; a tick that comes
+   more than 3 seconds late (a page that was frozen with no word of it) gives the gap back. On the return the band
+   says so once, in its note's place: «El reloj esperó mientras no estabas.» The time a result keeps (`used`) is
+   therefore the time at the screen. The hold is one small mechanism with a reason (hold, release): the clock
+   stands while any reason holds it. With the page in front the clock runs out as before, and that ends the run.
    A choice item is picked; a build item is asked as tiles in order (here the whole order counts: Guarani words are
    short in tiles); a spell item is typed with the phone's keyboard and a small row of Guarani keys. When the exam ends
    («Terminar», or the clock at 0) every wrong or unanswered item goes to the notebook and the result is saved, in
@@ -186,6 +195,10 @@ day: { seconds: 150, title: 'EXAMEN · SIN AYUDAS', note: 'Sin pistas ni glosas.
 test: { seconds: 1200, title: 'PRUEBA DE LA SEMANA', note: 'Formato de examen, un solo reloj para toda la prueba. Las respuestas, al final.', leave: 'Salir de la prueba de la semana', done: 'Prueba de la semana terminada', empty: 'La prueba de esta semana todavía no está escrita.' },
 mini: { seconds: 1200, title: 'MINI EXAMEN', note: 'Preguntas de las semanas que ya hiciste, con un solo reloj. Las respuestas, al final.', leave: 'Salir del mini examen', done: 'Mini examen terminado', empty: 'Este mini examen todavía no está escrito.' },
 };
+/* a tick of the clock that comes later than this (ms) says the page was not running in between */
+const LATE = 3000;
+/* what the band says, in its note's place, when the learner is back and the clock has waited */
+const WAITED = 'El reloj esperó mientras no estabas.';
 /* the designed moment's learner, relative to today so it never drifts: unit 1, days 1-3 stamped, day 4's drill done */
 function sample() {
 const C = window.gnCourse;
@@ -320,19 +333,50 @@ return { i, answers: list.map((it, k) => (k <= i ? answerFor(it, true) : null)),
 }
 componentDidMount() {
 if (!this.props.go || !this.list(this.props).length) return;
-/* the clock follows real time, so it keeps running when the app is put aside */
+/* the clock is a deadline on the phone's own clock, looked at five times a second; it counts only the time at the screen */
 this.ends = Date.now() + this.state.t * 1000;
 this.last = Date.now();
+this.holds = {};
+this.onHide = () => { if (document.visibilityState === 'hidden') this.hold('aside'); else this.release('aside'); };
+document.addEventListener('visibilitychange', this.onHide);
+if (document.visibilityState === 'hidden') this.hold('aside');
 this.timer = setInterval(() => {
-if (this.state.done) return;
-const now = Date.now();
-/* the phone's clock was set back: the deadline goes back with it */
-if (now < this.last - 1000) this.ends -= this.last - now;
-this.last = now;
+if (this.state.done || this.held()) return;
+const now = this.look();
 const t = Math.max(0, Math.ceil((this.ends - now) / 1000));
 if (t <= 0) this.finish(0);
-else if (t !== this.state.t) this.setState({ t });
+else if (t !== this.state.t || (this.late && !this.state.waited)) this.setState({ t, waited: this.state.waited || !!this.late });
+this.late = false;
 }, 200);
+}
+/* A look at the phone's clock, with the two things that can be wrong with it. It was set back: the deadline goes
+   back with it. Or this look comes more than 3 seconds after the last one, so the page was not running in between
+   (it was frozen with no word of it): the deadline moves on by that gap, and the band says that the clock waited. */
+look() {
+const now = Date.now();
+if (now < this.last - 1000) this.ends -= this.last - now;
+else if (now - this.last > LATE) { this.ends += now - this.last; this.late = true; }
+this.last = now;
+return now;
+}
+/* The clock's hold: while anything holds it (a reason: 'aside', the page is hidden), the seconds left stand still;
+   when the last reason lets go, the deadline is set again from them. One reason held twice is held once. */
+held() {
+return !!this.holds && Object.keys(this.holds).length > 0;
+}
+hold(why) {
+if (!this.holds || this.holds[why] || this.state.done) return;
+if (!this.held()) this.left = Math.max(0, this.ends - this.look());
+this.holds[why] = true;
+}
+release(why) {
+if (!this.holds || !this.holds[why]) return;
+delete this.holds[why];
+if (this.held()) return;
+this.last = Date.now();
+this.ends = this.last + this.left;
+/* back at the screen: the band says once that the clock waited */
+if (why === 'aside' && !this.state.done && !this.state.waited) this.setState({ waited: true });
 }
 componentDidUpdate(prev) {
 /* on the canvas, the view tweak switches between the two designed moments (and the question can be finished again) */
@@ -353,6 +397,7 @@ try { el.setSelectionRange(at, at); } catch (x) { /* not a text field any more *
 }
 componentWillUnmount() {
 clearInterval(this.timer);
+if (this.onHide) document.removeEventListener('visibilitychange', this.onHide);
 }
 /* the exam ends: «Terminar» on the last question, or the clock at 0. Everything it leaves is recorded here and now,
    the misses in the notebook and the result in the app's memory, so nothing depends on how the result page is left */
@@ -385,7 +430,7 @@ if (spelled.length) patch.typed = spelled;
 this.props.save(patch);
 }
 clearInterval(this.timer);
-this.setState({ done: true, t });
+this.setState({ done: true, t, waited: false });
 }
 /* one answer per item: a choice is its option number, a build the tile in each slot, a spell the typed text */
 answersNow() {
@@ -648,6 +693,7 @@ const done = n > 0 && !!s.done;
 const low = !done && s.t <= 30;
 const many = n > 6;
 const timeUp = done && s.t === 0;
+const waited = !done && !!s.waited;
 /* the way out, and whether it asks first: a timed set under way, with something answered */
 const leave = nav(mini ? 'ExamTab' : test ? 'Main' : 'Today');
 const begun = ix > 0 || answers.some((x) => x !== null && x !== undefined && x !== '' && !(Array.isArray(x) && x.every((t) => t === null)));
@@ -668,6 +714,10 @@ onType: (e) => { this.typedEl = e.target; this.setAnswer(e.target.value); },
 grabInput: (e) => { this.typedEl = e.currentTarget || e.target; },
 bandTitle: set.title,
 bandNote: set.note,
+/* back from being put aside, the note's place says that the clock waited (a status line: said once, politely); the
+   note keeps its room under it, so nothing on the page moves, and comes back with the next question */
+bandNoteShown: waited ? 'hidden' : 'visible',
+bandSays: waited ? WAITED : '',
 dots: list.map((_, k) => ({ bg: done || k < ix ? '#2F4FD0' : k === ix ? '#1B2440' : '#DDE1EC' })),
 dotCols: 'repeat(' + Math.max(1, n) + ', minmax(0, 1fr))',
 dotGap: many ? '2px' : '6px',
@@ -687,7 +737,7 @@ if (!ready || this.state.done) return;
 this.typedEl = null;
 this.caret = null;
 if (last) this.finish(this.state.t);
-else this.setState({ i: ix + 1 });
+else this.setState({ i: ix + 1, waited: false });
 },
 doneLabel,
 doneInk: timeUp ? '#C7361E' : '#5A6382',

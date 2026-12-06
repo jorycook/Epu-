@@ -17,6 +17,8 @@
 // With them, what an independent test found there: the day's page with the round left for later, measured on every
 // written day (a review row or none, both phones), the week test's result with the unit whole and weak areas, the
 // exam result's «Avisar» on its last row, and the goal screen after the progress was erased.
+// The states of «exams and the clock» are looked at with them, on both phones: the exam-style runner's band when the
+// learner is back from having put the page aside.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2641,8 +2643,33 @@ async function fontsUsed(page, cdp, facts) {
         /* the progress erased: the goal screen's first step under the notice that offers the way back */
         await seeState('Goal', 'the progress erased, the way back offered', hook('Progress', SAMPLE), [tapOn(whole('Acerca de'), 500), tapOn('Borrar mi progreso', 450), tapOn('Sí, borrar todo', 1100)], 'Progreso borrado');
       }
+      /* ---------- exams and the clock: the states these screens gained ----------
+         A page put aside and brought back (this Chromium never says «hidden» by itself: the page is told what a
+         phone tells it, visibilityState and the event, and then that it is visible again). The exam-style runner's
+         band then says, in its note's place, that the clock waited: the line lies inside the band, under its title,
+         on a week test (whose note takes two lines) and on a day's step (one line). */
+      {
+        const away = async (pg) => {
+          await pg.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+          await pg.waitForTimeout(150);
+          await pg.evaluate(() => { delete document.visibilityState; delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
+          await pg.waitForTimeout(350);
+        };
+        const bandFits = () => {
+          const line = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((el) => /El reloj esperó mientras no estabas\./.test(el.textContent))[0];
+          const head = document.querySelector('#gn-stage h1');
+          const band = head && head.parentElement;
+          if (!line || !band || !band.contains(line)) return 'no status line in the band';
+          const a = line.getBoundingClientRect();
+          const b = band.getBoundingClientRect();
+          const c = head.getBoundingClientRect();
+          return a.height < 1 || a.top < c.bottom - 0.5 || a.bottom > b.bottom + 0.5 || a.left < b.left - 0.5 || a.right > b.right + 0.5 ? `the line (${a.left.toFixed(0)},${a.top.toFixed(0)} to ${a.right.toFixed(0)},${a.bottom.toFixed(0)}) is not under the title inside the band (which ends at ${b.bottom.toFixed(0)})` : '';
+        };
+        await seeState('Exam', 'a week test, back from being put aside', hook('Exam', Object.assign({}, SAMPLE, { set: 'test' })), [away], 'El reloj esperó mientras no estabas.', bandFits);
+        await seeState('Exam', 'a day\'s step, back from being put aside', hook('Exam', upTo(D1, { g: 2 })), [away], 'El reloj esperó mientras no estabas.', bandFits);
+      }
       await smallCtx.close();
-      note(`${n} states of «saying it yourself, and the good moments» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);
+      note(`${n} states of «saying it yourself, and the good moments» and of «exams and the clock» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);
     }
     /* one tap deeper: each control of each screen (part way, then in the later week), once, and what it leads to */
     let crawled = 0;
