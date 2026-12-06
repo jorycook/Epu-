@@ -33,10 +33,12 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C2336F; display: flex; align-items: center; justify-content: center; transform: rotate(-10deg)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <div style="font-weight: 800; font-size: 15px">{{ stamps }}</div>
 </div>
+<sc-if value="{{ hasLeft }}" hint-placeholder-val="{{ true }}">
 <a href="GoalPlan.dc.html" onClick="{{ toPlan }}" aria-label="{{ leftAria }}" style="display: flex; align-items: center; gap: 6px; height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 22px; background: #FFFFFF; border: 2px solid #1B2440; color: #1B2440">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
 <div style="font-weight: 800; font-size: 15px; white-space: nowrap">{{ left }}</div>
 </a>
+</sc-if>
 </div>
 
 <div data-gn-note="place" style="margin: 12px 16px 8px; padding: 14px 16px 16px; border-radius: 20px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0">
@@ -639,8 +641,10 @@ const len = C.chars(gn || es).length;
 const left = st.daysLeft;
 /* where the written path ends in a level written in part (the engine's C.written: nothing written is left to do), a
    date gone by is not the learner's lateness: the chip says they are up to date, as Progreso does, and stays the door
-   to the plan */
-const upToDate = C.written(lv).part && !st.next && left != null && left < 0;
+   to the plan. In a level with nothing written there is no plan to count days for: the chip is not drawn (the card
+   below says «En preparación» and where to start meanwhile) */
+const wr = C.written(lv);
+const upToDate = wr.part && !st.next && left != null && left < 0;
 return {
 levelLabel: lv,
 levelAria: 'Nivel ' + lv + ', cambiar de nivel',
@@ -648,6 +652,7 @@ toLevels: nav('Levels'),
 stamps: st.stamps || 0,
 stampsAria: (st.stamps || 0) + ((st.stamps || 0) === 1 ? ' sesión sellada' : ' sesiones selladas'),
 /* the chip is the way back to the plan: with a date it counts the days, without one it says so */
+hasLeft: !wr.none,
 left: upToDate ? 'al día' : left == null ? 'a tu ritmo' : left > 1 ? 'faltan ' + left + ' días' : left === 1 ? 'falta 1 día' : left === 0 ? 'hoy es la fecha' : 'fecha pasada',
 leftAria: (upToDate ? 'Estás al día con lo escrito' : left == null ? 'Vas a tu ritmo, sin fecha meta' : left > 1 ? 'Faltan ' + left + ' días para tu fecha meta' : left === 1 ? 'Falta 1 día para tu fecha meta' : left === 0 ? 'Hoy es tu fecha meta' : 'Tu fecha meta ya pasó') + '. Cambiar el plan',
 toPlan,

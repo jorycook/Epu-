@@ -288,7 +288,7 @@ reading: { to: 'Reading', href: 'Reading.dc.html', sub: 'Leé de nuevo, sin apur
 listening: { to: 'Listening', href: 'Listening.dc.html', sub: 'Escuchá de nuevo, sin apuro.' },
 sound: { to: 'Words', href: 'Words.dc.html', sub: 'Repasá el sonido y la letra.' },
 };
-const PACE = { good: ['#E0F3EF', '#0B7A6B'], late: ['#FDEBE6', '#C7361E'], wait: ['#E8ECFB', '#2F4FD0'] };
+const PACE = { good: ['#E0F3EF', '#0B7A6B'], late: ['#FDEBE6', '#C7361E'], wait: ['#E8ECFB', '#2F4FD0'], prep: ['#EEF0F6', '#5A6382'] };
 /* where people use Guarani outside the app: self-reported, never checked (the keys the «lo usé» log keeps) */
 const USES = [['familia', 'familia'], ['trabajo', 'trabajo'], ['calle', 'calle'], ['whatsapp', 'WhatsApp']];
 /* the installed app's way to move progress (gn-app.js): on an iPhone the app on the Home Screen and Safari keep theirs
@@ -351,10 +351,11 @@ const behind = st.behind || 0;
 /* Where the written path ends in a level written in part (the engine's C.written: sessions are still to be written,
    and none of the written ones is left to do), the learner is up to date with what there is, whatever the date: the
    chip says so and stands alone (the date beside it would not fit the line, and a date gone by is not to be held
-   against them: the week path's chip keeps the days that are left), and the plan is not offered to be made again */
+   against them: the week path's chip keeps the days that are left), and the plan is not offered to be made again.
+   A level with nothing written says that and nothing else: «En preparación», no pace, no date, no plan to make again */
 const wr = C.written(lv);
 const upToDate = wr.part && !st.next;
-const paceKey = upToDate ? 'good' : !target ? 'wait' : behind > 0 ? 'late' : 'good';
+const paceKey = wr.none ? 'prep' : upToDate ? 'good' : !target ? 'wait' : behind > 0 ? 'late' : 'good';
 const left = st.daysLeft;
 /* the areas: right and asked, summed over this level's week tests */
 const sum = {};
@@ -709,7 +710,7 @@ go('Goal');
    (the «lo usé» chips used to end up under the «Tu progreso» row): the hero card draws in (no kicker above the unit,
    a smaller ñandutí, tighter padding) and the two lines of small print under «Por área» and «Esta semana usé el
    guaraní» are left out. Every control and every number stays. */
-const offer = !passed && goalSet && !upToDate && (paceKey === 'late' || (left != null && left < 0));
+const offer = !passed && goalSet && !upToDate && !wr.none && (paceKey === 'late' || (left != null && left < 0));
 /* The days line, on one line of the hero's text column (the card has no room for a second): the count of days with
    study, and the returns as long as they fit beside it (the engine knows how wide the interface face sets a text).
    A save from before the app kept the days (app.days.since: such a learner's count starts on the day of the update)
@@ -745,8 +746,8 @@ kicker: 'Ñandutí del nivel ' + lv,
 /* while the level's syllabus has not loaded there is nothing to count yet */
 big: !unitCount ? 'En preparación' : unitsDone >= unitCount ? 'Las ' + unitCount + ' unidades, hechas' : 'Unidad ' + unitN + ' de ' + unitCount,
 sub: sessions ? stamps + ' de ' + sessions + (sessions === 1 ? ' sesión' : ' sesiones') : '',
-pace: passed ? { text: 'Examen de nivel: Apto', bg: PACE.good[0], ink: PACE.good[1] } : { text: upToDate ? 'Al día con lo escrito' : paceKey === 'wait' ? 'A tu ritmo' : paceKey === 'late' ? (behind === 1 ? '1 día atrás' : behind + ' días atrás') : 'Vas al día', bg: PACE[paceKey][0], ink: PACE[paceKey][1] },
-hasLeft: left != null && !passed && !upToDate,
+pace: passed ? { text: 'Examen de nivel: Apto', bg: PACE.good[0], ink: PACE.good[1] } : { text: wr.none ? 'En preparación' : upToDate ? 'Al día con lo escrito' : paceKey === 'wait' ? 'A tu ritmo' : paceKey === 'late' ? (behind === 1 ? '1 día atrás' : behind + ' días atrás') : 'Vas al día', bg: PACE[paceKey][0], ink: PACE[paceKey][1] },
+hasLeft: left != null && !passed && !upToDate && !wr.none,
 /* short enough to stay on the pace chip's line («72 días atrás · fecha pasada»): the week path's chip says the same */
 left: left == null ? '' : left > 1 ? 'faltan ' + left + ' días' : left === 1 ? 'falta 1 día' : left === 0 ? 'hoy es la fecha' : 'fecha pasada',
 hasAreas: areas.length > 0,

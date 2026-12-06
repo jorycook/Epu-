@@ -5898,7 +5898,41 @@ async function partN(browser) {
     const t = await text(page);
     check(wants.every((w) => t.includes(w)) && !t.includes('Al día con lo escrito'), `written whole and every session done, ${when}: Progreso says ${wants.map((w) => '«' + w + '»').join(', ')}, as before`, t.slice(0, 260));
   }
-  made = null;
+
+  /* ----- 2 · a level with nothing written says so, and nothing else ----- */
+  part = 'N2 a level with nothing written';
+  const dated = /faltan? \d+ días?|hoy es la fecha|fecha pasada/;
+  /* the hero card's chips: the pace chip and, when it is drawn, the date beside it */
+  const paceChip = () => page.evaluate(() => { const row = [...document.querySelectorAll('#gn-stage div')].filter((d) => /flex-wrap: wrap/.test(d.getAttribute('style') || '') && /gap: 4px 8px/.test(d.getAttribute('style') || ''))[0]; return row ? [...row.children].map((d) => d.textContent.trim()).filter(Boolean) : []; });
+  const nothing = async (label, level) => {
+    for (const [when, plan] of [['a date 90 days ahead', planOf(K, -3, 90)], ['a date 5 days gone by', planOf(K, -30, -5)], ['no date', planOf(K, -3, null)]]) {
+      const url = (screen) => '?gntest&screen=' + screen + '&level=' + level + '&plan=' + enc(plan);
+      await go(page, url('Main'));
+      h = await look(page, `the week path, ${label}, ${when}`, { expect: 'Main', how: 'hook' });
+      let t = await text(page);
+      check(t.includes('EN PREPARACIÓN') && !dated.test(t) && !t.includes('a tu ritmo') && !(await chipOf()), `${label}, ${when}: the week path says «En preparación» and draws no date chip`, { chip: await chipOf(), head: t.slice(0, 160) });
+      await go(page, url('Progress'));
+      h = await look(page, `Progreso, ${label}, ${when}`, { expect: 'Progress', how: 'hook' });
+      t = await text(page);
+      const chips = await paceChip();
+      check(chips.length === 1 && chips[0] === 'En preparación' && !/Vas al día|A tu ritmo|días? atrás|Rearmar mi plan/.test(t) && !dated.test(t), `${label}, ${when}: Progreso's chip reads «En preparación», with no pace, no date and no plan to make again`, { chips, head: t.slice(0, 200) });
+    }
+  };
+  K = await serveAs(NONE);
+  c = count(K);
+  check(c.w === 0 && c.U === U0, `the level file served with none of its ${U0} units written`, c);
+  await nothing(`A1 served with nothing written`, 'A1');
+  await shot(page, 'N04-progreso-nothing-written');
+  K = await serveAs(null);
+  /* the levels of the course that have nothing written today (none, the day every level has lessons): there the card
+     that sends the learner to a level with lessons is as it was */
+  const bare = await page.evaluate(() => { const L = window.gnCourse.levels(); const first = (L.filter((x) => x.ready)[0] || {}).level || null; return { first, none: L.filter((x) => !x.ready && x.units > 0).map((x) => x.level) }; });
+  if (bare.none.length && bare.first) {
+    await nothing(`${bare.none[0]} as it is, with nothing written`, bare.none[0]);
+    await go(page, '?gntest&screen=Main&level=' + bare.none[0] + '&plan=' + enc(planOf(K, -3, 90)));
+    const t = await text(page);
+    check(t.includes(`Las lecciones de ${bare.none[0]} están en preparación. Mientras tanto, podés empezar en ${bare.first}.`) && (await page.locator('#gn-stage').locator('button, a').filter({ hasText: exact('Empezar en ' + bare.first) }).count()) === 1, `and the card that sends the learner on is as it was: «Empezar en ${bare.first}»`, t.slice(0, 300));
+  } else pass('every level of the course has lessons today: the level with nothing written is the one made here');
   await ctx.close();
 }
 

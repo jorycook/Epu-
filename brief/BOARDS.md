@@ -140,8 +140,9 @@ dos veces.»), outside that line's live region.
 **Main**: Yaoki's layout and SPOTS exactly. The unit's title on the card is the screen's `<h1>`. Level chip "A1" (→ `go('Levels')`); stamps chip with the mini ✓ stamp; the
 date chip, an ink-bordered link like the level chip, is the door back to the plan ("faltan 60 días", or "a tu ritmo"
 with no date; "al día", named "Estás al día con lo escrito. Cambiar el plan", where it would say "fecha pasada" to a
-learner who has done everything written of a level written in part; on the canvas it shows GoalPlan, in the app the
-goal screen at step 3). Unit card: kicker "Semana 1 de 8", the unit's Guarani title big (`unit.gn`,
+learner who has done everything written of a level written in part; not drawn at all in a level with nothing
+written, where there is no plan to count days for and the card below says "En preparación"; on the canvas it shows
+GoalPlan, in the app the goal screen at step 3). Unit card: kicker "Semana 1 de 8", the unit's Guarani title big (`unit.gn`,
 Andika 700 26px, `lang="gn"`; 22 px from 14 letters on and 18 px from 18, two lines at most) when it has one, else the
 Spanish; the Spanish under it 13/500 muted; Kaguare 60 px with the level rosette (rings = units done). Stamp card of 7 slots (✓ stamps; test slot with the stopwatch). The card carries
 `data-gn-note="place"`: it holds no control, so the app lays its notice exactly over it (BRIEF-core §2; the path below
@@ -341,7 +342,9 @@ eñepyrũjey" over "Levantate y empezá de nuevo." with the button "Rearmar mi p
 closes back to Progreso; GoalPlan on the canvas). Where the written path ends in a level written in part (no
 written session is left to do, and others are still to be written) the pace chip reads "Al día con lo escrito" and
 stands alone: no "Vas al día" against a plan with nothing to ask, no date beside it (it would not fit the line, and a
-date gone by is not the learner's lateness), and no "Rearmar mi plan" whatever the date. On time the five cards fill the screen to the pixel, so while that
+date gone by is not the learner's lateness), and no "Rearmar mi plan" whatever the date. In a level with nothing
+written the chip reads "En preparación" (grey, `#5A6382` on `#EEF0F6`) and stands alone in the same way: no pace,
+no date, no plan to make again. On time the five cards fill the screen to the pixel, so while that
 row shows the screen makes room for it and nothing is cut at the fold: the hero card draws in (no kicker, the
 rosette 88 px, padding 8 px) and the two lines of small print ("Es una guía…" under the bars, "Lo marcás vos…" over
 the chips) are left out; every control and number stays. A save from before the app kept the days (`app.days.since`,

@@ -322,7 +322,8 @@ from zooming.
   say «fecha pasada»). The numbers are counted from the course (`gnCourse.written`), so a level written whole says
   what it always said, and the saved plan is the same in both: when new units are published the plan is laid out
   again with them, and a learner whose date held only what was written may then read that they are behind and be
-  offered «Rearmar mi plan».
+  offered «Rearmar mi plan». A level with nothing written says «En preparación» in the pace chip's place on Progreso
+  and draws no date chip on the week path: there is no plan to be on time with.
 - **Days with study, and the return.** The app keeps the days on which something was done (a lesson step, a test, a
   review answer, a practice section opened); opening the app is not study. The week path shows the last seven days,
   Progreso counts them («12 días con estudio · volviste 2 veces»), and after two days or more away the week path

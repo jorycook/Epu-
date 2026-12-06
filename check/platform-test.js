@@ -2646,15 +2646,17 @@ async function fontsUsed(page, cdp, facts) {
          these states are there whatever is written on the day: A1's file is served, to both phones, with its last
          whole unit and every unit after it as units still to be written (their titles only). The goal screen's plan
          card with its longest notes, Progreso and the week path of a learner who has done everything written, the
-         date ahead and gone by. */
+         date ahead and gone by; then the same file with no unit written: the week path without its date chip and
+         Progreso's «En preparación». */
       if (W.units.length >= 2) {
         const FILE = '**/assets/gn-course-a1.js';
         const kept = W.units.length - 1;
+        let keep = kept;
         const cutCourse = async (route) => {
           const res = await route.fetch();
           const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => {
             const data = JSON.parse(json);
-            data.units = data.units.map((u, i) => (i < kept ? u : Object.assign({}, u, { days: (u.days || []).map((d) => ({ title: d.title })), test: [] })));
+            data.units = data.units.map((u, i) => (i < keep ? u : Object.assign({}, u, { days: (u.days || []).map((d) => ({ title: d.title })), test: [] })));
             return pre + JSON.stringify(data) + ';\n';
           });
           await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
@@ -2677,7 +2679,11 @@ async function fontsUsed(page, cdp, facts) {
         await seeState('Goal', 'a level written in part, everything written done', hook('Goal', end(-60, 30)), [], 'Ya hiciste todo lo escrito de A1.');
         await seeState('Progress', 'everything written done, the date ahead', hook('Progress', end(-60, 30)), [], 'Al día con lo escrito');
         await seeState('Progress', 'everything written done, the date gone by', hook('Progress', end(-60, -5)), [], 'Al día con lo escrito');
-        await seeState('Main', 'everything written done, the date gone by', hook('Main', end(-60, -5)), [], /\bal día\b/);
+        await seeState('Main', 'everything written done, the date gone by', hook('Main', end(-60, -5)), [], 'al día');
+        keep = 0;
+        const bare = { level: 'A1', plan: { start: day(-3), target: day(90), pace: 'fit', minutes: 30 } };
+        await seeState('Main', 'a level with nothing written', hook('Main', bare), [], 'EN PREPARACIÓN', () => (document.querySelector('#gn-stage a[href="GoalPlan.dc.html"]') ? 'the date chip is drawn' : ''));
+        await seeState('Progress', 'a level with nothing written', hook('Progress', bare), [], /0 de \d+ sesiones\s*En preparación/);
         await page.unroute(FILE, cutCourse);
         await sp.unroute(FILE, cutCourse);
       }
