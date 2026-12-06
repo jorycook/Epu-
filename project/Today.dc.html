@@ -375,6 +375,7 @@ pills: pills(sStates, sLabels),
 pillsAria: say(sStates, sLabels),
 });
 const allDone = written && next === 0;
+const mins = written && !allDone && sid && C.dayMinutes ? C.dayMinutes(sid) : 0;
 const dayTitle = C.plain((day && day.title) || (session && session.title) || '');
 const dayTitleN = C.chars(dayTitle).length;
 const dayN = session ? session.day : sid ? (C.parse(sid) || {}).day || '' : '';
@@ -523,7 +524,9 @@ toHablar: nav('Hablar'),
 dayLabel: session || sid ? 'Semana ' + unitN + ' · Día ' + dayN : 'Hoy',
 dayN,
 /* a day sealed today says so; one sealed before, opened again, says it is sealed */
-kicker: written ? (allDone ? (sealedToday ? 'HOY · DÍA COMPLETO' : 'DÍA SELLADO') : (later ? 'SIGUIENTE' : 'HOY') + ' · TRES LECCIONES') : testDay ? 'PRUEBA DE LA SEMANA' : 'EN PREPARACIÓN',
+/* while the day is still to do or under way, about how long its three lessons take (the engine reckons it from the
+   day's content: gnCourse.dayMinutes); a sealed day, the test day and a day in preparation say no minutes */
+kicker: written ? (allDone ? (sealedToday ? 'HOY · DÍA COMPLETO' : 'DÍA SELLADO') : (later ? 'SIGUIENTE' : 'HOY') + ' · TRES LECCIONES' + (mins ? ' · UNOS ' + mins + ' MIN' : '')) : testDay ? 'PRUEBA DE LA SEMANA' : 'EN PREPARACIÓN',
 /* a week test has no lessons of its own here (it opens from the week path) */
 waitText: testDay ? 'La prueba de la semana se abre desde el camino de la semana.' : 'Este día está en preparación. Se abre cuando esté escrito.',
 kickerInk: written ? '#2F4FD0' : '#5A6382',

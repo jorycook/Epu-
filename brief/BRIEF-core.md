@@ -225,6 +225,15 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   what was answered in a review today (an entry carries `last` and `at`), `items` the `n` that today's sitting still asks
   (the oldest due first, in the notebook's order), `more` one more sitting's entries once today's is done, `minutes` what
   the `n` take (`C.reviewMinutes(n)`). Notebook and Review read it; Main, Today and the tab bars read `app.review`.
+- How long a day takes: `C.dayMinutes(id)` → about how many minutes the day's three lessons take, a multiple of 5,
+  or 0 for a day that is not written and for a week test. It is reckoned from the day's own content: the words of
+  the explanations, the comparison and the sound note, the examples, the questions of each kind, the phrases to say,
+  the words of the scene and their round, the words to write, and the listening's clip heard twice (its length from
+  `gnSound.ms` when the unit's sound is in, else 2.5 s for each line of its script) or the reading (a careful reader
+  takes the seconds the page suggests). The seconds for each kind are ONE commented table in the engine
+  (`SECONDS`: a brisk learner and a careful one), assumed and not timed with learners; the estimate is the middle of
+  the two, rounded to the nearest 5. `C.levelMinutes(lv)` is the median over the level's written days (0 with none).
+  Today's kicker reads the first; the goal screen's «Minutos por día» reads the second.
 - Days with study: `seen` in the state is the list of days ('YYYY-MM-DD', oldest first) on which the learner did something
   the app records, or opened Leer, Escribir or Hablar (`handlers` add today through `C.sawDay(seen, now)`; opening the app
   writes nothing). `C.days(seen, now)` → `{ week: [{ date, kind: 'study'|'back'|'missed'|'today'|'none' } ×7, today last],

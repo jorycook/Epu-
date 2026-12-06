@@ -2461,12 +2461,21 @@ async function fontsUsed(page, cdp, facts) {
         await seeState('Drill', `a wrong answer, «Avisar» copied, ${tag}`, url, walk.concat([answerIt(d.drill[at], false), tapOn('Respondé', 400), hand('copy'), tapOn('¿Algo raro? Avisar', 450)]), 'Copiado. Pegalo en un mensaje', sheetFits);
       }
       /* the day's page while its lessons are open: its column must not run past its box, and its foot («Terminá las
-         tres lecciones…») must end above the phone's own bar */
+         tres lecciones…») must end above the phone's own bar. Its kicker says about how long the day's three lessons
+         take (the engine's reckoning for the day the address holds open), and says it on one line: a second line
+         would push everything under it down */
       const dayFits = () => {
         const host = document.querySelector('#gn-stage .sc-host[data-sc-name="Today"]');
         const col = host && [...host.querySelectorAll('div')].filter((d) => /auto|scroll/.test(getComputedStyle(d).overflowY))[0];
         const strip = host && [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^Terminá las tres lecciones/.test(d.textContent.trim()))[0];
         if (!col || !strip) return 'no column or no foot found';
+        const kick = [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^(HOY|SIGUIENTE) · /.test(d.textContent.trim()))[0];
+        const mins = window.gnCourse.dayMinutes(new URLSearchParams(location.search).get('cur'));
+        if (!kick || !(mins > 0) || !kick.textContent.trim().endsWith(' · TRES LECCIONES · UNOS ' + mins + ' MIN')) return `the kicker should say the day's minutes (${mins}): «${kick ? kick.textContent.trim() : ''}»`;
+        const range = document.createRange();
+        range.selectNodeContents(kick);
+        const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+        if (lines !== 1) return `the kicker «${kick.textContent.trim()}» takes ${lines} lines`;
         const box = document.querySelector('#gn-stage > .sc-host').getBoundingClientRect();
         const bottom = (strip.parentElement.getBoundingClientRect().bottom - box.top) / (box.height / 844);
         return col.scrollHeight > col.clientHeight || bottom > 844 - 34 + 0.5 ? `the day's column is ${col.scrollHeight - col.clientHeight} px longer than its box, and its foot ends at ${bottom.toFixed(1)} of the 844 (810 are the screen's)` : '';

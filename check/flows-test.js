@@ -107,7 +107,13 @@
 //      this part, so that it outlives the units being written: A1's file is served cut to its first units, some
 //      of them written and the others with their titles only (written in part, with several units to come and
 //      with one; written whole, from the course's whole units and no other; nothing written), and the course as
-//      it is on the day is asked the same questions.
+//      it is on the day is asked the same questions. A level with nothing written: Progreso says «En preparación»
+//      and no date, no days behind and no «Rearmar mi plan», the week path draws no date chip, and the levels of
+//      the course that have nothing written say the same. The minutes of a day: the engine's estimate for every
+//      written day (between 10 and 25, a multiple of 5) and none for a day that is not written or a week test,
+//      the day page's kicker carrying it on one line while the day is untouched or under way («HOY» and
+//      «SIGUIENTE»), and no minutes on a sealed day nor on the week path's callout. (Part R measures the day's
+//      page with that kicker on every written day.)
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -2862,7 +2868,9 @@ async function partR(browser) {
     const host = document.querySelector('#gn-stage .sc-host[data-sc-name="Today"]');
     const box = host && [...host.querySelectorAll('div')].filter((d) => /auto|scroll/.test(getComputedStyle(d).overflowY))[0];
     const strip = host && [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^Terminá las tres lecciones/.test(d.textContent.trim()))[0];
-    return { over: box ? box.scrollHeight - box.clientHeight : -1, foot: strip ? Math.round(strip.parentElement.getBoundingClientRect().bottom) : -1 };
+    /* the kicker over the day's title: its words, and how many lines it takes (one: a second line would push the foot) */
+    const kick = host && [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^(HOY|SIGUIENTE) · /.test(d.textContent.trim()))[0];
+    return { over: box ? box.scrollHeight - box.clientHeight : -1, foot: strip ? Math.round(strip.parentElement.getBoundingClientRect().bottom) : -1, kicker: kick ? kick.textContent.trim() : '', kickerLines: kick ? (() => { const r = document.createRange(); r.selectNodeContents(kick); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; })() : 0 };
   });
   let ctx;
   let page;
@@ -2928,11 +2936,15 @@ async function partR(browser) {
         const f = await dayFit(page);
         const offered = await has(page, 'Antes, decilo vos');
         const has1 = await page.evaluate((id) => window.gnCourse.sayings(id).length > 0, d.id);
+        /* the day is under way, so its kicker says about how long its three lessons take (the engine's reckoning), on one
+           line: «HOY» on the day the plan asks for and «SIGUIENTE», the longer word, on a day opened ahead of its date */
+        const mins = await page.evaluate((id) => window.gnCourse.dayMinutes(id), d.id);
+        const timed = mins >= 10 && mins <= 25 && (f.kicker === 'HOY · TRES LECCIONES · UNOS ' + mins + ' MIN' || f.kicker === 'SIGUIENTE · TRES LECCIONES · UNOS ' + mins + ' MIN') && f.kickerLines === 1;
         seen += 1;
-        if (f.over !== 0 || f.foot <= 0 || f.foot > 844 - 34 || offered !== has1 || (review && !(await has(page, 'También hoy')))) cut.push({ day: d.id, review, over: f.over, foot: f.foot, offered });
+        if (f.over !== 0 || f.foot <= 0 || f.foot > 844 - 34 || offered !== has1 || !timed || (review && !(await has(page, 'También hoy')))) cut.push({ day: d.id, review, over: f.over, foot: f.foot, offered, kicker: f.kicker, kickerLines: f.kickerLines, mins });
       }
     }
-    check(seen === W.days.length * 2 && cut.length === 0, `on all ${W.days.length} written days, the questions done and the round not, the day's page fits, with a review row and without (${seen} pages)`, cut.slice(0, 8));
+    check(seen === W.days.length * 2 && cut.length === 0, `on all ${W.days.length} written days, the questions done and the round not, the day's page fits, with a review row and without, its kicker saying about how long the day takes, on one line (${seen} pages)`, cut.slice(0, 8));
     await ctx.close();
   });
 
@@ -5933,6 +5945,58 @@ async function partN(browser) {
     const t = await text(page);
     check(t.includes(`Las lecciones de ${bare.none[0]} están en preparación. Mientras tanto, podés empezar en ${bare.first}.`) && (await page.locator('#gn-stage').locator('button, a').filter({ hasText: exact('Empezar en ' + bare.first) }).count()) === 1, `and the card that sends the learner on is as it was: «Empezar en ${bare.first}»`, t.slice(0, 300));
   } else pass('every level of the course has lessons today: the level with nothing written is the one made here');
+
+  /* ----- 3 · the day page says about how long today's three lessons take ----- */
+  part = 'N3 the minutes of a day';
+  const minutes = () => page.evaluate(() => { const C = window.gnCourse; C.setLevel('A1'); return C.sessions().map((x) => ({ id: x.id, kind: x.kind, ready: x.ready, min: C.dayMinutes(x.id) })); });
+  const judge = async (label) => {
+    const m = await minutes();
+    const days = m.filter((x) => x.ready && x.kind !== 'test');
+    const off = days.filter((x) => !(x.min >= 10 && x.min <= 25 && x.min % 5 === 0));
+    check(days.length > 0 && off.length === 0, `${label}: the engine reckons each of the ${days.length} written days at 10 to 25 minutes, in fives (${[...new Set(days.map((x) => x.min))].sort((a, b) => a - b).join(', ')})`, off.slice(0, 6));
+    const none = m.filter((x) => !x.ready || x.kind === 'test');
+    check(none.every((x) => x.min === 0), `${label}: a day that is not written has no estimate, and a week test none (${none.filter((x) => !x.ready).length} sessions not written)`, none.filter((x) => x.min !== 0).slice(0, 6));
+    return days;
+  };
+  await judge('the course as it is');
+  K = await serveAs(PART);
+  const timed = await judge(`${count(K).W} of ${count(K).U} units written`);
+  const kickerOf = () => page.evaluate(() => { const host = document.querySelector('#gn-stage .sc-host[data-sc-name="Today"]'); const k = host && [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^(HOY|SIGUIENTE|DÍA SELLADO|PRUEBA|EN PREPARACIÓN)/.test(d.textContent.trim()))[0]; const r = document.createRange(); if (k) r.selectNodeContents(k); return k ? { text: k.textContent.trim(), lines: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size } : null; });
+  const today = (id, done, extra) => '?gntest&screen=Today&level=A1&cur=' + id + '&plan=' + enc(planOf(K, 0, null)) + '&done=' + enc(done || {}) + (extra || '');
+  const [d1, d2] = timed;
+  await go(page, today(d1.id));
+  h = await look(page, 'a day untouched', { expect: 'Today', how: 'hook' });
+  let kick = await kickerOf();
+  check(kick && kick.text === `HOY · TRES LECCIONES · UNOS ${d1.min} MIN` && kick.lines === 1, `a day untouched: its kicker reads «HOY · TRES LECCIONES · UNOS ${d1.min} MIN», on one line`, kick);
+  await shot(page, 'N05-today-minutes');
+  await go(page, today(d1.id, { [d1.id]: { g: 1 } }));
+  kick = await kickerOf();
+  check(kick && kick.text === `HOY · TRES LECCIONES · UNOS ${d1.min} MIN`, 'the day under way: the kicker still says it', kick);
+  await go(page, today(d2.id, { [d1.id]: full }));
+  kick = await kickerOf();
+  check(kick && kick.text === `SIGUIENTE · TRES LECCIONES · UNOS ${d2.min} MIN` && kick.lines === 1, `the day after today's, opened ahead of its date: «SIGUIENTE · TRES LECCIONES · UNOS ${d2.min} MIN», the longest kicker, on one line`, kick);
+  await go(page, today(d1.id, { [d1.id]: full }));
+  kick = await kickerOf();
+  let t3 = await text(page);
+  check(kick && /^(DÍA SELLADO|HOY · DÍA COMPLETO)$/.test(kick.text) && !/UNOS \d+ MIN/.test(t3), 'a sealed day opened again: no minutes on its kicker', kick);
+  /* the week test's own day says no minutes: there is nothing to reckon them from */
+  const tDay = K.sessions.filter((x) => x.ready && x.kind === 'test')[0];
+  const upToTest = upTo(K, K.sessions.filter((x) => x.ready).findIndex((x) => x.id === tDay.id));
+  await go(page, '?gntest&screen=Today&level=A1&cur=' + tDay.id + '&plan=' + enc(planOf(K, 0, null)) + '&done=' + enc(upToTest.done) + '&tests=' + enc(upToTest.tests));
+  kick = await kickerOf();
+  t3 = await text(page);
+  check(kick && kick.text === 'PRUEBA DE LA SEMANA' && !/UNOS \d+ MIN/.test(t3), 'the week test\'s day: «PRUEBA DE LA SEMANA», with no minutes', kick);
+  await go(page, hook('Main', null, planOf(K, 0, null)));
+  t3 = await text(page);
+  check(/HOY · 3 LECCIONES/.test(t3) && !/UNOS \d+ MIN/.test(t3), 'the week path\'s callout keeps its kicker, «HOY · 3 LECCIONES», with no minutes', t3.slice(0, 300));
+  /* a day in preparation (the app holds no unwritten day open while another is written: the page is reached in a
+     level with nothing written) says none either */
+  K = await serveAs(NONE);
+  await go(page, '?gntest&screen=Today&level=A1&plan=' + enc(planOf(K, 0, null)));
+  kick = await kickerOf();
+  t3 = await text(page);
+  check(kick && kick.text === 'EN PREPARACIÓN' && !/UNOS \d+ MIN/.test(t3), 'a day in preparation: «EN PREPARACIÓN», with no minutes', kick || t3.slice(0, 200));
+  made = null;
   await ctx.close();
 }
 

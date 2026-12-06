@@ -236,7 +236,11 @@ from zooming.
   then spelling with the Guarani keyboard, then one exam-format question) and a reading or listening item.
   A word typed once is not asked again, except on the review day, which asks for the week's hard words once more. A
   lesson left part way opens where it was left: in that round at its prompt, and on a review day at the word it had
-  reached. A mistake comes back
+  reached. The day's page says about how long its three lessons take while the day is still to do or under way
+  («HOY · TRES LECCIONES · UNOS 15 MIN»): the estimate is reckoned from the day's own content (the words of its
+  explanations, its questions of each kind, its clip or its text) with assumed seconds for each kind of step, the
+  middle of a brisk learner and a careful one rounded to five minutes, and it has not been timed with learners
+  (`gnCourse.dayMinutes`; the one table of seconds is in `project/gn-course.js`). A mistake comes back
   after 1, 3 and 7 days; three right answers in a row clear it. The week path shows one week: the week of the session in
   use, else of the next one due, and once every written week is whole, the last of them; two arrows at its top show
   the weeks before and after (a week ahead locked, its days named; a week behind with its stamps, each a way back

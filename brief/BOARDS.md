@@ -260,7 +260,10 @@ after a week or more away with a review waiting, three or four of the six days s
 or two; where the path ends with a mini exam open, four). Naming them all needs those two cards made shorter, which
 is their own design and was not touched.
 
-**Today**: Yaoki's layout. Header "Semana 1 · Día 4" (derive from `app.session`, not the id). Kicker "HOY · TRES LECCIONES",
+**Today**: Yaoki's layout. Header "Semana 1 · Día 4" (derive from `app.session`, not the id). Kicker "HOY · TRES LECCIONES"
+("SIGUIENTE · TRES LECCIONES" for a day opened ahead of its date) and, while the day is still to do or under way, about how
+long its three lessons take, on the same line: "HOY · TRES LECCIONES · UNOS 15 MIN" (`gnCourse.dayMinutes`, reckoned from the
+day's content: BRIEF-core §6; no row is added, and a sealed day, the test day and a day in preparation say no minutes),
 h1 the day title (in the pieces of `C.mixed`, its Guarani words in `<span lang="gn">`, as on the week path), sub: a line that follows the day (below). Cards:
 1 Gramática (tile 46×46 indigo tint with "-pa" in Andika 700? no: a short glyph-free icon is clearer: the grammar tile shows
 the day's first form, e.g. "-pa", in Andika 700 18px; 15 px for four or five letters, 13 px when five letters hold a

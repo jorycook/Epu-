@@ -24,6 +24,16 @@ teacher. They cover: the first thing the name brings to mind; the joke friends w
 body-part or insulting sense; *tĩkaguare* ("kaguare-nose"); the "perezoso" gloss; the sound-alike *cagaré*; songs, memes
 and nicknames; *oso melero*; the spelling and stress ka-gua-RE; and a control question on *tatu*.
 
+## The minutes a day is said to take (for a teacher to correct)
+
+The day's page says about how long its three lessons take («HOY · TRES LECCIONES · UNOS 15 MIN»), and the goal screen's
+«Minutos por día» is built on the same figure. The estimate is reckoned from the day's own content with assumed seconds
+for each kind of step, and it has not been timed with learners. The table of seconds is in `project/gn-course.js`
+(`SECONDS`, with a figure for a brisk learner and one for a careful one: words read in a second, an example, a
+question with options, a question built from tiles, a phrase said aloud, an exam-style question, a pair of sounds, a
+word of the scene, a word written, the reading's and the listening's question). A teacher who has watched learners do a
+day should correct that table; every screen then follows by itself.
+
 ## Settle first (they touch several files)
 
 1. **Héẽ** ('sí'): the course writes Héẽ everywhere (Firefox, Common Voice); the corpora also have heẽ. If the norm is heẽ,

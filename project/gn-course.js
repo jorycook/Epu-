@@ -1528,6 +1528,92 @@
     };
   };
 
+  /* ---------- how long a day's three lessons take ----------
+     Reckoned from the day's own content and never written by hand: a day gets its number when it is written, and a
+     day that is not written has none. The seconds below are ASSUMED, not measured: nobody has timed learners yet
+     (README.md says so, and notes/REVIEW-NEEDED.md asks a teacher to correct this table). Each kind of step has two
+     figures, for a brisk learner who reads everything once and for a careful one; the estimate is the middle of the
+     two, rounded to the nearest 5 minutes, and the screens say «unos».
+                                brisk  careful */
+  var SECONDS = {
+    read:    [3, 2],         /* words read in a SECOND (the one rate here): an explanation, a comparison, a note, a text */
+    example: [4, 8],         /* an example of a form: read, and heard */
+    quick:   [10, 20],       /* the comparison's quick question */
+    choice:  [15, 30],       /* a practice question with options */
+    build:   [22, 40],       /* a practice question built from tiles */
+    say:     [12, 25],       /* a phrase said aloud */
+    exam:    [15, 45],       /* an exam-style question (the day's three have 2:30) */
+    pair:    [5, 10],        /* a pair of sounds, heard and chosen */
+    word:    [4, 8],         /* a word of the scene, tapped and read */
+    recall:  [4, 8],         /* the same word asked back */
+    key:     [0.6, 1.25],    /* a letter of a word to write, in each of its three passes (about half are typed) */
+    pass:    [2.5, 4],       /* a look at the word before each pass */
+    check:   [12, 25],       /* the words lesson's question */
+    answer:  [15, 30],       /* the reading's or the listening's question, once its text is read or heard */
+    line:    [2.5, 2.5]      /* a line of a dialogue whose clip is not in (the clips run about 2.5 s a line) */
+  };
+  var PASSES = 3;            /* a word is written three times: copied, with hints, from memory */
+  var HEARD = 2;             /* a clip is heard twice */
+  /* the words of everything a learner reads in a piece of content (its ids and settings are not read); a word has a
+     letter or a figure in it, so a dash or a dot standing alone is not one */
+  var UNREAD = { id: 1, kind: 1, area: 1, point: 1, answer: 1, audio: 1, clip: 1, mark: 1, seconds: 1 };
+  function wordsIn(x) {
+    if (typeof x === 'string') return C.plain(x).split(/\s+/).filter(function (w) { return /[0-9]/.test(w) || w.toLowerCase() !== w.toUpperCase(); }).length;
+    if (Array.isArray(x)) return x.reduce(function (n, v) { return n + wordsIn(v); }, 0);
+    if (x && typeof x === 'object') return Object.keys(x).reduce(function (n, k) { return n + (UNREAD[k] ? 0 : wordsIn(x[k])); }, 0);
+    return 0;
+  }
+  /* the seconds a written day takes: [brisk, careful] */
+  function daySeconds(id) {
+    var d = C.day(id);
+    if (!d || !d.grammar) return null;
+    var g = d.grammar;
+    var w = d.words || {};
+    var sk = d.skill || {};
+    var list = w.words || [];
+    var item = function (x) { return typeof x === 'string' ? C.item(x) : x; };
+    var says = C.sayings ? C.sayings(id).length : 0;
+    var letters = (w.spell || []).reduce(function (n, key) {
+      var it = list.filter(function (x) { return x && x.id === key; })[0];
+      return n + (it ? C.chars(C.plain(it.gn || '')).filter(function (ch) { return /[^\s.,;:!?¡¿-]/.test(ch); }).length : 0);
+    }, 0);
+    var clip = sk.kind === 'listening' && sk.item && window.gnSound && window.gnSound.ms ? window.gnSound.ms(sk.item.id) / 1000 : 0;
+    var lines = sk.kind === 'listening' ? ((sk.item && sk.item.script) || sk.audio || []).length : 0;
+    return [0, 1].map(function (i) {
+      var S = function (k) { return SECONDS[k][i]; };
+      var t = 0;
+      /* grammar: the forms with their examples, the comparison and its question, the practice, the phrases, the exam */
+      (g.points || []).forEach(function (p) { t += wordsIn(p) / S('read') + (p.examples || []).length * S('example'); });
+      if (g.compare) t += wordsIn(g.compare) / S('read') + S('quick');
+      (g.drill || []).forEach(function (x) { var it = item(x); t += it && it.kind === 'choice' ? S('choice') : S('build'); });
+      t += says * S('say') + (g.exam || []).length * S('exam');
+      /* words: the sounds, the scene and its words asked back, the words written, the question */
+      if (w.sound) t += wordsIn(w.sound) / S('read') + (w.sound.pairs || []).length * S('pair');
+      t += list.length * (S('word') + S('recall'));
+      t += PASSES * (letters * S('key') + (w.spell || []).length * S('pass'));
+      if (w.check) t += S('check');
+      /* the reading (a careful reader takes the seconds the page suggests) or the listening (its clip, heard twice) */
+      if (sk.kind === 'reading') t += i === 1 && +sk.seconds > 0 ? +sk.seconds : (wordsIn(sk.passage || '') * 1.5 + wordsIn(sk.item || {}) * 0.5) / S('read') + S('answer');
+      else if (sk.kind === 'listening') t += HEARD * (clip > 0 ? clip : lines * S('line')) + (wordsIn(sk.item || {}) * 0.5) / S('read') + S('answer');
+      return t;
+    });
+  }
+  /* about how many minutes a day's three lessons take: a multiple of 5, or 0 for a day that is not written (and for
+     a week test, which says its own 20 minutes) */
+  C.dayMinutes = function (id) {
+    var s = id ? C.withLevel(C.levelOf(id), function () { var x = C.session(id); return x && x.ready && x.kind !== 'test' ? daySeconds(id) : null; }) : null;
+    return s ? Math.max(5, Math.round((s[0] + s[1]) / 2 / 60 / 5) * 5) : 0;
+  };
+  /* what a day of a level asks, lessons only: the median of its written days' minutes (0 with none written) */
+  C.levelMinutes = function (lv) {
+    return C.withLevel(lv || LEVEL, function () {
+      var all = C.sessions().filter(function (s) { return s.ready && s.kind !== 'test'; }).map(function (s) { return C.dayMinutes(s.id); }).filter(function (m) { return m > 0; }).sort(function (a, b) { return a - b; });
+      if (!all.length) return 0;
+      var mid = all.length >> 1;
+      return all.length % 2 ? all[mid] : Math.round((all[mid - 1] + all[mid]) / 2 / 5) * 5;
+    });
+  };
+
   C.STEPS = STEPS;
   C.DAYS_PER_UNIT = DAYS_PER_UNIT;
   C.EXAM_WEEK = EXAM_WEEK;
