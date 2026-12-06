@@ -18,7 +18,8 @@
 // written day (a review row or none, both phones), the week test's result with the unit whole and weak areas, the
 // exam result's «Avisar» on its last row, and the goal screen after the progress was erased.
 // The states of «exams and the clock» are looked at with them, on both phones: the exam-style runner's band when the
-// learner is back from having put the page aside.
+// learner is back from having put the page aside, the level exam's briefing with its line on the clocks, and the pause
+// sheet over a part of the level exam that was put aside.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2411,14 +2412,17 @@ async function fontsUsed(page, cdp, facts) {
       const most = (list, f) => list.reduce((a, b) => (f(b) > f(a) ? b : a), list[0]);
       let n = 0;
       let cutAll = 0;
-      /* one state: reached on the 390x844 phone and looked at, then reached again on the small phone and measured */
-      const seeState = async (scr, label, url, steps, says, fits) => {
+      /* one state: reached on the 390x844 phone and looked at, then reached again on the small phone and measured.
+         `inside` marks a state of a view that has no heading of its own (a running part of the level exam, where a
+         sheet's <h2> is the first heading there is): what the headings rule finds in it is reported with the states
+         reached inside a screen, as the crawl's and the walk's are, not with the screens as they open */
+      const seeState = async (scr, label, url, steps, says, fits, inside) => {
         const reach = async (pg) => { await pg.goto(L.base + url); await ready(pg, 250); for (const st of steps || []) await st(pg); await pg.waitForTimeout(150); };
         let t = '';
         try { await reach(page); t = await stageText(page); } catch (e) { ok(false, `${scr} (${label}): the state should be reached`, String(e.message).split('\n')[0]); return; }
         const said = says instanceof RegExp ? says.test(t) : t.includes(says);
         ok(said && (await screenName(page)) === scr, `${scr} (${label}): the screen should be in that state (it says «${says}»)`, t.slice(0, 240));
-        await look(scr, `${scr} (${label})`);
+        await look(scr, inside ? `${scr} → ${label}` : `${scr} (${label})`);
         if (fits) { const wrong = await page.evaluate(fits); ok(!wrong, `${scr} (${label}): what it shows should fit`, wrong); }
         const slug = (scr + '-' + label).replace(/[^\w]+/g, '_').slice(0, 70);
         await shot(page, 'new-' + slug);
@@ -2647,7 +2651,7 @@ async function fontsUsed(page, cdp, facts) {
          A page put aside and brought back (this Chromium never says «hidden» by itself: the page is told what a
          phone tells it, visibilityState and the event, and then that it is visible again). The exam-style runner's
          band then says, in its note's place, that the clock waited: the line lies inside the band, under its title,
-         on a week test (whose note takes two lines) and on a day's step (one line). */
+         on a week test (whose note takes two lines) and on a day's step (one line). The level exam's states follow. */
       {
         const away = async (pg) => {
           await pg.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
@@ -2667,6 +2671,30 @@ async function fontsUsed(page, cdp, facts) {
         };
         await seeState('Exam', 'a week test, back from being put aside', hook('Exam', Object.assign({}, SAMPLE, { set: 'test' })), [away], 'El reloj esperó mientras no estabas.', bandFits);
         await seeState('Exam', 'a day\'s step, back from being put aside', hook('Exam', upTo(D1, { g: 2 })), [away], 'El reloj esperó mientras no estabas.', bandFits);
+        /* the level exam. Its briefing says that the clocks wait, and with that line (three lines of text where there
+           were two) its rules still end above the button, none of them under the fold. A part on its own clock, put
+           aside: the pause sheet stays up when the page is back, on a ground that covers the whole paper and lets
+           nothing of it be read */
+        const briefFits = () => {
+          const sc = document.querySelector('#gn-stage [data-paper-scroll]');
+          if (!sc) return 'no briefing to measure';
+          return sc.scrollHeight > sc.clientHeight + 0.5 ? `${sc.scrollHeight - sc.clientHeight} px of the briefing lie under the fold, behind the button` : '';
+        };
+        const pauseCovers = () => {
+          const host = document.querySelector('#gn-stage > .sc-host');
+          const sheet = document.querySelector('#gn-stage [role="dialog"][aria-modal="true"]');
+          if (!host || !sheet) return 'no pause sheet';
+          const ground = sheet.parentElement;
+          const a = host.getBoundingClientRect();
+          const b = ground.getBoundingClientRect();
+          const c = sheet.getBoundingClientRect();
+          const bg = getComputedStyle(ground).backgroundColor;
+          if (!/^rgb\(/.test(bg)) return 'the ground under the pause sheet lets the paper be read: ' + bg;
+          if (Math.abs(b.left - a.left) > 0.5 || Math.abs(b.top - a.top) > 0.5 || Math.abs(b.right - a.right) > 0.5 || Math.abs(b.bottom - a.bottom) > 0.5) return `the ground (${b.left.toFixed(0)},${b.top.toFixed(0)} to ${b.right.toFixed(0)},${b.bottom.toFixed(0)}) does not cover the screen`;
+          return c.top < a.top - 0.5 || c.bottom > a.bottom + 0.5 || c.left < a.left - 0.5 || c.right > a.right + 0.5 ? 'the pause sheet leaves the frame' : '';
+        };
+        await seeState('LevelExam', 'the briefing, which says that the clocks wait', hook('LevelExam', SAMPLE), [], 'Cada parte tiene su reloj; si la app se interrumpe, espera.', briefFits);
+        await seeState('LevelExam', 'part 1 put aside, the pause sheet over the paper', hook('LevelExam', SAMPLE), [tapOn('Empezar la parte 1', 700), away], 'La parte se detuvo porque la app se interrumpió.', pauseCovers, true);
       }
       await smallCtx.close();
       note(`${n} states of «saying it yourself, and the good moments» and of «exams and the clock» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);

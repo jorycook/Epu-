@@ -800,6 +800,19 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   voice off, the whole part is read from its transcript (as when nothing is recorded), and the pause, the band and
   the transcript's note say which («No se pudo cargar el audio», «Apagaste la voz sintética»); the result and the
   teacher's text say that the recordings are being made only where the sound index has no file for the exam.
+  A part on a clock of its own (reading, mediation, writing in its `write` stage, and listening read from its
+  transcript) counts only the time at the screen. When the page is hidden, or a tick comes more than 3 seconds late,
+  the milliseconds left are kept (`holdPart`) and the pause sheet the listening part already had comes up with that
+  pause's own words: "En pausa", "La parte se detuvo porque la app se interrumpió. Cuando sigas, continúa desde donde
+  estaba.", "Seguir" and "Salir del examen". For these parts it stands on an ink ground that covers the paper (a
+  pause gives no reading time) and is named "Parte N en pausa"; over the listening part with audio the ground stays
+  translucent and the name "Escucha en pausa". "Seguir" sets the deadline again from what was left (`releasePart`).
+  The sheet has no scrim and the system's back leaves it up: it asks for an answer. It never opens over a sheet that
+  is asking something (the reading's answer sheet, the hand-in sheet, the quit sheet): there the clock waits while
+  the page is hidden and goes on when it is back, so "El reloj sigue mientras decidís." stays true at the screen.
+  With the page in front a part's time runs out as before and the part is handed in as it was. The briefing's line on
+  time reads "Cada parte tiene su reloj; si la app se interrumpe, espera. En la escucha manda el audio." (the last
+  sentence only where the listening part will be heard).
 
 ## Row 7 · y 7704 · "Read, type, speak: the suite inside the app"
 

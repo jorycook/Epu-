@@ -342,7 +342,14 @@ from zooming.
   Apto needs 60 % in each group and no part under 40 %. Reading, listening and Guarani-to-Spanish mediation are scored by
   the app; writing, speaking and Spanish-to-Guarani mediation are rated against a rubric and sample answers, by the learner
   (rated again after 48 hours, the lower score kept) or by a teacher. No CEFR framework or certificate exists for Guarani
-  anywhere (notes G6), so the app calls its result a constancia, never a certificate. Before it, each half of a level
+  anywhere (notes G6), so the app calls its result a constancia, never a certificate. A part on a clock of its own
+  (reading, mediation, writing, and listening when it is read from its transcript) counts only the time at the
+  screen: when the app is put aside (a call, the lock screen, another app) the part waits behind the pause sheet
+  the listening part always had («En pausa»), which here covers the paper, and its clock goes on at «Seguir»; a
+  tick that comes more than three seconds late does the same. The pause sheet never opens over a sheet that asks
+  something (the answer sheet, a hand-in, the quit sheet): there the clock waits while the page is hidden and goes
+  on by itself when it is back. With the page in front a part's time still runs out, and the part is handed in as
+  it was. Before it, each half of a level
   has a mini exam: 20 of that half's week-test questions (6 words, 8 grammar, 3 reading, 3 listening, as many from each
   unit) on a 20-minute clock, open once the last of those week tests is done. A1's first one exists (units 1 to 4);
   where the written path ends, the week path's card and Progreso's next step name it while it is open and not taken.

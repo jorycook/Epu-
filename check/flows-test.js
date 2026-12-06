@@ -103,12 +103,19 @@
 //      a day's step put aside for 25 minutes are still on their question, the clock within a second, the band
 //      saying once that it waited, nothing saved; the return with the event before the late tick and after it, and
 //      a page frozen with no word of it; with the page in front the clock still runs out and the run ends; the time
-//      a result keeps is the time at the screen; the phone's clock moved an hour forward and back.
+//      a result keeps is the time at the screen; the phone's clock moved an hour forward and back. The level exam's
+//      parts on a clock of their own (reading, mediation, writing) put aside for 30 minutes: the part still open
+//      behind the pause sheet, with its own words and its two controls, the paper covered, nothing handed in, and at
+//      «Seguir» the clock where it was and the answers kept; the two orders of the return and a frozen page; «Salir
+//      del examen» from the pause; never over the answer sheet, the hand-in sheet or the quit sheet (the clock waits
+//      there without a word); with the page in front a part's time still runs out and the part is handed in; the
+//      listening part with its audio pauses as it always did, and read from its transcript (the sound file
+//      refused) it waits like the others; the briefing's line on time.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=K
-//   part K; I and V take about three minutes each, W two, Y about five, R about two, K about two.)
+//   part K; I and V take about three minutes each, W two, Y about five, R about two, K about three.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -5687,9 +5694,12 @@ async function partK(browser) {
   const HOUR = 3600e3;
   /* a learner whose progress is saved on the phone (the app from the Home Screen), on a clock this test can move:
      it runs by itself, as a phone's does, until it is told to jump */
-  const learner = async (label, state) => {
+  const learner = async (label, state, opts) => {
+    /* opts.fail (a pattern): the server refuses the files it names (a sound file that cannot be fetched) */
+    net.fail = (opts && opts.fail) || null;
     const ctx = await phone(browser);
     const page = await newPage(ctx, label);
+    if (opts && opts.fail) page.__expect = /503|Failed to load resource|gn-sound-/;
     await page.addInitScript(([k, v]) => {
       Object.defineProperty(navigator, 'standalone', { get: () => true });
       if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
@@ -5756,6 +5766,7 @@ async function partK(browser) {
     part = name;
     try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
     try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
+    net.fail = null;
   };
 
   part = 'K0 the course';
@@ -5776,6 +5787,15 @@ async function partK(browser) {
       day: day ? { id: day.id, exam: C.day(day.id).grammar.exam.map((x) => (typeof x === 'string' ? x : x.id)), before: days.slice(0, days.findIndex((x) => x.id === day.id)).map((x) => x.id) } : null,
       test: test ? { id: test.id, unit: test.unit, items: C.unit(test.unit).test.slice(), days: days.filter((x) => x.unit <= test.unit).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit < test.unit).map((x) => x.id) } : null,
       mini: mini ? { n: mini.n, id: mini.id, items: mini.items.slice(), seconds: mini.seconds, days: days.filter((x) => x.unit <= mini.after).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit <= mini.after).map((x) => x.id) } : null,
+      /* the level exam: the questions of the parts the app corrects, the data of each mediation task (and how many of
+         them count), and a message of its own to type in the writing part (the sample at the level) */
+      exam: (() => {
+        const x = (window.__gnExtra || {})['exam-a1'];
+        if (!x || !x.parts) return null;
+        const tasks = (k) => (x.parts[k] || {}).tasks || [];
+        const items = (k) => [].concat(...tasks(k).map((task) => task.items || [])).map((it) => ({ id: it.id, answer: it.answer, options: it.options.map((o) => C.plain(o)) }));
+        return { P1: items('P1'), P2: items('P2'), P3: tasks('P3').map((task) => ({ points: task.points.map((pt) => pt.es), need: task.points.filter((pt) => pt.key).length })), P4: tasks('P4').map((task) => ((task.samples || []).filter((x) => x.level === 'at')[0] || (task.samples || [])[0] || {}).gn || '') };
+      })(),
     };
   });
   await ctx.close();
@@ -5908,6 +5928,208 @@ async function partK(browser) {
     m = await around(page, -HOUR, () => wall(page, -HOUR));
     check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && kept(await saved(page)) === kept(before), 'and put back an hour, nothing changes either', { m, dots: await dotsOf(page) });
   });
+
+  /* ----- item 2: a part of the level exam on its own clock waits behind the pause sheet ----- */
+  const E = W.exam;
+  const PAUSED = 'La parte se detuvo porque la app se interrumpió. Cuando sigas, continúa desde donde estaba.';
+  const PARTS = ['P1', 'P2', 'P3', 'P4', 'P5'];
+  /* a sitting of the level exam put aside with its first n parts handed in */
+  const sitting = (n) => {
+    const scores = { P1: { right: E.P1.length - 1, of: E.P1.length }, P2: { right: E.P2.length - 1, of: E.P2.length }, P3: { right: E.P3[0].need - 1, of: E.P3[0].need } };
+    const parts = {};
+    PARTS.slice(0, n).forEach((k) => { if (scores[k]) parts[k] = scores[k]; });
+    return { A1: { level: 'A1', partial: true, apto: false, done: PARTS.slice(0, n), parts, a: {}, picks: {}, text: {}, take: {}, rate: {}, used: { P1: 600 }, started: iso(0), until: iso(6), at: Date.now() - HOUR } };
+  };
+  const atExam = (n) => Object.assign(atTest(), n ? { exams: sitting(n) } : {});
+  /* from the week path to part n: the tab, the exam's card, the briefing's button */
+  const toExam = async (pg, n) => {
+    await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
+    await tap(pg, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+    await tap(pg, n > 1 ? 'Seguir con la parte ' + n : 'Empezar la parte 1', 800);
+  };
+  const option = (it, k) => new RegExp('^\\s*' + k + '\\s*' + esc(it.options[k - 1]) + '\\s*$');
+  /* the sheets that are up: each one's name, title, words and controls, the colour of the ground it stands on, and
+     whether that ground lies over the paper (what is at a point of the paper is the ground, or the sheet) */
+  const sheetsOf = (pg) => pg.evaluate(() => [...document.querySelectorAll('#gn-stage [role="dialog"][aria-modal="true"]')].map((d) => {
+    const ground = d.parentElement;
+    const paper = document.querySelector('#gn-stage [data-paper-scroll]');
+    const r = paper ? paper.getBoundingClientRect() : null;
+    const at = r ? document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 120)) : null;
+    return { label: d.getAttribute('aria-label') || '', title: ((d.querySelector('h2') || {}).textContent || '').trim(), text: d.innerText.replace(/\s+/g, ' ').trim(), controls: [...d.querySelectorAll('button, a')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()), ground: getComputedStyle(ground).backgroundColor, over: !!at && ground.contains(at) };
+  }));
+  /* the pause sheet of a part on its own clock: the one sheet up, with the listening pause's own words, on a ground
+     that lets nothing of the paper through */
+  const pausedWell = (list) => list.length === 1 && list[0].title === 'En pausa' && list[0].text.includes(PAUSED) && list[0].controls.join(' | ') === 'Seguir | Salir del examen' && /^rgb\(/.test(list[0].ground) && list[0].over;
+  /* «Seguir», and two seconds of the part: the clock around them */
+  const goOn = (pg) => around(pg, 0, async () => { await tap(pg, exact('Seguir'), 300); await pg.waitForTimeout(1700); });
+  if (!E || !E.P1.length || !E.P2.length || !E.P3.length || !E.P4.length || !E.P4[0]) pass('the level exam is not written: its parts are not walked');
+  else {
+    /* each part on its own clock: something done in it, the page put aside for longer than the part lasts */
+    const timed = [
+      [1, 0, async () => { await tap(page, option(E.P1[0], E.P1[0].answer), 300); }, () => pressed(page, option(E.P1[0], E.P1[0].answer)), 'one answer marked'],
+      [3, 2, async () => { await tap(page, exact(E.P3[0].points[0]), 300); }, () => pressed(page, exact(E.P3[0].points[0])), 'one of its data picked'],
+      [4, 3, async () => { await page.locator('#gn-exam-text').fill(E.P4[0]); await page.waitForTimeout(300); }, async () => (await page.locator('#gn-exam-text').inputValue()) === E.P4[0], 'a message typed'],
+    ];
+    for (const [n, done, act, still, what] of timed) {
+      await step('K2 the level exam\'s part ' + n + ' put aside for 30 minutes', async () => {
+        ({ ctx, page } = await learner('the level exam, part ' + n + ' put aside', atExam(done)));
+        await toExam(page, n);
+        await act();
+        const here = new RegExp('Parte ' + n + ' de 5');
+        const before = await saved(page);
+        const left0 = await leftOf(page);
+        await aside(page, 30 * MIN);
+        t = await text(page);
+        let sh = await sheetsOf(page);
+        const left1 = await leftOf(page);
+        check((await screenOf(page)) === 'LevelExam' && here.test(t) && left0 > 0 && !/Se terminó el tiempo|Antes de la parte|te evaluás con la guía/.test(t), 'part ' + n + ' of the level exam, put aside for 30 minutes with ' + what + ', is still part ' + n + ': it was not handed in', t.slice(0, 200));
+        check(pausedWell(sh), 'part ' + n + ': the pause sheet is up, alone, with the listening pause\'s own words («En pausa», «' + PAUSED + '», «Seguir», «Salir del examen»), on a ground that covers the paper', sh);
+        check(left0 > 0 && left0 - left1 >= 0 && left0 - left1 <= 1, 'part ' + n + ': its clock stood still meanwhile', { left0, left1 });
+        s = await saved(page);
+        check(kept(s) === kept(before), 'part ' + n + ': nothing was saved meanwhile: `exams` is as it was', s.exams);
+        /* the sheet holds the clock for as long as it is up, the page in front; and the system's back leaves it up */
+        await page.clock.runFor(2 * MIN);
+        await sysBack(page);
+        sh = await sheetsOf(page);
+        check((await screenOf(page)) === 'LevelExam' && pausedWell(sh) && (await leftOf(page)) === left1, 'part ' + n + ': the sheet holds the clock for as long as it is up (two more minutes, the page in front), and the system\'s back leaves it up: it asks for an answer', { sh, left: await leftOf(page), left1 });
+        const m = await goOn(page);
+        sh = await sheetsOf(page);
+        t = await text(page);
+        check(!sh.length && here.test(t) && m.left0 === left1 && m.left1 > 0 && m.off <= 1.5 && await still(), 'part ' + n + ': after «Seguir» the clock goes on from where it stood, within a second, with ' + what + ' as before', { m, sh, head: t.slice(0, 120) });
+        check(kept(await saved(page)) === kept(before), 'part ' + n + ': and still nothing was saved', (await saved(page)).exams);
+      });
+    }
+
+    await step('K2 the two orders of the return, a frozen page, and the way out of the pause', async () => {
+      ({ ctx, page } = await learner('the level exam, part 1: the return', atExam(0)));
+      await toExam(page, 1);
+      const before = await saved(page);
+      /* the page hears that it is visible before the timer that was due fires */
+      let left = await leftOf(page);
+      await aside(page, 30 * MIN, true);
+      let sh = await sheetsOf(page);
+      let now = await leftOf(page);
+      check(pausedWell(sh) && left - now >= 0 && left - now <= 2, 'part 1 back from 30 minutes aside with the event before the late tick: the pause sheet, the clock as it stood', { sh, left, now });
+      let m = await goOn(page);
+      check(m.left0 === now && m.off <= 1.5 && !(await sheetsOf(page)).length, 'and «Seguir» takes it up from there', m);
+      /* a page that was frozen with no word of it: its next tick comes late */
+      left = await leftOf(page);
+      await page.clock.fastForward(30 * MIN);
+      await page.waitForTimeout(700);
+      sh = await sheetsOf(page);
+      now = await leftOf(page);
+      check(pausedWell(sh) && left - now >= 0 && left - now <= 1 && /Parte 1 de 5/.test(await text(page)), 'part 1 frozen for 30 minutes with no word of it: the tick that comes more than 3 seconds late brings the pause sheet, and the gap is not counted', { sh, left, now });
+      m = await goOn(page);
+      check(m.left0 === now && m.off <= 1.5 && kept(await saved(page)) === kept(before), 'and «Seguir» takes it up from there, nothing saved', m);
+      /* the pause sheet's other way: out of the exam, with nothing handed in */
+      await aside(page, 5 * MIN);
+      await tap(page, exact('Salir del examen'), 700);
+      check((await screenOf(page)) === 'ExamTab' && kept(await saved(page)) === kept(before), '«Salir del examen» on the pause sheet leads to the exam tab, with no part handed in', { on: await screenOf(page), exams: (await saved(page)).exams });
+    });
+
+    await step('K2 the pause sheet never opens over a sheet that asks', async () => {
+      ({ ctx, page } = await learner('the level exam, part 1: the other sheets', atExam(0)));
+      await toExam(page, 1);
+      const before = await saved(page);
+      /* the answer sheet, from which the part is handed in */
+      await tap(page, { aria: 'Abrir la hoja de respuestas' }, 500);
+      let m = await around(page, 30 * MIN, () => aside(page, 30 * MIN));
+      let sh = await sheetsOf(page);
+      check(sh.length === 1 && sh[0].label === 'Hoja de respuestas' && /Parte 1 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5, 'part 1 with its answer sheet open, 30 minutes aside: no pause sheet opens over it, the part is not handed in, and the clock waited: back in front it goes on by itself, within a second', { m, sh: sh.map((x) => x.label) });
+      await tap(page, { aria: 'Cerrar la hoja de respuestas' }, 500);
+      /* the quit sheet: it says the clock goes on while the learner decides, and at the screen it does */
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      m = await around(page, 30 * MIN, () => aside(page, 30 * MIN, true));
+      sh = await sheetsOf(page);
+      check(sh.length === 1 && sh[0].label === '¿Salir del examen?' && /El reloj sigue mientras decidís\./.test(sh[0].text) && m.left1 > 0 && m.off <= 1.5, 'with the quit sheet open (its sentences as they were: «El reloj sigue mientras decidís.»), 30 minutes aside: no pause sheet over it, and the clock waited', { m, sh });
+      m = await around(page, 0, () => page.waitForTimeout(2600));
+      check(m.left0 - m.left1 >= 2 && m.off <= 1.5 && (await sheetsOf(page)).length === 1, 'and with the page in front the clock does go on while the quit sheet is up', m);
+      /* a page frozen with no word of it behind a sheet that asks: the late tick gives the gap back, and no pause sheet */
+      m = await around(page, 10 * MIN, async () => { await page.clock.fastForward(10 * MIN); await page.waitForTimeout(700); });
+      sh = await sheetsOf(page);
+      check(sh.length === 1 && sh[0].label === '¿Salir del examen?' && m.left1 > 0 && m.off <= 1.5, 'frozen for 10 minutes behind the quit sheet: the gap is given back and the quit sheet is still the only one', { m, sh: sh.map((x) => x.label) });
+      await tap(page, 'Seguir con el examen', 500);
+      check(!(await sheetsOf(page)).length && /Parte 1 de 5/.test(await text(page)) && kept(await saved(page)) === kept(before), '«Seguir con el examen» goes back to part 1, nothing saved', (await text(page)).slice(0, 120));
+      await ctx.close();
+      /* the hand-in sheet of part 3 */
+      ({ ctx, page } = await learner('the level exam, part 3: its hand-in sheet', atExam(2)));
+      await toExam(page, 3);
+      const before3 = await saved(page);
+      await tap(page, exact('Entregar la parte 3'), 500);
+      const asked = await sheetsOf(page);
+      m = await around(page, 30 * MIN, () => aside(page, 30 * MIN));
+      sh = await sheetsOf(page);
+      check(asked.length === 1 && sh.length === 1 && sh[0].label === asked[0].label && sh[0].title !== 'En pausa' && /Parte 3 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5 && kept(await saved(page)) === kept(before3), 'part 3 with its hand-in sheet open («' + (asked[0] || {}).title + '»), 30 minutes aside: no pause sheet over it, nothing handed in, the clock waited', { m, sh: sh.map((x) => x.label) });
+    });
+
+    await step('K2 with the page in front a part\'s time still runs out', async () => {
+      ({ ctx, page } = await learner('the level exam, part 3 left in front', atExam(2)));
+      await toExam(page, 3);
+      await tap(page, exact(E.P3[0].points[0]), 300);
+      /* put aside first: the pause must not have stopped the clock for good */
+      await aside(page, 30 * MIN);
+      await tap(page, exact('Seguir'), 400);
+      await page.clock.runFor(((await leftOf(page)) + 2) * 1000);
+      await page.waitForTimeout(500);
+      t = await text(page);
+      s = await saved(page);
+      const e = (s.exams || {}).A1 || {};
+      check(/Se terminó el tiempo/.test(t) && (e.done || []).join() === 'P1,P2,P3' && e.partial === true && !(await sheetsOf(page)).length, 'part 3 left in front until its clock is out (after a pause): «Se terminó el tiempo.», and the part is handed in as it was', { head: t.slice(0, 200), done: e.done });
+    });
+
+    await step('K2 the listening part', async () => {
+      /* with its audio it keeps its own pause: its sheet as it was, over the paper, and «Seguir» goes on with the part */
+      ({ ctx, page } = await learner('the level exam, the listening part with its audio', atExam(1)));
+      await toExam(page, 2);
+      await page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', E.P2[0].id, { timeout: 15000 }).catch(() => {});
+      const heard = (await page.evaluate((k) => window.gnCourse.soundState(k), E.P2[0].id)) === 'in';
+      await tap(page, { sel: '#gn-stage button:has-text("Empezar la parte 2")' }, 1200);
+      t = await text(page);
+      if (!heard || !/cada audio suena dos veces/.test(t)) pass('the listening part has no audio in this build: its own pause is not walked');
+      else {
+        const before = await saved(page);
+        await aside(page, 5 * MIN);
+        let sh = await sheetsOf(page);
+        t = await text(page);
+        check(sh.length === 1 && sh[0].label === 'Escucha en pausa' && /^(El audio se detuvo|En pausa)$/.test(sh[0].title) && /^rgba\(/.test(sh[0].ground) && sh[0].controls.join(' | ') === 'Seguir | Salir del examen' && /Parte 2 de 5/.test(t) && kept(await saved(page)) === kept(before), 'the listening part with its audio, put aside for 5 minutes: its own pause as it was («' + ((sh[0] || {}).title || '') + '», the paper showing through), the part not handed in', sh);
+        await tap(page, exact('Seguir'), 900);
+        t = await text(page);
+        check(!(await sheetsOf(page)).length && /Parte 2 de 5/.test(t) && !/Se terminó el tiempo/.test(t), 'and «Seguir» goes on with the part', t.slice(0, 160));
+      }
+      await ctx.close();
+      /* read from its transcript (its sound file refused) it has a clock of its own, and waits like the other parts */
+      ({ ctx, page } = await learner('the level exam, the listening part read', atExam(1), { fail: /\/gn-sound-a1-x\.js$/ }));
+      await toExam(page, 2);
+      await page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', E.P2[0].id, { timeout: 15000 }).catch(() => {});
+      await tap(page, { sel: '#gn-stage button:has-text("Empezar la parte 2")' }, 1200);
+      t = await text(page);
+      const left0 = await leftOf(page);
+      if (!/Parte 2 de 5 · sin audio/.test(t) || left0 <= 0) ok(false, 'the listening part, its sound file refused, should be read from its transcript on a clock of its own', t.slice(0, 200));
+      else {
+        await tap(page, option(E.P2[0], E.P2[0].answer), 300);
+        const before = await saved(page);
+        const left1 = await leftOf(page);
+        await aside(page, 30 * MIN);
+        const sh = await sheetsOf(page);
+        t = await text(page);
+        check(pausedWell(sh) && sh[0].label !== 'Escucha en pausa' && /Parte 2 de 5/.test(t) && left1 - (await leftOf(page)) <= 1 && kept(await saved(page)) === kept(before), 'the listening part read from its transcript, put aside for 30 minutes: it waits like the other parts on a clock (the pause sheet on its covering ground, the clock held, nothing handed in)', { sh, left1, now: await leftOf(page) });
+        const m = await goOn(page);
+        check(!(await sheetsOf(page)).length && m.off <= 1.5 && await pressed(page, option(E.P2[0], E.P2[0].answer)), 'and «Seguir» takes it up from there, the answer still marked', m);
+      }
+    });
+
+    await step('K2 the briefing says that the clocks wait', async () => {
+      ({ ctx, page } = await learner('the level exam\'s briefing', atExam(0)));
+      await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
+      await tap(page, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+      await page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', E.P2[0].id, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      const heard = (await page.evaluate((k) => window.gnCourse.soundState(k), E.P2[0].id)) === 'in';
+      t = await text(page);
+      const line = 'Cada parte tiene su reloj; si la app se interrumpe, espera.' + (heard ? ' En la escucha manda el audio.' : '');
+      check(t.includes('Tiempo ' + line + ' Sesiones') && !/no se detiene/.test(t) && t.includes('Una parte entregada ya no se cambia.'), 'the briefing\'s line on time: «' + line + '» (and «Una parte entregada ya no se cambia.» as it was)', (t.match(/Tiempo .*?Resultado/) || [t.slice(0, 300)])[0]);
+    });
+  }
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
