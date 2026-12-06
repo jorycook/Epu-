@@ -211,7 +211,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
    Parte 1 · Autoevaluación: eight can-do statements, one for understanding and one for speaking at each level A1-B2.
    Parte 2 · Comprensión: up to 18 questions, adaptive by blocks of a third: a routing block at A2-B1, then a block one
    level up or down by how the routing went, then a block around the estimate. Listening questions play their clip, or
-   the silent stand-in that shows the words being said, at most twice. Where a question's clip stands is asked of the
+   the silent stand-in that shows the words being said, at most twice (a clip that the page being hidden stopped before
+   its end, a call or the lock screen, is not one of the two). Where a question's clip stands is asked of the
    engine (gnCourse.soundState): while its sound file is still on its way the player waits, with the waiting look and
    «Cargando el audio…» (nothing stands in, the exchange stays shut, the options too, and no play is counted); a tap
    then starts nothing by itself later, because the two plays are counted: the learner starts the clip once the line
@@ -354,12 +355,19 @@ reveal(this.boxEl, this.linesEl, this.optsEl);
 const v = this.props.view;
 if (!this.props.go && prev && v !== prev.view) { this.stopSound(); this.setState(this.designed(v || 'question')); }
 }
+componentDidMount() {
+/* the page hidden while a clip sounds (a call, the lock screen): that play ends there, and is not one of the two */
+this.onHide = () => { if (document.visibilityState === 'hidden' && this.cut) this.cut(); };
+document.addEventListener('visibilitychange', this.onHide);
+}
 componentWillUnmount() {
+document.removeEventListener('visibilitychange', this.onHide);
 this.stopSound();
 }
 stopSound() {
 clearInterval(this.timer);
 this.timer = null;
+this.cut = null;
 if (window.gnSound) window.gnSound.stop();
 }
 base() {
@@ -472,7 +480,22 @@ if (!at.hasClip && s.plays === 0) this.reveal = true;
 let sound = !!(at.hasClip && snd && key && snd.has(key) && snd.unlock() && snd.play(key));
 let got = false;
 let over = false;
+/* how far into the clip this play has come, in ms */
+let far = 0;
 const started = Date.now();
+/* The page hidden stops a clip that sounds (gn-sound.js does, before this is asked). The learner did not hear it out:
+   the play ends there, the player goes back to how it stood, and the play is not counted, unless the clip was at its
+   end anyway (the tick then counts it). Only that case: a clip stopped any other way is counted, as before, and so is
+   the silent stand-in, which the page being hidden does not stop */
+this.cut = sound ? () => {
+if (over || !sound || far >= (snd.ms(key) || standIn) - 250) return;
+over = true;
+clearInterval(this.timer);
+this.timer = null;
+this.cut = null;
+snd.stop();
+this.setState({ playing: false, progress: this.state.plays > 0 ? 1 : 0, line: -1 });
+} : null;
 /* played without a clip, the question is read from here on, for the reason there was none */
 this.setState({ playing: true, progress: 0, silent: !sound, line: 0, asked: false, read: s.read || (at.hasClip ? '' : at.why) });
 this.timer = setInterval(() => {
@@ -484,7 +507,7 @@ if (sound) {
 /* with sound it keeps time with the clip itself, which may start a moment after the tap */
 const on = snd.on();
 const at = snd.at ? snd.at() : gone;
-if (on && at > 0) got = true;
+if (on && at > 0) { got = true; far = Math.max(far, at); }
 /* it stopped after it had started (a call, the app put aside), or it never started: stop waiting */
 if (got && (!on || at < 0)) { done = 1; snd.stop(); }
 else if (!got && (!snd.has(key) || gone > (snd.worked && snd.worked() ? 4000 : 1200))) { sound = false; snd.stop(); }
@@ -495,6 +518,7 @@ if (done >= 1) {
 over = true;
 clearInterval(this.timer);
 this.timer = null;
+this.cut = null;
 this.setState({ playing: false, progress: 1, line: -1, plays: this.state.plays + 1 });
 } else {
 this.setState({ progress: done, line: lineAt(done), silent: !sound });

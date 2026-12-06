@@ -110,12 +110,15 @@
 //      del examen» from the pause; never over the answer sheet, the hand-in sheet or the quit sheet (the clock waits
 //      there without a word); with the page in front a part's time still runs out and the part is handed in; the
 //      listening part with its audio pauses as it always did, and read from its transcript (the sound file
-//      refused) it waits like the others; the briefing's line on time.
+//      refused) it waits like the others; the briefing's line on time. A reading put aside for 5 minutes: its
+//      stopwatch stood still (the two orders of the return, a frozen page). The placement check: a clip the page
+//      being hidden stopped before its end is not one of the two plays, a clip heard out or stopped any other way is.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=K
-//   part K; I and V take about three minutes each, W two, Y about five, R about two, K about three.)
+//   part K; I and V take about three minutes each, W two, Y about five, R about two, K about three. With ONLY=K,
+//   STEPS=K3,K5 runs the steps of part K whose names begin that way.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -129,6 +132,7 @@ const DIR = path.resolve(process.argv[2] || path.join(ROOT, 'docs'));
 const OUT = path.join(__dirname, 'out', 'flows');
 const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const want = (part) => !ONLY.length || ONLY.includes(part);
+const STEPS = (process.env.STEPS || '').split(',').map((x) => x.trim()).filter(Boolean);
 /* saved progress is kept under the folder the app is served from */
 const KEY = 'epua.v1:/';
 const FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
@@ -5763,6 +5767,7 @@ async function partK(browser) {
   let t;
   /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
   const step = async (name, fn) => {
+    if (STEPS.length && !STEPS.some((x) => name.startsWith(x))) return;
     part = name;
     try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
     try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
@@ -5783,7 +5788,10 @@ async function partK(browser) {
     const day = days.filter((x) => ((C.day(x.id).grammar || {}).exam || []).length > 0)[0];
     const test = ready.filter((x) => x.kind === 'test' && (C.unit(x.unit).test || []).length > 0)[0];
     const mini = C.minis('A1').filter((m) => m.ready)[0] || null;
+    /* the first day whose lesson is a reading (one question of two or more options) */
+    const reading = days.filter((x) => { const sk = C.day(x.id).skill; return !!(sk && sk.kind === 'reading' && sk.item && Array.isArray(sk.item.options) && sk.item.options.length > 1); })[0];
     return {
+      reading: reading ? reading.id : null,
       day: day ? { id: day.id, exam: C.day(day.id).grammar.exam.map((x) => (typeof x === 'string' ? x : x.id)), before: days.slice(0, days.findIndex((x) => x.id === day.id)).map((x) => x.id) } : null,
       test: test ? { id: test.id, unit: test.unit, items: C.unit(test.unit).test.slice(), days: days.filter((x) => x.unit <= test.unit).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit < test.unit).map((x) => x.id) } : null,
       mini: mini ? { n: mini.n, id: mini.id, items: mini.items.slice(), seconds: mini.seconds, days: days.filter((x) => x.unit <= mini.after).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit <= mini.after).map((x) => x.id) } : null,
@@ -6130,6 +6138,110 @@ async function partK(browser) {
       check(t.includes('Tiempo ' + line + ' Sesiones') && !/no se detiene/.test(t) && t.includes('Una parte entregada ya no se cambia.'), 'the briefing\'s line on time: «' + line + '» (and «Una parte entregada ya no se cambia.» as it was)', (t.match(/Tiempo .*?Resultado/) || [t.slice(0, 300)])[0]);
     });
   }
+
+  /* ----- item 3: the reading's stopwatch, and the placement check's two plays ----- */
+  /* a screen opened by the test hook (nothing is saved), on a clock this test can move when it asks for one */
+  const opened = async (label, url, clock) => {
+    const ctx = await phone(browser);
+    const page = await newPage(ctx, label);
+    if (clock) await page.clock.install({ time: new Date() });
+    await go(page, url);
+    return { ctx, page };
+  };
+  if (!W.reading) pass('no day with a reading is written: the stopwatch is not walked');
+  else await step('K3 a reading put aside', async () => {
+    ({ ctx, page } = await opened('a reading put aside', '?gntest&screen=Reading&level=A1&cur=' + W.reading, true));
+    /* the stopwatch on the screen, in seconds: «0:07 / 1:30» */
+    const watchOf = async () => { const m = /^(\d+):(\d\d)\s*\//.exec(((await page.locator('#gn-stage [role="timer"]').first().textContent().catch(() => '')) || '').trim()); return m ? +m[1] * 60 + +m[2] : -1; };
+    /* the stopwatch around something done to the page: how far what it gained is from the time at the screen */
+    const gained = async (away, fn) => {
+      const w0 = await watchOf();
+      const t0 = await pageNow(page);
+      await fn();
+      const t1 = await pageNow(page);
+      const w1 = await watchOf();
+      const atScreen = (t1 - t0 - away) / 1000;
+      return { w0, w1, atScreen: Math.round(atScreen * 10) / 10, off: Math.round(Math.abs(w1 - w0 - atScreen) * 10) / 10 };
+    };
+    await page.waitForTimeout(2300);
+    let m = await gained(0, () => page.waitForTimeout(2600));
+    check(m.w0 >= 1 && m.w1 > m.w0 && m.off <= 1.5, 'the reading\'s stopwatch runs while the page is in front', m);
+    m = await gained(5 * MIN, () => aside(page, 5 * MIN));
+    check(m.w0 >= 0 && m.off <= 1.5, 'a reading put aside for 5 minutes: the stopwatch stood still meanwhile (within a second)', m);
+    m = await gained(5 * MIN, () => aside(page, 5 * MIN, true));
+    check(m.off <= 1.5, 'and the same when the page hears that it is visible before the late tick', m);
+    m = await gained(5 * MIN, async () => { await page.clock.fastForward(5 * MIN); await page.waitForTimeout(700); });
+    check(m.off <= 1.5, 'a reading frozen for 5 minutes with no word of it: the tick that comes more than 3 seconds late gives the gap back', m);
+    m = await gained(0, () => page.waitForTimeout(2600));
+    check(m.w1 > m.w0 && m.off <= 1.5, 'and after all that it runs on in front', m);
+  });
+
+  await step('K3 the placement check\'s plays', async () => {
+    ({ ctx, page } = await opened('the placement check, a clip cut by the page being hidden', '?gntest&screen=Placement&level=A1'));
+    const HEAR = { aria: 'Escuchar el audio' };
+    await tap(page, 'Saltear esta parte', 500);
+    /* the question on show, found by its options: is it heard, and where its clip stands once the sound file is in */
+    const onShow = () => page.evaluate(async () => {
+      const C = window.gnCourse;
+      const flat = (t) => C.plain(t).replace(/\s+/g, ' ').trim();
+      const shown = [...document.querySelectorAll('#gn-stage button[aria-pressed]')].map((b) => b.textContent.replace(/^\s*\d+\s*/, '').replace(/\s+/g, ' ').trim());
+      const it = shown.length ? ((window.__gnExtra.placement || {}).items || []).find((x) => Array.isArray(x.options) && x.options.map(flat).join('|') === shown.join('|')) : null;
+      if (!it) return null;
+      const key = it.clip || it.id;
+      const heard = Array.isArray(it.audio) && it.audio.some((l) => Array.isArray(l) && l[1]);
+      for (let n = 0; heard && n < 100 && C.soundState(key) === 'coming'; n++) await new Promise((r) => setTimeout(r, 100));
+      return { key, heard, state: heard ? C.soundState(key) : 'none', ms: heard ? window.gnSound.ms(key) : 0 };
+    });
+    /* to the first listening question whose clip is in and long enough to be cut part way: the questions before it
+       are answered with their first option (a listening one is played first, which opens its options) */
+    let item = null;
+    for (let i = 0; i < 12 && !item; i++) {
+      const it = await onShow();
+      if (!it) break;
+      if (it.heard && it.state === 'in' && it.ms >= 2500) { item = it; break; }
+      if (it.heard) {
+        await tap(page, HEAR, 300);
+        await page.waitForFunction(() => [...document.querySelectorAll('#gn-stage button[aria-pressed]')].some((b) => !b.disabled), null, { timeout: 45000 }).catch(() => {});
+      }
+      await page.locator('#gn-stage button[aria-pressed]:not([disabled])').first().tap({ timeout: 3000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      await tap(page, { sel: '#gn-stage button:has-text("Siguiente"):not([disabled])' }, 400);
+    }
+    if (!item) { pass('the placement check has no listening question with a clip of 2.5 seconds or more on the way of its first options: its plays are not walked'); return; }
+    await page.waitForTimeout(300);
+    /* is the clip coming out (the audio's own clock runs)? */
+    const sounding = () => page.waitForFunction(() => window.gnSound.on() && window.gnSound.at() > 150, null, { timeout: 5000, polling: 50 }).then(() => true, () => false);
+    /* the player's line on how many plays are left */
+    const line = async () => ((await text(page)).match(/Podés escucharlo dos veces\.|Podés escucharlo una vez más\.|Ya lo escuchaste dos veces\./) || [''])[0];
+    const away = async () => { await hide(page); await page.waitForTimeout(400); await show(page); await page.waitForTimeout(400); };
+    const first = await line();
+    await tap(page, HEAR, 100);
+    const on1 = await sounding();
+    await away();
+    const cut1 = await line();
+    check(on1 && first === 'Podés escucharlo dos veces.' && cut1 === first && !(await page.evaluate(() => window.gnSound.on())), 'the placement check: a clip stopped before its end because the page was hidden is not one of the two plays: the player still says «Podés escucharlo dos veces.»', { on1, first, after: cut1, clip: item });
+    const shut = await page.evaluate(() => { const o = [...document.querySelectorAll('#gn-stage button[aria-pressed]')]; return o.length > 1 && o.every((b) => b.disabled); });
+    check(shut, 'and the options stay shut, as they are before a first play: the clip was not heard out');
+    /* a play heard to its end is counted, as before */
+    await tap(page, HEAR, 100);
+    const on2 = await sounding();
+    await page.waitForTimeout(item.ms + 900);
+    const once = await line();
+    check(on2 && once === 'Podés escucharlo una vez más.', 'a play heard to its end is counted as before: «Podés escucharlo una vez más.»', { on2, once });
+    /* the second play cut the same way is not counted either */
+    await tap(page, 'Escuchar otra vez', 100);
+    const on3 = await sounding();
+    await away();
+    const cut2 = await line();
+    check(on3 && cut2 === once && (await page.locator('#gn-stage button:has-text("Escuchar otra vez")').count()) === 1, 'the second play cut by the page being hidden leaves the count as it was, and «Escuchar otra vez» is still offered', { on3, after: cut2 });
+    /* only that case: a clip stopped any other way (here the player itself is stopped, as another sound would) counts */
+    await tap(page, 'Escuchar otra vez', 100);
+    const on4 = await sounding();
+    await page.evaluate(() => window.gnSound.stop());
+    await page.waitForTimeout(500);
+    const last = await line();
+    check(on4 && last === 'Ya lo escuchaste dos veces.', 'a clip stopped any other way is counted, as before: «Ya lo escuchaste dos veces.»', { on4, last });
+  });
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the

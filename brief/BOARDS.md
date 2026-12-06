@@ -115,7 +115,10 @@ exchange not shown, no play counted), and nothing starts by itself when it arriv
 the line then says «Podés escucharlo dos veces.». A clip that could not be loaded, or a voice turned off, is read from
 the exchange like a clip that is not recorded, and the line says which («No se pudo cargar el audio: leé lo que se
 dice.»); a question that has been read stays read. A clip that will not start (the phone's audio held elsewhere) says
-«No se pudo reproducir el audio: así se dice.»
+«No se pudo reproducir el audio: así se dice.» A clip that the page being hidden stopped before its end (a call, the
+lock screen) is not one of the two plays: the player goes back to how it stood, the line says what it said before,
+and the options stay shut if nothing had been heard out yet. Only that case is left uncounted: a clip stopped in any
+other way counts as it did, and so does the silent stand-in.
 A listening question whose clip is a voice model's carries the tag at the end of the player's line («Podés escucharlo
 dos veces.»), outside that line's live region.
 
@@ -644,7 +647,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
 
 - Reading: passage Andika 16, lh 1.7, `lang="gn"`; tap a word for its Spanish (practice only); advisory stopwatch; strategy
   box "Pista · solo en la práctica"; clue marked after answering; verdict sheet with reasons. Designed moment: a1u01d6's
-  reading (the review day), unanswered, clock running. A word that can be tapped is a box of its own in its line, and
+  reading (the review day), unanswered, clock running. The stopwatch counts the time at the screen: it stands still
+  while the page is hidden and when a tick comes more than three seconds late (the guard the exam-style runner
+  has), and goes on from what it shows. Nothing depends on it and nothing of it is saved. A word that can be tapped is a box of its own in its line, and
   a line may break at a box's edge, so the signs that touch it go with it in a group that does not break: the stop,
   comma or colon after it and an opening ¿ or « before it (only where a space or the passage's end is on their other
   side; a hyphen or a colon between two words stays put). Without that the timetable of unit 5 day 3 showed
