@@ -288,8 +288,11 @@ from zooming.
   clipboard, else shown to copy.
 - **The review that waits is put in front of the day.** The Cuaderno tab carries the number due today on the four tab
   bars, and the week path's callout and the day's page a row, «Antes de empezar: 3 para repasar · unos 2 min», that
-  opens the review; the review ends with «Seguir con el día 4». A day's review has a size: a third of the minutes a day
-  chosen with the goal, at 0.6 minutes a question (8, 16 or 25 questions for 15, 30 or 45 minutes), the oldest first;
+  opens the review; the review ends with «Seguir con el día 4». A day's review has a size, set by the size of a day
+  chosen with the goal («Suave», «Normal» or «Intenso», saved as 15, 30 or 45): a third of that number at 0.6 minutes a
+  question (8, 16 or 25 questions), the oldest first. The lessons are the same for the three sizes, so the goal screen's
+  chips say what a day asks with each, reckoned: the lessons of a day of that level (the median of its written days'
+  estimates) and that review, «20 min», «25 min» and «30 min» today, under «Minutos por día · lecciones y repaso»;
   what is left waits for the next days, and the notebook says so («Hay 45 esperando. Hoy van las 16 más viejas…»). In
   the notebook an entry that is due keeps what was answered and holds its right answer back until it is reviewed, and
   the review shows a choice's options in another order than the lesson's, the right answer where neither the lesson

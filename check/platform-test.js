@@ -2681,8 +2681,21 @@ async function fontsUsed(page, cdp, facts) {
         const toStep3 = [tapOn('Siguiente', 400), tapOn(whole('Elegir mi nivel'), 500)];
         const dateIn = (n) => [tapOn({ sel: '#gn-stage button[aria-haspopup="dialog"]' }, 500), tapOn('Elegir una fecha', 400), (pg) => pg.locator('#gn-stage input[type="date"]').fill(day(n)), tapOn('Listo', 500)];
         const written = `${kept} de ${W.of} unidades escrita${kept === 1 ? '' : 's'} ·`;
-        await seeState('Goal', 'a level written in part, no date', '?gntest&screen=Goal&level=A1', toStep3, written);
-        await seeState('Goal', 'a level written in part, 20 days away, «Meter todo»', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(20)), /sesiones en 13 días: /);
+        /* «Minutos por día · lecciones y repaso»: the heading on one line, and each chip saying the lessons of a day
+           and the review of its size as the engine reckons them */
+        const minutesFit = () => {
+          const C = window.gnCourse;
+          const head = [...document.querySelectorAll('#gn-stage div')].filter((d) => !d.querySelector('div') && /^Minutos por día/.test(d.textContent.trim()))[0];
+          if (!head) return 'no heading over the minutes';
+          const range = document.createRange();
+          range.selectNodeContents(head);
+          const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+          const chips = [...document.querySelectorAll('#gn-stage button[aria-pressed]')].map((b) => [...b.querySelectorAll('div')].filter((x) => !x.querySelector('div')).map((x) => x.textContent.trim())).filter((w) => w.length === 2 && / min$/.test(w[0])).map((w) => w[0]);
+          const want = [15, 30, 45].map((m) => (C.levelMinutes('A1') + C.reviewMinutes(C.sittingSize({ minutes: m }))) + ' min');
+          return head.textContent.trim() !== 'Minutos por día · lecciones y repaso' || lines !== 1 ? `the heading «${head.textContent.trim()}» takes ${lines} line(s)` : chips.join() !== want.join() ? `the chips say ${chips.join(', ')} and the engine reckons ${want.join(', ')}` : '';
+        };
+        await seeState('Goal', 'a level written in part, no date', '?gntest&screen=Goal&level=A1', toStep3, written, minutesFit);
+        await seeState('Goal', 'a level written in part, 20 days away, «Meter todo»', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(20)), /sesiones en 13 días: /, minutesFit);
         await seeState('Goal', 'a level written in part, 20 days away, «Una por día»', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(20), [tapOn(whole('Una por día'), 400)]), /Una sesión por día: para la fecha /);
         await seeState('Goal', 'a level written in part, a date that holds what is written', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(kept * 7 + 30)), 'Entra lo escrito, una sesión por día.');
         await seeState('Goal', 'a level written in part, everything written done', hook('Goal', end(-60, 30)), [], 'Ya hiciste todo lo escrito de A1.');

@@ -162,7 +162,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 
 <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 13px; font-weight: 800">Minutos por día</div>
+<div style="font-size: 13px; font-weight: 800">Minutos por día · lecciones y repaso</div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ paces }}" as="p" hint-placeholder-count="3">
 <button aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="height: 60px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: {{ p.border }}; background: {{ p.bg }}; box-shadow: {{ p.shadow }}; color: {{ p.color }}"><div style="font-size: 20px; font-weight: 800">{{ p.big }}</div><div style="font-size: 12px; font-weight: {{ p.subWeight }}; color: {{ p.subColor }}">{{ p.small }}</div></button>
@@ -568,9 +568,13 @@ hasChip: n > 0,
 chip: leftText(n),
 });
 });
+/* what a day asks with each of the three sizes, reckoned: the lessons of a day of the level picked (the median of its
+   written days, gnCourse.levelMinutes: none while nothing is written) and the review that size gives. The saved value
+   stays the size's name (15, 30 or 45), which sets the review's sitting and nothing else */
+const lessons = C.levelMinutes(lv);
 const paces = MINUTES.map((p) => {
 const on = s.minutes === p.min;
-return Object.assign({ big: p.min + ' min', small: p.small, on, pick: () => this.setPlan({ minutes: p.min }), subColor: on ? '#FFFFFF' : '#5A6382', subWeight: on ? 700 : 500 }, look(on));
+return Object.assign({ big: (lessons + C.reviewMinutes(C.sittingSize({ minutes: p.min }))) + ' min', small: p.small, on, pick: () => this.setPlan({ minutes: p.min }), subColor: on ? '#FFFFFF' : '#5A6382', subWeight: on ? 700 : 500 }, look(on));
 });
 /* the plan is worked out for the level picked here, which may not be the one the learner is on yet */
 const units = C.withLevel(lv, () => C.units().length);

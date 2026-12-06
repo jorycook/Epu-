@@ -442,8 +442,8 @@ async function partA(browser) {
   const in3 = await page.evaluate(() => { const C = window.gnCourse; const T = C.today(C.now()); const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(T); const mo = +m[2] - 1 + 3; const y = +m[1] + Math.floor(mo / 12); const mm = ((mo % 12) + 12) % 12; const last = new Date(Date.UTC(y, mm + 1, 0)).getUTCDate(); return y + '-' + String(mm + 1).padStart(2, '0') + '-' + String(Math.min(+m[3], last)).padStart(2, '0'); });
   const left = await page.evaluate((d) => window.gnCourse.daysBetween(window.gnCourse.today(window.gnCourse.now()), d), in3);
   check(await has(page, 'En 3 meses') && await has(page, 'faltan ' + left + ' días'), `step 3: the target sheet sets "En 3 meses" (${in3}, faltan ${left} días)`, (await text(page)).slice(0, 400));
-  await tap(page, /^\s*45 min/, 300);
-  check(await pressed(page, /^\s*45 min/), 'step 3: 45 minutes a day is picked');
+  await tap(page, /Intenso\s*$/, 300);
+  check(await pressed(page, /Intenso\s*$/), 'step 3: the largest of the three sizes of a day, «Intenso» (saved as 45), is picked');
   /* (while A1 is written in part the note speaks of what is written: part N has every case of it) */
   check(await has(page, (await page.evaluate(() => window.gnCourse.written('A1').whole)) ? 'Entra todo, una sesión por día' : 'Entra lo escrito, una sesión por día'), 'step 3: the plan note says all of A1 fits one session a day', (await text(page)).slice(0, 500));
   /* the ñandutí on Kaguare's vest: before the goal only its frame (the radial threads, no ring, an empty hub); weaving
@@ -5996,6 +5996,83 @@ async function partN(browser) {
   kick = await kickerOf();
   t3 = await text(page);
   check(kick && kick.text === 'EN PREPARACIÓN' && !/UNOS \d+ MIN/.test(t3), 'a day in preparation: «EN PREPARACIÓN», with no minutes', kick || t3.slice(0, 200));
+
+  /* ----- 4 · «Minutos por día» says what a day asks: the level's lessons and the review ----- */
+  part = 'N4 the minutes a day asks';
+  /* what the engine holds: the lessons of a day (the median of the written days' estimates, reckoned again here from
+     each day's own) and the review that goes with each of the three sizes */
+  const asked = () => page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const days = C.sessions().filter((x) => x.ready && x.kind !== 'test').map((x) => C.dayMinutes(x.id)).sort((a, b) => a - b);
+    const mid = days.length >> 1;
+    const lessons = !days.length ? 0 : days.length % 2 ? days[mid] : Math.round((days[mid - 1] + days[mid]) / 2 / 5) * 5;
+    return { lessons, level: C.levelMinutes('A1'), sizes: [15, 30, 45].map((m) => ({ m, size: C.sittingSize({ minutes: m }), review: C.reviewMinutes(C.sittingSize({ minutes: m })) })) };
+  });
+  /* the block on the goal screen: its heading with the lines it takes, and its three chips */
+  const minutesBlock = (pg) => pg.evaluate(() => {
+    const leaves = (b) => [...b.querySelectorAll('div')].filter((x) => !x.querySelector('div')).map((x) => x.textContent.trim());
+    const head = [...document.querySelectorAll('#gn-stage div')].filter((d) => !d.querySelector('div') && /^Minutos por día/.test(d.textContent.trim()))[0];
+    const r = document.createRange();
+    if (head) r.selectNodeContents(head);
+    return { head: head ? head.textContent.trim() : '', headLines: head ? new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size : 0, chips: [...document.querySelectorAll('#gn-stage button[aria-pressed]')].map((b) => ({ words: leaves(b), on: b.getAttribute('aria-pressed') === 'true' })).filter((b) => b.words.length === 2 && / min$/.test(b.words[0])) };
+  });
+  const SMALL = ['Suave', 'Normal', 'Intenso'];
+  const HEAD = 'Minutos por día · lecciones y repaso';
+  const chipsSay = async (label, st) => {
+    const A = await asked();
+    await go(page, hook('Goal', st, planOf(K, 0, null)));
+    const b = await minutesBlock(page);
+    const want = A.sizes.map((z, i) => (A.lessons + z.review) + ' min ' + SMALL[i]);
+    check(A.lessons === A.level && b.chips.length === 3 && b.chips.every((c, i) => c.words.join(' ') === want[i]) && b.chips.map((c) => c.on).join() === 'false,true,false', `${label}: the three chips say the lessons of a day (${A.lessons} min, the median of the written days) and the review of each size (${A.sizes.map((z) => z.review).join(', ')} min): «${want.join('», «')}»`, { engine: A, screen: b });
+    check(b.head === HEAD && b.headLines === 1, `${label}: the heading says what the minutes are, «${HEAD}», on one line`, b);
+    return A;
+  };
+  K = await serveAs(null);
+  await chipsSay('the course as it is', upTo(K, 0));
+  await shot(page, 'N06-goal-minutes');
+  K = await serveAs(PART);
+  const A4 = await chipsSay(`${count(K).W} of ${count(K).U} units written`, upTo(K, K.PER));
+  check(A4.lessons >= 10 && A4.lessons <= 25 && A4.sizes.map((z) => z.m).join() === '15,30,45', 'the lessons of a day are between 10 and 25 minutes, and the three sizes are still named 15, 30 and 45', A4);
+  K = await serveAs(NONE);
+  const A0 = await asked();
+  await go(page, hook('Goal', upTo(K, 0), planOf(K, 0, null)));
+  const b0 = await minutesBlock(page);
+  check(A0.lessons === 0 && b0.chips.length === 3 && b0.chips.every((c, i) => c.words.join(' ') === A0.sizes[i].review + ' min ' + SMALL[i]), `a level with nothing written has no lessons to reckon: the chips say the review alone («${A0.sizes.map((z, i) => z.review + ' min ' + SMALL[i]).join('», «')}»)`, { engine: A0, screen: b0 });
+  /* each choice saved, in the app as a learner has it: the saved minutes are still the three sizes' names (15, 30
+     and 45), and the week path's review row is the one each size gave before (the size of a sitting and its minutes) */
+  K = await serveAs(null);
+  const two = K.sessions.filter((x) => x.ready).slice(0, 2 * K.PER);
+  const srcs = (await page.evaluate((ids) => { const C = window.gnCourse; const out = []; ids.forEach((id) => { const d = C.day(id); ((d && d.grammar && d.grammar.drill) || []).forEach((x) => out.push(typeof x === 'string' ? x : x.id)); }); return out; }, two.filter((x) => x.kind !== 'test').map((x) => x.id))).slice(0, 30);
+  const sized = await asked();
+  const st4 = upTo(K, two.length);
+  const state4 = { v: 1, started: true, level: 'A1', plan: planOf(K, -two.length, null), done: st4.done, tests: st4.tests, mistakes: srcs.map((src, k) => ({ src, wrong: 'x', at: Date.now() - (10 + k) * DAY, step: 0, due: isoAt(K, -9) })), seen: [isoAt(K, -1)] };
+  const ctx4 = await phone(browser);
+  const p4 = await newPage(ctx4, 'numbers: the minutes saved');
+  await p4.addInitScript(([k, v]) => {
+    Object.defineProperty(navigator, 'standalone', { get: () => true });
+    if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+  }, [KEY, JSON.stringify(state4)]);
+  await go(p4, '');
+  h = await look(p4, 'a learner with a review waiting', { expect: 'Main' });
+  /* the review row as the week path says it */
+  const dueHead = (min) => 'Antes de empezar · ' + min + ' min';
+  const row = async (z) => { const n = Math.min(srcs.length, z.size); const t = await text(p4); return { ok: t.includes(n + ' para repasar') && t.includes(dueHead(Math.max(1, Math.round(n * 0.6)))), n, t: t.slice(0, 300) }; };
+  let r4 = await row(sized.sizes[1]);
+  check(srcs.length > sized.sizes[2].size && r4.ok, `with ${srcs.length} answers waiting and the plan as it was saved (30): the week path asks for ${r4.n}, «${dueHead(Math.round(r4.n * 0.6))}»`, r4.t);
+  for (const i of [0, 2, 1]) {
+    const z = sized.sizes[i];
+    await tap(p4, { sel: '#gn-stage a[href="GoalPlan.dc.html"]' }, 700);
+    const chip = new RegExp(SMALL[i] + '\\s*$');
+    await tap(p4, chip, 300);
+    const on = await pressed(p4, chip);
+    const label = ((await minutesBlock(p4)).chips[i] || { words: [] }).words.join(' ');
+    await tap(p4, 'Guardar el plan', 700);
+    const sv = await saved(p4);
+    r4 = await row(z);
+    check(on && label === (sized.lessons + z.review) + ' min ' + SMALL[i] && (await screenOf(p4)) === 'Main' && sv && sv.plan && sv.plan.minutes === z.m && r4.ok, `«${label}» picked and the plan saved: the saved minutes are ${z.m}, as before, and the week path's review row is the one that size gave (${r4.n} para repasar, «${dueHead(Math.round(r4.n * 0.6))}»)`, { on, label, saved: sv && sv.plan, row: r4.t });
+  }
+  await ctx4.close();
   made = null;
   await ctx.close();
 }

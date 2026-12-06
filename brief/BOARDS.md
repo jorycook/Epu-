@@ -76,7 +76,11 @@ alone has no sound index: every key is *none* there, and the designed wording st
   for browsing the syllabus? NO: disabled as Yaoki does; A1 is written in the prototype). Under the grid, the level's
   one-line can-do (`C.meta(lv).can`). "Fecha meta" field (68 px, calendar icon) opening a sheet: "A mi ritmo, sin fecha"
   (default), "En 3 meses", "En 6 meses", "Elegir una fecha" (a real `<input type="date">` with a `<label>`); with a date, the
-  faltan-N-días chip. Minutes a day: 15 / 30 / 45 ("Suave" / "Normal" / "Intenso"). Plan box (`#E8ECFB`): "8 unidades · 56 sesiones"
+  faltan-N-días chip. "Minutos por día · lecciones y repaso": three chips, "Suave" / "Normal" / "Intenso" (saved as 15 / 30 / 45,
+  the names of the three sizes of a day, which set the review's sitting), each saying what a day asks with it, reckoned
+  and never written by hand: the lessons of a day of the level picked (`gnCourse.levelMinutes`) and the review of that size
+  (`C.reviewMinutes(C.sittingSize({ minutes }))`), today "20 min" / "25 min" / "30 min"; a level with nothing written has no
+  lessons to reckon and its chips say the review alone. Plan box (`#E8ECFB`): "8 unidades · 56 sesiones"
   and the plan sentence (no date: "Una sesión por día, a tu ritmo: unas 8 semanas."; with a date that fits: "Entra todo,
   una sesión por día, y queda la última semana para repasar y rendir el examen de nivel."; when it does not fit, Yaoki's
   pair "Meter todo" / "Una por día" with the note). While the level is written in part the box counts what is

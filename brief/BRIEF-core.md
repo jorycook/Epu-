@@ -233,7 +233,9 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   takes the seconds the page suggests). The seconds for each kind are ONE commented table in the engine
   (`SECONDS`: a brisk learner and a careful one), assumed and not timed with learners; the estimate is the middle of
   the two, rounded to the nearest 5. `C.levelMinutes(lv)` is the median over the level's written days (0 with none).
-  Today's kicker reads the first; the goal screen's «Minutos por día» reads the second.
+  Today's kicker reads the first. The goal screen's «Minutos por día · lecciones y repaso» reads the second: each of its
+  three chips says the lessons of a day and the review of that size, `C.levelMinutes(lv) +
+  C.reviewMinutes(C.sittingSize({ minutes }))`, while `plan.minutes` stays 15, 30 or 45, the name of the size.
 - Days with study: `seen` in the state is the list of days ('YYYY-MM-DD', oldest first) on which the learner did something
   the app records, or opened Leer, Escribir or Hablar (`handlers` add today through `C.sawDay(seen, now)`; opening the app
   writes nothing). `C.days(seen, now)` → `{ week: [{ date, kind: 'study'|'back'|'missed'|'today'|'none' } ×7, today last],
