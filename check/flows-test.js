@@ -6465,6 +6465,8 @@ async function partK(browser) {
     const tabOf = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600); return text(pg); };
     const fromTab = async (pg, n) => { await tap(pg, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800); const said = await text(pg); await tap(pg, 'Seguir con la parte ' + n, 800); return said; };
     const box = (pg) => pg.locator('#gn-exam-text');
+    /* an exam finished three days ago and not passed, as LevelExam saves a result */
+    const notPassed = () => ({ level: 'A1', parts: { P1: { right: 0, of: E.P1.length }, P2: { right: 0, of: E.P2.length }, P3: { right: 0, of: E.P3[0].need }, P4: { self: 2, selfOf: 9 }, P5: { self: 2, selfOf: 9 } }, apto: false, comprension: false, groupC: 0, groupP: 2 / 9, mode: 'self', at: Date.now() - 3 * DAY, recheck: iso(-1), done: PARTS.slice(), a: {}, picks: {}, text: {}, take: {}, rate: {}, used: {}, started: iso(-3) });
     /* the learner's own message as the rating page shows it, under «TU MENSAJE · N PALABRAS» (the model answers are
        elsewhere on that page) */
     const mineOf = (pg) => pg.evaluate(() => {
@@ -6681,6 +6683,70 @@ async function partK(browser) {
       check(brief.includes('Lo que hiciste quedó guardado.') && await pressed(page, option(E.P1[0], E.P1[0].answer)) && left2 > 0 && left2 <= stood + 1 && stood - left2 <= 3 && said.said === 1, 'and the part opens with the answer marked and its clock going on from what was left (' + stood + ' s)', { brief: brief.slice(0, 200), stood, left2, said });
     });
 
+    /* A part kept as it stands is no study. A learner with no day on record yet who leaves part 1 under way must not
+       be taken, when the app is opened again, for a learner whose days were lost: that mark (`seenLate`) is for good,
+       and makes Progreso say since when the count runs («1 día con estudio desde el 7/12») of a learner whose count
+       is whole. The first part handed in is the first day. What is study still marks a save that holds no day */
+    await step('K5 a part kept with nothing handed in is no study', async () => {
+      const fresh = (more) => Object.assign({ plan: { start: iso(0), target: null, pace: 'fit', minutes: 30 } }, more || {});
+      /* Progreso's line of days, as it is named for a screen reader (null: no such line) */
+      const daysLine = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600); return pg.locator('#gn-stage [role="img"][aria-label*="con estudio"]').first().getAttribute('aria-label', { timeout: 1500 }).catch(() => null); };
+      ({ ctx, page } = await learner('the level exam, a learner with no day yet: part 1 left under way', fresh({ seen: [] })));
+      await toExam(page, 1);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const draft = await examOf(page);
+      /* the phone drops the page; the app is opened again, and something that is no study is saved («lo usé») */
+      await reload(page);
+      const line0 = await daysLine(page);
+      await tap(page, exact('familia'), 400);
+      s = await saved(page);
+      check(!!draft && draft.partial === true && Array.isArray(draft.done) && !draft.done.length && !draft.prev && !!(s.exams || {}).A1 && !!s.used && s.used.log.length === 1 && Array.isArray(s.seen) && !s.seen.length && s.seenLate === false && line0 === null, 'a learner with no day with study yet leaves part 1 of the level exam under way (an answer marked, nothing handed in) and the page is dropped: opened again, the save is not marked as one whose days began late, and Progreso claims no day', { draft: draft && { partial: draft.partial, done: draft.done, prev: !!draft.prev }, seen: s.seen, seenLate: s.seenLate, line: line0 });
+      /* the part is taken up and handed in: the first day with study, and the count is whole */
+      await tabOf(page);
+      await fromTab(page, 1);
+      for (let i = 0; i < E.P1.length; i++) { if (i) await tap(page, exact('Siguiente'), 300); if (!(await pressed(page, option(E.P1[i], E.P1[i].answer)))) await tap(page, option(E.P1[i], E.P1[i].answer), 300); }
+      await tap(page, exact('Hoja de respuestas'), 400);
+      await tap(page, exact('Entregar'), 800);
+      await reload(page);
+      const line1 = await daysLine(page);
+      s = await saved(page);
+      check(((s.exams || {}).A1 || {}).done.join() === 'P1' && s.seen.join() === iso(0) && s.seenLate === false && line1 === '1 día con estudio.', 'part 1 handed in and the app opened again: today is the one day with study, and Progreso says «1 día con estudio» with no «desde el»', { seen: s.seen, seenLate: s.seenLate, line: line1 });
+      await ctx.close();
+      /* the other way: a save that holds no day and does hold study in its exam is still marked. A part handed in, a
+         finished result, and a part left under way in a second attempt (the last result rides along) */
+      const cases = [['a sitting with part 1 handed in', sitting(1)], ['a finished result', { A1: notPassed() }], ['a second attempt with nothing handed in yet', { A1: Object.assign({}, sitting(0).A1, { prev: notPassed() }) }]];
+      const marks = [];
+      for (const [name, exams] of cases) {
+        ({ ctx, page } = await learner('the level exam, a save with no days: ' + name, fresh({ exams })));
+        const line = await daysLine(page);
+        await tap(page, exact('familia'), 400);
+        s = await saved(page);
+        marks.push({ name, seenLate: s.seenLate, seen: s.seen, kept: !!(s.exams || {}).A1, line });
+        await ctx.close();
+      }
+      check(marks.length === 3 && marks.every((x) => x.seenLate === true && x.kept && Array.isArray(x.seen) && !x.seen.length && x.line === null), 'a save with no day on record whose exam holds study (a part handed in; a finished result; a second attempt under way, with the last result) is marked as before: its days began later than its learner did', marks);
+    });
+
+    /* A part handed in is a day with study, in an exam begun again as in any other. The engine tells a hand-in from a
+       part merely kept by the parts the sitting had before: the sitting that ran out of its days is another sitting,
+       and its parts are not the new one's (with two parts in the old one, the new one's first part, handed in with
+       nothing marked and the page never put aside, used to leave no day) */
+    await step('K5 the first part of an exam begun again is a day with study', async () => {
+      const old = sitting(2).A1;
+      ({ ctx, page } = await learner('the level exam, begun again after its days ran out', Object.assign(atTest(), { exams: { A1: Object.assign({}, old, { started: iso(-10), until: iso(-4), at: Date.now() - 10 * DAY }) } })));
+      const before = await saved(page);
+      const card = await tabOf(page);
+      await tap(page, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+      await tap(page, 'Empezar la parte 1', 800);
+      await tap(page, { aria: 'Abrir la hoja de respuestas' }, 400);
+      await tap(page, exact('Entregar'), 800);
+      s = await saved(page);
+      const e = (s.exams || {}).A1;
+      check(/Pasaron más de 7 días/.test(card) && before.seen.indexOf(iso(0)) < 0 && !!e && e.partial === true && (e.done || []).join() === 'P1' && e.started === iso(0) && s.seen.indexOf(iso(0)) >= 0 && s.seen.length === before.seen.length + 1, 'an exam whose days ran out with two parts handed in is begun again, and its part 1 handed in with nothing marked: the new sitting holds that one part, and today is a day with study', { card: card.slice(0, 200), before: before.seen, seen: s.seen, e: e && { done: e.done, started: e.started } });
+    });
+
     await step('K5 a sitting saved by the build published before', async () => {
       const commit = PUBLISHED[0];
       const dir = published(commit);
@@ -6842,7 +6908,7 @@ async function partK(browser) {
         await tap(pg, exact('Entregar'), 800);
       };
       /* a learner whose last exam was not passed takes it again: «Otra vez», part 1, an answer */
-      const failed = { level: 'A1', parts: { P1: { right: 0, of: E.P1.length }, P2: { right: 0, of: E.P2.length }, P3: { right: 0, of: E.P3[0].need }, P4: { self: 2, selfOf: 9 }, P5: { self: 2, selfOf: 9 } }, apto: false, comprension: false, groupC: 0, groupP: 2 / 9, mode: 'self', at: Date.now() - 3 * DAY, recheck: iso(-1), done: PARTS.slice(), a: {}, picks: {}, text: {}, take: {}, rate: {}, used: {}, started: iso(-3) };
+      const failed = notPassed();
       ({ ctx, page } = await learner('the level exam, two tabs: a second attempt begun', Object.assign(atTest(), { exams: { A1: failed } })));
       await tabOf(page);
       await tap(page, exact('Otra vez'), 800);

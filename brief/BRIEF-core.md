@@ -221,7 +221,9 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   count, returns, first, last, gap, away, back, today }`: a day of return (`back`) is a day with study after one or more without;
   `away` is the days since the last day with study when that is two or more and nothing is done yet today (Main greets the
   learner back); 'none' is a day before the record began (nothing is claimed about it). A state that already holds
-  things studied (`C.studied(state)`: a lesson step, a test, a part of the level exam, a notebook entry, a word typed)
+  things studied (`C.studied(state)`: a lesson step, a test, a part of the level exam handed in or its finished result,
+  a notebook entry, a word typed; a sitting of the level exam kept with nothing handed in is a part left under way and
+  not study, unless it carries the finished result of an earlier attempt, `prev`)
   and no day in `seen` was saved before the app kept the days: the app marks it `seenLate` when it reads the save, for
   good, and `C.view` gives `days.since`, the first day on record, so that the count says since when it runs (Progreso:
   «3 días con estudio desde el 16/11» for the record's first 30 days, and always in the line's accessible name, the

@@ -1018,11 +1018,21 @@
      day on record, and the screen that shows the count says since when it runs (Progreso: «3 días con estudio desde
      el 16/11»). No earlier day is made up from the moments the state does carry (a notebook entry's `at`, a test's):
      each proves one day and not the days around it, and days put in from them would make the last seven days and the
-     returns claim gaps nobody saw. */
+     returns claim gaps nobody saw.
+     Of the level exam, what is studied is a part handed in or a finished result. A sitting kept with nothing handed in
+     (a part left under way, as it stands: LevelExam's draft) is neither, and no day is written for it: alone, it must
+     not make a learner who has no day yet pass for one whose days were lost. Such a sitting counts only by the
+     finished result it carries (`prev`, a second attempt). */
   C.studied = function (state) {
     var s = state || {};
     function some(bag) { return !!bag && typeof bag === 'object' && Object.keys(bag).length > 0; }
-    return some(s.done) || some(s.tests) || some(s.exams) || (Array.isArray(s.mistakes) && s.mistakes.length > 0) || (Array.isArray(s.typed) && s.typed.length > 0);
+    function sat(bag) {
+      return some(bag) && Object.keys(bag).some(function (lv) {
+        var e = bag[lv];
+        return !!e && typeof e === 'object' && !(e.partial === true && !(Array.isArray(e.done) && e.done.length > 0) && !e.prev);
+      });
+    }
+    return some(s.done) || some(s.tests) || sat(s.exams) || (Array.isArray(s.mistakes) && s.mistakes.length > 0) || (Array.isArray(s.typed) && s.typed.length > 0);
   };
   /* words the learner has spelled right with the Guarani keyboard: kept for all levels at once, only ever growing */
   C.addTyped = function (had, add) {
@@ -1583,8 +1593,11 @@
             } else {
               if (!had2 || !had2.apto || patch.exam.apto) exams[lv] = patch.exam;
               /* a part handed in, or the result: not the tab's «Otra vez», which only marks the result it already
-                 has, nor a part kept as it stands while it is under way (the sitting has no more parts than it had) */
-              handedIn = (!had2 || had2.at !== patch.exam.at) && (!patch.exam.partial || (Array.isArray(patch.exam.done) ? patch.exam.done.length : 0) > parts2);
+                 has, nor a part kept as it stands while it is under way (the sitting has no more parts than it had).
+                 The parts it had are the same sitting's: one begun again after its days ran out (another day in
+                 `started`) starts from none, whatever the old one had handed in */
+              var mine2 = parts2 && patch.exam.started && had2.started && patch.exam.started !== had2.started ? 0 : parts2;
+              handedIn = (!had2 || had2.at !== patch.exam.at) && (!patch.exam.partial || (Array.isArray(patch.exam.done) ? patch.exam.done.length : 0) > mine2);
             }
             out.exams = exams;
           }

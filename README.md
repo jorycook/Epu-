@@ -345,7 +345,9 @@ from zooming.
   sealed, named as what it is: «Empezá por el repaso de la semana 2, que ya sellaste.») before the next new day. A
   save from before the app kept the days, which already holds things studied, is marked (`seenLate`): its count
   begins on the day of the update, and Progreso says so («3 días con estudio desde el 16/11») for the record's first
-  30 days, while the count is far under what the learner did. The note and the returns do not fit the line together,
+  30 days, while the count is far under what the learner did. A part of the level exam left under way with nothing
+  handed in is not something studied: a learner whose first act is to begin the exam is not marked for it, and the
+  first part handed in is the first day. The note and the returns do not fit the line together,
   so after those days the line reads as everyone's, with the returns («34 días con estudio · volviste 2 veces»). No
   earlier day is made up from the moments the save does carry. For a screen reader nothing is left out for want of
   room and no date is said in figures: the line is named «3 días con estudio desde el 16 de noviembre. Volviste una
