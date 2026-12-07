@@ -1364,7 +1364,12 @@
       tests: state.tests || {},
       exams: state.exams || {},
       exam: (state.exams || {})[LEVEL] || null,
-      tp: state.tp || 0,
+      /* The page of the rule on show. The page that is saved (`tp`) is the page of the session picked (`cur`), and of
+         no other: it is given only while that session is the one in use, so the page of one rule never passes to
+         another (the day that is next by the plan alone, with no session picked, starts its rule at the first form,
+         whatever a save holds). A sealed day looked at again has a page of its own (`ptp`), which is the host's
+         and is never saved. handlers.save keeps both */
+      tp: state.peek && sid === state.peek ? state.ptp || 0 : state.cur === sid ? state.tp || 0 : 0,
       set: state.set || 'day',
       /* the screen that opened the one on show, for the two kinds of screen with more than one door (a practice section,
          the notebook's review: handlers.go keeps it); null on every other screen */
@@ -1414,7 +1419,8 @@
      not change where the learner stands: when it moved `cur` to a sealed day of week 1, the week path, Progreso and
      the map gave week 1 as the learner's own, also after the app was closed and opened again. `peek` lives in the
      host's state while the app is open and is not a saved field (as `look` and `opener`); `go` to any other screen
-     drops it, and so does picking a session (save({ cur })) or changing level */
+     drops it, and so does picking a session (save({ cur })) or changing level. The page of its rule is the host's
+     as well (`ptp`, see the page of a rule in handlers.save): a look saves no page */
   var DAY_SCREENS = { Today: 1, Teach: 1, Compare: 1, Drill: 1, Exam: 1, Words: 1, Reading: 1, Listening: 1, WeekTest: 1, Review: 1, Leer: 1, Escribir: 1, Hablar: 1 };
   /* today added to the days with study, as a change to merge into the state (nothing when today is there already) */
   function sawToday(st, out) {
@@ -1445,6 +1451,7 @@
           if (st.peek && !DAY_SCREENS[to]) {
             var looked = C.parse(st.peek);
             out.peek = null;
+            out.ptp = 0;
             if (to === 'Main' && looked) out.wk = looked.unit;
           }
           if (st.wk && to !== 'Main') out.wk = 0;
@@ -1455,11 +1462,11 @@
       level: function (lv) {
         set(function (st) {
           var was = st.level || 'A1';
-          if (lv === was) return { screen: st.plan ? 'Main' : 'Goal', peek: null, wk: 0 };
+          if (lv === was) return { screen: st.plan ? 'Main' : 'Goal', peek: null, ptp: 0, wk: 0 };
           var plans = Object.assign({}, st.plans || {});
           plans[was] = st.plan;
           var back = plans[lv] || null;
-          return { level: lv, plans: plans, plan: back, cur: null, peek: null, wk: 0, tp: 0, screen: back ? 'Main' : 'Goal' };
+          return { level: lv, plans: plans, plan: back, cur: null, peek: null, ptp: 0, wk: 0, tp: 0, screen: back ? 'Main' : 'Goal' };
         });
       },
       save: function (patch) {
@@ -1469,6 +1476,28 @@
           Object.keys(patch).forEach(function (k) { if (k !== 'prog' && k !== 'result' && k !== 'typed' && k !== 'exam') out[k] = patch[k]; });
           /* a session picked is where the learner stands from now on: nothing is looked back at any more */
           if ('cur' in patch && !('peek' in patch) && st.peek) out.peek = null;
+          /* The page of a rule. One page is saved (`tp`), and it is the page of the session picked (`cur`): the
+             day's button «Seguir con la regla» goes by it, so it must never be another rule's.
+             - A session picked: the page goes back to 0 when the pick names another session than before, or none
+               (the goal screen's «Guardar el plan» and the week test's way back forget the pick). The same session
+               picked again keeps its page, so the place in a rule holds through the week path, Progreso and a
+               return to the app.
+             - A sealed day looked at again (`peek`) starts its rule at the first form and pages in the host's
+               state (`ptp`): its pages are not the picked session's, and nothing of them is saved.
+             - A page turned while no session is picked (the plan's next day, reached through a door that picks
+               nothing: Progreso's «Practicar» and a lesson's cross) is the page of the session in use, which
+               becomes the session picked with it. */
+          if ('peek' in patch) {
+            out.ptp = 0;
+            delete out.tp;
+          } else if ('cur' in patch) {
+            if (st.peek) out.ptp = 0;
+            if (!('tp' in patch) && (patch.cur || null) !== (st.cur || null)) out.tp = 0;
+          } else if ('tp' in patch) {
+            var using = C.current(st, C.status(st, C.now()));
+            if (st.peek && using === st.peek) { out.ptp = patch.tp; delete out.tp; }
+            else if (patch.tp > 0 && using && st.cur !== using) out.cur = using;
+          }
           /* words spelled are added to what is kept, never put in its place */
           if (patch.typed) out.typed = C.addTyped(st.typed, patch.typed);
           /* «lo usé»: an entry is added to the log (or today's is taken back), the log is never put in its place */

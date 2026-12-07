@@ -127,10 +127,16 @@
 //      it was left; after a reload question 1 and nothing new saved; the questions' end saves g 2 as before.
 //      The rule opens on the page it was left on: left on its second form by the cross, by the system's back and
 //      on the comparison, the day's button reads «Seguir con la regla» and opens that page; the card's head opens
-//      the first form; a sealed day opened again starts at its first form whatever page it was left on, and the
-//      page is reset when another session is picked. The writing counter counts the whole list: one word written
-//      and the lesson closed and opened, «2 / N» on a study day and on the review day; after a reload a word
-//      later; with a word of the list typed elsewhere before; and what is saved (kn, typed) as it was. (Parts F
+//      the first form; a sealed day opened again starts at its first form whatever page it was left on. The page
+//      is the picked day's own: a look at a sealed day saves no page and leaves the day's page where it was; the
+//      page holds through the week path, a reload and Progreso's next step while the same day is picked, and goes
+//      back to 0 when the next day is picked. And the day's page reached through a door that picks nothing
+//      (Progreso's «Practicar» for an area under the line, then the practice's cross): after a sealed day's rule
+//      was turned, with no session picked and with the day picked; after the plan was saved again; and on a save
+//      of an earlier build that holds a page and no session picked: each time «Empezar con la regla» and the
+//      first form, and a page turned there is saved with that day. The writing counter counts the whole list: one
+//      word written and the lesson closed and opened, «2 / N» on a study day and on the review day; after a reload a
+//      word later; with a word of the list typed elsewhere before; and what is saved (kn, typed) as it was. (Parts F
 //      and W read the same counter after two words and a reload: «3 / N».)
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
@@ -6306,18 +6312,22 @@ async function partN(browser) {
     const two = ruled.filter((d) => d.forms.length > 1);
     const dS = two[0];
     const dR = two.filter((d) => dS && d.unit === dS.unit)[1];
+    /* the week path's callout, which picks the day it names */
+    const CALLOUT = { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' };
+    /* the rule's page: its form (the heading) and its place among the pages */
+    const rulePage = (p) => p.evaluate(() => { const st = document.querySelector('#gn-stage'); const h = st.querySelector('h1'); const bar = st.querySelector('[role="img"][aria-label^="Página "]'); return { form: h ? h.textContent.trim() : '', page: bar ? bar.getAttribute('aria-label') : '' }; });
+    /* the grammar card's button on the day's page (the card's head is a link of its own, which names itself) */
+    const ruleButton = (p) => p.evaluate(() => { const a = [...document.querySelectorAll('#gn-stage a[href="Teach.dc.html"]')].filter((x) => !x.getAttribute('aria-label') && x.getBoundingClientRect().height > 0)[0]; return a ? { says: a.textContent.replace(/\s+/g, ' ').trim(), gn: [...a.querySelectorAll('[lang="gn"]')].map((x) => x.textContent.trim()).join(' ') } : null; });
+    const START = 'Ñepyrũ · Empezar con la regla';
+    const ON = 'Eku\'ejey · Seguir con la regla';
     if (!dR) pass('no week holds two written days whose rule has two pages: nothing to leave part way');
     else {
       const { c: ctx8, p: p8 } = await seeded('places: the rule', Object.assign({ plan: planOf(K, -1, null), cur: dR.id }, upTo(K, K.sessions.filter((s) => s.ready).findIndex((s) => s.id === dR.id))));
-      const toDay8 = () => tap(p8, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
-      /* the rule's page: its form (the heading) and its place among the pages */
-      const pageOf = () => p8.evaluate(() => { const st = document.querySelector('#gn-stage'); const h = st.querySelector('h1'); const bar = st.querySelector('[role="img"][aria-label^="Página "]'); return { form: h ? h.textContent.trim() : '', page: bar ? bar.getAttribute('aria-label') : '' }; });
-      /* the grammar card's button on the day's page (the card's head is a link of its own, which names itself) */
-      const button = () => p8.evaluate(() => { const a = [...document.querySelectorAll('#gn-stage a[href="Teach.dc.html"]')].filter((x) => !x.getAttribute('aria-label') && x.getBoundingClientRect().height > 0)[0]; return a ? { says: a.textContent.replace(/\s+/g, ' ').trim(), gn: [...a.querySelectorAll('[lang="gn"]')].map((x) => x.textContent.trim()).join(' ') } : null; });
+      const toDay8 = () => tap(p8, CALLOUT, 600);
+      const pageOf = () => rulePage(p8);
+      const button = () => ruleButton(p8);
       const tpNow = async () => (await saved(p8)).tp || 0;
       const P = dR.forms.length + 1;
-      const START = 'Ñepyrũ · Empezar con la regla';
-      const ON = 'Eku\'ejey · Seguir con la regla';
       await toDay8();
       let b = await button();
       check((await screenOf(p8)) === 'Today' && !!b && b.says === START, 'a day not begun: its button reads «Empezar con la regla»', b);
@@ -6375,16 +6385,165 @@ async function partN(browser) {
       const sealedButton = await button();
       await tap(p8, { sel: '#gn-stage a[aria-label^="Gramática, hecha"]' }, 700);
       const again8 = await pageOf();
-      check(left8.tp === 1 && left8.b.says === ON && tpPicked === 0 && first8.form === dS.forms[0] && /^Página 1 de /.test(first8.page) && second8.form === dS.forms[1] && again8.form === dS.forms[0] && /^Página 1 de /.test(again8.page) && !sealedButton, 'a sealed day opened again: its rule starts at the first form, and again at the first form after it was left on the second (the page is reset when the day is picked, and by «Abrir de nuevo»)', { left8, tpPicked, first8, second8, again8, sealedButton });
-      /* and the page of that other day's rule does not pass to this day: picked again, it starts its rule */
-      await tap(p8, 'Siguiente:', 600);
+      check(left8.tp === 1 && left8.b.says === ON && first8.form === dS.forms[0] && /^Página 1 de /.test(first8.page) && second8.form === dS.forms[1] && again8.form === dS.forms[0] && /^Página 1 de /.test(again8.page) && !sealedButton, 'a sealed day opened again: its rule starts at the first form, and again at the first form after it was left on the second', { left8, first8, second8, again8, sealedButton });
+      /* the look moved nothing that is saved: the page saved is the page of the day picked, and back on that day
+         its rule is still on the second form (the sealed day's was left on its first) */
       await tap(p8, { aria: 'Cerrar la lección' }, 600);
-      const tpLeft = await tpNow();
+      const tpLooked = await tpNow();
       await tap(p8, { aria: 'Volver al camino de la semana' }, 600);
       await toDay8();
       b = await button();
-      check(tpLeft === 1 && (await screenOf(p8)) === 'Today' && (await saved(p8)).cur === dR.id && (await tpNow()) === 0 && !!b && b.says === START, 'the page is reset when another session is picked: back on the day not begun, after the sealed day\'s rule was left on its second form, the button reads «Empezar con la regla»', { tpLeft, tp: await tpNow(), b });
+      const kept8 = { cur: (await saved(p8)).cur, tp: await tpNow() };
+      await tap(p8, 'con la regla', 700);
+      at8 = await pageOf();
+      check(tpPicked === 1 && tpLooked === 1 && kept8.cur === dR.id && kept8.tp === 1 && !!b && b.says === ON && at8.form === dR.forms[1] && at8.page === `Página 2 de ${P}`, 'the day picked keeps its own page through a look at a sealed day: the look saves no page (the saved page stays 1), and back on the day its button reads «Seguir con la regla» and opens its second form', { tpPicked, tpLooked, kept8, b, at8 });
+      /* and the page of that other day's rule does not pass to this day: this day's rule put back to its first form
+         (the card's head), the sealed day's left on its second; picked again, the day starts its rule */
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      await tap(p8, { sel: '#gn-stage a[aria-label$="Abrir la regla"]' }, 700);
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      await tap(p8, { aria: 'Volver al camino de la semana' }, 600);
+      await tap(p8, { sel: `#gn-stage a[aria-label="Día ${dS.day}, sellado. Abrilo de nuevo"]` }, 700);
+      await tap(p8, { sel: '#gn-stage a[aria-label^="Gramática, hecha"]' }, 700);
+      await tap(p8, 'Siguiente:', 600);
+      const look8 = await pageOf();
+      const tpLook = await tpNow();
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      await tap(p8, { aria: 'Volver al camino de la semana' }, 600);
+      await toDay8();
+      b = await button();
+      check(look8.form === dS.forms[1] && tpLook === 0 && (await screenOf(p8)) === 'Today' && (await saved(p8)).cur === dR.id && (await tpNow()) === 0 && !!b && b.says === START, 'the page of a sealed day\'s rule is not saved and does not pass to the day picked: with that rule left on its second form, the day not begun still reads «Empezar con la regla»', { look8, tpLook, tp: await tpNow(), b });
+      /* the page is the day's own: it holds through the week path, after the app is closed and opened again, and
+         through Progreso's next step, which picks the day as the week path does */
+      await tap(p8, 'Empezar con la regla', 700);
+      await tap(p8, 'Siguiente:', 600);
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      await tap(p8, { aria: 'Volver al camino de la semana' }, 600);
+      const onPath = await screenOf(p8);
+      await toDay8();
+      b = await button();
+      const viaPath = { on: onPath, tp: await tpNow() };
+      await tap(p8, 'con la regla', 700);
+      at8 = await pageOf();
+      check(viaPath.on === 'Main' && viaPath.tp === 1 && !!b && b.says === ON && b.gn === 'Eku\'ejey' && at8.form === dR.forms[1] && at8.page === `Página 2 de ${P}`, 'the rule left on its second page, the arrow to the week path and the same day picked again: the button still reads «Seguir con la regla» and opens the second form', { viaPath, b, at8 });
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      await reload(p8);
+      const onOpen = await screenOf(p8);
+      await toDay8();
+      b = await button();
+      const reopened = { on: onOpen, tp: await tpNow() };
+      await tap(p8, 'con la regla', 700);
+      at8 = await pageOf();
+      check(reopened.on === 'Main' && reopened.tp === 1 && !!b && b.says === ON && at8.form === dR.forms[1] && at8.page === `Página 2 de ${P}`, 'the app closed and opened again, the day picked from the week path: «Seguir con la regla», and the second form opens', { reopened, b, at8 });
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      await tap(p8, { aria: 'Volver al camino de la semana' }, 600);
+      await tap(p8, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(p8, exact('Empezar'), 700);
+      b = await button();
+      const viaStep = { on: await screenOf(p8), tp: await tpNow() };
+      await tap(p8, 'con la regla', 700);
+      at8 = await pageOf();
+      check(viaStep.on === 'Today' && viaStep.tp === 1 && !!b && b.says === ON && at8.form === dR.forms[1] && at8.page === `Página 2 de ${P}`, 'and through Progreso\'s next step, «Empezar»: the same words, the same page', { viaStep, b, at8 });
       await ctx8.close();
+    }
+    /* The day's page reached through a door that picks nothing. Progreso's «Practicar» (the next step for an area
+       under the line) opens a lesson of the day in use, and that lesson's cross leads to the day's page: no door on
+       the way names a session. The page the day's button goes by must be that day's own all the same: a page turned
+       in another rule (a sealed day's, read again; the day before's, read to its end) belongs to that rule. */
+    const order = K.sessions.filter((s) => s.ready);
+    const at = (id) => order.findIndex((s) => s.id === id);
+    const firstTest = order.findIndex((s) => s.kind === 'test');
+    /* the day in use: a written day after the first week test whose rule has two forms, the next session a day of
+       two forms as well; the sealed day to read again is the first day of two forms */
+    const T = two.filter((d) => firstTest >= 0 && at(d.id) > firstTest && two.some((x) => at(x.id) === at(d.id) + 1))[0];
+    const T2 = T ? two.filter((x) => at(x.id) === at(T.id) + 1)[0] : null;
+    if (!T || !dS || at(dS.id) >= at(T.id)) pass('no two written days in a row after a week test have a rule of two pages: no day to reach through «Practicar» with another rule turned');
+    else {
+      /* the learner: everything before that day done, grammar under the line in every week test taken (so Progreso's
+         next step is «Practicar», which opens the practice of the day in use), no session picked */
+      const st9 = upTo(K, at(T.id));
+      Object.keys(st9.tests).forEach((id) => { st9.tests[id] = Object.assign({}, st9.tests[id], { score: 12, areas: Object.assign({}, st9.tests[id].areas, { grammar: { right: 3, of: 8 } }) }); });
+      const { c: ctx9, p: p9 } = await seeded('places: the rule, no pick', Object.assign({ plan: planOf(K, -at(T.id) - 2, null), cur: null, tp: 0 }, st9));
+      const us = K.units;
+      const head = (d) => `Semana ${d.unit} · Día ${d.day}`;
+      /* a sealed day of an earlier week looked at again, its rule turned to the second form, and back to the path */
+      const lookBack = async () => {
+        for (let i = us.indexOf(T.unit); i > us.indexOf(dS.unit); i--) await tap(p9, { aria: 'Semana anterior: semana ' + us[i - 1] }, 600);
+        await tap(p9, { sel: `#gn-stage a[aria-label="Día ${dS.day}, sellado. Abrilo de nuevo"]` }, 700);
+        await tap(p9, { sel: '#gn-stage a[aria-label^="Gramática, hecha"]' }, 700);
+        await tap(p9, 'Siguiente:', 600);
+        const seen = Object.assign(await rulePage(p9), { tp: (await saved(p9)).tp || 0 });
+        await tap(p9, { aria: 'Cerrar la lección' }, 600);
+        await tap(p9, { aria: 'Volver al camino de la semana' }, 600);
+        return seen;
+      };
+      /* Progreso's «Practicar», the practice left by its cross: the day's page, its button, and the page it opens */
+      const practise = async () => {
+        await tap(p9, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+        const step = await has(p9, 'bajo la línea');
+        await tap(p9, exact('Practicar'), 700);
+        const lesson = await screenOf(p9);
+        await tap(p9, { aria: 'Cerrar la lección' }, 600);
+        const on = await screenOf(p9);
+        const t = await text(p9);
+        const b = await ruleButton(p9);
+        const s = await saved(p9);
+        await tap(p9, 'con la regla', 700);
+        return Object.assign({ step, lesson, on, head: t.slice(0, 40), says: b ? b.says : '', cur: s.cur, tp: s.tp || 0, tpOpen: (await saved(p9)).tp || 0 }, await rulePage(p9));
+      };
+      /* the day's page of d, its button at «Empezar con la regla», and the rule opened at its first form (page 0 saved) */
+      const first = (d, r) => r.on === 'Today' && r.head.includes(head(d)) && r.says === START && r.tpOpen === 0 && r.form === d.forms[0] && r.page === `Página 1 de ${d.forms.length + 1}`;
+      /* 1 · no session picked (the week test's way back leaves it so), and a sealed day's rule read again */
+      let look9 = await lookBack();
+      let r9 = await practise();
+      check(look9.form === dS.forms[1] && look9.tp === 0 && r9.step && r9.lesson === 'Drill' && r9.tp === 0 && first(T, r9), `a sealed day's rule turned to its second form, then Progreso's «Practicar» and the practice's cross: the page of ${head(T)}, whose rule was never opened, reads «Empezar con la regla» and opens its first form (${T.forms[0]})`, { look9, r9 });
+      /* 2 · the day picked and not begun, the same look in between (a look never moves the day picked) */
+      await tap(p9, { aria: 'Cerrar la lección' }, 600);
+      await tap(p9, { aria: 'Volver al camino de la semana' }, 600);
+      await tap(p9, CALLOUT, 600);
+      const picked9 = (await saved(p9)).cur;
+      await tap(p9, { aria: 'Volver al camino de la semana' }, 600);
+      look9 = await lookBack();
+      r9 = await practise();
+      check(picked9 === T.id && look9.form === dS.forms[1] && look9.tp === 0 && r9.cur === T.id && r9.tp === 0 && first(T, r9), 'the same with the day picked from the week path and not begun: the look at the sealed day leaves the day picked where it was, and its button reads «Empezar con la regla»', { picked9, look9, r9 });
+      /* the save as the app writes it once that day is done through its callout: the day picked is the sealed day,
+         the page saved is its rule's last form. (Written into the save, the one step here that is not a tap: the
+         day's other lessons; then the app is opened again.) */
+      const sealedAs = async (cur, tp) => {
+        await p9.evaluate(([k, id, full, cur, tp]) => { const s = JSON.parse(localStorage.getItem(k)); s.done[id] = full; s.cur = cur; s.tp = tp; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, T.id, full, cur, tp]);
+        await reload(p9);
+        const s = await saved(p9);
+        return { on: await screenOf(p9), cur: s.cur, tp: s.tp || 0 };
+      };
+      if (!T2) pass('the session after that day is not a day with a rule of two pages: no next day to reach with the page of the day before');
+      else {
+        /* 3 · another session picked: the week path's callout names the next day, whose rule starts at its first form */
+        const last = T.forms.length - 1;
+        let was9 = await sealedAs(T.id, last);
+        await tap(p9, CALLOUT, 600);
+        let b9 = await ruleButton(p9);
+        let s9 = await saved(p9);
+        check(was9.on === 'Main' && was9.cur === T.id && was9.tp === last && (await text(p9)).includes(head(T2)) && s9.cur === T2.id && (s9.tp || 0) === 0 && !!b9 && b9.says === START, `a day done with its rule read to the end (the page saved is ${last}), then the next day picked from the week path: the page is set back, and ${head(T2)} reads «Empezar con la regla»`, { was9, cur: s9.cur, tp: s9.tp, b9 });
+        /* 4 · the plan saved again (the session picked is forgotten: the plan's next day is in use), then «Practicar» */
+        was9 = await sealedAs(T.id, last);
+        await tap(p9, { sel: '#gn-stage a[href="GoalPlan.dc.html"]' }, 700);
+        await tap(p9, 'Guardar el plan', 900);
+        s9 = await saved(p9);
+        r9 = await practise();
+        check(was9.cur === T.id && was9.tp === last && s9.cur === null && (s9.tp || 0) === 0 && r9.lesson === 'Drill' && r9.cur === null && first(T2, r9), `the plan saved again after that day (no session is picked any more, and the page saved goes back to 0), then «Practicar» and the cross: ${head(T2)} reads «Empezar con la regla» and opens its first form (${T2.forms[0]})`, { was9, cur: s9.cur, tp: s9.tp, r9 });
+        /* 5 · the save a phone holds today after the same taps on the build before this one: no session picked,
+           and the page of the day before still in it */
+        was9 = await sealedAs(null, last);
+        r9 = await practise();
+        check(was9.on === 'Main' && was9.cur === null && was9.tp === last && r9.lesson === 'Drill' && r9.cur === null && r9.tp === last && first(T2, r9), 'a save from an earlier build with no session picked and the page of an earlier rule in it: that page is no day\'s (it stays in the save until a rule is opened, and is not gone by), and «Practicar» and the cross still lead to «Empezar con la regla» and the first form', { was9, r9 });
+        /* a page turned from there is the page of the day in use, which is the day picked from then on */
+        await tap(p9, 'Siguiente:', 600);
+        const turned9 = Object.assign(await rulePage(p9), { cur: (await saved(p9)).cur, tp: (await saved(p9)).tp || 0 });
+        await tap(p9, { aria: 'Cerrar la lección' }, 600);
+        b9 = await ruleButton(p9);
+        check(turned9.form === T2.forms[1] && turned9.page === `Página 2 de ${T2.forms.length + 1}` && turned9.cur === T2.id && turned9.tp === 1 && !!b9 && b9.says === ON, 'and «Siguiente» there turns to the second form of that day\'s rule: the page is saved with the day, which is the day picked from then on, and its button reads «Seguir con la regla»', { turned9, b9 });
+      }
+      await ctx9.close();
     }
   }
 

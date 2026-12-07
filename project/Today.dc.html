@@ -279,9 +279,10 @@ const gr = day && day.grammar ? day.grammar : null;
 const written = !!gr;
 const points = gr && Array.isArray(gr.points) ? gr.points : [];
 /* the rule left part way: Teach saves its page (tp) on each «Siguiente», and while the rule is not counted yet (g 0)
-   and that page is past the first, the card's button goes on from it. tp is the one pointer of the session in use:
-   it is set to 0 wherever a session is picked (the week path, Progreso, the review's way on), so on this page it is
-   this day's own */
+   and that page is past the first, the card's button goes on from it. The page the engine gives here is this day's
+   own: the page saved belongs to the session picked, it goes back to 0 when another session is picked (or none),
+   and the engine gives 0 for a day that is in use without having been picked (C.view, handlers.save). So it holds
+   through the week path, Progreso and a return to the app, and is never the page of another day's rule */
 const tp = alone || !written || g !== 0 || points.length < 2 ? 0 : Math.max(0, Math.min(Math.floor(+app.tp) || 0, points.length - 1));
 const forms = gr && gr.compare && Array.isArray(gr.compare.forms) ? gr.compare.forms : [];
 const words = written && day.words && Array.isArray(day.words.words) && day.words.words.length ? day.words : null;

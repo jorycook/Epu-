@@ -337,7 +337,7 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   `go('Teach')` (`look` is the host's, never saved: the app's list of saved fields does not hold it, and nothing of
   the lesson in use moves: not `cur`, not `tp`, no step, no day with study). `go` to any screen but Teach drops it,
   and going back to the review from such a page leaves the review's own door as it was.
-  And so is a sealed session looked at again: `save({ peek: id, tp: 0, set })` then `go('Today')` (or `'WeekTest'`),
+  And so is a sealed session looked at again: `save({ peek: id, set })` then `go('Today')` (or `'WeekTest'`),
   where a session to do is picked with `save({ cur: id, … })`. While the day's screens are up (its page, its
   lessons, its week test, the review and the practice sections a day leads to and comes back from) `peek` is the
   session in use (`C.current`): `app.sid`, `app.day`, `app.prog` and a `prog` saved are that day's. `go` to any
@@ -345,6 +345,13 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   look back, so the learner's place survives it (the week path, «Hoy», Progreso's unit and the map go by the next
   session). On the way back to the week path `go` leaves `wk`, that day's unit, for the path to open on once as a
   week moved to with its arrows (`app.wk` on Main; any other screen forgets it). Neither is a saved field.
+  The page of a rule: `tp`, which is saved, is the page of the session picked (`cur`) and of no other, and `save`
+  keeps it so. `save({ cur })` for another session than before, or for none, sets `tp` to 0 unless the patch gives
+  one, and for the same session keeps it (a door that picks a session sends no `tp`). During a look `save({ tp })`
+  goes to `ptp`, the host's, which starts at 0 with the look and is never saved. `save({ tp })` past the first page
+  while the session in use is not the session picked (the plan's next day, with `cur` null) makes it the session
+  picked. `app.tp` is `ptp` during a look, `tp` while the session in use is the session picked, and 0 otherwise: a
+  save that holds a page with no session picked, as older builds left them, offers no rule part way.
 - `C.view(state)` → `{ status, plan, plans, sid, session, unit, day, prog, done, tests, exams, exam, tp, set, opener, look, wk, mistakes, review, seen, days, typed, voice, placement, profile, exposure, used, sealed, level, meta, levels, progress }` (`plans`: the other levels' plans; `profile`: the goal's answers; `exposure`: the week's «lo usé» chips of a save from before the log, which no screen reads now; `used`: `C.usage` of the log; `sealed`: the day sealed last and its date, or null; `voice`: the synthetic voice is on;
   `review`: `{ n, due, size, done, minutes }` of today's sitting for this level; `days`: `C.days(seen)` and `since`;
   `opener`: the screen that opened the one on show, while that is a practice section or the review, else null;

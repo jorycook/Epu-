@@ -254,10 +254,12 @@ const today = st.today || T;
 /* A session that is sealed (a day stamped, a week test taken) is looked at again, not picked: it is the session in
    use while its screens are up (peek, the host's), and the session picked, which is saved (cur), stays where the
    learner stands. Picking a sealed day of another week used to move the learner there for good: the path, Progreso
-   and the map then gave that week as the learner's own, also after the app was closed and opened again */
+   and the map then gave that week as the learner's own, also after the app was closed and opened again.
+   The page of the day's rule is the engine's to keep (handlers.save): a day picked again keeps the page its rule
+   was left on, another day picked starts its rule, and a look starts at the first form and saves no page */
 const open = (s) => (e) => {
 const set = s.kind === 'test' ? 'test' : 'day';
-if (this.props.save) this.props.save(C.complete(state, s) ? { peek: s.id, tp: 0, set } : { cur: s.id, tp: 0, set });
+if (this.props.save) this.props.save(C.complete(state, s) ? { peek: s.id, set } : { cur: s.id, set });
 nav(s.kind === 'test' ? 'WeekTest' : 'Today')(e);
 };
 /* a link that leads nowhere yet: nothing happens in the app; on the canvas it still shows the board it names */

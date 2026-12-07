@@ -769,7 +769,8 @@ class Component extends DCLogic {
       },
     };
     const playText = ctx ? ctx.text : '';
-    /* after the review, the day: the next session of the plan (the week test opens on its own page) */
+    /* after the review, the day: the next session of the plan (the week test opens on its own page). The day picked
+       this way keeps the page its rule was left on when it is the day that was picked before (the engine's rule) */
     const app = this.props.app || this.sampleApp || {};
     const opener = this.props.go && LEAVE[app.opener] ? app.opener : 'Notebook';
     const nextS = (app.status && app.status.next) || null;
@@ -779,7 +780,7 @@ class Component extends DCLogic {
       label: nextS.kind === 'test' ? 'Seguir con la prueba' : 'Seguir con el día ' + nextS.day,
       href: nextS.kind === 'test' ? 'WeekTest.dc.html' : 'Today.dc.html',
       go: (e) => {
-        if (this.props.save) this.props.save({ cur: nextS.id, tp: 0, set: nextS.kind === 'test' ? 'test' : 'day' });
+        if (this.props.save) this.props.save({ cur: nextS.id, set: nextS.kind === 'test' ? 'test' : 'day' });
         nav(nextS.kind === 'test' ? 'WeekTest' : 'Today')(e);
       },
     } : { show: false, none: true, label: '', href: 'Notebook.dc.html', go: nav('Notebook') };

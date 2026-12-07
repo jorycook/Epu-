@@ -394,10 +394,11 @@ const next = st.next || null;
 /* a mini exam that is open (the week test it waits for is done) and not taken yet */
 const mini = !next && C.minis ? C.minis(lv).filter((x) => x.ready && state.tests[C.withLevel(lv, () => C.sid(x.after, 't'))] && !state.tests[x.id])[0] || null : null;
 /* a session that is sealed (the map's stamped days, a week test taken) is looked at again, not picked (peek: the
-   host's; the session picked, which is saved, does not move), as on the week path */
+   host's; the session picked, which is saved, does not move), as on the week path. The page of the day's rule is
+   the engine's to keep: the day picked again keeps it, another day starts its rule */
 const open = (s) => (e) => {
 const set = s.kind === 'test' ? 'test' : 'day';
-if (this.props.save) this.props.save(C.complete(state, s) ? { peek: s.id, tp: 0, set } : { cur: s.id, tp: 0, set });
+if (this.props.save) this.props.save(C.complete(state, s) ? { peek: s.id, set } : { cur: s.id, set });
 nav(s.kind === 'test' ? 'WeekTest' : 'Today')(e);
 };
 let step;

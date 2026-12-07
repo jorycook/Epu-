@@ -277,10 +277,14 @@ A rule left part way is offered from the page it was left on: Teach saves its pa
 while the rule is not counted yet (g = 0) and `tp` is past the first page the first CTA reads "Eku'ejey · Seguir con la
 regla" and opens that page (it saves nothing; left on the comparison, that is the rule's last page). The card's head,
 "Abrir la regla", saves `tp: 0` and opens the first form in every state, as the CTA "Empezar con la regla" does: the
-rule's pages only turn forward, so the head is the way back to the first page. `tp` is the one pointer of the session
-in use and is set to 0 wherever a session is picked (the week path, Progreso, the review's way on), so the day's page
-may trust it; for the same reason a day reached again through the week path, also after a reload, starts its rule at
-the first form. A sealed day's "Abrir de nuevo" opens at the first form as before.
+rule's pages only turn forward, so the head is the way back to the first page. The page saved (`tp`) is the page of
+the session picked (`cur`) and of no other, and the engine keeps it so (`handlers.save`, `C.view`): it goes back to
+0 when another session is picked or none (the goal screen's «Guardar el plan», the week test's way back), `app.tp`
+is 0 for a day that is in use without having been picked (Progreso's «Practicar» and a lesson's cross lead to such a
+day), and a page turned on such a day picks it. So the day's page may trust `app.tp`, and a day picked again through
+the week path, Progreso or the review's way on, also after a reload, goes on from the page that was left. A sealed
+day's "Abrir de nuevo" opens at the first form as before: a look pages in the host's state (`ptp`) and saves no page,
+so the page of the day picked is still its own after a look.
 2 Palabras (accent tint tile showing the day's hard letter, e.g. "'" or "ẽ"): "Palabras · 7 · Sonido y letra: el puso";
 title the scene; pills Sonido · Aprender · Escribir · Examen at A1-A2 (Sonido only when `words.sound`).
 3 Lectura or Escucha (gold tint tile with the book or speaker icon). The gaps above the three cards (16, 14 and 12 px)
