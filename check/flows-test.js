@@ -5729,6 +5729,7 @@ async function partN(browser) {
   /* The level as a check needs it, whatever is written on the day the check runs. A1's file is served cut to its
      first `total` units, of which the first `written` keep their lessons (the course's own units, written whole)
      and the others only their titles, as a unit still to be written has them. made = null: the course as it is.
+     made.edit, when given, changes the level so cut once more (the days this part makes itself: see part 3).
      (The hook's pages run no service worker, so every visit asks the server for the file.) */
   let made = null;
   const FILE = '**/assets/gn-course-a1.js';
@@ -5738,6 +5739,7 @@ async function partN(browser) {
     const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => {
       const data = JSON.parse(json);
       data.units = data.units.slice(0, made.total).map((u, i) => (i < made.written ? u : Object.assign({}, u, { days: (u.days || []).map((d) => ({ title: d.title })), test: [] })));
+      if (made.edit) made.edit(data);
       return pre + JSON.stringify(data) + ';\n';
     });
     await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
@@ -5986,6 +5988,83 @@ async function partN(browser) {
     return days;
   };
   await judge('the course as it is');
+  /* The figures themselves, on days this check makes: the engine's table of seconds is ASSUMED figures, and a
+     check that only asks «between 10 and 25, in fives» lets any of them change unseen. Two kinds of made day stand
+     in the place of the first week's days (served in the level's file, read by the engine as any day):
+     - a day with one step of every kind and words that are easy to count (every string is one word of two letters,
+       or a few of them), whose seconds are written out below, step by step, as the table has them;
+     - days that are a listening of n one-word lines and nothing else but a form of two words: 5 s a line (2.5 s,
+       heard twice), half of the n words read with the question, and the question itself.
+     The table is held here a second time on purpose: a figure changed there must be changed here, by someone who
+     meant it. */
+  const q3 = (id, kind) => (kind === 'build' ? { id, kind, area: 'grammar', q: 'aa', tiles: ['bb', 'cc'] } : { id, kind: 'choice', area: 'grammar', q: 'aa', options: ['bb', 'cc'], answer: 1 });
+  const point3 = (k) => ({ id: 'made.p' + k, form: 'aa', gloss: 'bb', examples: [{ gn: 'aa', es: 'bb' }, { gn: 'cc', es: 'dd' }] });
+  const FULL_DAY = {
+    title: 'a made day',
+    grammar: {
+      points: [point3(1), point3(2)],
+      compare: { intro: 'aa bb', forms: [{ form: 'aa', tag: 'bb', mark: 'dot', gn: 'cc', es: 'dd' }], check: q3('made.c1') },
+      drill: [q3('made.d1'), q3('made.d2', 'build'), q3('made.d3')],
+      exam: [q3('made.e1'), q3('made.e2'), q3('made.e3')],
+    },
+    words: { sound: { note: 'aa bb', pairs: [['aa', 'bb'], ['cc', 'dd']] }, words: [{ id: 'w1', gn: 'aabb', es: 'cc' }, { id: 'w2', gn: 'dd', es: 'ee' }], spell: ['w1'], check: q3('made.k1') },
+    skill: { kind: 'reading', passage: 'aa bb cc dd', seconds: 90, item: q3('made.r1') },
+  };
+  /* what that day takes, step by step: [the step, a brisk learner's seconds, a careful one's] */
+  const STEPS = [
+    ['two forms, 12 words in all (a form, its gloss, two examples of two words): read at 3 words a second, and at 2', 12 / 3, 12 / 2],
+    ['their 4 examples, read and heard: 4 s each, and 8 s', 4 * 4, 4 * 8],
+    ['the comparison, 9 words (its line, one form of four words, its question of three), and the quick question: 10 s, and 20 s', 9 / 3 + 10, 9 / 2 + 20],
+    ['the practice: two questions with options (15 s, 30 s) and one built from tiles (22 s, 40 s)', 15 + 22 + 15, 30 + 40 + 30],
+    ['three phrases said aloud (of the four examples, three are asked): 12 s each, and 25 s', 3 * 12, 3 * 25],
+    ['three exam-style questions: 15 s each, and 45 s', 3 * 15, 3 * 45],
+    ['the sounds: a note and two pairs, 6 words read, and the two pairs heard and chosen (5 s, 10 s)', 6 / 3 + 2 * 5, 6 / 2 + 2 * 10],
+    ['two words of the scene, each tapped and read (4 s, 8 s) and asked back (4 s, 8 s)', 2 * (4 + 4), 2 * (8 + 8)],
+    ['one word of four letters written three times: a look before each pass (2.5 s, 4 s) and each letter (0.6 s, 1.25 s)', 3 * (2.5 + 4 * 0.6), 3 * (4 + 4 * 1.25)],
+    ['the words lesson\'s question: 12 s, and 25 s', 12, 25],
+    ['the reading, a text of four words and a question of three: brisk, the text at one and a half times and the question at half, read at 3 words a second, and 15 s to answer; careful, the 90 s the page suggests', (4 * 1.5 + 3 * 0.5) / 3 + 15, 90],
+  ];
+  const fullWant = [STEPS.reduce((n, s) => n + s[1], 0), STEPS.reduce((n, s) => n + s[2], 0)];
+  const lineDay = (n) => ({ title: 'a made day of ' + n + ' lines', grammar: { points: [{ id: 'made.p1', form: 'aa', gloss: 'bb' }], drill: [], exam: [] }, skill: { kind: 'listening', item: { id: 'made.r1', kind: 'choice', area: 'listening', script: Array.from({ length: n }, () => 'aa') } } });
+  /* a listening of n lines: the form's two words, the lines heard twice at 2.5 s, half of the n words read, the answer */
+  const lineWant = (n) => [2 / 3 + n * 2 * 2.5 + (n * 0.5) / 3 + 15, 2 / 2 + n * 2 * 2.5 + (n * 0.5) / 2 + 30];
+  /* a level of one written week whose days are the days given (null: a day not written), and one week to write */
+  const madeOf = (days) => ({ written: 1, total: 2, edit: (data) => { data.units[0].days = days.map((d, i) => d || { title: (data.units[0].days[i] || {}).title || '' }); } });
+  const secondsOf = () => page.evaluate(() => { const C = window.gnCourse; C.setLevel('A1'); return C.sessions().filter((s) => s.kind !== 'test').map((s) => ({ id: s.id, ready: s.ready, s: C.daySeconds(s.id), min: C.dayMinutes(s.id) })); });
+  const near = (a, b) => !!a && !!b && Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
+  K = await serveAs(madeOf([FULL_DAY, lineDay(120), lineDay(156), lineDay(6), lineDay(300), null]));
+  const got3 = await secondsOf();
+  check(got3.length >= 6 && near(got3[0].s, fullWant) && Math.abs(fullWant[0] - 238.2) < 1e-6 && Math.abs(fullWant[1] - 569.5) < 1e-6, `a made day with one step of every kind: the engine reckons ${fullWant[0].toFixed(1)} s for a brisk learner and ${fullWant[1].toFixed(1)} s for a careful one, the sum of its steps as the table of seconds has them (${STEPS.length} steps, written out in this check)`, { engine: got3[0], want: fullWant, steps: STEPS.map((s) => s[0].slice(0, 40) + ': ' + s[1] + ', ' + s[2]) });
+  check([120, 156, 6, 300].every((n, i) => near(got3[i + 1].s, lineWant(n))), 'made days that are a listening of 120, 156, 6 and 300 one-word lines: 5 s a line (2.5 s, heard twice, whether its clip has come in or not), half of the words read, and the question', got3.slice(1, 5).map((d, i) => ({ engine: d.s, want: lineWant([120, 156, 6, 300][i]) })));
+  /* the minutes: the middle of the two, to the nearest five (down as well as up), and never under five */
+  const mins3 = got3.slice(0, 5).map((d) => d.min);
+  check(JSON.stringify(mins3) === '[5,10,15,5,25]' && got3[5].min === 0 && got3[5].s === null, 'their minutes: the day of every step, 6.7 minutes in the middle, says 5; 120 lines (10.8) say 10, rounded down; 156 lines (13.9) say 15, rounded up; 6 lines (under a minute) say 5, the least a day says; 300 lines (26.4) say 25; and the day not written has no seconds and says none', { mins3, middles: got3.slice(0, 5).map((d) => d.s && ((d.s[0] + d.s[1]) / 120).toFixed(2)), unwritten: got3[5] });
+  /* The same figure whether the sound is in or not. A listening is reckoned from the lines of its script and never
+     from the length of its clip: the clips come in after the page, unit by unit, and a day must not read one
+     number before and another after. The course as it is, the sound of every written unit asked for: each written
+     day reckoned with the clips that are in, and again as if none were */
+  K = await serveAs(null);
+  const heard = await page.evaluate(() => { const C = window.gnCourse; C.setLevel('A1'); return C.sessions().filter((s) => s.ready && s.kind !== 'test').map((s) => { const sk = C.day(s.id).skill || {}; return sk.kind === 'listening' && sk.item ? { id: s.id, unit: s.unit, key: sk.item.id } : null; }).filter(Boolean); });
+  await page.evaluate((units) => { units.forEach((n) => window.gnCourse.needSound('A1', n)); }, [...new Set(heard.map((d) => d.unit))]);
+  const clipsIn = () => page.evaluate((keys) => keys.filter((k) => window.gnSound && window.gnSound.ms(k) > 0).length, heard.map((d) => d.key));
+  let clips3 = 0;
+  for (let i = 0, still = 0; i < 40 && still < 4; i++) { await page.waitForTimeout(300); const n = await clipsIn(); still = n > 0 && n === clips3 ? still + 1 : 0; clips3 = n; }
+  if (!clips3) pass(`none of the ${heard.length} written listenings has a clip in the sound files: there is no length for a day to take from one`);
+  else {
+    const both = await page.evaluate(() => {
+      const C = window.gnCourse;
+      C.setLevel('A1');
+      const read = () => C.sessions().filter((s) => s.ready && s.kind !== 'test').map((s) => ({ id: s.id, s: C.daySeconds(s.id), min: C.dayMinutes(s.id) }));
+      const withClips = read();
+      const ms = window.gnSound.ms;
+      window.gnSound.ms = () => 0;
+      let without;
+      try { without = read(); } finally { window.gnSound.ms = ms; }
+      return withClips.map((d, i) => ({ id: d.id, withClips: d.s, without: without[i].s, min: [d.min, without[i].min] }));
+    });
+    const moved = both.filter((d) => !near(d.withClips, d.without) || d.min[0] !== d.min[1]);
+    check(both.length > 0 && moved.length === 0, `each of the ${both.length} written days takes the same seconds, and says the same minutes, with the clips in (${clips3} of the ${heard.length} listenings have theirs) as with none`, moved.slice(0, 6));
+  }
   K = await serveAs(PART);
   const timed = await judge(`${count(K).W} of ${count(K).U} units written`);
   const kickerOf = () => page.evaluate(() => { const host = document.querySelector('#gn-stage .sc-host[data-sc-name="Today"]'); const k = host && [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^(HOY|SIGUIENTE|DÍA SELLADO|PRUEBA|EN PREPARACIÓN)/.test(d.textContent.trim()))[0]; const r = document.createRange(); if (k) r.selectNodeContents(k); return k ? { text: k.textContent.trim(), lines: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size } : null; });
@@ -6061,6 +6140,20 @@ async function partN(browser) {
   K = await serveAs(PART);
   const A4 = await chipsSay(`${count(K).W} of ${count(K).U} units written`, upTo(K, K.PER));
   check(A4.lessons >= 10 && A4.lessons <= 25 && A4.sizes.map((z) => z.m).join() === '15,30,45', 'the lessons of a day are between 10 and 25 minutes, and the three sizes are still named 15, 30 and 45', A4);
+  /* The median itself, on levels made of days that differ (today's written days all say the same minutes, and
+     there the first day, the mean and the median are one number). Six days of 25, 5, 25, 10, 25 and 10 minutes:
+     in order 5, 10, 10, 25, 25, 25, the two in the middle are 10 and 25 and the lessons of a day are 20 (the mean
+     of the six is 16.7, the least 5, the first in the week 25). Five days of 25, 5, 10, 5 and 25, the sixth not
+     written: in order 5, 5, 10, 25, 25, the lessons of a day are 10 (the mean is 14) */
+  for (const [label, days, mins, lessons] of [
+    ['a made level of six days that differ', [300, 6, 300, 120, 300, 120], [25, 5, 25, 10, 25, 10], 20],
+    ['a made level of five days that differ, a sixth not written', [300, 6, 120, 6, 300, null], [25, 5, 10, 5, 25], 10],
+  ]) {
+    K = await serveAs(madeOf(days.map((n) => (n == null ? null : lineDay(n)))));
+    const each = (await secondsOf()).filter((d) => d.ready).map((d) => d.min);
+    const Am = await chipsSay(label, upTo(K, 0));
+    check(JSON.stringify(each) === JSON.stringify(mins) && Am.level === lessons && Am.lessons === lessons, `${label} (${mins.join(', ')} minutes): the lessons of a day are their median, ${lessons} minutes, and the three chips are built on it`, { each, engine: Am });
+  }
   K = await serveAs(NONE);
   const A0 = await asked();
   await go(page, hook('Goal', upTo(K, 0), planOf(K, 0, null)));

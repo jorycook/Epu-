@@ -32,7 +32,8 @@ for each kind of step, and it has not been timed with learners. The table of sec
 (`SECONDS`, with a figure for a brisk learner and one for a careful one: words read in a second, an example, a
 question with options, a question built from tiles, a phrase said aloud, an exam-style question, a pair of sounds, a
 word of the scene, a word written, the reading's and the listening's question). A teacher who has watched learners do a
-day should correct that table; every screen then follows by itself.
+day should correct that table; every screen then follows by itself. Part N of `check/flows-test.js` holds the same
+figures a second time on purpose, for a day it makes itself, so a figure changed in the table is changed there too.
 
 ## Settle first (they touch several files)
 

@@ -1579,7 +1579,7 @@
     pass:    [2.5, 4],       /* a look at the word before each pass */
     check:   [12, 25],       /* the words lesson's question */
     answer:  [15, 30],       /* the reading's or the listening's question, once its text is read or heard */
-    line:    [2.5, 2.5]      /* a line of a dialogue whose clip is not in (the clips run about 2.5 s a line) */
+    line:    [2.5, 2.5]      /* a line of a listening's dialogue, as its clip says it (the clips run about 2.5 s a line) */
   };
   var PASSES = 3;            /* a word is written three times: copied, with hints, from memory */
   var HEARD = 2;             /* a clip is heard twice */
@@ -1606,7 +1606,9 @@
       var it = list.filter(function (x) { return x && x.id === key; })[0];
       return n + (it ? C.chars(C.plain(it.gn || '')).filter(function (ch) { return /[^\s.,;:!?¡¿-]/.test(ch); }).length : 0);
     }, 0);
-    var clip = sk.kind === 'listening' && sk.item && window.gnSound && window.gnSound.ms ? window.gnSound.ms(sk.item.id) / 1000 : 0;
+    /* the listening is reckoned from the lines of its script and never from the length of its clip: the clip is in
+       a sound file that comes in after the page, and a number on a screen must not depend on whether a file has
+       loaded (a day read one figure before its sound was in and could read another after) */
     var lines = sk.kind === 'listening' ? ((sk.item && sk.item.script) || sk.audio || []).length : 0;
     return [0, 1].map(function (i) {
       var S = function (k) { return SECONDS[k][i]; };
@@ -1621,16 +1623,21 @@
       t += list.length * (S('word') + S('recall'));
       t += PASSES * (letters * S('key') + (w.spell || []).length * S('pass'));
       if (w.check) t += S('check');
-      /* the reading (a careful reader takes the seconds the page suggests) or the listening (its clip, heard twice) */
+      /* the reading (a careful reader takes the seconds the page suggests) or the listening (its lines, heard twice) */
       if (sk.kind === 'reading') t += i === 1 && +sk.seconds > 0 ? +sk.seconds : (wordsIn(sk.passage || '') * 1.5 + wordsIn(sk.item || {}) * 0.5) / S('read') + S('answer');
-      else if (sk.kind === 'listening') t += HEARD * (clip > 0 ? clip : lines * S('line')) + (wordsIn(sk.item || {}) * 0.5) / S('read') + S('answer');
+      else if (sk.kind === 'listening') t += HEARD * lines * S('line') + (wordsIn(sk.item || {}) * 0.5) / S('read') + S('answer');
       return t;
     });
   }
-  /* about how many minutes a day's three lessons take: a multiple of 5, or 0 for a day that is not written (and for
-     a week test, which says its own 20 minutes) */
+  /* the seconds a written day's three lessons take, [brisk, careful], or null for a day that is not written (and
+     for a week test, which says its own 20 minutes): what dayMinutes rounds. No screen says them; the checks reckon
+     them again from the day's content and compare, so that a figure changed in the table shows */
+  C.daySeconds = function (id) {
+    return id ? C.withLevel(C.levelOf(id), function () { var x = C.session(id); return x && x.ready && x.kind !== 'test' ? daySeconds(id) : null; }) : null;
+  };
+  /* about how many minutes they take: a multiple of 5, or 0 where there are no seconds to reckon */
   C.dayMinutes = function (id) {
-    var s = id ? C.withLevel(C.levelOf(id), function () { var x = C.session(id); return x && x.ready && x.kind !== 'test' ? daySeconds(id) : null; }) : null;
+    var s = C.daySeconds(id);
     return s ? Math.max(5, Math.round((s[0] + s[1]) / 2 / 60 / 5) * 5) : 0;
   };
   /* what a day of a level asks, lessons only: the median of its written days' minutes (0 with none written) */

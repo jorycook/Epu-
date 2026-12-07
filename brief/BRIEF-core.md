@@ -228,13 +228,16 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
 - How long a day takes: `C.dayMinutes(id)` → about how many minutes the day's three lessons take, a multiple of 5,
   or 0 for a day that is not written and for a week test. It is reckoned from the day's own content: the words of
   the explanations, the comparison and the sound note, the examples, the questions of each kind, the phrases to say,
-  the words of the scene and their round, the words to write, and the listening's clip heard twice (its length from
-  `gnSound.ms` when the unit's sound is in, else 2.5 s for each line of its script) or the reading (a careful reader
-  takes the seconds the page suggests). The seconds for each kind are ONE commented table in the engine
-  (`SECONDS`: a brisk learner and a careful one), assumed and not timed with learners; the estimate is the middle of
-  the two, rounded to the nearest 5. `C.levelMinutes(lv)` is the median over the level's written days (0 with none).
-  Today's kicker reads the first. The goal screen's «Minutos por día · lecciones y repaso» reads the second: each of its
-  three chips says the lessons of a day and the review of that size, `C.levelMinutes(lv) +
+  the words of the scene and their round, the words to write, and the listening heard twice (2.5 s for each line of
+  its script, never the length of its clip: the sound comes in after the page, and the figure must be the same
+  before and after) or the reading (a careful reader takes the seconds the page suggests). The seconds for each
+  kind are ONE commented table in the engine (`SECONDS`: a brisk learner and a careful one), assumed and not timed
+  with learners; the estimate is the middle of the two, rounded to the nearest 5. `C.daySeconds(id)` gives the two
+  figures themselves, `[brisk, careful]` (null where there is no estimate): no screen says them, and
+  check/flows-test.js reckons them again from the content with its own copy of the table, so the table and the
+  check are changed together. `C.levelMinutes(lv)` is the median over the level's written days (0 with none).
+  Today's kicker reads `C.dayMinutes`. The goal screen's «Minutos por día · lecciones y repaso» reads
+  `C.levelMinutes`: each of its three chips says the lessons of a day and the review of that size, `C.levelMinutes(lv) +
   C.reviewMinutes(C.sittingSize({ minutes }))`, while `plan.minutes` stays 15, 30 or 45, the name of the size.
 - Days with study: `seen` in the state is the list of days ('YYYY-MM-DD', oldest first) on which the learner did something
   the app records, or opened Leer, Escribir or Hablar (`handlers` add today through `C.sawDay(seen, now)`; opening the app
