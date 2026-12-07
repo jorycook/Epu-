@@ -353,7 +353,9 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   one, and for the same session keeps it (a door that picks a session sends no `tp`). During a look `save({ tp })`
   goes to `ptp`, the host's, which starts at 0 with the look and is never saved. `save({ tp })` past the first page
   while the session in use is not the session picked (the plan's next day, with `cur` null) makes it the session
-  picked. `app.tp` is `ptp` during a look, `tp` while the session in use is the session picked, and 0 otherwise: a
+  picked. A `tp` that comes with a `set` and no `cur` is no rule's page and is not saved: the Examen tab opens a
+  mini exam with `save({ set, tp: 0 })`, and the rule left part way on the day picked is still there after it.
+  `app.tp` is `ptp` during a look, `tp` while the session in use is the session picked, and 0 otherwise: a
   save that holds a page with no session picked, as older builds left them, offers no rule part way.
 - `C.view(state)` → `{ status, plan, plans, sid, session, unit, day, prog, done, tests, exams, exam, tp, set, opener, look, wk, mistakes, review, seen, days, typed, voice, placement, profile, exposure, used, sealed, level, meta, levels, progress }` (`plans`: the other levels' plans; `profile`: the goal's answers; `exposure`: the week's «lo usé» chips of a save from before the log, which no screen reads now; `used`: `C.usage` of the log; `sealed`: the day sealed last and its date, or null; `voice`: the synthetic voice is on;
   `review`: `{ n, due, size, done, minutes }` of today's sitting for this level; `days`: `C.days(seen)` and `since`;

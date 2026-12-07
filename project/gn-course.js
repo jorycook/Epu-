@@ -1486,13 +1486,18 @@
                state (`ptp`): its pages are not the picked session's, and nothing of them is saved.
              - A page turned while no session is picked (the plan's next day, reached through a door that picks
                nothing: Progreso's «Practicar» and a lesson's cross) is the page of the session in use, which
-               becomes the session picked with it. */
+               becomes the session picked with it.
+             - A page that comes with a set of questions and no session picked is no rule's page, and is not
+               saved: the Examen tab opens a mini exam with `{ set, tp: 0 }`, and the rule left part way on the
+               day picked is still there after it. */
           if ('peek' in patch) {
             out.ptp = 0;
             delete out.tp;
           } else if ('cur' in patch) {
             if (st.peek) out.ptp = 0;
             if (!('tp' in patch) && (patch.cur || null) !== (st.cur || null)) out.tp = 0;
+          } else if ('tp' in patch && 'set' in patch) {
+            delete out.tp;
           } else if ('tp' in patch) {
             var using = C.current(st, C.status(st, C.now()));
             if (st.peek && using === st.peek) { out.ptp = patch.tp; delete out.tp; }

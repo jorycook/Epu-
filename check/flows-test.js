@@ -139,15 +139,15 @@
 //      page; the card's head opens the first form; a sealed day opened again starts at its first form whatever page
 //      it was left on. The page is the picked day's own: a look at a sealed day saves no page and leaves the day's
 //      page where it was; the page holds through the week path, a reload and Progreso's next step while the same day
-//      is picked, and goes back to 0 when the next day is picked. And the day's page reached through a door that
-//      picks nothing (Progreso's «Practicar» for an area under the line, then the practice's cross): after a sealed
-//      day's rule was turned, with no session picked and with the day picked; after the plan was saved again; and on
-//      a save of an earlier build that holds a page and no session picked: each time «Empezar con la regla» and the
-//      first form, and a page turned there is saved with that day. The writing counter counts the whole list: one
-//      word written and the lesson closed and opened, «2 / N» on a study day and on the review day; after a reload a
-//      word later; with a word of the list typed elsewhere before; «1 / N» with a saved count that runs ahead of the
-//      list; and what is saved (kn, typed) as it was. (Parts F and W read the same counter after two words and a
-//      reload: «3 / N».)
+//      is picked (a mini exam started from the Examen tab in between picks none, and leaves it), and goes back to 0
+//      when the next day is picked. And the day's page reached through a door that picks nothing (Progreso's
+//      «Practicar» for an area under the line, then the practice's cross): after a sealed day's rule was turned, with
+//      no session picked and with the day picked; after the plan was saved again; and on a save of an earlier build
+//      that holds a page and no session picked: each time «Empezar con la regla» and the first form, and a page
+//      turned there is saved with that day. The writing counter counts the whole list: one word written and the
+//      lesson closed and opened, «2 / N» on a study day and on the review day; after a reload a word later; with a
+//      word of the list typed elsewhere before; «1 / N» with a saved count that runs ahead of the list; and what is
+//      saved (kn, typed) as it was. (Parts F and W read the same counter after two words and a reload: «3 / N».)
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -6769,6 +6769,34 @@ async function partN(browser) {
         check(turned9.form === T2.forms[1] && turned9.page === `Página 2 de ${T2.forms.length + 1}` && turned9.cur === T2.id && turned9.tp === 1 && !!b9 && b9.says === ON, 'and «Siguiente» there turns to the second form of that day\'s rule: the page is saved with the day, which is the day picked from then on, and its button reads «Seguir con la regla»', { turned9, b9 });
       }
       await ctx9.close();
+    }
+    /* A mini exam opened from the Examen tab picks no session, and its door sends a page with its set of questions
+       (`tp: 0`, as it always did). That is no rule's page: the rule left on its second form on the day picked is
+       still there when the learner comes back to the day. The day: the first one after a written mini exam's
+       weeks whose rule has two forms, with everything before it done, so that the mini exam is open. */
+    const minis = await page.evaluate(() => { const C = window.gnCourse; C.setLevel('A1'); return C.minis('A1').filter((m) => m.ready && m.items.length > 0).map((m) => ({ n: m.n, after: m.after })); });
+    const dM = minis.length ? two.filter((d) => d.unit > minis[0].after)[0] : null;
+    if (!dM) pass('no mini exam is written with a day after its weeks whose rule has two pages: no rule to leave part way with a mini exam open');
+    else {
+      const { c: ctxM, p: pM } = await seeded('places: the rule, a mini exam', Object.assign({ plan: planOf(K, -at(dM.id), null), cur: dM.id }, upTo(K, at(dM.id))));
+      await tap(pM, CALLOUT, 600);
+      await tap(pM, 'Empezar con la regla', 700);
+      await tap(pM, 'Siguiente:', 600);
+      await tap(pM, { aria: 'Cerrar la lección' }, 600);
+      const leftM = { tp: (await saved(pM)).tp || 0, b: await ruleButton(pM) };
+      await tap(pM, { aria: 'Volver al camino de la semana' }, 600);
+      await tap(pM, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
+      await tap(pM, { aria: 'Empezar el mini examen ' + minis[0].n }, 800);
+      const sM = await saved(pM);
+      const inM = { on: await screenOf(pM), set: sM.set, cur: sM.cur, tp: sM.tp || 0 };
+      /* back to the day by the app opened again (a mini exam under way is left through a sheet of its own) */
+      await reload(pM);
+      await tap(pM, CALLOUT, 600);
+      const bM = await ruleButton(pM);
+      await tap(pM, 'con la regla', 700);
+      const pgM = await rulePage(pM);
+      check(leftM.tp === 1 && !!leftM.b && leftM.b.says === ON && inM.on === 'Exam' && inM.set === 'mini' + minis[0].n && inM.cur === dM.id && inM.tp === 1 && !!bM && bM.says === ON && pgM.form === dM.forms[1] && /^Página 2 de /.test(pgM.page), `the rule of Semana ${dM.unit} · Día ${dM.day} left on its second form, then mini exam ${minis[0].n} started from the Examen tab, which picks no session: the page saved is still the day's (1), and back on the day the button reads «Seguir con la regla» and opens the second form`, { leftM, inM, bM, pgM });
+      await ctxM.close();
     }
   }
 

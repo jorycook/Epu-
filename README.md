@@ -243,14 +243,14 @@ from zooming.
   saved, so after a reload the questions start at the first again. A rule left on its second page is offered from
   there too: while the rule is not finished, the day's button reads «Seguir con la regla» and opens the page that
   was left, and the card's head still opens the rule from its first form. The page of the rule is saved with the day
-  that was picked and belongs to that day alone: it holds through the week path, Progreso and a return to the app for
-  as long as the same day is picked, and goes back to the first form when another day is picked or the plan is saved
-  again. A sealed day read again starts its rule at the first form and saves no page, and a day that is next by the
-  plan without having been picked starts at the first form too, so the page of one rule is never offered for another.
-  The day's page says about how long its three lessons take while the day is still to do or under way («HOY · TRES
-  LECCIONES · UNOS 15 MIN»): the estimate is reckoned from the day's own content (the words of its explanations, its
-  questions of each kind, the lines of its dialogue or its text) with assumed seconds for each kind of step, the middle
-  of a brisk learner and a careful one rounded to five minutes, and it has not been timed with learners
+  that was picked and belongs to that day alone: it holds through the week path, Progreso, a mini exam and a return to
+  the app for as long as the same day is picked, and goes back to the first form when another day is picked or the plan
+  is saved again. A sealed day read again starts its rule at the first form and saves no page, and a day that is next
+  by the plan without having been picked starts at the first form too, so the page of one rule is never offered for
+  another. The day's page says about how long its three lessons take while the day is still to do or under way («HOY ·
+  TRES LECCIONES · UNOS 15 MIN»): the estimate is reckoned from the day's own content (the words of its explanations,
+  its questions of each kind, the lines of its dialogue or its text) with assumed seconds for each kind of step, the
+  middle of a brisk learner and a careful one rounded to five minutes, and it has not been timed with learners
   (`gnCourse.dayMinutes`; the one table of seconds is in `project/gn-course.js`). A mistake comes back
   after 1, 3 and 7 days; three right answers in a row clear it. The week path shows one week: the week of the session in
   use, else of the next one due, and once every written week is whole, the last of them; two arrows at its top show
