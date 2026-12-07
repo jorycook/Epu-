@@ -112,8 +112,14 @@
 //      the course that have nothing written say the same. The minutes of a day: the engine's estimate for every
 //      written day (between 10 and 25, a multiple of 5) and none for a day that is not written or a week test,
 //      the day page's kicker carrying it on one line while the day is untouched or under way («HOY» and
-//      «SIGUIENTE»), and no minutes on a sealed day nor on the week path's callout. (Part R measures the day's
-//      page with that kicker on every written day.)
+//      «SIGUIENTE»), and no minutes on a sealed day, on the week test's day, on a day in preparation nor on the
+//      week path's callout. (Part R measures the day's page with that kicker on every written day.) «Minutos por
+//      día»: the goal screen's three chips against the engine's reckoning (the lessons of a day and the review of
+//      each size) on the course as it is, on a level written in part and on one with nothing written, then each
+//      chip picked and saved in the app as a learner has it: the saved minutes (15, 30, 45) and the week path's
+//      review row. Progreso's next step for an area under the line: the area's right answers and what was asked,
+//      no count of answers promised, the line under it with a week test still ahead and with none, and a title
+//      of two lines on the fullest page (the count unbroken, the page on its floor).
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -6073,6 +6079,74 @@ async function partN(browser) {
     check(on && label === (sized.lessons + z.review) + ' min ' + SMALL[i] && (await screenOf(p4)) === 'Main' && sv && sv.plan && sv.plan.minutes === z.m && r4.ok, `«${label}» picked and the plan saved: the saved minutes are ${z.m}, as before, and the week path's review row is the one that size gave (${r4.n} para repasar, «${dueHead(Math.round(r4.n * 0.6))}»)`, { on, label, saved: sv && sv.plan, row: r4.t });
   }
   await ctx4.close();
+
+  /* ----- 5 · Progreso's next step promises only what can happen ----- */
+  part = 'N5 the next step for a weak area';
+  /* The bars come from the week tests, and a week test is not taken again: the step says where the area stands (its
+     right answers and what was asked, summed over the tests) and what will measure it again, and promises no count
+     of answers. The level is the one written in part made above, so a week test stays ahead while units are written */
+  K = await serveAs(PART);
+  c = count(K);
+  const names = await page.evaluate(() => { const C = window.gnCourse; const o = {}; ['vocab', 'grammar', 'reading', 'listening', 'sound'].forEach((k) => { o[k] = C.area(k).es; }); return o; });
+  /* a learner with the first k weeks done, each week test with the areas given */
+  const weeks = (k, areas) => { const st = upTo(K, k * K.PER); Object.keys(st.tests).forEach((id) => { st.tests[id] = Object.assign(result(id), { areas, score: Object.keys(areas).reduce((n, a) => n + areas[a].right, 0), of: Object.keys(areas).reduce((n, a) => n + areas[a].of, 0) }); }); return st; };
+  /* the card «PRÓXIMO PASO»: its title and the line under it with the lines each takes, its button, and whether
+     anything of the page runs past its box */
+  const stepOf = (count) => page.evaluate((count) => {
+    const k = [...document.querySelectorAll('#gn-stage div')].filter((d) => !d.querySelector('div') && d.textContent.trim() === 'PRÓXIMO PASO')[0];
+    if (!k) return null;
+    const col = k.parentElement;
+    const card = col.parentElement;
+    const tops = (r) => new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size;
+    const lines = (el) => { if (!el) return 0; const r = document.createRange(); r.selectNodeContents(el); return tops(r); };
+    const said = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+    /* the lines the count («12 de 24») takes in the title: one, wherever the title breaks */
+    const countLines = () => {
+      const nodes = [];
+      const w = document.createTreeWalker(col.children[1], NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) nodes.push(w.currentNode);
+      const all = nodes.map((n) => n.data).join('').replace(/\s/g, ' ');
+      const at = all.indexOf(count);
+      if (at < 0) return 0;
+      const place = (k) => { let n = 0; for (const x of nodes) { if (k <= n + x.data.length) return [x, k - n]; n += x.data.length; } return [nodes[nodes.length - 1], nodes[nodes.length - 1].data.length]; };
+      const r = document.createRange();
+      r.setStart(...place(at));
+      r.setEnd(...place(at + count.length));
+      return tops(r);
+    };
+    const a = card.querySelector('a');
+    const box = card.getBoundingClientRect();
+    return { title: said(col.children[1]), titleLines: lines(col.children[1]), countLines: count && col.children[1] ? countLines() : null, sub: said(col.children[2]), subLines: lines(col.children[2]), cta: said(a), ctaH: a ? Math.round(a.getBoundingClientRect().height) : 0, left: Math.round(box.left), right: Math.round(box.right), past: [...document.querySelectorAll('#gn-stage *')].filter((e) => e.scrollHeight > e.clientHeight + 1 && getComputedStyle(e).overflowY !== 'visible').map((e) => e.scrollHeight - e.clientHeight) };
+  }, count || '');
+  const AHEAD = 'La próxima prueba de la semana la vuelve a medir. Mientras, practicá.';
+  const NO_TEST = 'Practicá con las lecciones de esta área.';
+  const lowEar = { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 1, of: 3 } };
+  await go(page, hook('Progress', weeks(1, lowEar), planOf(K, -K.PER, null)));
+  h = await look(page, 'Progreso, an area under the line', { expect: 'Progress', how: 'hook' });
+  let s5 = await stepOf();
+  let t5 = await text(page);
+  check(s5 && s5.title === `${names.listening}: 1 de 3, bajo la línea` && !/respuestas? más/.test(t5) && !/pasás la línea/.test(t5), `one week test taken, 1 of 3 in listening: the step says where the area stands, «${names.listening}: 1 de 3, bajo la línea», and promises no count of answers`, s5 || t5.slice(0, 300));
+  check(s5 && s5.sub === AHEAD && s5.cta === 'Practicar' && s5.ctaH >= 44 && !s5.past.length, `with a week test still ahead in what is written, the line under it says what will measure it again: «${AHEAD}»; the button stays`, s5);
+  await shot(page, 'N07-progreso-area-under-the-line');
+  await go(page, hook('Progress', weeks(c.W, lowEar), planOf(K, -c.w, null)));
+  s5 = await stepOf();
+  check(s5 && s5.title === `${names.listening}: ${c.W} de ${3 * c.W}, bajo la línea` && s5.sub === NO_TEST && s5.cta === 'Practicar' && !s5.past.length, `every written week test taken (${c.W}): «${names.listening}: ${c.W} de ${3 * c.W}, bajo la línea», and with no week test ahead the line says «${NO_TEST}»`, s5);
+  /* A title of two lines, on the fullest page a learner can meet: the course as it is, three week tests taken with
+     the areas they hold (counted from the course) and half of the grammar right in each, the plan behind, «Rearmar
+     mi plan» offered and the days with study told. The title breaks after its comma and the page ends on its floor.
+     (No written week test holds a question of «Sonido y letra»: a fifth bar is not a state of today's course) */
+  K = await serveAs(null);
+  if (W0 >= 4) {
+    const held = await page.evaluate((ns) => { const C = window.gnCourse; C.setLevel('A1'); return ns.map((n) => { const o = {}; (C.unit(n).test || []).forEach((x) => { const it = typeof x === 'string' ? C.item(x) : x; if (it && it.area) o[it.area] = (o[it.area] || 0) + 1; }); return o; }); }, K.whole.slice(0, 3));
+    const st5 = upTo(K, 3 * K.PER);
+    Object.keys(st5.tests).forEach((id, i) => { const areas = {}; Object.keys(held[i]).forEach((a) => { areas[a] = { right: a === 'grammar' ? Math.floor(held[i][a] / 2) : held[i][a], of: held[i][a] }; }); st5.tests[id] = Object.assign(result(id), { areas }); });
+    const gr = { right: held.reduce((n, o) => n + Math.floor((o.grammar || 0) / 2), 0), of: held.reduce((n, o) => n + (o.grammar || 0), 0) };
+    await go(page, hook('Progress', st5, planOf(K, -40, 3), '&seen=' + enc([isoAt(K, -3), isoAt(K, -2), isoAt(K, -1)])));
+    s5 = await stepOf(`${gr.right} de ${gr.of}`);
+    t5 = await text(page);
+    check(t5.includes('Rearmar mi plan') && /con estudio/.test(t5) && s5 && s5.title === `${names.grammar}: ${gr.right} de ${gr.of}, bajo la línea` && s5.sub === AHEAD && s5.titleLines === 2 && s5.countLines === 1 && s5.subLines <= 2 && !s5.past.length && s5.left >= 0 && s5.right <= 390, `a title of two lines, «${names.grammar}: ${gr.right} de ${gr.of}, bajo la línea», on the fullest page (the plan behind, «Rearmar mi plan» offered, the days with study told): the count stays on one line and the page still ends on its floor`, s5 || t5.slice(0, 300));
+    await shot(page, 'N08-progreso-longest-step');
+  } else pass('fewer than four weeks are written: no learner can be behind the plan with three week tests taken, and the fullest page is not a state of the course');
   made = null;
   await ctx.close();
 }

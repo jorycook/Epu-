@@ -338,7 +338,9 @@ termina con un examen de cinco partes. El resultado es una constancia de la app,
 A1 current (3 days stamped), A2 to C2 en preparación except the syllabus counts.
 
 **Progress** ("¿Cómo voy?", replaces Readiness, computed, never hard-coded): header "¿Cómo voy?" with "Progreso · A1"
-beside it; hero card: the level's rosette 96 px with its rings (88 px while the row "Rearmar mi plan" shows, below),
+beside it. The page's cards stand 6 px apart (8 px over the row "Acerca de"), and those gaps give way where the page is
+full, down to 3 px (4 under the hero card, whose shadow is 4 px): behind the plan with a weak area whose step takes four
+lines, the page still ends on its floor. Hero card: the level's rosette 96 px with its rings (88 px while the row "Rearmar mi plan" shows, below),
 the kicker "Ñandutí del nivel A1", "Unidad 1 de 8" (the unit that holds the session that is next: where the learner
 stands in the plan, not the unit of the session opened last) over "3 de 56 sesiones", a pace line (with a target: "Vas al día" /
 "2 días atrás"; without: "A tu ritmo"; beside it "faltan 40 días", "falta 1 día", "hoy es la fecha" or "fecha
@@ -363,7 +365,11 @@ says since when such a count runs, the month as a word and the year once it has 
 16 de noviembre. Volviste una vez.", `gnCourse.dayEs`), and carries the returns whenever there are any. "Por área" card: bars for Palabras, Gramática, Lectura, Escucha (right/of summed from
 the week tests' `tests[*].areas`; a mini exam asks their questions again and is left out), a 60 % target tick on each, an area under the line in red with a chip; empty state
 before the first week test ("Después de tu primera prueba de la semana vas a ver acá cómo te va en cada área."); "Próximo
-paso" card linking to the weakest area (red CTA "Practicar"), else to the next session, else, with no day left to do,
+paso" card linking to the weakest area (red CTA "Practicar"; its title says where the area stands, "Escucha: 1 de 3, bajo la
+línea", and the line under it what will move it: "La próxima prueba de la semana la vuelve a medir. Mientras, practicá." while
+a week test is still ahead in what is written, "Practicá con las lecciones de esta área." when none is. It promises no count
+of answers: the bars come from the week tests, and a week test is not taken again. A title that does not fit on one line
+breaks after its comma, "Gramática: 12 de 24," and "bajo la línea", and never inside the count), else to the next session, else, with no day left to do,
 to a mini exam that is open and not taken yet ("Sigue: Mini examen 1 · 20 preguntas, 20 min", "Abrir" → the Examen
 tab); the «lo usé» log (G6 §6, G3 "Lo usé"): "Hoy usé el guaraní", toggle chips for today (familia · trabajo ·
 calle · WhatsApp), self-reported, never checked, with the count at the right of the heading (below); footnote "Es una

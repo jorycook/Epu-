@@ -2253,7 +2253,7 @@ async function fontsUsed(page, cdp, facts) {
         const drills = [];
         ready.filter((s) => s.unit === 1 && s.kind !== 'test').forEach((s) => (C.day(s.id).grammar.drill || []).forEach((x) => { const it = typeof x === 'string' ? C.item(x) : x; if (it && it.kind === 'choice' && drills.length < 12) drills.push({ src: it.id, wrong: C.plain(it.options[it.answer % it.options.length]) }); }));
         const reviews = ready.filter((s) => s.kind === 'review');
-        return { drills, week1: ready.filter((s) => s.unit === 1 && s.kind !== 'test').map((s) => s.id), all: ready.filter((s) => s.kind !== 'test').map((s) => s.id), tests: ready.filter((s) => s.kind === 'test').map((s) => s.id), last: ready.reduce((m, s) => Math.max(m, s.unit), 0), lastReview: reviews.length ? reviews[reviews.length - 1].id : '', mini: (C.minis('A1')[0] || {}).ready === true };
+        return { grammar: C.area('grammar').es, three: C.units().slice(0, 3).map((u) => ({ days: ready.filter((s) => s.unit === u.n && s.kind !== 'test').map((s) => s.id), test: (ready.filter((s) => s.unit === u.n && s.kind === 'test')[0] || {}).id, grammar: (u.test || []).filter((x) => ((typeof x === 'string' ? C.item(x) : x) || {}).area === 'grammar').length })), drills, week1: ready.filter((s) => s.unit === 1 && s.kind !== 'test').map((s) => s.id), all: ready.filter((s) => s.kind !== 'test').map((s) => s.id), tests: ready.filter((s) => s.kind === 'test').map((s) => s.id), last: ready.reduce((m, s) => Math.max(m, s.unit), 0), lastReview: reviews.length ? reviews[reviews.length - 1].id : '', mini: (C.minis('A1')[0] || {}).ready === true };
       });
       const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - 864e5 });
       const fill = (ids) => { const d = {}; ids.forEach((id) => { d[id] = FULL; }); return d; };
@@ -2287,14 +2287,20 @@ async function fontsUsed(page, cdp, facts) {
       };
       const WEAK = Object.assign({}, BACK, { tests: { a1u01t: Object.assign(result('a1u01t'), { score: 14, areas: { vocab: { right: 3, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 1, of: 3 } } }) } });
       const LATE = Object.assign({}, WEAK, { plan: { start: day(-80), target: day(-3), pace: 'fit', minutes: 15 } });
+      /* the weak area's step at its longest: three week tests taken with half of the grammar right in each, so its
+         title takes two lines («Gramática: 12 de 24,» and «bajo la línea») and the line under it two more, behind the
+         plan (a state only while a fourth week is written: else the learner is up to date with what is written) */
+      const half = { right: more.three.reduce((n, u) => n + Math.floor(u.grammar / 2), 0), of: more.three.reduce((n, u) => n + u.grammar, 0) };
+      const GRAM = more.last > 3 && more.three.every((u) => u.test && u.grammar > 0) ? Object.assign({}, BACK, { plan: { start: day(-40), target: day(3), pace: 'fit', minutes: 15 }, done: fill(more.three.reduce((a, u) => a.concat(u.days), [])), tests: Object.fromEntries(more.three.map((u) => [u.test, Object.assign(result(u.test), { score: 15, areas: { vocab: { right: 5, of: 6 }, grammar: { right: Math.floor(u.grammar / 2), of: u.grammar }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } } })])) }) : null;
       const LONG = Object.assign({}, END, { m: more.drills.map((x, k) => ({ src: x.src, wrong: x.wrong, at: Date.now() - (20 + k) * 864e5, step: 0, due: day(-14) })), seen: [day(-16), day(-15)] });
       const cases = [
         ['Main', 'back after days', BACK, '¡Volviste!'],
         ['Notebook', 'back after days', BACK, 'Hay 12 esperando'],
         ['Review', 'back after days', BACK, '1 / 8'],
         ['Progress', 'back after days', BACK, 'Rearmar mi plan', listFits],
-        ['Progress', 'behind the plan, a weak area', WEAK, 'más pasás la línea', listFits],
+        ['Progress', 'behind the plan, a weak area', WEAK, ', bajo la línea', listFits],
         ['Progress', 'past the date, a weak area', LATE, 'fecha pasada', listFits],
+        ...(GRAM ? [['Progress', 'behind the plan, a weak area whose step takes four lines', GRAM, more.grammar + ': ' + half.right + ' de ' + half.of + ', bajo la línea', listFits]] : []),
         ['Goal', 'a plan that exists', BACK, 'Guardar el plan'],
         ['Main', 'the end of the written path', END, 'MIENTRAS TANTO'],
         ['Main', 'the end of the written path, a review of two figures', LONG, more.drills.length + ' hoy', tileFits],
