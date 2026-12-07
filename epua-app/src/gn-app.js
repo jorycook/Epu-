@@ -491,6 +491,46 @@
     for (var i = 0; i < FIELDS.length; i++) if (a[FIELDS[i]] !== b[FIELDS[i]]) return false;
     return true;
   }
+  /* Two tabs and the level exam. A tab left inside a part keeps that part as it stands whenever it is hidden
+     (LevelExam's draft), with the sitting as that tab last knew it; a tab left on the briefing starts a sitting of its
+     own; a tab that gives its sitting up puts the last finished result back. None of these may take back what the
+     other tab did meanwhile. examAhead(theirs, mine, old) says that what the other tab saved of a level's exam (theirs)
+     stays, and what this tab now saves of it (mine) does not replace it:
+     - never when the other tab has not touched that exam since this tab last looked (`old`, what this tab held
+       before its change: every save of an exam carries its time, `at`): then this tab's change is the only one;
+     - an exam passed stays beside anything that is not one (the engine's own rule for a save);
+     - beside a sitting under way that this tab saves: a finished result stays, and a sitting that is further on
+       (more parts handed in, or the same parts and the message of part 4 handed in). The one finished result that
+       does not stay is the one this tab's sitting began from (its `prev`, by its time): the other tab gave the
+       attempt up, which put that result back, and this tab's sitting goes on. A sitting that has run out of its
+       days counts for nothing beside one that has not: this tab's stale one never replaces the other tab's new
+       one, and the other tab's stale one never stays in the way of this tab's new one;
+     - beside a finished result that this tab saves: one that came later, or a sitting with a part handed in that
+       began after it (the result is then the earlier one, which a tab goes back to when it gives its own sitting
+       up before any part is handed in).
+     With equal standing this tab's save replaces the other's, as everywhere else: the last one to save. */
+  function examAhead(theirs, mine, old) {
+    theirs = obj(theirs); mine = obj(mine); old = obj(old);
+    if (!theirs || !mine || (old && theirs.at === old.at)) return false;
+    /* a finished result; how far an exam has come (a result: past every part); a sitting whose days have run out */
+    var ended = function (e) { return e.partial !== true; };
+    var reach = function (e) { return ended(e) ? PARTS.length + 1 : (Array.isArray(e.done) ? e.done.length : 0) + (e.p4In === true ? 0.5 : 0); };
+    var over = function (e) { return !ended(e) && dateOk(e.until) && C.today(C.now()) > e.until; };
+    if (ended(theirs) && theirs.apto === true && !(ended(mine) && mine.apto === true)) return true;
+    if (ended(mine)) return (theirs.at || 0) > (mine.at || 0) && reach(theirs) >= 1;
+    if (over(theirs) !== over(mine)) return over(mine);
+    if (ended(theirs)) return !(obj(mine.prev) && mine.prev.at === theirs.at);
+    return reach(theirs) > reach(mine);
+  }
+  /* The same for a week test or a mini exam left under way: a tab that is behind (it was left in the runner and is
+     hidden again, or it rested on the test's first page and began the test anew) takes no answers back. The other
+     tab's run of the same questions stays when it has reached a later question than the run this tab saves, or, when
+     this tab takes its run away, than that run had reached. */
+  function runAhead(theirs, mine, old) {
+    theirs = obj(theirs); mine = obj(mine); old = obj(old);
+    if (!theirs || !mine || (old && theirs.at === old.at)) return false;
+    return Array.isArray(theirs.ids) && Array.isArray(mine.ids) && theirs.ids.join() === mine.ids.join() && whole(theirs.i, 0, 1e4) != null && whole(mine.i, 0, 1e4) != null && theirs.i > mine.i;
+  }
   /* what s changed since the last call, applied to base (another tab's save) */
   function replay(base, s, now, was) {
     var out = {};
@@ -505,6 +545,8 @@
         var merged = Object.assign({}, obj(base[k]) || {});
         Object.keys(obj(mine) || {}).forEach(function (id) {
           if (!changed(mine[id], (obj(old) || {})[id])) return;
+          /* the level exam: what the other tab saved meanwhile stays when it is further on */
+          if (k === 'exams' && examAhead(merged[id], mine[id], (obj(old) || {})[id])) return;
           if (k === 'done' && obj(merged[id]) && obj(mine[id])) {
             var both = Object.assign({}, merged[id]);
             Object.keys(mine[id]).forEach(function (p) { both[p] = Math.max(both[p] || 0, mine[id][p] || 0); });
@@ -543,10 +585,11 @@
         out.used = usedOk({ log: theirs.concat(obj(mine) && Array.isArray(mine.log) ? mine.log : []), more: Math.max((obj(base.used) && base.used.more) || 0, (obj(mine) && mine.more) || 0) });
       } else if (k === 'runs') {
         /* the tests left under way: a run this tab changed replaces that run only, and one it took away (the test
-           ended here, or was given up) is taken away; the other tab's other runs stay */
+           ended here, or was given up) is taken away; the other tab's other runs stay. And a run of the other tab
+           that is further on than this tab's stays, whether this tab saves its own or takes it away (runAhead) */
         var runs = Object.assign({}, obj(base.runs) || {});
-        Object.keys(obj(mine) || {}).forEach(function (id) { if (changed(mine[id], (obj(old) || {})[id])) runs[id] = mine[id]; });
-        Object.keys(obj(old) || {}).forEach(function (id) { if (!(id in (obj(mine) || {}))) delete runs[id]; });
+        Object.keys(obj(mine) || {}).forEach(function (id) { if (changed(mine[id], (obj(old) || {})[id]) && !runAhead(runs[id], mine[id], (obj(old) || {})[id])) runs[id] = mine[id]; });
+        Object.keys(obj(old) || {}).forEach(function (id) { if (!(id in (obj(mine) || {})) && !runAhead(runs[id], old[id], old[id])) delete runs[id]; });
         out.runs = runs;
       } else out[k] = mine;
     });

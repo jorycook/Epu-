@@ -125,15 +125,19 @@
 //      the part, as that sheet says, and «Salir del examen» on the pause sheet, which says that the part goes on
 //      from where it was, keeps it (the message and its time, the tab's offer, the part opened again as it stood);
 //      a sitting saved by the build published before (docs/ of commit f9d98cc, read from the repository's history
-//      and served in this build's place) opens as before; a sitting given up in one tab while another tab saves. A
-//      week test or a mini exam left under way is kept too (the saved field `runs`): five
+//      and served in this build's place) opens as before; a sitting given up in one tab while another tab saves;
+//      what one tab hands in (part 1, the message of part 4, the whole exam passed) staying when another tab, left
+//      inside that part, is put aside again, marks an answer or gives its part up. A week test or a mini exam left
+//      under way is kept too (the saved field `runs`): five
 //      questions answered and the page dropped, the test's first page offers to go on with one line reckoned from
 //      the run, the runner opens on the sixth question with the five answers kept and its clock no higher than it
 //      was, and says so once; «Terminar» saves the result once and takes the run away; «Salir sin guardar» leaves
 //      no run, and with nothing answered the cross leaves at once and nothing is kept; a day's three questions are
 //      never kept; what does not fit in `runs` (a name that is no test, wrong types, an answer that is no option,
 //      too many seconds, a test that has its result) is dropped alone and the rest of the save kept; two tabs, each
-//      with a test under way; a save that went through each of the two builds published before (docs/ of commits
+//      with a test under way; two tabs with the same test (the tab that is behind takes no answers back: hidden
+//      again, beginning anew from the test's first page, or giving the test up); a save that went through each of
+//      the two builds published before (docs/ of commits
 //      f9d98cc and 872e705) comes back whole, and a run left stale that way is dropped; a mini exam's run beside a
 //      week test's, and a mini exam taken again.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
@@ -6727,6 +6731,197 @@ async function partK(browser) {
       s = await saved(two);
       check(!/EN CURSO/.test(t3) && !(s.exams || {}).A1 && s.used.log.length === 1, 'and the second tab, used again, shows the exam as new: it does not bring the sitting back', { tab2: t3.slice(0, 200), exams: s.exams });
     });
+
+    /* Two tabs, the other way round: what one tab hands in must stay when the other tab, left inside that part, is
+       put aside again. A tab that is hidden keeps its part as it stands, from its own old picture of the sitting;
+       what the other tab saved meanwhile is further on, and nothing of it may be taken back. (The stale tab's save
+       replaced the whole sitting once: the part handed in was no longer handed in.) */
+    await step('K5 what one tab hands in stays when another tab is put aside', async () => {
+      const held = (x) => JSON.stringify(x && [x.partial, x.done, x.parts, x.a, x.at]);
+      ({ ctx, page } = await learner('the level exam, two tabs: the tab left in part 1', atExam(0)));
+      await toExam(page, 1);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const left = await examOf(page);
+      /* the exam is taken up in a second tab, and part 1 is handed in there */
+      const two = await newPage(ctx, 'the level exam, two tabs: the tab that hands part 1 in');
+      await fromHome(two, null);
+      await go(two, '');
+      const card = await tabOf(two);
+      await fromTab(two, 1);
+      const marked = await pressed(two, option(E.P1[0], E.P1[0].answer));
+      for (let i = 1; i < E.P1.length; i++) { await tap(two, exact('Siguiente'), 300); await tap(two, option(E.P1[i], E.P1[i].answer), 300); }
+      await tap(two, exact('Hoja de respuestas'), 400);
+      await tap(two, exact('Entregar'), 800);
+      const in1 = await examOf(two);
+      check(!!left && Array.isArray(left.done) && !left.done.length && /Seguir con la parte 1/.test(card) && marked && !!in1 && (in1.done || []).join() === 'P1' && !!in1.parts.P1 && in1.parts.P1.right === E.P1.length, 'two tabs: one is left in part 1 with an answer marked; the other takes the part up (the answer is marked there) and hands it in, every answer right', { left: left && left.done, card: card.slice(0, 200), in1: in1 && { done: in1.done, parts: in1.parts } });
+      /* the first tab is looked at again and left again: nothing is tapped in it */
+      await show(page);
+      await page.waitForTimeout(500);
+      let sh = await sheetsOf(page);
+      await hide(page);
+      await page.waitForTimeout(500);
+      let e = await examOf(page);
+      check(pausedWell(sh) && held(e) === held(in1), 'the first tab looked at again (its pause sheet) and put aside again, with no tap: part 1 is still handed in, with the score and the answers the other tab handed in', { sh: sh.map((x) => x.label), e: e && { done: e.done, parts: e.parts, a: e.a }, in1: in1 && { done: in1.done, parts: in1.parts, a: in1.a } });
+      /* a tap in it: «Seguir», and another answer marked on its own old paper */
+      await show(page);
+      await tap(page, exact('Seguir'), 400);
+      await tap(page, exact('Siguiente'), 300);
+      await tap(page, option(E.P1[1], (E.P1[1].answer % E.P1[1].options.length) + 1), 400);
+      e = await examOf(page);
+      check(held(e) === held(in1), 'an answer marked in the first tab, on its own old paper, takes nothing back either', e && { done: e.done, parts: e.parts, a: e.a });
+      /* it leaves by the quit sheet, which gives its own part up: what was handed in elsewhere stays, and its exam
+         tab shows the sitting as it is */
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      await tap(page, exact('Salir'), 900);
+      e = await examOf(page);
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && held(e) === held(in1) && t.includes('1 de 5 partes entregadas.') && /Seguir con la parte 2/.test(t), 'and when it leaves by the quit sheet («Salir»: its own part is given up), the part handed in from the other tab stays: its exam tab says «1 de 5 partes entregadas.» and offers «Seguir con la parte 2»', { e: e && { done: e.done, parts: e.parts }, tab: t.slice(0, 220) });
+      await ctx.close();
+
+      /* half a step on: the message of part 4 handed in from one tab, the other left at its writing box */
+      ({ ctx, page } = await learner('the level exam, two tabs: the tab left writing', atExam(3)));
+      await toExam(page, 4);
+      const whole = await normed(page, E.P4[0]);
+      await box(page).fill(E.P4[0].slice(0, Math.max(1, Math.floor(E.P4[0].length / 2))));
+      await page.waitForTimeout(200);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const writer = await newPage(ctx, 'the level exam, two tabs: the tab that hands the message in');
+      await fromHome(writer, null);
+      await go(writer, '');
+      await tabOf(writer);
+      await fromTab(writer, 4);
+      await box(writer).fill(E.P4[0]);
+      await writer.waitForTimeout(250);
+      await tap(writer, 'Entregar y evaluarme', 500);
+      await tap(writer, exact('Entregar'), 800);
+      const in4 = await examOf(writer);
+      await show(page);
+      await page.waitForTimeout(500);
+      sh = await sheetsOf(page);
+      await hide(page);
+      await page.waitForTimeout(500);
+      e = await examOf(page);
+      check(pausedWell(sh) && !!in4 && in4.p4In === true && !!e && e.p4In === true && !!e.text && e.text[0] === whole && e.at === in4.at, 'the message of part 4 handed in from one tab while the other was left at its writing box with half of it: put aside again, that tab does not take the hand-in back (the sitting still says that the message is handed in, and holds the whole message)', { in4: in4 && { p4In: in4.p4In, text: in4.text }, e: e && { p4In: e.p4In, text: e.text } });
+      /* a whole exam on: the other tab finishes and passes. Its last save is written here as that tab writes it (the
+         result LevelExam saves with the fifth part: walking five parts would add minutes to this test), and the
+         tab left at the writing box is put aside once more */
+      const passed = await writer.evaluate(([key, lv, n1, n2, n3]) => {
+        const C = window.gnCourse;
+        const save = JSON.parse(localStorage.getItem(key));
+        const had = save.exams[lv];
+        const parts = { P1: { right: n1, of: n1 }, P2: { right: n2, of: n2 }, P3: { right: n3, of: n3 }, P4: { self: 7, selfOf: 9 }, P5: { self: 7, selfOf: 9 } };
+        const r = C.examResult(parts, 'self');
+        const at = Date.now();
+        save.exams[lv] = { level: lv, parts, apto: r.apto, comprension: r.comprension, groupC: r.groupC, groupP: r.groupP, mode: r.mode, at, recheck: C.addDays(C.today(at), 2), done: ['P1', 'P2', 'P3', 'P4', 'P5'], a: had.a, picks: had.picks, text: had.text, take: {}, rate: had.rate, used: had.used, started: had.started, p2Read: false };
+        localStorage.setItem(key, JSON.stringify(save));
+        return save.exams[lv];
+      }, [KEY, 'A1', E.P1.length, E.P2.length, E.P3[0].need]);
+      await writer.close();
+      await show(page);
+      await page.waitForTimeout(500);
+      await hide(page);
+      await page.waitForTimeout(500);
+      e = await examOf(page);
+      check(!!passed && passed.apto === true && !!e && e.partial !== true && e.apto === true && (e.done || []).length === 5 && e.at === passed.at, 'the exam finished and passed in the other tab meanwhile (its save written as that tab writes it): the tab left at the writing box, put aside again, does not put its sitting in the result\'s place', { passed: passed && { apto: passed.apto, at: passed.at }, e: e && { partial: e.partial, apto: e.apto, done: e.done, at: e.at } });
+      /* and when that tab leaves its part by the pause sheet, its exam tab shows the result */
+      await show(page);
+      await tap(page, exact('Salir del examen'), 900);
+      e = await examOf(page);
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && !/EN CURSO/.test(t) && !!e && e.partial !== true && e.apto === true && e.at === passed.at, 'left by its pause sheet, that tab shows the exam tab with no sitting under way, and the result is still the one saved', { tab: t.slice(0, 220), e: e && { partial: e.partial, apto: e.apto } });
+    });
+
+    await step('K5 a tab that is behind: a second attempt given up, and a sitting out of its days', async () => {
+      const held = (x) => JSON.stringify(x && [x.partial, x.done, x.parts, x.a, x.at]);
+      const handIn1 = async (pg) => {
+        for (let i = 0; i < E.P1.length; i++) { if (i) await tap(pg, exact('Siguiente'), 300); if (!(await pressed(pg, option(E.P1[i], E.P1[i].answer)))) await tap(pg, option(E.P1[i], E.P1[i].answer), 300); }
+        await tap(pg, exact('Hoja de respuestas'), 400);
+        await tap(pg, exact('Entregar'), 800);
+      };
+      /* a learner whose last exam was not passed takes it again: «Otra vez», part 1, an answer */
+      const failed = { level: 'A1', parts: { P1: { right: 0, of: E.P1.length }, P2: { right: 0, of: E.P2.length }, P3: { right: 0, of: E.P3[0].need }, P4: { self: 2, selfOf: 9 }, P5: { self: 2, selfOf: 9 } }, apto: false, comprension: false, groupC: 0, groupP: 2 / 9, mode: 'self', at: Date.now() - 3 * DAY, recheck: iso(-1), done: PARTS.slice(), a: {}, picks: {}, text: {}, take: {}, rate: {}, used: {}, started: iso(-3) };
+      ({ ctx, page } = await learner('the level exam, two tabs: a second attempt begun', Object.assign(atTest(), { exams: { A1: failed } })));
+      await tabOf(page);
+      await tap(page, exact('Otra vez'), 800);
+      await tap(page, 'Empezar la parte 1', 800);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const begun = await examOf(page);
+      /* the other tab takes the attempt up and hands part 1 in */
+      const two = await newPage(ctx, 'the level exam, two tabs: the second attempt taken up');
+      await fromHome(two, null);
+      await go(two, '');
+      await tabOf(two);
+      await fromTab(two, 1);
+      await handIn1(two);
+      const in1 = await examOf(two);
+      /* the first tab gives its part up by the quit sheet. For that tab nothing is handed in, so its «Salir» puts
+         the last result back in the sitting's place: but a part was handed in elsewhere meanwhile, and it stays */
+      await show(page);
+      await tap(page, exact('Seguir'), 400);
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      await tap(page, exact('Salir'), 900);
+      let e = await examOf(page);
+      t = await text(page);
+      check(!!begun && begun.partial === true && !!begun.prev && begun.prev.at === failed.at && !!in1 && (in1.done || []).join() === 'P1' && (await screenOf(page)) === 'ExamTab' && held(e) === held(in1) && !!e.prev && e.prev.at === failed.at && t.includes('1 de 5 partes entregadas.') && /Seguir con la parte 2/.test(t), 'a second attempt begun in one tab (the last result rides along) and taken up in another, where part 1 is handed in; the first tab then gives its part up by the quit sheet: the part handed in stays (the last result does not take the sitting\'s place), and its exam tab says «1 de 5 partes entregadas.»', { begun: begun && { partial: begun.partial, prev: !!begun.prev }, in1: in1 && in1.done, e: e && { partial: e.partial, done: e.done, prev: !!e.prev }, tab: t.slice(0, 220) });
+      await ctx.close();
+
+      /* the other way round: the attempt is given up in one tab before any part is handed in (its «Salir» puts the
+         last result back in the save) while the other tab is still inside its part. That tab goes on, and what it
+         hands in is saved: the result that went back is the one its sitting began from, not something further on */
+      ({ ctx, page } = await learner('the level exam, two tabs: a second attempt given up elsewhere', Object.assign(atTest(), { exams: { A1: failed } })));
+      await tabOf(page);
+      await tap(page, exact('Otra vez'), 800);
+      await tap(page, 'Empezar la parte 1', 800);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const kept = await examOf(page);
+      const other = await newPage(ctx, 'the level exam, two tabs: the tab that gives the second attempt up');
+      await fromHome(other, null);
+      await go(other, '');
+      await tabOf(other);
+      await fromTab(other, 1);
+      await tap(other, { aria: 'Salir del examen' }, 500);
+      await tap(other, exact('Salir'), 900);
+      const back = await examOf(other);
+      await show(page);
+      await tap(page, exact('Seguir'), 400);
+      await handIn1(page);
+      e = await examOf(page);
+      check(!!kept && kept.partial === true && !!kept.prev && kept.prev.at === failed.at && !!back && back.partial !== true && back.at === failed.at && !!e && e.partial === true && (e.done || []).join() === 'P1' && !!e.parts.P1 && e.parts.P1.right === E.P1.length && !!e.prev && e.prev.at === failed.at, 'a second attempt under way in two tabs, nothing handed in yet: one tab gives it up by the quit sheet (the last result is back in the save); the other tab, left inside part 1, goes on and hands the part in: the part is saved, with the last result riding along', { kept: kept && { partial: kept.partial, prev: !!kept.prev }, back: back && { partial: back.partial, at: back.at }, e: e && { partial: e.partial, done: e.done, parts: e.parts, prev: !!e.prev } });
+      await ctx.close();
+
+      /* a sitting out of its days. A tab is left inside part 3 with two parts handed in; eight days on, the exam is
+         begun again in another tab and its part 1 handed in. The tab left behind, put aside again, holds a sitting
+         that no longer counts: it must not put it back in the new one's place */
+      ({ ctx, page } = await learner('the level exam, two tabs: a sitting out of its days', atExam(2)));
+      await toExam(page, 3);
+      await tap(page, exact(E.P3[0].points[0]), 300);
+      await hide(page);
+      await page.clock.fastForward(8 * DAY);
+      await page.waitForTimeout(300);
+      const stale = await examOf(page);
+      const late = await newPage(ctx, 'the level exam, two tabs: the exam begun again eight days on');
+      await late.clock.install({ time: new Date(Date.now() + 8 * DAY) });
+      await fromHome(late, null);
+      await go(late, '');
+      const card = await tabOf(late);
+      await tap(late, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+      await tap(late, 'Empezar la parte 1', 800);
+      await handIn1(late);
+      const fresh = await examOf(late);
+      await show(page);
+      await page.waitForTimeout(500);
+      await hide(page);
+      await page.waitForTimeout(500);
+      e = await examOf(page);
+      check(!!stale && (stale.done || []).join() === 'P1,P2' && /Pasaron más de 7 días/.test(card) && !!fresh && (fresh.done || []).join() === 'P1' && fresh.started !== stale.started && held(e) === held(fresh), 'a sitting with two parts handed in runs out of its days while a tab is left inside its part 3; the exam is begun again in another tab («Pasaron más de 7 días…») and part 1 handed in: the tab left behind, put aside again, does not put the old sitting back in the new one\'s place', { stale: stale && { done: stale.done, until: stale.until }, card: card.slice(0, 260), fresh: fresh && { done: fresh.done, started: fresh.started }, e: e && { done: e.done, started: e.started } });
+    });
   }
 
   /* ----- item 6: a week test or a mini exam left under way is kept, and opens where it was ----- */
@@ -7027,6 +7222,70 @@ async function partK(browser) {
       await toIntro(two);
       t = await text(two);
       check(!!r[W.late.id] && t.includes('Seguir con la prueba') && t.includes(lineOf(r[W.late.id])), 'and the second tab, back on the week path, offers the week test as the first tab left it: «' + (r[W.late.id] ? lineOf(r[W.late.id]) : '') + '»', t.slice(0, 400));
+    });
+
+    /* Two tabs and the same test. A tab that is behind must take no answers back from the one that is further: a
+       tab left in the runner keeps its run as it stands when it is hidden again, from its own old picture of it;
+       and a tab that rested on the test's first page since before the run began knows of no run, and starts one at
+       the first question. In both, the run that is further on stays in the save. (The tab behind replaced it once:
+       the answers of the tab in front were gone from the save until that tab saved again.) */
+    await step('K6 two tabs with the same test', async () => {
+      const same = (x, y) => JSON.stringify(x && [x.i, x.a, x.at]) === JSON.stringify(y && [y.i, y.a, y.at]);
+      ({ ctx, page } = await learner('two tabs, one test: the tab that will be left behind', atTest()));
+      /* a third tab rests on the test's first page, from before the run begins */
+      const rest = await newPage(ctx, 'two tabs, one test: the tab resting on the first page');
+      await fromHome(rest, null);
+      await go(rest, '');
+      await toIntro(rest);
+      /* the first tab answers two questions and is put aside */
+      await toTest(page);
+      const list = await itemsOf(page, W.test.items);
+      const N = list.length;
+      for (let i = 0; i < 2; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
+      await hide(page);
+      await page.waitForTimeout(300);
+      const behind = (await runsOf(page))[W.test.id];
+      /* a second tab takes the test up where it was, and answers three more */
+      const two = await newPage(ctx, 'two tabs, one test: the tab that goes on');
+      await fromHome(two, null);
+      await go(two, '');
+      await toIntro(two);
+      const offer = await text(two);
+      await tap(two, 'Seguir con la prueba', 800);
+      const at = await dotsOf(two);
+      for (let i = 2; i < 5; i++) { await answerOne(two, list[i], true); await tap(two, 'Siguiente', 300); }
+      const front = (await runsOf(two))[W.test.id];
+      check(!!behind && behind.i === 2 && offer.includes('Seguir con la prueba') && at === 'Pregunta 3 de ' + N && !!front && front.i === 5 && list.slice(0, 5).every((it, k) => heldRight(it, front.a[k])), 'two tabs: the first leaves a week test on its third question; the second takes it up there and reaches the sixth, with five answers kept', { behind: behind && behind.i, offer: offer.slice(0, 200), at, front: front && { i: front.i, a: front.a } });
+      /* the first tab is looked at again and left again, with no tap */
+      await show(page);
+      await page.waitForTimeout(500);
+      await hide(page);
+      await page.waitForTimeout(500);
+      let r = (await runsOf(page))[W.test.id];
+      check(same(r, front), 'the first tab looked at again and put aside again, with no tap: the run in the save is still the one that is further (the sixth question, its five answers)', { r: r && { i: r.i, a: r.a }, front: front && { i: front.i } });
+      /* the tab resting on the first page still offers to begin: it does, and leaves its first question behind */
+      const stale = await text(rest);
+      await tap(rest, 'Empezar la prueba', 800);
+      const first = await dotsOf(rest);
+      await answerOne(rest, list[0], true);
+      await tap(rest, 'Siguiente', 400);
+      r = (await runsOf(rest))[W.test.id];
+      check(stale.includes('Empezar la prueba') && first === 'Pregunta 1 de ' + N && same(r, front), 'the tab that rested on the test\'s first page (it still says «Empezar la prueba») begins at the first question and leaves it behind: the run that is further stays in the save', { stale: stale.slice(0, 160), first, r: r && { i: r.i, a: r.a } });
+      /* the tab in front goes on: its own run is the one it replaces */
+      await answerOne(two, list[5], true);
+      await tap(two, 'Siguiente', 300);
+      r = (await runsOf(two))[W.test.id];
+      check(!!r && r.i === 6 && list.slice(0, 6).every((it, k) => heldRight(it, r.a[k])), 'and the tab in front moves on to its seventh question: its run is kept as before', r && { i: r.i, a: r.a });
+      /* the first tab, still on its third question, gives the test up: what it throws away is its own old run */
+      const ahead = r;
+      await show(page);
+      await page.waitForTimeout(400);
+      await tap(page, CROSS, 500);
+      await tap(page, 'Salir sin guardar', 800);
+      r = (await runsOf(page))[W.test.id];
+      await toIntro(page);
+      t = await text(page);
+      check(same(r, ahead) && !!ahead && t.includes('Seguir con la prueba') && t.includes(lineOf(ahead)), 'the tab that was left behind gives the test up by «Salir sin guardar»: the run of the tab in front stays in the save, and that tab\'s week path now offers it («' + (ahead ? lineOf(ahead) : '') + '»)', { r: r && { i: r.i, a: r.a }, intro: t.slice(0, 300) });
     });
 
     for (const commit of PUBLISHED) {
