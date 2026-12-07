@@ -237,18 +237,19 @@ from zooming.
   A word typed once is not asked again, except on the review day, which asks for the week's hard words once more. A
   lesson left part way opens where it was left: in that round at its prompt, and on a review day at the word it had
   reached. The writing step's counter counts the words written before as well, so a lesson left on its second word of
-  four opens again at «2 / 4». The grammar lesson's practice questions keep their place while the app stays open: after the cross or the
-  system's back, «Seguir con la práctica» opens the question that was in front, with what was answered on it, for as
-  long as the learner stays with that day. That place is kept in the page's memory and is not saved, so after a reload
-  the questions start at the first again. A rule left on its second page is offered from there too: while the rule is
-  not finished, the day's button reads «Seguir con la regla» and opens the page that was left, and the card's head
-  still opens the rule from its first form. The page of the rule is saved, but the week path sets it back to the
-  first whenever a day is picked, so this holds from the day's own page (after the cross or the system's back), not
-  after a return through the week path. The day's page says about how long its three lessons take while the day is still to do or under way
-  («HOY · TRES LECCIONES · UNOS 15 MIN»): the estimate is reckoned from the day's own content (the words of its
-  explanations, its questions of each kind, its clip or its text) with assumed seconds for each kind of step, the
-  middle of a brisk learner and a careful one rounded to five minutes, and it has not been timed with learners
-  (`gnCourse.dayMinutes`; the one table of seconds is in `project/gn-course.js`). A mistake comes back
+  four opens again at «2 / 4». The grammar lesson's practice questions keep their place while the app stays open:
+  after the cross or the system's back, «Seguir con la práctica» opens the question that was in front, with what was
+  answered on it, for as long as the learner stays with that day. That place is kept in the page's memory and is not
+  saved, so after a reload the questions start at the first again. A rule left on its second page is offered from
+  there too: while the rule is not finished, the day's button reads «Seguir con la regla» and opens the page that
+  was left, and the card's head still opens the rule from its first form. The page of the rule is saved, but the
+  week path sets it back to the first whenever a day is picked, so this holds from the day's own page (after the
+  cross or the system's back), not after a return through the week path. The day's page says about how long its
+  three lessons take while the day is still to do or under way («HOY · TRES LECCIONES · UNOS 15 MIN»): the estimate
+  is reckoned from the day's own content (the words of its explanations, its questions of each kind, its clip or its
+  text) with assumed seconds for each kind of step, the middle of a brisk learner and a careful one rounded to five
+  minutes, and it has not been timed with learners (`gnCourse.dayMinutes`; the one table of seconds is in
+  `project/gn-course.js`). A mistake comes back
   after 1, 3 and 7 days; three right answers in a row clear it. The week path shows one week: the week of the session in
   use, else of the next one due, and once every written week is whole, the last of them; two arrows at its top show
   the weeks before and after (a week ahead locked, its days named; a week behind with its stamps, each a way back
