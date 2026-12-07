@@ -390,6 +390,23 @@ function sayNote(v) {
     return null;
   }
 }
+/* the place in the questions, kept while the visit lasts: after the cross or the system's back, «Seguir con la
+   práctica» opens the question that was in front, with what was answered on it (so a question answered wrong is not
+   asked, nor its mistake sent, a second time). It lives in the page's memory only, as the goal screen's draft does,
+   and nothing of it is saved: after a reload the practice starts at its first question. It names the Shell that drew
+   the screen (owner: a save erased or brought in draws another), its day (sid) and the ids of the day's questions;
+   the practice of that day takes it, while its questions are not done, and any other drops it. It ends as well when
+   the questions end, and where another day's page opens (Today) */
+function place(v) {
+  try {
+    if (v !== undefined) window.__gnDrillPlace = v;
+    return window.__gnDrillPlace || null;
+  } catch (e) {
+    return null;
+  }
+}
+const idsOf = (app) => drillOf(app).map((x) => x.id);
+const undone = (app) => ((app && app.prog && app.prog.g) || 0) < 2;
 
 class Component extends DCLogic {
 constructor(props) {
@@ -409,6 +426,17 @@ const C = window.gnCourse;
 const mine = (props && props.app && props.app.sid) || '';
 const n = note && note.owner === props.go && note.at === 'say' && !!mine && note.sid === mine && C && C.sayings ? C.sayings(mine).length : 0;
 if (n) this.state.say = sayStart(n);
+/* the place these questions were left at (see place): taken by the same day's practice while its questions are not
+   done, and dropped by any other, so that a sealed day opened again starts at its first question */
+const kept = props && props.go ? place() : null;
+if (kept) {
+const ids = idsOf(props.app);
+const st = kept.st;
+const same = kept.owner === props.go && !!mine && kept.sid === mine && Array.isArray(kept.ids) && kept.ids.length === ids.length && kept.ids.every((x, k) => x === ids[k]);
+if (!n && same && undone(props.app) && st && Number.isInteger(st.i) && st.i >= 0 && st.i < ids.length) {
+Object.assign(this.state, { i: st.i, pick: Number.isInteger(st.pick) ? st.pick : null, checked: !!st.checked, slots: Array.isArray(st.slots) ? st.slots.slice() : [], hint: !!st.hint, others: !!st.others });
+} else place(null);
+}
 /* a sound file came in, failed or is late (the engine's `gnsound`): the phrase that waits for its clip plays, or says why not */
 this.onSound = () => this.soundCame();
 /* the box of reasons, which scrolls: what «Avisar» says under them is brought into view */
@@ -421,6 +449,14 @@ componentWillUnmount() {
 this.gone = true;
 document.removeEventListener('gnsound', this.onSound);
 this.hush();
+}
+/* the place is kept as it changes (see place), while the questions are asked and are not done: the «Decir» round
+   and a day whose questions were done before keep none */
+componentDidUpdate() {
+const p = this.props || {};
+const s = this.state;
+if (!p.go || this.ended || s.say || !p.app || !p.app.sid || !undone(p.app)) return;
+place({ owner: p.go, sid: p.app.sid, ids: idsOf(p.app), st: { i: s.i, pick: s.pick, checked: s.checked, slots: Array.isArray(s.slots) ? s.slots.slice() : [], hint: s.hint, others: s.others } });
 }
 /* the round's sound stops: another phrase, the round left */
 hush() {
@@ -788,7 +824,10 @@ this.setState({ checked: true });
 },
 next: (e) => {
 if (last) {
-/* the questions are done: the practice counts from here, whether or not the phrases are said */
+/* the questions are done: no place is kept any more, and the practice counts from here, whether or not the phrases
+   are said */
+this.ended = true;
+if (this.props.go) place(null);
 if (this.props.save) this.props.save({ prog: { g: 2 } });
 if (nSay) {
 e.preventDefault();

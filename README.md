@@ -236,7 +236,10 @@ from zooming.
   then spelling with the Guarani keyboard, then one exam-format question) and a reading or listening item.
   A word typed once is not asked again, except on the review day, which asks for the week's hard words once more. A
   lesson left part way opens where it was left: in that round at its prompt, and on a review day at the word it had
-  reached. The day's page says about how long its three lessons take while the day is still to do or under way
+  reached. The grammar lesson's practice questions keep their place while the app stays open: after the cross or the
+  system's back, «Seguir con la práctica» opens the question that was in front, with what was answered on it, for as
+  long as the learner stays with that day. That place is kept in the page's memory and is not saved, so after a reload
+  the questions start at the first again. The day's page says about how long its three lessons take while the day is still to do or under way
   («HOY · TRES LECCIONES · UNOS 15 MIN»): the estimate is reckoned from the day's own content (the words of its
   explanations, its questions of each kind, its clip or its text) with assumed seconds for each kind of step, the
   middle of a brisk learner and a careful one rounded to five minutes, and it has not been timed with learners

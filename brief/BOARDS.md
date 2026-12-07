@@ -296,7 +296,8 @@ vos" over "3 frases en voz alta" (named whole for a screen reader: "Antes, decil
 beside it "Al examen". The offer takes no row of its own: under the button it did, and the day's page then ran past
 the screen's edge on most days; in the row the page is as tall as with the round said. It opens the drill at the
 round (a note in memory that the drill reads once, `window.__gnDrillAt`, which names its day: only that day's drill
-takes it, and a day's page that opens clears a note that never reached its drill).
+takes it, and a day's page that opens clears a note that never reached its drill). The page ends as well the place
+the drill keeps of its questions when that place is another day's (see Drill).
 A sealed day is drawn round what the day came to. The kicker reads "HOY · DÍA COMPLETO" on the date the day was
 sealed (`app.sealed`) and "DÍA SELLADO" later. The three cards give way to one row, "TUS TRES LECCIONES · HECHAS"
 over three 48-px tiles (Gramática · Palabras · Escucha or Lectura, each with a small stamp and each a way back into
@@ -540,6 +541,16 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   · Saltar" (under "Ver cómo se dice") and the header's cross leave the round undone and the drill done: the day's
   page offers it once more, until the exam-style step is taken (after that the pill stays «por hacer», and the round is
   reached by opening the lesson again). The bar on top counts the questions and the phrases together.
+  The questions keep their place while the visit lasts. As it changes, the board writes where it stands in the page's
+  memory (`window.__gnDrillPlace`: `{ owner, sid, ids, st }`, which are the Shell's `go` that drew the screen, the
+  day, the ids of the day's questions, and the question in front with the option picked or the tiles placed, whether
+  it was answered, and the hint and the reasons opened). A drill that opens takes it when the owner, the day and the
+  ids are its own and the day's questions are not done (g below 2): after the cross or the system's back, «Seguir
+  con la práctica» opens the question that was in front as it was left, so a question answered wrong shows its
+  verdict and is not asked, nor its mistake sent, a second time. Nothing of it is saved: after a reload the practice
+  starts at its first question. The place ends with the last question, where another day's page opens (Today) or
+  another day's drill, and when the ids are not the day's. A day whose questions were done before keeps none, so a
+  sealed day opened again starts at question 1 however it was left, and the «Decir» round keeps none either.
   The phrase's speaker follows the one pattern of every clip control (BRIEF-core §6). The card's head carries the tag
   «voz sintética» when the clip is a voice model's, or «cargando el audio…» while its file is on its way: the button
   then waits in `SOUND_WAIT`'s look, says «Cargando el audio…» under the phrase when tapped and plays by itself when

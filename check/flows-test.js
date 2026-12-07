@@ -119,7 +119,12 @@
 //      chip picked and saved in the app as a learner has it: the saved minutes (15, 30, 45) and the week path's
 //      review row. Progreso's next step for an area under the line: the area's right answers and what was asked,
 //      no count of answers promised, the line under it with a week test still ahead and with none, and a title
-//      of two lines on the fullest page (the count unbroken, the page on its floor).
+//      of two lines on the fullest page (the count unbroken, the page on its floor). The practice questions keep
+//      their place for the visit: two answered, the cross, «Seguir con la práctica» at question 3 with the bar
+//      as far as it was; a question left with its verdict up by the system's back comes back answered, and the
+//      notebook holds each mistake once; a place kept for other questions (their ids) is not used; another day's
+//      page, or its practice, opened in between ends it; a sealed day opened again starts at question 1 however
+//      it was left; after a reload question 1 and nothing new saved; the questions' end saves g 2 as before.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -6147,6 +6152,140 @@ async function partN(browser) {
     check(t5.includes('Rearmar mi plan') && /con estudio/.test(t5) && s5 && s5.title === `${names.grammar}: ${gr.right} de ${gr.of}, bajo la línea` && s5.sub === AHEAD && s5.titleLines === 2 && s5.countLines === 1 && s5.subLines <= 2 && !s5.past.length && s5.left >= 0 && s5.right <= 390, `a title of two lines, «${names.grammar}: ${gr.right} de ${gr.of}, bajo la línea», on the fullest page (the plan behind, «Rearmar mi plan» offered, the days with study told): the count stays on one line and the page still ends on its floor`, s5 || t5.slice(0, 300));
     await shot(page, 'N08-progreso-longest-step');
   } else pass('fewer than four weeks are written: no learner can be behind the plan with three week tests taken, and the fullest page is not a state of the course');
+
+  /* ----- 7 · the practice questions keep their place for the visit ----- */
+  part = 'N7 the practice keeps its place';
+  K = await serveAs(null);
+  {
+    /* the first two written days: the second under way at its practice (its rule read), the first sealed */
+    const [d1, d2] = K.sessions.filter((x) => x.ready && x.kind !== 'test');
+    const seeded = async (label, state) => {
+      const c = await phone(browser);
+      const p = await newPage(c, label);
+      await p.addInitScript(([k, v]) => {
+        Object.defineProperty(navigator, 'standalone', { get: () => true });
+        if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+      }, [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state))]);
+      await go(p, '');
+      return { c, p };
+    };
+    const { c: ctx7, p: p7 } = await seeded('places: the practice', { plan: planOf(K, -1, null), cur: d2.id, done: { [d1.id]: full, [d2.id]: { g: 1 } } });
+    const toDay7 = () => tap(p7, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+    /* where the practice stands: the bar's name («Pregunta 3 de 6») and how far it is filled, the question in front,
+       and whether its verdict is up */
+    const at = () => p7.evaluate(() => {
+      const bar = document.querySelector('#gn-stage [role="img"][aria-label^="Pregunta "]');
+      const stage = document.querySelector('#gn-stage');
+      return { bar: bar ? bar.getAttribute('aria-label') : '', filled: bar && bar.firstElementChild ? bar.firstElementChild.style.width : '', front: (stage.innerText || '').replace(/\s+/g, ' ').slice(0, 160), verdict: [...stage.querySelectorAll('a, button')].some((b) => /Siguiente\s*$/.test(b.textContent) && b.getBoundingClientRect().height > 0) };
+    });
+    const missed = async (id) => ((await saved(p7)).mistakes || []).filter((m) => m.src === id).length;
+    await toDay7();
+    await tap(p7, 'Seguir con la práctica', 700);
+    const drill = await itemsOf(p7, await p7.evaluate((id) => window.gnCourse.day(id).grammar.drill, d2.id));
+    const n7 = drill.length;
+    if (n7 < 4) pass(`the day ${d2.id} has ${n7} practice questions: too few to leave part way`);
+    else {
+      /* two answered (the first wrong, so the notebook has something to hold once), the cross, the way back */
+      await answerOne(p7, drill[0], false);
+      await tap(p7, 'Respondé', 400);
+      await tap(p7, 'Siguiente', 500);
+      await answerOne(p7, drill[1], true);
+      await tap(p7, 'Respondé', 400);
+      await tap(p7, 'Siguiente', 500);
+      const left = await at();
+      await tap(p7, { aria: 'Cerrar la lección' }, 600);
+      check((await screenOf(p7)) === 'Today' && await has(p7, 'Seguir con la práctica') && left.bar === `Pregunta 3 de ${n7}`, `two of ${n7} questions answered and the cross: the day's page still offers «Seguir con la práctica»`, left);
+      await tap(p7, 'Seguir con la práctica', 700);
+      let back = await at();
+      check((await screenOf(p7)) === 'Drill' && back.bar === `Pregunta 3 de ${n7}` && back.filled === left.filled && back.front === left.front && !back.verdict, `«Seguir con la práctica» opens question 3, the one that was in front, with the bar as far as it was (${left.filled})`, { left, back });
+      check((await missed(drill[0].id)) === 1 && (await saved(p7)).mistakes.length === 1, 'and the notebook holds the one mistake once', (await saved(p7)).mistakes);
+      /* a question answered wrong and left with its verdict up, by the system's back: it comes back answered, and
+         its mistake is not sent a second time */
+      await answerOne(p7, drill[2], false);
+      await tap(p7, 'Respondé', 400);
+      const judged = await at();
+      await sysBack(p7);
+      check((await screenOf(p7)) === 'Today' && judged.verdict, 'question 3 answered wrong, and the system\'s back with its verdict up: the day\'s page', await screenOf(p7));
+      await tap(p7, 'Seguir con la práctica', 700);
+      back = await at();
+      check(back.bar === `Pregunta 3 de ${n7}` && back.verdict && back.filled === judged.filled && (await missed(drill[2].id)) === 1, 'the way back opens question 3 as it was left, answered, with its verdict: it is not asked a second time', { judged, back });
+      await tap(p7, 'Siguiente', 500);
+      back = await at();
+      check(back.bar === `Pregunta 4 de ${n7}` && !back.verdict && (await missed(drill[2].id)) === 1 && (await missed(drill[0].id)) === 1 && (await saved(p7)).mistakes.length === 2, 'and «Siguiente» goes on to question 4: the notebook holds each of the two mistakes once', (await saved(p7)).mistakes);
+      /* the place is kept for these questions and no others (the kept place names the questions it is for) */
+      await tap(p7, { aria: 'Cerrar la lección' }, 600);
+      const namesIts = await p7.evaluate(() => { const k = window.__gnDrillPlace; if (!k || !Array.isArray(k.ids) || !k.ids.length) return false; k.ids = k.ids.slice().reverse(); return true; });
+      await tap(p7, 'Seguir con la práctica', 700);
+      back = await at();
+      check(namesIts && back.bar === `Pregunta 1 de ${n7}`, 'a place kept for other questions than the day\'s (their ids compared) is not used: question 1', { namesIts, back });
+      /* the place lasts while the learner stays with the day: another day's page opened in between (a sealed day's,
+         its practice left alone) ends it */
+      await answerOne(p7, drill[0], true);
+      await tap(p7, 'Respondé', 400);
+      await tap(p7, 'Siguiente', 500);
+      check((await at()).bar === `Pregunta 2 de ${n7}`, 'the practice under way again, at question 2', await at());
+      await tap(p7, { aria: 'Cerrar la lección' }, 600);
+      await tap(p7, { aria: 'Volver al camino de la semana' }, 600);
+      await tap(p7, { sel: `#gn-stage a[aria-label="Día ${d1.day}, sellado. Abrilo de nuevo"]` }, 700);
+      const other = await screenOf(p7) + ' ' + (await has(p7, 'Seguir con la práctica') ? 'under way' : 'sealed');
+      await tap(p7, { aria: 'Volver al camino de la semana' }, 600);
+      await toDay7();
+      await tap(p7, 'Seguir con la práctica', 700);
+      back = await at();
+      check(other === 'Today sealed' && (await screenOf(p7)) === 'Drill' && back.bar === `Pregunta 1 de ${n7}`, 'another day\'s page opened in between: the place is dropped, question 1', { other, back });
+      /* another day's practice opened in between: a sealed day, which starts at its first question however it was left */
+      await answerOne(p7, drill[0], true);
+      await tap(p7, 'Respondé', 400);
+      await tap(p7, 'Siguiente', 500);
+      check((await at()).bar === `Pregunta 2 de ${n7}`, 'and under way once more, at question 2', await at());
+      await tap(p7, { aria: 'Cerrar la lección' }, 600);
+      await tap(p7, { aria: 'Volver al camino de la semana' }, 600);
+      const pages1 = await p7.evaluate((id) => (window.gnCourse.day(id).grammar.points || []).length, d1.id);
+      const cmp1 = await p7.evaluate((id) => { const C = window.gnCourse; const it = C.day(id).grammar.compare.check; return C.plain(it.options[it.answer - 1]); }, d1.id);
+      const again = async () => {
+        await tap(p7, { sel: '#gn-stage a[aria-label^="Gramática, hecha"]' }, 700);
+        for (let k = 1; k < pages1; k++) await tap(p7, 'Siguiente:', 500);
+        await tap(p7, exact('Comparar'), 700);
+        await tap(p7, exact(cmp1), 400);
+        await tap(p7, 'A la práctica', 700);
+      };
+      await tap(p7, { sel: `#gn-stage a[aria-label="Día ${d1.day}, sellado. Abrilo de nuevo"]` }, 700);
+      await again();
+      const drill1 = await itemsOf(p7, await p7.evaluate((id) => window.gnCourse.day(id).grammar.drill, d1.id));
+      let sealed = await at();
+      const first1 = sealed.bar;
+      await answerOne(p7, drill1[0], true);
+      await tap(p7, 'Respondé', 400);
+      await tap(p7, 'Siguiente', 500);
+      const second1 = (await at()).bar;
+      await tap(p7, { aria: 'Cerrar la lección' }, 600);
+      await again();
+      sealed = await at();
+      check((await screenOf(p7)) === 'Drill' && first1 === `Pregunta 1 de ${drill1.length}` && second1 === `Pregunta 2 de ${drill1.length}` && sealed.bar === `Pregunta 1 de ${drill1.length}`, 'a sealed day opened again starts at question 1, and again at question 1 after it was left at question 2', { first1, second1, sealed });
+      await tap(p7, { aria: 'Cerrar la lección' }, 600);
+      await tap(p7, { aria: 'Volver al camino de la semana' }, 600);
+      await toDay7();
+      await tap(p7, 'Seguir con la práctica', 700);
+      back = await at();
+      check((await screenOf(p7)) === 'Drill' && back.bar === `Pregunta 1 de ${n7}`, 'with another day\'s practice opened in between, the place is dropped: question 1', back);
+      /* a reload keeps nothing: nothing of the place is saved */
+      await answerOne(p7, drill[0], true);
+      await tap(p7, 'Respondé', 400);
+      await tap(p7, 'Siguiente', 500);
+      const s7 = await saved(p7);
+      await reload(p7);
+      await toDay7();
+      await tap(p7, 'Seguir con la práctica', 700);
+      back = await at();
+      check(back.bar === `Pregunta 1 de ${n7}` && JSON.stringify(Object.keys(s7.done[d2.id]).sort()) === '["g"]' && s7.done[d2.id].g === 1, 'after a reload the practice starts at question 1: nothing of the place was saved (the day still holds g 1 and no other key)', { back, day: s7.done[d2.id] });
+      /* the questions end as they did: g 2 saved, the «Decir» round next when the day has phrases to say */
+      const says7 = await p7.evaluate((id) => window.gnCourse.sayings(id).length, d2.id);
+      for (let i = 0; i < n7; i++) { await answerOne(p7, drill[i], true); await tap(p7, 'Respondé', 350); await tap(p7, 'Siguiente', 500); }
+      const end7 = await saved(p7);
+      check(end7.done[d2.id].g === 2 && (says7 ? (await screenOf(p7)) === 'Drill' && await has(p7, 'Decilo en guaraní, en voz alta') : (await screenOf(p7)) === 'Today') && (await p7.evaluate(() => !window.__gnDrillPlace)), `the questions done: g 2 is saved, ${says7 ? 'the «Decir» round opens' : 'the day\'s page opens'}, and no place is kept any more`, { day: end7.done[d2.id], on: await screenOf(p7) });
+    }
+    await ctx7.close();
+  }
   made = null;
   await ctx.close();
 }

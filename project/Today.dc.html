@@ -236,6 +236,12 @@ componentDidMount() {
 /* a note left for the drill by «Antes, decilo vos» that never reached it (its screen was not in yet, and the learner
    turned back): it ends where a day's page opens, so that no later drill starts at its round */
 try { if (this.props.go) window.__gnDrillAt = null; } catch (e) { /* nothing was kept */ }
+/* the place kept in a practice that was left (the drill's, which names its day) lasts while the learner stays with
+   that day: it ends where another day's page opens */
+try {
+const kept = this.props.go ? window.__gnDrillPlace : null;
+if (kept && kept.sid !== ((this.props.app && this.props.app.sid) || null)) window.__gnDrillPlace = null;
+} catch (e) { /* nothing was kept */ }
 }
 componentWillUnmount() {
 this.gone = true;
