@@ -102,42 +102,52 @@
 //      when it does not, the unwritten sessions after the last written one), the goal screen's plan card by taps
 //      (no date, three months, 20 days with «Meter todo» and with «Una por día», the date that just holds one a
 //      day and the day before; a plan made again; everything written done), the week path's «Tu plan pide N
-//      sesiones por día.», and where the written path ends, the date ahead and gone by: «Al día con lo escrito» on
-//      Progreso and never «Rearmar mi plan», «al día» on the week path's chip. Each case stands on a level made by
-//      this part, so that it outlives the units being written: A1's file is served cut to its first units, some
-//      of them written and the others with their titles only (written in part, with several units to come and
-//      with one; written whole, from the course's whole units and no other; nothing written), and the course as
-//      it is on the day is asked the same questions. A level with nothing written: Progreso says «En preparación»
-//      and no date, no days behind and no «Rearmar mi plan», the week path draws no date chip, and the levels of
-//      the course that have nothing written say the same. The minutes of a day: the engine's estimate for every
-//      written day (between 10 and 25, a multiple of 5) and none for a day that is not written or a week test,
-//      the day page's kicker carrying it on one line while the day is untouched or under way («HOY» and
-//      «SIGUIENTE»), and no minutes on a sealed day, on the week test's day, on a day in preparation nor on the
-//      week path's callout. (Part R measures the day's page with that kicker on every written day.) «Minutos por
-//      día»: the goal screen's three chips against the engine's reckoning (the lessons of a day and the review of
-//      each size) on the course as it is, on a level written in part and on one with nothing written, then each
-//      chip picked and saved in the app as a learner has it: the saved minutes (15, 30, 45) and the week path's
-//      review row. Progreso's next step for an area under the line: the area's right answers and what was asked,
-//      no count of answers promised, the line under it with a week test still ahead and with none, and a title
-//      of two lines on the fullest page (the count unbroken, the page on its floor). The practice questions keep
-//      their place for the visit: two answered, the cross, «Seguir con la práctica» at question 3 with the bar
-//      as far as it was; a question left with its verdict up by the system's back comes back answered, and the
-//      notebook holds each mistake once; a place kept for other questions (their ids) is not used; another day's
-//      page, or its practice, opened in between ends it; a sealed day opened again starts at question 1 however
-//      it was left; after a reload question 1 and nothing new saved; the questions' end saves g 2 as before.
-//      The rule opens on the page it was left on: left on its second form by the cross, by the system's back and
-//      on the comparison, the day's button reads «Seguir con la regla» and opens that page; the card's head opens
-//      the first form; a sealed day opened again starts at its first form whatever page it was left on. The page
-//      is the picked day's own: a look at a sealed day saves no page and leaves the day's page where it was; the
-//      page holds through the week path, a reload and Progreso's next step while the same day is picked, and goes
-//      back to 0 when the next day is picked. And the day's page reached through a door that picks nothing
-//      (Progreso's «Practicar» for an area under the line, then the practice's cross): after a sealed day's rule
-//      was turned, with no session picked and with the day picked; after the plan was saved again; and on a save
-//      of an earlier build that holds a page and no session picked: each time «Empezar con la regla» and the
+//      sesiones por día.», and where the written path ends, with the date ahead, gone by, on the day itself and with
+//      no date: «Al día con lo escrito» on Progreso each time, never «Rearmar mi plan» nor «A tu ritmo», and on the
+//      week path's chip the date until it is past («faltan 30 días», «hoy es la fecha», then «al día»; «a tu ritmo»
+//      with no date). Each case stands on a level made by this part, so that it outlives the units being written:
+//      A1's file is served cut to its first units, some of them written and the others with their titles only
+//      (written in part, with several units to come and with one; written whole, from the course's whole units and no
+//      other; nothing written), and the course as it is on the day is asked the same questions. A level with nothing
+//      written: Progreso says «En preparación» and no date, no days behind and no «Rearmar mi plan», the week path
+//      draws no date chip, and the levels of the course that have nothing written say the same. The minutes of a day:
+//      the engine's estimate for every written day (between 10 and 25, a multiple of 5) and none for a day that is
+//      not written or a week test; the figures themselves on days this part makes and serves in the level's file (a
+//      day with one step of every kind, whose seconds are written out step by step as the engine's table of seconds
+//      has them, and days that are a listening of so many lines, whose minutes round down, round up and stop at the
+//      least a day says); the same seconds with the sound's clips in as with none; the day page's kicker carrying it
+//      on one line while the day is untouched or under way («HOY» and «SIGUIENTE»), and no minutes on a sealed day,
+//      on the week test's day, on a day in preparation nor on the week path's callout. (Part R measures the day's
+//      page with that kicker on every written day.) «Minutos por día»: the goal screen's three chips against the
+//      engine's reckoning (the lessons of a day and the review of each size) on the course as it is, on a level
+//      written in part, on two made levels whose days differ (so that the median is neither the first day, nor the
+//      least, nor the mean) and on one with nothing written, then each chip picked and saved in the app as a learner
+//      has it: the saved minutes (15, 30, 45) and the week path's review row. Progreso's next step for an area under
+//      the line: the area's right answers and what was asked, no count of answers promised (nor in the bars' names
+//      for a screen reader, which end at the side of the line each area stands on), the line under it with a week
+//      test still ahead and with none, and a title of two lines on the fullest page (broken after its comma and
+//      nowhere else, the count unbroken, the page on its floor). The practice questions keep their place for the
+//      visit: two answered, the cross, «Seguir con la práctica» at question 3 with the bar as far as it was; a
+//      question left with its verdict up by the system's back comes back answered, and the notebook holds each
+//      mistake once, to the letter as it was sent (a mistake sent a second time would still be held once); a place
+//      kept for other questions (their ids) is not used; another day's page, or its practice, opened in between ends
+//      it; a sealed day opened again starts at question 1 however it was left; after a reload question 1 and nothing
+//      new saved; the questions' end saves g 2 as before; and a place left by one progress is not taken by another
+//      that stands on the same day at the same step (a code pasted, and the progress erased and begun again):
+//      question 1, and an empty notebook. The rule opens on the page it was left on: left on its second form by the
+//      cross, by the system's back and on the comparison, the day's button reads «Seguir con la regla» and opens that
+//      page; the card's head opens the first form; a sealed day opened again starts at its first form whatever page
+//      it was left on. The page is the picked day's own: a look at a sealed day saves no page and leaves the day's
+//      page where it was; the page holds through the week path, a reload and Progreso's next step while the same day
+//      is picked, and goes back to 0 when the next day is picked. And the day's page reached through a door that
+//      picks nothing (Progreso's «Practicar» for an area under the line, then the practice's cross): after a sealed
+//      day's rule was turned, with no session picked and with the day picked; after the plan was saved again; and on
+//      a save of an earlier build that holds a page and no session picked: each time «Empezar con la regla» and the
 //      first form, and a page turned there is saved with that day. The writing counter counts the whole list: one
 //      word written and the lesson closed and opened, «2 / N» on a study day and on the review day; after a reload a
-//      word later; with a word of the list typed elsewhere before; and what is saved (kn, typed) as it was. (Parts F
-//      and W read the same counter after two words and a reload: «3 / N».)
+//      word later; with a word of the list typed elsewhere before; «1 / N» with a saved count that runs ahead of the
+//      list; and what is saved (kn, typed) as it was. (Parts F and W read the same counter after two words and a
+//      reload: «3 / N».)
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -5898,20 +5908,28 @@ async function partN(browser) {
   const allDone = `Ya hiciste todo lo escrito de A1. Las otras ${c.U - c.W} unidades se abren cuando estén escritas.`;
   check(await has(page, allDone), `everything written done: «${allDone}»`, (await text(page)).slice(0, 600));
 
-  /* where the written path ends: Progreso and the week path, the date ahead and the date past */
+  /* where the written path ends: Progreso and the week path, the date ahead, the date past, the date itself and no
+     date. «Al día con lo escrito» is Progreso's word in all four (a learner with no date is as far as the course
+     goes too, and is not told «A tu ritmo»); the week path's chip says «al día» only once the date is past: before
+     it, and on the day itself, it still says the date */
   const chipOf = () => page.evaluate(() => { const a = document.querySelector('#gn-stage a[href="GoalPlan.dc.html"]'); return a ? { text: a.innerText.replace(/\s+/g, ' ').trim(), name: a.getAttribute('aria-label') || '', h: Math.round(a.getBoundingClientRect().height) } : null; });
-  for (const [when, plan] of [['the date 30 days ahead', planOf(K, -40, 30)], ['the date 5 days past', planOf(K, -60, -5)]]) {
+  for (const [when, plan, chipSays, chipName, told] of [
+    ['the date 30 days ahead', planOf(K, -40, 30), 'faltan 30 días', /^Faltan 30 días para tu fecha meta\. /, '«faltan 30 días»'],
+    ['the date 5 days past', planOf(K, -60, -5), 'al día', /^Estás al día con lo escrito\. /, '«al día» («Estás al día con lo escrito…»), not «fecha pasada»'],
+    ['the date today', planOf(K, -40, 0), 'hoy es la fecha', /^Hoy es tu fecha meta\. /, '«hoy es la fecha» («Hoy es tu fecha meta…»): the date is not past yet, so not «al día»'],
+    ['no date', planOf(K, -40, null), 'a tu ritmo', /^Vas a tu ritmo, sin fecha meta\. /, '«a tu ritmo», as with any plan without a date'],
+  ]) {
     await go(page, hook('Progress', upTo(K, c.w), plan));
     h = await look(page, 'Progreso, everything written done, ' + when, { expect: 'Progress', how: 'hook' });
     let t = await text(page);
-    check(t.includes('Al día con lo escrito') && !t.includes('Vas al día') && !t.includes('Rearmar mi plan') && !t.includes('fecha pasada'), `everything written done in a level written in part, ${when}: Progreso says «Al día con lo escrito», not «Vas al día», not «fecha pasada», and does not offer «Rearmar mi plan»`, t.slice(0, 260));
+    check(t.includes('Al día con lo escrito') && !t.includes('Vas al día') && !t.includes('A tu ritmo') && !t.includes('Rearmar mi plan') && !t.includes('fecha pasada'), `everything written done in a level written in part, ${when}: Progreso says «Al día con lo escrito», not «Vas al día», not «A tu ritmo», not «fecha pasada», and does not offer «Rearmar mi plan»`, t.slice(0, 260));
     const row = await page.evaluate(() => { const chip = [...document.querySelectorAll('#gn-stage div')].filter((d) => d.textContent.trim() === 'Al día con lo escrito').pop(); const page = [...document.querySelectorAll('#gn-stage *')].filter((e) => e.scrollHeight > e.clientHeight + 1 && getComputedStyle(e).overflowY !== 'visible').map((e) => e.scrollHeight - e.clientHeight); return { tops: chip ? [...chip.parentElement.children].map((x) => Math.round(x.getBoundingClientRect().top)) : null, past: page }; });
     check(row.tops && row.tops.every((y) => y === row.tops[0]) && !row.past.length, 'and the chip stands on one line: the hero card is as tall as on any day, and the page ends on its floor', row);
     if (/past/.test(when)) await shot(page, 'N03-progreso-al-dia-con-lo-escrito');
     await go(page, hook('Main', upTo(K, c.w), plan));
     t = await text(page);
     const chip = await chipOf();
-    check(!t.includes('fecha pasada') && chip && chip.h >= 44 && (/past/.test(when) ? chip.text === 'al día' && /^Estás al día con lo escrito\./.test(chip.name) : chip.text === 'faltan 30 días'), `and the week path, ${when}: its chip, still the door to the plan, says ${/past/.test(when) ? '«al día» («Estás al día con lo escrito…»), not «fecha pasada»' : '«faltan 30 días»'}`, { chip, head: t.slice(0, 120) });
+    check(!t.includes('fecha pasada') && chip && chip.h >= 44 && chip.text === chipSays && chipName.test(chip.name), `and the week path, ${when}: its chip, still the door to the plan, says ${told}`, { chip, head: t.slice(0, 120) });
     check(t.includes(`La semana ${c.W + 1} se abre cuando esté escrita.`) && t.includes(`Semana ${c.W} de ${c.U}`), `and it still says «Semana ${c.W} de ${c.U}» and «La semana ${c.W + 1} se abre cuando esté escrita.»`, t.slice(0, 300));
   }
 
@@ -6228,9 +6246,29 @@ async function partN(browser) {
       r.setEnd(...place(at + count.length));
       return tops(r);
     };
+    /* the title as it is laid out, line by line (a space that does not break reads as a space here) */
+    const laid = (el) => {
+      const out = [];
+      let last = null;
+      let cur = '';
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        const n = w.currentNode;
+        for (let i = 0; i < n.data.length; i++) {
+          const r = document.createRange();
+          r.setStart(n, i);
+          r.setEnd(n, i + 1);
+          const b = r.getBoundingClientRect();
+          if (b.width || b.height) { const y = Math.round(b.top); if (last != null && Math.abs(y - last) > 4) { out.push(cur); cur = ''; } last = y; }
+          cur += n.data[i];
+        }
+      }
+      out.push(cur);
+      return out.map((x) => x.replace(/\s+/g, ' ').trim());
+    };
     const a = card.querySelector('a');
     const box = card.getBoundingClientRect();
-    return { title: said(col.children[1]), titleLines: lines(col.children[1]), countLines: count && col.children[1] ? countLines() : null, sub: said(col.children[2]), subLines: lines(col.children[2]), cta: said(a), ctaH: a ? Math.round(a.getBoundingClientRect().height) : 0, left: Math.round(box.left), right: Math.round(box.right), past: [...document.querySelectorAll('#gn-stage *')].filter((e) => e.scrollHeight > e.clientHeight + 1 && getComputedStyle(e).overflowY !== 'visible').map((e) => e.scrollHeight - e.clientHeight) };
+    return { title: said(col.children[1]), titleLines: lines(col.children[1]), titleLaid: col.children[1] ? laid(col.children[1]) : [], countLines: count && col.children[1] ? countLines() : null, sub: said(col.children[2]), subLines: lines(col.children[2]), cta: said(a), ctaH: a ? Math.round(a.getBoundingClientRect().height) : 0, left: Math.round(box.left), right: Math.round(box.right), past: [...document.querySelectorAll('#gn-stage *')].filter((e) => e.scrollHeight > e.clientHeight + 1 && getComputedStyle(e).overflowY !== 'visible').map((e) => e.scrollHeight - e.clientHeight) };
   }, count || '');
   const AHEAD = 'La próxima prueba de la semana la vuelve a medir. Mientras, practicá.';
   const NO_TEST = 'Practicá con las lecciones de esta área.';
@@ -6266,6 +6304,7 @@ async function partN(browser) {
     s5 = await stepOf(`${gr.right} de ${gr.of}`);
     t5 = await text(page);
     check(t5.includes('Rearmar mi plan') && /con estudio/.test(t5) && s5 && s5.title === `${names.grammar}: ${gr.right} de ${gr.of}, bajo la línea` && s5.sub === AHEAD && s5.titleLines === 2 && s5.countLines === 1 && s5.subLines <= 2 && !s5.past.length && s5.left >= 0 && s5.right <= 390, `a title of two lines, «${names.grammar}: ${gr.right} de ${gr.of}, bajo la línea», on the fullest page (the plan behind, «Rearmar mi plan» offered, the days with study told): the count stays on one line and the page still ends on its floor`, s5 || t5.slice(0, 300));
+    check(s5 && JSON.stringify(s5.titleLaid) === JSON.stringify([`${names.grammar}: ${gr.right} de ${gr.of},`, 'bajo la línea']), `and the title breaks after its comma, nowhere else: «${names.grammar}: ${gr.right} de ${gr.of},» over «bajo la línea» (its two halves are each held together)`, s5 && s5.titleLaid);
     await shot(page, 'N08-progreso-longest-step');
   } else pass('fewer than four weeks are written: no learner can be behind the plan with three week tests taken, and the fullest page is not a state of the course');
 
@@ -6296,6 +6335,9 @@ async function partN(browser) {
       return { bar: bar ? bar.getAttribute('aria-label') : '', filled: bar && bar.firstElementChild ? bar.firstElementChild.style.width : '', front: (stage.innerText || '').replace(/\s+/g, ' ').slice(0, 160), verdict: [...stage.querySelectorAll('a, button')].some((b) => /Siguiente\s*$/.test(b.textContent) && b.getBoundingClientRect().height > 0) };
     });
     const missed = async (id) => ((await saved(p7)).mistakes || []).filter((m) => m.src === id).length;
+    /* a mistake as the notebook holds it, to the letter (what was answered, when, where it stands on its track): a
+       mistake sent a second time takes the place of the first and is still held once, but not as it was */
+    const held = async (id) => JSON.stringify(((await saved(p7)).mistakes || []).filter((m) => m.src === id)[0] || null);
     await toDay7();
     await tap(p7, 'Seguir con la práctica', 700);
     const drill = await itemsOf(p7, await p7.evaluate((id) => window.gnCourse.day(id).grammar.drill, d2.id));
@@ -6310,25 +6352,29 @@ async function partN(browser) {
       await tap(p7, 'Respondé', 400);
       await tap(p7, 'Siguiente', 500);
       const left = await at();
+      const sent0 = await held(drill[0].id);
       await tap(p7, { aria: 'Cerrar la lección' }, 600);
       check((await screenOf(p7)) === 'Today' && await has(p7, 'Seguir con la práctica') && left.bar === `Pregunta 3 de ${n7}`, `two of ${n7} questions answered and the cross: the day's page still offers «Seguir con la práctica»`, left);
       await tap(p7, 'Seguir con la práctica', 700);
       let back = await at();
       check((await screenOf(p7)) === 'Drill' && back.bar === `Pregunta 3 de ${n7}` && back.filled === left.filled && back.front === left.front && !back.verdict, `«Seguir con la práctica» opens question 3, the one that was in front, with the bar as far as it was (${left.filled})`, { left, back });
-      check((await missed(drill[0].id)) === 1 && (await saved(p7)).mistakes.length === 1, 'and the notebook holds the one mistake once', (await saved(p7)).mistakes);
+      check((await missed(drill[0].id)) === 1 && (await saved(p7)).mistakes.length === 1 && sent0 !== 'null' && (await held(drill[0].id)) === sent0, 'and the notebook holds the one mistake once, as it was sent', (await saved(p7)).mistakes);
       /* a question answered wrong and left with its verdict up, by the system's back: it comes back answered, and
          its mistake is not sent a second time */
       await answerOne(p7, drill[2], false);
       await tap(p7, 'Respondé', 400);
       const judged = await at();
+      const sent2 = await held(drill[2].id);
       await sysBack(p7);
       check((await screenOf(p7)) === 'Today' && judged.verdict, 'question 3 answered wrong, and the system\'s back with its verdict up: the day\'s page', await screenOf(p7));
       await tap(p7, 'Seguir con la práctica', 700);
       back = await at();
-      check(back.bar === `Pregunta 3 de ${n7}` && back.verdict && back.filled === judged.filled && (await missed(drill[2].id)) === 1, 'the way back opens question 3 as it was left, answered, with its verdict: it is not asked a second time', { judged, back });
+      await p7.waitForTimeout(300);
+      const held2 = await held(drill[2].id);
+      check(back.bar === `Pregunta 3 de ${n7}` && back.verdict && back.filled === judged.filled && (await missed(drill[2].id)) === 1 && sent2 !== 'null' && held2 === sent2, 'the way back opens question 3 as it was left, answered, with its verdict: it is not asked a second time, and its mistake is not sent a second time (the notebook holds it to the letter as it was sent: the answer, the time, its step)', { judged, back, sent2, held2 });
       await tap(p7, 'Siguiente', 500);
       back = await at();
-      check(back.bar === `Pregunta 4 de ${n7}` && !back.verdict && (await missed(drill[2].id)) === 1 && (await missed(drill[0].id)) === 1 && (await saved(p7)).mistakes.length === 2, 'and «Siguiente» goes on to question 4: the notebook holds each of the two mistakes once', (await saved(p7)).mistakes);
+      check(back.bar === `Pregunta 4 de ${n7}` && !back.verdict && (await missed(drill[2].id)) === 1 && (await missed(drill[0].id)) === 1 && (await saved(p7)).mistakes.length === 2 && (await held(drill[2].id)) === sent2 && (await held(drill[0].id)) === sent0, 'and «Siguiente» goes on to question 4: the notebook holds each of the two mistakes once, each as it was sent', (await saved(p7)).mistakes);
       /* the place is kept for these questions and no others (the kept place names the questions it is for) */
       await tap(p7, { aria: 'Cerrar la lección' }, 600);
       const namesIts = await p7.evaluate(() => { const k = window.__gnDrillPlace; if (!k || !Array.isArray(k.ids) || !k.ids.length) return false; k.ids = k.ids.slice().reverse(); return true; });
@@ -6402,6 +6448,85 @@ async function partN(browser) {
       check(end7.done[d2.id].g === 2 && (says7 ? (await screenOf(p7)) === 'Drill' && await has(p7, 'Decilo en guaraní, en voz alta') : (await screenOf(p7)) === 'Today') && (await p7.evaluate(() => !window.__gnDrillPlace)), `the questions done: g 2 is saved, ${says7 ? 'the «Decir» round opens' : 'the day\'s page opens'}, and no place is kept any more`, { day: end7.done[d2.id], on: await screenOf(p7) });
     }
     await ctx7.close();
+  }
+  {
+    /* The place is the learner's who left it. A code pasted and the progress erased both start the app again on
+       another progress without loading the page, so the page's memory outlives them: the place it holds must not be
+       taken by the new progress, even when that progress stands on the same day at the same step. (The place names
+       the Shell that drew the screen; a paste and an erase draw another.) */
+    const dP = K.sessions.filter((x) => x.ready && x.kind !== 'test')[0];
+    const state7 = { plan: planOf(K, 0, null), cur: dP.id, done: { [dP.id]: { g: 1 } } };
+    const { c: ctxP, p: pP } = await seeded('places: the practice, another progress', state7);
+    const atP = () => pP.evaluate(() => {
+      const bar = document.querySelector('#gn-stage [role="img"][aria-label^="Pregunta "]');
+      const stage = document.querySelector('#gn-stage');
+      return { bar: bar ? bar.getAttribute('aria-label') : '', verdict: [...stage.querySelectorAll('a, button')].some((b) => /Siguiente\s*$/.test(b.textContent) && b.getBoundingClientRect().height > 0), kept: !!window.__gnDrillPlace };
+    });
+    const toDayP = () => tap(pP, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+    const drillP = await itemsOf(pP, await pP.evaluate((id) => window.gnCourse.day(id).grammar.drill, dP.id));
+    const nP = drillP.length;
+    if (nP < 4) pass(`the day ${dP.id} has ${nP} practice questions: too few to leave part way`);
+    else {
+      /* two answered, the third answered wrong and left with its verdict up: the cross, and the week path */
+      const leaveAtThree = async () => {
+        await answerOne(pP, drillP[0], true);
+        await tap(pP, 'Respondé', 400);
+        await tap(pP, 'Siguiente', 500);
+        await answerOne(pP, drillP[1], true);
+        await tap(pP, 'Respondé', 400);
+        await tap(pP, 'Siguiente', 500);
+        await answerOne(pP, drillP[2], false);
+        await tap(pP, 'Respondé', 400);
+        const left = await atP();
+        await tap(pP, { aria: 'Cerrar la lección' }, 600);
+        await tap(pP, { aria: 'Volver al camino de la semana' }, 600);
+        return left;
+      };
+      await toDayP();
+      await tap(pP, 'Seguir con la práctica', 700);
+      let leftP = await leaveAtThree();
+      /* a code pasted: the same day at the same step, with no mistake in its notebook */
+      const code = 'EPUA1:' + Buffer.from(JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state7))).toString('base64');
+      await tap(pP, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(pP, 'Pegar un progreso', 500);
+      await pP.locator('#gn-stage textarea').first().fill(code);
+      await tap(pP, 'Usar este progreso', 900);
+      const pasted = { on: await screenOf(pP), mistakes: ((await saved(pP)).mistakes || []).length, kept: (await atP()).kept };
+      await toDayP();
+      await tap(pP, 'Seguir con la práctica', 700);
+      await pP.waitForTimeout(300);
+      let backP = await atP();
+      check(leftP.bar === `Pregunta 3 de ${nP}` && leftP.verdict && pasted.on === 'Main' && pasted.mistakes === 0 && pasted.kept && (await screenOf(pP)) === 'Drill' && backP.bar === `Pregunta 1 de ${nP}` && !backP.verdict && ((await saved(pP)).mistakes || []).length === 0, `the practice left at question 3 with its verdict up, then a code pasted that stands on the same day at the same step: its practice starts at question 1, and nothing of the progress before reaches its notebook (the place is still in the page's memory, and is not taken)`, { leftP, pasted, backP, mistakes: (await saved(pP)).mistakes });
+      /* the progress erased, and a new start that reaches the same day's practice by its taps. The page is loaded
+         again first, so that this way begins with nothing in the page's memory, whatever the first one left there */
+      await reload(pP);
+      await toDayP();
+      await tap(pP, 'Seguir con la práctica', 700);
+      leftP = await leaveAtThree();
+      await tap(pP, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(pP, exact('Acerca de'), 500);
+      await tap(pP, 'Borrar mi progreso', 500);
+      await tap(pP, 'Sí, borrar todo', 1000);
+      const erased = { on: await screenOf(pP), kept: (await atP()).kept };
+      await tap(pP, 'Siguiente', 500);
+      await tap(pP, exact('Empezar en A1'), 600);
+      await tap(pP, 'Tejé el primer hilo', 900);
+      await tap(pP, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Empezar")' }, 700);
+      const started = await screenOf(pP);
+      await toDayP();
+      await tap(pP, 'Empezar con la regla', 700);
+      const pagesP = await pP.evaluate((id) => (window.gnCourse.day(id).grammar.points || []).length, dP.id);
+      for (let k = 1; k < pagesP; k++) await tap(pP, 'Siguiente:', 500);
+      await tap(pP, exact('Comparar'), 700);
+      const cmpP = await pP.evaluate((id) => { const C = window.gnCourse; const it = C.day(id).grammar.compare.check; return C.plain(it.options[it.answer - 1]); }, dP.id);
+      await tap(pP, exact(cmpP), 400);
+      await tap(pP, 'A la práctica', 700);
+      await pP.waitForTimeout(300);
+      backP = await atP();
+      const sP = await saved(pP);
+      check(leftP.bar === `Pregunta 3 de ${nP}` && leftP.verdict && erased.on === 'Goal' && erased.kept && started === 'Main' && (await screenOf(pP)) === 'Drill' && backP.bar === `Pregunta 1 de ${nP}` && !backP.verdict && (sP.mistakes || []).length === 0 && ((sP.done[dP.id] || {}).g || 0) === 1, `the same after the progress is erased and a new start reaches that day's practice (the goal's steps, the rule, the comparison): question 1, and an empty notebook`, { leftP, erased, started, backP, mistakes: sP.mistakes, day: sP.done[dP.id] });
+    }
+    await ctxP.close();
   }
 
   /* ----- 8 · the rule opens on the page it was left on ----- */
@@ -6701,6 +6826,11 @@ async function partN(browser) {
       c9 = await counterOf(pT);
       check(reads(first, 1, N - 1) && reads(c9, 2, N - 1) && await has(pT, words[1].gn), `with one of the ${N} words typed elsewhere before, the lesson asks for ${N - 1}: «1 / ${N - 1}», and «2 / ${N - 1}» after one word and a reopening`, { first, c9 });
       await ctxT.close();
+      /* a saved count that runs ahead of the list (a save can hold any number): with nothing typed the lesson asks
+         for every word, and the counter counts the list, never the number saved */
+      await go(page, '?gntest&screen=Words&level=A1&cur=' + dW.id + '&plan=' + enc(planOf(K, -1, null)) + '&done=' + enc(Object.assign({}, before.done, { [dW.id]: { g: 3, ks: 1, kn: 60 } })) + '&tests=' + enc(before.tests));
+      c9 = await counterOf(page);
+      check((await screenOf(page)) === 'Words' && reads(c9, 1, N) && await has(page, words[0].gn), `a count of 60 words written saved for a day that asks for ${N}, and none of them typed: the counter still reads «1 / ${N}», on the first word`, c9);
     }
     /* the review day: its list is the week's words, written again whatever was typed on their own days, and the
        saved count (kn) is the place its writing goes on from */
