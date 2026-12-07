@@ -236,7 +236,8 @@ from zooming.
   then spelling with the Guarani keyboard, then one exam-format question) and a reading or listening item.
   A word typed once is not asked again, except on the review day, which asks for the week's hard words once more. A
   lesson left part way opens where it was left: in that round at its prompt, and on a review day at the word it had
-  reached. The grammar lesson's practice questions keep their place while the app stays open: after the cross or the
+  reached. The writing step's counter counts the words written before as well, so a lesson left on its second word of
+  four opens again at «2 / 4». The grammar lesson's practice questions keep their place while the app stays open: after the cross or the
   system's back, «Seguir con la práctica» opens the question that was in front, with what was answered on it, for as
   long as the learner stays with that day. That place is kept in the page's memory and is not saved, so after a reload
   the questions start at the first again. A rule left on its second page is offered from there too: while the rule is

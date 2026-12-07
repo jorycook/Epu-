@@ -659,7 +659,11 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   asks for them once more ("Después vas a escribir de nuevo 4 palabras de la semana."); once its writing step is done
   it asks for none. The review day keeps its own place, since `typed` cannot (its words are in it already): how many
   it has written again (`save({ prog: { kn } })` with each word), so a review left part way goes on with the words
-  that are left.
+  that are left. The step's counter ("2 / 4", named "Palabra 2 de 4") counts the words this lesson wrote before the
+  visit as well: the saved `kn`, and never more than the words of the list that are no longer asked for. A lesson
+  left on its second word of four opens again at "2 / 4" on a study day and on the review day alike (it read
+  "1 / 3"). A word typed somewhere else before, in Escribir, is not asked for and not counted: the lesson then counts
+  the words it asks for ("1 / 3" from the start).
 - Examen: the words check (`words.check`), one exam-format question; then `save({ prog: { k: 1 } })` → Today. Its options
   take as many columns (all in a row, two, or one) as let every label, number and word, stay on one line.
 - Spell (the pad; $N/Y3 §8.3 for every detail): props `task` (`{ kind: 'word', w, es }`), `tkey`, `finished({ misses, helped })`,

@@ -128,12 +128,15 @@
 //      The rule opens on the page it was left on: left on its second form by the cross, by the system's back and
 //      on the comparison, the day's button reads «Seguir con la regla» and opens that page; the card's head opens
 //      the first form; a sealed day opened again starts at its first form whatever page it was left on, and the
-//      page is reset when another session is picked.
+//      page is reset when another session is picked. The writing counter counts the whole list: one word written
+//      and the lesson closed and opened, «2 / N» on a study day and on the review day; after a reload a word
+//      later; with a word of the list typed elsewhere before; and what is saved (kn, typed) as it was. (Parts F
+//      and W read the same counter after two words and a reload: «3 / N».)
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
-//   part N; I and V take about three minutes each, W two, Y about five, R about two, N about three.)
+//   part N; I and V take about three minutes each, W two, Y about five, R about two, N about four.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -1220,7 +1223,7 @@ async function partF(browser) {
   await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar")' }, 600);
   await tap(page, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
   h = await look(page, 'words reopened', { expect: 'Words', shot: 'F02-words-reopened' });
-  check(await has(page, 'ESCRIBIR') && await has(page, '1 / 2') && await has(page, list[2].gn), `reopened, the words lesson goes on at the writing step with the two words left (${list[2].gn} first)`, (await text(page)).slice(0, 300));
+  check(await has(page, 'ESCRIBIR') && await has(page, '3 / 4') && await has(page, list[2].gn), `reopened, the words lesson goes on at the writing step with the two words left (${list[2].gn} first), counted on from the two written: «3 / 4»`, (await text(page)).slice(0, 300));
   for (const w of list.slice(2)) {
     await spellOne(page, w);
     await tap(page, 'Siguiente:', 600);
@@ -5629,7 +5632,7 @@ async function partW(browser) {
       await reload(page);
       await toWords();
       const t = await text(page);
-      check(t.includes('ESCRIBIR') && t.includes('1 / ' + (list.length - 2)) && t.includes(list[2].gn), `after a reload the review day goes on with the ${list.length - 2} left (${list[2].gn} first): it used to ask for all ${list.length} again`, t.slice(0, 200));
+      check(t.includes('ESCRIBIR') && t.includes('3 / ' + list.length) && t.includes(list[2].gn), `after a reload the review day goes on with the ${list.length - 2} left (${list[2].gn} first, «3 / ${list.length}»): it used to ask for all ${list.length} again`, t.slice(0, 200));
       await shot(page, 'W15-review-day-reopened');
       for (const w of list.slice(2)) { await spellOne(page, w); await tap(page, 'Siguiente:', 600); }
       s = await saved(page);
@@ -6379,6 +6382,88 @@ async function partN(browser) {
       b = await button();
       check(tpLeft === 1 && (await screenOf(p8)) === 'Today' && (await saved(p8)).cur === dR.id && (await tpNow()) === 0 && !!b && b.says === START, 'the page is reset when another session is picked: back on the day not begun, after the sealed day\'s rule was left on its second form, the button reads «Empezar con la regla»', { tpLeft, tp: await tpNow(), b });
       await ctx8.close();
+    }
+  }
+
+  /* ----- 9 · the writing counter counts the whole list ----- */
+  part = 'N9 the writing counter';
+  {
+    /* the words each written day asks for, and the first whole week: a study day with three words or more to write,
+       and that week's review day, which asks for the week's words again */
+    const lists = await page.evaluate(() => { const C = window.gnCourse; C.setLevel('A1'); return C.sessions().filter((s) => s.ready && s.kind !== 'test').map((s) => { const w = C.day(s.id).words || {}; return { id: s.id, unit: s.unit, day: s.day, gn: (w.spell || []).map((id) => ((w.words || []).filter((x) => x.id === id)[0] || {}).gn).filter(Boolean) }; }); });
+    /* where the writing stands: the counter as it is drawn («2 / 4») and as it is named («Palabra 2 de 4»), and the
+       word in front */
+    const counterOf = (p) => p.evaluate(() => { const st = document.querySelector('#gn-stage'); const el = [...st.querySelectorAll('[role="img"]')].filter((x) => /^Palabra \d+ de \d+$/.test(x.getAttribute('aria-label') || '') && /^\d+ \/ \d+$/.test(x.textContent.trim()))[0]; return { shown: el ? el.textContent.trim() : '', named: el ? el.getAttribute('aria-label') : '', step: (st.innerText || '').replace(/\s+/g, ' ').slice(0, 9) }; });
+    const toWords9 = async (p) => {
+      await tap(p, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+      await tap(p, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+    };
+    const reads = (c, k, n) => c.shown === `${k} / ${n}` && c.named === `Palabra ${k} de ${n}` && c.step === 'ESCRIBIR ';
+    const dW = lists.filter((d) => d.day < 6 && d.gn.length >= 3)[0];
+    if (!dW) pass('no written study day asks for three words or more: nothing to leave part way');
+    else {
+      /* a study day, its scene done (the lesson opens at the writing step), nothing written yet */
+      const before = upTo(K, K.sessions.filter((s) => s.ready).findIndex((s) => s.id === dW.id));
+      const words = await spellList(page, dW.id);
+      const N = words.length;
+      const { c: ctx9, p: p9 } = await seeded('places: the writing', Object.assign({ plan: planOf(K, -1, null), cur: dW.id }, before, { done: Object.assign({}, before.done, { [dW.id]: { g: 3, ks: 1 } }) }));
+      await toWords9(p9);
+      let c9 = await counterOf(p9);
+      check((await screenOf(p9)) === 'Words' && reads(c9, 1, N) && await has(p9, words[0].gn), `a study day with ${N} words to write: the counter opens at «1 / ${N}»`, c9);
+      await spellOne(p9, words[0]);
+      await tap(p9, 'Siguiente:', 600);
+      const went = await counterOf(p9);
+      await tap(p9, { aria: 'Cerrar la lección' }, 600);
+      await tap(p9, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+      c9 = await counterOf(p9);
+      let s9 = await saved(p9);
+      check(reads(went, 2, N) && reads(c9, 2, N) && await has(p9, words[1].gn) && s9.done[dW.id].kn === 1, `one word written, the lesson closed and opened: the counter reads «2 / ${N}» as it did when the lesson was left, on the second word (it read «1 / ${N - 1}»)`, { went, c9, day: s9.done[dW.id] });
+      /* the same after a reload, a word later: what is saved says where the writing stands */
+      await spellOne(p9, words[1]);
+      await tap(p9, 'Siguiente:', 600);
+      await reload(p9);
+      await toWords9(p9);
+      c9 = await counterOf(p9);
+      s9 = await saved(p9);
+      check(reads(c9, 3, N) && await has(p9, words[2].gn) && s9.done[dW.id].kn === 2 && JSON.stringify(s9.typed) === JSON.stringify(words.slice(0, 2).map((w) => w.gn)) && JSON.stringify(Object.keys(s9.done[dW.id]).sort()) === '["g","kn","ks"]', `two written and the app opened again: «3 / ${N}», and what is saved is what it was (kn 2, the two words typed, no other key)`, { c9, day: s9.done[dW.id], typed: s9.typed });
+      await ctx9.close();
+      /* a word of the list typed somewhere else before (the typing game keeps the same list of typed words): it is
+         not asked for, and the counter counts the words this lesson asks for, before and after a reopening */
+      const { c: ctxT, p: pT } = await seeded('places: the writing, a word typed elsewhere', Object.assign({ plan: planOf(K, -1, null), cur: dW.id }, before, { done: Object.assign({}, before.done, { [dW.id]: { g: 3, ks: 1 } }), typed: [words[N - 1].gn] }));
+      await toWords9(pT);
+      const first = await counterOf(pT);
+      await spellOne(pT, words[0]);
+      await tap(pT, 'Siguiente:', 600);
+      await tap(pT, { aria: 'Cerrar la lección' }, 600);
+      await tap(pT, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+      c9 = await counterOf(pT);
+      check(reads(first, 1, N - 1) && reads(c9, 2, N - 1) && await has(pT, words[1].gn), `with one of the ${N} words typed elsewhere before, the lesson asks for ${N - 1}: «1 / ${N - 1}», and «2 / ${N - 1}» after one word and a reopening`, { first, c9 });
+      await ctxT.close();
+    }
+    /* the review day: its list is the week's words, written again whatever was typed on their own days, and the
+       saved count (kn) is the place its writing goes on from */
+    const dV = lists.filter((d) => d.day === 6 && K.whole.includes(d.unit) && d.gn.length >= 3)[0];
+    if (!dV) pass('no review day of a whole week asks for three words or more: nothing to leave part way');
+    else {
+      const week = lists.filter((d) => d.unit === dV.unit && d.day < 6);
+      const typed = [];
+      week.forEach((d) => d.gn.forEach((w) => { if (typed.indexOf(w) < 0) typed.push(w); }));
+      const before = upTo(K, K.sessions.filter((s) => s.ready).findIndex((s) => s.id === dV.id));
+      const words = await spellList(page, dV.id);
+      const N = words.length;
+      const { c: ctxV, p: pV } = await seeded('places: the review day\'s writing', Object.assign({ plan: planOf(K, -6, null), cur: dV.id }, before, { done: Object.assign({}, before.done, { [dV.id]: { ks: 1 } }), typed }));
+      await toWords9(pV);
+      let cV = await counterOf(pV);
+      check((await screenOf(pV)) === 'Words' && reads(cV, 1, N) && await has(pV, words[0].gn), `the review day asks for its ${N} words again: «1 / ${N}»`, cV);
+      await spellOne(pV, words[0]);
+      await tap(pV, 'Siguiente:', 600);
+      const went = await counterOf(pV);
+      await tap(pV, { aria: 'Cerrar la lección' }, 600);
+      await tap(pV, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+      cV = await counterOf(pV);
+      const sV = await saved(pV);
+      check(reads(went, 2, N) && reads(cV, 2, N) && await has(pV, words[1].gn) && sV.done[dV.id].kn === 1 && sV.typed.length === typed.length, `the review day, one word written and the lesson closed and opened: «2 / ${N}» on the second word (it read «1 / ${N - 1}»), the count saved as before (kn 1) and no word kept twice`, { went, cV, day: sV.done[dV.id], typed: sV.typed.length });
+      await ctxV.close();
     }
   }
   made = null;

@@ -299,6 +299,12 @@ const steps = L.sound || view === 'sound' ? ['sound', 'learn', 'spell', 'check']
 this.knBase = Math.max(0, Math.floor(+p.kn || 0));
 let queue = this.queue(L, !L.review ? app.typed || [] : p.kw || p.k ? L.list.map((w) => w.gn) : []);
 if (L.review) queue = queue.slice(Math.min(queue.length, this.knBase));
+/* the words this lesson's writing wrote before this visit, for its counter, which counts them in («2 / 4» again
+   for a lesson left on its second word, not «1 / 3»): the saved count (knBase), and never more than the words of
+   the list that are no longer asked for, so a count that ran ahead of what is typed cannot take the counter past
+   its list. On the review day these are the words the queue was cut by. A word typed somewhere else before (the
+   typing game) is not asked for and not counted: the lesson then counts the words it asks for, as it did */
+this.wBefore = Math.min(this.knBase, Math.max(0, this.queue(L, []).length - queue.length));
 /* the recall round (the words asked back on the board, after the scene): not for a lesson whose scene was done
    before (rcSkip: such a day is never asked it, and a moment board shows none); one left part way opens where it
    was (rc: the prompt on show, how many were right); one finished whose scene was not left yet shows its count */
@@ -916,9 +922,9 @@ ctxLetters: memory ? '' : hard.join(', '),
 const locked = !!item && !s.qDone;
 Object.assign(base, {
 wHead: Q ? 'Escribila tres veces' : 'Todo escrito',
-wCount: Q ? (qi + 1) + ' / ' + Q : '',
+wCount: Q ? (this.wBefore + qi + 1) + ' / ' + (this.wBefore + Q) : '',
 wAllDone: !Q,
-wCountAria: Q ? 'Palabra ' + (qi + 1) + ' de ' + Q : 'Todo escrito',
+wCountAria: Q ? 'Palabra ' + (this.wBefore + qi + 1) + ' de ' + (this.wBefore + Q) : 'Todo escrito',
 wNone: !Q,
 wSome: Q > 0,
 wNoneHead: L.spell.length ? 'Todo escrito' : 'Nada para escribir',
