@@ -18,8 +18,9 @@
 // written day (a review row or none, both phones), the week test's result with the unit whole and weak areas, the
 // exam result's «Avisar» on its last row, and the goal screen after the progress was erased.
 // The states of «exams and the clock» are looked at with them, on both phones: the exam-style runner's band when the
-// learner is back from having put the page aside, the level exam's briefing with its line on the clocks, and the pause
-// sheet over a part of the level exam that was put aside.
+// learner is back from having put the page aside, the level exam's briefing with its line on the clocks, the pause
+// sheet over a part of the level exam that was put aside, and the exam tab with what each part takes once the exam's
+// audio is in.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2695,6 +2696,22 @@ async function fontsUsed(page, cdp, facts) {
         };
         await seeState('LevelExam', 'the briefing, which says that the clocks wait', hook('LevelExam', SAMPLE), [], 'Cada parte tiene su reloj; si la app se interrumpe, espera.', briefFits);
         await seeState('LevelExam', 'part 1 put aside, the pause sheet over the paper', hook('LevelExam', SAMPLE), [tapOn('Empezar la parte 1', 700), away], 'La parte se detuvo porque la app se interrumpió.', pauseCovers, true);
+        /* the exam tab once the exam's audio is in: each row says what its part takes, the listening one with its
+           audios («2 audios · cerca de 1 min», the longest of the five): it stands at the right of the part's name
+           and does not run into it */
+        const audioIn = async (pg) => { await pg.waitForFunction(() => { const x = (window.__gnExtra || {})['exam-a1']; const it = x && x.parts && x.parts.P2 && x.parts.P2.tasks[0] && x.parts.P2.tasks[0].items[0]; return !it || window.gnCourse.soundState(it.id) !== 'coming'; }, null, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(300); };
+        const rowsFit = () => {
+          const flat = (el) => el.innerText.replace(/\s+/g, ' ').trim();
+          const box = [...document.querySelectorAll('#gn-stage div')].filter((d) => d.children.length === 5 && [...d.children].every((r, k) => r.children.length === 3 && flat(r.children[0]) === String(k + 1)))[0];
+          if (!box) return 'no rows to measure';
+          const bad = [...box.children].filter((r) => {
+            const words = document.createRange();
+            words.selectNodeContents(r.children[1]);
+            return words.getBoundingClientRect().right > r.children[2].getBoundingClientRect().left - 4 || r.children[2].getBoundingClientRect().right > r.getBoundingClientRect().right + 0.5;
+          }).map((r) => flat(r));
+          return bad.length ? 'what a part takes runs into its name: ' + bad.join(' ; ') : '';
+        };
+        await seeState('ExamTab', 'what each part takes, the exam\'s audio in', hook('ExamTab', SAMPLE), [audioIn], /\d+ audios? · (cerca de|unos) \d+ min/, rowsFit);
       }
       await smallCtx.close();
       note(`${n} states of «saying it yourself, and the good moments» and of «exams and the clock» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);

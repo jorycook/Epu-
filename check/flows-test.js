@@ -113,6 +113,10 @@
 //      refused) it waits like the others; the briefing's line on time. A reading put aside for 5 minutes: its
 //      stopwatch stood still (the two orders of the return, a frozen page). The placement check: a clip the page
 //      being hidden stopped before its end is not one of the two plays, a clip heard out or stopped any other way is.
+//      What the level exam takes: the exam tab's rows and sum and the briefing's equal what this test reckons from
+//      the exam file and the clips' lengths, with the clips in, with the sound file refused (the listening part on
+//      its clock) and with it on its way (no number yet); the limits themselves as they were; the tab's sentence
+//      about the level's last unit, read from the course.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -6242,6 +6246,116 @@ async function partK(browser) {
     const last = await line();
     check(on4 && last === 'Ya lo escuchaste dos veces.', 'a clip stopped any other way is counted, as before: «Ya lo escuchaste dos veces.»', { on4, last });
   });
+
+  /* ----- item 4: how long the level exam takes, reckoned from the exam file and the clips ----- */
+  if (!E || !E.P2.length) pass('the level exam is not written: its minutes are not read');
+  else {
+    /* What the exam takes, reckoned here from the exam file and the clips' lengths. A part on a clock: its limit. The
+       listening part with its clips: for each audio 5 s to read, the clip twice with a breath of 0.4 s after each,
+       and 6 s to answer (8 s with four options or more), summed and rounded up to a whole minute; read from its
+       transcript: its clock. The oral part: what its tasks allow, rounded up to a minute. The sum: rounded up to 5 */
+    const reckon = (pg) => pg.evaluate(() => {
+      const C = window.gnCourse;
+      const x = window.__gnExtra['exam-a1'];
+      const tasks = (k) => (x.parts[k] || {}).tasks || [];
+      const heard = [].concat(...tasks('P2').map((task) => task.items || []));
+      const states = heard.map((it) => C.soundState(it.id));
+      const audio = states.every((st) => st === 'in');
+      const clips = heard.map((it) => window.gnSound.ms(it.id));
+      const ms = heard.reduce((n, it, k) => n + 5000 + 2 * (clips[k] + 400) + (it.options.length > 3 ? 8000 : 6000), 0);
+      const min = { P1: x.parts.P1.minutes, P2: audio ? Math.ceil(ms / 60000) : x.parts.P2.minutes, P3: x.parts.P3.minutes, P4: x.parts.P4.minutes, P5: Math.ceil(tasks('P5').reduce((n, task) => n + (task.seconds || 60), 0) / 60) };
+      return { audio, states, audios: heard.length, clips, min, total: Math.ceil((min.P1 + min.P2 + min.P3 + min.P4 + min.P5) / 5) * 5 };
+    });
+    const upTo = (n) => 'hasta ' + n + ' min';
+    const about = (n) => (n === 1 ? 'cerca de ' : 'unos ') + n + ' min';
+    /* the words each screen should show for that reckoning: the tab's five rows, its card's line, the briefing's
+       five rows (the count of audios is in the row's second line there) and its line under the title */
+    const words = (X) => ({
+      tab: [upTo(X.min.P1), X.audio ? X.audios + (X.audios === 1 ? ' audio · ' : ' audios · ') + about(X.min.P2) : upTo(X.min.P2), upTo(X.min.P3), upTo(X.min.P4), upTo(X.min.P5)],
+      card: '5 partes · hasta ' + X.total + ' min · podés hacerlo en varios días',
+      brief: [upTo(X.min.P1), X.audio ? about(X.min.P2) : upTo(X.min.P2), upTo(X.min.P3), upTo(X.min.P4), upTo(X.min.P5)],
+      sub: 'Hasta ' + X.total + ' minutos, en una sesión o en varias.',
+    });
+    /* the tab's rows: five in a column, each a number, the part's name over how it is corrected, and what it takes */
+    const tabRows = (pg) => pg.evaluate(() => {
+      const flat = (el) => el.innerText.replace(/\s+/g, ' ').trim();
+      const box = [...document.querySelectorAll('#gn-stage div')].filter((d) => d.children.length === 5 && [...d.children].every((r, k) => r.children.length === 3 && flat(r.children[0]) === String(k + 1)))[0];
+      return box ? [...box.children].map((r) => flat(r.children[2])) : [];
+    });
+    /* the briefing's rows: a square with the part's number, its name over its group, and at the right what it takes
+       over what it holds */
+    const briefRows = (pg) => pg.evaluate(() => {
+      const flat = (el) => el.innerText.replace(/\s+/g, ' ').trim();
+      return [...document.querySelectorAll('#gn-stage [data-paper-scroll] div')].filter((d) => d.children.length === 3 && d.children[1].children.length === 2 && d.children[2].children.length === 2 && /^[1-5]$/.test(flat(d.children[0]))).map((d) => flat(d.children[2].children[0]));
+    });
+    const settled = async (pg) => { await pg.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', E.P2[0].id, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(300); };
+    const toTab = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600); await settled(pg); };
+    /* the tab, then the briefing, against the reckoning; `how` names the case in the checks' words */
+    const walk = async (how, heard) => {
+      await toTab(page);
+      const X = await reckon(page);
+      const want = words(X);
+      t = await text(page);
+      const rows = await tabRows(page);
+      check(X.audio === heard && rows.join(' | ') === want.tab.join(' | '), 'the exam tab, ' + how + ': each part says what it takes, as reckoned from the exam file and the clips (' + want.tab.join(' | ') + ')', { rows, X });
+      check(t.includes(want.card), 'and its card gives their sum, rounded up to 5 minutes: «' + want.card + '»', (t.match(/5 partes.{0,80}/) || [t.slice(0, 200)])[0]);
+      check(t.includes('Lo entregado queda guardado.'), 'and «Lo entregado queda guardado.» as it was');
+      await tap(page, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+      await settled(page);
+      t = await text(page);
+      const brows = await briefRows(page);
+      check(brows.join(' | ') === want.brief.join(' | ') && t.includes(want.sub), 'the exam\'s briefing, ' + how + ', says the same: ' + want.brief.join(' | ') + ', and «' + want.sub + '»', { brows, sub: (t.match(/Cinco partes, dos grupos.{0,70}/) || [''])[0] });
+      check(/Pausa de 10 min/.test(t), 'and the pause is named where it was');
+      return X;
+    };
+
+    await step('K4 the exam\'s minutes, its audio in', async () => {
+      ({ ctx, page } = await learner('the level exam\'s minutes', atExam(0)));
+      const X = await walk('with its audio', true);
+      /* the limits themselves are what they were: part 1 opens with its whole clock */
+      await tap(page, 'Empezar la parte 1', 800);
+      const left = await leftOf(page);
+      check(Math.abs(left - X.min.P1 * 60) <= 2, 'the limits themselves are as they were: part 1 opens with ' + X.min.P1 + ' minutes on its clock', { left });
+    });
+
+    await step('K4 the exam\'s minutes, its sound file refused', async () => {
+      ({ ctx, page } = await learner('the level exam\'s minutes, the sound file refused', atExam(0), { fail: /gn-sound-a1-x/ }));
+      await walk('with its sound file refused (the listening part will be read from its transcript, on its clock)', false);
+    });
+
+    await step('K4 the exam\'s minutes, its sound file on its way', async () => {
+      ({ ctx, page } = await learner('the level exam\'s minutes, the sound file on its way', atExam(0)));
+      net.hold = /gn-sound-a1-x/;
+      try {
+        await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 900);
+        const rows = await tabRows(page);
+        t = await text(page);
+        check(rows.length === 5 && /cargando el audio…$/.test(rows[1]) && !/\d+ min/.test(rows[1]) && /5 partes · podés hacerlo en varios días/.test(t) && !/5 partes · hasta/.test(t), 'while the exam\'s sound file is on its way the tab gives no number it would have to change: the listening row says «cargando el audio…» and the card gives no sum', { rows, card: (t.match(/5 partes.{0,80}/) || [''])[0] });
+        release();
+        await settled(page);
+        const X = await reckon(page);
+        const after = await tabRows(page);
+        check(X.audio && after.join(' | ') === words(X).tab.join(' | ') && (await text(page)).includes(words(X).card), 'and when the file is in, the row and the sum are there', { after, X });
+      } finally { release(); }
+    });
+
+    await step('K4 the sentence about the last unit', async () => {
+      ({ ctx, page } = await learner('the exam tab, the last unit', atExam(0)));
+      await toTab(page);
+      /* from the course: how many units the level has, and how many are written (every day and the week test) */
+      const U = await page.evaluate(() => {
+        const C = window.gnCourse;
+        const by = {};
+        C.sessions().forEach((x) => { by[x.unit] = by[x.unit] !== false && !!x.ready; });
+        const n = C.units().length;
+        return { n, written: Object.keys(by).filter((k) => by[k]).length, last: !!by[n] };
+      });
+      t = await text(page);
+      const want = U.last ? 'Lo ideal: en la última semana, después de la unidad ' + U.n + '. Lo entregado queda guardado.'
+        : 'Lo ideal: después de la unidad ' + U.n + '. ' + (U.written > 1 ? 'Hoy hay ' + U.written + ' escritas.' : U.written === 1 ? 'Hoy hay 1 escrita.' : 'Todavía no hay ninguna escrita.') + ' Lo entregado queda guardado.';
+      check(t.includes(want), (U.last ? 'the level is written to its last unit: the tab\'s sentence is as it was' : 'the level\'s last unit is not written yet: the tab says how many are today') + ': «' + want + '»', { U, says: (t.match(/Lo ideal.{0,110}/) || [''])[0] });
+    });
+  }
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the

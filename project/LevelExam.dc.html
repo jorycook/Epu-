@@ -877,8 +877,6 @@ const LONG = { P1: 'Comprensión de lectura', P2: 'Comprensión auditiva', P3: '
    keeps the content's label */
 const SAID = { 'Qué escuchaste': 'Qué se dice' };
 const saidLabel = (label) => SAID[String(label == null ? '' : label).trim()] || label;
-/* minutes per part from the A1 specification (notes G6 §4.3), until the exam file gives its own */
-const MIN_A1 = { P1: 25, P2: 20, P3: 10, P4: 15, P5: 11 };
 /* the break before listening: the length of Yaoki's full-mock break (the briefing's plan card says "Pausa de 10 min") */
 const BREAK = 600;
 /* a tick that comes later than this (ms) says the page was not running in between */
@@ -1056,13 +1054,12 @@ const P3 = tasks('P3').map((t) => ({ es: t.es || '', passage: t.passage || '', p
 const P4 = tasks('P4').filter((t) => t.es).map((t) => ({ es: t.es, samples: samplesOf(t), range: range(t.es) }));
 const P5 = tasks('P5').filter((t) => t.es).map((t) => ({ es: t.es, seconds: t.seconds > 0 ? t.seconds : 60, samples: samplesOf(t) }));
 const has = { P1: P1.length > 0, P2: P2.length > 0, P3: P3.length > 0, P4: P4.length > 0, P5: P5.length > 0 };
-const min = {};
-KEYS.forEach((k) => { min[k] = P[k] && P[k].minutes > 0 ? P[k].minutes : lv === 'A1' ? MIN_A1[k] : 0; });
+/* the minutes of each part's clock: the engine reads them from the exam file (gnCourse.examLimits), for this board and the exam tab */
+const min = window.gnCourse.examLimits(lv);
 const rub = Array.isArray(e && e.rubric) ? e.rubric.filter((r) => r && r.key && r.es) : [];
 const rubric = rub.length ? rub : RUBRIC;
 const oral = (r) => r.key === 'fluidez' || r.key === 'inteligibilidad';
-const total = (e && e.minutes) || KEYS.reduce((n, k) => n + min[k], 0);
-return { level: lv, any: !!e, ready: KEYS.every((k) => has[k]), has, P1, P2, P3, P4, P5, min, total, crit: { P4: rubric.filter((r) => !oral(r)), P5: rubric } };
+return { level: lv, any: !!e, ready: KEYS.every((k) => has[k]), has, P1, P2, P3, P4, P5, min, crit: { P4: rubric.filter((r) => !oral(r)), P5: rubric } };
 }
 
 /* ---------- scores ---------- */
@@ -1079,7 +1076,9 @@ function shareOf(p, k) { if (!p) return null; if (k === 'P4' || k === 'P5') retu
 
 /* ---------- listening: what the audio does in each question ----------
    time to read the options, the clip, the clip again (A1 plays it twice), the answer time. With sound a spoken part
-   lasts as long as its clip plus a breath; without it, every part takes its stand-in time (600 ms + 120 ms a letter) */
+   lasts as long as its clip plus a breath; without it, every part takes its stand-in time (600 ms + 120 ms a letter).
+   The waits and the breath are the engine's (gnCourse.EXAM_PACE): the time the briefing and the exam tab give for
+   this part is reckoned from the same numbers */
 function standIn(list) {
 const C = window.gnCourse;
 let ms = 0;
@@ -1087,19 +1086,20 @@ let ms = 0;
 return ms || 3000;
 }
 function phasesOf(it) {
+const PACE = window.gnCourse.EXAM_PACE;
 const sim = standIn(it.audio && it.audio.length ? it.audio : [it.q]);
 const four = it.options.length > 3;
 return [
-{ k: 'read', es: 'Leer', en: 'tiempo para leer las opciones', wait: 5000, sim: 4000 },
+{ k: 'read', es: 'Leer', en: 'tiempo para leer las opciones', wait: PACE.read, sim: 4000 },
 { k: 'one', es: 'Escuchar', en: 'el audio', clip: it.id, sim },
 { k: 'two', es: 'Otra vez', en: 'el audio otra vez', clip: it.id, sim },
-{ k: 'ans', es: 'Responder', en: 'tiempo para responder', wait: four ? 8000 : 6000, sim: four ? 6000 : 5000 },
+{ k: 'ans', es: 'Responder', en: 'tiempo para responder', wait: four ? PACE.answerMore : PACE.answer, sim: four ? 6000 : 5000 },
 ];
 }
 const partMs = (p, sound) => {
 if (!sound) return p.sim;
 if (!p.clip) return p.wait;
-return ((window.gnSound && window.gnSound.ms(p.clip)) || p.sim) + 400;
+return ((window.gnSound && window.gnSound.ms(p.clip)) || p.sim) + window.gnCourse.EXAM_PACE.breath;
 };
 
 /* ---------- the level's ñandutí, pinned on Kaguare's vest: the exam weaves its rim ---------- */
@@ -1167,14 +1167,7 @@ return st !== 'in' && st !== 'coming';
    before it waits (its sound check and its start button, with «Cargando el audio…»), and nothing is read meanwhile;
    else why the part is read from its transcript, as a whole ('off' the learner turned the voice off, 'failed' the
    audio could not be loaded, 'none' a clip is not recorded). The canvas alone is 'in': the designed run */
-p2State() {
-const M = this.model();
-const C = window.gnCourse;
-if (!(this.props && this.props.go) || !M.P2.length) return 'in';
-const all = M.P2.map((x) => C.soundState(x.id));
-if (all.indexOf('coming') >= 0) return 'coming';
-return all.indexOf('off') >= 0 ? 'off' : all.indexOf('failed') >= 0 ? 'failed' : all.indexOf('none') >= 0 ? 'none' : 'in';
-}
+p2State() { return window.gnCourse.examAudio(this.model().level, !(this.props && this.props.go)); }
 app() {
 if (this.props && this.props.app) return this.props.app;
 if (!this.sampleApp) this.sampleApp = window.gnCourse.view(examWeek());
@@ -1706,7 +1699,10 @@ if (k === 'P4') return M.P4.length === 1 ? '1 mensaje' : M.P4.length + ' textos'
 if (inApp) return M.P5.length === 1 ? '1 tarea' : M.P5.length + ' tareas';
 return M.P5.length === 1 ? '1 toma' : M.P5.length + ' tomas';
 };
-const bigOf = (k) => (M.min[k] ? M.min[k] + ' min' : '—');
+/* what a part takes, in the engine's reckoning from the exam file and the clips (the exam tab shows the same): a part
+   on a clock its limit («hasta 25 min»), the listening part the time its audios take, the oral part what its task allows */
+const times = C.examTimes(lv, !inApp);
+const bigOf = (k) => C.examSays(times.parts[k]).text;
 const isDone = (k) => s.done.indexOf(k) >= 0;
 const nextK = KEYS.filter((k) => !isDone(k))[0] || 'P1';
 const resuming = s.done.length > 0 && s.done.length < KEYS.length;
@@ -2386,8 +2382,9 @@ sr,
 timeUpOn: !!timeUpText,
 timeUpText,
 brief: {
-/* a level whose exam has no timings yet says nothing about minutes (never "unos 0 minutos") */
-sub: M.total > 0 ? 'Unos ' + Math.max(5, Math.round(M.total / 5) * 5) + ' minutos, en una sesión o en varias.' : 'En una sesión o en varias.',
+/* the sum of what the parts take, rounded up to 5 minutes; a level whose exam has no timings yet, or whose audios
+   are still on their way, says nothing about minutes (never "hasta 0 minutos") */
+sub: times.total > 0 ? 'Hasta ' + times.total + ' minutos, en una sesión o en varias.' : 'En una sesión o en varias.',
 sittings: resuming ? 'Lo entregado quedó guardado.' + (until ? ' Tenés hasta el ' + until + ' para terminar.' : '') : 'Podés repartir las partes en hasta 7 días. Lo entregado queda guardado.',
 time: 'Cada parte tiene su reloj; si la app se interrumpe, espera.' + (readP2 ? '' : ' En la escucha manda el audio.'),
 /* headphones only where there is something to hear */

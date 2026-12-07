@@ -777,14 +777,26 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
 
 - ExamTab: under the title, "Cada nivel termina con un examen de cinco partes. Antes, dos mini exámenes repasan con
   reloj lo que ya hiciste." (a mini exam is week-test questions on a clock: it does not show the level exam's format,
-  and the line does not say so); "Examen de nivel · A1" card: "5 partes · unos 80 minutos · podés hacerlo en varios días"; the five parts listed with
-  minutes and how they are scored ("la app corrige" / "te evaluás con una guía" / "o tu docente"); two mini-exams, each
+  and the line does not say so); "Examen de nivel · A1" card: "5 partes · hasta 55 min · podés hacerlo en varios días"; the five parts listed with
+  what each takes and how they are scored ("la app corrige" / "te evaluás con una guía" / "o tu docente"). The times
+  are the engine's reckoning from the exam file and the clips (`gnCourse.examTimes`, the same one the exam's briefing
+  shows): a part on a clock says its limit ("hasta 25 min", "hasta 10 min", "hasta 15 min"); the listening part, with
+  its clips in, the time its audios take ("2 audios · cerca de 1 min" in the app with the recorded clips, "2 audios ·
+  unos 2 min" alone on the canvas, where the stand-in's pace is reckoned), with its clips on their way "2 audios ·
+  cargando el audio…" and no sum on the card, and with no clips its own clock ("hasta 20 min", the sum then "hasta
+  75 min"); the oral part what its task allows ("hasta 1 min"); the card's line is their sum rounded up to 5 minutes.
+  In each row the number is drawn large between its words. Under the rows, while the level's last unit is not
+  written: "Lo ideal: después de la unidad 8." in bold, then "Hoy hay 5 escritas. Lo entregado queda guardado."
+  (units counted as Progreso counts them); with the level written to its end: "Lo ideal: en la última semana,
+  después de la unidad 8. Lo entregado queda guardado." Two mini-exams, each
   made of the week tests of its half of the level (`gnCourse.minis`): not written yet, "20 min · mejor después de la
   unidad 8" and the chip "En preparación"; written but behind a week test still to take, "20 preguntas · 20 min" and the
   chip "Después de la semana 4"; open, "20 preguntas de las semanas 1 a 4 · 20 min" and the button "Empezar" (→ Exam,
   `save({ set: 'mini1' })`); taken, "Último resultado: 18 de 20 · martes 10 de noviembre" and "Otra vez"; last result if any; a line: "Es una constancia de la app, no un certificado oficial.
   En Paraguay no hay hoy un examen oficial de guaraní por niveles." Taken state shows "Apto · autoevaluado".
-- LevelExam (one component, every view): briefing (the five pruebas, two groups C and P, the rule: "Apto con 60 % en cada grupo y
+- LevelExam (one component, every view): briefing (under the title "Hasta 55 minutos, en una sesión o en varias.", the sum of
+  what the parts take; the five pruebas, each with what it takes as the exam tab says it, "hasta 25 min", "cerca de 1 min" over
+  "2 audios, dos veces", "hasta 1 min" over "1 tarea"; two groups C and P, the rule: "Apto con 60 % en cada grupo y
   ninguna parte por debajo de 40 %", sittings over up to 7 days, "Empezar la parte 1"); reading paper (one clock for the part,
   "Pregunta 3 de 3", answer sheet with ovals, "Marcar para revisar", "Entregar"); break and sound check ("Pausa", "Prueba de
   sonido" with the stand-in); listening (paced by the audio, played twice at A1, "Tiempo para responder"); mediation (a Guarani

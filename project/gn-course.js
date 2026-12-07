@@ -846,6 +846,94 @@
     return { groupC: gC, groupP: gP, apto: apto, comprension: comp, mode: mode || 'self' };
   };
 
+  /* ---------- how long the level's exam takes ----------
+     One reckoning for the exam tab's card and the exam's own briefing, from the exam file and the clips, so that every
+     level says its own and the two screens say the same.
+     C.examLimits(lv) → the minutes of each part's clock, { P1…P5 }: the file's, or the A1 specification's (notes G6
+       §4.3) until the file gives its own; 0 where there is none yet.
+     C.EXAM_PACE: how the listening part is paced with its audio, in ms (the exam's runner keeps to it): the time to
+       read the options, the breath after each clip, the time to answer (`answerMore` with four options or more).
+     C.examAudio(lv, alone) → where the listening part's clips stand (C.soundState over its questions): 'in', 'coming'
+       (their sound file is on its way), or why the part is read from its transcript ('off', 'failed', 'none').
+       `alone` is a board alone on the canvas, which shows the designed run: 'in'.
+     C.examTimes(lv, alone) → { limit, audio, audios, parts, total }
+       audios   how many audios the listening part has
+       parts    what each part takes, { min, how }. how 'clock': up to its limit (the reading, the mediation, the
+                writing, and the listening when it is read from its transcript). how 'audio': the listening with its
+                clips: for each audio the time to read, the clip twice with a breath after each, and the time to
+                answer, summed and rounded up to a whole minute. how 'coming': the clips are on their way, and no
+                number is given (it would change under the learner's eyes). how 'task': the oral part, what its tasks
+                allow, rounded up to a minute. min is 0 where there is no figure.
+       total    the sum of the parts, rounded up to 5 minutes; 0 while a part has no figure.
+     C.examSays(part) → the words for one part's time, in the pieces a screen may draw apart, { pre, min, unit, text }:
+       «hasta 25 min», «unos 2 min», «cerca de 1 min» (never «unos 1»), «cargando el audio…» while the clips are on
+       their way, «—» with no figure. */
+  var EXAM_MIN_A1 = { P1: 25, P2: 20, P3: 10, P4: 15, P5: 11 };
+  C.EXAM_PACE = { read: 5000, breath: 400, answer: 6000, answerMore: 8000 };
+  function examFile(lv) {
+    var X = window.__gnExtra || {};
+    var e = X['exam-' + String(lv || LEVEL || 'A1').toLowerCase()] || (X.exams && X.exams[lv || LEVEL]) || null;
+    return e && e.parts && typeof e.parts === 'object' ? e.parts : {};
+  }
+  function examTasks(P, k) { return P[k] && Array.isArray(P[k].tasks) ? P[k].tasks.filter(function (t) { return t && typeof t === 'object'; }) : []; }
+  /* the listening part's questions, as the exam asks them, each with what is said in it */
+  function examHeard(P) {
+    var heard = [];
+    examTasks(P, 'P2').forEach(function (t) {
+      (Array.isArray(t.items) ? t.items : []).forEach(function (it) {
+        if (!(it && it.kind === 'choice' && it.id && Array.isArray(it.options) && it.options.length >= 2 && Number.isInteger(it.answer) && it.answer >= 1 && it.answer <= it.options.length)) return;
+        heard.push({ id: it.id, more: it.options.length > 3, said: Array.isArray(it.audio) && it.audio.length ? it.audio : Array.isArray(t.audio) && t.audio.length ? t.audio : [it.q] });
+      });
+    });
+    return heard;
+  }
+  C.examLimits = function (lv) {
+    var P = examFile(lv);
+    var out = {};
+    C.PARTS.forEach(function (p) { out[p.key] = P[p.key] && P[p.key].minutes > 0 ? P[p.key].minutes : (lv || LEVEL) === 'A1' ? EXAM_MIN_A1[p.key] : 0; });
+    return out;
+  };
+  C.examAudio = function (lv, alone) {
+    var heard = examHeard(examFile(lv));
+    if (alone || !heard.length) return 'in';
+    var all = heard.map(function (it) { return C.soundState(it.id); });
+    if (all.indexOf('coming') >= 0) return 'coming';
+    return all.indexOf('off') >= 0 ? 'off' : all.indexOf('failed') >= 0 ? 'failed' : all.indexOf('none') >= 0 ? 'none' : 'in';
+  };
+  C.examTimes = function (lv, alone) {
+    var P = examFile(lv);
+    var limit = C.examLimits(lv);
+    var heard = examHeard(P);
+    var audio = C.examAudio(lv, alone);
+    var parts = {};
+    C.PARTS.forEach(function (p) { parts[p.key] = { min: limit[p.key], how: 'clock' }; });
+    if (heard.length && audio === 'in') {
+      var snd = window.gnSound;
+      var pace = C.EXAM_PACE;
+      var ms = 0;
+      heard.forEach(function (it) {
+        var clip = snd && typeof snd.ms === 'function' ? snd.ms(it.id) || 0 : 0;
+        /* alone on the canvas no clip may be loaded: the stand-in's length, 600 ms and 120 ms a letter for each line */
+        if (!clip) { it.said.forEach(function (l) { clip += 600 + C.plain(Array.isArray(l) ? l[1] : l).length * 120; }); clip = clip || 3000; }
+        ms += pace.read + 2 * (clip + pace.breath) + (it.more ? pace.answerMore : pace.answer);
+      });
+      parts.P2 = { min: Math.ceil(ms / 60000), how: 'audio' };
+    } else if (heard.length && audio === 'coming') parts.P2 = { min: 0, how: 'coming' };
+    var secs = 0;
+    examTasks(P, 'P5').forEach(function (t) { if (t.es) secs += t.seconds > 0 ? t.seconds : 60; });
+    parts.P5 = { min: Math.ceil(secs / 60), how: 'task' };
+    var sum = 0;
+    var whole = true;
+    C.PARTS.forEach(function (p) { sum += parts[p.key].min; if (!(parts[p.key].min > 0)) whole = false; });
+    return { limit: limit, audio: audio, audios: heard.length, parts: parts, total: whole ? Math.ceil(sum / 5) * 5 : 0 };
+  };
+  C.examSays = function (part) {
+    if (part && part.how === 'coming') return { pre: '', min: '', unit: 'cargando el audio…', text: 'cargando el audio…' };
+    if (!part || !(part.min > 0)) return { pre: '', min: '—', unit: '', text: '—' };
+    var pre = part.how === 'audio' ? (part.min === 1 ? 'cerca de' : 'unos') : 'hasta';
+    return { pre: pre, min: part.min, unit: 'min', text: pre + ' ' + part.min + ' min' };
+  };
+
   /* ---------- placement ----------
      the result of the placement check: a two-part profile; the plan starts at the production level */
   /* the placement's waiver (the "prueba de dispensa", notes G6 §5): a learner who understands more than they speak (the
