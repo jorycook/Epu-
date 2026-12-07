@@ -881,6 +881,94 @@
     return { groupC: gC, groupP: gP, apto: apto, comprension: comp, mode: mode || 'self' };
   };
 
+  /* ---------- how long the level's exam takes ----------
+     One reckoning for the exam tab's card and the exam's own briefing, from the exam file and the clips, so that every
+     level says its own and the two screens say the same.
+     C.examLimits(lv) → the minutes of each part's clock, { P1…P5 }: the file's, or the A1 specification's (notes G6
+       §4.3) until the file gives its own; 0 where there is none yet.
+     C.EXAM_PACE: how the listening part is paced with its audio, in ms (the exam's runner keeps to it): the time to
+       read the options, the breath after each clip, the time to answer (`answerMore` with four options or more).
+     C.examAudio(lv, alone) → where the listening part's clips stand (C.soundState over its questions): 'in', 'coming'
+       (their sound file is on its way), or why the part is read from its transcript ('off', 'failed', 'none').
+       `alone` is a board alone on the canvas, which shows the designed run: 'in'.
+     C.examTimes(lv, alone) → { limit, audio, audios, parts, total }
+       audios   how many audios the listening part has
+       parts    what each part takes, { min, how }. how 'clock': up to its limit (the reading, the mediation, the
+                writing, and the listening when it is read from its transcript). how 'audio': the listening with its
+                clips: for each audio the time to read, the clip twice with a breath after each, and the time to
+                answer, summed and rounded up to a whole minute. how 'coming': the clips are on their way, and no
+                number is given (it would change under the learner's eyes). how 'task': the oral part, what its tasks
+                allow, rounded up to a minute. min is 0 where there is no figure.
+       total    the sum of the parts, rounded up to 5 minutes; 0 while a part has no figure.
+     C.examSays(part) → the words for one part's time, in the pieces a screen may draw apart, { pre, min, unit, text }:
+       «hasta 25 min», «unos 2 min», «cerca de 1 min» (never «unos 1»), «cargando el audio…» while the clips are on
+       their way, «—» with no figure. */
+  var EXAM_MIN_A1 = { P1: 25, P2: 20, P3: 10, P4: 15, P5: 11 };
+  C.EXAM_PACE = { read: 5000, breath: 400, answer: 6000, answerMore: 8000 };
+  function examFile(lv) {
+    var X = window.__gnExtra || {};
+    var e = X['exam-' + String(lv || LEVEL || 'A1').toLowerCase()] || (X.exams && X.exams[lv || LEVEL]) || null;
+    return e && e.parts && typeof e.parts === 'object' ? e.parts : {};
+  }
+  function examTasks(P, k) { return P[k] && Array.isArray(P[k].tasks) ? P[k].tasks.filter(function (t) { return t && typeof t === 'object'; }) : []; }
+  /* the listening part's questions, as the exam asks them, each with what is said in it */
+  function examHeard(P) {
+    var heard = [];
+    examTasks(P, 'P2').forEach(function (t) {
+      (Array.isArray(t.items) ? t.items : []).forEach(function (it) {
+        if (!(it && it.kind === 'choice' && it.id && Array.isArray(it.options) && it.options.length >= 2 && Number.isInteger(it.answer) && it.answer >= 1 && it.answer <= it.options.length)) return;
+        heard.push({ id: it.id, more: it.options.length > 3, said: Array.isArray(it.audio) && it.audio.length ? it.audio : Array.isArray(t.audio) && t.audio.length ? t.audio : [it.q] });
+      });
+    });
+    return heard;
+  }
+  C.examLimits = function (lv) {
+    var P = examFile(lv);
+    var out = {};
+    C.PARTS.forEach(function (p) { out[p.key] = P[p.key] && P[p.key].minutes > 0 ? P[p.key].minutes : (lv || LEVEL) === 'A1' ? EXAM_MIN_A1[p.key] : 0; });
+    return out;
+  };
+  C.examAudio = function (lv, alone) {
+    var heard = examHeard(examFile(lv));
+    if (alone || !heard.length) return 'in';
+    var all = heard.map(function (it) { return C.soundState(it.id); });
+    if (all.indexOf('coming') >= 0) return 'coming';
+    return all.indexOf('off') >= 0 ? 'off' : all.indexOf('failed') >= 0 ? 'failed' : all.indexOf('none') >= 0 ? 'none' : 'in';
+  };
+  C.examTimes = function (lv, alone) {
+    var P = examFile(lv);
+    var limit = C.examLimits(lv);
+    var heard = examHeard(P);
+    var audio = C.examAudio(lv, alone);
+    var parts = {};
+    C.PARTS.forEach(function (p) { parts[p.key] = { min: limit[p.key], how: 'clock' }; });
+    if (heard.length && audio === 'in') {
+      var snd = window.gnSound;
+      var pace = C.EXAM_PACE;
+      var ms = 0;
+      heard.forEach(function (it) {
+        var clip = snd && typeof snd.ms === 'function' ? snd.ms(it.id) || 0 : 0;
+        /* alone on the canvas no clip may be loaded: the stand-in's length, 600 ms and 120 ms a letter for each line */
+        if (!clip) { it.said.forEach(function (l) { clip += 600 + C.plain(Array.isArray(l) ? l[1] : l).length * 120; }); clip = clip || 3000; }
+        ms += pace.read + 2 * (clip + pace.breath) + (it.more ? pace.answerMore : pace.answer);
+      });
+      parts.P2 = { min: Math.ceil(ms / 60000), how: 'audio' };
+    } else if (heard.length && audio === 'coming') parts.P2 = { min: 0, how: 'coming' };
+    var secs = 0;
+    examTasks(P, 'P5').forEach(function (t) { if (t.es) secs += t.seconds > 0 ? t.seconds : 60; });
+    parts.P5 = { min: Math.ceil(secs / 60), how: 'task' };
+    var sum = 0;
+    var whole = true;
+    C.PARTS.forEach(function (p) { sum += parts[p.key].min; if (!(parts[p.key].min > 0)) whole = false; });
+    return { limit: limit, audio: audio, audios: heard.length, parts: parts, total: whole ? Math.ceil(sum / 5) * 5 : 0 };
+  };
+  C.examSays = function (part) {
+    if (part && part.how === 'coming') return { pre: '', min: '', unit: 'cargando el audio…', text: 'cargando el audio…' };
+    if (!part || !(part.min > 0)) return { pre: '', min: '—', unit: '', text: '—' };
+    var pre = part.how === 'audio' ? (part.min === 1 ? 'cerca de' : 'unos') : 'hasta';
+    return { pre: pre, min: part.min, unit: 'min', text: pre + ' ' + part.min + ' min' };
+  };
+
   /* ---------- placement ----------
      the result of the placement check: a two-part profile; the plan starts at the production level */
   /* the placement's waiver (the "prueba de dispensa", notes G6 §5): a learner who understands more than they speak (the
@@ -965,11 +1053,21 @@
      day on record, and the screen that shows the count says since when it runs (Progreso: «3 días con estudio desde
      el 16/11»). No earlier day is made up from the moments the state does carry (a notebook entry's `at`, a test's):
      each proves one day and not the days around it, and days put in from them would make the last seven days and the
-     returns claim gaps nobody saw. */
+     returns claim gaps nobody saw.
+     Of the level exam, what is studied is a part handed in or a finished result. A sitting kept with nothing handed in
+     (a part left under way, as it stands: LevelExam's draft) is neither, and no day is written for it: alone, it must
+     not make a learner who has no day yet pass for one whose days were lost. Such a sitting counts only by the
+     finished result it carries (`prev`, a second attempt). */
   C.studied = function (state) {
     var s = state || {};
     function some(bag) { return !!bag && typeof bag === 'object' && Object.keys(bag).length > 0; }
-    return some(s.done) || some(s.tests) || some(s.exams) || (Array.isArray(s.mistakes) && s.mistakes.length > 0) || (Array.isArray(s.typed) && s.typed.length > 0);
+    function sat(bag) {
+      return some(bag) && Object.keys(bag).some(function (lv) {
+        var e = bag[lv];
+        return !!e && typeof e === 'object' && !(e.partial === true && !(Array.isArray(e.done) && e.done.length > 0) && !e.prev);
+      });
+    }
+    return some(s.done) || some(s.tests) || sat(s.exams) || (Array.isArray(s.mistakes) && s.mistakes.length > 0) || (Array.isArray(s.typed) && s.typed.length > 0);
   };
   /* words the learner has spelled right with the Guarani keyboard: kept for all levels at once, only ever growing */
   C.addTyped = function (had, add) {
@@ -1350,6 +1448,12 @@
     var sit = C.sitting(mine, state.plan, C.now());
     var days = C.days(state.seen, C.now());
     days.since = state.seenLate === true && days.first ? days.first : null;
+    /* the week tests and mini exams left under way, each as C.runOk reads it back: one that no longer fits is not here */
+    var runs = {};
+    Object.keys(state.runs && typeof state.runs === 'object' ? state.runs : {}).forEach(function (id) {
+      var run = C.runOk(state.runs[id], id, state.tests);
+      if (run) runs[id] = run;
+    });
     return {
       status: status,
       plan: state.plan,
@@ -1362,6 +1466,8 @@
       prog: (state.done || {})[sid] || {},
       done: state.done || {},
       tests: state.tests || {},
+      /* by the test's id (a week test's session, a mini exam's own): { ids, a, i, left, at } */
+      runs: runs,
       exams: state.exams || {},
       exam: (state.exams || {})[LEVEL] || null,
       /* The page of the rule on show. The page that is saved (`tp`) is the page of the session picked (`cur`), and of
@@ -1473,7 +1579,7 @@
         set(function (st) {
           C.setLevel(st.level || 'A1');
           var out = {};
-          Object.keys(patch).forEach(function (k) { if (k !== 'prog' && k !== 'result' && k !== 'typed' && k !== 'exam') out[k] = patch[k]; });
+          Object.keys(patch).forEach(function (k) { if (k !== 'prog' && k !== 'result' && k !== 'typed' && k !== 'exam' && k !== 'run') out[k] = patch[k]; });
           /* a session picked is where the learner stands from now on: nothing is looked back at any more */
           if ('cur' in patch && !('peek' in patch) && st.peek) out.peek = null;
           /* The page of a rule. One page is saved (`tp`), and it is the page of the session picked (`cur`): the
@@ -1542,17 +1648,43 @@
               out.done = credited;
             }
           }
-          /* a level exam result is kept per level; a better result never gives way to a worse one */
+          /* a level exam result is kept per level; a better result never gives way to a worse one. A sitting given up
+             before any part was handed in ({ level, drop: true }) leaves nothing of itself behind: the last finished
+             result it carried goes back, or the sitting goes; a sitting with a part handed in is never dropped */
+          var handedIn = false;
           if (patch.exam) {
             var exams = Object.assign({}, st.exams || {});
             var lv = patch.exam.level || st.level || 'A1';
             var had2 = exams[lv];
-            if (!had2 || !had2.apto || patch.exam.apto) exams[lv] = patch.exam;
+            var parts2 = had2 && had2.partial && Array.isArray(had2.done) ? had2.done.length : 0;
+            if (patch.exam.drop) {
+              if (had2 && had2.partial && !parts2) { if (had2.prev) exams[lv] = had2.prev; else delete exams[lv]; }
+            } else {
+              if (!had2 || !had2.apto || patch.exam.apto) exams[lv] = patch.exam;
+              /* a part handed in, or the result: not the tab's «Otra vez», which only marks the result it already
+                 has, nor a part kept as it stands while it is under way (the sitting has no more parts than it had).
+                 The parts it had are the same sitting's: one begun again after its days ran out (another day in
+                 `started`) starts from none, whatever the old one had handed in */
+              var mine2 = parts2 && patch.exam.started && had2.started && patch.exam.started !== had2.started ? 0 : parts2;
+              handedIn = (!had2 || had2.at !== patch.exam.at) && (!patch.exam.partial || (Array.isArray(patch.exam.done) ? patch.exam.done.length : 0) > mine2);
+            }
             out.exams = exams;
           }
-          /* a lesson step, a test, words typed or a part of the level exam handed in (not the tab's «Otra vez», which
-             only marks the result it already has): today is a day with study */
-          var handedIn = !!patch.exam && (!(st.exams || {})[patch.exam.level || st.level || 'A1'] || (st.exams || {})[patch.exam.level || st.level || 'A1'].at !== patch.exam.at);
+          /* a week test or a mini exam under way (C.runOk): { run: { id, ids, a, i, left } } keeps it as it stands now,
+             { run: { id, drop: true } } gives it up, and the test's result takes it away in the same change. A run that
+             does not fit (no such test, a test that has its result) is not kept, and what was kept stays */
+          var runs = null;
+          if (patch.result && st.runs && st.runs[patch.result.id]) { runs = Object.assign({}, st.runs); delete runs[patch.result.id]; }
+          if (patch.run && typeof patch.run.id === 'string') {
+            var rid = patch.run.id;
+            var run = patch.run.drop ? null : C.runOk(Object.assign({}, patch.run, { at: C.now() }), rid, out.tests || st.tests);
+            if (run || (patch.run.drop && (runs || st.runs || {})[rid])) {
+              runs = runs || Object.assign({}, st.runs || {});
+              if (run) runs[rid] = run; else delete runs[rid];
+            }
+          }
+          if (runs) out.runs = runs;
+          /* a lesson step, a test, words typed or a part of the level exam handed in: today is a day with study */
           if ((patch.prog && sid) || patch.result || patch.typed || handedIn) sawToday(st, out);
           return out;
         });
@@ -1720,6 +1852,112 @@
     var s = m ? null : /^mini([12])$/.exec(key || '');
     if (!m && !s) return null;
     return C.minis(m ? m[1].toUpperCase() : LEVEL)[+(m ? m[2] : s[1]) - 1] || null;
+  };
+
+  /* ---------- a week test or a mini exam left under way ----------
+     The exam-style runner (Exam) asks a week test or a mini exam on one clock of twenty minutes. A phone call, the lock
+     screen or a page the phone dropped must not throw the answers away, so the runner keeps the run as it stands
+     (handlers.save, { run }) in state.runs, by the test's id (a1u03t, a1m1). Each run is
+       { ids: the questions' ids in the order they are asked,
+         a:   the answers so far, one per question: an option's number, the tile in each place, the word typed, or null,
+         i:   the question reached (from 0),
+         left: the seconds left on the clock,
+         at:  when it was last kept }.
+     A day's three questions are never kept. The test's result takes its run away in the same change, and so does
+     giving the test up ({ run: { id, drop: true } }).
+     C.TEST_SECONDS: the week test's clock (a mini exam says its own: C.minis).
+     C.askable(it): a question the runner can ask; anything half-written is left out, so a unit still being written
+     never breaks the screen.
+     C.asked(id) → what the runner asks under that id, { test: it is a week test, ids, items, seconds }, or null (no
+     such test, or nothing written to ask).
+     C.runOk(run, id, tests) → the run as it is kept, or null when it is to be dropped: its test's questions are no
+     longer the ones it holds, something in it does not fit (RUN, one check for each key: a key added later gets its
+     check there, and one a run from before it does not have, what that check gives for nothing), or its test has a
+     result that is not older than the run (a week test is taken once: any result). The app's shell reads a save back
+     through it (gn-app.js, checked) and so does C.view: no screen is handed a run that does not fit. */
+  var TEST_SECONDS = 1200;
+  C.TEST_SECONDS = TEST_SECONDS;
+  /* a typed answer is kept up to this many letters */
+  var RUN_TEXT = 200;
+  C.askable = function (it) {
+    if (!it || typeof it !== 'object') return false;
+    if (it.kind === 'choice') return Array.isArray(it.options) && it.options.length > 1 && Number.isInteger(it.answer) && it.answer >= 1 && it.answer <= it.options.length;
+    if (it.kind === 'build') return Array.isArray(it.tiles) && it.tiles.length > 1;
+    if (it.kind === 'spell') return typeof it.answer === 'string' && it.answer.trim() !== '';
+    return false;
+  };
+  C.asked = function (id) {
+    if (typeof id !== 'string') return null;
+    var mini = C.mini(id);
+    var raw = null;
+    var seconds = TEST_SECONDS;
+    if (mini) {
+      /* by its own id (a1m1): the runner's name for it (mini1) is no test's id */
+      if (mini.id !== id || !mini.ready) return null;
+      raw = mini.items;
+      seconds = mini.seconds;
+    } else {
+      var s = C.session(id);
+      if (!s || s.kind !== 'test') return null;
+      raw = C.withLevel(C.levelOf(id), function () { var u = C.unit(s.unit); return u && Array.isArray(u.test) ? u.test : []; });
+    }
+    var items = raw.map(function (x) { return typeof x === 'string' ? C.item(x) : x; }).filter(C.askable);
+    return items.length ? { test: !mini, ids: items.map(function (it) { return it.id; }), items: items, seconds: seconds } : null;
+  };
+  /* an answer as the runner holds it, read back: of a question already left ('whole': it was answered), of the one
+     reached ('any': answered, half answered or not yet) or of one not reached ('none'). → the answer, or undefined
+     when it does not fit */
+  function runAnswer(it, a, how) {
+    if (a === null || a === undefined) return how === 'whole' ? undefined : null;
+    if (how === 'none') return undefined;
+    if (it.kind === 'choice') return Number.isInteger(a) && a >= 1 && a <= it.options.length ? a : undefined;
+    if (it.kind === 'build') {
+      if (!Array.isArray(a) || a.length !== it.tiles.length) return undefined;
+      var placed = {};
+      var out = [];
+      for (var k = 0; k < a.length; k++) {
+        var t = a[k] === undefined ? null : a[k];
+        if (t === null) { if (how === 'whole') return undefined; }
+        else if (!Number.isInteger(t) || t < 0 || t >= it.tiles.length || placed[t]) return undefined;
+        else placed[t] = true;
+        out.push(t);
+      }
+      return out;
+    }
+    if (it.kind === 'spell') return typeof a === 'string' && (how !== 'whole' || a.trim() !== '') ? a.slice(0, RUN_TEXT) : undefined;
+    return undefined;
+  }
+  /* what a run holds: for each key, its value read back (t: what C.asked gives for its test; run: the run as it
+     came) or null when it does not fit */
+  var RUN = {
+    ids: function (v, t) { return Array.isArray(v) && v.length === t.ids.length && v.every(function (x, k) { return x === t.ids[k]; }) ? v.slice() : null; },
+    a: function (v, t, run) {
+      if (!Array.isArray(v) || v.length !== t.items.length) return null;
+      var out = [];
+      for (var k = 0; k < v.length; k++) {
+        var x = runAnswer(t.items[k], v[k], k < run.i ? 'whole' : k > run.i ? 'none' : 'any');
+        if (x === undefined) return null;
+        out.push(x);
+      }
+      return out;
+    },
+    i: function (v, t) { return Number.isInteger(v) && v >= 0 && v < t.ids.length ? v : null; },
+    left: function (v, t) { return Number.isInteger(v) && v >= 1 && v <= t.seconds ? v : null; },
+    at: function (v) { return typeof v === 'number' && isFinite(v) && v > 0 ? v : null; }
+  };
+  C.runOk = function (run, id, tests) {
+    var t = C.asked(id);
+    if (!t || !run || typeof run !== 'object' || Array.isArray(run)) return null;
+    var out = {};
+    var keys = Object.keys(RUN);
+    for (var k = 0; k < keys.length; k++) {
+      var v = RUN[keys[k]](run[keys[k]], t, run);
+      if (v === null || v === undefined) return null;
+      out[keys[k]] = v;
+    }
+    var res = tests && typeof tests === 'object' ? tests[id] : null;
+    if (res && (t.test || !(res.at < out.at))) return null;
+    return out;
   };
 
   /* ---------- the level's ñandutí ----------

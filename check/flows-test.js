@@ -201,7 +201,7 @@
 //      872e705) comes back whole, and a run left stale that way is dropped; a mini exam's run beside a week test's,
 //      and a mini exam taken again.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 34 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 48 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
 //   part N, ONLY=K part K; I and V take about three minutes each, W two, Y about five, R about two, N about four,

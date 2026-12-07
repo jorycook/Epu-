@@ -5,7 +5,7 @@
  * which replaces the stored copy. Each file is stored under a hash of its own content: the first install takes what
  * the browser has just downloaded for the page instead of downloading it again, and a new build downloads only the
  * files that changed (see fresh below). The sound files are stored when first used (see LAZY below). */
-const VERSION = '8e7b7e4cfe';
+const VERSION = 'f57c38d14d';
 /* the store is named after the folder this copy of the app lives in: a second copy under the same web
    address (a trial version, say) keeps its own store and never touches this one */
 const HOME = new URL('./', self.location.href).pathname;
@@ -52,27 +52,27 @@ const FILES = [
 const HASH = {
  "./": "7675dc12cf",
  "./assets/app.css": "7c9a25ed0e",
- "./assets/build.js": "8d11588a2a",
+ "./assets/build.js": "b264e2be7f",
  "./assets/fonts.css": "44dc9ffc0f",
  "./assets/fonts/epuatext-400.woff2": "3926394b28",
  "./assets/fonts/epuatext-700.woff2": "14eec5dfbf",
  "./assets/fonts/nunito-500.woff2": "90e2d48816",
  "./assets/fonts/nunito-700.woff2": "622a9100d8",
  "./assets/fonts/nunito-800.woff2": "06145bc4f1",
- "./assets/gn-app.js": "de4cb97ecc",
+ "./assets/gn-app.js": "885215a033",
  "./assets/gn-course-a1.js": "c9c71e40a2",
  "./assets/gn-course-a2.js": "7f2fb81af8",
  "./assets/gn-course-b1.js": "a17ba303f3",
  "./assets/gn-course-b2.js": "b4a16c82b8",
  "./assets/gn-course-c1.js": "83d989ed0a",
  "./assets/gn-course-c2.js": "89e7ec56cd",
- "./assets/gn-course.js": "9feef5293d",
+ "./assets/gn-course.js": "7c108bcfb8",
  "./assets/gn-extra.js": "ee0880d89e",
  "./assets/gn-sound-index.js": "8e74fa0559",
  "./assets/gn-sound.js": "09f739bf8c",
  "./assets/gn-spell.js": "522c73fe5a",
  "./assets/preact.min.js": "25aa00978f",
- "./assets/screens-more.js": "e956fdc0d7",
+ "./assets/screens-more.js": "e7a414cbc9",
  "./assets/screens.css": "2e4b958ae7",
  "./assets/screens.js": "d0732d0981",
  "./assets/yk-runtime.js": "af6c627d76",
