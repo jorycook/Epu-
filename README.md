@@ -373,18 +373,18 @@ from zooming.
   it was. A part under way is kept as it stands in the sitting's own record (`exams[level]`, with the fields it
   already had): on each answer or datum picked, when the writing box loses the focus, when the page is hidden and
   when the message is handed in, with the seconds its clock has used so far (`used.Pn`). A page the phone dropped
-  therefore opens the part again with what was picked or written, and its clock goes on from what was left; the
-  screen says «Seguís con el tiempo que te quedaba.» A part still counts as handed in only at its hand-in. The
-  message of part 4 is handed in before its rating, and its sheet says that the text cannot be changed after
-  that: the sitting carries a mark from «Entregar» until the part is handed in (`p4In`, a checked key of the
-  sitting), and while it is set part 4 opens at its rating, with no box to write in. «Salir»
-  from the quit sheet gives the part up, as that sheet says: what was kept of it goes, and with nothing handed in
-  nothing of the sitting is left. «Salir del examen» on the pause sheet takes nothing back: that sheet says that
-  the part goes on from where it was, so the part is left as it stands, as when the app is closed there, and the
-  tab offers it again. With two tabs open, what one tab hands in stays when the other, left inside that part, is
-  hidden again or gives its part up: what a tab saves of an exam never replaces what the other tab saved further
-  on (more parts handed in, the message of part 4 handed in, a finished result, an exam passed). A second attempt
-  that one tab gives up, which puts the last result back, goes on in the other tab if that tab is still inside it.
+  therefore opens the part again with what was picked or written, and its clock goes on from what was left; the screen
+  says «Seguís con el tiempo que te quedaba.» A part still counts as handed in only at its hand-in. The message of
+  part 4 is handed in before its rating, and its sheet says that the text cannot be changed after that: the sitting
+  carries a mark from «Entregar» until the part is handed in (`p4In`, a checked key of the sitting), and while it is
+  set part 4 opens at its rating, with no box to write in. «Salir» from the quit sheet gives the part up, as that
+  sheet says: what was kept of it goes, and with nothing handed in nothing of the sitting is left. «Salir del examen»
+  on the pause sheet takes nothing back: that sheet says that the part goes on from where it was, so the part is left
+  as it stands, as when the app is closed there, and the tab offers it again. With two tabs open, what one tab hands
+  in stays when the other, left inside that part, is hidden again or gives its part up: what a tab saves of an exam
+  never replaces what the other tab saved further on (more parts handed in, the message of part 4 handed in, a
+  finished result, an exam passed). A second attempt that one tab gives up, which puts the last result back, goes on
+  in the other tab if that tab is still inside it.
   The exam tab and the exam's briefing say what each part takes, reckoned by one function of the engine
   (`gnCourse.examTimes`) from the exam file and the clips: a part on a clock says its limit («hasta 25 min»), the
   listening part the time its audios take (for each one the time to read, the clip twice and the time to answer,
