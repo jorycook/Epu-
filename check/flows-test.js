@@ -107,7 +107,8 @@
 //      parts on a clock of their own (reading, mediation, writing) put aside for 30 minutes: the part still open
 //      behind the pause sheet, with its own words and its two controls, the paper covered, nothing handed in, and at
 //      «Seguir» the clock where it was and the answers kept; the two orders of the return and a frozen page; «Salir
-//      del examen» from the pause; never over the answer sheet, the hand-in sheet or the quit sheet (the clock waits
+//      del examen» from the pause, which leaves the part as it stands (its seconds, an answer marked in the listening
+//      part); never over the answer sheet, the hand-in sheet or the quit sheet (the clock waits
 //      there without a word); with the page in front a part's time still runs out and the part is handed in; the
 //      listening part with its audio pauses as it always did, and read from its transcript (the sound file
 //      refused) it waits like the others; the briefing's line on time. A reading put aside for 5 minutes: its
@@ -119,8 +120,10 @@
 //      about the level's last unit, read from the course. A part of the level exam left under way is kept as it
 //      stands: part 4 with a message and part 1 with two answers, the page dropped and opened again (the tab's card,
 //      the message in the box or the answers marked, the clock going on from what was left and the screen saying
-//      so; the rating taken up where it was); «Salir» from the quit sheet and from the pause sheet leaves nothing
-//      of the part; a sitting saved by the build published before (docs/ of commit f9d98cc, read from the
+//      so; the rating taken up where it was); «Salir» from the quit sheet leaves nothing of the part, as that sheet
+//      says, and «Salir del examen» on the pause sheet, which says that the part goes on from where it was, keeps
+//      it (the message and its time, the tab's offer, the part opened again as it stood); a sitting saved by the
+//      build published before (docs/ of commit f9d98cc, read from the
 //      repository's history and served in this build's place) opens as before; a sitting given up in one tab while
 //      another tab saves. A week test or a mini exam left under way is kept too (the saved field `runs`): five
 //      questions answered and the page dropped, the test's first page offers to go on with one line reckoned from
@@ -6060,10 +6063,18 @@ async function partK(browser) {
       check(pausedWell(sh) && left - now >= 0 && left - now <= 1 && /Parte 1 de 5/.test(await text(page)), 'part 1 frozen for 30 minutes with no word of it: the tick that comes more than 3 seconds late brings the pause sheet, and the gap is not counted', { sh, left, now });
       m = await goOn(page);
       check(m.left0 === now && m.off <= 1.5 && handed(await saved(page)) === handed(before), 'and «Seguir» takes it up from there, nothing handed in', m);
-      /* the pause sheet's other way: out of the exam, with nothing handed in */
+      /* the pause sheet's other way: out of the exam, with nothing handed in. The sheet's one sentence says that the
+         part goes on from where it was, so this way out takes nothing of the part back: its seconds stay saved, and
+         the tab offers the part (what the part held is walked in K5) */
       await aside(page, 5 * MIN);
+      const stood = await leftOf(page);
+      const limit1 = await page.evaluate(() => window.__gnExtra['exam-a1'].parts.P1.minutes * 60);
       await tap(page, exact('Salir del examen'), 700);
-      check((await screenOf(page)) === 'ExamTab' && kept(await saved(page)) === kept(before), '«Salir del examen» on the pause sheet leads to the exam tab, with no part handed in', { on: await screenOf(page), exams: (await saved(page)).exams });
+      s = await saved(page);
+      const e1 = (s.exams || {}).A1 || {};
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && handed(s) === handed(before), '«Salir del examen» on the pause sheet leads to the exam tab, with no part handed in', { on: await screenOf(page), exams: s.exams });
+      check(e1.partial === true && !!e1.used && stood > 0 && Math.abs(e1.used.P1 - (limit1 - stood)) <= 1 && /EN CURSO/.test(t) && /Seguir con la parte 1/.test(t), 'and the part is kept as it stood, as the sheet\'s sentence says: its seconds are saved (used.P1: ' + (limit1 - stood) + ' of ' + limit1 + ') and the tab offers «Seguir con la parte 1»', { exams: s.exams, stood, tab: t.slice(0, 200) });
     });
 
     await step('K2 the pause sheet never opens over a sheet that asks', async () => {
@@ -6126,6 +6137,8 @@ async function partK(browser) {
       t = await text(page);
       if (!heard || !/cada audio suena dos veces/.test(t)) pass('the listening part has no audio in this build: its own pause is not walked');
       else {
+        /* an answer marked while the first audio is on (its options are open from the start) */
+        await tap(page, option(E.P2[0], E.P2[0].answer), 300);
         const before = await saved(page);
         await aside(page, 5 * MIN);
         let sh = await sheetsOf(page);
@@ -6134,6 +6147,15 @@ async function partK(browser) {
         await tap(page, exact('Seguir'), 900);
         t = await text(page);
         check(!(await sheetsOf(page)).length && /Parte 2 de 5/.test(t) && !/Se terminó el tiempo/.test(t), 'and «Seguir» goes on with the part', t.slice(0, 160));
+        /* the sheet's other way out takes nothing back either: the answer marked stays saved, nothing is handed in,
+           and the tab offers the part */
+        await aside(page, 2 * MIN);
+        sh = await sheetsOf(page);
+        await tap(page, exact('Salir del examen'), 700);
+        s = await saved(page);
+        const e = (s.exams || {}).A1 || {};
+        t = await text(page);
+        check(sh.length === 1 && sh[0].label === 'Escucha en pausa' && (await screenOf(page)) === 'ExamTab' && handed(s) === handed(before) && !!e.a && e.a[E.P2[0].id] === E.P2[0].answer && /Seguir con la parte 2/.test(t), 'put aside again and left by its pause sheet\'s «Salir del examen»: the answer marked is kept, nothing is handed in, and the tab offers «Seguir con la parte 2»', { sh: sh.map((x) => x.label), a: e.a, done: e.done, tab: t.slice(0, 200) });
       }
       await ctx.close();
       /* read from its transcript (its sound file refused) it has a clock of its own, and waits like the other parts */
@@ -6544,17 +6566,6 @@ async function partK(browser) {
       t = await text(page);
       check(!!kept1 && !!kept1.a && kept1.a[E.P1[0].id] === E.P1[0].answer && sh.length === 1 && /Todavía no entregaste ninguna parte, así que no se guarda nada\./.test(sh[0].text) && (await screenOf(page)) === 'ExamTab' && !(s.exams || {}).A1 && !/EN CURSO/.test(t) && kept(s) === kept(before) && JSON.stringify(s.seen) === JSON.stringify(before.seen), 'part 1 with an answer (kept while the part was open) left by the quit sheet, which says «Todavía no entregaste ninguna parte, así que no se guarda nada.»: nothing of the sitting is left, the tab offers the exam as new, and the day is no day with study', { kept1, sheet: sh.map((x) => x.text), exams: s.exams, seen: s.seen });
       await ctx.close();
-      /* the pause sheet's way out does the same */
-      ({ ctx, page } = await learner('the level exam, part 1 given up from the pause', atExam(0)));
-      await toExam(page, 1);
-      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
-      await page.clock.runFor(20 * 1000);
-      await aside(page, 5 * MIN);
-      const paused = await examOf(page);
-      await tap(page, exact('Salir del examen'), 700);
-      s = await saved(page);
-      check(!!paused && !!paused.used && paused.used.P1 >= 19 && paused.used.P1 <= 25 && (await screenOf(page)) === 'ExamTab' && !(s.exams || {}).A1, 'put aside (the answer and the 20 seconds spent are kept when the page is hidden: the 5 minutes away are not) and left by the pause sheet\'s «Salir del examen»: nothing of the sitting is left either', { paused, exams: s.exams });
-      await ctx.close();
       /* parts handed in: they stay, and what was written in the part given up goes */
       ({ ctx, page } = await learner('the level exam, part 4 given up', atExam(3)));
       await toExam(page, 4);
@@ -6574,6 +6585,54 @@ async function partK(browser) {
       await fromTab(page, 4);
       const left = await leftOf(page);
       check((await box(page).inputValue()) === '' && left >= limit - 2 && left <= limit && !(await resumedOf(page)).said, 'and part 4 opens again empty, on its whole clock, with no line about time that was left', { left, limit });
+    });
+
+    /* The pause sheet's way out is no «Salir» of that kind. Its one sentence says that the part goes on from where it
+       was, and no word of it says that anything is lost: «Salir del examen» there leaves the part as it stands, as
+       closing the app would, and the part goes on another day. (It dropped the part without a word once.) */
+    await step('K5 «Salir del examen» on the pause sheet keeps the part', async () => {
+      /* part 4: a message, six minutes of writing at the screen, a call of two minutes */
+      ({ ctx, page } = await learner('the level exam, part 4 left from the pause', atExam(3)));
+      await toExam(page, 4);
+      const limit = await limitOf(page, 'P4');
+      const whole = await normed(page, E.P4[0]);
+      await box(page).fill(E.P4[0]);
+      await page.waitForTimeout(200);
+      await page.clock.runFor(6 * MIN);
+      const left0 = await leftOf(page);
+      await aside(page, 2 * MIN);
+      let sh = await sheetsOf(page);
+      await tap(page, exact('Salir del examen'), 700);
+      let e = await examOf(page);
+      t = await text(page);
+      check(pausedWell(sh) && !/se pierde|no se guarda|perd/i.test(sh[0].text), 'part 4 with a message, back from a call: the pause sheet is up, and nothing on it says that leaving loses anything', sh);
+      check((await screenOf(page)) === 'ExamTab' && !!e && e.partial === true && (e.done || []).join() === 'P1,P2,P3' && !!e.text && e.text[0] === whole && !!e.used && limit - left0 >= 359 && Math.abs(e.used.P4 - (limit - left0)) <= 1, '«Salir del examen» on that sheet leads to the exam tab and takes nothing of the part back: the message is saved whole, with the seconds spent at the screen (used.P4: ' + (limit - left0) + ' of ' + limit + '; the two minutes away are not in them), and nothing is handed in', e && { done: e.done, text: e.text, used: e.used, left0 });
+      check(/EN CURSO/.test(t) && t.includes('3 de 5 partes entregadas.') && /Seguir con la parte 4/.test(t), 'the tab says «3 de 5 partes entregadas.» and offers «Seguir con la parte 4»', t.slice(0, 300));
+      await fromTab(page, 4);
+      const left1 = await leftOf(page);
+      const back = await box(page).inputValue();
+      let said = await resumedOf(page);
+      check(back === whole && left1 > 0 && left1 <= left0 + 1 && left0 - left1 <= 3 && said.said === 1 && said.polite, 'and «Seguir con la parte 4» opens the part with the message in the box, its clock going on from what was left (' + left0 + ' s), and the screen says «' + RESUMED + '» once', { back, left0, left1, said });
+      await ctx.close();
+      /* part 1, nothing handed in yet: an answer and twenty seconds */
+      ({ ctx, page } = await learner('the level exam, part 1 left from the pause', atExam(0)));
+      await toExam(page, 1);
+      const limit1 = await limitOf(page, 'P1');
+      const before = await saved(page);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await page.clock.runFor(20 * 1000);
+      const stood = await leftOf(page);
+      await aside(page, 5 * MIN);
+      await tap(page, exact('Salir del examen'), 700);
+      s = await saved(page);
+      e = (s.exams || {}).A1 || null;
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && !!e && e.partial === true && Array.isArray(e.done) && !e.done.length && !!e.a && e.a[E.P1[0].id] === E.P1[0].answer && !!e.used && limit1 - stood >= 19 && Math.abs(e.used.P1 - (limit1 - stood)) <= 1 && JSON.stringify(s.seen) === JSON.stringify(before.seen), 'part 1 with one answer, put aside and left by the pause sheet\'s «Salir del examen»: the answer and the seconds spent at the screen are kept (the 5 minutes away are not in them), nothing is handed in, and the day is no day with study', { e, stood, seen: s.seen });
+      check(/EN CURSO/.test(t) && t.includes('Todavía no entregaste ninguna parte.') && /Seguir con la parte 1/.test(t), 'the tab says «Todavía no entregaste ninguna parte.» and offers «Seguir con la parte 1»', t.slice(0, 300));
+      const brief = await fromTab(page, 1);
+      const left2 = await leftOf(page);
+      said = await resumedOf(page);
+      check(brief.includes('Lo que hiciste quedó guardado.') && await pressed(page, option(E.P1[0], E.P1[0].answer)) && left2 > 0 && left2 <= stood + 1 && stood - left2 <= 3 && said.said === 1, 'and the part opens with the answer marked and its clock going on from what was left (' + stood + ' s)', { brief: brief.slice(0, 200), stood, left2, said });
     });
 
     await step('K5 a sitting saved by the build published before', async () => {

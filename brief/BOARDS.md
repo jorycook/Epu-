@@ -855,11 +855,13 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   is handed in), the part shows what was picked or written, its clock starts from what was left, and a line between
   the band and the paper says "Seguís con el tiempo que te quedaba." (a `role="status"` element that is always
   there) until the learner moves on to another question or writes. Part 4 with a criterion already rated, or with
-  its time used up, opens on its rating. "Salir" from the quit sheet and "Salir del examen" from the pause sheet
-  give the part up (`dropDraft`): with parts handed in the sitting is saved without what the part under way held,
-  and with none the sitting is dropped through the engine's save (`save({ exam: { level, drop: true } })`), which
-  puts the last finished result back on the card when the sitting carried one. A practice attempt after an Apto
-  keeps nothing, as before.
+  its time used up, opens on its rating. "Salir" from the quit sheet gives the part up (`dropDraft`), as that sheet
+  says: with parts handed in the sitting is saved without what the part under way held, and with none the sitting
+  is dropped through the engine's save (`save({ exam: { level, drop: true } })`), which puts the last finished
+  result back on the card when the sitting carried one. "Salir del examen" on the pause sheet is another thing
+  (`pausedOut`): that sheet's one sentence says that the part goes on from where it was, so this way out keeps the
+  part as it stands (`saveDraft`), as closing the app there does, and the tab offers "Seguir con la parte N". A
+  practice attempt after an Apto keeps nothing, as before.
 
 ## Row 7 · y 7704 · "Read, type, speak: the suite inside the app"
 

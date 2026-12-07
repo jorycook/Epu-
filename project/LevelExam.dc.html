@@ -793,7 +793,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ pausedNoStart }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ resumeSilent }}" style="margin-top: 4px; height: 50px; border-radius: 16px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 4px 0 #1B2440; color: #1B2440; font-weight: 800; font-size: 15px">Seguir sin sonido</button>
 </sc-if>
-<a href="ExamTab.dc.html" onClick="{{ toTab }}" style="height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #C7361E">Salir del examen</a>
+<a href="ExamTab.dc.html" onClick="{{ pausedOut }}" style="height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #C7361E">Salir del examen</a>
 </div>
 </div>
 </sc-if>
@@ -1651,9 +1651,10 @@ if (!this.props.go || !s.live || !k || s.done.indexOf(k) >= 0 || !M.has[k] || (e
 const used = this.timedNow() ? Object.assign({}, s.used, { [k]: Math.max(0, M.min[k] * 60 - s.t) }) : s.used;
 this.savePartial(Object.assign({}, s, { used }));
 }
-/* «Salir» from the quit sheet or the pause sheet gives up the part under way, as the sheets say: what was kept of it
-   while it was open is dropped, and what was handed in stays. With nothing handed in nothing of the sitting is
-   left (the engine's save: the last finished result goes back on the card, or the sitting goes altogether) */
+/* «Salir» from the quit sheet gives up the part under way, as that sheet says: what was kept of it while it was open
+   is dropped, and what was handed in stays. With nothing handed in nothing of the sitting is left (the engine's
+   save: the last finished result goes back on the card, or the sitting goes altogether). The pause sheet's «Salir
+   del examen» is not this: it leaves the part as it stands (pausedOut) */
 dropDraft() {
 const s = this.state;
 const M = this.model();
@@ -2407,7 +2408,7 @@ quitText: qText,
 toTab: (e) => {
 this.hush();
 this.clockOff();
-/* «Salir» with a part on the paper (the quit sheet, the pause sheet): what was kept of that part is dropped */
+/* «Salir» with a part on the paper (the quit sheet, which says so): what was kept of that part is dropped */
 if (running) this.dropDraft();
 /* leaving a second attempt before anything is handed in puts the last result back on the card */
 const last = this.props.app && this.props.app.exam;
@@ -2421,6 +2422,18 @@ resumedOn: !!s.resumed && running && !none,
 later: (e) => {
 this.hush();
 this.clockOff();
+const last = this.props.app && this.props.app.exam;
+if (this.props.save && last && last.again && !last.partial) this.props.save({ exam: Object.assign({}, last, { again: false }) });
+nav('ExamTab')(e);
+},
+/* «Salir del examen» on the pause sheet. That sheet says that the part goes on from where it was, and nothing on it
+   says that anything is lost: this way out takes nothing back. The part is kept as it stands (what was picked or
+   written, and the seconds its clock had spent), as it is when the app is closed there, and the exam tab offers it
+   again. Giving a part up is the quit sheet's «Salir», which says so */
+pausedOut: (e) => {
+this.hush();
+this.clockOff();
+this.saveDraft();
 const last = this.props.app && this.props.app.exam;
 if (this.props.save && last && last.again && !last.partial) this.props.save({ exam: Object.assign({}, last, { again: false }) });
 nav('ExamTab')(e);
