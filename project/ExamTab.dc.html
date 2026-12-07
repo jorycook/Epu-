@@ -148,7 +148,9 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
    card says how many are («Hoy hay 5 escritas.»), counted as Progreso counts them.
    A mini exam is made of the week tests of its half of the level (gnCourse.minis: 20 of their questions, 20 minutes):
    it says "En preparación" until those tests are written, waits behind the last of them, then opens on the exam-style
-   runner (Exam, set 'mini1' or 'mini2') and shows its last result here. */
+   runner (Exam, set 'mini1' or 'mini2') and shows its last result here. One left under way (the app's `runs`, kept by
+   the runner under the mini exam's id) says where it stands in the place of that line («Vas por la pregunta 6 de 20 y
+   te quedan 14:26.») and its button reads «Seguir»: the runner opens it where it was. */
 const KEYS = ['P1', 'P2', 'P3', 'P4', 'P5'];
 const SHORT = { P1: 'Lectura', P2: 'Escucha', P3: 'Mediación', P4: 'Escritura', P5: 'Oral' };
 /* is every part of the level's exam written? (the same reading of the content as LevelExam) */
@@ -228,6 +230,8 @@ const minis = (C.minis ? C.minis(lv) : []).map((m) => {
 const res = tests[m.id] || null;
 const waits = m.ready && !tests[C.withLevel(lv, () => C.sid(m.after, 't'))];
 const open = m.ready && !waits;
+/* the mini exam left under way, if there is one */
+const run = (open && (app.runs || {})[m.id]) || null;
 const span = m.units.length > 1 ? 'las semanas ' + m.units[0] + ' a ' + m.after : 'la semana ' + m.after;
 const start = (e) => {
 if (this.props.save) this.props.save({ set: 'mini' + m.n, tp: 0 });
@@ -235,16 +239,17 @@ nav('Exam')(e);
 };
 return {
 title: 'Mini examen ' + m.n,
-sub: res && open ? 'Último resultado: ' + res.score + ' de ' + res.of + (res.at ? ' · ' + dayEs(C.today(res.at)) : '')
+sub: run ? 'Vas por la pregunta ' + (run.i + 1) + ' de ' + run.ids.length + ' y te quedan ' + Math.floor(run.left / 60) + ':' + (run.left % 60 < 10 ? '0' : '') + (run.left % 60) + '.'
+: res && open ? 'Último resultado: ' + res.score + ' de ' + res.of + (res.at ? ' · ' + dayEs(C.today(res.at)) : '')
 : m.ready ? m.items.length + ' preguntas' + (open ? ' de ' + span : '') + ' · ' + Math.round(m.seconds / 60) + ' min'
 : '20 min · mejor después de la unidad ' + (m.after || (m.n === 1 ? mid : units || mid)),
 shut: !open,
 open,
 chip: !m.ready ? 'En preparación' : 'Después de la semana ' + m.after,
-cta: res ? 'Otra vez' : 'Empezar',
-aria: (res ? 'Hacer otra vez el mini examen ' : 'Empezar el mini examen ') + m.n,
-bg: res ? '#FFFFFF' : '#2F4FD0',
-ink: res ? '#1B2440' : '#FFFFFF',
+cta: run ? 'Seguir' : res ? 'Otra vez' : 'Empezar',
+aria: (run ? 'Seguir con el mini examen ' : res ? 'Hacer otra vez el mini examen ' : 'Empezar el mini examen ') + m.n,
+bg: res && !run ? '#FFFFFF' : '#2F4FD0',
+ink: res && !run ? '#1B2440' : '#FFFFFF',
 start: open ? start : (e) => { if (this.props.go) e.preventDefault(); },
 rule: m.n === 1 ? 'none' : '2px solid #EEF0F6',
 };

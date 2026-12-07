@@ -545,6 +545,16 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   question, to a polite status line said once, "El reloj esperó mientras no estabas."; the note keeps its room, so
   nothing on the page moves. `used` in a saved result is the time at the screen. With the page in front the clock
   at 0 still ends the run.
+  A week test or a mini exam left under way is kept as it stands (`save({ run: { id, ids, a, i, left } })`, the
+  engine's `runs`, under the test's id): at each "Siguiente", with the question the learner goes on to, and when the
+  page is hidden, with the answer under way. Nothing is kept with nothing answered, for a day's three questions, or
+  once the run has ended. Opened again from the test's first page or from the Examen tab, the runner starts on the
+  question reached with the answers and the seconds that were left (`app.runs[id]`, which the engine hands over
+  only while the run's questions are the ones the test asks), and the band's note gives its place, until the next
+  question, to "Seguís donde estabas." The result takes the run away in the same save, so `finish()` does nothing
+  for it; "Salir sin guardar" drops it (`save({ run: { id, drop: true } })`), and the cross of a run opened again
+  asks first, as it does for any test with something answered. The week test's clock is the engine's
+  (`gnCourse.TEST_SECONDS`), the one its first page tells.
   A third set, the mini exams (`set: 'mini1'` or `'mini2'`, from the Examen tab): the band reads "MINI EXAMEN 1", the
   questions are `gnCourse.mini`'s 20 on a 20-minute clock, the result is saved under its own id (`a1m1`) when the
   exam ends, and both ways out of the result page (the cross and "Siguiente") lead back to the Examen tab.
@@ -669,7 +679,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   the clip's own cues (`gnSound.cues`, `gnCourse.cueLine`), with the stand-in by the lines' lengths. The tag «voz
   sintética» stands at that line's right end when the clip is a voice model's.
 - WeekTest: intro ("Prueba de la semana", 20 preguntas, one 20-minute clock, "Por área" counts, "Empezar la prueba" → Exam set
-  'test') and result (score 56px, the result's `<h1>`: for a screen reader it says what it is, "Prueba de la semana: 16 de 20",
+  'test'; with the test left under way, `app.runs[sid]`, the button reads "Eku'ejey · Seguir con la prueba" and one
+  line over it says where the test stands, reckoned from the run: "Vas por la pregunta 6 de 20 y te quedan 14:26.")
+  and result (score 56px, the result's `<h1>`: for a screen reader it says what it is, "Prueba de la semana: 16 de 20",
   the words clipped to 1 px and the drawn "/ 20" hidden from it; the praise stamp by share ≥ 0.8 / ≥ 0.6 / else with Spanish "¡Excelente!" / "¡Muy bien!" /
   "Seguí practicando" and the Guarani accent from the glossary, bars per area with "Punto débil", "6 errores fueron a tu
   cuaderno", "Ver errores", "A la semana 2"). Designed moment: the result of a1u01t, 16/20 with Escucha weak. The
@@ -795,7 +807,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   made of the week tests of its half of the level (`gnCourse.minis`): not written yet, "20 min · mejor después de la
   unidad 8" and the chip "En preparación"; written but behind a week test still to take, "20 preguntas · 20 min" and the
   chip "Después de la semana 4"; open, "20 preguntas de las semanas 1 a 4 · 20 min" and the button "Empezar" (→ Exam,
-  `save({ set: 'mini1' })`); taken, "Último resultado: 18 de 20 · martes 10 de noviembre" and "Otra vez"; last result if any; a line: "Es una constancia de la app, no un certificado oficial.
+  `save({ set: 'mini1' })`); taken, "Último resultado: 18 de 20 · martes 10 de noviembre" and "Otra vez"; left under
+  way (`app.runs[id]`), "Vas por la pregunta 6 de 20 y te quedan 14:26." and the button "Seguir", blue as "Empezar"
+  is, whether or not the mini exam was taken before; last result if any; a line: "Es una constancia de la app, no un certificado oficial.
   En Paraguay no hay hoy un examen oficial de guaraní por niveles." Taken state shows "Apto · autoevaluado".
 - LevelExam (one component, every view): briefing (under the title "Hasta 55 minutos, en una sesión o en varias.", the sum of
   what the parts take; the five pruebas, each with what it takes as the exam tab says it, "hasta 25 min", "cerca de 1 min" over

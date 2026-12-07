@@ -388,6 +388,9 @@
     /* the synthetic voice's switch (Progreso): on unless the save says false, so a save from before the switch
        existed, or one that holds anything else there, loads with the voice on */
     s.voice = from.voice !== false;
+    /* the week tests and mini exams left under way, by the test's id: each read back against the course and the
+       results (gnCourse.runOk: every value checked); one that does not fit is dropped alone */
+    s.runs = each(from.runs, function (r, id) { return C.runOk(r, id, s.tests); });
     return s;
   }
 
@@ -413,6 +416,8 @@
         /* …and used (the «lo usé» log) and sealed (the day sealed last, and when) */
         from.used = json('used', undefined);
         from.sealed = json('sealed', null);
+        /* …and runs (the tests left under way) */
+        from.runs = json('runs', undefined);
       } else {
         var text = stored();
         from = load(text) || {};
@@ -448,6 +453,8 @@
   FIELDS.push('used', 'sealed');
   /* doneMore: the later steps of the days, a second time (LATER, above): always worked out from `done` as it is saved */
   FIELDS.push('doneMore');
+  /* runs: the week tests and mini exams left under way, by the test's id (gnCourse.runOk) */
+  FIELDS.push('runs');
   /* each field as it is saved, in JSON (undefined: not saved) */
   function fieldTexts(s) {
     var out = {};
@@ -531,6 +538,13 @@
         var gone = (obj(old) && Array.isArray(old.log) ? old.log : []).map(function (e) { return JSON.stringify(e); }).filter(function (t) { return mineLog.indexOf(t) < 0; });
         var theirs = (obj(base.used) && Array.isArray(base.used.log) ? base.used.log : []).filter(function (e) { return gone.indexOf(JSON.stringify(e)) < 0; });
         out.used = usedOk({ log: theirs.concat(obj(mine) && Array.isArray(mine.log) ? mine.log : []), more: Math.max((obj(base.used) && base.used.more) || 0, (obj(mine) && mine.more) || 0) });
+      } else if (k === 'runs') {
+        /* the tests left under way: a run this tab changed replaces that run only, and one it took away (the test
+           ended here, or was given up) is taken away; the other tab's other runs stay */
+        var runs = Object.assign({}, obj(base.runs) || {});
+        Object.keys(obj(mine) || {}).forEach(function (id) { if (changed(mine[id], (obj(old) || {})[id])) runs[id] = mine[id]; });
+        Object.keys(obj(old) || {}).forEach(function (id) { if (!(id in (obj(mine) || {}))) delete runs[id]; });
+        out.runs = runs;
       } else out[k] = mine;
     });
     return out;

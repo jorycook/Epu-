@@ -59,7 +59,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-for>
 </div>
 <div style="flex-grow: 1"></div>
-<a href="Exam.dc.html" onClick="{{ start }}" style="flex-shrink: 0; height: 54px; border-radius: 16px; background: #1B2440; border: 2px solid #1B2440; box-shadow: 0 4px 0 #2F4FD0; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Ñepyrũ</span> · Empezar la prueba</span></a>
+<sc-if value="{{ going }}" hint-placeholder-val="{{ false }}"><div style="flex-shrink: 0; margin-bottom: 10px; font-size: 13px; font-weight: 700; line-height: 1.45; text-align: center">{{ goingLine }}</div></sc-if>
+<a href="Exam.dc.html" onClick="{{ start }}" style="flex-shrink: 0; height: 54px; border-radius: 16px; background: #1B2440; border: 2px solid #1B2440; box-shadow: 0 4px 0 #2F4FD0; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center"><sc-if value="{{ fromStart }}" hint-placeholder-val="{{ true }}"><span><span lang="gn">Ñepyrũ</span> · Empezar la prueba</span></sc-if><sc-if value="{{ going }}" hint-placeholder-val="{{ false }}"><span><span lang="gn">Eku'ejey</span> · Seguir con la prueba</span></sc-if></a>
 </sc-if>
 
 <sc-if value="{{ notReady }}" hint-placeholder-val="{{ false }}">
@@ -172,7 +173,11 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["result","intro"],"default":"result"},"go":{"editor":null},"app":{"editor":null},"save":{"editor":null},"miss":{"editor":null},"reviewed":{"editor":null},"level":{"editor":null},"$preview":{"width":390,"height":844}}'>
 /* The week test, day 7 of every unit: its intro (the unit's questions in exam format, on one 20-minute clock, counted
    by area) and, once it is taken, its result: the score, the teacher's stamp, the stamp card, the bars by area and
-   where the mistakes went. The test itself runs on Exam with set 'test', which saves { result } and comes back here. */
+   where the mistakes went. The test itself runs on Exam with set 'test', which saves { result } and comes back here.
+   A test left under way (the app's `runs`, kept by the runner under the test's id) is offered on the intro: one line
+   says the question reached, of how many, and the time left («Vas por la pregunta 6 de 20 y te quedan 14:26.»), and
+   the button reads «Seguir con la prueba» in the place of «Empezar la prueba». The runner opens it where it was. */
+/* the week test's clock, when the engine does not say it (gnCourse.TEST_SECONDS) */
 const TEST_SECONDS = 1200;
 const AREA_KEYS = ['vocab', 'grammar', 'reading', 'listening', 'mediation', 'sound'];
 /* the teacher's stamp by share: 80 % and up, 60 % and up, and below that. The praise is the glossary's (Guarani first,
@@ -220,6 +225,9 @@ class Component extends DCLogic {
       const n = unit.n || 1;
       const sid = C.sid(n, 't');
       const res = (app.tests || {})[sid] || null;
+      /* the test left under way, if there is one (never beside a result: gnCourse.runOk) */
+      const run = (!res && (app.runs || {})[sid]) || null;
+      const limit = C.TEST_SECONDS || TEST_SECONDS;
       /* the unit's test is a list of item ids; an item not written yet is left out */
       const test = (Array.isArray(unit.test) ? unit.test : []).map((x) => (typeof x === 'string' ? C.item(x) : x)).filter((x) => x && typeof x === 'object');
       const counts = {};
@@ -307,7 +315,7 @@ class Component extends DCLogic {
           waiveLine: waived ? 'Con 80 % o más, las lecturas y escuchas de la semana ' + n + ' ya cuentan como hechas.' : '',
           score,
           of,
-          usedLine: (res.used != null ? fmt(res.used) + ' de ' + fmt(TEST_SECONDS) + ' · ' : '') + 'sin pistas',
+          usedLine: (res.used != null ? fmt(res.used) + ' de ' + fmt(limit) + ' · ' : '') + 'sin pistas',
           hasGn: !!st.gn,
           stampGn: st.gn,
           stampEs: st.es.map((t) => ({ t })),
@@ -337,7 +345,11 @@ class Component extends DCLogic {
         intro: !res && test.length > 0,
         notReady: !res && test.length === 0,
         result: !!res,
-        introLine: questions(test.length) + ' en formato de examen, con un solo reloj de ' + Math.round(TEST_SECONDS / 60) + ' minutos. Sin pistas ni glosas: las respuestas y las explicaciones, al final. Cada error va a tu cuaderno.',
+        introLine: questions(test.length) + ' en formato de examen, con un solo reloj de ' + Math.round(limit / 60) + ' minutos. Sin pistas ni glosas: las respuestas y las explicaciones, al final. Cada error va a tu cuaderno.',
+        /* a test left under way: where it stands, reckoned from the run, and the button goes on with it */
+        going: !!run,
+        fromStart: !run,
+        goingLine: run ? 'Vas por la pregunta ' + (run.i + 1) + ' de ' + run.ids.length + ' y te quedan ' + fmt(run.left) + '.' : '',
         plan: AREA_KEYS.filter((k) => counts[k]).map((k) => ({ es: C.area(k).es, count: questions(counts[k]) })),
         r,
         ro,

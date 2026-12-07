@@ -20,8 +20,9 @@
 // The states of «exams and the clock» are looked at with them, on both phones: the exam-style runner's band when the
 // learner is back from having put the page aside, the level exam's briefing with its line on the clocks, the pause
 // sheet over a part of the level exam that was put aside, the exam tab with what each part takes once the exam's
-// audio is in, the tab's card of a sitting with nothing handed in yet, and a part opened again with the line about
-// the time that was left.
+// audio is in, the tab's card of a sitting with nothing handed in yet, a part opened again with the line about
+// the time that was left, and a week test and a mini exam left under way: the week test's first page and the tab's
+// card with the line that says where the test stands, and the runner opened again.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2653,7 +2654,9 @@ async function fontsUsed(page, cdp, facts) {
          A page put aside and brought back (this Chromium never says «hidden» by itself: the page is told what a
          phone tells it, visibilityState and the event, and then that it is visible again). The exam-style runner's
          band then says, in its note's place, that the clock waited: the line lies inside the band, under its title,
-         on a week test (whose note takes two lines) and on a day's step (one line). The level exam's states follow. */
+         on a week test (whose note takes two lines) and on a day's step (one line); a run opened again says its own
+         line in the same place, and is measured the same way. The level exam's states follow, and then the tests
+         left under way. */
       {
         const away = async (pg) => {
           await pg.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
@@ -2662,7 +2665,7 @@ async function fontsUsed(page, cdp, facts) {
           await pg.waitForTimeout(350);
         };
         const bandFits = () => {
-          const line = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((el) => /El reloj esperó mientras no estabas\./.test(el.textContent))[0];
+          const line = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((el) => /El reloj esperó mientras no estabas\.|Seguís donde estabas\./.test(el.textContent))[0];
           const head = document.querySelector('#gn-stage h1');
           const band = head && head.parentElement;
           if (!line || !band || !band.contains(line)) return 'no status line in the band';
@@ -2729,6 +2732,68 @@ async function fontsUsed(page, cdp, facts) {
         };
         await seeState('ExamTab', 'a sitting with nothing handed in yet', hook('ExamTab', underWay), [audioIn], 'Todavía no entregaste ninguna parte.');
         await seeState('LevelExam', 'part 1 opened again, the line about the time that was left', hook('LevelExam', underWay), [tapOn('Seguir con la parte 1', 700)], 'Seguís con el tiempo que te quedaba.', lineFits, true);
+        /* a week test and a mini exam left under way, each on its last question with a second gone from its clock:
+           the most that the line about it can say («Vas por la pregunta 20 de 20 y te quedan 19:59.»). The week
+           test's first page says the line over its button, on one line, and the button offers to go on; the Examen
+           tab's card says it beside «Seguir», where it ends before the button (at its longest it fills its box to
+           within a pixel on the 390-px phone, so it may take two lines, as the card's line about the last result
+           does: never more); and the runner opened again says, in its band's note's place, that the learner goes on
+           from where they were */
+        const going = await page.evaluate((tests) => {
+          const C = window.gnCourse;
+          C.setLevel('A1');
+          const whole = (it) => (it.kind === 'build' ? it.tiles.map((_, k) => k) : it.answer);
+          const runOf = (id) => { const t = C.asked(id); return t ? { ids: t.ids, a: t.items.map((it, k) => (k < t.ids.length - 1 ? whole(it) : null)), i: t.ids.length - 1, left: t.seconds - 1, at: Date.now() - 3600e3 } : null; };
+          const mini = C.minis('A1').filter((m) => m.ready && runOf(m.id))[0] || null;
+          const weeks = mini ? C.sessions().filter((s) => s.ready && s.unit <= mini.after) : [];
+          return { tests: tests.map((id) => ({ id, run: runOf(id) })).filter((x) => x.run), mini: mini ? { id: mini.id, run: runOf(mini.id), days: weeks.filter((s) => s.kind !== 'test').map((s) => s.id), tests: weeks.filter((s) => s.kind === 'test').map((s) => s.id) } : null };
+        }, W.units.map((u) => u.test));
+        const lineOf = (run) => `Vas por la pregunta ${run.i + 1} de ${run.ids.length} y te quedan ${Math.floor(run.left / 60)}:${String(run.left % 60).padStart(2, '0')}.`;
+        const goingFits = () => {
+          const stage = document.querySelector('#gn-stage');
+          const host = document.querySelector('#gn-stage > .sc-host');
+          const go = [...stage.querySelectorAll('a')].filter((a) => /Seguir con la prueba/.test(a.textContent))[0];
+          const line = [...stage.querySelectorAll('div, span')].filter((d) => !d.children.length && /^Vas por la pregunta \d+ de \d+ y te quedan \d+:\d\d\.$/.test(d.textContent.trim()))[0];
+          const card = [...stage.querySelectorAll('div')].filter((d) => d.firstElementChild && d.firstElementChild.textContent.trim() === 'Por área')[0];
+          if (!go || !line || !card) return 'no line between the test\'s areas and a button to go on';
+          const words = document.createRange();
+          words.selectNodeContents(line);
+          const a = words.getBoundingClientRect();
+          const b = go.getBoundingClientRect();
+          const c = card.getBoundingClientRect();
+          const h = host.getBoundingClientRect();
+          if (words.getClientRects().length !== 1) return `the line takes ${words.getClientRects().length} lines`;
+          if (a.left < h.left + 0.5 || a.right > h.right - 0.5) return `the line (${a.left.toFixed(0)} to ${a.right.toFixed(0)}) leaves the screen`;
+          return a.top < c.bottom - 0.5 || a.bottom > b.top + 0.5 || b.bottom > h.top + (844 - 34) * (h.height / 844) + 0.5 ? `the line (${a.top.toFixed(0)} to ${a.bottom.toFixed(0)}) does not lie between the areas (which end at ${c.bottom.toFixed(0)}) and the button (${b.top.toFixed(0)} to ${b.bottom.toFixed(0)}), or the button ends under the phone's own bar` : '';
+        };
+        const cardFits = () => {
+          const stage = document.querySelector('#gn-stage');
+          const go = [...stage.querySelectorAll('a')].filter((a) => /^Seguir con el mini examen \d+$/.test(a.getAttribute('aria-label') || ''))[0];
+          const line = [...stage.querySelectorAll('div, span')].filter((d) => !d.children.length && /^Vas por la pregunta \d+ de \d+ y te quedan \d+:\d\d\.$/.test(d.textContent.trim()))[0];
+          if (!go || !line) return 'no line beside a button to go on';
+          const words = document.createRange();
+          words.selectNodeContents(line);
+          const a = words.getBoundingClientRect();
+          const b = go.getBoundingClientRect();
+          if (go.textContent.trim() !== 'Seguir') return `the button says «${go.textContent.trim()}»`;
+          if (words.getClientRects().length > 2) return `the line takes ${words.getClientRects().length} lines beside the button`;
+          return a.right > b.left - 4 || a.bottom < b.top || a.top > b.bottom ? `the line (${a.left.toFixed(0)},${a.top.toFixed(0)} to ${a.right.toFixed(0)},${a.bottom.toFixed(0)}) does not end before the button beside it (${b.left.toFixed(0)},${b.top.toFixed(0)} to ${b.right.toFixed(0)},${b.bottom.toFixed(0)})` : '';
+        };
+        const t = going.tests[0];
+        const u = t && W.units.filter((x) => x.test === t.id)[0];
+        if (ok(!!u, 'a week test to leave under way: the course should have a whole unit whose test can be asked', going.tests.map((x) => x.id))) {
+          const st = upTo(byId(u.last), FULL, { cur: u.test, runs: { [t.id]: t.run } });
+          await seeState('WeekTest', 'a test left under way', hook('WeekTest', st), [], lineOf(t.run), goingFits);
+          await seeState('Exam', 'a week test opened again where it was left', hook('Exam', Object.assign({}, st, { set: 'test' })), [], 'Seguís donde estabas.', bandFits);
+        }
+        if (ok(!!going.mini, 'a mini exam to leave under way: the level should have one that is written')) {
+          const m = going.mini;
+          const done = {};
+          m.days.forEach((id) => { done[id] = FULL; });
+          const tests = {};
+          m.tests.forEach((id) => { tests[id] = result(id); });
+          await seeState('ExamTab', 'a mini exam left under way', hook('ExamTab', { level: 'A1', plan: { start: day(-(m.days.length + m.tests.length)), target: null, pace: 'fit', minutes: 30 }, done, tests, runs: { [m.id]: m.run } }), [audioIn], lineOf(m.run), cardFits);
+        }
       }
       await smallCtx.close();
       note(`${n} states of «saying it yourself, and the good moments» and of «exams and the clock» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);
