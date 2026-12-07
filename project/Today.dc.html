@@ -78,7 +78,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 </sc-if>
 <sc-if value="{{ g0 }}" hint-placeholder-val="{{ false }}">
-<a href="{{ teachHref }}" onClick="{{ toTeach }}" style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Ñepyrũ</span> · {{ startLabel }}</span></a>
+<a href="{{ teachHref }}" onClick="{{ toRule }}" style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">{{ startGn }}</span> · {{ startLabel }}</span></a>
 </sc-if>
 <sc-if value="{{ g1 }}" hint-placeholder-val="{{ true }}">
 <a href="Drill.dc.html" onClick="{{ toDrill }}" style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Eku'ejey</span> · Seguir con la práctica</span></a>
@@ -236,6 +236,12 @@ componentDidMount() {
 /* a note left for the drill by «Antes, decilo vos» that never reached it (its screen was not in yet, and the learner
    turned back): it ends where a day's page opens, so that no later drill starts at its round */
 try { if (this.props.go) window.__gnDrillAt = null; } catch (e) { /* nothing was kept */ }
+/* the place kept in a practice that was left (the drill's, which names its day) lasts while the learner stays with
+   that day: it ends where another day's page opens */
+try {
+const kept = this.props.go ? window.__gnDrillPlace : null;
+if (kept && kept.sid !== ((this.props.app && this.props.app.sid) || null)) window.__gnDrillPlace = null;
+} catch (e) { /* nothing was kept */ }
 }
 componentWillUnmount() {
 this.gone = true;
@@ -272,6 +278,12 @@ const r = p.r || 0;
 const gr = day && day.grammar ? day.grammar : null;
 const written = !!gr;
 const points = gr && Array.isArray(gr.points) ? gr.points : [];
+/* the rule left part way: Teach saves its page (tp) on each «Siguiente», and while the rule is not counted yet (g 0)
+   and that page is past the first, the card's button goes on from it. The page the engine gives here is this day's
+   own: the page saved belongs to the session picked, it goes back to 0 when another session is picked (or none),
+   and the engine gives 0 for a day that is in use without having been picked (C.view, handlers.save). So it holds
+   through the week path, Progreso and a return to the app, and is never the page of another day's rule */
+const tp = alone || !written || g !== 0 || points.length < 2 ? 0 : Math.max(0, Math.min(Math.floor(+app.tp) || 0, points.length - 1));
 const forms = gr && gr.compare && Array.isArray(gr.compare.forms) ? gr.compare.forms : [];
 const words = written && day.words && Array.isArray(day.words.words) && day.words.words.length ? day.words : null;
 const skill = written && day.skill && (day.skill.kind === 'reading' || day.skill.kind === 'listening') ? day.skill : null;
@@ -375,6 +387,7 @@ pills: pills(sStates, sLabels),
 pillsAria: say(sStates, sLabels),
 });
 const allDone = written && next === 0;
+const mins = written && !allDone && sid && C.dayMinutes ? C.dayMinutes(sid) : 0;
 const dayTitle = C.plain((day && day.title) || (session && session.title) || '');
 const dayTitleN = C.chars(dayTitle).length;
 const dayN = session ? session.day : sid ? (C.parse(sid) || {}).day || '' : '';
@@ -523,7 +536,9 @@ toHablar: nav('Hablar'),
 dayLabel: session || sid ? 'Semana ' + unitN + ' · Día ' + dayN : 'Hoy',
 dayN,
 /* a day sealed today says so; one sealed before, opened again, says it is sealed */
-kicker: written ? (allDone ? (sealedToday ? 'HOY · DÍA COMPLETO' : 'DÍA SELLADO') : (later ? 'SIGUIENTE' : 'HOY') + ' · TRES LECCIONES') : testDay ? 'PRUEBA DE LA SEMANA' : 'EN PREPARACIÓN',
+/* while the day is still to do or under way, about how long its three lessons take (the engine reckons it from the
+   day's content: gnCourse.dayMinutes); a sealed day, the test day and a day in preparation say no minutes */
+kicker: written ? (allDone ? (sealedToday ? 'HOY · DÍA COMPLETO' : 'DÍA SELLADO') : (later ? 'SIGUIENTE' : 'HOY') + ' · TRES LECCIONES' + (mins ? ' · UNOS ' + mins + ' MIN' : '')) : testDay ? 'PRUEBA DE LA SEMANA' : 'EN PREPARACIÓN',
 /* a week test has no lessons of its own here (it opens from the week path) */
 waitText: testDay ? 'La prueba de la semana se abre desde el camino de la semana.' : 'Este día está en preparación. Se abre cuando esté escrito.',
 kickerInk: written ? '#2F4FD0' : '#5A6382',
@@ -538,7 +553,8 @@ c3,
 g0: written && g === 0,
 g1: written && g === 1,
 g2: written && g === 2,
-startLabel: points.length ? 'Empezar con la regla' : 'Empezar con el repaso',
+startGn: tp > 0 ? 'Eku\'ejey' : 'Ñepyrũ',
+startLabel: points.length ? (tp > 0 ? 'Seguir con la regla' : 'Empezar con la regla') : 'Empezar con el repaso',
 open: written && !allDone,
 allDone,
 notWritten: !written,
@@ -546,8 +562,12 @@ stampAria: 'Kaguare festeja: día ' + dayN + ' sellado',
 teachHref: points.length || !written ? 'Teach.dc.html' : 'Compare.dc.html',
 skillHref: listening ? 'Listening.dc.html' : 'Reading.dc.html',
 toMain: nav('Main'),
-/* the teach page starts from the first form; the review day has no forms and opens on the comparison */
+/* the card's head: the teach page starts from the first form, whatever page was left (the one way back to the first
+   page, since the rule's pages only turn forward); the review day has no forms and opens on the comparison */
 toTeach: written ? (e) => { if (this.props.save) this.props.save({ tp: 0 }); nav(points.length ? 'Teach' : 'Compare')(e); } : blocked,
+/* the card's button: the same, unless the rule was left part way («Seguir con la regla»): then the page it was left
+   on, which stays as it is saved */
+toRule: written ? (e) => { if (this.props.save && !(tp > 0)) this.props.save({ tp: 0 }); nav(points.length ? 'Teach' : 'Compare')(e); } : blocked,
 toDrill: nav('Drill'),
 toExam: (e) => { if (this.props.save) this.props.save({ set: 'day' }); nav('Exam')(e); },
 toWords: words ? nav('Words') : blocked,

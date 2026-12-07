@@ -577,7 +577,7 @@ async function wayStates(page) {
     const d2 = C.sid(P, 2);
     const list = ((C.day(d2).words || {}).words || []).filter((w) => w && w.id && w.es);
     const asks = list.length < 2 ? [] : S.shuffle(list, d2 + '|recall').map((w) => ({ gn: w.gn, es: C.plain(w.es) }));
-    return { P, U, X: units[units.indexOf(U) + 1] || 0, sessions: ss.length, rules, d1: C.sid(P, 1), d2, asks, before: ss.filter((s) => s.unit < U && s.kind !== 'test').map((s) => s.id), tests: ss.filter((s) => s.unit < U && s.kind === 'test').map((s) => s.id), week: ss.filter((s) => s.unit === U && s.kind !== 'test').map((s) => s.id) };
+    return { P, U, X: units[units.indexOf(U) + 1] || 0, sessions: ss.length, laid: (function () { const w = C.written('A1'); return w.part ? w.sessions : w.of; })(), rules, d1: C.sid(P, 1), d2, asks, before: ss.filter((s) => s.unit < U && s.kind !== 'test').map((s) => s.id), tests: ss.filter((s) => s.unit < U && s.kind === 'test').map((s) => s.id), week: ss.filter((s) => s.unit === U && s.kind !== 'test').map((s) => s.id) };
   });
   if (!k || k.rules.length < 2) return [];
   const whole = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
@@ -596,7 +596,8 @@ async function wayStates(page) {
      today, so the state is made here; `edit` is what enterWay does to the level data on its way to the page */
   const LONG = ['Decir lo que sabés y lo que querés hoy', 'Contar qué hacés cada día de la semana', 'La hora y los días se dicen en castellano', 'Preguntar dónde queda y cuándo abre', 'Decir a quién le das cada cosa'];
   const longTitles = (js) => js.replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m0, pre, json) => { const data = JSON.parse(json); data.units.filter((x) => x.n === k.U)[0].days.forEach((d, i) => { if (i < LONG.length) d.title = LONG[i]; }); return pre + JSON.stringify(data) + ';\n'; });
-  const twoADay = { start: day(-2), target: day(Math.round(k.sessions / 2) + 7), pace: 'fit', minutes: 30 };
+  /* (two a day over the sessions the plan lays out: the written ones, while the level is written in part) */
+  const twoADay = { start: day(-2), target: day(Math.round(k.laid / 2) + 7), pace: 'fit', minutes: 30 };
   const out = [
     { scr: 'Main', label: 'a week behind, by the arrows', url: at('Main', WAY), taps: [{ aria: 'Semana anterior: semana ' + k.P }], says: 'Semana ' + k.P + ' de ', sel: '[aria-label^="Volver a tu semana"]' },
     { scr: 'Main', label: 'the week test next, a review waiting: the days named in the callout', url: at('Main', TEST), taps: [], says: 'para repasar', sel: '[role="list"][aria-label="También en esta semana"] [role="listitem"]' },
@@ -2252,7 +2253,7 @@ async function fontsUsed(page, cdp, facts) {
         const drills = [];
         ready.filter((s) => s.unit === 1 && s.kind !== 'test').forEach((s) => (C.day(s.id).grammar.drill || []).forEach((x) => { const it = typeof x === 'string' ? C.item(x) : x; if (it && it.kind === 'choice' && drills.length < 12) drills.push({ src: it.id, wrong: C.plain(it.options[it.answer % it.options.length]) }); }));
         const reviews = ready.filter((s) => s.kind === 'review');
-        return { drills, week1: ready.filter((s) => s.unit === 1 && s.kind !== 'test').map((s) => s.id), all: ready.filter((s) => s.kind !== 'test').map((s) => s.id), tests: ready.filter((s) => s.kind === 'test').map((s) => s.id), last: ready.reduce((m, s) => Math.max(m, s.unit), 0), lastReview: reviews.length ? reviews[reviews.length - 1].id : '', mini: (C.minis('A1')[0] || {}).ready === true };
+        return { grammar: C.area('grammar').es, three: C.units().slice(0, 3).map((u) => ({ days: ready.filter((s) => s.unit === u.n && s.kind !== 'test').map((s) => s.id), test: (ready.filter((s) => s.unit === u.n && s.kind === 'test')[0] || {}).id, grammar: (u.test || []).filter((x) => ((typeof x === 'string' ? C.item(x) : x) || {}).area === 'grammar').length })), drills, week1: ready.filter((s) => s.unit === 1 && s.kind !== 'test').map((s) => s.id), all: ready.filter((s) => s.kind !== 'test').map((s) => s.id), tests: ready.filter((s) => s.kind === 'test').map((s) => s.id), last: ready.reduce((m, s) => Math.max(m, s.unit), 0), lastReview: reviews.length ? reviews[reviews.length - 1].id : '', mini: (C.minis('A1')[0] || {}).ready === true };
       });
       const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - 864e5 });
       const fill = (ids) => { const d = {}; ids.forEach((id) => { d[id] = FULL; }); return d; };
@@ -2286,14 +2287,20 @@ async function fontsUsed(page, cdp, facts) {
       };
       const WEAK = Object.assign({}, BACK, { tests: { a1u01t: Object.assign(result('a1u01t'), { score: 14, areas: { vocab: { right: 3, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 1, of: 3 } } }) } });
       const LATE = Object.assign({}, WEAK, { plan: { start: day(-80), target: day(-3), pace: 'fit', minutes: 15 } });
+      /* the weak area's step at its longest: three week tests taken with half of the grammar right in each, so its
+         title takes two lines («Gramática: 12 de 24,» and «bajo la línea») and the line under it two more, behind the
+         plan (a state only while a fourth week is written: else the learner is up to date with what is written) */
+      const half = { right: more.three.reduce((n, u) => n + Math.floor(u.grammar / 2), 0), of: more.three.reduce((n, u) => n + u.grammar, 0) };
+      const GRAM = more.last > 3 && more.three.every((u) => u.test && u.grammar > 0) ? Object.assign({}, BACK, { plan: { start: day(-40), target: day(3), pace: 'fit', minutes: 15 }, done: fill(more.three.reduce((a, u) => a.concat(u.days), [])), tests: Object.fromEntries(more.three.map((u) => [u.test, Object.assign(result(u.test), { score: 15, areas: { vocab: { right: 5, of: 6 }, grammar: { right: Math.floor(u.grammar / 2), of: u.grammar }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } } })])) }) : null;
       const LONG = Object.assign({}, END, { m: more.drills.map((x, k) => ({ src: x.src, wrong: x.wrong, at: Date.now() - (20 + k) * 864e5, step: 0, due: day(-14) })), seen: [day(-16), day(-15)] });
       const cases = [
         ['Main', 'back after days', BACK, '¡Volviste!'],
         ['Notebook', 'back after days', BACK, 'Hay 12 esperando'],
         ['Review', 'back after days', BACK, '1 / 8'],
         ['Progress', 'back after days', BACK, 'Rearmar mi plan', listFits],
-        ['Progress', 'behind the plan, a weak area', WEAK, 'más pasás la línea', listFits],
+        ['Progress', 'behind the plan, a weak area', WEAK, ', bajo la línea', listFits],
         ['Progress', 'past the date, a weak area', LATE, 'fecha pasada', listFits],
+        ...(GRAM ? [['Progress', 'behind the plan, a weak area whose step takes four lines', GRAM, more.grammar + ': ' + half.right + ' de ' + half.of + ', bajo la línea', listFits]] : []),
         ['Goal', 'a plan that exists', BACK, 'Guardar el plan'],
         ['Main', 'the end of the written path', END, 'MIENTRAS TANTO'],
         ['Main', 'the end of the written path, a review of two figures', LONG, more.drills.length + ' hoy', tileFits],
@@ -2460,16 +2467,31 @@ async function fontsUsed(page, cdp, facts) {
         await seeState('Drill', `a wrong answer, «Avisar» copied, ${tag}`, url, walk.concat([answerIt(d.drill[at], false), tapOn('Respondé', 400), hand('copy'), tapOn('¿Algo raro? Avisar', 450)]), 'Copiado. Pegalo en un mensaje', sheetFits);
       }
       /* the day's page while its lessons are open: its column must not run past its box, and its foot («Terminá las
-         tres lecciones…») must end above the phone's own bar */
+         tres lecciones…») must end above the phone's own bar. Its kicker says about how long the day's three lessons
+         take (the engine's reckoning for the day the address holds open), and says it on one line: a second line
+         would push everything under it down */
       const dayFits = () => {
         const host = document.querySelector('#gn-stage .sc-host[data-sc-name="Today"]');
         const col = host && [...host.querySelectorAll('div')].filter((d) => /auto|scroll/.test(getComputedStyle(d).overflowY))[0];
         const strip = host && [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^Terminá las tres lecciones/.test(d.textContent.trim()))[0];
         if (!col || !strip) return 'no column or no foot found';
+        const kick = [...host.querySelectorAll('div')].filter((d) => !d.querySelector('div') && /^(HOY|SIGUIENTE) · /.test(d.textContent.trim()))[0];
+        const mins = window.gnCourse.dayMinutes(new URLSearchParams(location.search).get('cur'));
+        if (!kick || !(mins > 0) || !kick.textContent.trim().endsWith(' · TRES LECCIONES · UNOS ' + mins + ' MIN')) return `the kicker should say the day's minutes (${mins}): «${kick ? kick.textContent.trim() : ''}»`;
+        const range = document.createRange();
+        range.selectNodeContents(kick);
+        const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+        if (lines !== 1) return `the kicker «${kick.textContent.trim()}» takes ${lines} lines`;
         const box = document.querySelector('#gn-stage > .sc-host').getBoundingClientRect();
         const bottom = (strip.parentElement.getBoundingClientRect().bottom - box.top) / (box.height / 844);
         return col.scrollHeight > col.clientHeight || bottom > 844 - 34 + 0.5 ? `the day's column is ${col.scrollHeight - col.clientHeight} px longer than its box, and its foot ends at ${bottom.toFixed(1)} of the 844 (810 are the screen's)` : '';
       };
+      /* the rule left on its second page (the first written day whose rule has two): the day's page offers to go on
+         with it, in the button that began it, and the page fits as it did. The state is reached as a learner reaches
+         it (the rule opened, «Siguiente», the cross) and not put in the address: whose page the button goes by is
+         the engine's to keep, and a page in the address would be taken on trust */
+      const paged = await page.evaluate((ids) => ids.filter((id) => ((window.gnCourse.day(id).grammar || {}).points || []).length > 1)[0] || null, W.days.map((d) => d.id));
+      if (paged) await seeState('Today', `the rule left on its second page, ${paged}`, hook('Today', upTo(byId(paged), {})), [tapOn('Empezar con la regla', 500), tapOn('Siguiente:', 450), tapOn({ aria: 'Cerrar la lección' }, 500)], 'Seguir con la regla', dayFits);
       /* the «Decir» round: on the first day, and on the day whose phrase is the longest */
       const wordy = most(W.days.filter((d) => d.says > 0), (d) => d.sayLong);
       for (const [d, tag] of [[D1, 'the first day']].concat(wordy && wordy.id !== D1.id ? [[wordy, 'the longest phrase, ' + wordy.id]] : [])) {
@@ -2640,6 +2662,64 @@ async function fontsUsed(page, cdp, facts) {
         }
         /* the progress erased: the goal screen's first step under the notice that offers the way back */
         await seeState('Goal', 'the progress erased, the way back offered', hook('Progress', SAMPLE), [tapOn(whole('Acerca de'), 500), tapOn('Borrar mi progreso', 450), tapOn('Sí, borrar todo', 1100)], 'Progreso borrado');
+      }
+      /* The numbers of a level written in part, and where its written path ends. The level is made here, so that
+         these states are there whatever is written on the day: A1's file is served, to both phones, with its last
+         whole unit and every unit after it as units still to be written (their titles only). The goal screen's plan
+         card with its longest notes, Progreso and the week path of a learner who has done everything written, the
+         date ahead and gone by; then the same file with no unit written: the week path without its date chip and
+         Progreso's «En preparación». */
+      if (W.units.length >= 2) {
+        const FILE = '**/assets/gn-course-a1.js';
+        const kept = W.units.length - 1;
+        let keep = kept;
+        const cutCourse = async (route) => {
+          const res = await route.fetch();
+          const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => {
+            const data = JSON.parse(json);
+            data.units = data.units.map((u, i) => (i < keep ? u : Object.assign({}, u, { days: (u.days || []).map((d) => ({ title: d.title })), test: [] })));
+            return pre + JSON.stringify(data) + ';\n';
+          });
+          await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+        };
+        await page.route(FILE, cutCourse);
+        await sp.route(FILE, cutCourse);
+        const mine = W.units.slice(0, kept);
+        const done = {};
+        const tests = {};
+        W.days.filter((d) => mine.some((u) => u.n === d.unit)).forEach((d) => { done[d.id] = FULL; });
+        mine.forEach((u) => { tests[u.test] = result(u.test); });
+        const end = (start, target) => ({ level: 'A1', plan: { start: day(start), target: day(target), pace: 'fit', minutes: 30 }, done, tests });
+        const toStep3 = [tapOn('Siguiente', 400), tapOn(whole('Elegir mi nivel'), 500)];
+        const dateIn = (n) => [tapOn({ sel: '#gn-stage button[aria-haspopup="dialog"]' }, 500), tapOn('Elegir una fecha', 400), (pg) => pg.locator('#gn-stage input[type="date"]').fill(day(n)), tapOn('Listo', 500)];
+        const written = `${kept} de ${W.of} unidades escrita${kept === 1 ? '' : 's'} ·`;
+        /* «Minutos por día · lecciones y repaso»: the heading on one line, and each chip saying the lessons of a day
+           and the review of its size as the engine reckons them */
+        const minutesFit = () => {
+          const C = window.gnCourse;
+          const head = [...document.querySelectorAll('#gn-stage div')].filter((d) => !d.querySelector('div') && /^Minutos por día/.test(d.textContent.trim()))[0];
+          if (!head) return 'no heading over the minutes';
+          const range = document.createRange();
+          range.selectNodeContents(head);
+          const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+          const chips = [...document.querySelectorAll('#gn-stage button[aria-pressed]')].map((b) => [...b.querySelectorAll('div')].filter((x) => !x.querySelector('div')).map((x) => x.textContent.trim())).filter((w) => w.length === 2 && / min$/.test(w[0])).map((w) => w[0]);
+          const want = [15, 30, 45].map((m) => (C.levelMinutes('A1') + C.reviewMinutes(C.sittingSize({ minutes: m }))) + ' min');
+          return head.textContent.trim() !== 'Minutos por día · lecciones y repaso' || lines !== 1 ? `the heading «${head.textContent.trim()}» takes ${lines} line(s)` : chips.join() !== want.join() ? `the chips say ${chips.join(', ')} and the engine reckons ${want.join(', ')}` : '';
+        };
+        await seeState('Goal', 'a level written in part, no date', '?gntest&screen=Goal&level=A1', toStep3, written, minutesFit);
+        await seeState('Goal', 'a level written in part, 20 days away, «Meter todo»', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(20)), /sesiones en 13 días: /, minutesFit);
+        await seeState('Goal', 'a level written in part, 20 days away, «Una por día»', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(20), [tapOn(whole('Una por día'), 400)]), /Una sesión por día: para la fecha /);
+        await seeState('Goal', 'a level written in part, a date that holds what is written', '?gntest&screen=Goal&level=A1', toStep3.concat(dateIn(kept * 7 + 30)), 'Entra lo escrito, una sesión por día.');
+        await seeState('Goal', 'a level written in part, everything written done', hook('Goal', end(-60, 30)), [], 'Ya hiciste todo lo escrito de A1.');
+        await seeState('Progress', 'everything written done, the date ahead', hook('Progress', end(-60, 30)), [], 'Al día con lo escrito');
+        await seeState('Progress', 'everything written done, the date gone by', hook('Progress', end(-60, -5)), [], 'Al día con lo escrito');
+        await seeState('Main', 'everything written done, the date gone by', hook('Main', end(-60, -5)), [], 'al día');
+        keep = 0;
+        const bare = { level: 'A1', plan: { start: day(-3), target: day(90), pace: 'fit', minutes: 30 } };
+        await seeState('Main', 'a level with nothing written', hook('Main', bare), [], 'EN PREPARACIÓN', () => (document.querySelector('#gn-stage a[href="GoalPlan.dc.html"]') ? 'the date chip is drawn' : ''));
+        await seeState('Progress', 'a level with nothing written', hook('Progress', bare), [], /0 de \d+ sesiones\s*En preparación/);
+        await page.unroute(FILE, cutCourse);
+        await sp.unroute(FILE, cutCourse);
       }
       await smallCtx.close();
       note(`${n} states of «saying it yourself, and the good moments» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);

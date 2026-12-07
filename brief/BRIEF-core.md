@@ -177,6 +177,11 @@ Graph paper (path regions, as in Yaoki): `background-image: linear-gradient(#E6E
 Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gnCourse;`
 - Levels: `C.ORDER` = `['A1','A2','B1','B2','C1','C2']`; `C.level()`, `C.setLevel(lv)`, `C.withLevel(lv, fn)`, `C.meta(lv)` → `{ name, can }`
   (Spanish CEFR name and a one-line can-do), `C.levels()` → `[{ level, name, can, ready, written, days, units }]`, `C.nextLevel(lv)`, `C.levelOf(id)`.
+  `C.written(lv, from?)` → `{ sessions, of, left, days, dayCount, units, unitCount, whole, none, part }` is the one
+  count of what is written of a level: its sessions (a day with its lessons, a week test with its questions), its
+  days, its units (a unit is written when its six days and its week test are), and whether the level is written
+  whole, in part or not at all; `left` is the written sessions from the place `from` on (what a plan made again
+  still lays out). `C.levels`, the plan and the screens' counts all read it.
 - Ids: sessions `a1u03d4` (unit 3 day 4), `a1u03t` (week test); items `a1u01d1.p1` (point), `.c1` (compare check), `.d1…` (drill),
   `.e1…` (exam-style), `.k1` (words check), `.r1` (skill item), `a1u01t.1…` (week test). `C.sid(unit, day|'t')`, `C.parse(id)` → `{ level, unit, day }`.
 - Course: `C.units()`, `C.unit(n)` → `{ n, gn, es, days[6], test[ids] }`, `C.sessions()` → `[{ id, unit, day, kind: 'study'|'review'|'test', ready, title }]`,
@@ -205,7 +210,12 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   is how many sessions were already behind the learner: they keep the days just before `start`, and only the rest is
   laid out from `start` (`C.reached(state, lv)` counts them; a first plan has none). `minutes` is the size of a day:
   a review sitting is a third of it (below).
-  With a target, the last 7 days are kept for review and the level exam. `C.plan(settings)`, `C.status(state, now)` →
+  With a target, the last 7 days are kept for review and the level exam. The plan reckons with what is written: in
+  a level written in part (`C.written(lv).part`) only the written sessions take room, so the room, the squeeze,
+  `C.fits`, `perDay` and `behind` are reckoned over them, and the sessions still to be written stay in the list,
+  one a day after the last written one (the map, «Semana 3 de 8» and the petals count them). A level written whole
+  is laid out over every session, and so is one with nothing written. Nothing of this is saved: when more is
+  written, the same saved plan is laid out again with it. `C.plan(settings)`, `C.status(state, now)` →
   `{ plan, next, dueToday, perDay, daysLeft (null without target), stamps, today, behind, target }`, `C.fits(settings)`, `C.today(now)`,
   `C.now()`, `C.addDays(iso, n)`, `C.daysBetween(a, b)`, `C.dateEs(iso, withYear)` ("domingo, 6 de diciembre de 2026"), `C.dayEs(iso, withYear)`
   ("16 de noviembre", "16 de noviembre de 2026": a day as it is said, for the accessible name of a line that prints it in figures), `C.dateGn(iso)` (Guarani, or '' until verified).
@@ -215,6 +225,20 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   what was answered in a review today (an entry carries `last` and `at`), `items` the `n` that today's sitting still asks
   (the oldest due first, in the notebook's order), `more` one more sitting's entries once today's is done, `minutes` what
   the `n` take (`C.reviewMinutes(n)`). Notebook and Review read it; Main, Today and the tab bars read `app.review`.
+- How long a day takes: `C.dayMinutes(id)` → about how many minutes the day's three lessons take, a multiple of 5,
+  or 0 for a day that is not written and for a week test. It is reckoned from the day's own content: the words of
+  the explanations, the comparison and the sound note, the examples, the questions of each kind, the phrases to say,
+  the words of the scene and their round, the words to write, and the listening heard twice (2.5 s for each line of
+  its script, never the length of its clip: the sound comes in after the page, and the figure must be the same
+  before and after) or the reading (a careful reader takes the seconds the page suggests). The seconds for each
+  kind are ONE commented table in the engine (`SECONDS`: a brisk learner and a careful one), assumed and not timed
+  with learners; the estimate is the middle of the two, rounded to the nearest 5. `C.daySeconds(id)` gives the two
+  figures themselves, `[brisk, careful]` (null where there is no estimate): no screen says them, and
+  check/flows-test.js reckons them again from the content with its own copy of the table, so the table and the
+  check are changed together. `C.levelMinutes(lv)` is the median over the level's written days (0 with none).
+  Today's kicker reads `C.dayMinutes`. The goal screen's «Minutos por día · lecciones y repaso» reads
+  `C.levelMinutes`: each of its three chips says the lessons of a day and the review of that size, `C.levelMinutes(lv) +
+  C.reviewMinutes(C.sittingSize({ minutes }))`, while `plan.minutes` stays 15, 30 or 45, the name of the size.
 - Days with study: `seen` in the state is the list of days ('YYYY-MM-DD', oldest first) on which the learner did something
   the app records, or opened Leer, Escribir or Hablar (`handlers` add today through `C.sawDay(seen, now)`; opening the app
   writes nothing). `C.days(seen, now)` → `{ week: [{ date, kind: 'study'|'back'|'missed'|'today'|'none' } ×7, today last],
@@ -316,7 +340,7 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   `go('Teach')` (`look` is the host's, never saved: the app's list of saved fields does not hold it, and nothing of
   the lesson in use moves: not `cur`, not `tp`, no step, no day with study). `go` to any screen but Teach drops it,
   and going back to the review from such a page leaves the review's own door as it was.
-  And so is a sealed session looked at again: `save({ peek: id, tp: 0, set })` then `go('Today')` (or `'WeekTest'`),
+  And so is a sealed session looked at again: `save({ peek: id, set })` then `go('Today')` (or `'WeekTest'`),
   where a session to do is picked with `save({ cur: id, … })`. While the day's screens are up (its page, its
   lessons, its week test, the review and the practice sections a day leads to and comes back from) `peek` is the
   session in use (`C.current`): `app.sid`, `app.day`, `app.prog` and a `prog` saved are that day's. `go` to any
@@ -324,6 +348,15 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   look back, so the learner's place survives it (the week path, «Hoy», Progreso's unit and the map go by the next
   session). On the way back to the week path `go` leaves `wk`, that day's unit, for the path to open on once as a
   week moved to with its arrows (`app.wk` on Main; any other screen forgets it). Neither is a saved field.
+  The page of a rule: `tp`, which is saved, is the page of the session picked (`cur`) and of no other, and `save`
+  keeps it so. `save({ cur })` for another session than before, or for none, sets `tp` to 0 unless the patch gives
+  one, and for the same session keeps it (a door that picks a session sends no `tp`). During a look `save({ tp })`
+  goes to `ptp`, the host's, which starts at 0 with the look and is never saved. `save({ tp })` past the first page
+  while the session in use is not the session picked (the plan's next day, with `cur` null) makes it the session
+  picked. A `tp` that comes with a `set` and no `cur` is no rule's page and is not saved: the Examen tab opens a
+  mini exam with `save({ set, tp: 0 })`, and the rule left part way on the day picked is still there after it.
+  `app.tp` is `ptp` during a look, `tp` while the session in use is the session picked, and 0 otherwise: a
+  save that holds a page with no session picked, as older builds left them, offers no rule part way.
 - `C.view(state)` → `{ status, plan, plans, sid, session, unit, day, prog, done, tests, exams, exam, tp, set, opener, look, wk, mistakes, review, seen, days, typed, voice, placement, profile, exposure, used, sealed, level, meta, levels, progress }` (`plans`: the other levels' plans; `profile`: the goal's answers; `exposure`: the week's «lo usé» chips of a save from before the log, which no screen reads now; `used`: `C.usage` of the log; `sealed`: the day sealed last and its date, or null; `voice`: the synthetic voice is on;
   `review`: `{ n, due, size, done, minutes }` of today's sitting for this level; `days`: `C.days(seen)` and `since`;
   `opener`: the screen that opened the one on show, while that is a practice section or the review, else null;

@@ -236,7 +236,22 @@ from zooming.
   then spelling with the Guarani keyboard, then one exam-format question) and a reading or listening item.
   A word typed once is not asked again, except on the review day, which asks for the week's hard words once more. A
   lesson left part way opens where it was left: in that round at its prompt, and on a review day at the word it had
-  reached. A mistake comes back
+  reached. The writing step's counter counts the words written before as well, so a lesson left on its second word of
+  four opens again at «2 / 4». The grammar lesson's practice questions keep their place while the app stays open:
+  after the cross or the system's back, «Seguir con la práctica» opens the question that was in front, with what was
+  answered on it, for as long as the learner stays with that day. That place is kept in the page's memory and is not
+  saved, so after a reload the questions start at the first again. A rule left on its second page is offered from
+  there too: while the rule is not finished, the day's button reads «Seguir con la regla» and opens the page that
+  was left, and the card's head still opens the rule from its first form. The page of the rule is saved with the day
+  that was picked and belongs to that day alone: it holds through the week path, Progreso, a mini exam and a return to
+  the app for as long as the same day is picked, and goes back to the first form when another day is picked or the plan
+  is saved again. A sealed day read again starts its rule at the first form and saves no page, and a day that is next
+  by the plan without having been picked starts at the first form too, so the page of one rule is never offered for
+  another. The day's page says about how long its three lessons take while the day is still to do or under way («HOY ·
+  TRES LECCIONES · UNOS 15 MIN»): the estimate is reckoned from the day's own content (the words of its explanations,
+  its questions of each kind, the lines of its dialogue or its text) with assumed seconds for each kind of step, the
+  middle of a brisk learner and a careful one rounded to five minutes, and it has not been timed with learners
+  (`gnCourse.dayMinutes`; the one table of seconds is in `project/gn-course.js`). A mistake comes back
   after 1, 3 and 7 days; three right answers in a row clear it. The week path shows one week: the week of the session in
   use, else of the next one due, and once every written week is whole, the last of them; two arrows at its top show
   the weeks before and after (a week ahead locked, its days named; a week behind with its stamps, each a way back
@@ -284,8 +299,11 @@ from zooming.
   clipboard, else shown to copy.
 - **The review that waits is put in front of the day.** The Cuaderno tab carries the number due today on the four tab
   bars, and the week path's callout and the day's page a row, «Antes de empezar: 3 para repasar · unos 2 min», that
-  opens the review; the review ends with «Seguir con el día 4». A day's review has a size: a third of the minutes a day
-  chosen with the goal, at 0.6 minutes a question (8, 16 or 25 questions for 15, 30 or 45 minutes), the oldest first;
+  opens the review; the review ends with «Seguir con el día 4». A day's review has a size, set by the size of a day
+  chosen with the goal («Suave», «Normal» or «Intenso», saved as 15, 30 or 45): a third of that number at 0.6 minutes a
+  question (8, 16 or 25 questions), the oldest first. The lessons are the same for the three sizes, so the goal screen's
+  chips say what a day asks with each, reckoned: the lessons of a day of that level (the median of its written days'
+  estimates) and that review, «20 min», «25 min» and «30 min» today, under «Minutos por día · lecciones y repaso»;
   what is left waits for the next days, and the notebook says so («Hay 45 esperando. Hoy van las 16 más viejas…»). In
   the notebook an entry that is due keeps what was answered and holds its right answer back until it is reviewed, and
   the review shows a choice's options in another order than the lesson's, the right answer where neither the lesson
@@ -314,6 +332,16 @@ from zooming.
   had reached, and lays out only what is left (`plan.from`). The door is one step from the screen that opened it: its
   arrow, «Cancelar» and the system's back lead back there in one press, with nothing saved (the first-run questions
   are not walked through again).
+- **The plan reckons with what is written.** While a level is written in part, the plan is laid out over its
+  written sessions only: the goal screen says so («5 de 8 unidades escritas · 35 sesiones», «Entra lo escrito, una
+  sesión por día. Las otras 3 unidades se abren cuando estén escritas.»), the week path asks for as many sessions a
+  day as those need, and a learner who has done everything written reads «Al día con lo escrito» on Progreso,
+  whatever the date, with no offer to make the plan again (the week path's chip then says «al día» where it would
+  say «fecha pasada»). The numbers are counted from the course (`gnCourse.written`), so a level written whole says
+  what it always said, and the saved plan is the same in both: when new units are published the plan is laid out
+  again with them, and a learner whose date held only what was written may then read that they are behind and be
+  offered «Rearmar mi plan». A level with nothing written says «En preparación» in the pace chip's place on Progreso
+  and draws no date chip on the week path: there is no plan to be on time with.
 - **Days with study, and the return.** The app keeps the days on which something was done (a lesson step, a test, a
   review answer, a practice section opened); opening the app is not study. The week path shows the last seven days,
   Progreso counts them («12 días con estudio · volviste 2 veces»), and after two days or more away the week path
