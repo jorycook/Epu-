@@ -273,6 +273,14 @@ h1 the day title (in the pieces of `C.mixed`, its Guarani words in `<span lang="
 the day's first form, e.g. "-pa", in Andika 700 18px; 15 px for four or five letters, 13 px when five letters hold a
 wide one, an M or a w, so that «Moõpa» is not cut by the tile's edges, 12 px beyond), "Gramática · 2 formas", the points' forms as title; pills Aprender ·
 Practicar · Decir · Examen (done ✓ teal / now indigo / todo; «Decir» when the day has phrases to say, below); CTAs "Empezar con la regla" / "Seguir con la práctica" / "Al examen".
+A rule left part way is offered from the page it was left on: Teach saves its page (`tp`) on each «Siguiente», and
+while the rule is not counted yet (g = 0) and `tp` is past the first page the first CTA reads "Eku'ejey · Seguir con la
+regla" and opens that page (it saves nothing; left on the comparison, that is the rule's last page). The card's head,
+"Abrir la regla", saves `tp: 0` and opens the first form in every state, as the CTA "Empezar con la regla" does: the
+rule's pages only turn forward, so the head is the way back to the first page. `tp` is the one pointer of the session
+in use and is set to 0 wherever a session is picked (the week path, Progreso, the review's way on), so the day's page
+may trust it; for the same reason a day reached again through the week path, also after a reload, starts its rule at
+the first form. A sealed day's "Abrir de nuevo" opens at the first form as before.
 2 Palabras (accent tint tile showing the day's hard letter, e.g. "'" or "ẽ"): "Palabras · 7 · Sonido y letra: el puso";
 title the scene; pills Sonido · Aprender · Escribir · Examen at A1-A2 (Sonido only when `words.sound`).
 3 Lectura or Escucha (gold tint tile with the book or speaker icon). The gaps above the three cards (16, 14 and 12 px)

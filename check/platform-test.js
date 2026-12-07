@@ -2486,6 +2486,10 @@ async function fontsUsed(page, cdp, facts) {
         const bottom = (strip.parentElement.getBoundingClientRect().bottom - box.top) / (box.height / 844);
         return col.scrollHeight > col.clientHeight || bottom > 844 - 34 + 0.5 ? `the day's column is ${col.scrollHeight - col.clientHeight} px longer than its box, and its foot ends at ${bottom.toFixed(1)} of the 844 (810 are the screen's)` : '';
       };
+      /* the rule left on its second page (the first written day whose rule has two): the day's page offers to go on
+         with it, in the button that began it, and the page fits as it did */
+      const paged = await page.evaluate((ids) => ids.filter((id) => ((window.gnCourse.day(id).grammar || {}).points || []).length > 1)[0] || null, W.days.map((d) => d.id));
+      if (paged) await seeState('Today', `the rule left on its second page, ${paged}`, hook('Today', upTo(byId(paged), {}, { tp: 1 })), [], 'Seguir con la regla', dayFits);
       /* the «Decir» round: on the first day, and on the day whose phrase is the longest */
       const wordy = most(W.days.filter((d) => d.says > 0), (d) => d.sayLong);
       for (const [d, tag] of [[D1, 'the first day']].concat(wordy && wordy.id !== D1.id ? [[wordy, 'the longest phrase, ' + wordy.id]] : [])) {

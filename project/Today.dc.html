@@ -78,7 +78,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 </sc-if>
 <sc-if value="{{ g0 }}" hint-placeholder-val="{{ false }}">
-<a href="{{ teachHref }}" onClick="{{ toTeach }}" style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Ñepyrũ</span> · {{ startLabel }}</span></a>
+<a href="{{ teachHref }}" onClick="{{ toRule }}" style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">{{ startGn }}</span> · {{ startLabel }}</span></a>
 </sc-if>
 <sc-if value="{{ g1 }}" hint-placeholder-val="{{ true }}">
 <a href="Drill.dc.html" onClick="{{ toDrill }}" style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Eku'ejey</span> · Seguir con la práctica</span></a>
@@ -278,6 +278,11 @@ const r = p.r || 0;
 const gr = day && day.grammar ? day.grammar : null;
 const written = !!gr;
 const points = gr && Array.isArray(gr.points) ? gr.points : [];
+/* the rule left part way: Teach saves its page (tp) on each «Siguiente», and while the rule is not counted yet (g 0)
+   and that page is past the first, the card's button goes on from it. tp is the one pointer of the session in use:
+   it is set to 0 wherever a session is picked (the week path, Progreso, the review's way on), so on this page it is
+   this day's own */
+const tp = alone || !written || g !== 0 || points.length < 2 ? 0 : Math.max(0, Math.min(Math.floor(+app.tp) || 0, points.length - 1));
 const forms = gr && gr.compare && Array.isArray(gr.compare.forms) ? gr.compare.forms : [];
 const words = written && day.words && Array.isArray(day.words.words) && day.words.words.length ? day.words : null;
 const skill = written && day.skill && (day.skill.kind === 'reading' || day.skill.kind === 'listening') ? day.skill : null;
@@ -547,7 +552,8 @@ c3,
 g0: written && g === 0,
 g1: written && g === 1,
 g2: written && g === 2,
-startLabel: points.length ? 'Empezar con la regla' : 'Empezar con el repaso',
+startGn: tp > 0 ? 'Eku\'ejey' : 'Ñepyrũ',
+startLabel: points.length ? (tp > 0 ? 'Seguir con la regla' : 'Empezar con la regla') : 'Empezar con el repaso',
 open: written && !allDone,
 allDone,
 notWritten: !written,
@@ -555,8 +561,12 @@ stampAria: 'Kaguare festeja: día ' + dayN + ' sellado',
 teachHref: points.length || !written ? 'Teach.dc.html' : 'Compare.dc.html',
 skillHref: listening ? 'Listening.dc.html' : 'Reading.dc.html',
 toMain: nav('Main'),
-/* the teach page starts from the first form; the review day has no forms and opens on the comparison */
+/* the card's head: the teach page starts from the first form, whatever page was left (the one way back to the first
+   page, since the rule's pages only turn forward); the review day has no forms and opens on the comparison */
 toTeach: written ? (e) => { if (this.props.save) this.props.save({ tp: 0 }); nav(points.length ? 'Teach' : 'Compare')(e); } : blocked,
+/* the card's button: the same, unless the rule was left part way («Seguir con la regla»): then the page it was left
+   on, which stays as it is saved */
+toRule: written ? (e) => { if (this.props.save && !(tp > 0)) this.props.save({ tp: 0 }); nav(points.length ? 'Teach' : 'Compare')(e); } : blocked,
 toDrill: nav('Drill'),
 toExam: (e) => { if (this.props.save) this.props.save({ set: 'day' }); nav('Exam')(e); },
 toWords: words ? nav('Words') : blocked,

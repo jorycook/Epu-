@@ -125,11 +125,15 @@
 //      notebook holds each mistake once; a place kept for other questions (their ids) is not used; another day's
 //      page, or its practice, opened in between ends it; a sealed day opened again starts at question 1 however
 //      it was left; after a reload question 1 and nothing new saved; the questions' end saves g 2 as before.
+//      The rule opens on the page it was left on: left on its second form by the cross, by the system's back and
+//      on the comparison, the day's button reads «Seguir con la regla» and opens that page; the card's head opens
+//      the first form; a sealed day opened again starts at its first form whatever page it was left on, and the
+//      page is reset when another session is picked.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
-//   part N; I and V take about three minutes each, W two, Y about five, R about two, N about two.)
+//   part N; I and V take about three minutes each, W two, Y about five, R about two, N about three.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -6156,19 +6160,20 @@ async function partN(browser) {
   /* ----- 7 · the practice questions keep their place for the visit ----- */
   part = 'N7 the practice keeps its place';
   K = await serveAs(null);
+  /* a learner in the app as a phone has it (the hook saves nothing): the save is on the phone before the app opens */
+  const seeded = async (label, state) => {
+    const c = await phone(browser);
+    const p = await newPage(c, label);
+    await p.addInitScript(([k, v]) => {
+      Object.defineProperty(navigator, 'standalone', { get: () => true });
+      if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+    }, [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state))]);
+    await go(p, '');
+    return { c, p };
+  };
   {
     /* the first two written days: the second under way at its practice (its rule read), the first sealed */
     const [d1, d2] = K.sessions.filter((x) => x.ready && x.kind !== 'test');
-    const seeded = async (label, state) => {
-      const c = await phone(browser);
-      const p = await newPage(c, label);
-      await p.addInitScript(([k, v]) => {
-        Object.defineProperty(navigator, 'standalone', { get: () => true });
-        if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
-      }, [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state))]);
-      await go(p, '');
-      return { c, p };
-    };
     const { c: ctx7, p: p7 } = await seeded('places: the practice', { plan: planOf(K, -1, null), cur: d2.id, done: { [d1.id]: full, [d2.id]: { g: 1 } } });
     const toDay7 = () => tap(p7, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
     /* where the practice stands: the bar's name («Pregunta 3 de 6») and how far it is filled, the question in front,
@@ -6285,6 +6290,96 @@ async function partN(browser) {
       check(end7.done[d2.id].g === 2 && (says7 ? (await screenOf(p7)) === 'Drill' && await has(p7, 'Decilo en guaraní, en voz alta') : (await screenOf(p7)) === 'Today') && (await p7.evaluate(() => !window.__gnDrillPlace)), `the questions done: g 2 is saved, ${says7 ? 'the «Decir» round opens' : 'the day\'s page opens'}, and no place is kept any more`, { day: end7.done[d2.id], on: await screenOf(p7) });
     }
     await ctx7.close();
+  }
+
+  /* ----- 8 · the rule opens on the page it was left on ----- */
+  part = 'N8 the rule keeps its page';
+  {
+    /* the written days whose rule has two pages or more: the first of them sealed, the next one not begun */
+    const ruled = await page.evaluate(() => { const C = window.gnCourse; C.setLevel('A1'); return C.sessions().filter((s) => s.ready && s.kind !== 'test').map((s) => ({ id: s.id, unit: s.unit, day: s.day, forms: ((C.day(s.id).grammar || {}).points || []).map((p) => C.plain(p.form || '').trim()) })); });
+    const two = ruled.filter((d) => d.forms.length > 1);
+    const dS = two[0];
+    const dR = two.filter((d) => dS && d.unit === dS.unit)[1];
+    if (!dR) pass('no week holds two written days whose rule has two pages: nothing to leave part way');
+    else {
+      const { c: ctx8, p: p8 } = await seeded('places: the rule', Object.assign({ plan: planOf(K, -1, null), cur: dR.id }, upTo(K, K.sessions.filter((s) => s.ready).findIndex((s) => s.id === dR.id))));
+      const toDay8 = () => tap(p8, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+      /* the rule's page: its form (the heading) and its place among the pages */
+      const pageOf = () => p8.evaluate(() => { const st = document.querySelector('#gn-stage'); const h = st.querySelector('h1'); const bar = st.querySelector('[role="img"][aria-label^="Página "]'); return { form: h ? h.textContent.trim() : '', page: bar ? bar.getAttribute('aria-label') : '' }; });
+      /* the grammar card's button on the day's page (the card's head is a link of its own, which names itself) */
+      const button = () => p8.evaluate(() => { const a = [...document.querySelectorAll('#gn-stage a[href="Teach.dc.html"]')].filter((x) => !x.getAttribute('aria-label') && x.getBoundingClientRect().height > 0)[0]; return a ? { says: a.textContent.replace(/\s+/g, ' ').trim(), gn: [...a.querySelectorAll('[lang="gn"]')].map((x) => x.textContent.trim()).join(' ') } : null; });
+      const tpNow = async () => (await saved(p8)).tp || 0;
+      const P = dR.forms.length + 1;
+      const START = 'Ñepyrũ · Empezar con la regla';
+      const ON = 'Eku\'ejey · Seguir con la regla';
+      await toDay8();
+      let b = await button();
+      check((await screenOf(p8)) === 'Today' && !!b && b.says === START, 'a day not begun: its button reads «Empezar con la regla»', b);
+      await tap(p8, 'Empezar con la regla', 700);
+      let at8 = await pageOf();
+      check((await screenOf(p8)) === 'Teach' && at8.form === dR.forms[0] && at8.page === `Página 1 de ${P}`, `and opens the rule at its first form (${dR.forms[0]})`, at8);
+      await tap(p8, 'Siguiente:', 600);
+      at8 = await pageOf();
+      check(at8.form === dR.forms[1] && at8.page === `Página 2 de ${P}` && (await tpNow()) === 1, `«Siguiente» turns to the second form (${dR.forms[1]}), and the page is saved`, { at8, tp: await tpNow() });
+      /* left by the cross on its second page: the day's page says so, and its button opens that page */
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      b = await button();
+      check((await screenOf(p8)) === 'Today' && !!b && b.says === ON && b.gn === 'Eku\'ejey' && (await tpNow()) === 1, 'the rule left on its second page by the cross: the day\'s button reads «Seguir con la regla», its first word marked as Guarani', b);
+      await tap(p8, 'Seguir con la regla', 700);
+      at8 = await pageOf();
+      check((await screenOf(p8)) === 'Teach' && at8.form === dR.forms[1] && at8.page === `Página 2 de ${P}` && (await tpNow()) === 1, 'and it opens the second form, the page that was left', { at8, tp: await tpNow() });
+      /* the same by the system's back */
+      await sysBack(p8);
+      b = await button();
+      const backOn = await screenOf(p8);
+      await tap(p8, 'con la regla', 700);
+      at8 = await pageOf();
+      check(backOn === 'Today' && !!b && b.says === ON && at8.form === dR.forms[1] && at8.page === `Página 2 de ${P}`, 'left by the system\'s back: the same words, and the same page opens', { backOn, b, at8 });
+      /* left on the comparison, the rule read to its end and not yet counted: the way back is the rule's last page */
+      for (let k = 2; k < dR.forms.length; k++) await tap(p8, 'Siguiente:', 500);
+      await tap(p8, exact('Comparar'), 700);
+      const onCompare = await screenOf(p8);
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      b = await button();
+      const g8 = ((await saved(p8)).done[dR.id] || {}).g || 0;
+      await tap(p8, 'con la regla', 700);
+      at8 = await pageOf();
+      check(onCompare === 'Compare' && g8 === 0 && !!b && b.says === ON && at8.form === dR.forms[dR.forms.length - 1] && at8.page === `Página ${dR.forms.length} de ${P}`, 'left on the comparison before it was answered: «Seguir con la regla» opens the rule\'s last form, one tap from the comparison', { onCompare, g8, b, at8 });
+      /* the card's head still opens the rule from its first form: the one way back to the first page */
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      await tap(p8, { sel: '#gn-stage a[aria-label$="Abrir la regla"]' }, 700);
+      at8 = await pageOf();
+      const tpHead = await tpNow();
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      b = await button();
+      check(at8.form === dR.forms[0] && at8.page === `Página 1 de ${P}` && tpHead === 0 && !!b && b.says === START, 'the card\'s head, «Abrir la regla», opens the first form as before, and after it the button reads «Empezar con la regla» again', { at8, tpHead, b });
+      /* a sealed day opened again starts at its first form, whatever page its rule was left on */
+      await tap(p8, 'Empezar con la regla', 700);
+      await tap(p8, 'Siguiente:', 600);
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      const left8 = { b: await button(), tp: await tpNow() };
+      await tap(p8, { aria: 'Volver al camino de la semana' }, 600);
+      await tap(p8, { sel: `#gn-stage a[aria-label="Día ${dS.day}, sellado. Abrilo de nuevo"]` }, 700);
+      const tpPicked = await tpNow();
+      await tap(p8, { sel: '#gn-stage a[aria-label^="Gramática, hecha"]' }, 700);
+      const first8 = await pageOf();
+      await tap(p8, 'Siguiente:', 600);
+      const second8 = await pageOf();
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      const sealedButton = await button();
+      await tap(p8, { sel: '#gn-stage a[aria-label^="Gramática, hecha"]' }, 700);
+      const again8 = await pageOf();
+      check(left8.tp === 1 && left8.b.says === ON && tpPicked === 0 && first8.form === dS.forms[0] && /^Página 1 de /.test(first8.page) && second8.form === dS.forms[1] && again8.form === dS.forms[0] && /^Página 1 de /.test(again8.page) && !sealedButton, 'a sealed day opened again: its rule starts at the first form, and again at the first form after it was left on the second (the page is reset when the day is picked, and by «Abrir de nuevo»)', { left8, tpPicked, first8, second8, again8, sealedButton });
+      /* and the page of that other day's rule does not pass to this day: picked again, it starts its rule */
+      await tap(p8, 'Siguiente:', 600);
+      await tap(p8, { aria: 'Cerrar la lección' }, 600);
+      const tpLeft = await tpNow();
+      await tap(p8, { aria: 'Volver al camino de la semana' }, 600);
+      await toDay8();
+      b = await button();
+      check(tpLeft === 1 && (await screenOf(p8)) === 'Today' && (await saved(p8)).cur === dR.id && (await tpNow()) === 0 && !!b && b.says === START, 'the page is reset when another session is picked: back on the day not begun, after the sealed day\'s rule was left on its second form, the button reads «Empezar con la regla»', { tpLeft, tp: await tpNow(), b });
+      await ctx8.close();
+    }
   }
   made = null;
   await ctx.close();

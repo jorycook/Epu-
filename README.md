@@ -239,7 +239,11 @@ from zooming.
   reached. The grammar lesson's practice questions keep their place while the app stays open: after the cross or the
   system's back, «Seguir con la práctica» opens the question that was in front, with what was answered on it, for as
   long as the learner stays with that day. That place is kept in the page's memory and is not saved, so after a reload
-  the questions start at the first again. The day's page says about how long its three lessons take while the day is still to do or under way
+  the questions start at the first again. A rule left on its second page is offered from there too: while the rule is
+  not finished, the day's button reads «Seguir con la regla» and opens the page that was left, and the card's head
+  still opens the rule from its first form. The page of the rule is saved, but the week path sets it back to the
+  first whenever a day is picked, so this holds from the day's own page (after the cross or the system's back), not
+  after a return through the week path. The day's page says about how long its three lessons take while the day is still to do or under way
   («HOY · TRES LECCIONES · UNOS 15 MIN»): the estimate is reckoned from the day's own content (the words of its
   explanations, its questions of each kind, its clip or its text) with assumed seconds for each kind of step, the
   middle of a brisk learner and a careful one rounded to five minutes, and it has not been timed with learners
