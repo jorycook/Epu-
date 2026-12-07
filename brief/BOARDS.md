@@ -376,7 +376,9 @@ That note and the returns never fit the line together, so after those days the l
 and all. The line's accessible name (`role="img"`, as the area rows) leaves nothing out for want of room: it always
 says since when such a count runs, the month as a word and the year once it has turned ("3 días con estudio desde el
 16 de noviembre. Volviste una vez.", `gnCourse.dayEs`), and carries the returns whenever there are any. "Por área" card: bars for Palabras, Gramática, Lectura, Escucha (right/of summed from
-the week tests' `tests[*].areas`; a mini exam asks their questions again and is left out), a 60 % target tick on each, an area under the line in red with a chip; empty state
+the week tests' `tests[*].areas`; a mini exam asks their questions again and is left out), a 60 % target tick on each, an area under the line in red with a chip
+(a bar's accessible name says the count and the side of the line the area stands on, and ends there: "Escucha: 1 de 3, por debajo
+de la línea de 60 %", "Lectura: 3 de 3, sobre la línea de 60 %"; like the step under the bars, it promises no count of answers); empty state
 before the first week test ("Después de tu primera prueba de la semana vas a ver acá cómo te va en cada área."); "Próximo
 paso" card linking to the weakest area (red CTA "Practicar"; its title says where the area stands, "Escucha: 1 de 3, bajo la
 línea", and the line under it what will move it: "La próxima prueba de la semana la vuelve a medir. Mientras, practicá." while

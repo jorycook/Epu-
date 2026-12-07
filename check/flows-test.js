@@ -6148,6 +6148,13 @@ async function partN(browser) {
   let t5 = await text(page);
   check(s5 && s5.title === `${names.listening}: 1 de 3, bajo la línea` && !/respuestas? más/.test(t5) && !/pasás la línea/.test(t5), `one week test taken, 1 of 3 in listening: the step says where the area stands, «${names.listening}: 1 de 3, bajo la línea», and promises no count of answers`, s5 || t5.slice(0, 300));
   check(s5 && s5.sub === AHEAD && s5.cta === 'Practicar' && s5.ctaH >= 44 && !s5.past.length, `with a week test still ahead in what is written, the line under it says what will measure it again: «${AHEAD}»; the button stays`, s5);
+  /* the bars above the step, as a screen reader names them: each area's right answers and what was asked, and the
+     side of the line it stands on, and there the name ends. A bar promises no count of answers either */
+  const barNames = () => page.evaluate(() => [...document.querySelectorAll('#gn-stage [role="img"][aria-label]')].map((e) => e.getAttribute('aria-label')).filter((x) => / de \d+, /.test(x)));
+  const named = (areas) => Object.keys(areas).map((k) => `${names[k]}: ${areas[k].right} de ${areas[k].of}, ` + (areas[k].right / areas[k].of < 0.6 ? 'por debajo de la línea de 60 %' : 'sobre la línea de 60 %'));
+  const bars5 = await barNames();
+  const spoken5 = await page.evaluate(() => [...document.querySelectorAll('#gn-stage [aria-label]')].map((e) => e.getAttribute('aria-label')).filter((x) => /Te falta|respuestas? más/.test(x)));
+  check(bars5.length === 4 && JSON.stringify(bars5) === JSON.stringify(named(lowEar)) && !spoken5.length, `the bars are named the same way and no further: «${named(lowEar)[3]}» for the area under the line, with no count of answers still to get`, { bars5, spoken5 });
   await shot(page, 'N07-progreso-area-under-the-line');
   await go(page, hook('Progress', weeks(c.W, lowEar), planOf(K, -c.w, null)));
   s5 = await stepOf();

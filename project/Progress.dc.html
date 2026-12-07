@@ -379,12 +379,15 @@ const share = right / x.of;
 const weak = share < LINE;
 const need = Math.max(0, Math.ceil(LINE * x.of - 1e-9) - right);
 const name = C.area(k).es;
+/* The bar's name for a screen reader ends at where the area stands, as the step under the bars does. The bars come
+   from the week tests and a week test is not taken again, so «te falta 1 respuesta» promised an answer that no test
+   will ask for. (`need` still orders two areas with the same share: the one further from the line comes first.) */
 return {
 key: k, name, right, of: x.of, score: right + '/' + x.of, share, need, weak, fine: !weak,
 w: Math.max(0, Math.min(100, share * 100)).toFixed(1) + '%',
 track: weak ? '#F8D6CC' : '#D9E0F8',
 fill: weak ? '#C7361E' : '#2F4FD0',
-aria: name + ': ' + right + ' de ' + x.of + (weak ? ', por debajo de la línea de 60 %. Te falta ' + need + (need === 1 ? ' respuesta' : ' respuestas') : ', sobre la línea de 60 %'),
+aria: name + ': ' + right + ' de ' + x.of + (weak ? ', por debajo de la línea de 60 %' : ', sobre la línea de 60 %'),
 };
 });
 /* the next step: the weakest area under the line; else the next session on the path; else, with no day left to do, a
