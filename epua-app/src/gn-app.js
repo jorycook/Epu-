@@ -246,6 +246,9 @@
     until: function (d) { return dateOk(d) ? d : null; },
     /* the listening part was read from its transcript (no clips yet): the result and the teacher's text say so */
     p2Read: function (b) { return b === true ? true : null; },
+    /* the message of part 4 is handed in and its rating is under way: the part opens at that rating, never at the
+       box again (LevelExam writes it at «Entregar», and no longer once the part is in `done`) */
+    p4In: function (b) { return b === true ? true : null; },
     /* the parts handed in, P1 to P5 */
     done: function (list) { return Array.isArray(list) ? words(list, PARTS.length).filter(function (k) { return PARTS.indexOf(k) >= 0; }) : null; },
     /* each part's score: right of, or self of selfOf for the parts rated against the rubric */

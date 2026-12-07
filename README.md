@@ -369,7 +369,10 @@ from zooming.
   already had): on each answer or datum picked, when the writing box loses the focus, when the page is hidden and
   when the message is handed in, with the seconds its clock has used so far (`used.Pn`). A page the phone dropped
   therefore opens the part again with what was picked or written, and its clock goes on from what was left; the
-  screen says «Seguís con el tiempo que te quedaba.» A part still counts as handed in only at its hand-in. «Salir»
+  screen says «Seguís con el tiempo que te quedaba.» A part still counts as handed in only at its hand-in. The
+  message of part 4 is handed in before its rating, and its sheet says that the text cannot be changed after
+  that: the sitting carries a mark from «Entregar» until the part is handed in (`p4In`, a checked key of the
+  sitting), and while it is set part 4 opens at its rating, with no box to write in. «Salir»
   from the quit sheet gives the part up, as that sheet says: what was kept of it goes, and with nothing handed in
   nothing of the sitting is left. «Salir del examen» on the pause sheet takes nothing back: that sheet says that
   the part goes on from where it was, so the part is left as it stands, as when the app is closed there, and the

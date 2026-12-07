@@ -120,12 +120,13 @@
 //      about the level's last unit, read from the course. A part of the level exam left under way is kept as it
 //      stands: part 4 with a message and part 1 with two answers, the page dropped and opened again (the tab's card,
 //      the message in the box or the answers marked, the clock going on from what was left and the screen saying
-//      so; the rating taken up where it was); «Salir» from the quit sheet leaves nothing of the part, as that sheet
-//      says, and «Salir del examen» on the pause sheet, which says that the part goes on from where it was, keeps
-//      it (the message and its time, the tab's offer, the part opened again as it stood); a sitting saved by the
-//      build published before (docs/ of commit f9d98cc, read from the
-//      repository's history and served in this build's place) opens as before; a sitting given up in one tab while
-//      another tab saves. A week test or a mini exam left under way is kept too (the saved field `runs`): five
+//      so; the message handed in and the page opened again before any criterion is rated: part 4 at its rating,
+//      with no box to write in; the rating taken up where it was); «Salir» from the quit sheet leaves nothing of
+//      the part, as that sheet says, and «Salir del examen» on the pause sheet, which says that the part goes on
+//      from where it was, keeps it (the message and its time, the tab's offer, the part opened again as it stood);
+//      a sitting saved by the build published before (docs/ of commit f9d98cc, read from the repository's history
+//      and served in this build's place) opens as before; a sitting given up in one tab while another tab saves. A
+//      week test or a mini exam left under way is kept too (the saved field `runs`): five
 //      questions answered and the page dropped, the test's first page offers to go on with one line reckoned from
 //      the run, the runner opens on the sixth question with the five answers kept and its clock no higher than it
 //      was, and says so once; «Terminar» saves the result once and takes the run away; «Salir sin guardar» leaves
@@ -6460,6 +6461,12 @@ async function partK(browser) {
     const tabOf = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600); return text(pg); };
     const fromTab = async (pg, n) => { await tap(pg, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800); const said = await text(pg); await tap(pg, 'Seguir con la parte ' + n, 800); return said; };
     const box = (pg) => pg.locator('#gn-exam-text');
+    /* the learner's own message as the rating page shows it, under «TU MENSAJE · N PALABRAS» (the model answers are
+       elsewhere on that page) */
+    const mineOf = (pg) => pg.evaluate(() => {
+      const label = [...document.querySelectorAll('#gn-stage div')].filter((d) => /^TU MENSAJE · \d+ PALABRAS?$/.test(d.textContent.replace(/\s+/g, ' ').trim())).pop();
+      return label && label.nextElementSibling ? label.nextElementSibling.textContent : null;
+    });
 
     await step('K5 part 4 with a message, the page dropped', async () => {
       ({ ctx, page } = await learner('the level exam, part 4 dropped', atExam(3)));
@@ -6502,8 +6509,20 @@ async function partK(browser) {
       await box(page).fill(E.P4[0]);
       await page.waitForTimeout(250);
       await tap(page, 'Entregar y evaluarme', 500);
+      const asked = await sheetsOf(page);
       await tap(page, exact('Entregar'), 800);
       e = await examOf(page);
+      /* The hand-in sheet says that the text cannot be changed after «Entregar», and the page that follows shows the
+         three model answers. The page dropped there, before any criterion is rated, must open part 4 at that rating
+         again: with a box to write in, the message could be written anew with the models seen. (It did open the box
+         once: nothing in the sitting said that the message was handed in.) */
+      await reload(page);
+      await tabOf(page);
+      await fromTab(page, 4);
+      t = await text(page);
+      const again = await examOf(page);
+      check(asked.length === 1 && /Después de entregar, no podés cambiar el texto\./.test(asked[0].text) && /Parte 4 de 5 · te evaluás con la guía/.test(t) && (await box(page).count()) === 0 && (await leftOf(page)) === -1 && (await mineOf(page)) === whole && !(await resumedOf(page)).said, 'the message handed in (its sheet says «Después de entregar, no podés cambiar el texto.») and the page opened again before any criterion is rated: part 4 opens at its rating, the message shown as it was handed in, with no box to write in, no clock and no line about time that was left', { sheet: asked.map((x) => x.text), head: t.slice(0, 200), boxes: await box(page).count(), mine: await mineOf(page) });
+      check(!!e && e.p4In === true && (e.done || []).join() === 'P1,P2,P3' && !!again && again.p4In === true && !!again.text && again.text[0] === whole && !!again.used && again.used.P4 === e.used.P4, 'the sitting itself says that the message is handed in (`p4In`), with the message and its time as they were at «Entregar», and part 4 still not in `done`', { e: e && { p4In: e.p4In, done: e.done, used: e.used }, again: again && { p4In: again.p4In, text: again.text, used: again.used } });
       const rate = page.locator('#gn-stage button[aria-label$=": 2 de 3"]').first();
       const crit = await rate.getAttribute('aria-label');
       await rate.tap();
@@ -6515,6 +6534,29 @@ async function partK(browser) {
       await fromTab(page, 4);
       t = await text(page);
       check(/Parte 4 de 5 · te evaluás con la guía/.test(t) && (await box(page).count()) === 0 && (await page.locator('#gn-stage button[aria-label="' + crit + '"]').getAttribute('aria-pressed')) === 'true' && (await leftOf(page)) === -1, 'opened again after the message was handed in and a criterion rated: the rating goes on («' + crit + '» still marked), with no box to write in and no clock', t.slice(0, 200));
+      /* every criterion rated and the part handed in: the mark has done its work, and the sitting no longer carries it */
+      for (const b of await page.locator('#gn-stage button[aria-label$=": 2 de 3"]').all()) {
+        if ((await b.getAttribute('aria-pressed')) !== 'true') { await b.tap(); await page.waitForTimeout(150); }
+      }
+      await page.waitForTimeout(400);
+      await tap(page, exact('Seguir con la parte 5'), 800);
+      const handedIn = await examOf(page);
+      check(!!handedIn && (handedIn.done || []).join() === 'P1,P2,P3,P4' && !('p4In' in handedIn) && !!handedIn.text && handedIn.text[0] === whole, 'the rating done and part 4 handed in: it is in `done` with its message, and the sitting no longer carries the mark', handedIn && { done: handedIn.done, p4In: handedIn.p4In, text: handedIn.text });
+      await ctx.close();
+      /* the mark is a checked key of the sitting: a value that is not `true` is left out when the save is read, and
+         the rest of the sitting is kept (part 4 then opens as a part left under way: the box, with the message) */
+      const junk = sitting(3);
+      Object.assign(junk.A1, { text: { 0: whole }, used: { P1: 600, P4: 120 }, p4In: 'sí' });
+      ({ ctx, page } = await learner('the level exam, a mark that does not fit', Object.assign(atTest(), { exams: junk })));
+      /* something else is saved (a «lo usé»): the save is written again from what the app read */
+      await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(page, exact('familia'), 400);
+      s = await saved(page);
+      e = (s.exams || {}).A1 || null;
+      check(!!s.used && s.used.log.length === 1 && !!e && !('p4In' in e) && e.partial === true && (e.done || []).join() === 'P1,P2,P3' && !!e.text && e.text[0] === whole && !!e.used && e.used.P4 === 120, 'a sitting whose mark is not `true` (a word in its place): the mark is left out when the save is read, and the rest of the sitting is kept', e && { p4In: e.p4In, done: e.done, text: e.text, used: e.used });
+      await tabOf(page);
+      await fromTab(page, 4);
+      check(/Parte 4 de 5 · Expresión escrita/.test(await text(page)) && (await box(page).inputValue()) === whole, 'and part 4 opens as a part left under way: the message in its box', (await text(page)).slice(0, 160));
     });
 
     await step('K5 part 1 with two answers, the page dropped', async () => {

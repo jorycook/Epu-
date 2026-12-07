@@ -1130,6 +1130,7 @@ used: ex.used || {},
 started: ex.started || '',
 until: ex.until || '',
 p2Read: !!ex.p2Read,
+p4In: ex.p4In === true,
 };
 }
 
@@ -1144,7 +1145,7 @@ C.withLevel('A1', () => C.sessions().forEach((s) => { if (s.kind === 'test') tes
 return { level: 'A1', started: true, plan: { start: C.addDays(T, -60), target: C.addDays(T, 4), pace: 'fit', minutes: 30 }, done, tests, exams: {}, mistakes: [], cur: null, placement: { comp: 'A2', prod: 'A1', start: 'A1' }, typed: [] };
 }
 
-const BASE = { view: 'briefing', live: false, i: 0, answers: {}, flags: {}, t: 0, used: {}, sheet: false, confirm: '', quit: false, paused: false, noStart: false, timeUp: '', bt: BREAK, checkP: 0, checking: false, checkMs: 2000, checkSound: true, readWhy: '', checkAsked: false, startAsked: false, sound: false, li: 0, ph: 0, pt: 0, m: 0, picks: {}, pickNote: false, w: 0, text: {}, stage4: 'write', k5: 0, stage5: 'record', rec: 'idle', recMs: 0, take: {}, playing: false, playMs: 0, sampleTab: 1, rate: { P4: {}, P5: {} }, done: [], parts: {}, result: null, nextKey: 'P3', started: '', until: '', tab: 0, open: null, exportOpen: false, exportDone: false, exportHow: '', expired: false, resumed: false };
+const BASE = { view: 'briefing', live: false, i: 0, answers: {}, flags: {}, t: 0, used: {}, sheet: false, confirm: '', quit: false, paused: false, noStart: false, timeUp: '', bt: BREAK, checkP: 0, checking: false, checkMs: 2000, checkSound: true, readWhy: '', checkAsked: false, startAsked: false, sound: false, li: 0, ph: 0, pt: 0, m: 0, picks: {}, pickNote: false, w: 0, text: {}, stage4: 'write', k5: 0, stage5: 'record', rec: 'idle', recMs: 0, take: {}, playing: false, playMs: 0, sampleTab: 1, rate: { P4: {}, P5: {} }, done: [], parts: {}, result: null, nextKey: 'P3', started: '', until: '', tab: 0, open: null, exportOpen: false, exportDone: false, exportHow: '', expired: false, resumed: false, p4In: false };
 
 class Component extends DCLogic {
 constructor(props) {
@@ -1522,9 +1523,11 @@ this.startBreak(BREAK);
 const t = left(M.min.P3);
 this.setState({ view: 'mediation', live: true, m: 0, t, confirm: '', pickNote: false, timeUp: '', started, until, resumed: spent > 0 });
 this.startClock(t);
-} else if (k === 'P4' && (spent >= M.min.P4 * 60 || Object.keys(s.rate.P4 || {}).length > 0)) {
-/* its message was handed in (its time ran out, or a criterion is rated already): the rating goes on, with the
-   message as it was */
+} else if (k === 'P4' && (s.p4In || spent >= M.min.P4 * 60 || Object.keys(s.rate.P4 || {}).length > 0)) {
+/* its message was handed in (the sitting says so: p4In; a sitting kept before that mark existed says it by its
+   time used up or by a criterion already rated): the rating goes on, with the message as it was. A message handed
+   in is never offered in the box again: its hand-in sheet says that the text cannot be changed, and the rating
+   page shows the model answers */
 this.setState({ view: 'writing', live: true, w: 0, stage4: 'rate', confirm: '', sampleTab: 1, timeUp: '', started, until });
 this.ensureTick();
 } else if (k === 'P4') {
@@ -1587,15 +1590,16 @@ const used = Object.assign({}, s.used, { P4: M.min.P4 * 60 - (timeUp ? 0 : s.t) 
 this.changedAt = Date.now();
 this.partLeft = null;
 this.sheetHolds = false;
-this.setState({ stage4: 'rate', used, confirm: '', quit: false, paused: false, sampleTab: 1, timeUp: timeUp ? 'P4' : '' });
-/* the message is kept from here on (the part itself is handed in after the rating) */
-this.savePartial(Object.assign({}, s, { used }));
+this.setState({ stage4: 'rate', used, confirm: '', quit: false, paused: false, sampleTab: 1, timeUp: timeUp ? 'P4' : '', p4In: true });
+/* the message is kept from here on, and the sitting says that it is handed in (p4In): opened again, the part goes
+   on at its rating (the part itself is handed in after the rating) */
+this.savePartial(Object.assign({}, s, { used, p4In: true }));
 }
 finishWriting() {
 const s = this.state;
 const M = this.model();
 this.clockOff();
-const next = { view: 'between', nextKey: 'P5', parts: Object.assign({}, s.parts, { P4: scoreSelf(M.crit.P4, s.rate.P4) }), done: add(s.done, 'P4'), timeUp: '' };
+const next = { view: 'between', nextKey: 'P5', parts: Object.assign({}, s.parts, { P4: scoreSelf(M.crit.P4, s.rate.P4) }), done: add(s.done, 'P4'), timeUp: '', p4In: false };
 this.changedAt = Date.now();
 this.setState(next);
 this.savePartial(Object.assign({}, s, next));
@@ -1634,7 +1638,11 @@ const had = a && a.exam;
 let prev = null;
 if (had && !had.partial) { prev = Object.assign({}, had); delete prev.prev; delete prev.again; }
 else if (had && had.prev) prev = had.prev;
-this.props.save({ exam: { level: this.model().level, partial: true, apto: false, done: st.done, parts: st.parts, a: st.answers, picks: st.picks, text: normText(st.text), take: st.take, rate: st.rate, used: st.used, started: st.started, until: st.until, p2Read: !!st.p2Read, prev, at: window.gnCourse.now() } });
+const exam = { level: this.model().level, partial: true, apto: false, done: st.done, parts: st.parts, a: st.answers, picks: st.picks, text: normText(st.text), take: st.take, rate: st.rate, used: st.used, started: st.started, until: st.until, p2Read: !!st.p2Read, prev, at: window.gnCourse.now() };
+/* the message of part 4 is handed in and its rating is under way: the one moment the sitting carries this mark
+   (once the part is in `done` it has done its work) */
+if (st.p4In && st.done.indexOf('P4') < 0) exam.p4In = true;
+this.props.save({ exam });
 }
 /* The part under way is kept as it stands, so that a page the phone dropped opens it again with what was picked or
    written: on each pick, when the writing box loses the focus, when the page is hidden and when the message is
@@ -1666,7 +1674,7 @@ const answers = {};
 [['P1', M.P1], ['P2', M.P2]].forEach((x) => { if (isDone(x[0])) x[1].forEach((it) => { if (s.answers[it.id] != null) answers[it.id] = s.answers[it.id]; }); });
 const used = {};
 KEYS.forEach((k) => { if (isDone(k) && typeof s.used[k] === 'number') used[k] = s.used[k]; });
-this.savePartial(Object.assign({}, s, { answers, picks: isDone('P3') ? s.picks : {}, text: isDone('P4') ? s.text : {}, take: isDone('P5') ? s.take : {}, rate: { P4: isDone('P4') ? s.rate.P4 : {}, P5: {} }, used }));
+this.savePartial(Object.assign({}, s, { answers, picks: isDone('P3') ? s.picks : {}, text: isDone('P4') ? s.text : {}, take: isDone('P5') ? s.take : {}, rate: { P4: isDone('P4') ? s.rate.P4 : {}, P5: {} }, used, p4In: false }));
 }
 /* the teacher's package goes out as text (inside the prototype and the app): the phone's share menu when there is one,
    else the clipboard ("Copiado"), else a box to copy it from by hand. Called from the tap itself, which is what lets a

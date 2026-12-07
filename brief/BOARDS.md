@@ -854,8 +854,12 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   (the tab's "Seguir con la parte N", then the briefing's, which says "Lo que hiciste quedó guardado." while nothing
   is handed in), the part shows what was picked or written, its clock starts from what was left, and a line between
   the band and the paper says "Seguís con el tiempo que te quedaba." (a `role="status"` element that is always
-  there) until the learner moves on to another question or writes. Part 4 with a criterion already rated, or with
-  its time used up, opens on its rating. "Salir" from the quit sheet gives the part up (`dropDraft`), as that sheet
+  there) until the learner moves on to another question or writes. Part 4 whose message is handed in opens on its
+  rating, never on the box again (the hand-in sheet says "Después de entregar, no podés cambiar el texto.", and
+  the rating shows the model answers): `handInWriting` writes `p4In: true` into the sitting, a key the shell checks
+  (`EXAM_FIELDS`), which the sitting carries until part 4 is in `done`, and `startPart` goes to the rating whenever
+  it is set; a sitting kept before that mark existed says the same by a criterion already rated or by its time
+  used up. "Salir" from the quit sheet gives the part up (`dropDraft`), as that sheet
   says: with parts handed in the sitting is saved without what the part under way held, and with none the sitting
   is dropped through the engine's save (`save({ exam: { level, drop: true } })`), which puts the last finished
   result back on the card when the sitting carried one. "Salir del examen" on the pause sheet is another thing
