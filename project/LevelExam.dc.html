@@ -1655,9 +1655,10 @@ const M = this.model();
 const k = PART_OF[s.view];
 const ex = this.props.app && this.props.app.exam;
 /* a practice attempt (an Apto is saved) keeps nothing */
-if (!this.props.go || !s.live || !k || s.done.indexOf(k) >= 0 || !M.has[k] || (ex && ex.apto && !ex.partial)) return;
+if (!this.props.go || !s.live || !k || s.done.indexOf(k) >= 0 || !M.has[k] || (ex && ex.apto && !ex.partial)) return false;
 const used = this.timedNow() ? Object.assign({}, s.used, { [k]: Math.max(0, M.min[k] * 60 - s.t) }) : s.used;
 this.savePartial(Object.assign({}, s, { used }));
+return true;
 }
 /* «Salir» from the quit sheet gives up the part under way, as that sheet says: what was kept of it while it was open
    is dropped, and what was handed in stays. With nothing handed in nothing of the sitting is left (the engine's
@@ -2424,7 +2425,7 @@ if (this.props.save && last && last.again && !last.partial) this.props.save({ ex
 nav('ExamTab')(e);
 },
 /* the writing box lost the focus: the message is kept as it stands */
-keepText: () => this.saveDraft(),
+keepText: () => { this.saveDraft(); },
 /* a part left under way opened again: its clock went on from what was left */
 resumedOn: !!s.resumed && running && !none,
 later: (e) => {
@@ -2441,9 +2442,11 @@ nav('ExamTab')(e);
 pausedOut: (e) => {
 this.hush();
 this.clockOff();
-this.saveDraft();
 const last = this.props.app && this.props.app.exam;
-if (this.props.save && last && last.again && !last.partial) this.props.save({ exam: Object.assign({}, last, { again: false }) });
+/* where nothing is kept (a practice attempt after an Apto) the last result goes back on the card, as when the
+   quit sheet leaves. Never after the part was kept: that would put the result back over the sitting just saved
+   (a second attempt whose pause came before anything of it was saved) */
+if (!this.saveDraft() && this.props.save && last && last.again && !last.partial) this.props.save({ exam: Object.assign({}, last, { again: false }) });
 nav('ExamTab')(e);
 },
 keeps,

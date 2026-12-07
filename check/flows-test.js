@@ -6740,6 +6740,26 @@ async function partK(browser) {
       const left2 = await leftOf(page);
       said = await resumedOf(page);
       check(brief.includes('Lo que hiciste quedó guardado.') && await pressed(page, option(E.P1[0], E.P1[0].answer)) && left2 > 0 && left2 <= stood + 1 && stood - left2 <= 3 && said.said === 1, 'and the part opens with the answer marked and its clock going on from what was left (' + stood + ' s)', { brief: brief.slice(0, 200), stood, left2, said });
+      await ctx.close();
+      /* a second attempt whose part 1 holds nothing yet, and a page the phone froze with no word of it: the pause
+         comes with the late tick alone, so nothing of the sitting is saved before the way out is taken. The part is
+         kept there too, with the last result riding along (the mark «otra vez» on that result, taken off in the
+         same tap, used to put the result back over the part just kept) */
+      const last = notPassed();
+      ({ ctx, page } = await learner('the level exam, a second attempt left from the pause', Object.assign(atTest(), { exams: { A1: last } })));
+      await tabOf(page);
+      await tap(page, exact('Otra vez'), 800);
+      await tap(page, 'Empezar la parte 1', 800);
+      await page.clock.runFor(20 * 1000);
+      const stood2 = await leftOf(page);
+      const none = await examOf(page);
+      await page.clock.fastForward(10 * MIN);
+      await page.waitForTimeout(700);
+      sh = await sheetsOf(page);
+      await tap(page, exact('Salir del examen'), 700);
+      e = await examOf(page);
+      t = await text(page);
+      check(!!none && none.partial !== true && none.at === last.at && pausedWell(sh) && (await screenOf(page)) === 'ExamTab' && !!e && e.partial === true && Array.isArray(e.done) && !e.done.length && !!e.prev && e.prev.at === last.at && !!e.used && Math.abs(e.used.P1 - (limit1 - stood2)) <= 1 && /Seguir con la parte 1/.test(t), 'a second attempt in part 1 with nothing marked, the page frozen with no word of it (the pause comes with the late tick, nothing saved yet), left by «Salir del examen»: the part is kept with its seconds and the last result riding along, and the tab offers «Seguir con la parte 1»', { none: none && { partial: none.partial, at: none.at }, e: e && { partial: e.partial, done: e.done, prev: !!e.prev, used: e.used }, stood2, tab: t.slice(-300) });
     });
 
     /* A part kept as it stands is no study. A learner with no day on record yet who leaves part 1 under way must not

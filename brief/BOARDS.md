@@ -865,7 +865,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   result back on the card when the sitting carried one. "Salir del examen" on the pause sheet is another thing
   (`pausedOut`): that sheet's one sentence says that the part goes on from where it was, so this way out keeps the
   part as it stands (`saveDraft`), as closing the app there does, and the tab offers "Seguir con la parte N". A
-  practice attempt after an Apto keeps nothing, as before.
+  practice attempt after an Apto keeps nothing, as before: there, and only there, this way out takes the mark
+  `again` off the last result, as the quit sheet's does (after a part was kept that save would put the result
+  back over the sitting).
 
 ## Row 7 · y 7704 · "Read, type, speak: the suite inside the app"
 
