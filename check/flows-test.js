@@ -1797,7 +1797,9 @@ async function partI(browser) {
     await chip.tap();
     await page.waitForTimeout(600);
     h = await look(page, 'chip → Goal', { expect: 'Goal', shot: 'I09-goal-replan' });
-    check(await has(page, 'Te quedan 48 de 56 sesiones') && await has(page, 'Guardar el plan') && await has(page, 'Cancelar') && await has(page, 'El plan se arma de nuevo desde hoy') && !(await has(page, 'Tejé el primer hilo')) && !(await has(page, 'Ñepyrũ · Empezar')), 'the goal screen opens at its third step on the plan that exists: what is left, «Guardar el plan», «Cancelar»', (await text(page)).slice(0, 500));
+    /* (the sessions the plan lays out: what is written of the level while it is written in part) */
+    const laid = await page.evaluate(() => { const w = window.gnCourse.written('A1'); return w.part ? w.sessions : w.of; });
+    check(await has(page, `Te quedan ${laid - 8} de ${laid} sesiones`) && await has(page, 'Guardar el plan') && await has(page, 'Cancelar') && await has(page, 'El plan se arma de nuevo desde hoy') && !(await has(page, 'Tejé el primer hilo')) && !(await has(page, 'Ñepyrũ · Empezar')), 'the goal screen opens at its third step on the plan that exists: what is left, «Guardar el plan», «Cancelar»', (await text(page)).slice(0, 500));
     /* opened on a plan that exists the screen is a door, not the last of three steps: it is one step from the week
        path, and its arrow is «Cancelar» (it used to step back through «¿Desde dónde empezás?» and «¿Para qué querés
        aprender guaraní?»: three presses, and an answer changed on the way was saved) */
@@ -1854,7 +1856,8 @@ async function partI(browser) {
     check((await chip.textContent()).trim() === 'a tu ritmo' && (await chip.getAttribute('aria-label')) === 'Vas a tu ritmo, sin fecha meta. Cambiar el plan', 'Main: with no date the chip says «a tu ritmo», and is the same door', await chip.textContent());
     await chip.tap();
     await page.waitForTimeout(600);
-    check((await screenOf(page)) === 'Goal' && await has(page, 'Te quedan 54 de 56 sesiones') && await has(page, 'Guardar el plan'), 'it opens the goal screen at the plan', (await text(page)).slice(0, 300));
+    const laid = await page.evaluate(() => { const w = window.gnCourse.written('A1'); return w.part ? w.sessions : w.of; });
+    check((await screenOf(page)) === 'Goal' && await has(page, `Te quedan ${laid - 2} de ${laid} sesiones`) && await has(page, 'Guardar el plan'), 'it opens the goal screen at the plan', (await text(page)).slice(0, 300));
     await ctx.close();
   }
 
