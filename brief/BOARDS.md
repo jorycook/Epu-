@@ -788,7 +788,10 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   In each row the number is drawn large between its words. Under the rows, while the level's last unit is not
   written: "Lo ideal: después de la unidad 8." in bold, then "Hoy hay 5 escritas. Lo entregado queda guardado."
   (units counted as Progreso counts them); with the level written to its end: "Lo ideal: en la última semana,
-  después de la unidad 8. Lo entregado queda guardado." Two mini-exams, each
+  después de la unidad 8. Lo entregado queda guardado." A sitting put aside shows "EN CURSO", five segments, "3 de
+  5 partes entregadas. Seguí hasta el domingo 13 de diciembre." and "Seguir con la parte 4"; with a first part left
+  under way and nothing handed in yet the line is "Todavía no entregaste ninguna parte. Seguí hasta el …" and the
+  button "Seguir con la parte 1". Two mini-exams, each
   made of the week tests of its half of the level (`gnCourse.minis`): not written yet, "20 min · mejor después de la
   unidad 8" and the chip "En preparación"; written but behind a week test still to take, "20 preguntas · 20 min" and the
   chip "Después de la semana 4"; open, "20 preguntas de las semanas 1 a 4 · 20 min" and the button "Empezar" (→ Exam,
@@ -830,6 +833,19 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   With the page in front a part's time runs out as before and the part is handed in as it was. The briefing's line on
   time reads "Cada parte tiene su reloj; si la app se interrumpe, espera. En la escucha manda el audio." (the last
   sentence only where the listening part will be heard).
+  The part under way is kept as it stands (`saveDraft`, which saves the sitting as a hand-in does, with nothing
+  added to `done` or `parts`): on each answer, datum or criterion picked, when the writing box loses the focus,
+  when the page is hidden, and when the message is handed in. A part on its own clock keeps the seconds used so far
+  in `used.Pn`; the listening part heard keeps its answers and is heard again from its first audio. Opened again
+  (the tab's "Seguir con la parte N", then the briefing's, which says "Lo que hiciste quedó guardado." while nothing
+  is handed in), the part shows what was picked or written, its clock starts from what was left, and a line between
+  the band and the paper says "Seguís con el tiempo que te quedaba." (a `role="status"` element that is always
+  there) until the learner moves on to another question or writes. Part 4 with a criterion already rated, or with
+  its time used up, opens on its rating. "Salir" from the quit sheet and "Salir del examen" from the pause sheet
+  give the part up (`dropDraft`): with parts handed in the sitting is saved without what the part under way held,
+  and with none the sitting is dropped through the engine's save (`save({ exam: { level, drop: true } })`), which
+  puts the last finished result back on the card when the sitting carried one. A practice attempt after an Apto
+  keeps nothing, as before.
 
 ## Row 7 · y 7704 · "Read, type, speak: the suite inside the app"
 

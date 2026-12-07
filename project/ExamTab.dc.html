@@ -272,8 +272,9 @@ st: { fresh: E.ready && !taken && !partial, partial: E.ready && partial, taken, 
 noneLine: 'Las preguntas del examen ' + lv + ' se están escribiendo.' + (KEYS.some((k) => times.limit[k] > 0) ? ' Las partes y los tiempos ya están listos.' : ''),
 run: {
 segs: KEYS.map((k) => ({ bg: partial && (ex.done || []).indexOf(k) >= 0 ? '#2F4FD0' : '#DDE1EC' })),
-segsLabel: doneN + ' de 5 partes entregadas',
-line: expired ? 'Pasaron más de 7 días desde que empezaste: el examen vuelve a empezar.' : doneN + ' de 5 partes entregadas.' + (ex && ex.until ? ' Seguí hasta el ' + dayEs(ex.until) + '.' : ''),
+/* a first part left under way, with nothing handed in yet, is a sitting too (the exam keeps what was picked or written) */
+segsLabel: doneN ? doneN + ' de 5 partes entregadas' : 'Ninguna parte entregada todavía',
+line: expired ? 'Pasaron más de 7 días desde que empezaste: el examen vuelve a empezar.' : (doneN ? doneN + ' de 5 partes entregadas.' : 'Todavía no entregaste ninguna parte.') + (ex && ex.until ? ' Seguí hasta el ' + dayEs(ex.until) + '.' : ''),
 hasPrev: !!prev,
 prev: prev ? 'Último resultado: ' + verdictOf(prev) + '.' : '',
 cta: expired ? 'Empezar de nuevo' : 'Seguir con la parte ' + (KEYS.indexOf(nextK) + 1),

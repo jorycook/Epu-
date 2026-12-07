@@ -501,6 +501,11 @@
             merged[id] = both;
           } else merged[id] = mine[id];
         });
+        /* a sitting of the level exam this tab gave up before any part was handed in is gone from its save (the
+           engine's save, { exam: { drop } }): it goes here too, unless a part was handed in elsewhere meanwhile */
+        if (k === 'exams') Object.keys(obj(old) || {}).forEach(function (id) {
+          if (!(id in (obj(mine) || {})) && obj(merged[id]) && merged[id].partial && !(Array.isArray(merged[id].done) && merged[id].done.length)) delete merged[id];
+        });
         out[k] = merged;
       } else if (k === 'mistakes') {
         var list = (Array.isArray(base.mistakes) ? base.mistakes : []).slice();

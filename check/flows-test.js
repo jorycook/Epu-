@@ -116,7 +116,13 @@
 //      What the level exam takes: the exam tab's rows and sum and the briefing's equal what this test reckons from
 //      the exam file and the clips' lengths, with the clips in, with the sound file refused (the listening part on
 //      its clock) and with it on its way (no number yet); the limits themselves as they were; the tab's sentence
-//      about the level's last unit, read from the course.
+//      about the level's last unit, read from the course. A part of the level exam left under way is kept as it
+//      stands: part 4 with a message and part 1 with two answers, the page dropped and opened again (the tab's card,
+//      the message in the box or the answers marked, the clock going on from what was left and the screen saying
+//      so; the rating taken up where it was); «Salir» from the quit sheet and from the pause sheet leaves nothing
+//      of the part; a sitting saved by the build published before (docs/ of commit f9d98cc, read from the
+//      repository's history and served in this build's place) opens as before; a sitting given up in one tab while
+//      another tab saves.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -5765,6 +5771,9 @@ async function partK(browser) {
     return { h: band ? Math.round(band.getBoundingClientRect().height * 10) / 10 : -1, said: own.length, inBand: !!(el && band && band.contains(el)), polite: !!(el && el.closest('[role="status"], [aria-live="polite"]')) && !(el && el.closest('[role="alert"], [aria-live="assertive"]')), text: band ? band.innerText.replace(/\s+/g, ' ').trim() : '' };
   }, WAITED);
   const kept = (s) => JSON.stringify([s.tests, s.mistakes, s.done, s.exams]);
+  /* the same, for a part of the level exam put aside: the part under way is kept as it stands when the page is hidden
+     (item 5), so `exams` moves while nothing is handed in. What is handed in is `done` and `parts` */
+  const handed = (s) => { const e = (s.exams || {}).A1 || {}; return JSON.stringify([s.tests, s.mistakes, s.done, e.done || [], e.parts || {}]); };
   let ctx;
   let page;
   let s;
@@ -5998,7 +6007,7 @@ async function partK(browser) {
         check(pausedWell(sh), 'part ' + n + ': the pause sheet is up, alone, with the listening pause\'s own words («En pausa», «' + PAUSED + '», «Seguir», «Salir del examen»), on a ground that covers the paper', sh);
         check(left0 > 0 && left0 - left1 >= 0 && left0 - left1 <= 1, 'part ' + n + ': its clock stood still meanwhile', { left0, left1 });
         s = await saved(page);
-        check(kept(s) === kept(before), 'part ' + n + ': nothing was saved meanwhile: `exams` is as it was', s.exams);
+        check(handed(s) === handed(before), 'part ' + n + ': nothing was handed in meanwhile: `done` and `parts` are as they were', s.exams);
         /* the sheet holds the clock for as long as it is up, the page in front; and the system's back leaves it up */
         await page.clock.runFor(2 * MIN);
         await sysBack(page);
@@ -6008,7 +6017,7 @@ async function partK(browser) {
         sh = await sheetsOf(page);
         t = await text(page);
         check(!sh.length && here.test(t) && m.left0 === left1 && m.left1 > 0 && m.off <= 1.5 && await still(), 'part ' + n + ': after «Seguir» the clock goes on from where it stood, within a second, with ' + what + ' as before', { m, sh, head: t.slice(0, 120) });
-        check(kept(await saved(page)) === kept(before), 'part ' + n + ': and still nothing was saved', (await saved(page)).exams);
+        check(handed(await saved(page)) === handed(before), 'part ' + n + ': and still nothing was handed in', (await saved(page)).exams);
       });
     }
 
@@ -6032,7 +6041,7 @@ async function partK(browser) {
       now = await leftOf(page);
       check(pausedWell(sh) && left - now >= 0 && left - now <= 1 && /Parte 1 de 5/.test(await text(page)), 'part 1 frozen for 30 minutes with no word of it: the tick that comes more than 3 seconds late brings the pause sheet, and the gap is not counted', { sh, left, now });
       m = await goOn(page);
-      check(m.left0 === now && m.off <= 1.5 && kept(await saved(page)) === kept(before), 'and «Seguir» takes it up from there, nothing saved', m);
+      check(m.left0 === now && m.off <= 1.5 && handed(await saved(page)) === handed(before), 'and «Seguir» takes it up from there, nothing handed in', m);
       /* the pause sheet's other way: out of the exam, with nothing handed in */
       await aside(page, 5 * MIN);
       await tap(page, exact('Salir del examen'), 700);
@@ -6061,7 +6070,7 @@ async function partK(browser) {
       sh = await sheetsOf(page);
       check(sh.length === 1 && sh[0].label === '¿Salir del examen?' && m.left1 > 0 && m.off <= 1.5, 'frozen for 10 minutes behind the quit sheet: the gap is given back and the quit sheet is still the only one', { m, sh: sh.map((x) => x.label) });
       await tap(page, 'Seguir con el examen', 500);
-      check(!(await sheetsOf(page)).length && /Parte 1 de 5/.test(await text(page)) && kept(await saved(page)) === kept(before), '«Seguir con el examen» goes back to part 1, nothing saved', (await text(page)).slice(0, 120));
+      check(!(await sheetsOf(page)).length && /Parte 1 de 5/.test(await text(page)) && handed(await saved(page)) === handed(before), '«Seguir con el examen» goes back to part 1, nothing handed in', (await text(page)).slice(0, 120));
       await ctx.close();
       /* the hand-in sheet of part 3 */
       ({ ctx, page } = await learner('the level exam, part 3: its hand-in sheet', atExam(2)));
@@ -6071,7 +6080,7 @@ async function partK(browser) {
       const asked = await sheetsOf(page);
       m = await around(page, 30 * MIN, () => aside(page, 30 * MIN));
       sh = await sheetsOf(page);
-      check(asked.length === 1 && sh.length === 1 && sh[0].label === asked[0].label && sh[0].title !== 'En pausa' && /Parte 3 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5 && kept(await saved(page)) === kept(before3), 'part 3 with its hand-in sheet open («' + (asked[0] || {}).title + '»), 30 minutes aside: no pause sheet over it, nothing handed in, the clock waited', { m, sh: sh.map((x) => x.label) });
+      check(asked.length === 1 && sh.length === 1 && sh[0].label === asked[0].label && sh[0].title !== 'En pausa' && /Parte 3 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5 && handed(await saved(page)) === handed(before3), 'part 3 with its hand-in sheet open («' + (asked[0] || {}).title + '»), 30 minutes aside: no pause sheet over it, nothing handed in, the clock waited', { m, sh: sh.map((x) => x.label) });
     });
 
     await step('K2 with the page in front a part\'s time still runs out', async () => {
@@ -6103,7 +6112,7 @@ async function partK(browser) {
         await aside(page, 5 * MIN);
         let sh = await sheetsOf(page);
         t = await text(page);
-        check(sh.length === 1 && sh[0].label === 'Escucha en pausa' && /^(El audio se detuvo|En pausa)$/.test(sh[0].title) && /^rgba\(/.test(sh[0].ground) && sh[0].controls.join(' | ') === 'Seguir | Salir del examen' && /Parte 2 de 5/.test(t) && kept(await saved(page)) === kept(before), 'the listening part with its audio, put aside for 5 minutes: its own pause as it was («' + ((sh[0] || {}).title || '') + '», the paper showing through), the part not handed in', sh);
+        check(sh.length === 1 && sh[0].label === 'Escucha en pausa' && /^(El audio se detuvo|En pausa)$/.test(sh[0].title) && /^rgba\(/.test(sh[0].ground) && sh[0].controls.join(' | ') === 'Seguir | Salir del examen' && /Parte 2 de 5/.test(t) && handed(await saved(page)) === handed(before), 'the listening part with its audio, put aside for 5 minutes: its own pause as it was («' + ((sh[0] || {}).title || '') + '», the paper showing through), the part not handed in', sh);
         await tap(page, exact('Seguir'), 900);
         t = await text(page);
         check(!(await sheetsOf(page)).length && /Parte 2 de 5/.test(t) && !/Se terminó el tiempo/.test(t), 'and «Seguir» goes on with the part', t.slice(0, 160));
@@ -6124,7 +6133,7 @@ async function partK(browser) {
         await aside(page, 30 * MIN);
         const sh = await sheetsOf(page);
         t = await text(page);
-        check(pausedWell(sh) && sh[0].label !== 'Escucha en pausa' && /Parte 2 de 5/.test(t) && left1 - (await leftOf(page)) <= 1 && kept(await saved(page)) === kept(before), 'the listening part read from its transcript, put aside for 30 minutes: it waits like the other parts on a clock (the pause sheet on its covering ground, the clock held, nothing handed in)', { sh, left1, now: await leftOf(page) });
+        check(pausedWell(sh) && sh[0].label !== 'Escucha en pausa' && /Parte 2 de 5/.test(t) && left1 - (await leftOf(page)) <= 1 && handed(await saved(page)) === handed(before), 'the listening part read from its transcript, put aside for 30 minutes: it waits like the other parts on a clock (the pause sheet on its covering ground, the clock held, nothing handed in)', { sh, left1, now: await leftOf(page) });
         const m = await goOn(page);
         check(!(await sheetsOf(page)).length && m.off <= 1.5 && await pressed(page, option(E.P2[0], E.P2[0].answer)), 'and «Seguir» takes it up from there, the answer still marked', m);
       }
@@ -6354,6 +6363,250 @@ async function partK(browser) {
       const want = U.last ? 'Lo ideal: en la última semana, después de la unidad ' + U.n + '. Lo entregado queda guardado.'
         : 'Lo ideal: después de la unidad ' + U.n + '. ' + (U.written > 1 ? 'Hoy hay ' + U.written + ' escritas.' : U.written === 1 ? 'Hoy hay 1 escrita.' : 'Todavía no hay ninguna escrita.') + ' Lo entregado queda guardado.';
       check(t.includes(want), (U.last ? 'the level is written to its last unit: the tab\'s sentence is as it was' : 'the level\'s last unit is not written yet: the tab says how many are today') + ': «' + want + '»', { U, says: (t.match(/Lo ideal.{0,110}/) || [''])[0] });
+    });
+  }
+
+  /* ----- the builds published before this one: docs/ of a commit, as the repository's history has it ----- */
+  /* f9d98cc is the build the phones ran when these checks were written, 872e705 the one before it */
+  const PUBLISHED = ['f9d98cc', '872e705'];
+  const publishedDir = {};
+  const published = (commit) => {
+    if (!(commit in publishedDir)) {
+      const dir = path.join(__dirname, 'out', 'published', commit);
+      try {
+        fs.rmSync(dir, { recursive: true, force: true });
+        fs.mkdirSync(dir, { recursive: true });
+        require('child_process').execSync('git archive ' + commit + ' docs | tar -x -C "' + dir + '"', { cwd: ROOT, stdio: 'ignore' });
+      } catch (e) { /* no such commit in this copy of the repository, or no git: said where the build is asked for */ }
+      publishedDir[commit] = fs.existsSync(path.join(dir, 'docs', 'index.html')) ? path.join(dir, 'docs') : null;
+    }
+    return publishedDir[commit];
+  };
+  /* A context for a build published before and this one side by side: no offline worker (the worker of one build
+     would serve its files to the other), and the app opened from the Home Screen. `older` gives a page that is
+     served the published build in this build's place, at the same address: it reads and writes the same save */
+  const twoBuilds = () => phone(browser, { serviceWorkers: 'block' });
+  const fromHome = (pg, state) => pg.addInitScript(([k, v]) => {
+    Object.defineProperty(navigator, 'standalone', { get: () => true });
+    if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+  }, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '']);
+  const older = async (context, label, dir) => {
+    const pg = await newPage(context, label);
+    await pg.route((url) => url.href.startsWith(BASE), (route) => {
+      let p = decodeURIComponent(new URL(route.request().url()).pathname);
+      if (p.endsWith('/')) p += 'index.html';
+      const f = path.join(dir, p);
+      if (!f.startsWith(dir) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' });
+      return route.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }, body: fs.readFileSync(f) });
+    });
+    return pg;
+  };
+  const buildOf = (pg) => pg.evaluate(() => String(window.__gnBuild || ''));
+
+  /* ----- item 5: the part of the level exam that is under way is kept as it stands ----- */
+  if (!E || !E.P1.length || E.P1.length < 2 || !E.P4.length || !E.P4[0]) pass('the level exam is not written: a part left under way is not walked');
+  else {
+    const RESUMED = 'Seguís con el tiempo que te quedaba.';
+    /* where the screen says that the clock went on from what was left: in how many places, and whether in a polite
+       status line */
+    const resumedOf = (pg) => pg.evaluate((say) => {
+      const own = [...document.querySelectorAll('#gn-stage *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes(say)));
+      return { said: own.length, polite: own.length === 1 && !!own[0].closest('[role="status"], [aria-live="polite"]') && !own[0].closest('[role="alert"], [aria-live="assertive"]') };
+    }, RESUMED);
+    const examOf = async (pg) => ((await saved(pg)).exams || {}).A1 || null;
+    /* the seconds a part's clock starts from, as the exam file has its limit */
+    const limitOf = (pg, k) => pg.evaluate((k) => window.__gnExtra['exam-a1'].parts[k].minutes * 60, k);
+    const normed = (pg, s) => pg.evaluate((s) => window.gnCourse.norm(s), s);
+    const tabOf = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600); return text(pg); };
+    const fromTab = async (pg, n) => { await tap(pg, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800); const said = await text(pg); await tap(pg, 'Seguir con la parte ' + n, 800); return said; };
+    const box = (pg) => pg.locator('#gn-exam-text');
+
+    await step('K5 part 4 with a message, the page dropped', async () => {
+      ({ ctx, page } = await learner('the level exam, part 4 dropped', atExam(3)));
+      await toExam(page, 4);
+      const limit = await limitOf(page, 'P4');
+      const whole = await normed(page, E.P4[0]);
+      const half = E.P4[0].slice(0, Math.max(1, Math.floor(E.P4[0].length / 2)));
+      /* half of the message, and the box loses the focus */
+      await box(page).fill(half);
+      await page.waitForTimeout(200);
+      await box(page).blur();
+      await page.waitForTimeout(300);
+      let e = await examOf(page);
+      check(!!e && e.partial === true && (e.done || []).join() === 'P1,P2,P3' && !!e.text && e.text[0] === (await normed(page, half)), 'part 4: when the writing box loses the focus the message is saved as it stands, and nothing is handed in (`done` is P1, P2, P3 as it was)', e && { done: e.done, text: e.text, used: e.used });
+      /* the rest of it, a minute and a half at the screen, and the page is hidden: a phone puts a page aside before
+         it drops it */
+      await box(page).fill(E.P4[0]);
+      await page.waitForTimeout(200);
+      await page.clock.runFor(90 * 1000);
+      const left0 = await leftOf(page);
+      await hide(page);
+      await page.waitForTimeout(300);
+      e = await examOf(page);
+      check(!!e && (e.done || []).join() === 'P1,P2,P3' && !!e.text && e.text[0] === whole && !!e.used && Math.abs(e.used.P4 - (limit - left0)) <= 1 && limit - left0 >= 89, 'part 4: when the page is hidden the whole message is saved, with the seconds spent so far (used.P4: ' + (limit - left0) + ' of ' + limit + ')', e && { done: e.done, text: e.text, used: e.used, left0 });
+      await reload(page);
+      t = await tabOf(page);
+      check(/EN CURSO/.test(t) && t.includes('3 de 5 partes entregadas.') && /Seguir con la parte 4/.test(t), 'the page opened again: the tab says «3 de 5 partes entregadas.» and offers «Seguir con la parte 4»', t.slice(0, 300));
+      await fromTab(page, 4);
+      const left1 = await leftOf(page);
+      let said = await resumedOf(page);
+      const back = await box(page).inputValue();
+      check(/Parte 4 de 5/.test(await text(page)) && back === whole, '«Seguir con la parte 4» opens the part with the message in the box', { back, whole });
+      check(left1 > 0 && left1 < limit && left1 <= left0 + 1 && left0 - left1 <= 3, 'and its clock goes on from what was left (' + left0 + ' s when the page was hidden), below its limit of ' + limit, { left0, left1, limit });
+      check(said.said === 1 && said.polite, 'and the screen says «' + RESUMED + '» once, in a polite status line', said);
+      /* the line goes with the first word written; the message is handed in and a criterion rated: opened again,
+         the rating goes on, with the message as it was and the criterion still rated */
+      await box(page).fill(half);
+      await page.waitForTimeout(250);
+      said = await resumedOf(page);
+      await box(page).fill(E.P4[0]);
+      await page.waitForTimeout(250);
+      await tap(page, 'Entregar y evaluarme', 500);
+      await tap(page, exact('Entregar'), 800);
+      e = await examOf(page);
+      const rate = page.locator('#gn-stage button[aria-label$=": 2 de 3"]').first();
+      const crit = await rate.getAttribute('aria-label');
+      await rate.tap();
+      await page.waitForTimeout(300);
+      const rated = await examOf(page);
+      check(!said.said && !!e && (e.done || []).join() === 'P1,P2,P3' && e.text[0] === whole && e.used.P4 >= limit - left1 && e.used.P4 < limit && !!rated && Object.keys((rated.rate || {}).P4 || {}).length === 1 && (rated.done || []).join() === 'P1,P2,P3', 'the line goes with the first word written; the message handed in is saved with its time, a criterion rated is saved too, and part 4 is still not in `done`: the part is handed in after the rating', { said, e: e && { done: e.done, used: e.used }, rate: rated && rated.rate });
+      await reload(page);
+      await tabOf(page);
+      await fromTab(page, 4);
+      t = await text(page);
+      check(/Parte 4 de 5 · te evaluás con la guía/.test(t) && (await box(page).count()) === 0 && (await page.locator('#gn-stage button[aria-label="' + crit + '"]').getAttribute('aria-pressed')) === 'true' && (await leftOf(page)) === -1, 'opened again after the message was handed in and a criterion rated: the rating goes on («' + crit + '» still marked), with no box to write in and no clock', t.slice(0, 200));
+    });
+
+    await step('K5 part 1 with two answers, the page dropped', async () => {
+      ({ ctx, page } = await learner('the level exam, part 1 dropped', atExam(0)));
+      await toExam(page, 1);
+      const limit = await limitOf(page, 'P1');
+      const before = await saved(page);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await tap(page, exact('Siguiente'), 300);
+      await page.clock.runFor(60 * 1000);
+      await tap(page, option(E.P1[1], E.P1[1].answer), 300);
+      const left0 = await leftOf(page);
+      let e = await examOf(page);
+      s = await saved(page);
+      check(!!e && e.partial === true && Array.isArray(e.done) && !e.done.length && !Object.keys(e.parts || {}).length && !!e.a && e.a[E.P1[0].id] === E.P1[0].answer && e.a[E.P1[1].id] === E.P1[1].answer && !!e.used && Math.abs(e.used.P1 - (limit - left0)) <= 1 && limit - left0 >= 59, 'part 1: each answer is saved as it is picked, with the seconds spent so far (used.P1), and nothing is handed in: `done` is empty', e);
+      check(JSON.stringify(s.seen) === JSON.stringify(before.seen), 'an answer kept is no part handed in: the day is not yet a day with study', { seen: s.seen, before: before.seen });
+      /* the page is gone with no word of it (no «hidden», no «Salir»), and is opened again */
+      await reload(page);
+      t = await tabOf(page);
+      check(/EN CURSO/.test(t) && t.includes('Todavía no entregaste ninguna parte.') && !/0 de 5/.test(t) && /Seguir con la parte 1/.test(t) && (await page.locator('#gn-stage [role="img"][aria-label="Ninguna parte entregada todavía"]').count()) === 1, 'the page opened again: the tab, with nothing handed in, says «Todavía no entregaste ninguna parte.» (no «0 de 5»), and offers «Seguir con la parte 1»', t.slice(0, 300));
+      const brief = await fromTab(page, 1);
+      const left1 = await leftOf(page);
+      let said = await resumedOf(page);
+      check(brief.includes('Lo que hiciste quedó guardado.') && await pressed(page, option(E.P1[0], E.P1[0].answer)), 'the briefing says «Lo que hiciste quedó guardado.», and «Seguir con la parte 1» opens the part with the first answer marked', brief.slice(0, 300));
+      check(left1 > 0 && left1 < limit && left1 <= left0 + 1 && left0 - left1 <= 3 && said.said === 1 && said.polite, 'its clock goes on from what was left (' + left0 + ' s at the second answer), below its limit of ' + limit + ', and the screen says «' + RESUMED + '» once, in a polite status line', { left0, left1, limit, said });
+      await tap(page, exact('Siguiente'), 300);
+      said = await resumedOf(page);
+      check(await pressed(page, option(E.P1[1], E.P1[1].answer)) && !said.said, 'the second answer is marked too, and the line is gone once the learner moves on', said);
+      /* handed in: `done` gains the part now, with the time of both sittings */
+      for (let i = 2; i < E.P1.length; i++) { await tap(page, exact('Siguiente'), 300); await tap(page, option(E.P1[i], E.P1[i].answer), 300); }
+      await tap(page, exact('Hoja de respuestas'), 400);
+      await tap(page, exact('Entregar'), 800);
+      e = await examOf(page);
+      s = await saved(page);
+      check(!!e && e.partial === true && (e.done || []).join() === 'P1' && !!e.parts.P1 && e.parts.P1.right === E.P1.length && e.parts.P1.of === E.P1.length && e.used.P1 >= limit - left1 && e.used.P1 <= limit && s.seen.length === before.seen.length + 1, 'handed in, part 1 is in `done` with every answer right (the two kept and the rest), its time counts both sittings, and today is a day with study now', { e, seen: s.seen });
+    });
+
+    await step('K5 «Salir» drops the part under way', async () => {
+      /* nothing handed in: nothing of the sitting is left */
+      ({ ctx, page } = await learner('the level exam, part 1 given up', atExam(0)));
+      await toExam(page, 1);
+      const before = await saved(page);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      const kept1 = await examOf(page);
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      let sh = await sheetsOf(page);
+      await tap(page, exact('Salir'), 700);
+      s = await saved(page);
+      t = await text(page);
+      check(!!kept1 && !!kept1.a && kept1.a[E.P1[0].id] === E.P1[0].answer && sh.length === 1 && /Todavía no entregaste ninguna parte, así que no se guarda nada\./.test(sh[0].text) && (await screenOf(page)) === 'ExamTab' && !(s.exams || {}).A1 && !/EN CURSO/.test(t) && kept(s) === kept(before) && JSON.stringify(s.seen) === JSON.stringify(before.seen), 'part 1 with an answer (kept while the part was open) left by the quit sheet, which says «Todavía no entregaste ninguna parte, así que no se guarda nada.»: nothing of the sitting is left, the tab offers the exam as new, and the day is no day with study', { kept1, sheet: sh.map((x) => x.text), exams: s.exams, seen: s.seen });
+      await ctx.close();
+      /* the pause sheet's way out does the same */
+      ({ ctx, page } = await learner('the level exam, part 1 given up from the pause', atExam(0)));
+      await toExam(page, 1);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await page.clock.runFor(20 * 1000);
+      await aside(page, 5 * MIN);
+      const paused = await examOf(page);
+      await tap(page, exact('Salir del examen'), 700);
+      s = await saved(page);
+      check(!!paused && !!paused.used && paused.used.P1 >= 19 && paused.used.P1 <= 25 && (await screenOf(page)) === 'ExamTab' && !(s.exams || {}).A1, 'put aside (the answer and the 20 seconds spent are kept when the page is hidden: the 5 minutes away are not) and left by the pause sheet\'s «Salir del examen»: nothing of the sitting is left either', { paused, exams: s.exams });
+      await ctx.close();
+      /* parts handed in: they stay, and what was written in the part given up goes */
+      ({ ctx, page } = await learner('the level exam, part 4 given up', atExam(3)));
+      await toExam(page, 4);
+      const limit = await limitOf(page, 'P4');
+      await box(page).fill(E.P4[0]);
+      await page.waitForTimeout(200);
+      await page.clock.runFor(30 * 1000);
+      await box(page).blur();
+      await page.waitForTimeout(300);
+      const kept4 = await examOf(page);
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      sh = await sheetsOf(page);
+      await tap(page, exact('Salir'), 700);
+      const e = await examOf(page);
+      t = await text(page);
+      check(!!kept4 && !!kept4.text && !!kept4.text[0] && kept4.used.P4 >= 29 && sh.length === 1 && /Lo de esta parte se pierde/.test(sh[0].text) && !!e && e.partial === true && (e.done || []).join() === 'P1,P2,P3' && Object.keys(e.parts || {}).join() === 'P1,P2,P3' && !Object.keys(e.text || {}).length && !!e.used && !('P4' in e.used) && e.used.P1 === 600 && t.includes('3 de 5 partes entregadas.'), 'part 4 with a message (kept while the part was open) left by the quit sheet, which says «Lo de esta parte se pierde»: the three parts handed in stay, with their time, and the message and the time of part 4 go', { kept4: kept4 && { text: kept4.text, used: kept4.used }, e: e && { done: e.done, parts: e.parts, text: e.text, used: e.used } });
+      await fromTab(page, 4);
+      const left = await leftOf(page);
+      check((await box(page).inputValue()) === '' && left >= limit - 2 && left <= limit && !(await resumedOf(page)).said, 'and part 4 opens again empty, on its whole clock, with no line about time that was left', { left, limit });
+    });
+
+    await step('K5 a sitting saved by the build published before', async () => {
+      const commit = PUBLISHED[0];
+      const dir = published(commit);
+      if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: its sitting is not walked'); return; }
+      ctx = await twoBuilds();
+      const old = await older(ctx, 'the build published before: part 1 handed in', dir);
+      await fromHome(old, atExam(0));
+      await go(old, '');
+      const was = await buildOf(old);
+      await toExam(old, 1);
+      for (let i = 0; i < E.P1.length; i++) { await tap(old, option(E.P1[i], E.P1[i].answer), 300); await tap(old, i < E.P1.length - 1 ? exact('Siguiente') : exact('Hoja de respuestas'), 400); }
+      await tap(old, exact('Entregar'), 800);
+      const wrote = await examOf(old);
+      await old.close();
+      page = await newPage(ctx, 'this build, on the sitting of the build published before');
+      await fromHome(page, null);
+      await go(page, '');
+      const now = await buildOf(page);
+      t = await tabOf(page);
+      check(!!was && !!now && was !== now && !!wrote && wrote.partial === true && (wrote.done || []).join() === 'P1' && /EN CURSO/.test(t) && t.includes('1 de 5 partes entregadas.') && /Seguir con la parte 2/.test(t), 'a sitting with part 1 handed in, saved by the build published before (' + was + '; this one is ' + now + '): the tab says «1 de 5 partes entregadas.» and offers «Seguir con la parte 2», as before', { was, now, wrote: wrote && wrote.done, tab: t.slice(0, 300) });
+      const brief = await fromTab(page, 2);
+      t = await text(page);
+      const e = await examOf(page);
+      const held = (x) => JSON.stringify(x && [x.partial, x.done, x.parts, x.a, x.used, x.started, x.until, x.at]);
+      check(brief.includes('Lo entregado quedó guardado.') && /Antes de la parte 2/.test(t) && !(await resumedOf(page)).said && held(e) === held(wrote), 'its briefing says «Lo entregado quedó guardado.», «Seguir con la parte 2» leads to the pause before part 2, and what the sitting holds is untouched', { head: t.slice(0, 160), e, wrote });
+    });
+
+    await step('K5 a sitting given up in one tab while another tab saves', async () => {
+      ({ ctx, page } = await learner('the level exam, two tabs: tab one', atExam(0)));
+      await toExam(page, 1);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      /* a second tab opens on the same save: it shows the sitting, and saves something of its own */
+      const two = await newPage(ctx, 'the level exam, two tabs: tab two');
+      await fromHome(two, null);
+      await go(two, '');
+      const t2 = await tabOf(two);
+      await tap(two, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(two, exact('familia'), 400);
+      const mid = await saved(two);
+      /* tab one gives the sitting up */
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      await tap(page, exact('Salir'), 700);
+      s = await saved(page);
+      check(/EN CURSO/.test(t2) && !!(mid.exams || {}).A1 && !!mid.used && mid.used.log.length === 1 && !(s.exams || {}).A1 && !!s.used && s.used.log.length === 1, 'two tabs: the second shows the sitting under way and saves a «lo usé» of its own; the first then leaves by the quit sheet: the sitting is gone from the save, and the other tab\'s «lo usé» is kept', { tab2: t2.slice(0, 160), mid: mid.exams, exams: s.exams, used: s.used });
+      /* the second tab, which still held the sitting, follows: it does not bring it back */
+      await tap(two, { sel: '#gn-stage nav a:has-text("Examen")' }, 800);
+      const t3 = await text(two);
+      s = await saved(two);
+      check(!/EN CURSO/.test(t3) && !(s.exams || {}).A1 && s.used.log.length === 1, 'and the second tab, used again, shows the exam as new: it does not bring the sitting back', { tab2: t3.slice(0, 200), exams: s.exams });
     });
   }
 }

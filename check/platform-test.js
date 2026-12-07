@@ -19,8 +19,9 @@
 // exam result's «Avisar» on its last row, and the goal screen after the progress was erased.
 // The states of «exams and the clock» are looked at with them, on both phones: the exam-style runner's band when the
 // learner is back from having put the page aside, the level exam's briefing with its line on the clocks, the pause
-// sheet over a part of the level exam that was put aside, and the exam tab with what each part takes once the exam's
-// audio is in.
+// sheet over a part of the level exam that was put aside, the exam tab with what each part takes once the exam's
+// audio is in, the tab's card of a sitting with nothing handed in yet, and a part opened again with the line about
+// the time that was left.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2712,6 +2713,22 @@ async function fontsUsed(page, cdp, facts) {
           return bad.length ? 'what a part takes runs into its name: ' + bad.join(' ; ') : '';
         };
         await seeState('ExamTab', 'what each part takes, the exam\'s audio in', hook('ExamTab', SAMPLE), [audioIn], /\d+ audios? · (cerca de|unos) \d+ min/, rowsFit);
+        /* a part of the level exam left under way (five minutes of part 1 spent, nothing handed in): the tab's card
+           says so in words that read well with no part handed in; the part opened again goes on from what was left,
+           and the line that says so lies between the band and the paper, which starts under it */
+        const underWay = Object.assign({}, SAMPLE, { exams: { A1: { level: 'A1', partial: true, apto: false, done: [], parts: {}, a: {}, picks: {}, text: {}, take: {}, rate: {}, used: { P1: 300 }, started: day(0), until: day(6), at: Date.now() - 3600e3 } } });
+        const lineFits = () => {
+          const line = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((el) => /Seguís con el tiempo que te quedaba\./.test(el.textContent))[0];
+          const band = line && line.previousElementSibling;
+          const paper = line && line.nextElementSibling;
+          if (!line || !band || !paper) return 'no line between the band and the paper';
+          const a = line.getBoundingClientRect();
+          const b = band.getBoundingClientRect();
+          const c = paper.getBoundingClientRect();
+          return a.height < 1 || a.top < b.bottom - 0.5 || a.bottom > c.top + 0.5 ? `the line (${a.top.toFixed(0)} to ${a.bottom.toFixed(0)}) does not lie between the band (which ends at ${b.bottom.toFixed(0)}) and the paper (which starts at ${c.top.toFixed(0)})` : '';
+        };
+        await seeState('ExamTab', 'a sitting with nothing handed in yet', hook('ExamTab', underWay), [audioIn], 'Todavía no entregaste ninguna parte.');
+        await seeState('LevelExam', 'part 1 opened again, the line about the time that was left', hook('LevelExam', underWay), [tapOn('Seguir con la parte 1', 700)], 'Seguís con el tiempo que te quedaba.', lineFits, true);
       }
       await smallCtx.close();
       note(`${n} states of «saying it yourself, and the good moments» and of «exams and the clock» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);

@@ -54,6 +54,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-if>
 </div>
 
+<div role="status" style="flex-shrink: 0"><sc-if value="{{ resumedOn }}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 16px; background: #E8ECFB; font-size: 12px; font-weight: 700; line-height: 1.45">Seguís con el tiempo que te quedaba.</div></sc-if></div>
+
 <sc-if value="{{ v.briefing }}" hint-placeholder-val="{{ true }}">
 <div style="flex-grow: 1; min-height: 0; padding: 14px 16px 34px; display: flex; flex-direction: column">
 <div data-paper-scroll="1" style="flex-grow: 1; min-height: 0; overflow-y: auto; margin: 0 -16px; padding: 0 16px 4px; display: flex; flex-direction: column">
@@ -405,7 +407,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="flex-grow: 1; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.5; padding-top: 1px; overflow-wrap: anywhere"><sc-for list="{{ wq.prompt }}" as="g" hint-placeholder-count="1"><span lang="{{ g.lang }}" style="font-family: {{ g.font }}">{{ g.t }}</span></sc-for></div>
 </div>
 <label for="gn-exam-text" style="margin-top: 12px; font-size: 12px; font-weight: 800; color: #5A6382">Tu mensaje, en guaraní</label>
-<textarea id="gn-exam-text" data-gn-text="1" lang="gn" rows="5" value="{{ wq.text }}" onInput="{{ typeText }}" onChange="{{ typeText }}" onSelect="{{ caretAt }}" onKeyUp="{{ caretAt }}" onClick="{{ caretAt }}" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="Escribí acá." style="margin-top: 6px; flex-shrink: 0; min-height: 132px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 2px solid #1B2440; background: #FFFFFF; color: #1B2440; font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.55; resize: none"></textarea>
+<textarea id="gn-exam-text" data-gn-text="1" lang="gn" rows="5" value="{{ wq.text }}" onInput="{{ typeText }}" onChange="{{ typeText }}" onBlur="{{ keepText }}" onSelect="{{ caretAt }}" onKeyUp="{{ caretAt }}" onClick="{{ caretAt }}" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="Escribí acá." style="margin-top: 6px; flex-shrink: 0; min-height: 132px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 2px solid #1B2440; background: #FFFFFF; color: #1B2440; font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.55; resize: none"></textarea>
 <div role="group" aria-label="Letras del guaraní" style="margin-top: 8px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px">
 <sc-for list="{{ letters }}" as="k" hint-placeholder-count="8">
 <button onMouseDown="{{ k.hold }}" onClick="{{ k.press }}" aria-label="{{ k.name }}" style="height: 44px; padding: 0; border-radius: 12px; touch-action: manipulation; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; font-family: 'Andika', 'Nunito', sans-serif; font-size: 20px; font-weight: 700"><span lang="gn">{{ k.t }}</span></button>
@@ -867,6 +869,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
    hidden and goes on by itself when it is back. With the page in front a part's time still runs out, and the part
    is handed in as it was. */
 const KEYS = ['P1', 'P2', 'P3', 'P4', 'P5'];
+/* the part each view of the paper belongs to */
+const PART_OF = { reading: 'P1', listening: 'P2', mediation: 'P3', writing: 'P4', speaking: 'P5' };
 /* the Guarani names of the skills (verified glossary: Ñehendu, Jehai) in the band; mediation and the oral part keep Spanish,
    and so does reading, whose band also holds the clock and the answer-sheet button */
 const GN = { P2: 'Ñehendu', P4: 'Jehai' };
@@ -1140,7 +1144,7 @@ C.withLevel('A1', () => C.sessions().forEach((s) => { if (s.kind === 'test') tes
 return { level: 'A1', started: true, plan: { start: C.addDays(T, -60), target: C.addDays(T, 4), pace: 'fit', minutes: 30 }, done, tests, exams: {}, mistakes: [], cur: null, placement: { comp: 'A2', prod: 'A1', start: 'A1' }, typed: [] };
 }
 
-const BASE = { view: 'briefing', live: false, i: 0, answers: {}, flags: {}, t: 0, used: {}, sheet: false, confirm: '', quit: false, paused: false, noStart: false, timeUp: '', bt: BREAK, checkP: 0, checking: false, checkMs: 2000, checkSound: true, readWhy: '', checkAsked: false, startAsked: false, sound: false, li: 0, ph: 0, pt: 0, m: 0, picks: {}, pickNote: false, w: 0, text: {}, stage4: 'write', k5: 0, stage5: 'record', rec: 'idle', recMs: 0, take: {}, playing: false, playMs: 0, sampleTab: 1, rate: { P4: {}, P5: {} }, done: [], parts: {}, result: null, nextKey: 'P3', started: '', until: '', tab: 0, open: null, exportOpen: false, exportDone: false, exportHow: '', expired: false };
+const BASE = { view: 'briefing', live: false, i: 0, answers: {}, flags: {}, t: 0, used: {}, sheet: false, confirm: '', quit: false, paused: false, noStart: false, timeUp: '', bt: BREAK, checkP: 0, checking: false, checkMs: 2000, checkSound: true, readWhy: '', checkAsked: false, startAsked: false, sound: false, li: 0, ph: 0, pt: 0, m: 0, picks: {}, pickNote: false, w: 0, text: {}, stage4: 'write', k5: 0, stage5: 'record', rec: 'idle', recMs: 0, take: {}, playing: false, playMs: 0, sampleTab: 1, rate: { P4: {}, P5: {} }, done: [], parts: {}, result: null, nextKey: 'P3', started: '', until: '', tab: 0, open: null, exportOpen: false, exportDone: false, exportHow: '', expired: false, resumed: false };
 
 class Component extends DCLogic {
 constructor(props) {
@@ -1239,6 +1243,8 @@ this.onHide = () => {
 const s = this.state;
 const hidden = document.visibilityState === 'hidden';
 if (!s.live) return;
+/* whatever comes next (a call, the phone dropping the page), the part under way is kept as it stands */
+if (hidden) this.saveDraft();
 if (s.view === 'listening' && !s.read) { if (hidden && !s.paused) this.pause(); return; }
 if (!this.timedNow()) return;
 if (hidden) this.holdPart(this.lastTick && Date.now() - this.lastTick > LATE ? Date.now() - this.lastTick : 0);
@@ -1250,6 +1256,9 @@ if (this.state.live) this.clockOn();
 componentDidUpdate(prev, was) {
 /* a long question scrolls on its own; the next one starts at its top */
 if (was && (was.i !== this.state.i || was.li !== this.state.li || was.view !== this.state.view || was.m !== this.state.m || was.w !== this.state.w || was.stage4 !== this.state.stage4 || was.stage5 !== this.state.stage5)) document.querySelectorAll('[data-paper-scroll]').forEach((el) => { el.scrollTop = 0; });
+/* the line that says the clock went on from what was left stays until the learner moves on inside the part (or
+   writes: typeText) */
+if (was && was.resumed && this.state.resumed && (was.i !== this.state.i || was.li !== this.state.li || was.m !== this.state.m || was.w !== this.state.w || was.view !== this.state.view || was.stage4 !== this.state.stage4)) this.setState({ resumed: false });
 /* a letter put in from the Guarani row: the caret goes back to just after it */
 if (this.wantCaret != null) {
 const el = document.querySelector('[data-gn-text]');
@@ -1463,10 +1472,11 @@ if (audio === 'coming') return;
 if (audio !== 'in') {
 /* no clips: the transcript, a question at a time, under the part's clock. The part stays read from here on, for
    the reason it had when it began (readWhy) */
-const t = this.model().min.P2 > 0 ? this.model().min.P2 * 60 : 0;
+const spent = this.spentOf('P2');
+const t = this.model().min.P2 > 0 ? Math.max(1, this.model().min.P2 * 60 - spent) : 0;
 this.hush();
 this.changedAt = Date.now();
-this.setState({ view: 'listening', li: li || 0, ph: 0, pt: 0, read: true, readWhy: audio, t, paused: false, noStart: false, timeUp: '', live: true, sound: false });
+this.setState({ view: 'listening', li: li || 0, ph: 0, pt: 0, read: true, readWhy: audio, t, paused: false, noStart: false, timeUp: '', live: true, sound: false, resumed: t > 0 && spent > 0 });
 if (t) this.startClock(t);
 return;
 }
@@ -1482,7 +1492,14 @@ this.cue(li, 0, sound, 0);
 if (sound) snd.ready(list.map((x) => x.id));
 this.ensureTick();
 }
-/* a tap on a part's start: the clock of a timed part starts from the full time */
+/* the seconds a part left under way has spent on its clock (used.Pn of a part that is not handed in): 0 for a part
+   that starts afresh */
+spentOf(k) {
+const s = this.state;
+return s.done.indexOf(k) < 0 && typeof s.used[k] === 'number' && s.used[k] > 0 ? s.used[k] : 0;
+}
+/* a tap on a part's start: the clock of a timed part starts from the full time, or, for a part that was left under
+   way (the page was dropped, or closed without «Salir»), from the time it had left, and the screen says so */
 startPart(k) {
 const C = window.gnCourse;
 const M = this.model();
@@ -1490,22 +1507,29 @@ const s = this.state;
 const T = C.today(C.now());
 const started = s.started || T;
 const until = s.until || C.addDays(started, 6);
+const spent = this.spentOf(k);
+const left = (min) => Math.max(1, min * 60 - spent);
 this.changedAt = Date.now();
 this.hush();
 if (k === 'P1') {
-const t = M.min.P1 * 60;
-this.setState({ view: 'reading', live: true, i: 0, t, sheet: false, timeUp: '', started, until, expired: false });
+const t = left(M.min.P1);
+this.setState({ view: 'reading', live: true, i: 0, t, sheet: false, timeUp: '', started, until, expired: false, resumed: spent > 0 });
 this.startClock(t);
 } else if (k === 'P2') {
 this.setState({ view: 'break', live: true, bt: BREAK, checkP: 0, checking: false, checkAsked: false, startAsked: false, timeUp: '', started, until });
 this.startBreak(BREAK);
 } else if (k === 'P3') {
-const t = M.min.P3 * 60;
-this.setState({ view: 'mediation', live: true, m: 0, t, confirm: '', pickNote: false, timeUp: '', started, until });
+const t = left(M.min.P3);
+this.setState({ view: 'mediation', live: true, m: 0, t, confirm: '', pickNote: false, timeUp: '', started, until, resumed: spent > 0 });
 this.startClock(t);
+} else if (k === 'P4' && (spent >= M.min.P4 * 60 || Object.keys(s.rate.P4 || {}).length > 0)) {
+/* its message was handed in (its time ran out, or a criterion is rated already): the rating goes on, with the
+   message as it was */
+this.setState({ view: 'writing', live: true, w: 0, stage4: 'rate', confirm: '', sampleTab: 1, timeUp: '', started, until });
+this.ensureTick();
 } else if (k === 'P4') {
-const t = M.min.P4 * 60;
-this.setState({ view: 'writing', live: true, w: 0, stage4: 'write', t, confirm: '', timeUp: '', started, until });
+const t = left(M.min.P4);
+this.setState({ view: 'writing', live: true, w: 0, stage4: 'write', t, confirm: '', timeUp: '', started, until, resumed: spent > 0 });
 this.startClock(t);
 } else {
 this.setState({ view: 'speaking', live: true, k5: 0, stage5: 'record', rec: 'idle', recMs: 0, playing: false, playMs: 0, sampleTab: 1, timeUp: '', started, until });
@@ -1564,6 +1588,8 @@ this.changedAt = Date.now();
 this.partLeft = null;
 this.sheetHolds = false;
 this.setState({ stage4: 'rate', used, confirm: '', quit: false, paused: false, sampleTab: 1, timeUp: timeUp ? 'P4' : '' });
+/* the message is kept from here on (the part itself is handed in after the rating) */
+this.savePartial(Object.assign({}, s, { used }));
 }
 finishWriting() {
 const s = this.state;
@@ -1609,6 +1635,37 @@ let prev = null;
 if (had && !had.partial) { prev = Object.assign({}, had); delete prev.prev; delete prev.again; }
 else if (had && had.prev) prev = had.prev;
 this.props.save({ exam: { level: this.model().level, partial: true, apto: false, done: st.done, parts: st.parts, a: st.answers, picks: st.picks, text: normText(st.text), take: st.take, rate: st.rate, used: st.used, started: st.started, until: st.until, p2Read: !!st.p2Read, prev, at: window.gnCourse.now() } });
+}
+/* The part under way is kept as it stands, so that a page the phone dropped opens it again with what was picked or
+   written: on each pick, when the writing box loses the focus, when the page is hidden and when the message is
+   handed in. A part on its own clock keeps the seconds spent so far in used.Pn, and its clock goes on from what is
+   left (startPart). Nothing is handed in by this: `done` and `parts` are as they were. `patch` is what the tap that
+   calls this has just changed */
+saveDraft(patch) {
+const s = Object.assign({}, this.state, patch || {});
+const M = this.model();
+const k = PART_OF[s.view];
+const ex = this.props.app && this.props.app.exam;
+/* a practice attempt (an Apto is saved) keeps nothing */
+if (!this.props.go || !s.live || !k || s.done.indexOf(k) >= 0 || !M.has[k] || (ex && ex.apto && !ex.partial)) return;
+const used = this.timedNow() ? Object.assign({}, s.used, { [k]: Math.max(0, M.min[k] * 60 - s.t) }) : s.used;
+this.savePartial(Object.assign({}, s, { used }));
+}
+/* «Salir» from the quit sheet or the pause sheet gives up the part under way, as the sheets say: what was kept of it
+   while it was open is dropped, and what was handed in stays. With nothing handed in nothing of the sitting is
+   left (the engine's save: the last finished result goes back on the card, or the sitting goes altogether) */
+dropDraft() {
+const s = this.state;
+const M = this.model();
+const ex = this.props.app && this.props.app.exam;
+if (!this.props.save || !ex || !ex.partial || s.view === 'between') return;
+if (!s.done.length) { this.props.save({ exam: { level: M.level, drop: true } }); return; }
+const isDone = (k) => s.done.indexOf(k) >= 0;
+const answers = {};
+[['P1', M.P1], ['P2', M.P2]].forEach((x) => { if (isDone(x[0])) x[1].forEach((it) => { if (s.answers[it.id] != null) answers[it.id] = s.answers[it.id]; }); });
+const used = {};
+KEYS.forEach((k) => { if (isDone(k) && typeof s.used[k] === 'number') used[k] = s.used[k]; });
+this.savePartial(Object.assign({}, s, { answers, picks: isDone('P3') ? s.picks : {}, text: isDone('P4') ? s.text : {}, take: isDone('P5') ? s.take : {}, rate: { P4: isDone('P4') ? s.rate.P4 : {}, P5: {} }, used }));
 }
 /* the teacher's package goes out as text (inside the prototype and the app): the phone's share menu when there is one,
    else the clipboard ("Copiado"), else a box to copy it from by hand. Called from the tap itself, which is what lets a
@@ -1687,6 +1744,7 @@ const a = Object.assign({}, this.state.answers);
 if (a[it.id] === n) delete a[it.id];
 else a[it.id] = n;
 this.setState({ answers: a });
+this.saveDraft({ answers: a });
 };
 const howOf = (k) => (k === 'P4' || k === 'P5' ? 'Grupo P · te evaluás con una guía' : 'Grupo C · la app corrige');
 const countOf = (k) => {
@@ -1705,7 +1763,8 @@ const times = C.examTimes(lv, !inApp);
 const bigOf = (k) => C.examSays(times.parts[k]).text;
 const isDone = (k) => s.done.indexOf(k) >= 0;
 const nextK = KEYS.filter((k) => !isDone(k))[0] || 'P1';
-const resuming = s.done.length > 0 && s.done.length < KEYS.length;
+/* a sitting put aside: a part handed in, or a part left under way (its start is saved with the first thing kept of it) */
+const resuming = (s.done.length > 0 || !!s.started) && s.done.length < KEYS.length;
 const until = s.until ? dayEs(s.until) : '';
 /* a run put aside is kept, unless an Apto is already saved: then this attempt is practice and the Apto stays */
 const keeps = !(this.props.go && app.exam && app.exam.apto && !app.exam.partial);
@@ -1879,7 +1938,9 @@ const at = cur.indexOf(j);
 if (at >= 0) cur.splice(at, 1);
 else if (cur.length >= need) { this.setState({ pickNote: true }); return; }
 else cur.push(j);
-this.setState({ picks: Object.assign({}, this.state.picks, { [this.state.m]: cur }), pickNote: false });
+const picks = Object.assign({}, this.state.picks, { [this.state.m]: cur });
+this.setState({ picks, pickNote: false });
+this.saveDraft({ picks });
 } }, look(on, false));
 }),
 note: s.pickNote,
@@ -1955,7 +2016,7 @@ const typeText = (e) => {
 const val = e && e.target ? e.target.value : '';
 this.caret = e && e.target ? e.target.selectionStart : null;
 if (val === (this.state.text[this.state.w] || '')) return;
-this.setState({ text: Object.assign({}, this.state.text, { [this.state.w]: val }) });
+this.setState({ text: Object.assign({}, this.state.text, { [this.state.w]: val }), resumed: false });
 };
 const caretAt = (e) => { if (e && e.target && typeof e.target.selectionStart === 'number') this.caret = e.target.selectionStart; };
 const insert = (k) => {
@@ -1964,7 +2025,7 @@ const cur = st.text[st.w] || '';
 const at = this.caret == null ? cur.length : Math.min(this.caret, cur.length);
 this.caret = at + k.length;
 this.wantCaret = this.caret;
-this.setState({ text: Object.assign({}, st.text, { [st.w]: cur.slice(0, at) + k + cur.slice(at) }) });
+this.setState({ text: Object.assign({}, st.text, { [st.w]: cur.slice(0, at) + k + cur.slice(at) }), resumed: false });
 };
 /* the press does not take the focus, so the caret (and the phone's keyboard) stay in the text; the letter goes in on
    the click, once, however long the press (a key press from a keyboard clicks too) */
@@ -2087,6 +2148,7 @@ pick: () => {
 const r = Object.assign({}, this.state.rate);
 r[ratingPart] = Object.assign({}, r[ratingPart], { [c.key]: n });
 this.setState({ rate: r });
+this.saveDraft({ rate: r });
 },
 }, chip(mineRate[c.key] === n))),
 })),
@@ -2345,11 +2407,17 @@ quitText: qText,
 toTab: (e) => {
 this.hush();
 this.clockOff();
+/* «Salir» with a part on the paper (the quit sheet, the pause sheet): what was kept of that part is dropped */
+if (running) this.dropDraft();
 /* leaving a second attempt before anything is handed in puts the last result back on the card */
 const last = this.props.app && this.props.app.exam;
 if (this.props.save && last && last.again && !last.partial) this.props.save({ exam: Object.assign({}, last, { again: false }) });
 nav('ExamTab')(e);
 },
+/* the writing box lost the focus: the message is kept as it stands */
+keepText: () => this.saveDraft(),
+/* a part left under way opened again: its clock went on from what was left */
+resumedOn: !!s.resumed && running && !none,
 later: (e) => {
 this.hush();
 this.clockOff();
@@ -2385,7 +2453,7 @@ brief: {
 /* the sum of what the parts take, rounded up to 5 minutes; a level whose exam has no timings yet, or whose audios
    are still on their way, says nothing about minutes (never "hasta 0 minutos") */
 sub: times.total > 0 ? 'Hasta ' + times.total + ' minutos, en una sesión o en varias.' : 'En una sesión o en varias.',
-sittings: resuming ? 'Lo entregado quedó guardado.' + (until ? ' Tenés hasta el ' + until + ' para terminar.' : '') : 'Podés repartir las partes en hasta 7 días. Lo entregado queda guardado.',
+sittings: resuming ? (s.done.length ? 'Lo entregado quedó guardado.' : 'Lo que hiciste quedó guardado.') + (until ? ' Tenés hasta el ' + until + ' para terminar.' : '') : 'Podés repartir las partes en hasta 7 días. Lo entregado queda guardado.',
 time: 'Cada parte tiene su reloj; si la app se interrumpe, espera.' + (readP2 ? '' : ' En la escucha manda el audio.'),
 /* headphones only where there is something to hear */
 phones: !readP2,

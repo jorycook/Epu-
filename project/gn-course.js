@@ -1561,17 +1561,26 @@
               out.done = credited;
             }
           }
-          /* a level exam result is kept per level; a better result never gives way to a worse one */
+          /* a level exam result is kept per level; a better result never gives way to a worse one. A sitting given up
+             before any part was handed in ({ level, drop: true }) leaves nothing of itself behind: the last finished
+             result it carried goes back, or the sitting goes; a sitting with a part handed in is never dropped */
+          var handedIn = false;
           if (patch.exam) {
             var exams = Object.assign({}, st.exams || {});
             var lv = patch.exam.level || st.level || 'A1';
             var had2 = exams[lv];
-            if (!had2 || !had2.apto || patch.exam.apto) exams[lv] = patch.exam;
+            var parts2 = had2 && had2.partial && Array.isArray(had2.done) ? had2.done.length : 0;
+            if (patch.exam.drop) {
+              if (had2 && had2.partial && !parts2) { if (had2.prev) exams[lv] = had2.prev; else delete exams[lv]; }
+            } else {
+              if (!had2 || !had2.apto || patch.exam.apto) exams[lv] = patch.exam;
+              /* a part handed in, or the result: not the tab's «Otra vez», which only marks the result it already
+                 has, nor a part kept as it stands while it is under way (the sitting has no more parts than it had) */
+              handedIn = (!had2 || had2.at !== patch.exam.at) && (!patch.exam.partial || (Array.isArray(patch.exam.done) ? patch.exam.done.length : 0) > parts2);
+            }
             out.exams = exams;
           }
-          /* a lesson step, a test, words typed or a part of the level exam handed in (not the tab's «Otra vez», which
-             only marks the result it already has): today is a day with study */
-          var handedIn = !!patch.exam && (!(st.exams || {})[patch.exam.level || st.level || 'A1'] || (st.exams || {})[patch.exam.level || st.level || 'A1'].at !== patch.exam.at);
+          /* a lesson step, a test, words typed or a part of the level exam handed in: today is a day with study */
           if ((patch.prog && sid) || patch.result || patch.typed || handedIn) sawToday(st, out);
           return out;
         });

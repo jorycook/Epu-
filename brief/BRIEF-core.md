@@ -303,9 +303,9 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   `mediation` Mediación, `sound` Sonido y letra. Week test results store `areas: { vocab: { right, of }, … }`.
 - State: `C.fresh()` → `{ screen: 'Goal', started, level, plans, plan, cur, done, tests, exams, mistakes, tp, set, placement, typed, seen, seenLate, voice }`;
   `save` keys: plain keys are copied (`cur`, `tp`, `set` ('day', 'test', 'mini1', 'mini2'), `level`, `plan`, `placement`, `screen`, `voice`: the synthetic voice's switch, on unless it is `false`); `prog` merges into the current session
-  with Math.max; `result` stores a week test (or a mini exam) at `tests[result.id]`; `exam` stores a level exam result at `exams[level]` (a pass is never replaced
-  by a fail); `typed` adds words spelled with the Guarani keyboard; `used` adds an entry to the «lo usé» log, and a `prog` that completes a day also writes `sealed` (both above). A `prog`, a `result`, `typed`, a part of the level exam handed in,
-  `miss` and `reviewed` also put today in `seen`, and so does `go` to Leer, Escribir or Hablar.
+  with Math.max; `result` stores a week test (or a mini exam) at `tests[result.id]`; `exam` stores a level exam result, or a sitting put aside, at `exams[level]` (a pass is never replaced
+  by a fail; `exam: { level, drop: true }` gives up a sitting that has no part handed in: the last finished result it carried in `prev` goes back, or the sitting is removed); `typed` adds words spelled with the Guarani keyboard; `used` adds an entry to the «lo usé» log, and a `prog` that completes a day also writes `sealed` (both above). A `prog`, a `result`, `typed`, a part of the level exam handed in,
+  `miss` and `reviewed` also put today in `seen`, and so does `go` to Leer, Escribir or Hablar. A part of the level exam kept as it stands while it is under way is no part handed in: it does not put today in `seen`, and neither does a sitting given up.
   `go` also remembers the screen a practice section (Leer, Escribir, Hablar) was opened from (`opener`, in the host's
   state while the app is open; it is not a saved field): the section's own ways out call `go('Progress')`, and from a
   practice section that leads to the opener (Main's closed card, a sealed Today, or Progreso itself). The notebook's
