@@ -205,7 +205,7 @@
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
 //   part N, ONLY=K part K; I and V take about three minutes each, W two, Y about five, R about two, N about four,
-//   K about seven. With ONLY=K, STEPS=K3,K5 runs the steps of part K whose names begin that way.)
+//   K about seventeen. With ONLY=K, STEPS=K3,K5 runs the steps of part K whose names begin that way.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
