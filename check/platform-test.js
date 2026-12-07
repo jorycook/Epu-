@@ -22,7 +22,9 @@
 // sheet over a part of the level exam that was put aside, the exam tab with what each part takes once the exam's
 // audio is in, the tab's card of a sitting with nothing handed in yet, a part opened again with the line about
 // the time that was left, and a week test and a mini exam left under way: the week test's first page and the tab's
-// card with the line that says where the test stands, and the runner opened again.
+// card with the line that says where the test stands, and the runner opened again. A running part of the level exam
+// has no heading of its own, so its two states are reported with the states reached inside a screen; what can still
+// be wrong with their headings is an error there (a heading that is not an <h1> first, a sheet with no heading).
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2069,6 +2071,16 @@ async function fontsUsed(page, cdp, facts) {
       const shown = (el) => { for (let p = el; p && p !== host.parentElement; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; };
       return [...host.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(shown).map((h) => h.tagName.toLowerCase());
     };
+    /* the same, told apart: the headings of the page itself, and those of each sheet that is up */
+    const HEADS_APART = (name) => {
+      const host = document.querySelector('#gn-stage .sc-host[data-sc-name="' + name + '"]');
+      if (!host) return null;
+      const shown = (el) => { for (let p = el; p && p !== host.parentElement; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; };
+      const sheets = [...host.querySelectorAll('[role="dialog"][aria-modal="true"]')].filter(shown);
+      const all = [...host.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(shown);
+      const tag = (h) => h.tagName.toLowerCase();
+      return { page: all.filter((h) => !sheets.some((d) => d.contains(h))).map(tag), sheets: sheets.map((d) => all.filter((h) => d.contains(h)).map(tag)) };
+    };
     const stateKey = async (scr) => scr + '|' + crypto.createHash('sha1').update((await stageText(page)) + (await page.evaluate(() => document.querySelectorAll('#gn-stage *').length))).digest('hex').slice(0, 12);
     /* a second learner, further on: in the last written week (found from the course), the days before FAR_DAY done and
        that day open (its first day done and its second open, unless FAR_DAY says otherwise), with a mistake of a day
@@ -2418,7 +2430,12 @@ async function fontsUsed(page, cdp, facts) {
       /* one state: reached on the 390x844 phone and looked at, then reached again on the small phone and measured.
          `inside` marks a state of a view that has no heading of its own (a running part of the level exam, where a
          sheet's <h2> is the first heading there is): what the headings rule finds in it is reported with the states
-         reached inside a screen, as the crawl's and the walk's are, not with the screens as they open */
+         reached inside a screen, as the crawl's and the walk's are, not with the screens as they open. A question
+         page of an exam has no <h1> on purpose (the shell gives the focus to a page's <h1> after a tap that takes
+         its own control away: there every tap would say the title again), so the report is all the rule can be
+         for it. What can still be wrong in such a state is an error, here: a heading of the page itself that is
+         not an <h1> first, or a sheet that is up without a heading of its own to start on (the heading that takes
+         the focus when the sheet opens) */
       const seeState = async (scr, label, url, steps, says, fits, inside) => {
         const reach = async (pg) => { await pg.goto(L.base + url); await ready(pg, 250); for (const st of steps || []) await st(pg); await pg.waitForTimeout(150); };
         let t = '';
@@ -2426,6 +2443,10 @@ async function fontsUsed(page, cdp, facts) {
         const said = says instanceof RegExp ? says.test(t) : t.includes(says);
         ok(said && (await screenName(page)) === scr, `${scr} (${label}): the screen should be in that state (it says «${says}»)`, t.slice(0, 240));
         await look(scr, inside ? `${scr} → ${label}` : `${scr} (${label})`);
+        if (inside) {
+          const hs = await page.evaluate(HEADS_APART, scr);
+          ok(!!hs && (!hs.page.length || hs.page[0] === 'h1') && hs.sheets.every((list) => /^h[1-3]$/.test(list[0] || '')), `${scr} (${label}): a state with no heading of its own may show no heading but an <h1> first, and a sheet that is up starts on its own heading`, JSON.stringify(hs));
+        }
         if (fits) { const wrong = await page.evaluate(fits); ok(!wrong, `${scr} (${label}): what it shows should fit`, wrong); }
         const slug = (scr + '-' + label).replace(/[^\w]+/g, '_').slice(0, 70);
         await shot(page, 'new-' + slug);

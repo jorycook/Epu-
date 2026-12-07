@@ -100,46 +100,55 @@
 //   K  exams and the clock: a page put aside (a call, the lock screen: the page is told it is hidden, time passes
 //      while nothing of it runs, and it is told it is visible again) must not end an exam, hand a part in or throw
 //      answers away. The exam-style runner's clock counts only the time at the screen: a week test, a mini exam and
-//      a day's step put aside for 25 minutes are still on their question, the clock within a second, the band
-//      saying once that it waited, no result saved; the return with the event before the late tick and after it, and
-//      a page frozen with no word of it; with the page in front the clock still runs out and the run ends; the time
-//      a result keeps is the time at the screen; the phone's clock moved an hour forward and back. The level exam's
-//      parts on a clock of their own (reading, mediation, writing) put aside for 30 minutes: the part still open
-//      behind the pause sheet, with its own words and its two controls, the paper covered, nothing handed in, and at
-//      «Seguir» the clock where it was and the answers kept; the two orders of the return and a frozen page; «Salir
-//      del examen» from the pause, which leaves the part as it stands (its seconds, an answer marked in the listening
-//      part); never over the answer sheet, the hand-in sheet or the quit sheet (the clock waits
-//      there without a word); with the page in front a part's time still runs out and the part is handed in; the
-//      listening part with its audio pauses as it always did, and read from its transcript (the sound file
-//      refused) it waits like the others; the briefing's line on time. A reading put aside for 5 minutes: its
-//      stopwatch stood still (the two orders of the return, a frozen page). The placement check: a clip the page
-//      being hidden stopped before its end is not one of the two plays, a clip heard out or stopped any other way is.
-//      What the level exam takes: the exam tab's rows and sum and the briefing's equal what this test reckons from
-//      the exam file and the clips' lengths, with the clips in, with the sound file refused (the listening part on
-//      its clock) and with it on its way (no number yet); the limits themselves as they were; the tab's sentence
-//      about the level's last unit, read from the course. A part of the level exam left under way is kept as it
-//      stands: part 4 with a message and part 1 with two answers, the page dropped and opened again (the tab's card,
-//      the message in the box or the answers marked, the clock going on from what was left and the screen saying
-//      so; the message handed in and the page opened again before any criterion is rated: part 4 at its rating,
-//      with no box to write in; the rating taken up where it was); «Salir» from the quit sheet leaves nothing of
-//      the part, as that sheet says, and «Salir del examen» on the pause sheet, which says that the part goes on
-//      from where it was, keeps it (the message and its time, the tab's offer, the part opened again as it stood);
-//      a sitting saved by the build published before (docs/ of commit f9d98cc, read from the repository's history
-//      and served in this build's place) opens as before; a sitting given up in one tab while another tab saves;
-//      what one tab hands in (part 1, the message of part 4, the whole exam passed) staying when another tab, left
-//      inside that part, is put aside again, marks an answer or gives its part up. A week test or a mini exam left
-//      under way is kept too (the saved field `runs`): five
-//      questions answered and the page dropped, the test's first page offers to go on with one line reckoned from
-//      the run, the runner opens on the sixth question with the five answers kept and its clock no higher than it
-//      was, and says so once; «Terminar» saves the result once and takes the run away; «Salir sin guardar» leaves
-//      no run, and with nothing answered the cross leaves at once and nothing is kept; a day's three questions are
-//      never kept; what does not fit in `runs` (a name that is no test, wrong types, an answer that is no option,
-//      too many seconds, a test that has its result) is dropped alone and the rest of the save kept; two tabs, each
-//      with a test under way; two tabs with the same test (the tab that is behind takes no answers back: hidden
-//      again, beginning anew from the test's first page, or giving the test up); a save that went through each of
-//      the two builds published before (docs/ of commits
-//      f9d98cc and 872e705) comes back whole, and a run left stale that way is dropped; a mini exam's run beside a
-//      week test's, and a mini exam taken again.
+//      a day's step put aside for 25 minutes are still on their question, the clock within a second, the band saying
+//      once that it waited, no result saved; the same with the page hidden while its timers run all the while (a tab
+//      in the background ticks on, each tick on time: only the hold at the moment the page is hidden makes the clock
+//      wait there, and a build without that hold passes every other return); the return with the event before the
+//      late tick and after it, and a page frozen with no word of it; with the page in front the clock still runs out
+//      and the run ends; the time a result keeps is the time at the screen; the phone's clock moved an hour forward
+//      and back. The level exam's parts on a clock of their own (reading, mediation, writing) put aside for 30
+//      minutes: the part still open behind the pause sheet, with its own words and its two controls, the paper
+//      covered, nothing handed in, and at «Seguir» the clock where it was and the answers kept; the sheet's heading
+//      takes the focus, the paper behind it is out of reach, and «Seguir» gives the focus back; hidden with its
+//      timers running, the part waits too; the two orders of the return and a frozen page; «Salir del examen» from
+//      the pause, which leaves the part as it stands (its seconds, an answer marked in the listening part); never
+//      over the answer sheet, the hand-in sheet or the quit sheet (the clock waits there without a word, with the
+//      timers running as well); with the page in front a part's time still runs out and the part is handed in; the
+//      listening part with its audio pauses as it always did, and read from its transcript (the sound file refused)
+//      it waits like the others; the briefing's line on time. A reading put aside for 5 minutes: its stopwatch stood
+//      still (the two orders of the return, a frozen page, the page hidden with its timers running). The placement
+//      check: a clip the page being hidden stopped before its end is not one of the two plays, a clip heard out or
+//      stopped any other way is. What the level exam takes: the exam tab's rows and sum and the briefing's equal
+//      what this test reckons from the exam file and the clips' lengths, with the clips in, with the sound file
+//      refused (the listening part on its clock) and with it on its way (no number yet); the limits themselves as
+//      they were; the tab's sentence about the level's last unit, read from the course. A part of the level exam
+//      left under way is kept as it stands: part 4 with a message and part 1 with two answers, the page dropped and
+//      opened again (the tab's card, the message in the box or the answers marked, the clock going on from what was
+//      left and the screen saying so; the message handed in and the page opened again before any criterion is rated:
+//      part 4 at its rating, with no box to write in; the rating taken up where it was); «Salir» from the quit sheet
+//      leaves nothing of the part, as that sheet says, and «Salir del examen» on the pause sheet, which says that
+//      the part goes on from where it was, keeps it (the message and its time, the tab's offer, the part opened
+//      again as it stood); a part kept with nothing handed in is no study (a learner with no day on record yet is
+//      not marked as one whose days began late, the first part handed in is the first day, and what is study in an
+//      exam still marks a save that holds no day); the first part of an exam begun again after its days ran out is a
+//      day with study; a sitting saved by the build published before (docs/ of commit f9d98cc, read from the
+//      repository's history and served in this build's place) opens as before; a sitting given up in one tab while
+//      another tab saves; what one tab hands in (part 1, the message of part 4, the whole exam passed) staying when
+//      another tab, left inside that part, is put aside again, marks an answer or gives its part up; a second
+//      attempt given up in one tab after a part of it was handed in in the other (the part stays), and given up in
+//      one tab while the other is still inside it (it goes on there, and what that tab hands in is saved); a sitting
+//      out of its days that a tab left behind does not put back over the one begun again. A week test or a mini exam
+//      left under way is kept too (the saved field `runs`): five questions answered and the page dropped, the test's
+//      first page offers to go on with one line reckoned from the run, the runner opens on the sixth question with
+//      the five answers kept and its clock no higher than it was, and says so once; «Terminar» saves the result once
+//      and takes the run away; «Salir sin guardar» leaves no run, and with nothing answered the cross leaves at once
+//      and nothing is kept; a day's three questions are never kept; what does not fit in `runs` (a name that is no
+//      test, wrong types, an answer that is no option, too many seconds, a test that has its result) is dropped
+//      alone and the rest of the save kept; two tabs, each with a test under way; two tabs with the same test (the
+//      tab that is behind takes no answers back: hidden again, beginning anew from the test's first page, or giving
+//      the test up); a save that went through each of the two builds published before (docs/ of commits f9d98cc and
+//      872e705) comes back whole, and a run left stale that way is dropped; a mini exam's run beside a week test's,
+//      and a mini exam taken again.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 34 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -5884,6 +5893,15 @@ async function partK(browser) {
       check(band1.said === 1 && band1.inBand && band1.polite && band1.h === band0.h, name + ': the band says once, in its note\'s place and as a polite status line, «' + WAITED + '»', { before: band0, after: band1 });
       s = await saved(page);
       check(kept(s) === kept(before), name + ': nothing of it was handed in meanwhile: no result, nothing in the notebook, the day as it was', { tests: s.tests, mistakes: (s.mistakes || []).length, done: s.done[W.day.id] });
+      /* And once more with the page's timers running while it is hidden: a tab in the background ticks on, each
+         tick on time. (`aside` stops the page for the whole gap, as a phone's lock does; one late tick then gives
+         the gap back, so a runner that did not hold its clock when the page is hidden would pass everything above.
+         Only that hold makes the clock wait here) */
+      const m2 = await around(page, 25 * MIN, async () => { await hide(page); await page.clock.runFor(25 * MIN); await show(page); await page.waitForTimeout(700); });
+      t = await text(page);
+      s = await saved(page);
+      const band3 = await bandOf(page);
+      check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && !/terminad|Se acabó el tiempo/i.test(t) && m2.left1 > 0 && m2.off <= 1.5 && band3.said === 1 && kept(s) === kept(before), name + ', hidden for 25 minutes with its timers running all the while (a tab in the background): still on its question, the clock within a second, the sentence once, nothing handed in', { m: m2, dots: await dotsOf(page), band: band3.said, head: t.slice(0, 160) });
       /* the answer given before the page was put aside is still the question's: «Siguiente» takes it */
       if (n + 1 < list.length) {
         await tap(page, 'Siguiente', 350);
@@ -6017,6 +6035,17 @@ async function partK(browser) {
       [3, 2, async () => { await tap(page, exact(E.P3[0].points[0]), 300); }, () => pressed(page, exact(E.P3[0].points[0])), 'one of its data picked'],
       [4, 3, async () => { await page.locator('#gn-exam-text').fill(E.P4[0]); await page.waitForTimeout(300); }, async () => (await page.locator('#gn-exam-text').inputValue()) === E.P4[0], 'a message typed'],
     ];
+    /* where the focus is: on what (a control's id, name or words), whether that is the heading of the sheet that is
+       up, whether it is the top of the screen (its heading, or with none its first element: where the shell puts
+       the focus when a screen opens), and whether the paper behind a sheet is out of reach of a keyboard and a
+       screen reader */
+    const focusOf = (pg) => pg.evaluate(() => {
+      const a = document.activeElement;
+      const d = document.querySelector('#gn-stage [role="dialog"][aria-modal="true"]');
+      const paper = document.querySelector('#gn-stage [data-paper-scroll]');
+      const scr = document.querySelector('#gn-stage .sc-host .sc-host');
+      return { on: a && a !== document.body ? a.tagName + ' ' + (a.id || a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) : '', head: !!(a && d && d.contains(a) && /^H[1-3]$/.test(a.tagName)), top: !!(a && scr && a === (scr.querySelector('h1') || scr.querySelector('h2') || scr.firstElementChild)), behind: !!(paper && paper.closest('[inert]')) };
+    });
     for (const [n, done, act, still, what] of timed) {
       await step('K2 the level exam\'s part ' + n + ' put aside for 30 minutes', async () => {
         ({ ctx, page } = await learner('the level exam, part ' + n + ' put aside', atExam(done)));
@@ -6025,10 +6054,12 @@ async function partK(browser) {
         const here = new RegExp('Parte ' + n + ' de 5');
         const before = await saved(page);
         const left0 = await leftOf(page);
+        const focus0 = await focusOf(page);
         await aside(page, 30 * MIN);
         t = await text(page);
         let sh = await sheetsOf(page);
         const left1 = await leftOf(page);
+        const focus1 = await focusOf(page);
         check((await screenOf(page)) === 'LevelExam' && here.test(t) && left0 > 0 && !/Se terminó el tiempo|Antes de la parte|te evaluás con la guía/.test(t), 'part ' + n + ' of the level exam, put aside for 30 minutes with ' + what + ', is still part ' + n + ': it was not handed in', t.slice(0, 200));
         check(pausedWell(sh), 'part ' + n + ': the pause sheet is up, alone, with the listening pause\'s own words («En pausa», «' + PAUSED + '», «Seguir», «Salir del examen»), on a ground that covers the paper', sh);
         check(left0 > 0 && left0 - left1 >= 0 && left0 - left1 <= 1, 'part ' + n + ': its clock stood still meanwhile', { left0, left1 });
@@ -6043,7 +6074,27 @@ async function partK(browser) {
         sh = await sheetsOf(page);
         t = await text(page);
         check(!sh.length && here.test(t) && m.left0 === left1 && m.left1 > 0 && m.off <= 1.5 && await still(), 'part ' + n + ': after «Seguir» the clock goes on from where it stood, within a second, with ' + what + ' as before', { m, sh, head: t.slice(0, 120) });
+        /* the sheet came up with no tap: its heading took the focus, the paper behind it was out of reach, and
+           «Seguir» gave the focus back to what had it (the answer marked, the datum picked). A writing box is never
+           given the focus by the app itself (the shell's rule for every sheet: the phone's keyboard would come up
+           unasked): there the top of the screen takes it */
+        const focus2 = await focusOf(page);
+        const wrote = /^(TEXTAREA|INPUT) /.test(focus0.on);
+        check(!!focus0.on && !focus0.head && focus1.head && focus1.behind && !focus2.behind && (wrote ? focus2.top && !!focus2.on && focus2.on !== focus0.on : focus2.on === focus0.on), 'part ' + n + ': the pause sheet\'s heading takes the focus and the paper behind it is out of reach; «Seguir» gives the focus back to ' + (wrote ? 'the top of the screen (a writing box does not take it by itself)' : 'what had it'), { before: focus0, paused: focus1, after: focus2 });
         check(handed(await saved(page)) === handed(before), 'part ' + n + ': and still nothing was handed in', (await saved(page)).exams);
+        /* And once more with the page's timers running while it is hidden: a tab in the background ticks on, each
+           tick on time, so no late tick brings the pause here (`aside` stops the page for the whole gap, and the
+           tick that comes late after it pauses a part by itself). Only the hold at the moment the page is hidden
+           keeps the part from running out and being handed in behind the learner's back */
+        const left2 = await leftOf(page);
+        await hide(page);
+        await page.clock.runFor(30 * MIN);
+        await show(page);
+        await page.waitForTimeout(700);
+        sh = await sheetsOf(page);
+        t = await text(page);
+        const left3 = await leftOf(page);
+        check((await screenOf(page)) === 'LevelExam' && here.test(t) && !/Se terminó el tiempo|Antes de la parte|te evaluás con la guía/.test(t) && pausedWell(sh) && left2 > 0 && left2 - left3 >= 0 && left2 - left3 <= 1 && handed(await saved(page)) === handed(before), 'part ' + n + ' hidden for 30 minutes with its timers running all the while (a tab in the background): still part ' + n + ' behind its pause sheet, the clock as it stood, nothing handed in', { left2, left3, sh: sh.map((x) => x.title), head: t.slice(0, 160) });
       });
     }
 
@@ -6091,6 +6142,10 @@ async function partK(browser) {
       let m = await around(page, 30 * MIN, () => aside(page, 30 * MIN));
       let sh = await sheetsOf(page);
       check(sh.length === 1 && sh[0].label === 'Hoja de respuestas' && /Parte 1 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5, 'part 1 with its answer sheet open, 30 minutes aside: no pause sheet opens over it, the part is not handed in, and the clock waited: back in front it goes on by itself, within a second', { m, sh: sh.map((x) => x.label) });
+      /* the same with the page's timers running while it is hidden (no late tick to give the gap back) */
+      m = await around(page, 30 * MIN, async () => { await hide(page); await page.clock.runFor(30 * MIN); await show(page); await page.waitForTimeout(700); });
+      sh = await sheetsOf(page);
+      check(sh.length === 1 && sh[0].label === 'Hoja de respuestas' && /Parte 1 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5 && handed(await saved(page)) === handed(before), 'and hidden for 30 minutes with its timers running all the while, the answer sheet still open: the clock waited, no pause sheet, nothing handed in', { m, sh: sh.map((x) => x.label) });
       await tap(page, { aria: 'Cerrar la hoja de respuestas' }, 500);
       /* the quit sheet: it says the clock goes on while the learner decides, and at the screen it does */
       await tap(page, { aria: 'Salir del examen' }, 500);
@@ -6230,6 +6285,10 @@ async function partK(browser) {
     check(m.off <= 1.5, 'and the same when the page hears that it is visible before the late tick', m);
     m = await gained(5 * MIN, async () => { await page.clock.fastForward(5 * MIN); await page.waitForTimeout(700); });
     check(m.off <= 1.5, 'a reading frozen for 5 minutes with no word of it: the tick that comes more than 3 seconds late gives the gap back', m);
+    /* hidden with the page's timers running all the while (a tab in the background ticks on, each tick on time): no
+       late tick gives anything back here, only the stopwatch standing still while the page is hidden */
+    m = await gained(5 * MIN, async () => { await hide(page); await page.clock.runFor(5 * MIN); await show(page); await page.waitForTimeout(700); });
+    check(m.w0 >= 0 && m.off <= 1.5, 'a reading hidden for 5 minutes with its timers running all the while (a tab in the background): the stopwatch stood still', m);
     m = await gained(0, () => page.waitForTimeout(2600));
     check(m.w1 > m.w0 && m.off <= 1.5, 'and after all that it runs on in front', m);
   });
