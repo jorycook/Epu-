@@ -57,13 +57,13 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="font-size: 13px; font-weight: 700; white-space: nowrap">{{ p.es }}</div>
 <div style="font-size: 11px; font-weight: 500; color: #5A6382">{{ p.how }}</div>
 </div>
-<div style="display: flex; align-items: baseline; gap: 3px; flex-shrink: 0"><div style="font-size: 16px; font-weight: 800">{{ p.min }}</div><div style="font-size: 11px; font-weight: 700; color: #5A6382">{{ p.unit }}</div></div>
+<div style="flex-shrink: 0; white-space: nowrap"><span style="font-size: 11px; font-weight: 700; color: #5A6382">{{ p.pre }}</span> <span style="font-size: 16px; font-weight: 800">{{ p.min }}</span> <span style="font-size: 11px; font-weight: 700; color: #5A6382">{{ p.unit }}</span></div>
 </div>
 </sc-for>
 </div>
 
 <sc-if value="{{ st.fresh }}" hint-placeholder-val="{{ true }}">
-<div style="font-size: 13px; font-weight: 500; line-height: 1.45"><strong style="font-weight: 800">{{ bestWhen }}</strong> Lo entregado queda guardado.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 1.45"><strong style="font-weight: 800">{{ bestWhen }}</strong>{{ bestNote }} Lo entregado queda guardado.</div>
 <a href="LevelExam.dc.html" onClick="{{ toRun }}" style="height: 50px; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center"><span><span lang="gn">Ñepyrũ</span> · Empezar</span></a>
 </sc-if>
 
@@ -139,15 +139,20 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":"enum","options":["fresh","taken","partial"],"default":"fresh"},"go":{"editor":null},"app":{"editor":null},"save":{"editor":null},"miss":{"editor":null},"reviewed":{"editor":null},"level":{"editor":null},"$preview":{"width":390,"height":844}}'>
-/* The Examen tab: the level exam of the current level (five parts, about 80 minutes at A1, one or several sittings),
-   its last result, and the two mini exams. The exam's questions are content (gn-extra.js, window.__gnExtra['exam-a1']).
+/* The Examen tab: the level exam of the current level (five parts, one or several sittings), its last result, and the
+   two mini exams. The exam's questions are content (gn-extra.js, window.__gnExtra['exam-a1']). What each part takes
+   and their sum are reckoned by the engine from the exam file and the clips (gnCourse.examTimes), the same reckoning
+   the exam's own briefing shows: a part on a clock says its limit («hasta 25 min»), the listening part the time its
+   audios take («2 audios · unos 2 min»), or its clock when it will be read from its transcript, the oral part what its
+   task allows; the card's line gives the sum, rounded up to 5 minutes. While the level's last unit is not written the
+   card says how many are («Hoy hay 5 escritas.»), counted as Progreso counts them.
    A mini exam is made of the week tests of its half of the level (gnCourse.minis: 20 of their questions, 20 minutes):
    it says "En preparación" until those tests are written, waits behind the last of them, then opens on the exam-style
-   runner (Exam, set 'mini1' or 'mini2') and shows its last result here. */
+   runner (Exam, set 'mini1' or 'mini2') and shows its last result here. One left under way (the app's `runs`, kept by
+   the runner under the mini exam's id) says where it stands in the place of that line («Vas por la pregunta 6 de 20 y
+   te quedan 14:26.») and its button reads «Seguir»: the runner opens it where it was. */
 const KEYS = ['P1', 'P2', 'P3', 'P4', 'P5'];
 const SHORT = { P1: 'Lectura', P2: 'Escucha', P3: 'Mediación', P4: 'Escritura', P5: 'Oral' };
-/* minutes per part from the A1 specification (notes G6 §4.3), until the exam file gives its own */
-const MIN_A1 = { P1: 25, P2: 20, P3: 10, P4: 15, P5: 11 };
 /* is every part of the level's exam written? (the same reading of the content as LevelExam) */
 function examOf(lv) {
 const X = window.__gnExtra || {};
@@ -163,9 +168,7 @@ P3: tasks('P3').some((t) => Array.isArray(t.points) && t.points.some((x) => x &&
 P4: tasks('P4').some((t) => t.es),
 P5: tasks('P5').some((t) => t.es),
 };
-const min = {};
-KEYS.forEach((k) => { min[k] = P[k] && P[k].minutes > 0 ? P[k].minutes : lv === 'A1' ? MIN_A1[k] : 0; });
-return { ready: KEYS.every((k) => has[k]), min, total: (e && e.minutes) || KEYS.reduce((n, k) => n + min[k], 0) };
+return { ready: KEYS.every((k) => has[k]) };
 }
 /* the designed moment: unit 1 of A1, day 4 (the sample the plan boards share); the demo tweak shows the tab after a result or with a run put aside */
 function sample(demo) {
@@ -199,8 +202,14 @@ const lv = app.level || 'A1';
 const T = C.today(C.now());
 const dayEs = (iso) => String(C.dateEs(iso, false) || '').replace(',', '');
 const E = examOf(lv);
+/* what each part takes, and their sum: the engine's reckoning from the exam file and the clips */
+const times = C.examTimes(lv, !this.props.go);
 const prog = app.progress || C.progress({}, lv);
 const units = (prog.units && prog.units.length) || 0;
+/* how many units of the level are written, as Progreso counts them: a unit is, when every one of its days and its week test are */
+const unitIn = {};
+C.withLevel(lv, () => C.sessions().forEach((x) => { unitIn[x.unit] = unitIn[x.unit] !== false && !!x.ready; }));
+const written = Object.keys(unitIn).filter((k) => unitIn[k]).length;
 const ex = app.exam || null;
 const left = app.status ? app.status.daysLeft : null;
 /* a run put aside counts for 7 days from its first part */
@@ -221,6 +230,8 @@ const minis = (C.minis ? C.minis(lv) : []).map((m) => {
 const res = tests[m.id] || null;
 const waits = m.ready && !tests[C.withLevel(lv, () => C.sid(m.after, 't'))];
 const open = m.ready && !waits;
+/* the mini exam left under way, if there is one */
+const run = (open && (app.runs || {})[m.id]) || null;
 const span = m.units.length > 1 ? 'las semanas ' + m.units[0] + ' a ' + m.after : 'la semana ' + m.after;
 const start = (e) => {
 if (this.props.save) this.props.save({ set: 'mini' + m.n, tp: 0 });
@@ -228,16 +239,17 @@ nav('Exam')(e);
 };
 return {
 title: 'Mini examen ' + m.n,
-sub: res && open ? 'Último resultado: ' + res.score + ' de ' + res.of + (res.at ? ' · ' + dayEs(C.today(res.at)) : '')
+sub: run ? 'Vas por la pregunta ' + (run.i + 1) + ' de ' + run.ids.length + ' y te quedan ' + Math.floor(run.left / 60) + ':' + (run.left % 60 < 10 ? '0' : '') + (run.left % 60) + '.'
+: res && open ? 'Último resultado: ' + res.score + ' de ' + res.of + (res.at ? ' · ' + dayEs(C.today(res.at)) : '')
 : m.ready ? m.items.length + ' preguntas' + (open ? ' de ' + span : '') + ' · ' + Math.round(m.seconds / 60) + ' min'
 : '20 min · mejor después de la unidad ' + (m.after || (m.n === 1 ? mid : units || mid)),
 shut: !open,
 open,
 chip: !m.ready ? 'En preparación' : 'Después de la semana ' + m.after,
-cta: res ? 'Otra vez' : 'Empezar',
-aria: (res ? 'Hacer otra vez el mini examen ' : 'Empezar el mini examen ') + m.n,
-bg: res ? '#FFFFFF' : '#2F4FD0',
-ink: res ? '#1B2440' : '#FFFFFF',
+cta: run ? 'Seguir' : res ? 'Otra vez' : 'Empezar',
+aria: (run ? 'Seguir con el mini examen ' : res ? 'Hacer otra vez el mini examen ' : 'Empezar el mini examen ') + m.n,
+bg: res && !run ? '#FFFFFF' : '#2F4FD0',
+ink: res && !run ? '#1B2440' : '#FFFFFF',
 start: open ? start : (e) => { if (this.props.go) e.preventDefault(); },
 rule: m.n === 1 ? 'none' : '2px solid #EEF0F6',
 };
@@ -250,16 +262,24 @@ level: lv,
 hasDays: typeof left === 'number',
 daysLabel: left > 1 ? 'faltan ' + left + ' días' : left === 1 ? 'falta 1 día' : left === 0 ? 'hoy es la fecha' : 'fecha pasada',
 daysAria: left > 1 ? 'Faltan ' + left + ' días para tu fecha meta' : left === 1 ? 'Falta 1 día para tu fecha meta' : left === 0 ? 'Hoy es tu fecha meta' : 'Tu fecha meta ya pasó',
-/* a level whose exam has no timings yet says nothing about minutes (never "unos 0 minutos") */
-cardSub: KEYS.length + ' partes · ' + (E.total > 0 ? 'unos ' + Math.max(5, Math.round(E.total / 5) * 5) + ' minutos · ' : '') + 'podés hacerlo en varios días',
-parts: KEYS.map((k, n) => ({ n: n + 1, es: SHORT[k], how: k === 'P4' || k === 'P5' ? 'te evaluás con una guía, o tu docente' : 'la app corrige', min: E.min[k] || '—', unit: E.min[k] ? 'min' : '' })),
-bestWhen: units ? 'Lo ideal: en la última semana, después de la unidad ' + units + '.' : 'Lo ideal: en la última semana del nivel.',
+/* a level whose exam has no timings yet, or whose audios are still on their way, says nothing about minutes (never "hasta 0 min") */
+cardSub: KEYS.length + ' partes · ' + (times.total > 0 ? 'hasta ' + times.total + ' min · ' : '') + 'podés hacerlo en varios días',
+/* each part's time in three pieces, the number drawn large; the listening part with its audios says how many they are */
+parts: KEYS.map((k, n) => {
+const say = C.examSays(times.parts[k]);
+const audios = k === 'P2' && times.parts.P2.how !== 'clock' && times.audios > 0 ? times.audios + (times.audios === 1 ? ' audio · ' : ' audios · ') : '';
+return { n: n + 1, es: SHORT[k], how: k === 'P4' || k === 'P5' ? 'te evaluás con una guía, o tu docente' : 'la app corrige', pre: audios + say.pre, min: say.min, unit: say.unit };
+}),
+/* while the level's last unit is not written, the advice names that unit and the card says how many there are today */
+bestWhen: !units ? 'Lo ideal: en la última semana del nivel.' : unitIn[units] ? 'Lo ideal: en la última semana, después de la unidad ' + units + '.' : 'Lo ideal: después de la unidad ' + units + '.',
+bestNote: !units || unitIn[units] ? '' : written > 1 ? ' Hoy hay ' + written + ' escritas.' : written === 1 ? ' Hoy hay 1 escrita.' : ' Todavía no hay ninguna escrita.',
 st: { fresh: E.ready && !taken && !partial, partial: E.ready && partial, taken, none: !E.ready && !taken },
-noneLine: 'Las preguntas del examen ' + lv + ' se están escribiendo.' + (E.total > 0 ? ' Las partes y los tiempos ya están listos.' : ''),
+noneLine: 'Las preguntas del examen ' + lv + ' se están escribiendo.' + (KEYS.some((k) => times.limit[k] > 0) ? ' Las partes y los tiempos ya están listos.' : ''),
 run: {
 segs: KEYS.map((k) => ({ bg: partial && (ex.done || []).indexOf(k) >= 0 ? '#2F4FD0' : '#DDE1EC' })),
-segsLabel: doneN + ' de 5 partes entregadas',
-line: expired ? 'Pasaron más de 7 días desde que empezaste: el examen vuelve a empezar.' : doneN + ' de 5 partes entregadas.' + (ex && ex.until ? ' Seguí hasta el ' + dayEs(ex.until) + '.' : ''),
+/* a first part left under way, with nothing handed in yet, is a sitting too (the exam keeps what was picked or written) */
+segsLabel: doneN ? doneN + ' de 5 partes entregadas' : 'Ninguna parte entregada todavía',
+line: expired ? 'Pasaron más de 7 días desde que empezaste: el examen vuelve a empezar.' : (doneN ? doneN + ' de 5 partes entregadas.' : 'Todavía no entregaste ninguna parte.') + (ex && ex.until ? ' Seguí hasta el ' + dayEs(ex.until) + '.' : ''),
 hasPrev: !!prev,
 prev: prev ? 'Último resultado: ' + verdictOf(prev) + '.' : '',
 cta: expired ? 'Empezar de nuevo' : 'Seguir con la parte ' + (KEYS.indexOf(nextK) + 1),

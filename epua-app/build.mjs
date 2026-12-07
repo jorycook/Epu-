@@ -49,7 +49,7 @@ const SCREENS = ['Goal', 'Placement', 'Main', 'Today', 'Levels', 'Progress', 'Te
 const INSIDE = ['Spell'];
 const OWN = ['Shell', 'Install'];
 /* the screens of the first file: the app's own two and the screens a visit starts on (the goal screen, or the week path
-   and the day it opens): about 76 kB as a web server sends it, gzipped. The others (about 361 kB) are fetched once the
+   and the day it opens): about 77 kB as a web server sends it, gzipped. The others (about 371 kB) are fetched once the
    page is up, so the first screen does not wait for them */
 const FIRST = ['Shell', 'Install', 'Goal', 'Main', 'Today'];
 /* the sound player, loaded first (Yaoki's, under new names; the clips come later, a file per unit: UNIT_SOUND below),

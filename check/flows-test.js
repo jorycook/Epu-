@@ -148,11 +148,64 @@
 //      lesson closed and opened, «2 / N» on a study day and on the review day; after a reload a word later; with a
 //      word of the list typed elsewhere before; «1 / N» with a saved count that runs ahead of the list; and what is
 //      saved (kn, typed) as it was. (Parts F and W read the same counter after two words and a reload: «3 / N».)
+//   K  exams and the clock: a page put aside (a call, the lock screen: the page is told it is hidden, time passes
+//      while nothing of it runs, and it is told it is visible again) must not end an exam, hand a part in or throw
+//      answers away. The exam-style runner's clock counts only the time at the screen: a week test, a mini exam and
+//      a day's step put aside for 25 minutes are still on their question, the clock within a second, the band saying
+//      once that it waited, no result saved; the same with the page hidden while its timers run all the while (a tab
+//      in the background ticks on, each tick on time: only the hold at the moment the page is hidden makes the clock
+//      wait there, and a build without that hold passes every other return); the return with the event before the
+//      late tick and after it, and a page frozen with no word of it; with the page in front the clock still runs out
+//      and the run ends; the time a result keeps is the time at the screen; the phone's clock moved an hour forward
+//      and back. The level exam's parts on a clock of their own (reading, mediation, writing) put aside for 30
+//      minutes: the part still open behind the pause sheet, with its own words and its two controls, the paper
+//      covered, nothing handed in, and at «Seguir» the clock where it was and the answers kept; the sheet's heading
+//      takes the focus, the paper behind it is out of reach, and «Seguir» gives the focus back; hidden with its
+//      timers running, the part waits too; the two orders of the return and a frozen page; «Salir del examen» from
+//      the pause, which leaves the part as it stands (its seconds, an answer marked in the listening part); never
+//      over the answer sheet, the hand-in sheet or the quit sheet (the clock waits there without a word, with the
+//      timers running as well); with the page in front a part's time still runs out and the part is handed in; the
+//      listening part with its audio pauses as it always did, and read from its transcript (the sound file refused)
+//      it waits like the others; the briefing's line on time. A reading put aside for 5 minutes: its stopwatch stood
+//      still (the two orders of the return, a frozen page, the page hidden with its timers running). The placement
+//      check: a clip the page being hidden stopped before its end is not one of the two plays, a clip heard out or
+//      stopped any other way is. What the level exam takes: the exam tab's rows and sum and the briefing's equal
+//      what this test reckons from the exam file and the clips' lengths, with the clips in, with the sound file
+//      refused (the listening part on its clock) and with it on its way (no number yet); the limits themselves as
+//      they were; the tab's sentence about the level's last unit, read from the course. A part of the level exam
+//      left under way is kept as it stands: part 4 with a message and part 1 with two answers, the page dropped and
+//      opened again (the tab's card, the message in the box or the answers marked, the clock going on from what was
+//      left and the screen saying so; the message handed in and the page opened again before any criterion is rated:
+//      part 4 at its rating, with no box to write in; the rating taken up where it was); «Salir» from the quit sheet
+//      leaves nothing of the part, as that sheet says, and «Salir del examen» on the pause sheet, which says that
+//      the part goes on from where it was, keeps it (the message and its time, the tab's offer, the part opened
+//      again as it stood); a part kept with nothing handed in is no study (a learner with no day on record yet is
+//      not marked as one whose days began late, the first part handed in is the first day, and what is study in an
+//      exam still marks a save that holds no day); the first part of an exam begun again after its days ran out is a
+//      day with study; a sitting saved by the build published before (docs/ of commit f9d98cc, read from the
+//      repository's history and served in this build's place) opens as before; a sitting given up in one tab while
+//      another tab saves; what one tab hands in (part 1, the message of part 4, the whole exam passed) staying when
+//      another tab, left inside that part, is put aside again, marks an answer or gives its part up; a second
+//      attempt given up in one tab after a part of it was handed in in the other (the part stays), and given up in
+//      one tab while the other is still inside it (it goes on there, and what that tab hands in is saved); a sitting
+//      out of its days that a tab left behind does not put back over the one begun again. A week test or a mini exam
+//      left under way is kept too (the saved field `runs`): five questions answered and the page dropped, the test's
+//      first page offers to go on with one line reckoned from the run, the runner opens on the sixth question with
+//      the five answers kept and its clock no higher than it was, and says so once; «Terminar» saves the result once
+//      and takes the run away; «Salir sin guardar» leaves no run, and with nothing answered the cross leaves at once
+//      and nothing is kept; a day's three questions are never kept; what does not fit in `runs` (a name that is no
+//      test, wrong types, an answer that is no option, too many seconds, a test that has its result) is dropped
+//      alone and the rest of the save kept; two tabs, each with a test under way; two tabs with the same test (the
+//      tab that is behind takes no answers back: hidden again, beginning anew from the test's first page, or giving
+//      the test up); a save that went through each of the two builds published before (docs/ of commits f9d98cc and
+//      872e705) comes back whole, and a run left stale that way is dropped; a mini exam's run beside a week test's,
+//      and a mini exam taken again.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 27 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 34 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
-//   part N; I and V take about three minutes each, W two, Y about five, R about two, N about four.)
+//   part N, ONLY=K part K; I and V take about three minutes each, W two, Y about five, R about two, N about four,
+//   K about seven. With ONLY=K, STEPS=K3,K5 runs the steps of part K whose names begin that way.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -166,6 +219,7 @@ const DIR = path.resolve(process.argv[2] || path.join(ROOT, 'docs'));
 const OUT = path.join(__dirname, 'out', 'flows');
 const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const want = (part) => !ONLY.length || ONLY.includes(part);
+const STEPS = (process.env.STEPS || '').split(',').map((x) => x.trim()).filter(Boolean);
 /* saved progress is kept under the folder the app is served from */
 const KEY = 'epua.v1:/';
 const FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
@@ -173,6 +227,8 @@ const FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'ex
 FIELDS.push('used', 'sealed');
 /* doneMore: the later steps of a day (the round said, the words written), saved a second time beside `done` (part R) */
 FIELDS.push('doneMore');
+/* runs: the week tests and mini exams left under way, by the test's id (part K) */
+FIELDS.push('runs');
 const SCREENS = ['Goal', 'Placement', 'Main', 'Today', 'Levels', 'Progress', 'Teach', 'Compare', 'Drill', 'Exam', 'Words', 'Reading', 'Listening', 'WeekTest', 'Notebook', 'Review', 'ExamTab', 'LevelExam', 'Leer', 'Escribir', 'Hablar'];
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
 const DAY = 864e5;
@@ -6890,6 +6946,1848 @@ async function partN(browser) {
   await ctx.close();
 }
 
+/* ---------- K: exams and the clock ----------
+   A phone call, a locked screen or a page the phone dropped must not end an exam, hand a part in, or throw answers
+   away. Each check failed on the build it was written against, where every clock followed the wall: a week test put
+   aside for 25 minutes came back finished, with its unanswered questions in the notebook.
+   The page is «put aside» as a phone puts it aside: it is told that it is hidden (visibilityState and the event),
+   time passes while nothing of it runs (Playwright's clock jumps, and a timer that was due fires once, late), and it
+   is told that it is visible again. This Chromium never says «hidden» by itself. The sessions, the questions and
+   their counts are read from the course. */
+async function partK(browser) {
+  const iso = (n) => { const d = new Date(Date.now() + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const FULL = { g: 3, k: 1, r: 1 };
+  const q = (o) => Object.keys(o).map((k) => '&' + k + '=' + encodeURIComponent(typeof o[k] === 'string' ? o[k] : JSON.stringify(o[k]))).join('');
+  const MIN = 60e3;
+  const HOUR = 3600e3;
+  /* a learner whose progress is saved on the phone (the app from the Home Screen), on a clock this test can move:
+     it runs by itself, as a phone's does, until it is told to jump */
+  const learner = async (label, state, opts) => {
+    /* opts.fail (a pattern): the server refuses the files it names (a sound file that cannot be fetched) */
+    net.fail = (opts && opts.fail) || null;
+    const ctx = await phone(browser);
+    const page = await newPage(ctx, label);
+    if (opts && opts.fail) page.__expect = /503|Failed to load resource|gn-sound-/;
+    await page.addInitScript(([k, v]) => {
+      Object.defineProperty(navigator, 'standalone', { get: () => true });
+      if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+    }, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '']);
+    await page.clock.install({ time: new Date() });
+    await go(page, '');
+    return { ctx, page };
+  };
+  const hide = (page) => page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+  const show = (page) => page.evaluate(() => { delete document.visibilityState; delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
+  const pageNow = (page) => page.evaluate(() => Date.now());
+  /* the page put aside for ms and brought back. The timer that was due while it was away fires once before the page
+     hears that it is visible again (a phone can bring them in either order); with eventFirst it fires after: the
+     timers are stopped, the wall jumps, the page hears that it is visible, and the timers run on */
+  const aside = async (page, ms, eventFirst) => {
+    if (eventFirst) {
+      await page.clock.pauseAt((await pageNow(page)) + 1000);
+      await hide(page);
+      await page.clock.setSystemTime((await pageNow(page)) + ms);
+      await show(page);
+      await page.clock.resume();
+    } else {
+      await hide(page);
+      await page.clock.fastForward(ms);
+      await show(page);
+    }
+    await page.waitForTimeout(700);
+  };
+  /* the phone's own clock moved by ms (forward, or back) while the page stays in front */
+  const wall = async (page, ms) => { await page.clock.setSystemTime((await pageNow(page)) + ms); await page.waitForTimeout(700); };
+  /* a clock on the screen, in seconds (-1: none) */
+  const leftOf = async (page) => { const m = /^(\d+):(\d\d)$/.exec(((await page.locator('#gn-stage [role="timer"]').first().textContent().catch(() => '')) || '').trim()); return m ? +m[1] * 60 + +m[2] : -1; };
+  /* the clock around something done to the page: what it showed before and after, and `off`, how far that is from
+     the time the page was at the screen meanwhile, by the page's own clock (`away`, the time it was aside or the
+     hours the phone's clock was moved by, is not time at the screen). The clock shows whole seconds: within one
+     second is `off` up to 1.5 */
+  const around = async (page, away, fn) => {
+    const left0 = await leftOf(page);
+    const t0 = await pageNow(page);
+    await fn();
+    const t1 = await pageNow(page);
+    const left1 = await leftOf(page);
+    const atScreen = (t1 - t0 - away) / 1000;
+    return { left0, left1, atScreen: Math.round(atScreen * 10) / 10, off: Math.round(Math.abs(left0 - left1 - atScreen) * 10) / 10 };
+  };
+  const dotsOf = (page) => page.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="img"]')].filter((x) => /^(Pregunta \d+ de \d+|Terminado)$/.test(x.getAttribute('aria-label') || ''))[0]; return el ? el.getAttribute('aria-label') : ''; });
+  /* the runner's band (its title and the note under it): its height, its words, and where the screen says that the
+     clock waited: in how many places, whether that place is in the band, and whether it is a polite status line */
+  const WAITED = 'El reloj esperó mientras no estabas.';
+  const bandOf = (page) => page.evaluate((say) => {
+    const h1 = document.querySelector('#gn-stage h1');
+    const band = h1 && h1.parentElement;
+    const own = [...document.querySelectorAll('#gn-stage *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes(say)));
+    const el = own[0];
+    return { h: band ? Math.round(band.getBoundingClientRect().height * 10) / 10 : -1, said: own.length, inBand: !!(el && band && band.contains(el)), polite: !!(el && el.closest('[role="status"], [aria-live="polite"]')) && !(el && el.closest('[role="alert"], [aria-live="assertive"]')), text: band ? band.innerText.replace(/\s+/g, ' ').trim() : '' };
+  }, WAITED);
+  const kept = (s) => JSON.stringify([s.tests, s.mistakes, s.done, s.exams]);
+  /* the same, for a part of the level exam put aside: the part under way is kept as it stands when the page is hidden
+     (item 5), so `exams` moves while nothing is handed in. What is handed in is `done` and `parts` */
+  const handed = (s) => { const e = (s.exams || {}).A1 || {}; return JSON.stringify([s.tests, s.mistakes, s.done, e.done || [], e.parts || {}]); };
+  let ctx;
+  let page;
+  let s;
+  let t;
+  /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
+  const step = async (name, fn) => {
+    if (STEPS.length && !STEPS.some((x) => name.startsWith(x))) return;
+    part = name;
+    try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
+    try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
+    net.fail = null;
+  };
+
+  part = 'K0 the course';
+  ctx = await phone(browser);
+  page = await newPage(ctx, 'exams and the clock: the course');
+  await go(page, '?gntest&screen=Main' + q({ plan: { start: iso(0), target: null, pace: 'fit', minutes: 30 } }));
+  /* the course as it is today: the first day with an exam-style step, the first week whose test is written, the first
+     mini exam that is ready, and the sessions before each */
+  const W = await page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const ready = C.sessions().filter((x) => x.ready);
+    const days = ready.filter((x) => x.kind !== 'test');
+    const day = days.filter((x) => ((C.day(x.id).grammar || {}).exam || []).length > 0)[0];
+    const test = ready.filter((x) => x.kind === 'test' && (C.unit(x.unit).test || []).length > 0)[0];
+    const mini = C.minis('A1').filter((m) => m.ready)[0] || null;
+    /* the first day whose lesson is a reading (one question of two or more options) */
+    const reading = days.filter((x) => { const sk = C.day(x.id).skill; return !!(sk && sk.kind === 'reading' && sk.item && Array.isArray(sk.item.options) && sk.item.options.length > 1); })[0];
+    return {
+      reading: reading ? reading.id : null,
+      day: day ? { id: day.id, exam: C.day(day.id).grammar.exam.map((x) => (typeof x === 'string' ? x : x.id)), before: days.slice(0, days.findIndex((x) => x.id === day.id)).map((x) => x.id) } : null,
+      test: test ? { id: test.id, unit: test.unit, items: C.unit(test.unit).test.slice(), days: days.filter((x) => x.unit <= test.unit).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit < test.unit).map((x) => x.id) } : null,
+      mini: mini ? { n: mini.n, id: mini.id, items: mini.items.slice(), seconds: mini.seconds, days: days.filter((x) => x.unit <= mini.after).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit <= mini.after).map((x) => x.id) } : null,
+      /* the first week test after that mini exam's weeks: a learner who is there has the mini exam open as well */
+      late: (() => {
+        const t = mini ? ready.filter((x) => x.kind === 'test' && x.unit > mini.after && (C.unit(x.unit).test || []).length > 0)[0] : null;
+        return t ? { id: t.id, unit: t.unit, items: C.unit(t.unit).test.slice(), days: days.filter((x) => x.unit <= t.unit).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit < t.unit).map((x) => x.id) } : null;
+      })(),
+      /* the level exam: the questions of the parts the app corrects, the data of each mediation task (and how many of
+         them count), and a message of its own to type in the writing part (the sample at the level) */
+      exam: (() => {
+        const x = (window.__gnExtra || {})['exam-a1'];
+        if (!x || !x.parts) return null;
+        const tasks = (k) => (x.parts[k] || {}).tasks || [];
+        const items = (k) => [].concat(...tasks(k).map((task) => task.items || [])).map((it) => ({ id: it.id, answer: it.answer, options: it.options.map((o) => C.plain(o)) }));
+        return { P1: items('P1'), P2: items('P2'), P3: tasks('P3').map((task) => ({ points: task.points.map((pt) => pt.es), need: task.points.filter((pt) => pt.key).length })), P4: tasks('P4').map((task) => ((task.samples || []).filter((x) => x.level === 'at')[0] || (task.samples || [])[0] || {}).gn || '') };
+      })(),
+    };
+  });
+  await ctx.close();
+  if (!W.day || !W.test) { pass('no day with an exam-style step, or no week test, is written: this part has nothing to walk'); return; }
+  const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - DAY });
+  const fill = (ids) => { const d = {}; ids.forEach((id) => { d[id] = FULL; }); return d; };
+  const results = (ids) => { const r = {}; ids.forEach((id) => { r[id] = result(id); }); return r; };
+  /* three learners: one whose next session is the week test, one with the first mini exam open, one at a day's exam-style step */
+  const atTest = () => ({ plan: { start: iso(-W.test.days.length), target: null, pace: 'fit', minutes: 30 }, done: fill(W.test.days), tests: results(W.test.tests), seen: [iso(-1)] });
+  const atMini = () => ({ plan: { start: iso(-W.mini.days.length - W.mini.tests.length), target: null, pace: 'fit', minutes: 30 }, done: fill(W.mini.days), tests: results(W.mini.tests), seen: [iso(-1)] });
+  const atDay = () => ({ plan: { start: iso(-W.day.before.length), target: null, pace: 'fit', minutes: 30 }, done: Object.assign(fill(W.day.before), { [W.day.id]: { g: 2 } }), cur: W.day.id, seen: [iso(-1)] });
+  /* and one whose next session is the week test after the first mini exam's weeks, with that mini exam open (item 6) */
+  const atBoth = () => ({ plan: { start: iso(-W.late.days.length - W.late.tests.length), target: null, pace: 'fit', minutes: 30 }, done: fill(W.late.days), tests: results(W.late.tests), seen: [iso(-1)] });
+  const toTest = async (pg) => { await tap(pg, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700); await tap(pg, 'Empezar la prueba', 800); };
+  const toMini = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600); await tap(pg, { aria: 'Empezar el mini examen ' + W.mini.n }, 800); };
+  const toDayExam = async (pg) => { await tap(pg, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 700); await tap(pg, exact('Al examen'), 800); };
+  /* the first n questions answered (right), each left with «Siguiente»; then one more answered and not left */
+  const answerTo = async (pg, list, n) => {
+    for (let i = 0; i < n; i++) { await answerOne(pg, list[i], true); await tap(pg, 'Siguiente', 300); }
+    await answerOne(pg, list[n], true);
+  };
+
+  /* ----- item 1: the exam-style runner's clock counts only time at the screen ----- */
+  const runs = [['a week test', atTest, toTest, () => W.test.items, 2]];
+  if (W.mini) runs.push(['a mini exam', atMini, toMini, () => W.mini.items, 2]);
+  runs.push(['a day\'s exam-style step', atDay, toDayExam, () => W.day.exam, 1]);
+  for (const [name, state, enter, ids, n] of runs) {
+    await step('K1 ' + name + ' put aside for 25 minutes', async () => {
+      ({ ctx, page } = await learner(name + ' put aside', state()));
+      await enter(page);
+      const list = await itemsOf(page, ids());
+      await answerTo(page, list, n);
+      const at = 'Pregunta ' + (n + 1) + ' de ' + list.length;
+      const before = await saved(page);
+      const band0 = await bandOf(page);
+      const m = await around(page, 25 * MIN, () => aside(page, 25 * MIN));
+      t = await text(page);
+      check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && band0.said === 0 && !/terminad|Se acabó el tiempo/i.test(t), name + ', put aside for 25 minutes and opened again, is still on its question (' + at + ')', { dots: await dotsOf(page), head: t.slice(0, 160) });
+      check(m.left1 > 0 && m.off <= 1.5, name + ': its clock waited: it went down by the time at the screen, within a second', m);
+      const band1 = await bandOf(page);
+      check(band1.said === 1 && band1.inBand && band1.polite && band1.h === band0.h, name + ': the band says once, in its note\'s place and as a polite status line, «' + WAITED + '»', { before: band0, after: band1 });
+      s = await saved(page);
+      check(kept(s) === kept(before), name + ': nothing of it was handed in meanwhile: no result, nothing in the notebook, the day as it was', { tests: s.tests, mistakes: (s.mistakes || []).length, done: s.done[W.day.id] });
+      /* And once more with the page's timers running while it is hidden: a tab in the background ticks on, each
+         tick on time. (`aside` stops the page for the whole gap, as a phone's lock does; one late tick then gives
+         the gap back, so a runner that did not hold its clock when the page is hidden would pass everything above.
+         Only that hold makes the clock wait here) */
+      const m2 = await around(page, 25 * MIN, async () => { await hide(page); await page.clock.runFor(25 * MIN); await show(page); await page.waitForTimeout(700); });
+      t = await text(page);
+      s = await saved(page);
+      const band3 = await bandOf(page);
+      check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && !/terminad|Se acabó el tiempo/i.test(t) && m2.left1 > 0 && m2.off <= 1.5 && band3.said === 1 && kept(s) === kept(before), name + ', hidden for 25 minutes with its timers running all the while (a tab in the background): still on its question, the clock within a second, the sentence once, nothing handed in', { m: m2, dots: await dotsOf(page), band: band3.said, head: t.slice(0, 160) });
+      /* the answer given before the page was put aside is still the question's: «Siguiente» takes it */
+      if (n + 1 < list.length) {
+        await tap(page, 'Siguiente', 350);
+        const band2 = await bandOf(page);
+        check((await dotsOf(page)) === 'Pregunta ' + (n + 2) + ' de ' + list.length && band2.said === 0 && band2.text === band0.text && band2.h === band0.h, name + ': the answer was kept, and on the next question the band has its own note again', { dots: await dotsOf(page), band: band2 });
+      }
+    });
+  }
+
+  await step('K1 the first tick after the return', async () => {
+    ({ ctx, page } = await learner('a week test, the two orders of the return', atTest()));
+    await toTest(page);
+    const list = await itemsOf(page, W.test.items);
+    await answerTo(page, list, 1);
+    const at = 'Pregunta 2 de ' + list.length;
+    const before = await saved(page);
+    /* the page hears that it is visible before the timer that was due fires */
+    let m = await around(page, 25 * MIN, () => aside(page, 25 * MIN, true));
+    let band = await bandOf(page);
+    check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && band.said === 1 && band.polite, 'back from 25 minutes aside with the event before the late tick: the question, the clock within a second, the sentence once', { m, dots: await dotsOf(page), band });
+    /* and again on the same question, the late tick first */
+    m = await around(page, 25 * MIN, () => aside(page, 25 * MIN));
+    band = await bandOf(page);
+    check((await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && band.said === 1, 'put aside a second time on the same question, the late tick before the event: the same, and the sentence is still there once', { m, band });
+    /* a page that was frozen with no word of it (no event at all): its next timer comes late, and gives the gap back */
+    m = await around(page, 10 * MIN, async () => { await page.clock.fastForward(10 * MIN); await page.waitForTimeout(700); });
+    check((await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5, 'a page frozen for 10 minutes with no word of it: the tick that comes more than 3 seconds late gives the gap back', m);
+    s = await saved(page);
+    check(kept(s) === kept(before), 'and none of the three handed anything in: no result, nothing in the notebook', { tests: s.tests, mistakes: (s.mistakes || []).length });
+  });
+
+  await step('K1 with the page in front the clock still runs out', async () => {
+    ({ ctx, page } = await learner('a day\'s step left in front', atDay()));
+    await toDayExam(page);
+    const exam = await itemsOf(page, W.day.exam);
+    await answerOne(page, exam[0], true);
+    await page.clock.runFor(((await leftOf(page)) + 2) * 1000);
+    await page.waitForTimeout(500);
+    t = await text(page);
+    s = await saved(page);
+    check(/Se acabó el tiempo/.test(t) && (await dotsOf(page)) === 'Terminado' && s.done[W.day.id].g === 3 && s.mistakes.length === exam.length - 1, 'a day\'s step left in front for its whole time: the clock runs out, the run ends, the day moves on and the questions without an answer go to the notebook', { head: t.slice(0, 160), done: s.done[W.day.id], mistakes: s.mistakes.length });
+    await ctx.close();
+    ({ ctx, page } = await learner('a week test left in front', atTest()));
+    await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700);
+    const minutes = +((/reloj de (\d+) minutos/.exec(await text(page)) || [])[1] || 0);
+    await tap(page, 'Empezar la prueba', 800);
+    const list = await itemsOf(page, W.test.items);
+    await answerOne(page, list[0], true);
+    await page.clock.runFor(((await leftOf(page)) + 2) * 1000);
+    await page.waitForTimeout(500);
+    t = await text(page);
+    s = await saved(page);
+    const r = (s.tests || {})[W.test.id];
+    check(minutes > 0 && /Se acabó el tiempo/.test(t) && r && r.score === 1 && r.of === list.length && r.used === minutes * 60 && s.mistakes.length === list.length - 1, 'a week test left in front for its ' + minutes + ' minutes: the clock runs out and the run ends, its result saved with the whole time used', { head: t.slice(0, 160), r, mistakes: s.mistakes.length });
+  });
+
+  await step('K1 the time a result keeps is the time at the screen', async () => {
+    ({ ctx, page } = await learner('a week test, the time used', atTest()));
+    await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700);
+    const minutes = +((/reloj de (\d+) minutos/.exec(await text(page)) || [])[1] || 0);
+    await tap(page, 'Empezar la prueba', 300);
+    const t0 = await pageNow(page);
+    const list = await itemsOf(page, W.test.items);
+    await answerTo(page, list, 3);
+    await aside(page, 10 * MIN);
+    for (let i = 3; i < list.length; i++) {
+      if (i > 3) await answerOne(page, list[i], true);
+      if (i === list.length - 1) break;
+      await tap(page, 'Siguiente', 250);
+    }
+    const left = await leftOf(page);
+    await tap(page, exact('Terminar'), 500);
+    const atScreen = ((await pageNow(page)) - t0 - 10 * MIN) / 1000;
+    s = await saved(page);
+    const r = (s.tests || {})[W.test.id];
+    const fmt = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+    check(r && r.score === list.length && r.used >= minutes * 60 - left && r.used <= minutes * 60 - left + 1 && Math.abs(r.used - atScreen) <= 2.5 && await has(page, fmt(r.used) + ' de ' + fmt(minutes * 60)), 'a week test put aside for 10 minutes part way and then finished: the time its result keeps (`used`) is the time at the screen, and its result page says that time', { used: r && r.used, atScreen: Math.round(atScreen * 10) / 10, left, line: ((await text(page)).match(/\d+:\d\d de \d+:\d\d/) || [''])[0] });
+  });
+
+  await step('K1 the phone\'s clock moved in the middle of a week test', async () => {
+    ({ ctx, page } = await learner('a week test, the phone\'s clock moved', atTest()));
+    await toTest(page);
+    const list = await itemsOf(page, W.test.items);
+    await answerTo(page, list, 1);
+    const at = 'Pregunta 2 de ' + list.length;
+    const before = await saved(page);
+    let m = await around(page, HOUR, () => wall(page, HOUR));
+    check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && kept(await saved(page)) === kept(before), 'the phone\'s clock put forward an hour in the middle of a week test does not end it: the question stays and the clock goes on from where it was', { m, dots: await dotsOf(page) });
+    m = await around(page, -HOUR, () => wall(page, -HOUR));
+    check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === at && m.left1 > 0 && m.off <= 1.5 && kept(await saved(page)) === kept(before), 'and put back an hour, nothing changes either', { m, dots: await dotsOf(page) });
+  });
+
+  /* ----- item 2: a part of the level exam on its own clock waits behind the pause sheet ----- */
+  const E = W.exam;
+  const PAUSED = 'La parte se detuvo porque la app se interrumpió. Cuando sigas, continúa desde donde estaba.';
+  const PARTS = ['P1', 'P2', 'P3', 'P4', 'P5'];
+  /* a sitting of the level exam put aside with its first n parts handed in */
+  const sitting = (n) => {
+    const scores = { P1: { right: E.P1.length - 1, of: E.P1.length }, P2: { right: E.P2.length - 1, of: E.P2.length }, P3: { right: E.P3[0].need - 1, of: E.P3[0].need } };
+    const parts = {};
+    PARTS.slice(0, n).forEach((k) => { if (scores[k]) parts[k] = scores[k]; });
+    return { A1: { level: 'A1', partial: true, apto: false, done: PARTS.slice(0, n), parts, a: {}, picks: {}, text: {}, take: {}, rate: {}, used: { P1: 600 }, started: iso(0), until: iso(6), at: Date.now() - HOUR } };
+  };
+  const atExam = (n) => Object.assign(atTest(), n ? { exams: sitting(n) } : {});
+  /* from the week path to part n: the tab, the exam's card, the briefing's button */
+  const toExam = async (pg, n) => {
+    await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
+    await tap(pg, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+    await tap(pg, n > 1 ? 'Seguir con la parte ' + n : 'Empezar la parte 1', 800);
+  };
+  const option = (it, k) => new RegExp('^\\s*' + k + '\\s*' + esc(it.options[k - 1]) + '\\s*$');
+  /* the sheets that are up: each one's name, title, words and controls, the colour of the ground it stands on, and
+     whether that ground lies over the paper (what is at a point of the paper is the ground, or the sheet) */
+  const sheetsOf = (pg) => pg.evaluate(() => [...document.querySelectorAll('#gn-stage [role="dialog"][aria-modal="true"]')].map((d) => {
+    const ground = d.parentElement;
+    const paper = document.querySelector('#gn-stage [data-paper-scroll]');
+    const r = paper ? paper.getBoundingClientRect() : null;
+    const at = r ? document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 120)) : null;
+    return { label: d.getAttribute('aria-label') || '', title: ((d.querySelector('h2') || {}).textContent || '').trim(), text: d.innerText.replace(/\s+/g, ' ').trim(), controls: [...d.querySelectorAll('button, a')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()), ground: getComputedStyle(ground).backgroundColor, over: !!at && ground.contains(at) };
+  }));
+  /* the pause sheet of a part on its own clock: the one sheet up, with the listening pause's own words, on a ground
+     that lets nothing of the paper through */
+  const pausedWell = (list) => list.length === 1 && list[0].title === 'En pausa' && list[0].text.includes(PAUSED) && list[0].controls.join(' | ') === 'Seguir | Salir del examen' && /^rgb\(/.test(list[0].ground) && list[0].over;
+  /* «Seguir», and two seconds of the part: the clock around them */
+  const goOn = (pg) => around(pg, 0, async () => { await tap(pg, exact('Seguir'), 300); await pg.waitForTimeout(1700); });
+  if (!E || !E.P1.length || !E.P2.length || !E.P3.length || !E.P4.length || !E.P4[0]) pass('the level exam is not written: its parts are not walked');
+  else {
+    /* each part on its own clock: something done in it, the page put aside for longer than the part lasts */
+    const timed = [
+      [1, 0, async () => { await tap(page, option(E.P1[0], E.P1[0].answer), 300); }, () => pressed(page, option(E.P1[0], E.P1[0].answer)), 'one answer marked'],
+      [3, 2, async () => { await tap(page, exact(E.P3[0].points[0]), 300); }, () => pressed(page, exact(E.P3[0].points[0])), 'one of its data picked'],
+      [4, 3, async () => { await page.locator('#gn-exam-text').fill(E.P4[0]); await page.waitForTimeout(300); }, async () => (await page.locator('#gn-exam-text').inputValue()) === E.P4[0], 'a message typed'],
+    ];
+    /* where the focus is: on what (a control's id, name or words), whether that is the heading of the sheet that is
+       up, whether it is the top of the screen (its heading, or with none its first element: where the shell puts
+       the focus when a screen opens), and whether the paper behind a sheet is out of reach of a keyboard and a
+       screen reader */
+    const focusOf = (pg) => pg.evaluate(() => {
+      const a = document.activeElement;
+      const d = document.querySelector('#gn-stage [role="dialog"][aria-modal="true"]');
+      const paper = document.querySelector('#gn-stage [data-paper-scroll]');
+      const scr = document.querySelector('#gn-stage .sc-host .sc-host');
+      return { on: a && a !== document.body ? a.tagName + ' ' + (a.id || a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) : '', head: !!(a && d && d.contains(a) && /^H[1-3]$/.test(a.tagName)), top: !!(a && scr && a === (scr.querySelector('h1') || scr.querySelector('h2') || scr.firstElementChild)), behind: !!(paper && paper.closest('[inert]')) };
+    });
+    for (const [n, done, act, still, what] of timed) {
+      await step('K2 the level exam\'s part ' + n + ' put aside for 30 minutes', async () => {
+        ({ ctx, page } = await learner('the level exam, part ' + n + ' put aside', atExam(done)));
+        await toExam(page, n);
+        await act();
+        const here = new RegExp('Parte ' + n + ' de 5');
+        const before = await saved(page);
+        const left0 = await leftOf(page);
+        const focus0 = await focusOf(page);
+        await aside(page, 30 * MIN);
+        t = await text(page);
+        let sh = await sheetsOf(page);
+        const left1 = await leftOf(page);
+        const focus1 = await focusOf(page);
+        check((await screenOf(page)) === 'LevelExam' && here.test(t) && left0 > 0 && !/Se terminó el tiempo|Antes de la parte|te evaluás con la guía/.test(t), 'part ' + n + ' of the level exam, put aside for 30 minutes with ' + what + ', is still part ' + n + ': it was not handed in', t.slice(0, 200));
+        check(pausedWell(sh), 'part ' + n + ': the pause sheet is up, alone, with the listening pause\'s own words («En pausa», «' + PAUSED + '», «Seguir», «Salir del examen»), on a ground that covers the paper', sh);
+        check(left0 > 0 && left0 - left1 >= 0 && left0 - left1 <= 1, 'part ' + n + ': its clock stood still meanwhile', { left0, left1 });
+        s = await saved(page);
+        check(handed(s) === handed(before), 'part ' + n + ': nothing was handed in meanwhile: `done` and `parts` are as they were', s.exams);
+        /* the sheet holds the clock for as long as it is up, the page in front; and the system's back leaves it up */
+        await page.clock.runFor(2 * MIN);
+        await sysBack(page);
+        sh = await sheetsOf(page);
+        check((await screenOf(page)) === 'LevelExam' && pausedWell(sh) && (await leftOf(page)) === left1, 'part ' + n + ': the sheet holds the clock for as long as it is up (two more minutes, the page in front), and the system\'s back leaves it up: it asks for an answer', { sh, left: await leftOf(page), left1 });
+        const m = await goOn(page);
+        sh = await sheetsOf(page);
+        t = await text(page);
+        check(!sh.length && here.test(t) && m.left0 === left1 && m.left1 > 0 && m.off <= 1.5 && await still(), 'part ' + n + ': after «Seguir» the clock goes on from where it stood, within a second, with ' + what + ' as before', { m, sh, head: t.slice(0, 120) });
+        /* the sheet came up with no tap: its heading took the focus, the paper behind it was out of reach, and
+           «Seguir» gave the focus back to what had it (the answer marked, the datum picked). A writing box is never
+           given the focus by the app itself (the shell's rule for every sheet: the phone's keyboard would come up
+           unasked): there the top of the screen takes it */
+        const focus2 = await focusOf(page);
+        const wrote = /^(TEXTAREA|INPUT) /.test(focus0.on);
+        check(!!focus0.on && !focus0.head && focus1.head && focus1.behind && !focus2.behind && (wrote ? focus2.top && !!focus2.on && focus2.on !== focus0.on : focus2.on === focus0.on), 'part ' + n + ': the pause sheet\'s heading takes the focus and the paper behind it is out of reach; «Seguir» gives the focus back to ' + (wrote ? 'the top of the screen (a writing box does not take it by itself)' : 'what had it'), { before: focus0, paused: focus1, after: focus2 });
+        check(handed(await saved(page)) === handed(before), 'part ' + n + ': and still nothing was handed in', (await saved(page)).exams);
+        /* And once more with the page's timers running while it is hidden: a tab in the background ticks on, each
+           tick on time, so no late tick brings the pause here (`aside` stops the page for the whole gap, and the
+           tick that comes late after it pauses a part by itself). Only the hold at the moment the page is hidden
+           keeps the part from running out and being handed in behind the learner's back */
+        const left2 = await leftOf(page);
+        await hide(page);
+        await page.clock.runFor(30 * MIN);
+        await show(page);
+        await page.waitForTimeout(700);
+        sh = await sheetsOf(page);
+        t = await text(page);
+        const left3 = await leftOf(page);
+        check((await screenOf(page)) === 'LevelExam' && here.test(t) && !/Se terminó el tiempo|Antes de la parte|te evaluás con la guía/.test(t) && pausedWell(sh) && left2 > 0 && left2 - left3 >= 0 && left2 - left3 <= 1 && handed(await saved(page)) === handed(before), 'part ' + n + ' hidden for 30 minutes with its timers running all the while (a tab in the background): still part ' + n + ' behind its pause sheet, the clock as it stood, nothing handed in', { left2, left3, sh: sh.map((x) => x.title), head: t.slice(0, 160) });
+      });
+    }
+
+    await step('K2 the two orders of the return, a frozen page, and the way out of the pause', async () => {
+      ({ ctx, page } = await learner('the level exam, part 1: the return', atExam(0)));
+      await toExam(page, 1);
+      const before = await saved(page);
+      /* the page hears that it is visible before the timer that was due fires */
+      let left = await leftOf(page);
+      await aside(page, 30 * MIN, true);
+      let sh = await sheetsOf(page);
+      let now = await leftOf(page);
+      check(pausedWell(sh) && left - now >= 0 && left - now <= 2, 'part 1 back from 30 minutes aside with the event before the late tick: the pause sheet, the clock as it stood', { sh, left, now });
+      let m = await goOn(page);
+      check(m.left0 === now && m.off <= 1.5 && !(await sheetsOf(page)).length, 'and «Seguir» takes it up from there', m);
+      /* a page that was frozen with no word of it: its next tick comes late */
+      left = await leftOf(page);
+      await page.clock.fastForward(30 * MIN);
+      await page.waitForTimeout(700);
+      sh = await sheetsOf(page);
+      now = await leftOf(page);
+      check(pausedWell(sh) && left - now >= 0 && left - now <= 1 && /Parte 1 de 5/.test(await text(page)), 'part 1 frozen for 30 minutes with no word of it: the tick that comes more than 3 seconds late brings the pause sheet, and the gap is not counted', { sh, left, now });
+      m = await goOn(page);
+      check(m.left0 === now && m.off <= 1.5 && handed(await saved(page)) === handed(before), 'and «Seguir» takes it up from there, nothing handed in', m);
+      /* the pause sheet's other way: out of the exam, with nothing handed in. The sheet's one sentence says that the
+         part goes on from where it was, so this way out takes nothing of the part back: its seconds stay saved, and
+         the tab offers the part (what the part held is walked in K5) */
+      await aside(page, 5 * MIN);
+      const stood = await leftOf(page);
+      const limit1 = await page.evaluate(() => window.__gnExtra['exam-a1'].parts.P1.minutes * 60);
+      await tap(page, exact('Salir del examen'), 700);
+      s = await saved(page);
+      const e1 = (s.exams || {}).A1 || {};
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && handed(s) === handed(before), '«Salir del examen» on the pause sheet leads to the exam tab, with no part handed in', { on: await screenOf(page), exams: s.exams });
+      check(e1.partial === true && !!e1.used && stood > 0 && Math.abs(e1.used.P1 - (limit1 - stood)) <= 1 && /EN CURSO/.test(t) && /Seguir con la parte 1/.test(t), 'and the part is kept as it stood, as the sheet\'s sentence says: its seconds are saved (used.P1: ' + (limit1 - stood) + ' of ' + limit1 + ') and the tab offers «Seguir con la parte 1»', { exams: s.exams, stood, tab: t.slice(0, 200) });
+    });
+
+    await step('K2 the pause sheet never opens over a sheet that asks', async () => {
+      ({ ctx, page } = await learner('the level exam, part 1: the other sheets', atExam(0)));
+      await toExam(page, 1);
+      const before = await saved(page);
+      /* the answer sheet, from which the part is handed in */
+      await tap(page, { aria: 'Abrir la hoja de respuestas' }, 500);
+      let m = await around(page, 30 * MIN, () => aside(page, 30 * MIN));
+      let sh = await sheetsOf(page);
+      check(sh.length === 1 && sh[0].label === 'Hoja de respuestas' && /Parte 1 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5, 'part 1 with its answer sheet open, 30 minutes aside: no pause sheet opens over it, the part is not handed in, and the clock waited: back in front it goes on by itself, within a second', { m, sh: sh.map((x) => x.label) });
+      /* the same with the page's timers running while it is hidden (no late tick to give the gap back) */
+      m = await around(page, 30 * MIN, async () => { await hide(page); await page.clock.runFor(30 * MIN); await show(page); await page.waitForTimeout(700); });
+      sh = await sheetsOf(page);
+      check(sh.length === 1 && sh[0].label === 'Hoja de respuestas' && /Parte 1 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5 && handed(await saved(page)) === handed(before), 'and hidden for 30 minutes with its timers running all the while, the answer sheet still open: the clock waited, no pause sheet, nothing handed in', { m, sh: sh.map((x) => x.label) });
+      await tap(page, { aria: 'Cerrar la hoja de respuestas' }, 500);
+      /* the quit sheet: it says the clock goes on while the learner decides, and at the screen it does */
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      m = await around(page, 30 * MIN, () => aside(page, 30 * MIN, true));
+      sh = await sheetsOf(page);
+      check(sh.length === 1 && sh[0].label === '¿Salir del examen?' && /El reloj sigue mientras decidís\./.test(sh[0].text) && m.left1 > 0 && m.off <= 1.5, 'with the quit sheet open (its sentences as they were: «El reloj sigue mientras decidís.»), 30 minutes aside: no pause sheet over it, and the clock waited', { m, sh });
+      m = await around(page, 0, () => page.waitForTimeout(2600));
+      check(m.left0 - m.left1 >= 2 && m.off <= 1.5 && (await sheetsOf(page)).length === 1, 'and with the page in front the clock does go on while the quit sheet is up', m);
+      /* a page frozen with no word of it behind a sheet that asks: the late tick gives the gap back, and no pause sheet */
+      m = await around(page, 10 * MIN, async () => { await page.clock.fastForward(10 * MIN); await page.waitForTimeout(700); });
+      sh = await sheetsOf(page);
+      check(sh.length === 1 && sh[0].label === '¿Salir del examen?' && m.left1 > 0 && m.off <= 1.5, 'frozen for 10 minutes behind the quit sheet: the gap is given back and the quit sheet is still the only one', { m, sh: sh.map((x) => x.label) });
+      await tap(page, 'Seguir con el examen', 500);
+      check(!(await sheetsOf(page)).length && /Parte 1 de 5/.test(await text(page)) && handed(await saved(page)) === handed(before), '«Seguir con el examen» goes back to part 1, nothing handed in', (await text(page)).slice(0, 120));
+      await ctx.close();
+      /* the hand-in sheet of part 3 */
+      ({ ctx, page } = await learner('the level exam, part 3: its hand-in sheet', atExam(2)));
+      await toExam(page, 3);
+      const before3 = await saved(page);
+      await tap(page, exact('Entregar la parte 3'), 500);
+      const asked = await sheetsOf(page);
+      m = await around(page, 30 * MIN, () => aside(page, 30 * MIN));
+      sh = await sheetsOf(page);
+      check(asked.length === 1 && sh.length === 1 && sh[0].label === asked[0].label && sh[0].title !== 'En pausa' && /Parte 3 de 5/.test(await text(page)) && m.left1 > 0 && m.off <= 1.5 && handed(await saved(page)) === handed(before3), 'part 3 with its hand-in sheet open («' + (asked[0] || {}).title + '»), 30 minutes aside: no pause sheet over it, nothing handed in, the clock waited', { m, sh: sh.map((x) => x.label) });
+    });
+
+    await step('K2 with the page in front a part\'s time still runs out', async () => {
+      ({ ctx, page } = await learner('the level exam, part 3 left in front', atExam(2)));
+      await toExam(page, 3);
+      await tap(page, exact(E.P3[0].points[0]), 300);
+      /* put aside first: the pause must not have stopped the clock for good */
+      await aside(page, 30 * MIN);
+      await tap(page, exact('Seguir'), 400);
+      await page.clock.runFor(((await leftOf(page)) + 2) * 1000);
+      await page.waitForTimeout(500);
+      t = await text(page);
+      s = await saved(page);
+      const e = (s.exams || {}).A1 || {};
+      check(/Se terminó el tiempo/.test(t) && (e.done || []).join() === 'P1,P2,P3' && e.partial === true && !(await sheetsOf(page)).length, 'part 3 left in front until its clock is out (after a pause): «Se terminó el tiempo.», and the part is handed in as it was', { head: t.slice(0, 200), done: e.done });
+    });
+
+    await step('K2 the listening part', async () => {
+      /* with its audio it keeps its own pause: its sheet as it was, over the paper, and «Seguir» goes on with the part */
+      ({ ctx, page } = await learner('the level exam, the listening part with its audio', atExam(1)));
+      await toExam(page, 2);
+      await page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', E.P2[0].id, { timeout: 15000 }).catch(() => {});
+      const heard = (await page.evaluate((k) => window.gnCourse.soundState(k), E.P2[0].id)) === 'in';
+      await tap(page, { sel: '#gn-stage button:has-text("Empezar la parte 2")' }, 1200);
+      t = await text(page);
+      if (!heard || !/cada audio suena dos veces/.test(t)) pass('the listening part has no audio in this build: its own pause is not walked');
+      else {
+        /* an answer marked while the first audio is on (its options are open from the start) */
+        await tap(page, option(E.P2[0], E.P2[0].answer), 300);
+        const before = await saved(page);
+        await aside(page, 5 * MIN);
+        let sh = await sheetsOf(page);
+        t = await text(page);
+        check(sh.length === 1 && sh[0].label === 'Escucha en pausa' && /^(El audio se detuvo|En pausa)$/.test(sh[0].title) && /^rgba\(/.test(sh[0].ground) && sh[0].controls.join(' | ') === 'Seguir | Salir del examen' && /Parte 2 de 5/.test(t) && handed(await saved(page)) === handed(before), 'the listening part with its audio, put aside for 5 minutes: its own pause as it was («' + ((sh[0] || {}).title || '') + '», the paper showing through), the part not handed in', sh);
+        await tap(page, exact('Seguir'), 900);
+        t = await text(page);
+        check(!(await sheetsOf(page)).length && /Parte 2 de 5/.test(t) && !/Se terminó el tiempo/.test(t), 'and «Seguir» goes on with the part', t.slice(0, 160));
+        /* the sheet's other way out takes nothing back either: the answer marked stays saved, nothing is handed in,
+           and the tab offers the part */
+        await aside(page, 2 * MIN);
+        sh = await sheetsOf(page);
+        await tap(page, exact('Salir del examen'), 700);
+        s = await saved(page);
+        const e = (s.exams || {}).A1 || {};
+        t = await text(page);
+        check(sh.length === 1 && sh[0].label === 'Escucha en pausa' && (await screenOf(page)) === 'ExamTab' && handed(s) === handed(before) && !!e.a && e.a[E.P2[0].id] === E.P2[0].answer && /Seguir con la parte 2/.test(t), 'put aside again and left by its pause sheet\'s «Salir del examen»: the answer marked is kept, nothing is handed in, and the tab offers «Seguir con la parte 2»', { sh: sh.map((x) => x.label), a: e.a, done: e.done, tab: t.slice(0, 200) });
+      }
+      await ctx.close();
+      /* read from its transcript (its sound file refused) it has a clock of its own, and waits like the other parts */
+      ({ ctx, page } = await learner('the level exam, the listening part read', atExam(1), { fail: /\/gn-sound-a1-x\.js$/ }));
+      await toExam(page, 2);
+      await page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', E.P2[0].id, { timeout: 15000 }).catch(() => {});
+      await tap(page, { sel: '#gn-stage button:has-text("Empezar la parte 2")' }, 1200);
+      t = await text(page);
+      const left0 = await leftOf(page);
+      if (!/Parte 2 de 5 · sin audio/.test(t) || left0 <= 0) ok(false, 'the listening part, its sound file refused, should be read from its transcript on a clock of its own', t.slice(0, 200));
+      else {
+        await tap(page, option(E.P2[0], E.P2[0].answer), 300);
+        const before = await saved(page);
+        const left1 = await leftOf(page);
+        await aside(page, 30 * MIN);
+        const sh = await sheetsOf(page);
+        t = await text(page);
+        check(pausedWell(sh) && sh[0].label !== 'Escucha en pausa' && /Parte 2 de 5/.test(t) && left1 - (await leftOf(page)) <= 1 && handed(await saved(page)) === handed(before), 'the listening part read from its transcript, put aside for 30 minutes: it waits like the other parts on a clock (the pause sheet on its covering ground, the clock held, nothing handed in)', { sh, left1, now: await leftOf(page) });
+        const m = await goOn(page);
+        check(!(await sheetsOf(page)).length && m.off <= 1.5 && await pressed(page, option(E.P2[0], E.P2[0].answer)), 'and «Seguir» takes it up from there, the answer still marked', m);
+      }
+    });
+
+    await step('K2 the briefing says that the clocks wait', async () => {
+      ({ ctx, page } = await learner('the level exam\'s briefing', atExam(0)));
+      await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
+      await tap(page, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+      await page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', E.P2[0].id, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      const heard = (await page.evaluate((k) => window.gnCourse.soundState(k), E.P2[0].id)) === 'in';
+      t = await text(page);
+      const line = 'Cada parte tiene su reloj; si la app se interrumpe, espera.' + (heard ? ' En la escucha manda el audio.' : '');
+      check(t.includes('Tiempo ' + line + ' Sesiones') && !/no se detiene/.test(t) && t.includes('Una parte entregada ya no se cambia.'), 'the briefing\'s line on time: «' + line + '» (and «Una parte entregada ya no se cambia.» as it was)', (t.match(/Tiempo .*?Resultado/) || [t.slice(0, 300)])[0]);
+    });
+  }
+
+  /* ----- item 3: the reading's stopwatch, and the placement check's two plays ----- */
+  /* a screen opened by the test hook (nothing is saved), on a clock this test can move when it asks for one */
+  const opened = async (label, url, clock) => {
+    const ctx = await phone(browser);
+    const page = await newPage(ctx, label);
+    if (clock) await page.clock.install({ time: new Date() });
+    await go(page, url);
+    return { ctx, page };
+  };
+  if (!W.reading) pass('no day with a reading is written: the stopwatch is not walked');
+  else await step('K3 a reading put aside', async () => {
+    ({ ctx, page } = await opened('a reading put aside', '?gntest&screen=Reading&level=A1&cur=' + W.reading, true));
+    /* the stopwatch on the screen, in seconds: «0:07 / 1:30» */
+    const watchOf = async () => { const m = /^(\d+):(\d\d)\s*\//.exec(((await page.locator('#gn-stage [role="timer"]').first().textContent().catch(() => '')) || '').trim()); return m ? +m[1] * 60 + +m[2] : -1; };
+    /* the stopwatch around something done to the page: how far what it gained is from the time at the screen */
+    const gained = async (away, fn) => {
+      const w0 = await watchOf();
+      const t0 = await pageNow(page);
+      await fn();
+      const t1 = await pageNow(page);
+      const w1 = await watchOf();
+      const atScreen = (t1 - t0 - away) / 1000;
+      return { w0, w1, atScreen: Math.round(atScreen * 10) / 10, off: Math.round(Math.abs(w1 - w0 - atScreen) * 10) / 10 };
+    };
+    await page.waitForTimeout(2300);
+    let m = await gained(0, () => page.waitForTimeout(2600));
+    check(m.w0 >= 1 && m.w1 > m.w0 && m.off <= 1.5, 'the reading\'s stopwatch runs while the page is in front', m);
+    m = await gained(5 * MIN, () => aside(page, 5 * MIN));
+    check(m.w0 >= 0 && m.off <= 1.5, 'a reading put aside for 5 minutes: the stopwatch stood still meanwhile (within a second)', m);
+    m = await gained(5 * MIN, () => aside(page, 5 * MIN, true));
+    check(m.off <= 1.5, 'and the same when the page hears that it is visible before the late tick', m);
+    m = await gained(5 * MIN, async () => { await page.clock.fastForward(5 * MIN); await page.waitForTimeout(700); });
+    check(m.off <= 1.5, 'a reading frozen for 5 minutes with no word of it: the tick that comes more than 3 seconds late gives the gap back', m);
+    /* hidden with the page's timers running all the while (a tab in the background ticks on, each tick on time): no
+       late tick gives anything back here, only the stopwatch standing still while the page is hidden */
+    m = await gained(5 * MIN, async () => { await hide(page); await page.clock.runFor(5 * MIN); await show(page); await page.waitForTimeout(700); });
+    check(m.w0 >= 0 && m.off <= 1.5, 'a reading hidden for 5 minutes with its timers running all the while (a tab in the background): the stopwatch stood still', m);
+    m = await gained(0, () => page.waitForTimeout(2600));
+    check(m.w1 > m.w0 && m.off <= 1.5, 'and after all that it runs on in front', m);
+  });
+
+  await step('K3 the placement check\'s plays', async () => {
+    ({ ctx, page } = await opened('the placement check, a clip cut by the page being hidden', '?gntest&screen=Placement&level=A1'));
+    const HEAR = { aria: 'Escuchar el audio' };
+    await tap(page, 'Saltear esta parte', 500);
+    /* the question on show, found by its options: is it heard, and where its clip stands once the sound file is in */
+    const onShow = () => page.evaluate(async () => {
+      const C = window.gnCourse;
+      const flat = (t) => C.plain(t).replace(/\s+/g, ' ').trim();
+      const shown = [...document.querySelectorAll('#gn-stage button[aria-pressed]')].map((b) => b.textContent.replace(/^\s*\d+\s*/, '').replace(/\s+/g, ' ').trim());
+      const it = shown.length ? ((window.__gnExtra.placement || {}).items || []).find((x) => Array.isArray(x.options) && x.options.map(flat).join('|') === shown.join('|')) : null;
+      if (!it) return null;
+      const key = it.clip || it.id;
+      const heard = Array.isArray(it.audio) && it.audio.some((l) => Array.isArray(l) && l[1]);
+      for (let n = 0; heard && n < 100 && C.soundState(key) === 'coming'; n++) await new Promise((r) => setTimeout(r, 100));
+      return { key, heard, state: heard ? C.soundState(key) : 'none', ms: heard ? window.gnSound.ms(key) : 0 };
+    });
+    /* to the first listening question whose clip is in and long enough to be cut part way: the questions before it
+       are answered with their first option (a listening one is played first, which opens its options) */
+    let item = null;
+    for (let i = 0; i < 12 && !item; i++) {
+      const it = await onShow();
+      if (!it) break;
+      if (it.heard && it.state === 'in' && it.ms >= 2500) { item = it; break; }
+      if (it.heard) {
+        await tap(page, HEAR, 300);
+        await page.waitForFunction(() => [...document.querySelectorAll('#gn-stage button[aria-pressed]')].some((b) => !b.disabled), null, { timeout: 45000 }).catch(() => {});
+      }
+      await page.locator('#gn-stage button[aria-pressed]:not([disabled])').first().tap({ timeout: 3000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      await tap(page, { sel: '#gn-stage button:has-text("Siguiente"):not([disabled])' }, 400);
+    }
+    if (!item) { pass('the placement check has no listening question with a clip of 2.5 seconds or more on the way of its first options: its plays are not walked'); return; }
+    await page.waitForTimeout(300);
+    /* is the clip coming out (the audio's own clock runs)? */
+    const sounding = () => page.waitForFunction(() => window.gnSound.on() && window.gnSound.at() > 150, null, { timeout: 5000, polling: 50 }).then(() => true, () => false);
+    /* the player's line on how many plays are left */
+    const line = async () => ((await text(page)).match(/Podés escucharlo dos veces\.|Podés escucharlo una vez más\.|Ya lo escuchaste dos veces\./) || [''])[0];
+    const away = async () => { await hide(page); await page.waitForTimeout(400); await show(page); await page.waitForTimeout(400); };
+    const first = await line();
+    await tap(page, HEAR, 100);
+    const on1 = await sounding();
+    await away();
+    const cut1 = await line();
+    check(on1 && first === 'Podés escucharlo dos veces.' && cut1 === first && !(await page.evaluate(() => window.gnSound.on())), 'the placement check: a clip stopped before its end because the page was hidden is not one of the two plays: the player still says «Podés escucharlo dos veces.»', { on1, first, after: cut1, clip: item });
+    const shut = await page.evaluate(() => { const o = [...document.querySelectorAll('#gn-stage button[aria-pressed]')]; return o.length > 1 && o.every((b) => b.disabled); });
+    check(shut, 'and the options stay shut, as they are before a first play: the clip was not heard out');
+    /* a play heard to its end is counted, as before */
+    await tap(page, HEAR, 100);
+    const on2 = await sounding();
+    await page.waitForTimeout(item.ms + 900);
+    const once = await line();
+    check(on2 && once === 'Podés escucharlo una vez más.', 'a play heard to its end is counted as before: «Podés escucharlo una vez más.»', { on2, once });
+    /* the second play cut the same way is not counted either */
+    await tap(page, 'Escuchar otra vez', 100);
+    const on3 = await sounding();
+    await away();
+    const cut2 = await line();
+    check(on3 && cut2 === once && (await page.locator('#gn-stage button:has-text("Escuchar otra vez")').count()) === 1, 'the second play cut by the page being hidden leaves the count as it was, and «Escuchar otra vez» is still offered', { on3, after: cut2 });
+    /* only that case: a clip stopped any other way (here the player itself is stopped, as another sound would) counts */
+    await tap(page, 'Escuchar otra vez', 100);
+    const on4 = await sounding();
+    await page.evaluate(() => window.gnSound.stop());
+    await page.waitForTimeout(500);
+    const last = await line();
+    check(on4 && last === 'Ya lo escuchaste dos veces.', 'a clip stopped any other way is counted, as before: «Ya lo escuchaste dos veces.»', { on4, last });
+  });
+
+  /* ----- item 4: how long the level exam takes, reckoned from the exam file and the clips ----- */
+  if (!E || !E.P2.length) pass('the level exam is not written: its minutes are not read');
+  else {
+    /* What the exam takes, reckoned here from the exam file and the clips' lengths. A part on a clock: its limit. The
+       listening part with its clips: for each audio 5 s to read, the clip twice with a breath of 0.4 s after each,
+       and 6 s to answer (8 s with four options or more), summed and rounded up to a whole minute; read from its
+       transcript: its clock. The oral part: what its tasks allow, rounded up to a minute. The sum: rounded up to 5 */
+    const reckon = (pg) => pg.evaluate(() => {
+      const C = window.gnCourse;
+      const x = window.__gnExtra['exam-a1'];
+      const tasks = (k) => (x.parts[k] || {}).tasks || [];
+      const heard = [].concat(...tasks('P2').map((task) => task.items || []));
+      const states = heard.map((it) => C.soundState(it.id));
+      const audio = states.every((st) => st === 'in');
+      const clips = heard.map((it) => window.gnSound.ms(it.id));
+      const ms = heard.reduce((n, it, k) => n + 5000 + 2 * (clips[k] + 400) + (it.options.length > 3 ? 8000 : 6000), 0);
+      const min = { P1: x.parts.P1.minutes, P2: audio ? Math.ceil(ms / 60000) : x.parts.P2.minutes, P3: x.parts.P3.minutes, P4: x.parts.P4.minutes, P5: Math.ceil(tasks('P5').reduce((n, task) => n + (task.seconds || 60), 0) / 60) };
+      return { audio, states, audios: heard.length, clips, min, total: Math.ceil((min.P1 + min.P2 + min.P3 + min.P4 + min.P5) / 5) * 5 };
+    });
+    const upTo = (n) => 'hasta ' + n + ' min';
+    const about = (n) => (n === 1 ? 'cerca de ' : 'unos ') + n + ' min';
+    /* the words each screen should show for that reckoning: the tab's five rows, its card's line, the briefing's
+       five rows (the count of audios is in the row's second line there) and its line under the title */
+    const words = (X) => ({
+      tab: [upTo(X.min.P1), X.audio ? X.audios + (X.audios === 1 ? ' audio · ' : ' audios · ') + about(X.min.P2) : upTo(X.min.P2), upTo(X.min.P3), upTo(X.min.P4), upTo(X.min.P5)],
+      card: '5 partes · hasta ' + X.total + ' min · podés hacerlo en varios días',
+      brief: [upTo(X.min.P1), X.audio ? about(X.min.P2) : upTo(X.min.P2), upTo(X.min.P3), upTo(X.min.P4), upTo(X.min.P5)],
+      sub: 'Hasta ' + X.total + ' minutos, en una sesión o en varias.',
+    });
+    /* the tab's rows: five in a column, each a number, the part's name over how it is corrected, and what it takes */
+    const tabRows = (pg) => pg.evaluate(() => {
+      const flat = (el) => el.innerText.replace(/\s+/g, ' ').trim();
+      const box = [...document.querySelectorAll('#gn-stage div')].filter((d) => d.children.length === 5 && [...d.children].every((r, k) => r.children.length === 3 && flat(r.children[0]) === String(k + 1)))[0];
+      return box ? [...box.children].map((r) => flat(r.children[2])) : [];
+    });
+    /* the briefing's rows: a square with the part's number, its name over its group, and at the right what it takes
+       over what it holds */
+    const briefRows = (pg) => pg.evaluate(() => {
+      const flat = (el) => el.innerText.replace(/\s+/g, ' ').trim();
+      return [...document.querySelectorAll('#gn-stage [data-paper-scroll] div')].filter((d) => d.children.length === 3 && d.children[1].children.length === 2 && d.children[2].children.length === 2 && /^[1-5]$/.test(flat(d.children[0]))).map((d) => flat(d.children[2].children[0]));
+    });
+    const settled = async (pg) => { await pg.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', E.P2[0].id, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(300); };
+    const toTab = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600); await settled(pg); };
+    /* the tab, then the briefing, against the reckoning; `how` names the case in the checks' words */
+    const walk = async (how, heard) => {
+      await toTab(page);
+      const X = await reckon(page);
+      const want = words(X);
+      t = await text(page);
+      const rows = await tabRows(page);
+      check(X.audio === heard && rows.join(' | ') === want.tab.join(' | '), 'the exam tab, ' + how + ': each part says what it takes, as reckoned from the exam file and the clips (' + want.tab.join(' | ') + ')', { rows, X });
+      check(t.includes(want.card), 'and its card gives their sum, rounded up to 5 minutes: «' + want.card + '»', (t.match(/5 partes.{0,80}/) || [t.slice(0, 200)])[0]);
+      check(t.includes('Lo entregado queda guardado.'), 'and «Lo entregado queda guardado.» as it was');
+      await tap(page, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+      await settled(page);
+      t = await text(page);
+      const brows = await briefRows(page);
+      check(brows.join(' | ') === want.brief.join(' | ') && t.includes(want.sub), 'the exam\'s briefing, ' + how + ', says the same: ' + want.brief.join(' | ') + ', and «' + want.sub + '»', { brows, sub: (t.match(/Cinco partes, dos grupos.{0,70}/) || [''])[0] });
+      check(/Pausa de 10 min/.test(t), 'and the pause is named where it was');
+      return X;
+    };
+
+    await step('K4 the exam\'s minutes, its audio in', async () => {
+      ({ ctx, page } = await learner('the level exam\'s minutes', atExam(0)));
+      const X = await walk('with its audio', true);
+      /* the limits themselves are what they were: part 1 opens with its whole clock */
+      await tap(page, 'Empezar la parte 1', 800);
+      const left = await leftOf(page);
+      check(Math.abs(left - X.min.P1 * 60) <= 2, 'the limits themselves are as they were: part 1 opens with ' + X.min.P1 + ' minutes on its clock', { left });
+    });
+
+    await step('K4 the exam\'s minutes, its sound file refused', async () => {
+      ({ ctx, page } = await learner('the level exam\'s minutes, the sound file refused', atExam(0), { fail: /gn-sound-a1-x/ }));
+      await walk('with its sound file refused (the listening part will be read from its transcript, on its clock)', false);
+    });
+
+    await step('K4 the exam\'s minutes, its sound file on its way', async () => {
+      ({ ctx, page } = await learner('the level exam\'s minutes, the sound file on its way', atExam(0)));
+      net.hold = /gn-sound-a1-x/;
+      try {
+        await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 900);
+        const rows = await tabRows(page);
+        t = await text(page);
+        check(rows.length === 5 && /cargando el audio…$/.test(rows[1]) && !/\d+ min/.test(rows[1]) && /5 partes · podés hacerlo en varios días/.test(t) && !/5 partes · hasta/.test(t), 'while the exam\'s sound file is on its way the tab gives no number it would have to change: the listening row says «cargando el audio…» and the card gives no sum', { rows, card: (t.match(/5 partes.{0,80}/) || [''])[0] });
+        release();
+        await settled(page);
+        const X = await reckon(page);
+        const after = await tabRows(page);
+        check(X.audio && after.join(' | ') === words(X).tab.join(' | ') && (await text(page)).includes(words(X).card), 'and when the file is in, the row and the sum are there', { after, X });
+      } finally { release(); }
+    });
+
+    await step('K4 the sentence about the last unit', async () => {
+      ({ ctx, page } = await learner('the exam tab, the last unit', atExam(0)));
+      await toTab(page);
+      /* from the course: how many units the level has, and how many are written (every day and the week test) */
+      const U = await page.evaluate(() => {
+        const C = window.gnCourse;
+        const by = {};
+        C.sessions().forEach((x) => { by[x.unit] = by[x.unit] !== false && !!x.ready; });
+        const n = C.units().length;
+        return { n, written: Object.keys(by).filter((k) => by[k]).length, last: !!by[n] };
+      });
+      t = await text(page);
+      const want = U.last ? 'Lo ideal: en la última semana, después de la unidad ' + U.n + '. Lo entregado queda guardado.'
+        : 'Lo ideal: después de la unidad ' + U.n + '. ' + (U.written > 1 ? 'Hoy hay ' + U.written + ' escritas.' : U.written === 1 ? 'Hoy hay 1 escrita.' : 'Todavía no hay ninguna escrita.') + ' Lo entregado queda guardado.';
+      check(t.includes(want), (U.last ? 'the level is written to its last unit: the tab\'s sentence is as it was' : 'the level\'s last unit is not written yet: the tab says how many are today') + ': «' + want + '»', { U, says: (t.match(/Lo ideal.{0,110}/) || [''])[0] });
+    });
+  }
+
+  /* ----- the builds published before this one: docs/ of a commit, as the repository's history has it ----- */
+  /* f9d98cc is the build the phones ran when these checks were written, 872e705 the one before it */
+  const PUBLISHED = ['f9d98cc', '872e705'];
+  const publishedDir = {};
+  const published = (commit) => {
+    if (!(commit in publishedDir)) {
+      const dir = path.join(__dirname, 'out', 'published', commit);
+      try {
+        fs.rmSync(dir, { recursive: true, force: true });
+        fs.mkdirSync(dir, { recursive: true });
+        require('child_process').execSync('git archive ' + commit + ' docs | tar -x -C "' + dir + '"', { cwd: ROOT, stdio: 'ignore' });
+      } catch (e) { /* no such commit in this copy of the repository, or no git: said where the build is asked for */ }
+      publishedDir[commit] = fs.existsSync(path.join(dir, 'docs', 'index.html')) ? path.join(dir, 'docs') : null;
+    }
+    return publishedDir[commit];
+  };
+  /* A context for a build published before and this one side by side: no offline worker (the worker of one build
+     would serve its files to the other), and the app opened from the Home Screen. `older` gives a page that is
+     served the published build in this build's place, at the same address: it reads and writes the same save */
+  const twoBuilds = () => phone(browser, { serviceWorkers: 'block' });
+  const fromHome = (pg, state) => pg.addInitScript(([k, v]) => {
+    Object.defineProperty(navigator, 'standalone', { get: () => true });
+    if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+  }, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '']);
+  const older = async (context, label, dir) => {
+    const pg = await newPage(context, label);
+    await pg.route((url) => url.href.startsWith(BASE), (route) => {
+      let p = decodeURIComponent(new URL(route.request().url()).pathname);
+      if (p.endsWith('/')) p += 'index.html';
+      const f = path.join(dir, p);
+      if (!f.startsWith(dir) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' });
+      return route.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }, body: fs.readFileSync(f) });
+    });
+    return pg;
+  };
+  const buildOf = (pg) => pg.evaluate(() => String(window.__gnBuild || ''));
+
+  /* ----- item 5: the part of the level exam that is under way is kept as it stands ----- */
+  if (!E || !E.P1.length || E.P1.length < 2 || !E.P4.length || !E.P4[0]) pass('the level exam is not written: a part left under way is not walked');
+  else {
+    const RESUMED = 'Seguís con el tiempo que te quedaba.';
+    /* where the screen says that the clock went on from what was left: in how many places, and whether in a polite
+       status line */
+    const resumedOf = (pg) => pg.evaluate((say) => {
+      const own = [...document.querySelectorAll('#gn-stage *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes(say)));
+      return { said: own.length, polite: own.length === 1 && !!own[0].closest('[role="status"], [aria-live="polite"]') && !own[0].closest('[role="alert"], [aria-live="assertive"]') };
+    }, RESUMED);
+    const examOf = async (pg) => ((await saved(pg)).exams || {}).A1 || null;
+    /* the seconds a part's clock starts from, as the exam file has its limit */
+    const limitOf = (pg, k) => pg.evaluate((k) => window.__gnExtra['exam-a1'].parts[k].minutes * 60, k);
+    const normed = (pg, s) => pg.evaluate((s) => window.gnCourse.norm(s), s);
+    const tabOf = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Examen")' }, 600); return text(pg); };
+    const fromTab = async (pg, n) => { await tap(pg, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800); const said = await text(pg); await tap(pg, 'Seguir con la parte ' + n, 800); return said; };
+    const box = (pg) => pg.locator('#gn-exam-text');
+    /* an exam finished three days ago and not passed, as LevelExam saves a result */
+    const notPassed = () => ({ level: 'A1', parts: { P1: { right: 0, of: E.P1.length }, P2: { right: 0, of: E.P2.length }, P3: { right: 0, of: E.P3[0].need }, P4: { self: 2, selfOf: 9 }, P5: { self: 2, selfOf: 9 } }, apto: false, comprension: false, groupC: 0, groupP: 2 / 9, mode: 'self', at: Date.now() - 3 * DAY, recheck: iso(-1), done: PARTS.slice(), a: {}, picks: {}, text: {}, take: {}, rate: {}, used: {}, started: iso(-3) });
+    /* the learner's own message as the rating page shows it, under «TU MENSAJE · N PALABRAS» (the model answers are
+       elsewhere on that page) */
+    const mineOf = (pg) => pg.evaluate(() => {
+      const label = [...document.querySelectorAll('#gn-stage div')].filter((d) => /^TU MENSAJE · \d+ PALABRAS?$/.test(d.textContent.replace(/\s+/g, ' ').trim())).pop();
+      return label && label.nextElementSibling ? label.nextElementSibling.textContent : null;
+    });
+
+    await step('K5 part 4 with a message, the page dropped', async () => {
+      ({ ctx, page } = await learner('the level exam, part 4 dropped', atExam(3)));
+      await toExam(page, 4);
+      const limit = await limitOf(page, 'P4');
+      const whole = await normed(page, E.P4[0]);
+      const half = E.P4[0].slice(0, Math.max(1, Math.floor(E.P4[0].length / 2)));
+      /* half of the message, and the box loses the focus */
+      await box(page).fill(half);
+      await page.waitForTimeout(200);
+      await box(page).blur();
+      await page.waitForTimeout(300);
+      let e = await examOf(page);
+      check(!!e && e.partial === true && (e.done || []).join() === 'P1,P2,P3' && !!e.text && e.text[0] === (await normed(page, half)), 'part 4: when the writing box loses the focus the message is saved as it stands, and nothing is handed in (`done` is P1, P2, P3 as it was)', e && { done: e.done, text: e.text, used: e.used });
+      /* the rest of it, a minute and a half at the screen, and the page is hidden: a phone puts a page aside before
+         it drops it */
+      await box(page).fill(E.P4[0]);
+      await page.waitForTimeout(200);
+      await page.clock.runFor(90 * 1000);
+      const left0 = await leftOf(page);
+      await hide(page);
+      await page.waitForTimeout(300);
+      e = await examOf(page);
+      check(!!e && (e.done || []).join() === 'P1,P2,P3' && !!e.text && e.text[0] === whole && !!e.used && Math.abs(e.used.P4 - (limit - left0)) <= 1 && limit - left0 >= 89, 'part 4: when the page is hidden the whole message is saved, with the seconds spent so far (used.P4: ' + (limit - left0) + ' of ' + limit + ')', e && { done: e.done, text: e.text, used: e.used, left0 });
+      await reload(page);
+      t = await tabOf(page);
+      check(/EN CURSO/.test(t) && t.includes('3 de 5 partes entregadas.') && /Seguir con la parte 4/.test(t), 'the page opened again: the tab says «3 de 5 partes entregadas.» and offers «Seguir con la parte 4»', t.slice(0, 300));
+      await fromTab(page, 4);
+      const left1 = await leftOf(page);
+      let said = await resumedOf(page);
+      const back = await box(page).inputValue();
+      check(/Parte 4 de 5/.test(await text(page)) && back === whole, '«Seguir con la parte 4» opens the part with the message in the box', { back, whole });
+      check(left1 > 0 && left1 < limit && left1 <= left0 + 1 && left0 - left1 <= 3, 'and its clock goes on from what was left (' + left0 + ' s when the page was hidden), below its limit of ' + limit, { left0, left1, limit });
+      check(said.said === 1 && said.polite, 'and the screen says «' + RESUMED + '» once, in a polite status line', said);
+      /* the line goes with the first word written; the message is handed in and a criterion rated: opened again,
+         the rating goes on, with the message as it was and the criterion still rated */
+      await box(page).fill(half);
+      await page.waitForTimeout(250);
+      said = await resumedOf(page);
+      await box(page).fill(E.P4[0]);
+      await page.waitForTimeout(250);
+      await tap(page, 'Entregar y evaluarme', 500);
+      const asked = await sheetsOf(page);
+      await tap(page, exact('Entregar'), 800);
+      e = await examOf(page);
+      /* The hand-in sheet says that the text cannot be changed after «Entregar», and the page that follows shows the
+         three model answers. The page dropped there, before any criterion is rated, must open part 4 at that rating
+         again: with a box to write in, the message could be written anew with the models seen. (It did open the box
+         once: nothing in the sitting said that the message was handed in.) */
+      await reload(page);
+      await tabOf(page);
+      await fromTab(page, 4);
+      t = await text(page);
+      const again = await examOf(page);
+      check(asked.length === 1 && /Después de entregar, no podés cambiar el texto\./.test(asked[0].text) && /Parte 4 de 5 · te evaluás con la guía/.test(t) && (await box(page).count()) === 0 && (await leftOf(page)) === -1 && (await mineOf(page)) === whole && !(await resumedOf(page)).said, 'the message handed in (its sheet says «Después de entregar, no podés cambiar el texto.») and the page opened again before any criterion is rated: part 4 opens at its rating, the message shown as it was handed in, with no box to write in, no clock and no line about time that was left', { sheet: asked.map((x) => x.text), head: t.slice(0, 200), boxes: await box(page).count(), mine: await mineOf(page) });
+      check(!!e && e.p4In === true && (e.done || []).join() === 'P1,P2,P3' && !!again && again.p4In === true && !!again.text && again.text[0] === whole && !!again.used && again.used.P4 === e.used.P4, 'the sitting itself says that the message is handed in (`p4In`), with the message and its time as they were at «Entregar», and part 4 still not in `done`', { e: e && { p4In: e.p4In, done: e.done, used: e.used }, again: again && { p4In: again.p4In, text: again.text, used: again.used } });
+      const rate = page.locator('#gn-stage button[aria-label$=": 2 de 3"]').first();
+      const crit = await rate.getAttribute('aria-label');
+      await rate.tap();
+      await page.waitForTimeout(300);
+      const rated = await examOf(page);
+      check(!said.said && !!e && (e.done || []).join() === 'P1,P2,P3' && e.text[0] === whole && e.used.P4 >= limit - left1 && e.used.P4 < limit && !!rated && Object.keys((rated.rate || {}).P4 || {}).length === 1 && (rated.done || []).join() === 'P1,P2,P3', 'the line goes with the first word written; the message handed in is saved with its time, a criterion rated is saved too, and part 4 is still not in `done`: the part is handed in after the rating', { said, e: e && { done: e.done, used: e.used }, rate: rated && rated.rate });
+      await reload(page);
+      await tabOf(page);
+      await fromTab(page, 4);
+      t = await text(page);
+      check(/Parte 4 de 5 · te evaluás con la guía/.test(t) && (await box(page).count()) === 0 && (await page.locator('#gn-stage button[aria-label="' + crit + '"]').getAttribute('aria-pressed')) === 'true' && (await leftOf(page)) === -1, 'opened again after the message was handed in and a criterion rated: the rating goes on («' + crit + '» still marked), with no box to write in and no clock', t.slice(0, 200));
+      /* every criterion rated and the part handed in: the mark has done its work, and the sitting no longer carries it */
+      for (const b of await page.locator('#gn-stage button[aria-label$=": 2 de 3"]').all()) {
+        if ((await b.getAttribute('aria-pressed')) !== 'true') { await b.tap(); await page.waitForTimeout(150); }
+      }
+      await page.waitForTimeout(400);
+      await tap(page, exact('Seguir con la parte 5'), 800);
+      const handedIn = await examOf(page);
+      check(!!handedIn && (handedIn.done || []).join() === 'P1,P2,P3,P4' && !('p4In' in handedIn) && !!handedIn.text && handedIn.text[0] === whole, 'the rating done and part 4 handed in: it is in `done` with its message, and the sitting no longer carries the mark', handedIn && { done: handedIn.done, p4In: handedIn.p4In, text: handedIn.text });
+      await ctx.close();
+      /* the mark is a checked key of the sitting: a value that is not `true` is left out when the save is read, and
+         the rest of the sitting is kept (part 4 then opens as a part left under way: the box, with the message) */
+      const junk = sitting(3);
+      Object.assign(junk.A1, { text: { 0: whole }, used: { P1: 600, P4: 120 }, p4In: 'sí' });
+      ({ ctx, page } = await learner('the level exam, a mark that does not fit', Object.assign(atTest(), { exams: junk })));
+      /* something else is saved (a «lo usé»): the save is written again from what the app read */
+      await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(page, exact('familia'), 400);
+      s = await saved(page);
+      e = (s.exams || {}).A1 || null;
+      check(!!s.used && s.used.log.length === 1 && !!e && !('p4In' in e) && e.partial === true && (e.done || []).join() === 'P1,P2,P3' && !!e.text && e.text[0] === whole && !!e.used && e.used.P4 === 120, 'a sitting whose mark is not `true` (a word in its place): the mark is left out when the save is read, and the rest of the sitting is kept', e && { p4In: e.p4In, done: e.done, text: e.text, used: e.used });
+      await tabOf(page);
+      await fromTab(page, 4);
+      check(/Parte 4 de 5 · Expresión escrita/.test(await text(page)) && (await box(page).inputValue()) === whole, 'and part 4 opens as a part left under way: the message in its box', (await text(page)).slice(0, 160));
+    });
+
+    await step('K5 part 1 with two answers, the page dropped', async () => {
+      ({ ctx, page } = await learner('the level exam, part 1 dropped', atExam(0)));
+      await toExam(page, 1);
+      const limit = await limitOf(page, 'P1');
+      const before = await saved(page);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await tap(page, exact('Siguiente'), 300);
+      await page.clock.runFor(60 * 1000);
+      await tap(page, option(E.P1[1], E.P1[1].answer), 300);
+      const left0 = await leftOf(page);
+      let e = await examOf(page);
+      s = await saved(page);
+      check(!!e && e.partial === true && Array.isArray(e.done) && !e.done.length && !Object.keys(e.parts || {}).length && !!e.a && e.a[E.P1[0].id] === E.P1[0].answer && e.a[E.P1[1].id] === E.P1[1].answer && !!e.used && Math.abs(e.used.P1 - (limit - left0)) <= 1 && limit - left0 >= 59, 'part 1: each answer is saved as it is picked, with the seconds spent so far (used.P1), and nothing is handed in: `done` is empty', e);
+      check(JSON.stringify(s.seen) === JSON.stringify(before.seen), 'an answer kept is no part handed in: the day is not yet a day with study', { seen: s.seen, before: before.seen });
+      /* the page is gone with no word of it (no «hidden», no «Salir»), and is opened again */
+      await reload(page);
+      t = await tabOf(page);
+      check(/EN CURSO/.test(t) && t.includes('Todavía no entregaste ninguna parte.') && !/0 de 5/.test(t) && /Seguir con la parte 1/.test(t) && (await page.locator('#gn-stage [role="img"][aria-label="Ninguna parte entregada todavía"]').count()) === 1, 'the page opened again: the tab, with nothing handed in, says «Todavía no entregaste ninguna parte.» (no «0 de 5»), and offers «Seguir con la parte 1»', t.slice(0, 300));
+      const brief = await fromTab(page, 1);
+      const left1 = await leftOf(page);
+      let said = await resumedOf(page);
+      check(brief.includes('Lo que hiciste quedó guardado.') && await pressed(page, option(E.P1[0], E.P1[0].answer)), 'the briefing says «Lo que hiciste quedó guardado.», and «Seguir con la parte 1» opens the part with the first answer marked', brief.slice(0, 300));
+      check(left1 > 0 && left1 < limit && left1 <= left0 + 1 && left0 - left1 <= 3 && said.said === 1 && said.polite, 'its clock goes on from what was left (' + left0 + ' s at the second answer), below its limit of ' + limit + ', and the screen says «' + RESUMED + '» once, in a polite status line', { left0, left1, limit, said });
+      await tap(page, exact('Siguiente'), 300);
+      said = await resumedOf(page);
+      check(await pressed(page, option(E.P1[1], E.P1[1].answer)) && !said.said, 'the second answer is marked too, and the line is gone once the learner moves on', said);
+      /* handed in: `done` gains the part now, with the time of both sittings */
+      for (let i = 2; i < E.P1.length; i++) { await tap(page, exact('Siguiente'), 300); await tap(page, option(E.P1[i], E.P1[i].answer), 300); }
+      await tap(page, exact('Hoja de respuestas'), 400);
+      await tap(page, exact('Entregar'), 800);
+      e = await examOf(page);
+      s = await saved(page);
+      check(!!e && e.partial === true && (e.done || []).join() === 'P1' && !!e.parts.P1 && e.parts.P1.right === E.P1.length && e.parts.P1.of === E.P1.length && e.used.P1 >= limit - left1 && e.used.P1 <= limit && s.seen.length === before.seen.length + 1, 'handed in, part 1 is in `done` with every answer right (the two kept and the rest), its time counts both sittings, and today is a day with study now', { e, seen: s.seen });
+    });
+
+    await step('K5 «Salir» drops the part under way', async () => {
+      /* nothing handed in: nothing of the sitting is left */
+      ({ ctx, page } = await learner('the level exam, part 1 given up', atExam(0)));
+      await toExam(page, 1);
+      const before = await saved(page);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      const kept1 = await examOf(page);
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      let sh = await sheetsOf(page);
+      await tap(page, exact('Salir'), 700);
+      s = await saved(page);
+      t = await text(page);
+      check(!!kept1 && !!kept1.a && kept1.a[E.P1[0].id] === E.P1[0].answer && sh.length === 1 && /Todavía no entregaste ninguna parte, así que no se guarda nada\./.test(sh[0].text) && (await screenOf(page)) === 'ExamTab' && !(s.exams || {}).A1 && !/EN CURSO/.test(t) && kept(s) === kept(before) && JSON.stringify(s.seen) === JSON.stringify(before.seen), 'part 1 with an answer (kept while the part was open) left by the quit sheet, which says «Todavía no entregaste ninguna parte, así que no se guarda nada.»: nothing of the sitting is left, the tab offers the exam as new, and the day is no day with study', { kept1, sheet: sh.map((x) => x.text), exams: s.exams, seen: s.seen });
+      await ctx.close();
+      /* parts handed in: they stay, and what was written in the part given up goes */
+      ({ ctx, page } = await learner('the level exam, part 4 given up', atExam(3)));
+      await toExam(page, 4);
+      const limit = await limitOf(page, 'P4');
+      await box(page).fill(E.P4[0]);
+      await page.waitForTimeout(200);
+      await page.clock.runFor(30 * 1000);
+      await box(page).blur();
+      await page.waitForTimeout(300);
+      const kept4 = await examOf(page);
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      sh = await sheetsOf(page);
+      await tap(page, exact('Salir'), 700);
+      const e = await examOf(page);
+      t = await text(page);
+      check(!!kept4 && !!kept4.text && !!kept4.text[0] && kept4.used.P4 >= 29 && sh.length === 1 && /Lo de esta parte se pierde/.test(sh[0].text) && !!e && e.partial === true && (e.done || []).join() === 'P1,P2,P3' && Object.keys(e.parts || {}).join() === 'P1,P2,P3' && !Object.keys(e.text || {}).length && !!e.used && !('P4' in e.used) && e.used.P1 === 600 && t.includes('3 de 5 partes entregadas.'), 'part 4 with a message (kept while the part was open) left by the quit sheet, which says «Lo de esta parte se pierde»: the three parts handed in stay, with their time, and the message and the time of part 4 go', { kept4: kept4 && { text: kept4.text, used: kept4.used }, e: e && { done: e.done, parts: e.parts, text: e.text, used: e.used } });
+      await fromTab(page, 4);
+      const left = await leftOf(page);
+      check((await box(page).inputValue()) === '' && left >= limit - 2 && left <= limit && !(await resumedOf(page)).said, 'and part 4 opens again empty, on its whole clock, with no line about time that was left', { left, limit });
+    });
+
+    /* The pause sheet's way out is no «Salir» of that kind. Its one sentence says that the part goes on from where it
+       was, and no word of it says that anything is lost: «Salir del examen» there leaves the part as it stands, as
+       closing the app would, and the part goes on another day. (It dropped the part without a word once.) */
+    await step('K5 «Salir del examen» on the pause sheet keeps the part', async () => {
+      /* part 4: a message, six minutes of writing at the screen, a call of two minutes */
+      ({ ctx, page } = await learner('the level exam, part 4 left from the pause', atExam(3)));
+      await toExam(page, 4);
+      const limit = await limitOf(page, 'P4');
+      const whole = await normed(page, E.P4[0]);
+      await box(page).fill(E.P4[0]);
+      await page.waitForTimeout(200);
+      await page.clock.runFor(6 * MIN);
+      const left0 = await leftOf(page);
+      await aside(page, 2 * MIN);
+      let sh = await sheetsOf(page);
+      await tap(page, exact('Salir del examen'), 700);
+      let e = await examOf(page);
+      t = await text(page);
+      check(pausedWell(sh) && !/se pierde|no se guarda|perd/i.test(sh[0].text), 'part 4 with a message, back from a call: the pause sheet is up, and nothing on it says that leaving loses anything', sh);
+      check((await screenOf(page)) === 'ExamTab' && !!e && e.partial === true && (e.done || []).join() === 'P1,P2,P3' && !!e.text && e.text[0] === whole && !!e.used && limit - left0 >= 359 && Math.abs(e.used.P4 - (limit - left0)) <= 1, '«Salir del examen» on that sheet leads to the exam tab and takes nothing of the part back: the message is saved whole, with the seconds spent at the screen (used.P4: ' + (limit - left0) + ' of ' + limit + '; the two minutes away are not in them), and nothing is handed in', e && { done: e.done, text: e.text, used: e.used, left0 });
+      check(/EN CURSO/.test(t) && t.includes('3 de 5 partes entregadas.') && /Seguir con la parte 4/.test(t), 'the tab says «3 de 5 partes entregadas.» and offers «Seguir con la parte 4»', t.slice(0, 300));
+      await fromTab(page, 4);
+      const left1 = await leftOf(page);
+      const back = await box(page).inputValue();
+      let said = await resumedOf(page);
+      check(back === whole && left1 > 0 && left1 <= left0 + 1 && left0 - left1 <= 3 && said.said === 1 && said.polite, 'and «Seguir con la parte 4» opens the part with the message in the box, its clock going on from what was left (' + left0 + ' s), and the screen says «' + RESUMED + '» once', { back, left0, left1, said });
+      await ctx.close();
+      /* part 1, nothing handed in yet: an answer and twenty seconds */
+      ({ ctx, page } = await learner('the level exam, part 1 left from the pause', atExam(0)));
+      await toExam(page, 1);
+      const limit1 = await limitOf(page, 'P1');
+      const before = await saved(page);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await page.clock.runFor(20 * 1000);
+      const stood = await leftOf(page);
+      await aside(page, 5 * MIN);
+      await tap(page, exact('Salir del examen'), 700);
+      s = await saved(page);
+      e = (s.exams || {}).A1 || null;
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && !!e && e.partial === true && Array.isArray(e.done) && !e.done.length && !!e.a && e.a[E.P1[0].id] === E.P1[0].answer && !!e.used && limit1 - stood >= 19 && Math.abs(e.used.P1 - (limit1 - stood)) <= 1 && JSON.stringify(s.seen) === JSON.stringify(before.seen), 'part 1 with one answer, put aside and left by the pause sheet\'s «Salir del examen»: the answer and the seconds spent at the screen are kept (the 5 minutes away are not in them), nothing is handed in, and the day is no day with study', { e, stood, seen: s.seen });
+      check(/EN CURSO/.test(t) && t.includes('Todavía no entregaste ninguna parte.') && /Seguir con la parte 1/.test(t), 'the tab says «Todavía no entregaste ninguna parte.» and offers «Seguir con la parte 1»', t.slice(0, 300));
+      const brief = await fromTab(page, 1);
+      const left2 = await leftOf(page);
+      said = await resumedOf(page);
+      check(brief.includes('Lo que hiciste quedó guardado.') && await pressed(page, option(E.P1[0], E.P1[0].answer)) && left2 > 0 && left2 <= stood + 1 && stood - left2 <= 3 && said.said === 1, 'and the part opens with the answer marked and its clock going on from what was left (' + stood + ' s)', { brief: brief.slice(0, 200), stood, left2, said });
+      await ctx.close();
+      /* a second attempt whose part 1 holds nothing yet, and a page the phone froze with no word of it: the pause
+         comes with the late tick alone, so nothing of the sitting is saved before the way out is taken. The part is
+         kept there too, with the last result riding along (the mark «otra vez» on that result, taken off in the
+         same tap, used to put the result back over the part just kept) */
+      const last = notPassed();
+      ({ ctx, page } = await learner('the level exam, a second attempt left from the pause', Object.assign(atTest(), { exams: { A1: last } })));
+      await tabOf(page);
+      await tap(page, exact('Otra vez'), 800);
+      await tap(page, 'Empezar la parte 1', 800);
+      await page.clock.runFor(20 * 1000);
+      const stood2 = await leftOf(page);
+      const none = await examOf(page);
+      await page.clock.fastForward(10 * MIN);
+      await page.waitForTimeout(700);
+      sh = await sheetsOf(page);
+      await tap(page, exact('Salir del examen'), 700);
+      e = await examOf(page);
+      t = await text(page);
+      check(!!none && none.partial !== true && none.at === last.at && pausedWell(sh) && (await screenOf(page)) === 'ExamTab' && !!e && e.partial === true && Array.isArray(e.done) && !e.done.length && !!e.prev && e.prev.at === last.at && !!e.used && Math.abs(e.used.P1 - (limit1 - stood2)) <= 1 && /Seguir con la parte 1/.test(t), 'a second attempt in part 1 with nothing marked, the page frozen with no word of it (the pause comes with the late tick, nothing saved yet), left by «Salir del examen»: the part is kept with its seconds and the last result riding along, and the tab offers «Seguir con la parte 1»', { none: none && { partial: none.partial, at: none.at }, e: e && { partial: e.partial, done: e.done, prev: !!e.prev, used: e.used }, stood2, tab: t.slice(-300) });
+    });
+
+    /* A part kept as it stands is no study. A learner with no day on record yet who leaves part 1 under way must not
+       be taken, when the app is opened again, for a learner whose days were lost: that mark (`seenLate`) is for good,
+       and makes Progreso say since when the count runs («1 día con estudio desde el 7/12») of a learner whose count
+       is whole. The first part handed in is the first day. What is study still marks a save that holds no day */
+    await step('K5 a part kept with nothing handed in is no study', async () => {
+      const fresh = (more) => Object.assign({ plan: { start: iso(0), target: null, pace: 'fit', minutes: 30 } }, more || {});
+      /* Progreso's line of days, as it is named for a screen reader (null: no such line) */
+      const daysLine = async (pg) => { await tap(pg, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600); return pg.locator('#gn-stage [role="img"][aria-label*="con estudio"]').first().getAttribute('aria-label', { timeout: 1500 }).catch(() => null); };
+      ({ ctx, page } = await learner('the level exam, a learner with no day yet: part 1 left under way', fresh({ seen: [] })));
+      await toExam(page, 1);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const draft = await examOf(page);
+      /* the phone drops the page; the app is opened again, and something that is no study is saved («lo usé») */
+      await reload(page);
+      const line0 = await daysLine(page);
+      await tap(page, exact('familia'), 400);
+      s = await saved(page);
+      check(!!draft && draft.partial === true && Array.isArray(draft.done) && !draft.done.length && !draft.prev && !!(s.exams || {}).A1 && !!s.used && s.used.log.length === 1 && Array.isArray(s.seen) && !s.seen.length && s.seenLate === false && line0 === null, 'a learner with no day with study yet leaves part 1 of the level exam under way (an answer marked, nothing handed in) and the page is dropped: opened again, the save is not marked as one whose days began late, and Progreso claims no day', { draft: draft && { partial: draft.partial, done: draft.done, prev: !!draft.prev }, seen: s.seen, seenLate: s.seenLate, line: line0 });
+      /* the part is taken up and handed in: the first day with study, and the count is whole */
+      await tabOf(page);
+      await fromTab(page, 1);
+      for (let i = 0; i < E.P1.length; i++) { if (i) await tap(page, exact('Siguiente'), 300); if (!(await pressed(page, option(E.P1[i], E.P1[i].answer)))) await tap(page, option(E.P1[i], E.P1[i].answer), 300); }
+      await tap(page, exact('Hoja de respuestas'), 400);
+      await tap(page, exact('Entregar'), 800);
+      await reload(page);
+      const line1 = await daysLine(page);
+      s = await saved(page);
+      check(((s.exams || {}).A1 || {}).done.join() === 'P1' && s.seen.join() === iso(0) && s.seenLate === false && line1 === '1 día con estudio.', 'part 1 handed in and the app opened again: today is the one day with study, and Progreso says «1 día con estudio» with no «desde el»', { seen: s.seen, seenLate: s.seenLate, line: line1 });
+      await ctx.close();
+      /* the other way: a save that holds no day and does hold study in its exam is still marked. A part handed in, a
+         finished result, and a part left under way in a second attempt (the last result rides along) */
+      const cases = [['a sitting with part 1 handed in', sitting(1)], ['a finished result', { A1: notPassed() }], ['a second attempt with nothing handed in yet', { A1: Object.assign({}, sitting(0).A1, { prev: notPassed() }) }]];
+      const marks = [];
+      for (const [name, exams] of cases) {
+        ({ ctx, page } = await learner('the level exam, a save with no days: ' + name, fresh({ exams })));
+        const line = await daysLine(page);
+        await tap(page, exact('familia'), 400);
+        s = await saved(page);
+        marks.push({ name, seenLate: s.seenLate, seen: s.seen, kept: !!(s.exams || {}).A1, line });
+        await ctx.close();
+      }
+      check(marks.length === 3 && marks.every((x) => x.seenLate === true && x.kept && Array.isArray(x.seen) && !x.seen.length && x.line === null), 'a save with no day on record whose exam holds study (a part handed in; a finished result; a second attempt under way, with the last result) is marked as before: its days began later than its learner did', marks);
+    });
+
+    /* A part handed in is a day with study, in an exam begun again as in any other. The engine tells a hand-in from a
+       part merely kept by the parts the sitting had before: the sitting that ran out of its days is another sitting,
+       and its parts are not the new one's (with two parts in the old one, the new one's first part, handed in with
+       nothing marked and the page never put aside, used to leave no day) */
+    await step('K5 the first part of an exam begun again is a day with study', async () => {
+      const old = sitting(2).A1;
+      ({ ctx, page } = await learner('the level exam, begun again after its days ran out', Object.assign(atTest(), { exams: { A1: Object.assign({}, old, { started: iso(-10), until: iso(-4), at: Date.now() - 10 * DAY }) } })));
+      const before = await saved(page);
+      const card = await tabOf(page);
+      await tap(page, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+      await tap(page, 'Empezar la parte 1', 800);
+      await tap(page, { aria: 'Abrir la hoja de respuestas' }, 400);
+      await tap(page, exact('Entregar'), 800);
+      s = await saved(page);
+      const e = (s.exams || {}).A1;
+      check(/Pasaron más de 7 días/.test(card) && before.seen.indexOf(iso(0)) < 0 && !!e && e.partial === true && (e.done || []).join() === 'P1' && e.started === iso(0) && s.seen.indexOf(iso(0)) >= 0 && s.seen.length === before.seen.length + 1, 'an exam whose days ran out with two parts handed in is begun again, and its part 1 handed in with nothing marked: the new sitting holds that one part, and today is a day with study', { card: card.slice(0, 200), before: before.seen, seen: s.seen, e: e && { done: e.done, started: e.started } });
+    });
+
+    await step('K5 a sitting saved by the build published before', async () => {
+      const commit = PUBLISHED[0];
+      const dir = published(commit);
+      if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: its sitting is not walked'); return; }
+      ctx = await twoBuilds();
+      const old = await older(ctx, 'the build published before: part 1 handed in', dir);
+      await fromHome(old, atExam(0));
+      await go(old, '');
+      const was = await buildOf(old);
+      await toExam(old, 1);
+      for (let i = 0; i < E.P1.length; i++) { await tap(old, option(E.P1[i], E.P1[i].answer), 300); await tap(old, i < E.P1.length - 1 ? exact('Siguiente') : exact('Hoja de respuestas'), 400); }
+      await tap(old, exact('Entregar'), 800);
+      const wrote = await examOf(old);
+      await old.close();
+      page = await newPage(ctx, 'this build, on the sitting of the build published before');
+      await fromHome(page, null);
+      await go(page, '');
+      const now = await buildOf(page);
+      t = await tabOf(page);
+      check(!!was && !!now && was !== now && !!wrote && wrote.partial === true && (wrote.done || []).join() === 'P1' && /EN CURSO/.test(t) && t.includes('1 de 5 partes entregadas.') && /Seguir con la parte 2/.test(t), 'a sitting with part 1 handed in, saved by the build published before (' + was + '; this one is ' + now + '): the tab says «1 de 5 partes entregadas.» and offers «Seguir con la parte 2», as before', { was, now, wrote: wrote && wrote.done, tab: t.slice(0, 300) });
+      const brief = await fromTab(page, 2);
+      t = await text(page);
+      const e = await examOf(page);
+      const held = (x) => JSON.stringify(x && [x.partial, x.done, x.parts, x.a, x.used, x.started, x.until, x.at]);
+      check(brief.includes('Lo entregado quedó guardado.') && /Antes de la parte 2/.test(t) && !(await resumedOf(page)).said && held(e) === held(wrote), 'its briefing says «Lo entregado quedó guardado.», «Seguir con la parte 2» leads to the pause before part 2, and what the sitting holds is untouched', { head: t.slice(0, 160), e, wrote });
+    });
+
+    await step('K5 a sitting given up in one tab while another tab saves', async () => {
+      ({ ctx, page } = await learner('the level exam, two tabs: tab one', atExam(0)));
+      await toExam(page, 1);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      /* a second tab opens on the same save: it shows the sitting, and saves something of its own */
+      const two = await newPage(ctx, 'the level exam, two tabs: tab two');
+      await fromHome(two, null);
+      await go(two, '');
+      const t2 = await tabOf(two);
+      await tap(two, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(two, exact('familia'), 400);
+      const mid = await saved(two);
+      /* tab one gives the sitting up */
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      await tap(page, exact('Salir'), 700);
+      s = await saved(page);
+      check(/EN CURSO/.test(t2) && !!(mid.exams || {}).A1 && !!mid.used && mid.used.log.length === 1 && !(s.exams || {}).A1 && !!s.used && s.used.log.length === 1, 'two tabs: the second shows the sitting under way and saves a «lo usé» of its own; the first then leaves by the quit sheet: the sitting is gone from the save, and the other tab\'s «lo usé» is kept', { tab2: t2.slice(0, 160), mid: mid.exams, exams: s.exams, used: s.used });
+      /* the second tab, which still held the sitting, follows: it does not bring it back */
+      await tap(two, { sel: '#gn-stage nav a:has-text("Examen")' }, 800);
+      const t3 = await text(two);
+      s = await saved(two);
+      check(!/EN CURSO/.test(t3) && !(s.exams || {}).A1 && s.used.log.length === 1, 'and the second tab, used again, shows the exam as new: it does not bring the sitting back', { tab2: t3.slice(0, 200), exams: s.exams });
+    });
+
+    /* Two tabs, the other way round: what one tab hands in must stay when the other tab, left inside that part, is
+       put aside again. A tab that is hidden keeps its part as it stands, from its own old picture of the sitting;
+       what the other tab saved meanwhile is further on, and nothing of it may be taken back. (The stale tab's save
+       replaced the whole sitting once: the part handed in was no longer handed in.) */
+    await step('K5 what one tab hands in stays when another tab is put aside', async () => {
+      const held = (x) => JSON.stringify(x && [x.partial, x.done, x.parts, x.a, x.at]);
+      ({ ctx, page } = await learner('the level exam, two tabs: the tab left in part 1', atExam(0)));
+      await toExam(page, 1);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const left = await examOf(page);
+      /* the exam is taken up in a second tab, and part 1 is handed in there */
+      const two = await newPage(ctx, 'the level exam, two tabs: the tab that hands part 1 in');
+      await fromHome(two, null);
+      await go(two, '');
+      const card = await tabOf(two);
+      await fromTab(two, 1);
+      const marked = await pressed(two, option(E.P1[0], E.P1[0].answer));
+      for (let i = 1; i < E.P1.length; i++) { await tap(two, exact('Siguiente'), 300); await tap(two, option(E.P1[i], E.P1[i].answer), 300); }
+      await tap(two, exact('Hoja de respuestas'), 400);
+      await tap(two, exact('Entregar'), 800);
+      const in1 = await examOf(two);
+      check(!!left && Array.isArray(left.done) && !left.done.length && /Seguir con la parte 1/.test(card) && marked && !!in1 && (in1.done || []).join() === 'P1' && !!in1.parts.P1 && in1.parts.P1.right === E.P1.length, 'two tabs: one is left in part 1 with an answer marked; the other takes the part up (the answer is marked there) and hands it in, every answer right', { left: left && left.done, card: card.slice(0, 200), in1: in1 && { done: in1.done, parts: in1.parts } });
+      /* the first tab is looked at again and left again: nothing is tapped in it */
+      await show(page);
+      await page.waitForTimeout(500);
+      let sh = await sheetsOf(page);
+      await hide(page);
+      await page.waitForTimeout(500);
+      let e = await examOf(page);
+      check(pausedWell(sh) && held(e) === held(in1), 'the first tab looked at again (its pause sheet) and put aside again, with no tap: part 1 is still handed in, with the score and the answers the other tab handed in', { sh: sh.map((x) => x.label), e: e && { done: e.done, parts: e.parts, a: e.a }, in1: in1 && { done: in1.done, parts: in1.parts, a: in1.a } });
+      /* a tap in it: «Seguir», and another answer marked on its own old paper */
+      await show(page);
+      await tap(page, exact('Seguir'), 400);
+      await tap(page, exact('Siguiente'), 300);
+      await tap(page, option(E.P1[1], (E.P1[1].answer % E.P1[1].options.length) + 1), 400);
+      e = await examOf(page);
+      check(held(e) === held(in1), 'an answer marked in the first tab, on its own old paper, takes nothing back either', e && { done: e.done, parts: e.parts, a: e.a });
+      /* it leaves by the quit sheet, which gives its own part up: what was handed in elsewhere stays, and its exam
+         tab shows the sitting as it is */
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      await tap(page, exact('Salir'), 900);
+      e = await examOf(page);
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && held(e) === held(in1) && t.includes('1 de 5 partes entregadas.') && /Seguir con la parte 2/.test(t), 'and when it leaves by the quit sheet («Salir»: its own part is given up), the part handed in from the other tab stays: its exam tab says «1 de 5 partes entregadas.» and offers «Seguir con la parte 2»', { e: e && { done: e.done, parts: e.parts }, tab: t.slice(0, 220) });
+      await ctx.close();
+
+      /* half a step on: the message of part 4 handed in from one tab, the other left at its writing box */
+      ({ ctx, page } = await learner('the level exam, two tabs: the tab left writing', atExam(3)));
+      await toExam(page, 4);
+      const whole = await normed(page, E.P4[0]);
+      await box(page).fill(E.P4[0].slice(0, Math.max(1, Math.floor(E.P4[0].length / 2))));
+      await page.waitForTimeout(200);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const writer = await newPage(ctx, 'the level exam, two tabs: the tab that hands the message in');
+      await fromHome(writer, null);
+      await go(writer, '');
+      await tabOf(writer);
+      await fromTab(writer, 4);
+      await box(writer).fill(E.P4[0]);
+      await writer.waitForTimeout(250);
+      await tap(writer, 'Entregar y evaluarme', 500);
+      await tap(writer, exact('Entregar'), 800);
+      const in4 = await examOf(writer);
+      await show(page);
+      await page.waitForTimeout(500);
+      sh = await sheetsOf(page);
+      await hide(page);
+      await page.waitForTimeout(500);
+      e = await examOf(page);
+      check(pausedWell(sh) && !!in4 && in4.p4In === true && !!e && e.p4In === true && !!e.text && e.text[0] === whole && e.at === in4.at, 'the message of part 4 handed in from one tab while the other was left at its writing box with half of it: put aside again, that tab does not take the hand-in back (the sitting still says that the message is handed in, and holds the whole message)', { in4: in4 && { p4In: in4.p4In, text: in4.text }, e: e && { p4In: e.p4In, text: e.text } });
+      /* a whole exam on: the other tab finishes and passes. Its last save is written here as that tab writes it (the
+         result LevelExam saves with the fifth part: walking five parts would add minutes to this test), and the
+         tab left at the writing box is put aside once more */
+      const passed = await writer.evaluate(([key, lv, n1, n2, n3]) => {
+        const C = window.gnCourse;
+        const save = JSON.parse(localStorage.getItem(key));
+        const had = save.exams[lv];
+        const parts = { P1: { right: n1, of: n1 }, P2: { right: n2, of: n2 }, P3: { right: n3, of: n3 }, P4: { self: 7, selfOf: 9 }, P5: { self: 7, selfOf: 9 } };
+        const r = C.examResult(parts, 'self');
+        const at = Date.now();
+        save.exams[lv] = { level: lv, parts, apto: r.apto, comprension: r.comprension, groupC: r.groupC, groupP: r.groupP, mode: r.mode, at, recheck: C.addDays(C.today(at), 2), done: ['P1', 'P2', 'P3', 'P4', 'P5'], a: had.a, picks: had.picks, text: had.text, take: {}, rate: had.rate, used: had.used, started: had.started, p2Read: false };
+        localStorage.setItem(key, JSON.stringify(save));
+        return save.exams[lv];
+      }, [KEY, 'A1', E.P1.length, E.P2.length, E.P3[0].need]);
+      await writer.close();
+      await show(page);
+      await page.waitForTimeout(500);
+      await hide(page);
+      await page.waitForTimeout(500);
+      e = await examOf(page);
+      check(!!passed && passed.apto === true && !!e && e.partial !== true && e.apto === true && (e.done || []).length === 5 && e.at === passed.at, 'the exam finished and passed in the other tab meanwhile (its save written as that tab writes it): the tab left at the writing box, put aside again, does not put its sitting in the result\'s place', { passed: passed && { apto: passed.apto, at: passed.at }, e: e && { partial: e.partial, apto: e.apto, done: e.done, at: e.at } });
+      /* and when that tab leaves its part by the pause sheet, its exam tab shows the result */
+      await show(page);
+      await tap(page, exact('Salir del examen'), 900);
+      e = await examOf(page);
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && !/EN CURSO/.test(t) && !!e && e.partial !== true && e.apto === true && e.at === passed.at, 'left by its pause sheet, that tab shows the exam tab with no sitting under way, and the result is still the one saved', { tab: t.slice(0, 220), e: e && { partial: e.partial, apto: e.apto } });
+    });
+
+    await step('K5 a tab that is behind: a second attempt given up, and a sitting out of its days', async () => {
+      const held = (x) => JSON.stringify(x && [x.partial, x.done, x.parts, x.a, x.at]);
+      const handIn1 = async (pg) => {
+        for (let i = 0; i < E.P1.length; i++) { if (i) await tap(pg, exact('Siguiente'), 300); if (!(await pressed(pg, option(E.P1[i], E.P1[i].answer)))) await tap(pg, option(E.P1[i], E.P1[i].answer), 300); }
+        await tap(pg, exact('Hoja de respuestas'), 400);
+        await tap(pg, exact('Entregar'), 800);
+      };
+      /* a learner whose last exam was not passed takes it again: «Otra vez», part 1, an answer */
+      const failed = notPassed();
+      ({ ctx, page } = await learner('the level exam, two tabs: a second attempt begun', Object.assign(atTest(), { exams: { A1: failed } })));
+      await tabOf(page);
+      await tap(page, exact('Otra vez'), 800);
+      await tap(page, 'Empezar la parte 1', 800);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const begun = await examOf(page);
+      /* the other tab takes the attempt up and hands part 1 in */
+      const two = await newPage(ctx, 'the level exam, two tabs: the second attempt taken up');
+      await fromHome(two, null);
+      await go(two, '');
+      await tabOf(two);
+      await fromTab(two, 1);
+      await handIn1(two);
+      const in1 = await examOf(two);
+      /* the first tab gives its part up by the quit sheet. For that tab nothing is handed in, so its «Salir» puts
+         the last result back in the sitting's place: but a part was handed in elsewhere meanwhile, and it stays */
+      await show(page);
+      await tap(page, exact('Seguir'), 400);
+      await tap(page, { aria: 'Salir del examen' }, 500);
+      await tap(page, exact('Salir'), 900);
+      let e = await examOf(page);
+      t = await text(page);
+      check(!!begun && begun.partial === true && !!begun.prev && begun.prev.at === failed.at && !!in1 && (in1.done || []).join() === 'P1' && (await screenOf(page)) === 'ExamTab' && held(e) === held(in1) && !!e.prev && e.prev.at === failed.at && t.includes('1 de 5 partes entregadas.') && /Seguir con la parte 2/.test(t), 'a second attempt begun in one tab (the last result rides along) and taken up in another, where part 1 is handed in; the first tab then gives its part up by the quit sheet: the part handed in stays (the last result does not take the sitting\'s place), and its exam tab says «1 de 5 partes entregadas.»', { begun: begun && { partial: begun.partial, prev: !!begun.prev }, in1: in1 && in1.done, e: e && { partial: e.partial, done: e.done, prev: !!e.prev }, tab: t.slice(0, 220) });
+      await ctx.close();
+
+      /* the other way round: the attempt is given up in one tab before any part is handed in (its «Salir» puts the
+         last result back in the save) while the other tab is still inside its part. That tab goes on, and what it
+         hands in is saved: the result that went back is the one its sitting began from, not something further on */
+      ({ ctx, page } = await learner('the level exam, two tabs: a second attempt given up elsewhere', Object.assign(atTest(), { exams: { A1: failed } })));
+      await tabOf(page);
+      await tap(page, exact('Otra vez'), 800);
+      await tap(page, 'Empezar la parte 1', 800);
+      await tap(page, option(E.P1[0], E.P1[0].answer), 300);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const kept = await examOf(page);
+      const other = await newPage(ctx, 'the level exam, two tabs: the tab that gives the second attempt up');
+      await fromHome(other, null);
+      await go(other, '');
+      await tabOf(other);
+      await fromTab(other, 1);
+      await tap(other, { aria: 'Salir del examen' }, 500);
+      await tap(other, exact('Salir'), 900);
+      const back = await examOf(other);
+      await show(page);
+      await tap(page, exact('Seguir'), 400);
+      await handIn1(page);
+      e = await examOf(page);
+      check(!!kept && kept.partial === true && !!kept.prev && kept.prev.at === failed.at && !!back && back.partial !== true && back.at === failed.at && !!e && e.partial === true && (e.done || []).join() === 'P1' && !!e.parts.P1 && e.parts.P1.right === E.P1.length && !!e.prev && e.prev.at === failed.at, 'a second attempt under way in two tabs, nothing handed in yet: one tab gives it up by the quit sheet (the last result is back in the save); the other tab, left inside part 1, goes on and hands the part in: the part is saved, with the last result riding along', { kept: kept && { partial: kept.partial, prev: !!kept.prev }, back: back && { partial: back.partial, at: back.at }, e: e && { partial: e.partial, done: e.done, parts: e.parts, prev: !!e.prev } });
+      await ctx.close();
+
+      /* a sitting out of its days. A tab is left inside part 3 with two parts handed in; eight days on, the exam is
+         begun again in another tab and its part 1 handed in. The tab left behind, put aside again, holds a sitting
+         that no longer counts: it must not put it back in the new one's place */
+      ({ ctx, page } = await learner('the level exam, two tabs: a sitting out of its days', atExam(2)));
+      await toExam(page, 3);
+      await tap(page, exact(E.P3[0].points[0]), 300);
+      await hide(page);
+      await page.clock.fastForward(8 * DAY);
+      await page.waitForTimeout(300);
+      const stale = await examOf(page);
+      const late = await newPage(ctx, 'the level exam, two tabs: the exam begun again eight days on');
+      await late.clock.install({ time: new Date(Date.now() + 8 * DAY) });
+      await fromHome(late, null);
+      await go(late, '');
+      const card = await tabOf(late);
+      await tap(late, { sel: '#gn-stage a[href="LevelExam.dc.html"]' }, 800);
+      await tap(late, 'Empezar la parte 1', 800);
+      await handIn1(late);
+      const fresh = await examOf(late);
+      await show(page);
+      await page.waitForTimeout(500);
+      await hide(page);
+      await page.waitForTimeout(500);
+      e = await examOf(page);
+      check(!!stale && (stale.done || []).join() === 'P1,P2' && /Pasaron más de 7 días/.test(card) && !!fresh && (fresh.done || []).join() === 'P1' && fresh.started !== stale.started && held(e) === held(fresh), 'a sitting with two parts handed in runs out of its days while a tab is left inside its part 3; the exam is begun again in another tab («Pasaron más de 7 días…») and part 1 handed in: the tab left behind, put aside again, does not put the old sitting back in the new one\'s place', { stale: stale && { done: stale.done, until: stale.until }, card: card.slice(0, 260), fresh: fresh && { done: fresh.done, started: fresh.started }, e: e && { done: e.done, started: e.started } });
+    });
+  }
+
+  /* ----- item 6: a week test or a mini exam left under way is kept, and opens where it was ----- */
+  {
+    const RESUMED = 'Seguís donde estabas.';
+    const clockOf = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+    /* the one line a way in says about a run: the question reached, of how many, and the time left */
+    const lineOf = (run) => 'Vas por la pregunta ' + (run.i + 1) + ' de ' + run.ids.length + ' y te quedan ' + clockOf(run.left) + '.';
+    /* where the runner says that the test goes on from where it was: in how many places, whether in its band and as a
+       polite status line; and the band's height */
+    const resumedOf = (pg) => pg.evaluate((say) => {
+      const h1 = document.querySelector('#gn-stage h1');
+      const band = h1 && h1.parentElement;
+      const own = [...document.querySelectorAll('#gn-stage *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes(say)));
+      const el = own[0];
+      return { said: own.length, inBand: !!(el && band && band.contains(el)), polite: !!(el && el.closest('[role="status"], [aria-live="polite"]')) && !(el && el.closest('[role="alert"], [aria-live="assertive"]')), h: band ? Math.round(band.getBoundingClientRect().height * 10) / 10 : -1 };
+    }, RESUMED);
+    const runsOf = async (pg) => { const x = (await saved(pg)) || {}; return x.runs && typeof x.runs === 'object' && !Array.isArray(x.runs) ? x.runs : {}; };
+    const toIntro = (pg) => tap(pg, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700);
+    const minutesOf = async (pg) => +((/reloj de (\d+) minutos/.exec(await text(pg)) || [])[1] || 0);
+    const toTab = (pg, name) => tap(pg, { sel: '#gn-stage nav a:has-text("' + name + '")' }, 600);
+    const CROSS = { aria: 'Salir de la prueba de la semana' };
+    const idsOf = (list) => list.map((x) => x.id).join();
+    /* a right answer as the runner holds it: an option's number, or a tile in each place */
+    const heldRight = (it, a) => (it.kind === 'choice' ? a === it.answer : Array.isArray(a) && a.length === it.tiles.length && a.every((x) => Number.isInteger(x)));
+    const miniGo = () => 'Seguir con el mini examen ' + W.mini.n;
+    const miniStart = () => 'Empezar el mini examen ' + W.mini.n;
+    const miniAgain = () => 'Hacer otra vez el mini examen ' + W.mini.n;
+    const linkCount = (pg, aria) => pg.locator('#gn-stage a[aria-label="' + aria + '"]').count();
+
+    await step('K6 a week test with five answered, the page dropped', async () => {
+      ({ ctx, page } = await learner('a week test dropped', atTest()));
+      await toIntro(page);
+      const limit = 60 * (await minutesOf(page));
+      const intro = await text(page);
+      await tap(page, 'Empezar la prueba', 800);
+      const list = await itemsOf(page, W.test.items);
+      const N = list.length;
+      const before = await saved(page);
+      const band0 = await resumedOf(page);
+      for (let i = 0; i < 4; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
+      await answerOne(page, list[4], true);
+      await page.clock.runFor(90 * 1000);
+      const left0 = await leftOf(page);
+      await tap(page, 'Siguiente', 350);
+      s = await saved(page);
+      const r0 = (s.runs || {})[W.test.id];
+      check(limit > 0 && intro.includes('Empezar la prueba') && !intro.includes('Seguir con la prueba') && !!r0 && r0.i === 5 && Array.isArray(r0.ids) && r0.ids.join() === idsOf(list) && Array.isArray(r0.a) && r0.a.length === N && list.slice(0, 5).every((it, k) => heldRight(it, r0.a[k])) && r0.a.slice(5).every((x) => x === null) && r0.left <= left0 && r0.left >= left0 - 2 && r0.left <= limit - 89 && typeof r0.at === 'number' && r0.at > 0, 'five questions of a week test answered and left with «Siguiente»: the run is kept under the test\'s id, with its questions in order, the five answers, the question reached (the sixth) and the seconds left (' + left0 + ' of ' + limit + ')', r0 || { runs: s.runs });
+      check(kept(s) === kept(before), 'and nothing else is saved for it: no result, nothing in the notebook', { tests: s.tests, mistakes: (s.mistakes || []).length });
+      if (!r0) return;
+      /* the page is gone, and the app is opened again: the run is the one kept last (a page that is told it is
+         going keeps it once more, with the clock as it then stood) */
+      await reload(page);
+      const home = await screenOf(page);
+      const r = ((await saved(page)).runs || {})[W.test.id] || r0;
+      await toIntro(page);
+      t = await text(page);
+      check(home === 'Main' && r.i === 5 && JSON.stringify(r.a) === JSON.stringify(r0.a) && r.left <= r0.left && r.left >= r0.left - 3 && t.includes('Seguir con la prueba') && !t.includes('Empezar la prueba') && t.includes(lineOf(r)), 'the app opened again: the week path leads to the test\'s first page as it did, and the page offers «Seguir con la prueba» in the place of «Empezar la prueba», with one line: «' + lineOf(r) + '»', { run: r, page: t.slice(0, 400) });
+      await tap(page, 'Seguir con la prueba', 800);
+      const left1 = await leftOf(page);
+      const band1 = await resumedOf(page);
+      check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === 'Pregunta 6 de ' + N && left1 <= r.left && left1 >= r.left - 3, 'the runner opens on question 6 of ' + N + ', its clock no higher than it was (' + r.left + ' s were left)', { dots: await dotsOf(page), left1, left: r.left });
+      check(band0.said === 0 && band1.said === 1 && band1.inBand && band1.polite && band1.h === band0.h, 'and its band says once, in its note\'s place and as a polite status line, «' + RESUMED + '»', { before: band0, after: band1 });
+      /* the rest answered: every answer is right, the five from before the page was dropped among them */
+      await answerOne(page, list[5], true);
+      await tap(page, 'Siguiente', 300);
+      const band2 = await resumedOf(page);
+      for (let i = 6; i < N; i++) { await answerOne(page, list[i], true); if (i < N - 1) await tap(page, 'Siguiente', 250); }
+      const left2 = await leftOf(page);
+      await tap(page, exact('Terminar'), 600);
+      s = await saved(page);
+      const res = (s.tests || {})[W.test.id];
+      check(band2.said === 0 && band2.h === band0.h && !!res && res.score === N && res.of === N && !(s.mistakes || []).length, 'on the next question the band has its own note again; and the test finished, all ' + N + ' answers count as right: the five given before the page was dropped were kept', { band2, res, mistakes: (s.mistakes || []).length });
+      check(!!res && res.used >= limit - left2 && res.used <= limit - left2 + 1 && res.used >= limit - left0 && !(W.test.id in (s.runs || {})), '«Terminar» saves the result, with the time at the screen of both sittings, and takes the run away in the same change', { res, left0, left2, limit, runs: s.runs });
+      /* the result page left, and the app opened again: the result is the one saved when the run ended */
+      await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]:has-text("Siguiente")' }, 800);
+      const s2 = await saved(page);
+      await reload(page);
+      const s3 = await saved(page);
+      check(!!res && JSON.stringify((s2.tests || {})[W.test.id]) === JSON.stringify(res) && JSON.stringify((s3.tests || {})[W.test.id]) === JSON.stringify(res) && !(W.test.id in (s3.runs || {})) && !(await has(page, 'Seguir con la prueba')), 'the result is saved once: it is the same after its page is left and after the app is opened again, and no run comes back', { res, after: (s3.tests || {})[W.test.id], runs: s3.runs });
+    });
+
+    await step('K6 leaving a week test', async () => {
+      /* nothing answered: the page put aside keeps nothing, and the cross leaves at once */
+      ({ ctx, page } = await learner('a week test left with nothing answered', atTest()));
+      await toTest(page);
+      const list = await itemsOf(page, W.test.items);
+      const N = list.length;
+      const before = await saved(page);
+      await aside(page, MIN);
+      const none = await runsOf(page);
+      await tap(page, CROSS, 700);
+      s = await saved(page);
+      check(!Object.keys(none).length && (await screenOf(page)) === 'Main' && !Object.keys(s.runs || {}).length && kept(s) === kept(before), 'a week test with nothing answered, put aside and brought back, keeps no run, and its cross leaves at once: nothing is saved', { none, runs: s.runs, on: await screenOf(page) });
+      await toIntro(page);
+      check(await has(page, 'Empezar la prueba') && !(await has(page, 'Seguir con la prueba')), 'and its first page offers «Empezar la prueba», as before', (await text(page)).slice(0, 300));
+      await ctx.close();
+      /* answers given: the page hidden keeps the run, with the answer under way; «Salir sin guardar» takes it away */
+      ({ ctx, page } = await learner('a week test given up', atTest()));
+      await toTest(page);
+      await answerTo(page, list, 2);
+      const left0 = await leftOf(page);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const put = (await runsOf(page))[W.test.id];
+      await show(page);
+      await page.waitForTimeout(300);
+      check(!!put && put.i === 2 && heldRight(list[2], put.a[2]) && put.a.slice(3).every((x) => x === null) && put.left <= left0 && put.left >= left0 - 2, 'two questions left behind and a third answered, the page hidden: the run is kept as it stands, on the third question with the answer given to it', put || null);
+      await tap(page, CROSS, 500);
+      const sheet = await text(page);
+      await tap(page, 'Salir sin guardar', 700);
+      s = await saved(page);
+      check(/¿Salir de la prueba\?/.test(sheet) && /se pierden tus respuestas/.test(sheet) && (await screenOf(page)) === 'Main' && !(W.test.id in (s.runs || {})) && !(s.tests || {})[W.test.id], 'its cross asks first («se pierden tus respuestas»), and «Salir sin guardar» throws the answers away, as the sheet says: no run is left, and no result', { sheet: sheet.slice(-260), runs: s.runs, tests: s.tests });
+      await toIntro(page);
+      t = await text(page);
+      const limit = 60 * (await minutesOf(page));
+      await tap(page, /(Empezar|Seguir con) la prueba/, 800);
+      const left = await leftOf(page);
+      check(t.includes('Empezar la prueba') && !t.includes('Seguir con la prueba') && (await dotsOf(page)) === 'Pregunta 1 de ' + N && left <= limit && left >= limit - 3 && !(await resumedOf(page)).said, 'and the test starts again from its first question, on its whole clock', { intro: t.slice(0, 200), dots: await dotsOf(page), left, limit });
+      await ctx.close();
+      /* the same for a test opened again after the page was dropped */
+      ({ ctx, page } = await learner('a week test opened again and given up', atTest()));
+      await toTest(page);
+      for (let i = 0; i < 2; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
+      await reload(page);
+      await toIntro(page);
+      await tap(page, 'Seguir con la prueba', 800);
+      const at = await dotsOf(page);
+      await tap(page, CROSS, 500);
+      const asks = /¿Salir de la prueba\?/.test(await text(page));
+      await tap(page, 'Salir sin guardar', 700);
+      s = await saved(page);
+      await toIntro(page);
+      check(at === 'Pregunta 3 de ' + N && asks && !(W.test.id in (s.runs || {})) && await has(page, 'Empezar la prueba') && !(await has(page, 'Seguir con la prueba')), 'a test opened again on its third question and left by «Salir sin guardar»: the cross asks first there too, and no run is left', { at, asks, runs: s.runs });
+    });
+
+    await step('K6 a day\'s three questions are never kept', async () => {
+      ({ ctx, page } = await learner('a day\'s step dropped', atDay()));
+      await toDayExam(page);
+      const list = await itemsOf(page, W.day.exam);
+      const whole = await leftOf(page);
+      const before = await saved(page);
+      await answerOne(page, list[0], true);
+      await tap(page, 'Siguiente', 300);
+      const one = await runsOf(page);
+      await answerOne(page, list[1], true);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const two = await runsOf(page);
+      await show(page);
+      await page.waitForTimeout(300);
+      s = await saved(page);
+      check((await dotsOf(page)) === 'Pregunta 2 de ' + list.length && !Object.keys(one).length && !Object.keys(two).length && kept(s) === kept(before), 'a day\'s exam-style step left on its second question with «Siguiente», and then hidden with that question answered: no run is kept for it, and no result', { dots: await dotsOf(page), one, two });
+      await reload(page);
+      await toDayExam(page);
+      const left = await leftOf(page);
+      check((await dotsOf(page)) === 'Pregunta 1 de ' + list.length && left <= whole && left >= whole - 3 && !(await resumedOf(page)).said && !Object.keys(await runsOf(page)).length, 'and the app opened again, the step starts from its first question on its whole clock, with no word about going on', { dots: await dotsOf(page), left, whole });
+    });
+
+    await step('K6 what does not fit in `runs` is dropped alone', async () => {
+      ({ ctx, page } = await learner('runs that do not fit', atTest()));
+      await toIntro(page);
+      const seconds = 60 * (await minutesOf(page));
+      /* the tests of the level as the runner asks them: the written week tests and the ready mini exams, each with the
+         questions the runner can ask (the right answer to each as the runner holds an answer) and its seconds; and
+         two ids that are no test: a week the level does not have, and a week test that is not written yet */
+      const T = await page.evaluate(([seconds]) => {
+        const C = window.gnCourse;
+        C.setLevel('A1');
+        const can = (it) => !!it && typeof it === 'object' && (it.kind === 'choice' ? Array.isArray(it.options) && it.options.length > 1 && Number.isInteger(it.answer) && it.answer >= 1 && it.answer <= it.options.length : it.kind === 'build' ? Array.isArray(it.tiles) && it.tiles.length > 1 : it.kind === 'spell' ? typeof it.answer === 'string' && it.answer.trim() !== '' : false);
+        const shape = (ids) => ids.map((x) => (typeof x === 'string' ? C.item(x) : x)).filter(can).map((it) => ({ id: it.id, kind: it.kind, right: it.kind === 'build' ? it.tiles.map((_, k) => k) : it.answer, options: (it.options || []).length }));
+        const all = C.sessions();
+        const weeks = all.filter((x) => x.kind === 'test' && x.ready).map((x) => ({ id: x.id, seconds, items: shape(C.unit(x.unit).test || []) }));
+        const minis = C.minis('A1').filter((m) => m.ready).map((m) => ({ id: m.id, seconds: m.seconds, items: shape(m.items) }));
+        const unwritten = all.filter((x) => x.kind === 'test' && !x.ready)[0];
+        return { tests: weeks.concat(minis).filter((x) => x.items.length > 4), ghost: C.sid(C.units().length + 40, 't'), unwritten: unwritten ? unwritten.id : null };
+      }, [seconds]);
+      await tap(page, { aria: 'Cerrar' }, 600);
+      const mine = T.tests.filter((x) => x.id === W.test.id)[0];
+      const spare = T.tests.filter((x) => x.id !== W.test.id);
+      if (!mine || spare.length < 2) { pass('fewer than three tests are written: runs that do not fit are not walked'); return; }
+      /* a run that fits: the first n questions answered right and left behind */
+      const good = (x, n) => ({ ids: x.items.map((it) => it.id), a: x.items.map((it, k) => (k < n ? it.right : null)), i: n, left: x.seconds - 500, at: Date.now() - HOUR });
+      const first = (x, kind) => x.items.findIndex((it) => it.kind === kind);
+      /* one thing wrong in each, in a run that fits otherwise (undefined: this test has no question of that kind) */
+      const WRONG = [
+        ['a word in the run\'s place', () => 'x'],
+        ['a list in the run\'s place', (x) => [good(x, 2)]],
+        ['the question reached written as a word', (x) => Object.assign(good(x, 2), { i: '2' })],
+        ['a question reached past the last', (x) => Object.assign(good(x, 2), { i: x.items.length })],
+        ['the seconds left written as a word', (x) => Object.assign(good(x, 2), { left: String(x.seconds - 500) })],
+        ['more seconds than the test has', (x) => Object.assign(good(x, 2), { left: x.seconds + 1 })],
+        ['no seconds left', (x) => Object.assign(good(x, 2), { left: 0 })],
+        ['no moment of saving', (x) => { const r = good(x, 2); delete r.at; return r; }],
+        ['an answer that is no option', (x) => { const c = first(x, 'choice'); if (c < 0) return undefined; const r = good(x, c + 1); r.a[c] = x.items[c].options + 1; return r; }],
+        ['a tile placed twice', (x) => { const b = first(x, 'build'); if (b < 0) return undefined; const r = good(x, b + 1); r.a[b] = r.a[b].map(() => 0); return r; }],
+        ['an answer to a question not reached', (x) => { const r = good(x, 2); r.a[3] = x.items[3].right; return r; }],
+        ['a question left behind with no answer', (x) => { const r = good(x, 2); r.a[0] = null; return r; }],
+        ['a question fewer than the test asks', (x) => { const r = good(x, 2); r.ids = r.ids.slice(1); r.a = r.a.slice(1); return r; }],
+        ['the questions in another order', (x) => { const r = good(x, 2); r.ids = r.ids.slice().reverse(); return r; }],
+      ];
+      /* names that are no test, each with a run that would fit the learner's own test */
+      const NOTEST = [['a name that is no test', 'zz'], ['a day of the course', W.day.id], ['a week the level does not have', T.ghost], ['the runner\'s name for a mini exam', 'mini1']];
+      if (T.unwritten) NOTEST.push(['a week test that is not written yet', T.unwritten]);
+      const fits = good(mine, 2);
+      const base = await saved(page);
+      const tried = [];
+      const survived = [];
+      const skipped = [];
+      let intact = true;
+      let rest = true;
+      const seed = async (runs, tests) => {
+        const value = Object.assign({}, base, { runs, tests: Object.assign({}, base.tests, tests || {}) });
+        await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(value)]);
+        await reload(page);
+        await toTab(page, 'Examen');
+        await toTab(page, 'Camino');
+        const now = await saved(page);
+        if (kept(now) !== kept(value) || JSON.stringify(now.plan) !== JSON.stringify(value.plan) || JSON.stringify(now.seen) !== JSON.stringify(value.seen)) rest = false;
+        return now;
+      };
+      /* the first save: the names that are no test, a week test that has its result, and as many of the wrong runs
+         as there are tests left; then the other wrong runs, a test each */
+      let todo = WRONG.slice();
+      let extra = 0;
+      for (let round = 0; todo.length && round < 8; round++) {
+        const runs = { [W.test.id]: fits };
+        const put = [];
+        const free = spare.slice();
+        const tests = {};
+        if (round === 0) {
+          NOTEST.forEach(([label, key]) => { runs[key] = good(mine, 2); put.push([label, key]); });
+          const taken = free.filter((x) => /u\d+t$/.test(x.id))[0];
+          if (taken) { free.splice(free.indexOf(taken), 1); runs[taken.id] = good(taken, 2); tests[taken.id] = result(taken.id); put.push(['a week test that has its result', taken.id]); extra = 1; }
+        }
+        /* each wrong run on a test of its own; one that no free test can carry waits for the next save, and one
+           that none of the tests can carry (no question of its kind anywhere) is left out, and named */
+        const whole = free.length;
+        const later = [];
+        todo.forEach(([label, make]) => {
+          const at = free.findIndex((x) => make(x) !== undefined);
+          if (at < 0) { if (free.length === whole && whole === spare.length) skipped.push(label); else later.push([label, make]); return; }
+          const x = free.splice(at, 1)[0];
+          runs[x.id] = make(x);
+          put.push([label, x.id]);
+        });
+        todo = later;
+        const now = await seed(runs, tests);
+        const got = now.runs && typeof now.runs === 'object' ? now.runs : {};
+        put.forEach(([label, key]) => { tried.push(label); if (key in got) survived.push(label + ' (' + key + ')'); });
+        if (JSON.stringify(got[W.test.id]) !== JSON.stringify(fits)) intact = false;
+      }
+      check(tried.length === WRONG.length - skipped.length + NOTEST.length + extra && !survived.length && !todo.length, tried.length + ' runs that do not fit are dropped when the save is read back, each alone (' + tried.join('; ') + ')', { survived, skipped, left: todo.map((x) => x[0]) });
+      check(intact && rest, 'beside them the run that fits is kept as it was, and so is the rest of the save: the plan, the days, the results, the notebook', { intact, rest });
+      /* and `runs` itself something else than runs */
+      const odd = await seed('x');
+      check(!!odd.runs && typeof odd.runs === 'object' && !Array.isArray(odd.runs) && !Object.keys(odd.runs).length && rest, 'a word in the place of `runs` itself: the save is read without it, and the rest is kept', { runs: odd.runs, rest });
+      /* the run that fits is offered */
+      await seed({ [W.test.id]: fits });
+      await toIntro(page);
+      t = await text(page);
+      await tap(page, /(Empezar|Seguir con) la prueba/, 800);
+      check(t.includes('Seguir con la prueba') && t.includes(lineOf(fits)) && (await dotsOf(page)) === 'Pregunta 3 de ' + mine.items.length, 'and the run that fits is offered on the test\'s first page («' + lineOf(fits) + '») and opens on its third question', { intro: t.slice(0, 300), dots: await dotsOf(page) });
+    });
+
+    await step('K6 two tabs, each with a test under way', async () => {
+      if (!W.mini || !W.late) { pass('the course has no week test after its first mini exam\'s weeks: two tests under way in two tabs are not walked'); return; }
+      ({ ctx, page } = await learner('two tabs: a week test in tab one', atBoth()));
+      await toTest(page);
+      const list = await itemsOf(page, W.late.items);
+      for (let i = 0; i < 2; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
+      /* a second tab opens on the same save and begins the mini exam */
+      const two = await newPage(ctx, 'two tabs: the mini exam in tab two');
+      await fromHome(two, null);
+      await go(two, '');
+      await toMini(two);
+      const mini = await itemsOf(two, W.mini.items);
+      for (let i = 0; i < 3; i++) { await answerOne(two, mini[i], true); await tap(two, 'Siguiente', 300); }
+      let r = await runsOf(two);
+      check(!!r[W.late.id] && r[W.late.id].i === 2 && !!r[W.mini.id] && r[W.mini.id].i === 3, 'two tabs: the first has a week test on its third question, the second begins the mini exam and reaches its fourth: both runs are in the save, each under its test', r);
+      /* tab one moves on: its change replaces its own run only */
+      await answerOne(page, list[2], true);
+      await tap(page, 'Siguiente', 300);
+      r = await runsOf(page);
+      check(!!r[W.late.id] && r[W.late.id].i === 3 && !!r[W.mini.id] && r[W.mini.id].i === 3, 'the first tab moves on to its fourth question: its own run is replaced, and the other tab\'s run stays as it was', r);
+      /* tab two gives the mini exam up: its run goes, the other tab's stays */
+      await tap(two, { aria: 'Salir del mini examen ' + W.mini.n }, 500);
+      await tap(two, 'Salir sin guardar', 700);
+      r = await runsOf(two);
+      check((await screenOf(two)) === 'ExamTab' && !!r[W.late.id] && r[W.late.id].i === 3 && !(W.mini.id in r), 'the second tab leaves the mini exam by «Salir sin guardar»: its run is taken away, and the week test\'s run stays', r);
+      /* tab one goes on, and does not bring the mini exam's run back */
+      await answerOne(page, list[3], true);
+      await tap(page, 'Siguiente', 300);
+      r = await runsOf(page);
+      check(!!r[W.late.id] && r[W.late.id].i === 4 && !(W.mini.id in r), 'the first tab moves on again: the run that the other tab took away does not come back', r);
+      /* tab two, back on the week path, reads the week test's run as tab one left it */
+      await toTab(two, 'Camino');
+      await toIntro(two);
+      t = await text(two);
+      check(!!r[W.late.id] && t.includes('Seguir con la prueba') && t.includes(lineOf(r[W.late.id])), 'and the second tab, back on the week path, offers the week test as the first tab left it: «' + (r[W.late.id] ? lineOf(r[W.late.id]) : '') + '»', t.slice(0, 400));
+    });
+
+    /* Two tabs and the same test. A tab that is behind must take no answers back from the one that is further: a
+       tab left in the runner keeps its run as it stands when it is hidden again, from its own old picture of it;
+       and a tab that rested on the test's first page since before the run began knows of no run, and starts one at
+       the first question. In both, the run that is further on stays in the save. (The tab behind replaced it once:
+       the answers of the tab in front were gone from the save until that tab saved again.) */
+    await step('K6 two tabs with the same test', async () => {
+      const same = (x, y) => JSON.stringify(x && [x.i, x.a, x.at]) === JSON.stringify(y && [y.i, y.a, y.at]);
+      ({ ctx, page } = await learner('two tabs, one test: the tab that will be left behind', atTest()));
+      /* a third tab rests on the test's first page, from before the run begins */
+      const rest = await newPage(ctx, 'two tabs, one test: the tab resting on the first page');
+      await fromHome(rest, null);
+      await go(rest, '');
+      await toIntro(rest);
+      /* the first tab answers two questions and is put aside */
+      await toTest(page);
+      const list = await itemsOf(page, W.test.items);
+      const N = list.length;
+      for (let i = 0; i < 2; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
+      await hide(page);
+      await page.waitForTimeout(300);
+      const behind = (await runsOf(page))[W.test.id];
+      /* a second tab takes the test up where it was, and answers three more */
+      const two = await newPage(ctx, 'two tabs, one test: the tab that goes on');
+      await fromHome(two, null);
+      await go(two, '');
+      await toIntro(two);
+      const offer = await text(two);
+      await tap(two, 'Seguir con la prueba', 800);
+      const at = await dotsOf(two);
+      for (let i = 2; i < 5; i++) { await answerOne(two, list[i], true); await tap(two, 'Siguiente', 300); }
+      const front = (await runsOf(two))[W.test.id];
+      check(!!behind && behind.i === 2 && offer.includes('Seguir con la prueba') && at === 'Pregunta 3 de ' + N && !!front && front.i === 5 && list.slice(0, 5).every((it, k) => heldRight(it, front.a[k])), 'two tabs: the first leaves a week test on its third question; the second takes it up there and reaches the sixth, with five answers kept', { behind: behind && behind.i, offer: offer.slice(0, 200), at, front: front && { i: front.i, a: front.a } });
+      /* the first tab is looked at again and left again, with no tap */
+      await show(page);
+      await page.waitForTimeout(500);
+      await hide(page);
+      await page.waitForTimeout(500);
+      let r = (await runsOf(page))[W.test.id];
+      check(same(r, front), 'the first tab looked at again and put aside again, with no tap: the run in the save is still the one that is further (the sixth question, its five answers)', { r: r && { i: r.i, a: r.a }, front: front && { i: front.i } });
+      /* the tab resting on the first page still offers to begin: it does, and leaves its first question behind */
+      const stale = await text(rest);
+      await tap(rest, 'Empezar la prueba', 800);
+      const first = await dotsOf(rest);
+      await answerOne(rest, list[0], true);
+      await tap(rest, 'Siguiente', 400);
+      r = (await runsOf(rest))[W.test.id];
+      check(stale.includes('Empezar la prueba') && first === 'Pregunta 1 de ' + N && same(r, front), 'the tab that rested on the test\'s first page (it still says «Empezar la prueba») begins at the first question and leaves it behind: the run that is further stays in the save', { stale: stale.slice(0, 160), first, r: r && { i: r.i, a: r.a } });
+      /* the tab in front goes on: its own run is the one it replaces */
+      await answerOne(two, list[5], true);
+      await tap(two, 'Siguiente', 300);
+      r = (await runsOf(two))[W.test.id];
+      check(!!r && r.i === 6 && list.slice(0, 6).every((it, k) => heldRight(it, r.a[k])), 'and the tab in front moves on to its seventh question: its run is kept as before', r && { i: r.i, a: r.a });
+      /* the first tab, still on its third question, gives the test up: what it throws away is its own old run */
+      const ahead = r;
+      await show(page);
+      await page.waitForTimeout(400);
+      await tap(page, CROSS, 500);
+      await tap(page, 'Salir sin guardar', 800);
+      r = (await runsOf(page))[W.test.id];
+      await toIntro(page);
+      t = await text(page);
+      check(same(r, ahead) && !!ahead && t.includes('Seguir con la prueba') && t.includes(lineOf(ahead)), 'the tab that was left behind gives the test up by «Salir sin guardar»: the run of the tab in front stays in the save, and that tab\'s week path now offers it («' + (ahead ? lineOf(ahead) : '') + '»)', { r: r && { i: r.i, a: r.a }, intro: t.slice(0, 300) });
+    });
+
+    for (const commit of PUBLISHED) {
+      await step('K6 a run through the build published before (' + commit + ')', async () => {
+        const dir = published(commit);
+        if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: a run is not taken through it'); return; }
+        ctx = await twoBuilds();
+        /* this build: a week test begun, three questions left behind */
+        page = await newPage(ctx, 'this build: a week test begun');
+        await fromHome(page, atTest());
+        await go(page, '');
+        const now = await buildOf(page);
+        await toTest(page);
+        const list = await itemsOf(page, W.test.items);
+        for (let i = 0; i < 3; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
+        await page.close();
+        /* the build published before, on the same save: it knows nothing of the run (its page offers the test as
+           new), and it saves a change of its own: the test's page opened and closed */
+        let old = await older(ctx, 'the build published before (' + commit + '): the test\'s page opened and closed', dir);
+        await fromHome(old, null);
+        await go(old, '');
+        const was = await buildOf(old);
+        const wrote = await saved(old);
+        const mine = (wrote.runs || {})[W.test.id];
+        await toIntro(old);
+        const offers = await text(old);
+        await tap(old, { aria: 'Cerrar' }, 700);
+        const through = await saved(old);
+        await old.close();
+        check(!!was && !!now && was !== now && !!mine && mine.i === 3 && offers.includes('Empezar la prueba') && !offers.includes('Seguir con la prueba') && wrote.cur === W.test.id && through.cur === null && JSON.stringify(through.runs) === JSON.stringify(wrote.runs), 'a week test left on its fourth question, then the build published before (' + was + '; this one is ' + now + ') opens the same save and saves a change of its own: it offers the test as new, and what it writes still holds the run, untouched', { was, now, mine: mine || null, cur: [wrote.cur, through.cur], runs: through.runs });
+        if (!mine) return;
+        /* this build again: the run is whole */
+        page = await newPage(ctx, 'this build again: the run came back whole');
+        await fromHome(page, null);
+        await go(page, '');
+        await toIntro(page);
+        t = await text(page);
+        await tap(page, /(Empezar|Seguir con) la prueba/, 800);
+        check(t.includes('Seguir con la prueba') && t.includes(lineOf(mine)) && (await dotsOf(page)) === 'Pregunta 4 de ' + list.length && (await resumedOf(page)).said === 1, 'back in this build the run is whole: the test\'s page says «' + lineOf(mine) + '» and the runner opens on question 4', { intro: t.slice(0, 300), dots: await dotsOf(page) });
+        await page.close();
+        /* the build published before takes the whole test: it saves the result, and carries the run along */
+        old = await older(ctx, 'the build published before (' + commit + '): the test taken', dir);
+        await fromHome(old, null);
+        await go(old, '');
+        const held = (await saved(old)).runs;
+        await toTest(old);
+        const asked = await itemsOf(old, await old.evaluate((u) => window.gnCourse.unit(u).test, W.test.unit));
+        for (let i = 0; i < asked.length; i++) { await answerOne(old, asked[i], true); await tap(old, i < asked.length - 1 ? 'Siguiente' : exact('Terminar'), 250); }
+        const after = await saved(old);
+        await old.close();
+        const res = (after.tests || {})[W.test.id];
+        check(!!res && res.score === asked.length && !!held && !!held[W.test.id] && JSON.stringify(after.runs) === JSON.stringify(held), 'the build published before then takes the test to its end: it saves the result, and the run, which it does not know, is still in what it writes', { res, runs: after.runs });
+        /* this build: the run is stale (its test has a result) and is dropped; the result stays */
+        page = await newPage(ctx, 'this build: the test was finished meanwhile');
+        await fromHome(page, null);
+        await go(page, '');
+        const path0 = await text(page);
+        await toTab(page, 'Examen');
+        await toTab(page, 'Camino');
+        s = await saved(page);
+        await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700).catch(() => {});
+        t = await text(page);
+        check(!(W.test.id in (s.runs || {})) && JSON.stringify((s.tests || {})[W.test.id]) === JSON.stringify(res) && !path0.includes('Seguir con la prueba') && !t.includes('Seguir con la prueba') && !t.includes('Empezar la prueba'), 'back in this build the run is stale (its test was finished meanwhile): it is dropped when the save is read, the result stays as the other build saved it, and no page offers to go on with the test', { runs: s.runs, res: (s.tests || {})[W.test.id], page: t.slice(0, 200) });
+      });
+    }
+
+    await step('K6 a mini exam under way, beside a week test', async () => {
+      if (!W.mini) { pass('no mini exam is ready: its run is not walked'); return; }
+      const both = !!W.late;
+      ({ ctx, page } = await learner('a mini exam dropped', both ? atBoth() : atMini()));
+      await toMini(page);
+      const mini = await itemsOf(page, W.mini.items);
+      const M = mini.length;
+      for (let i = 0; i < 2; i++) { await answerOne(page, mini[i], true); await tap(page, 'Siguiente', 300); }
+      await page.clock.runFor(45 * 1000);
+      /* the page is hidden, and then dropped */
+      const leftM = await leftOf(page);
+      await hide(page);
+      await page.waitForTimeout(300);
+      const put = (await runsOf(page))[W.mini.id];
+      await reload(page);
+      let r = await runsOf(page);
+      const m0 = r[W.mini.id];
+      await toTab(page, 'Examen');
+      t = await text(page);
+      check(!!put && put.i === 2 && put.left <= leftM && put.left >= leftM - 2 && !!m0 && m0.i === 2 && m0.ids.join() === idsOf(mini) && m0.left === put.left && m0.left <= W.mini.seconds - 44 && (await linkCount(page, miniGo())) === 1 && (((await page.locator('#gn-stage a[aria-label="' + miniGo() + '"]').textContent().catch(() => '')) || '').trim() === 'Seguir') && t.includes(lineOf(m0)) && (await linkCount(page, miniStart())) === 0, 'a mini exam with two questions left behind, the page hidden and dropped: the Examen tab\'s card offers «Seguir» in the place of «Empezar», with the line «' + (m0 ? lineOf(m0) : '…') + '»', { run: m0 || null, tab: t.slice(-420) });
+      if (!m0) return;
+      if (both) {
+        /* a week test begun after it, and dropped too */
+        await toTab(page, 'Camino');
+        await toTest(page);
+        const list = await itemsOf(page, W.late.items);
+        for (let i = 0; i < 4; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
+        await reload(page);
+        r = await runsOf(page);
+        await toIntro(page);
+        const intro = await text(page);
+        await tap(page, { aria: 'Cerrar' }, 600);
+        await toTab(page, 'Examen');
+        t = await text(page);
+        check(JSON.stringify(r[W.mini.id]) === JSON.stringify(m0) && !!r[W.late.id] && r[W.late.id].i === 4 && intro.includes('Seguir con la prueba') && intro.includes(lineOf(r[W.late.id])) && t.includes(lineOf(m0)), 'a week test begun after it and dropped as well: the two runs are kept side by side, each under its test, and each way in says its own line', { runs: r, intro: intro.slice(0, 300) });
+      } else pass('the course has no week test after its first mini exam\'s weeks: a week test\'s run beside the mini exam\'s is not walked');
+      await tap(page, { aria: miniGo() }, 800);
+      const left1 = await leftOf(page);
+      const said = await resumedOf(page);
+      check((await screenOf(page)) === 'Exam' && (await dotsOf(page)) === 'Pregunta 3 de ' + M && left1 <= m0.left && left1 >= m0.left - 3 && said.said === 1 && said.inBand && said.polite, '«Seguir» opens the mini exam on question 3 of ' + M + ', its clock no higher than it was, and the band says «' + RESUMED + '»', { dots: await dotsOf(page), left1, left: m0.left, said });
+      for (let i = 2; i < M; i++) { await answerOne(page, mini[i], true); await tap(page, i < M - 1 ? 'Siguiente' : exact('Terminar'), 250); }
+      s = await saved(page);
+      const res = (s.tests || {})[W.mini.id];
+      check(!!res && res.score === M && res.of === M && !(W.mini.id in (s.runs || {})) && (!both || !!(s.runs || {})[W.late.id]), 'finished, the mini exam\'s result is saved with every answer right (the two kept among them) and its run is taken away' + (both ? '; the week test\'s run stays' : ''), { res, runs: s.runs });
+      /* a mini exam can be taken again: its new run is kept beside its last result, and given up it leaves that result */
+      await tap(page, { sel: '#gn-stage a[href="ExamTab.dc.html"]:has-text("Siguiente")' }, 800);
+      const had = await text(page);
+      await tap(page, { aria: miniAgain() }, 800);
+      await answerOne(page, mini[0], true);
+      await tap(page, 'Siguiente', 300);
+      await reload(page);
+      await toTab(page, 'Examen');
+      t = await text(page);
+      r = await runsOf(page);
+      check(/Último resultado: \d+ de \d+/.test(had) && !!r[W.mini.id] && r[W.mini.id].i === 1 && t.includes(lineOf(r[W.mini.id])) && (await linkCount(page, miniGo())) === 1 && (await linkCount(page, miniAgain())) === 0, 'taken again («Otra vez») and dropped on its second question: the run is kept though the mini exam has a result (an older one), and the card offers «Seguir» with its line', { runs: r, tab: t.slice(-420) });
+      await tap(page, { aria: miniGo() }, 800);
+      await tap(page, { aria: 'Salir del mini examen ' + W.mini.n }, 500);
+      await tap(page, 'Salir sin guardar', 700);
+      s = await saved(page);
+      t = await text(page);
+      check((await screenOf(page)) === 'ExamTab' && !(W.mini.id in (s.runs || {})) && JSON.stringify((s.tests || {})[W.mini.id]) === JSON.stringify(res) && /Último resultado: \d+ de \d+/.test(t) && (await linkCount(page, miniAgain())) === 1, 'given up by «Salir sin guardar»: the run goes, and the last result stays on the card, with «Otra vez»', { runs: s.runs, res: (s.tests || {})[W.mini.id] });
+    });
+  }
+}
+
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
    run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
    run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
@@ -6921,6 +8819,7 @@ async function pastMidnight() {
   parts.push(['S', partS]);
   parts.push(['W', partW]);
   parts.push(['N', partN]);
+  parts.push(['K', partK]);
   for (const [name, fn] of parts) {
     if (!want(name)) continue;
     try {

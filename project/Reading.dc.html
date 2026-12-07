@@ -133,6 +133,8 @@ Guardado en tu cuaderno de errores. Vuelve mañana.
 <script type="text/x-dc" data-dc-script data-props='{"go":{"editor":null},"app":{"editor":null},"save":{"editor":null},"miss":{"editor":null},"reviewed":{"editor":null},"level":{"editor":null},"$preview":{"width":390,"height":844}}'>
 /* the designed moment: the reading of unit 1's review day (día 6) */
 const SID = 'a1u01d6';
+/* a tick of the stopwatch that comes this many ms late means the page was frozen meanwhile: that time is not counted */
+const LATE = 3000;
 /* how a word is looked up: one puso, lower case, letters only (a word keeps its tildes, accents and inner puso) */
 const keyOf = (t) => window.gnCourse.fold(t).replace(/[^\p{L}\p{M}\p{N}']+/gu, '').replace(/^'+|'+$/g, '');
 /* Guarani or Spanish, for lang and the typeface: Guarani shows a nasal vowel, g̃ or a puso inside a word; Spanish opens
@@ -155,21 +157,29 @@ this.state = props && props.go
 : { pick: null, checked: false, t: Math.round(limit * 0.53), word: -1 };
 }
 componentDidMount() {
-/* the stopwatch follows real time. It is advisory: nothing changes when the suggested time has passed */
+/* the stopwatch follows the time at the screen. It is advisory: nothing changes when the suggested time has passed,
+   nothing depends on it and nothing of it is saved */
 this.began = Date.now() - this.state.t * 1000;
 this.last = Date.now();
 this.timer = setInterval(() => {
 const now = Date.now();
-/* it stands still while the answer is up, and when the phone's clock is set back: it goes on from what it shows */
-if (this.state.checked || now < this.last - 1000) this.began = now - this.state.t * 1000;
+const hidden = document.visibilityState === 'hidden';
+/* it stands still while the answer is up, while the page is hidden (a call, the lock screen), when a tick comes more
+   than three seconds late (a page the phone froze with no word of it) and when the phone's clock is set back: it goes
+   on from what it shows */
+if (this.state.checked || hidden || now - this.last > LATE || now < this.last - 1000) this.began = now - this.state.t * 1000;
 this.last = now;
-if (this.state.checked) return;
+if (this.state.checked || hidden) return;
 const t = Math.min(599, Math.floor((now - this.began) / 1000));
 if (t !== this.state.t) this.setState({ t });
 }, 200);
+/* back in front: the time away is not counted, whichever comes first, this word of it or the late tick */
+this.onShow = () => { if (document.visibilityState !== 'hidden') { this.last = Date.now(); this.began = this.last - this.state.t * 1000; } };
+document.addEventListener('visibilitychange', this.onShow);
 }
 componentWillUnmount() {
 clearInterval(this.timer);
+document.removeEventListener('visibilitychange', this.onShow);
 }
 /* a reading lesson as the content writes it: kind 'reading' with one choice item of two or more options */
 skillOf(day) {

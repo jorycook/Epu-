@@ -17,6 +17,14 @@
 // With them, what an independent test found there: the day's page with the round left for later, measured on every
 // written day (a review row or none, both phones), the week test's result with the unit whole and weak areas, the
 // exam result's «Avisar» on its last row, and the goal screen after the progress was erased.
+// The states of «exams and the clock» are looked at with them, on both phones: the exam-style runner's band when the
+// learner is back from having put the page aside, the level exam's briefing with its line on the clocks, the pause
+// sheet over a part of the level exam that was put aside, the exam tab with what each part takes once the exam's
+// audio is in, the tab's card of a sitting with nothing handed in yet, a part opened again with the line about
+// the time that was left, and a week test and a mini exam left under way: the week test's first page and the tab's
+// card with the line that says where the test stands, and the runner opened again. A running part of the level exam
+// has no heading of its own, so its two states are reported with the states reached inside a screen; what can still
+// be wrong with their headings is an error there (a heading that is not an <h1> first, a sheet with no heading).
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2064,6 +2072,16 @@ async function fontsUsed(page, cdp, facts) {
       const shown = (el) => { for (let p = el; p && p !== host.parentElement; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; };
       return [...host.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(shown).map((h) => h.tagName.toLowerCase());
     };
+    /* the same, told apart: the headings of the page itself, and those of each sheet that is up */
+    const HEADS_APART = (name) => {
+      const host = document.querySelector('#gn-stage .sc-host[data-sc-name="' + name + '"]');
+      if (!host) return null;
+      const shown = (el) => { for (let p = el; p && p !== host.parentElement; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; };
+      const sheets = [...host.querySelectorAll('[role="dialog"][aria-modal="true"]')].filter(shown);
+      const all = [...host.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(shown);
+      const tag = (h) => h.tagName.toLowerCase();
+      return { page: all.filter((h) => !sheets.some((d) => d.contains(h))).map(tag), sheets: sheets.map((d) => all.filter((h) => d.contains(h)).map(tag)) };
+    };
     const stateKey = async (scr) => scr + '|' + crypto.createHash('sha1').update((await stageText(page)) + (await page.evaluate(() => document.querySelectorAll('#gn-stage *').length))).digest('hex').slice(0, 12);
     /* a second learner, further on: in the last written week (found from the course), the days before FAR_DAY done and
        that day open (its first day done and its second open, unless FAR_DAY says otherwise), with a mistake of a day
@@ -2416,14 +2434,26 @@ async function fontsUsed(page, cdp, facts) {
       const most = (list, f) => list.reduce((a, b) => (f(b) > f(a) ? b : a), list[0]);
       let n = 0;
       let cutAll = 0;
-      /* one state: reached on the 390x844 phone and looked at, then reached again on the small phone and measured */
-      const seeState = async (scr, label, url, steps, says, fits) => {
+      /* one state: reached on the 390x844 phone and looked at, then reached again on the small phone and measured.
+         `inside` marks a state of a view that has no heading of its own (a running part of the level exam, where a
+         sheet's <h2> is the first heading there is): what the headings rule finds in it is reported with the states
+         reached inside a screen, as the crawl's and the walk's are, not with the screens as they open. A question
+         page of an exam has no <h1> on purpose (the shell gives the focus to a page's <h1> after a tap that takes
+         its own control away: there every tap would say the title again), so the report is all the rule can be
+         for it. What can still be wrong in such a state is an error, here: a heading of the page itself that is
+         not an <h1> first, or a sheet that is up without a heading of its own to start on (the heading that takes
+         the focus when the sheet opens) */
+      const seeState = async (scr, label, url, steps, says, fits, inside) => {
         const reach = async (pg) => { await pg.goto(L.base + url); await ready(pg, 250); for (const st of steps || []) await st(pg); await pg.waitForTimeout(150); };
         let t = '';
         try { await reach(page); t = await stageText(page); } catch (e) { ok(false, `${scr} (${label}): the state should be reached`, String(e.message).split('\n')[0]); return; }
         const said = says instanceof RegExp ? says.test(t) : t.includes(says);
         ok(said && (await screenName(page)) === scr, `${scr} (${label}): the screen should be in that state (it says «${says}»)`, t.slice(0, 240));
-        await look(scr, `${scr} (${label})`);
+        await look(scr, inside ? `${scr} → ${label}` : `${scr} (${label})`);
+        if (inside) {
+          const hs = await page.evaluate(HEADS_APART, scr);
+          ok(!!hs && (!hs.page.length || hs.page[0] === 'h1') && hs.sheets.every((list) => /^h[1-3]$/.test(list[0] || '')), `${scr} (${label}): a state with no heading of its own may show no heading but an <h1> first, and a sheet that is up starts on its own heading`, JSON.stringify(hs));
+        }
         if (fits) { const wrong = await page.evaluate(fits); ok(!wrong, `${scr} (${label}): what it shows should fit`, wrong); }
         const slug = (scr + '-' + label).replace(/[^\w]+/g, '_').slice(0, 70);
         await shot(page, 'new-' + slug);
@@ -2721,8 +2751,153 @@ async function fontsUsed(page, cdp, facts) {
         await page.unroute(FILE, cutCourse);
         await sp.unroute(FILE, cutCourse);
       }
+      /* ---------- exams and the clock: the states these screens gained ----------
+         A page put aside and brought back (this Chromium never says «hidden» by itself: the page is told what a
+         phone tells it, visibilityState and the event, and then that it is visible again). The exam-style runner's
+         band then says, in its note's place, that the clock waited: the line lies inside the band, under its title,
+         on a week test (whose note takes two lines) and on a day's step (one line); a run opened again says its own
+         line in the same place, and is measured the same way. The level exam's states follow, and then the tests
+         left under way. */
+      {
+        const away = async (pg) => {
+          await pg.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+          await pg.waitForTimeout(150);
+          await pg.evaluate(() => { delete document.visibilityState; delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
+          await pg.waitForTimeout(350);
+        };
+        const bandFits = () => {
+          const line = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((el) => /El reloj esperó mientras no estabas\.|Seguís donde estabas\./.test(el.textContent))[0];
+          const head = document.querySelector('#gn-stage h1');
+          const band = head && head.parentElement;
+          if (!line || !band || !band.contains(line)) return 'no status line in the band';
+          const a = line.getBoundingClientRect();
+          const b = band.getBoundingClientRect();
+          const c = head.getBoundingClientRect();
+          return a.height < 1 || a.top < c.bottom - 0.5 || a.bottom > b.bottom + 0.5 || a.left < b.left - 0.5 || a.right > b.right + 0.5 ? `the line (${a.left.toFixed(0)},${a.top.toFixed(0)} to ${a.right.toFixed(0)},${a.bottom.toFixed(0)}) is not under the title inside the band (which ends at ${b.bottom.toFixed(0)})` : '';
+        };
+        await seeState('Exam', 'a week test, back from being put aside', hook('Exam', Object.assign({}, SAMPLE, { set: 'test' })), [away], 'El reloj esperó mientras no estabas.', bandFits);
+        await seeState('Exam', 'a day\'s step, back from being put aside', hook('Exam', upTo(D1, { g: 2 })), [away], 'El reloj esperó mientras no estabas.', bandFits);
+        /* the level exam. Its briefing says that the clocks wait, and with that line (three lines of text where there
+           were two) its rules still end above the button, none of them under the fold. A part on its own clock, put
+           aside: the pause sheet stays up when the page is back, on a ground that covers the whole paper and lets
+           nothing of it be read */
+        const briefFits = () => {
+          const sc = document.querySelector('#gn-stage [data-paper-scroll]');
+          if (!sc) return 'no briefing to measure';
+          return sc.scrollHeight > sc.clientHeight + 0.5 ? `${sc.scrollHeight - sc.clientHeight} px of the briefing lie under the fold, behind the button` : '';
+        };
+        const pauseCovers = () => {
+          const host = document.querySelector('#gn-stage > .sc-host');
+          const sheet = document.querySelector('#gn-stage [role="dialog"][aria-modal="true"]');
+          if (!host || !sheet) return 'no pause sheet';
+          const ground = sheet.parentElement;
+          const a = host.getBoundingClientRect();
+          const b = ground.getBoundingClientRect();
+          const c = sheet.getBoundingClientRect();
+          const bg = getComputedStyle(ground).backgroundColor;
+          if (!/^rgb\(/.test(bg)) return 'the ground under the pause sheet lets the paper be read: ' + bg;
+          if (Math.abs(b.left - a.left) > 0.5 || Math.abs(b.top - a.top) > 0.5 || Math.abs(b.right - a.right) > 0.5 || Math.abs(b.bottom - a.bottom) > 0.5) return `the ground (${b.left.toFixed(0)},${b.top.toFixed(0)} to ${b.right.toFixed(0)},${b.bottom.toFixed(0)}) does not cover the screen`;
+          return c.top < a.top - 0.5 || c.bottom > a.bottom + 0.5 || c.left < a.left - 0.5 || c.right > a.right + 0.5 ? 'the pause sheet leaves the frame' : '';
+        };
+        await seeState('LevelExam', 'the briefing, which says that the clocks wait', hook('LevelExam', SAMPLE), [], 'Cada parte tiene su reloj; si la app se interrumpe, espera.', briefFits);
+        await seeState('LevelExam', 'part 1 put aside, the pause sheet over the paper', hook('LevelExam', SAMPLE), [tapOn('Empezar la parte 1', 700), away], 'La parte se detuvo porque la app se interrumpió.', pauseCovers, true);
+        /* the exam tab once the exam's audio is in: each row says what its part takes, the listening one with its
+           audios («2 audios · cerca de 1 min», the longest of the five): it stands at the right of the part's name
+           and does not run into it */
+        const audioIn = async (pg) => { await pg.waitForFunction(() => { const x = (window.__gnExtra || {})['exam-a1']; const it = x && x.parts && x.parts.P2 && x.parts.P2.tasks[0] && x.parts.P2.tasks[0].items[0]; return !it || window.gnCourse.soundState(it.id) !== 'coming'; }, null, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(300); };
+        const rowsFit = () => {
+          const flat = (el) => el.innerText.replace(/\s+/g, ' ').trim();
+          const box = [...document.querySelectorAll('#gn-stage div')].filter((d) => d.children.length === 5 && [...d.children].every((r, k) => r.children.length === 3 && flat(r.children[0]) === String(k + 1)))[0];
+          if (!box) return 'no rows to measure';
+          const bad = [...box.children].filter((r) => {
+            const words = document.createRange();
+            words.selectNodeContents(r.children[1]);
+            return words.getBoundingClientRect().right > r.children[2].getBoundingClientRect().left - 4 || r.children[2].getBoundingClientRect().right > r.getBoundingClientRect().right + 0.5;
+          }).map((r) => flat(r));
+          return bad.length ? 'what a part takes runs into its name: ' + bad.join(' ; ') : '';
+        };
+        await seeState('ExamTab', 'what each part takes, the exam\'s audio in', hook('ExamTab', SAMPLE), [audioIn], /\d+ audios? · (cerca de|unos) \d+ min/, rowsFit);
+        /* a part of the level exam left under way (five minutes of part 1 spent, nothing handed in): the tab's card
+           says so in words that read well with no part handed in; the part opened again goes on from what was left,
+           and the line that says so lies between the band and the paper, which starts under it */
+        const underWay = Object.assign({}, SAMPLE, { exams: { A1: { level: 'A1', partial: true, apto: false, done: [], parts: {}, a: {}, picks: {}, text: {}, take: {}, rate: {}, used: { P1: 300 }, started: day(0), until: day(6), at: Date.now() - 3600e3 } } });
+        const lineFits = () => {
+          const line = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((el) => /Seguís con el tiempo que te quedaba\./.test(el.textContent))[0];
+          const band = line && line.previousElementSibling;
+          const paper = line && line.nextElementSibling;
+          if (!line || !band || !paper) return 'no line between the band and the paper';
+          const a = line.getBoundingClientRect();
+          const b = band.getBoundingClientRect();
+          const c = paper.getBoundingClientRect();
+          return a.height < 1 || a.top < b.bottom - 0.5 || a.bottom > c.top + 0.5 ? `the line (${a.top.toFixed(0)} to ${a.bottom.toFixed(0)}) does not lie between the band (which ends at ${b.bottom.toFixed(0)}) and the paper (which starts at ${c.top.toFixed(0)})` : '';
+        };
+        await seeState('ExamTab', 'a sitting with nothing handed in yet', hook('ExamTab', underWay), [audioIn], 'Todavía no entregaste ninguna parte.');
+        await seeState('LevelExam', 'part 1 opened again, the line about the time that was left', hook('LevelExam', underWay), [tapOn('Seguir con la parte 1', 700)], 'Seguís con el tiempo que te quedaba.', lineFits, true);
+        /* a week test and a mini exam left under way, each on its last question with a second gone from its clock:
+           the most that the line about it can say («Vas por la pregunta 20 de 20 y te quedan 19:59.»). The week
+           test's first page says the line over its button, on one line, and the button offers to go on; the Examen
+           tab's card says it beside «Seguir», where it ends before the button (at its longest it fills its box to
+           within a pixel on the 390-px phone, so it may take two lines, as the card's line about the last result
+           does: never more); and the runner opened again says, in its band's note's place, that the learner goes on
+           from where they were */
+        const going = await page.evaluate((tests) => {
+          const C = window.gnCourse;
+          C.setLevel('A1');
+          const whole = (it) => (it.kind === 'build' ? it.tiles.map((_, k) => k) : it.answer);
+          const runOf = (id) => { const t = C.asked(id); return t ? { ids: t.ids, a: t.items.map((it, k) => (k < t.ids.length - 1 ? whole(it) : null)), i: t.ids.length - 1, left: t.seconds - 1, at: Date.now() - 3600e3 } : null; };
+          const mini = C.minis('A1').filter((m) => m.ready && runOf(m.id))[0] || null;
+          const weeks = mini ? C.sessions().filter((s) => s.ready && s.unit <= mini.after) : [];
+          return { tests: tests.map((id) => ({ id, run: runOf(id) })).filter((x) => x.run), mini: mini ? { id: mini.id, run: runOf(mini.id), days: weeks.filter((s) => s.kind !== 'test').map((s) => s.id), tests: weeks.filter((s) => s.kind === 'test').map((s) => s.id) } : null };
+        }, W.units.map((u) => u.test));
+        const lineOf = (run) => `Vas por la pregunta ${run.i + 1} de ${run.ids.length} y te quedan ${Math.floor(run.left / 60)}:${String(run.left % 60).padStart(2, '0')}.`;
+        const goingFits = () => {
+          const stage = document.querySelector('#gn-stage');
+          const host = document.querySelector('#gn-stage > .sc-host');
+          const go = [...stage.querySelectorAll('a')].filter((a) => /Seguir con la prueba/.test(a.textContent))[0];
+          const line = [...stage.querySelectorAll('div, span')].filter((d) => !d.children.length && /^Vas por la pregunta \d+ de \d+ y te quedan \d+:\d\d\.$/.test(d.textContent.trim()))[0];
+          const card = [...stage.querySelectorAll('div')].filter((d) => d.firstElementChild && d.firstElementChild.textContent.trim() === 'Por área')[0];
+          if (!go || !line || !card) return 'no line between the test\'s areas and a button to go on';
+          const words = document.createRange();
+          words.selectNodeContents(line);
+          const a = words.getBoundingClientRect();
+          const b = go.getBoundingClientRect();
+          const c = card.getBoundingClientRect();
+          const h = host.getBoundingClientRect();
+          if (words.getClientRects().length !== 1) return `the line takes ${words.getClientRects().length} lines`;
+          if (a.left < h.left + 0.5 || a.right > h.right - 0.5) return `the line (${a.left.toFixed(0)} to ${a.right.toFixed(0)}) leaves the screen`;
+          return a.top < c.bottom - 0.5 || a.bottom > b.top + 0.5 || b.bottom > h.top + (844 - 34) * (h.height / 844) + 0.5 ? `the line (${a.top.toFixed(0)} to ${a.bottom.toFixed(0)}) does not lie between the areas (which end at ${c.bottom.toFixed(0)}) and the button (${b.top.toFixed(0)} to ${b.bottom.toFixed(0)}), or the button ends under the phone's own bar` : '';
+        };
+        const cardFits = () => {
+          const stage = document.querySelector('#gn-stage');
+          const go = [...stage.querySelectorAll('a')].filter((a) => /^Seguir con el mini examen \d+$/.test(a.getAttribute('aria-label') || ''))[0];
+          const line = [...stage.querySelectorAll('div, span')].filter((d) => !d.children.length && /^Vas por la pregunta \d+ de \d+ y te quedan \d+:\d\d\.$/.test(d.textContent.trim()))[0];
+          if (!go || !line) return 'no line beside a button to go on';
+          const words = document.createRange();
+          words.selectNodeContents(line);
+          const a = words.getBoundingClientRect();
+          const b = go.getBoundingClientRect();
+          if (go.textContent.trim() !== 'Seguir') return `the button says «${go.textContent.trim()}»`;
+          if (words.getClientRects().length > 2) return `the line takes ${words.getClientRects().length} lines beside the button`;
+          return a.right > b.left - 4 || a.bottom < b.top || a.top > b.bottom ? `the line (${a.left.toFixed(0)},${a.top.toFixed(0)} to ${a.right.toFixed(0)},${a.bottom.toFixed(0)}) does not end before the button beside it (${b.left.toFixed(0)},${b.top.toFixed(0)} to ${b.right.toFixed(0)},${b.bottom.toFixed(0)})` : '';
+        };
+        const t = going.tests[0];
+        const u = t && W.units.filter((x) => x.test === t.id)[0];
+        if (ok(!!u, 'a week test to leave under way: the course should have a whole unit whose test can be asked', going.tests.map((x) => x.id))) {
+          const st = upTo(byId(u.last), FULL, { cur: u.test, runs: { [t.id]: t.run } });
+          await seeState('WeekTest', 'a test left under way', hook('WeekTest', st), [], lineOf(t.run), goingFits);
+          await seeState('Exam', 'a week test opened again where it was left', hook('Exam', Object.assign({}, st, { set: 'test' })), [], 'Seguís donde estabas.', bandFits);
+        }
+        if (ok(!!going.mini, 'a mini exam to leave under way: the level should have one that is written')) {
+          const m = going.mini;
+          const done = {};
+          m.days.forEach((id) => { done[id] = FULL; });
+          const tests = {};
+          m.tests.forEach((id) => { tests[id] = result(id); });
+          await seeState('ExamTab', 'a mini exam left under way', hook('ExamTab', { level: 'A1', plan: { start: day(-(m.days.length + m.tests.length)), target: null, pace: 'fit', minutes: 30 }, done, tests, runs: { [m.id]: m.run } }), [audioIn], lineOf(m.run), cardFits);
+        }
+      }
       await smallCtx.close();
-      note(`${n} states of «saying it yourself, and the good moments» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);
+      note(`${n} states of «saying it yourself, and the good moments» and of «exams and the clock» looked at on both phones in ${((Date.now() - t0) / 1000).toFixed(0)} s (${W.days.length} written days, ${W.units.length} whole units; ${cutAll} cut-offs at 375x667)`);
     }
     /* one tap deeper: each control of each screen (part way, then in the later week), once, and what it leads to */
     let crawled = 0;

@@ -127,7 +127,10 @@ exchange not shown, no play counted), and nothing starts by itself when it arriv
 the line then says «Podés escucharlo dos veces.». A clip that could not be loaded, or a voice turned off, is read from
 the exchange like a clip that is not recorded, and the line says which («No se pudo cargar el audio: leé lo que se
 dice.»); a question that has been read stays read. A clip that will not start (the phone's audio held elsewhere) says
-«No se pudo reproducir el audio: así se dice.»
+«No se pudo reproducir el audio: así se dice.» A clip that the page being hidden stopped before its end (a call, the
+lock screen) is not one of the two plays: the player goes back to how it stood, the line says what it said before,
+and the options stay shut if nothing had been heard out yet. Only that case is left uncounted: a clip stopped in any
+other way counts as it did, and so does the silent stand-in.
 A listening question whose clip is a voice model's carries the tag at the end of the player's line («Podés escucharlo
 dos veces.»), outside that line's live region.
 
@@ -588,6 +591,24 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   El reloj sigue mientras decidís.", "Eku'ejey · Seguir con la prueba" and "Salir sin guardar"; its scrim goes on
   with the test. The system's back presses the cross, so it asks too. (On the canvas alone the cross is a link, and
   the sheet shows in the prototype.) Designed moment: question 2 of 3 with an option pressed, 1:42.
+  The clock counts only the time at the screen, for all three sets. While the page is hidden the seconds left stand
+  still and the deadline is set again from them when the page is back; a tick that comes more than 3 seconds late (a
+  page frozen with no word of it) gives the gap back, and the clock set back takes the deadline back with it, as
+  before. The hold is one mechanism with a reason (`hold(why)`, `release(why)`; today the one reason is `'aside'`):
+  the clock stands while any reason holds it. On the return the band's note gives its place, until the next
+  question, to a polite status line said once, "El reloj esperó mientras no estabas."; the note keeps its room, so
+  nothing on the page moves. `used` in a saved result is the time at the screen. With the page in front the clock
+  at 0 still ends the run.
+  A week test or a mini exam left under way is kept as it stands (`save({ run: { id, ids, a, i, left } })`, the
+  engine's `runs`, under the test's id): at each "Siguiente", with the question the learner goes on to, and when the
+  page is hidden, with the answer under way. Nothing is kept with nothing answered, for a day's three questions, or
+  once the run has ended. Opened again from the test's first page or from the Examen tab, the runner starts on the
+  question reached with the answers and the seconds that were left (`app.runs[id]`, which the engine hands over
+  only while the run's questions are the ones the test asks), and the band's note gives its place, until the next
+  question, to "Seguís donde estabas." The result takes the run away in the same save, so `finish()` does nothing
+  for it; "Salir sin guardar" drops it (`save({ run: { id, drop: true } })`), and the cross of a run opened again
+  asks first, as it does for any test with something answered. The week test's clock is the engine's
+  (`gnCourse.TEST_SECONDS`), the one its first page tells.
   A third set, the mini exams (`set: 'mini1'` or `'mini2'`, from the Examen tab): the band reads "MINI EXAMEN 1", the
   questions are `gnCourse.mini`'s 20 on a 20-minute clock, the result is saved under its own id (`a1m1`) when the
   exam ends, and both ways out of the result page (the cross and "Siguiente") lead back to the Examen tab.
@@ -694,7 +715,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
 
 - Reading: passage Andika 16, lh 1.7, `lang="gn"`; tap a word for its Spanish (practice only); advisory stopwatch; strategy
   box "Pista · solo en la práctica"; clue marked after answering; verdict sheet with reasons. Designed moment: a1u01d6's
-  reading (the review day), unanswered, clock running. A word that can be tapped is a box of its own in its line, and
+  reading (the review day), unanswered, clock running. The stopwatch counts the time at the screen: it stands still
+  while the page is hidden and when a tick comes more than three seconds late (the guard the exam-style runner
+  has), and goes on from what it shows. Nothing depends on it and nothing of it is saved. A word that can be tapped is a box of its own in its line, and
   a line may break at a box's edge, so the signs that touch it go with it in a group that does not break: the stop,
   comma or colon after it and an opening ¿ or « before it (only where a space or the passage's end is on their other
   side; a hyphen or a colon between two words stays put). Without that the timetable of unit 5 day 3 showed
@@ -714,7 +737,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   the clip's own cues (`gnSound.cues`, `gnCourse.cueLine`), with the stand-in by the lines' lengths. The tag «voz
   sintética» stands at that line's right end when the clip is a voice model's.
 - WeekTest: intro ("Prueba de la semana", 20 preguntas, one 20-minute clock, "Por área" counts, "Empezar la prueba" → Exam set
-  'test') and result (score 56px, the result's `<h1>`: for a screen reader it says what it is, "Prueba de la semana: 16 de 20",
+  'test'; with the test left under way, `app.runs[sid]`, the button reads "Eku'ejey · Seguir con la prueba" and one
+  line over it says where the test stands, reckoned from the run: "Vas por la pregunta 6 de 20 y te quedan 14:26.")
+  and result (score 56px, the result's `<h1>`: for a screen reader it says what it is, "Prueba de la semana: 16 de 20",
   the words clipped to 1 px and the drawn "/ 20" hidden from it; the praise stamp by share ≥ 0.8 / ≥ 0.6 / else with Spanish "¡Excelente!" / "¡Muy bien!" /
   "Seguí practicando" and the Guarani accent from the glossary, bars per area with "Punto débil", "6 errores fueron a tu
   cuaderno", "Ver errores", "A la semana 2"). Designed moment: the result of a1u01t, 16/20 with Escucha weak. The
@@ -822,14 +847,31 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
 
 - ExamTab: under the title, "Cada nivel termina con un examen de cinco partes. Antes, dos mini exámenes repasan con
   reloj lo que ya hiciste." (a mini exam is week-test questions on a clock: it does not show the level exam's format,
-  and the line does not say so); "Examen de nivel · A1" card: "5 partes · unos 80 minutos · podés hacerlo en varios días"; the five parts listed with
-  minutes and how they are scored ("la app corrige" / "te evaluás con una guía" / "o tu docente"); two mini-exams, each
+  and the line does not say so); "Examen de nivel · A1" card: "5 partes · hasta 55 min · podés hacerlo en varios días"; the five parts listed with
+  what each takes and how they are scored ("la app corrige" / "te evaluás con una guía" / "o tu docente"). The times
+  are the engine's reckoning from the exam file and the clips (`gnCourse.examTimes`, the same one the exam's briefing
+  shows): a part on a clock says its limit ("hasta 25 min", "hasta 10 min", "hasta 15 min"); the listening part, with
+  its clips in, the time its audios take ("2 audios · cerca de 1 min" in the app with the recorded clips, "2 audios ·
+  unos 2 min" alone on the canvas, where the stand-in's pace is reckoned), with its clips on their way "2 audios ·
+  cargando el audio…" and no sum on the card, and with no clips its own clock ("hasta 20 min", the sum then "hasta
+  75 min"); the oral part what its task allows ("hasta 1 min"); the card's line is their sum rounded up to 5 minutes.
+  In each row the number is drawn large between its words. Under the rows, while the level's last unit is not
+  written: "Lo ideal: después de la unidad 8." in bold, then "Hoy hay 5 escritas. Lo entregado queda guardado."
+  (units counted as Progreso counts them); with the level written to its end: "Lo ideal: en la última semana,
+  después de la unidad 8. Lo entregado queda guardado." A sitting put aside shows "EN CURSO", five segments, "3 de
+  5 partes entregadas. Seguí hasta el domingo 13 de diciembre." and "Seguir con la parte 4"; with a first part left
+  under way and nothing handed in yet the line is "Todavía no entregaste ninguna parte. Seguí hasta el …" and the
+  button "Seguir con la parte 1". Two mini-exams, each
   made of the week tests of its half of the level (`gnCourse.minis`): not written yet, "20 min · mejor después de la
   unidad 8" and the chip "En preparación"; written but behind a week test still to take, "20 preguntas · 20 min" and the
   chip "Después de la semana 4"; open, "20 preguntas de las semanas 1 a 4 · 20 min" and the button "Empezar" (→ Exam,
-  `save({ set: 'mini1' })`); taken, "Último resultado: 18 de 20 · martes 10 de noviembre" and "Otra vez"; last result if any; a line: "Es una constancia de la app, no un certificado oficial.
+  `save({ set: 'mini1' })`); taken, "Último resultado: 18 de 20 · martes 10 de noviembre" and "Otra vez"; left under
+  way (`app.runs[id]`), "Vas por la pregunta 6 de 20 y te quedan 14:26." and the button "Seguir", blue as "Empezar"
+  is, whether or not the mini exam was taken before; last result if any; a line: "Es una constancia de la app, no un certificado oficial.
   En Paraguay no hay hoy un examen oficial de guaraní por niveles." Taken state shows "Apto · autoevaluado".
-- LevelExam (one component, every view): briefing (the five pruebas, two groups C and P, the rule: "Apto con 60 % en cada grupo y
+- LevelExam (one component, every view): briefing (under the title "Hasta 55 minutos, en una sesión o en varias.", the sum of
+  what the parts take; the five pruebas, each with what it takes as the exam tab says it, "hasta 25 min", "cerca de 1 min" over
+  "2 audios, dos veces", "hasta 1 min" over "1 tarea"; two groups C and P, the rule: "Apto con 60 % en cada grupo y
   ninguna parte por debajo de 40 %", sittings over up to 7 days, "Empezar la parte 1"); reading paper (one clock for the part,
   "Pregunta 3 de 3", answer sheet with ovals, "Marcar para revisar", "Entregar"); break and sound check ("Pausa", "Prueba de
   sonido" with the stand-in); listening (paced by the audio, played twice at A1, "Tiempo para responder"); mediation (a Guarani
@@ -850,6 +892,40 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   voice off, the whole part is read from its transcript (as when nothing is recorded), and the pause, the band and
   the transcript's note say which («No se pudo cargar el audio», «Apagaste la voz sintética»); the result and the
   teacher's text say that the recordings are being made only where the sound index has no file for the exam.
+  A part on a clock of its own (reading, mediation, writing in its `write` stage, and listening read from its
+  transcript) counts only the time at the screen. When the page is hidden, or a tick comes more than 3 seconds late,
+  the milliseconds left are kept (`holdPart`) and the pause sheet the listening part already had comes up with that
+  pause's own words: "En pausa", "La parte se detuvo porque la app se interrumpió. Cuando sigas, continúa desde donde
+  estaba.", "Seguir" and "Salir del examen". For these parts it stands on an ink ground that covers the paper (a
+  pause gives no reading time) and is named "Parte N en pausa"; over the listening part with audio the ground stays
+  translucent and the name "Escucha en pausa". "Seguir" sets the deadline again from what was left (`releasePart`).
+  The sheet has no scrim and the system's back leaves it up: it asks for an answer. It never opens over a sheet that
+  is asking something (the reading's answer sheet, the hand-in sheet, the quit sheet): there the clock waits while
+  the page is hidden and goes on when it is back, so "El reloj sigue mientras decidís." stays true at the screen.
+  With the page in front a part's time runs out as before and the part is handed in as it was. The briefing's line on
+  time reads "Cada parte tiene su reloj; si la app se interrumpe, espera. En la escucha manda el audio." (the last
+  sentence only where the listening part will be heard).
+  The part under way is kept as it stands (`saveDraft`, which saves the sitting as a hand-in does, with nothing
+  added to `done` or `parts`): on each answer, datum or criterion picked, when the writing box loses the focus,
+  when the page is hidden, and when the message is handed in. A part on its own clock keeps the seconds used so far
+  in `used.Pn`; the listening part heard keeps its answers and is heard again from its first audio. Opened again
+  (the tab's "Seguir con la parte N", then the briefing's, which says "Lo que hiciste quedó guardado." while nothing
+  is handed in), the part shows what was picked or written, its clock starts from what was left, and a line between
+  the band and the paper says "Seguís con el tiempo que te quedaba." (a `role="status"` element that is always
+  there) until the learner moves on to another question or writes. Part 4 whose message is handed in opens on its
+  rating, never on the box again (the hand-in sheet says "Después de entregar, no podés cambiar el texto.", and
+  the rating shows the model answers): `handInWriting` writes `p4In: true` into the sitting, a key the shell checks
+  (`EXAM_FIELDS`), which the sitting carries until part 4 is in `done`, and `startPart` goes to the rating whenever
+  it is set; a sitting kept before that mark existed says the same by a criterion already rated or by its time
+  used up. "Salir" from the quit sheet gives the part up (`dropDraft`), as that sheet
+  says: with parts handed in the sitting is saved without what the part under way held, and with none the sitting
+  is dropped through the engine's save (`save({ exam: { level, drop: true } })`), which puts the last finished
+  result back on the card when the sitting carried one. "Salir del examen" on the pause sheet is another thing
+  (`pausedOut`): that sheet's one sentence says that the part goes on from where it was, so this way out keeps the
+  part as it stands (`saveDraft`), as closing the app there does, and the tab offers "Seguir con la parte N". A
+  practice attempt after an Apto keeps nothing, as before: there, and only there, this way out takes the mark
+  `again` off the last result, as the quit sheet's does (after a part was kept that save would put the result
+  back over the sitting).
 
 ## Row 7 · y 7704 · "Read, type, speak: the suite inside the app"
 

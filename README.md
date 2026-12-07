@@ -26,7 +26,7 @@ native speaker's check.
 | `notes/` | The research the design rests on. Y1 to Y5 map the Yaoki suite (plan and engine, the lesson loop, skills and tests, the satellites, platform and brand). G1 to G8 are the Guarani research, with a source and a confidence mark on every claim: sounds, spelling, fonts and keyboards; a verified grammar reference; learners and prior art; data, audio and licences; culture, naming and UI words; the CEFR and the level exam; the six-level syllabus; and G8, the second mascot (Kaguare: which anteater, its names, three slang screens). |
 | `epua-app/` | The installable app around the screens: `src/` (Yaoki's runtime, the shell, the first-visit page, the offline worker, the page and the manifest), `studio/` (the recording studio page), `build.mjs`, `fonts.py`, `fetch-fonts.sh` and `check/app-check.js`. |
 | `docs/` | The built app, for GitHub Pages. This is all a phone needs. `docs/estudio/` is the recording studio, next to the app and not part of it. |
-| `check/` | Two checks of the built app in Chromium, as GitHub Pages serves it: `flows-test.js` (a learner's flows by taps, saved progress, two tabs, saved data that does not fit, the last written week to its end, the review put in front of the day and its size, the plan made again, the days with study and the return after days away, the end of the written path with the first mini exam, an exam closed on its result page, saying it yourself and the good moments (the drill's «Decir» round by taps and its speaker in each state of its clip, a right answer's sheet with its button in view on every drill item of every written day, «¿Algo raro? Avisar» with a share menu, a clipboard and neither, a day sealed with what it came to and its mission, the «lo usé» log and a save from before it, «Acerca de» and the progress erased and taken back, the unit complete, the first thread on its sheet), what an independent test of those found (part R, each check failing on the build it was found on: the day's page with the round left for later measured on every written day, the words written counted by their lesson, a paste taken back while Safari's notice is due, the erasing still taken back after the app is opened again, a second tab, a save that an older build wrote last, an earlier unit's own petal, a week test that went badly, and smaller things), the voice of the clips (the tag «voz sintética» wherever a synthetic clip is offered, a clip really playing, the speaker named by the clip's cues, the clips the voice must not say and a build without sound, Progreso's page on the voice and its switch; the words lesson's note per word; a sound file held back or refused by the test's own server on each of the eight screens that play clips: waiting, arrived, failed, too long in coming; what the worker has stored once there is a plan and when the learner moves on to the next unit; what each screen says with the voice off; the model's strip of the speaking game's comparison really playing its clip; the placement check's line when a clip that is there will not start, played with an audio output that never runs), the app around the screens: an Android phone's way in, the system's back, focus and zoom, a paste taken back, the screens that load later; and finding one's way and the words: the week arrows, a sealed day looked at again that moves nothing (what is saved, and the path, «Hoy», Progreso and the map after the app is closed and opened again), every day of the week named in every state of every whole week and with a week of long titles served in the course's place, the level's map, the notebook's «Mis palabras» (its speakers by the one pattern of the clips) and «Reglas», a rule looked up from the notebook and from the review, the page behind a question against a list of questions placed by hand, the words asked back, a lesson left in that round and the words missed before it was left, a review day left part way, the language each piece of an exam question is marked with, against answers named by hand) and `platform-test.js` (phone sizes, iPhone and Android, the install page in each browser, the Home Screen, the page's first paint, offline (with the sound that is stored ahead: the unit in use, the next one and the speaking game's, each downloaded once and no other file of the level; the two screens whose sound comes only when they open going without it), updates, the manifest and icons, the typefaces, every screen's frame, tap targets, headings, languages; the screens with a learner in unit 1, with one in the last written week, with one back after days and behind the plan (Progreso's list measured against its fold), with one at the end of the written path and with one two days into the second week (the week path by its arrows, the callout's names, the level's map, the notebook's segments, a rule looked up, the words asked back: those also on the smallest iPhone), the shell's own notices, and the states of «saying it yourself, and the good moments» (the round, the answer sheets, every written day sealed with its mission, the week path with the mission's row, Progreso's «Acerca de» and its pages, the first thread's sheet, every written unit whole), each looked at on the 390x844 phone and measured for cut-offs at 375x667). Their screenshots go to `check/out/`, which is not kept. |
+| `check/` | Two checks of the built app in Chromium, as GitHub Pages serves it: `flows-test.js` (a learner's flows by taps, saved progress, two tabs, saved data that does not fit, the last written week to its end, the review put in front of the day and its size, the plan made again, the days with study and the return after days away, the end of the written path with the first mini exam, an exam closed on its result page, saying it yourself and the good moments (the drill's «Decir» round by taps and its speaker in each state of its clip, a right answer's sheet with its button in view on every drill item of every written day, «¿Algo raro? Avisar» with a share menu, a clipboard and neither, a day sealed with what it came to and its mission, the «lo usé» log and a save from before it, «Acerca de» and the progress erased and taken back, the unit complete, the first thread on its sheet), what an independent test of those found (part R, each check failing on the build it was found on: the day's page with the round left for later measured on every written day, the words written counted by their lesson, a paste taken back while Safari's notice is due, the erasing still taken back after the app is opened again, a second tab, a save that an older build wrote last, an earlier unit's own petal, a week test that went badly, and smaller things), the voice of the clips (the tag «voz sintética» wherever a synthetic clip is offered, a clip really playing, the speaker named by the clip's cues, the clips the voice must not say and a build without sound, Progreso's page on the voice and its switch; the words lesson's note per word; a sound file held back or refused by the test's own server on each of the eight screens that play clips: waiting, arrived, failed, too long in coming; what the worker has stored once there is a plan and when the learner moves on to the next unit; what each screen says with the voice off; the model's strip of the speaking game's comparison really playing its clip; the placement check's line when a clip that is there will not start, played with an audio output that never runs), the app around the screens: an Android phone's way in, the system's back, focus and zoom, a paste taken back, the screens that load later; and finding one's way and the words: the week arrows, a sealed day looked at again that moves nothing (what is saved, and the path, «Hoy», Progreso and the map after the app is closed and opened again), every day of the week named in every state of every whole week and with a week of long titles served in the course's place, the level's map, the notebook's «Mis palabras» (its speakers by the one pattern of the clips) and «Reglas», a rule looked up from the notebook and from the review, the page behind a question against a list of questions placed by hand, the words asked back, a lesson left in that round and the words missed before it was left, a review day left part way, the language each piece of an exam question is marked with, against answers named by hand, and exams and the clock (part K: a week test, a mini exam and a day's step put aside for 25 minutes and brought back with the clock where it was, the two orders in which a phone tells a page that it is back, a page frozen without a word, a page hidden while its timers go on running as a tab in the background does, the phone's clock moved; the level exam's parts on a clock of their own behind the pause sheet, whose heading takes the focus, never over a sheet that asks, and the listening part heard and read; a reading's stopwatch; the placement check's two plays when the page being hidden cuts a clip; what the level exam takes, on the exam tab and in the briefing, against the exam file and the clips' lengths; a part of the level exam left under way and opened again with what was picked or written and the time that was left, the quit sheet's «Salir» leaving nothing of it and the pause sheet's «Salir del examen» keeping it, a sitting saved by the build published before, which the test reads from the repository's history, a learner with no day with study yet who leaves part 1 under way and is not taken for one whose days were lost, the first part of an exam begun again counting as a day, a sitting given up in one of two tabs, what one tab hands in staying when the other tab, left inside that part, is put aside again, a second attempt given up in one tab and going on in the other, and a sitting out of its days that does not come back over a new one; a week test and a mini exam left under way and opened again on the question reached, with the answers and the seconds that were left, the run taken away by the result and by «Salir sin guardar», a day's three questions never kept, what does not fit among the saved runs dropped alone, two tabs each with a test under way, two tabs with the same test (the one that is behind takes no answers back), and a save that went through each of the two builds published before)) and `platform-test.js` (phone sizes, iPhone and Android, the install page in each browser, the Home Screen, the page's first paint, offline (with the sound that is stored ahead: the unit in use, the next one and the speaking game's, each downloaded once and no other file of the level; the two screens whose sound comes only when they open going without it), updates, the manifest and icons, the typefaces, every screen's frame, tap targets, headings, languages; the screens with a learner in unit 1, with one in the last written week, with one back after days and behind the plan (Progreso's list measured against its fold), with one at the end of the written path and with one two days into the second week (the week path by its arrows, the callout's names, the level's map, the notebook's segments, a rule looked up, the words asked back: those also on the smallest iPhone), the shell's own notices, and the states of «saying it yourself, and the good moments» (the round, the answer sheets, every written day sealed with its mission, the week path with the mission's row, Progreso's «Acerca de» and its pages, the first thread's sheet, every written unit whole) and of «exams and the clock» (the runner's band when the learner is back, the level exam's briefing and its pause sheet over a part, the exam tab with what each part takes and with a sitting under way, a part opened again (a running part has no heading of its own, so in those two states a heading that is not an `<h1>` first, or a sheet without a heading of its own, is an error), and a week test and a mini exam left under way: the week test's first page, the tab's card and the runner opened again), each looked at on the 390x844 phone and measured for cut-offs at 375x667). Their screenshots go to `check/out/`, which is not kept. |
 
 ## Build and check
 
@@ -71,7 +71,7 @@ bash fetch-fonts.sh        # Nunito and Andika, into ../fonts-src (once)
 node build.mjs             # checks the content, writes dist/ and replaces ../docs with it
 node check/app-check.js    # the app in Chromium: the first-visit page, every screen, a first day, saved progress, phone sizes, offline, updates
 cd ..
-node check/flows-test.js   # a learner's flows, by taps, against docs/ (about 27 minutes; ONLY=I, or any of its part letters, runs some parts)
+node check/flows-test.js   # a learner's flows, by taps, against docs/ (about 34 minutes; ONLY=I, or any of its part letters, runs some parts)
 node check/platform-test.js   # phones, offline, updates, fonts, frames, tap targets and languages, against docs/ (about 14 minutes)
 for d in 1 3 4 5 6; do ONLY=screens FAR_DAY=$d node check/platform-test.js; done   # after a new unit: its screens with each of its days open (the line above looks at day 2)
 ```
@@ -109,7 +109,8 @@ page is offered once more (a browser may empty what it keeps for a site left alo
 safer home). Progress is kept on the phone only, by each copy of
 the app (the folder's address is part of its name). Two tabs of the app share it: what one tab saves is added to what
 the other saved, never written over it, and each tab takes the other's changes at its next quiet moment (the week path,
-the goal, a tab). A browser that keeps nothing gets a notice on the goal screen and the week path.
+the goal, a tab). A tab that is behind in an exam or a test takes nothing back from the one that is further on. A
+browser that keeps nothing gets a notice on the goal screen and the week path.
 
 On an Android phone: open the address in Chrome. The install page is shown there too, with Android's own steps (the
 browser's menu, «Instalar app»); as soon as Chrome offers to install the app, the page shows one button, «Instalar
@@ -148,8 +149,8 @@ tried on a phone.)
 A first visit shows something at once and downloads the app once. The page carries its own first paint (the icon, the
 name, «Cargando…») and asks for the four faces of the first screen straight away. Only the screens a visit starts on
 are loaded with the page (`assets/screens.js`: the shell, the install page, the goal screen, the week path and the
-day, about 76 kB as the web host sends them); the other eighteen and the spelling pad (`assets/screens-more.js`, about
-361 kB) come in once the page is up, and a screen asked for sooner gets a waiting note (with the way back, «Tapykue ·
+day, about 77 kB as the web host sends them); the other eighteen and the spelling pad (`assets/screens-more.js`, about
+371 kB) come in once the page is up, and a screen asked for sooner gets a waiting note (with the way back, «Tapykue ·
 Volver», after five seconds: on a connection that stalls an app from the Home Screen has no back of its own), or, if
 the file cannot be fetched, a note that says so with a way to try again. A first paint that never ends says so too:
 when one of the page's own scripts cannot be fetched, «Cargando…» gives way to «No se pudo cargar. Revisá tu conexión
@@ -201,7 +202,9 @@ written, the key is not removed, so another tab of the app takes the fresh start
 writing what it holds over it. Two steps of a day that came after the first public build (the «Decir» round said, and
 how many words the words lesson had written) are saved twice, inside `done` and beside it as `doneMore`: that build
 drops what it does not know inside `done` and carries what it does not know beside it, so a save that it wrote last
-(an old tab still open, a code pasted into a copy not yet updated) comes home with both. A save written by a newer build is read as far as this build understands it and never
+(an old tab still open, a code pasted into a copy not yet updated) comes home with both. The tests left under way
+(`runs`) are a field the builds published before do not know: they carry it as it is, and a run that comes back
+after one of them finished its test is dropped when it is read. A save written by a newer build is read as far as this build understands it and never
 written over (the week path asks to open the app again; a progress code pasted then is refused with that reason),
 and fields a newer build added to the save are kept as they are. These notices cover no control: on the week path
 the notice is laid exactly over the week's card (the box the screen marks `data-gn-note`), on the goal screen it
@@ -228,12 +231,14 @@ from zooming.
 - **The goal screen has three real steps:** why and where (up to two reasons and the places); where you start (two
   separate scales, understanding and speaking; a gap of two steps or more offers the placement check); your plan (level,
   minutes a day, an optional target date, the ritual). The placement check (12 to 15 minutes) gives a two-part profile,
-  such as Comprensión B1 · Producción A2, and the plan starts at the production level.
+  such as Comprensión B1 · Producción A2, and the plan starts at the production level. Each of its audios can be
+  heard twice; a play that a call or the lock screen cut before its end is not one of the two.
 - **The week and the day are Yaoki's:** five study days, a review day and a week test. A study day is three lessons:
   grammar (teach, compare, drill, exam-style), words (at A1 and A2 a short "Sonido y letra" step, then the scene,
   then a round that asks the scene's words back, «¿Te acordás?»: a meaning is shown and the learner taps the word on
   the board, where another word of the scene that means it too is right as well, and the words missed stay marked;
-  then spelling with the Guarani keyboard, then one exam-format question) and a reading or listening item.
+  then spelling with the Guarani keyboard, then one exam-format question) and a reading or listening item (the
+  reading's stopwatch is advisory and counts only the time at the screen).
   A word typed once is not asked again, except on the review day, which asks for the week's hard words once more. A
   lesson left part way opens where it was left: in that round at its prompt, and on a review day at the word it had
   reached. The writing step's counter counts the words written before as well, so a lesson left on its second word of
@@ -266,7 +271,25 @@ from zooming.
   step, a week test, a mini exam) is saved when it ends, its errors and its result in the same moment: however its
   result page is left, or the app closed on it, the exam stays taken. Left part way, a week test or a mini exam with
   something answered asks first («¿Salir de la prueba? Si salís ahora se pierden tus respuestas…»), by its cross and
-  by the system's back alike; a day's three questions are left at once.
+  by the system's back alike; a day's three questions are left at once. The run's clock counts only the time at the
+  screen: while the page is hidden (a call, the lock screen, another app) the seconds left stand still, a tick that
+  comes more than three seconds late gives the gap back, and on the return the band says once, in its note's place,
+  «El reloj esperó mientras no estabas.» The time a result keeps is the time at the screen. With the page in front
+  the clock runs out as it always did, and that ends the run. A week test or a mini exam left under way is kept as
+  it stands, in the saved field `runs` under the test's id: the ids of its questions in order, the answers so far,
+  the question reached, the seconds left and when it was last kept. It is written at each «Siguiente» and when the
+  page is hidden; the result takes it away in the same change that saves it, and so does «Salir sin guardar». A
+  page the phone dropped therefore does not end the test: its first page offers «Seguir con la prueba» in the
+  place of «Empezar la prueba», with one line reckoned from the run («Vas por la pregunta 6 de 20 y te quedan
+  14:26.»), the Examen tab's card of a mini exam says the same line beside «Seguir», and the runner opens on the
+  question reached with the answers and the seconds that were left, its band saying once «Seguís donde estabas.»
+  A day's three questions are never kept, and a test with nothing answered keeps nothing. A run is dropped when it
+  is read back if its test no longer asks the questions it holds, if anything in it does not fit, or if its test
+  has a result that is not older than the run (a week test is taken once: any result); it is dropped alone, and the
+  rest of the save is kept. With two tabs open, a tab's change to a run replaces that run only, and a run that a
+  tab took away stays away. A tab that is behind takes nothing back: a run of the other tab that has reached a
+  later question stays in the save, whether the tab behind saves its own run (it was left in the runner and is
+  hidden again, or it rested on the test's first page and began anew) or gives it up.
 - **Saying it yourself.** A day's drill ends with a short round, «Decir»: up to three of the day's own example
   sentences, one at a time, in Spanish; the learner says it aloud in Guarani, taps «Ver cómo se dice» to see it (and
   to hear it, where it has a clip), and marks how it went: «Me salió», «Casi», «No me salió» (that one comes back once).
@@ -350,7 +373,9 @@ from zooming.
   sealed, named as what it is: «Empezá por el repaso de la semana 2, que ya sellaste.») before the next new day. A
   save from before the app kept the days, which already holds things studied, is marked (`seenLate`): its count
   begins on the day of the update, and Progreso says so («3 días con estudio desde el 16/11») for the record's first
-  30 days, while the count is far under what the learner did. The note and the returns do not fit the line together,
+  30 days, while the count is far under what the learner did. A part of the level exam left under way with nothing
+  handed in is not something studied: a learner whose first act is to begin the exam is not marked for it, and the
+  first part handed in is the first day. The note and the returns do not fit the line together,
   so after those days the line reads as everyone's, with the returns («34 días con estudio · volviste 2 veces»). No
   earlier day is made up from the moments the save does carry. For a screen reader nothing is left out for want of
   room and no date is said in figures: the line is named «3 días con estudio desde el 16 de noviembre. Volviste una
@@ -366,7 +391,35 @@ from zooming.
   Apto needs 60 % in each group and no part under 40 %. Reading, listening and Guarani-to-Spanish mediation are scored by
   the app; writing, speaking and Spanish-to-Guarani mediation are rated against a rubric and sample answers, by the learner
   (rated again after 48 hours, the lower score kept) or by a teacher. No CEFR framework or certificate exists for Guarani
-  anywhere (notes G6), so the app calls its result a constancia, never a certificate. Before it, each half of a level
+  anywhere (notes G6), so the app calls its result a constancia, never a certificate. A part on a clock of its own
+  (reading, mediation, writing, and listening when it is read from its transcript) counts only the time at the
+  screen: when the app is put aside (a call, the lock screen, another app) the part waits behind the pause sheet
+  the listening part always had («En pausa»), which here covers the paper, and its clock goes on at «Seguir»; a
+  tick that comes more than three seconds late does the same. The pause sheet never opens over a sheet that asks
+  something (the answer sheet, a hand-in, the quit sheet): there the clock waits while the page is hidden and goes
+  on by itself when it is back. With the page in front a part's time still runs out, and the part is handed in as
+  it was. A part under way is kept as it stands in the sitting's own record (`exams[level]`, with the fields it
+  already had): on each answer or datum picked, when the writing box loses the focus, when the page is hidden and
+  when the message is handed in, with the seconds its clock has used so far (`used.Pn`). A page the phone dropped
+  therefore opens the part again with what was picked or written, and its clock goes on from what was left; the screen
+  says «Seguís con el tiempo que te quedaba.» A part still counts as handed in only at its hand-in. The message of
+  part 4 is handed in before its rating, and its sheet says that the text cannot be changed after that: the sitting
+  carries a mark from «Entregar» until the part is handed in (`p4In`, a checked key of the sitting), and while it is
+  set part 4 opens at its rating, with no box to write in. «Salir» from the quit sheet gives the part up, as that
+  sheet says: what was kept of it goes, and with nothing handed in nothing of the sitting is left. «Salir del examen»
+  on the pause sheet takes nothing back: that sheet says that the part goes on from where it was, so the part is left
+  as it stands, as when the app is closed there, and the tab offers it again. With two tabs open, what one tab hands
+  in stays when the other, left inside that part, is hidden again or gives its part up: what a tab saves of an exam
+  never replaces what the other tab saved further on (more parts handed in, the message of part 4 handed in, a
+  finished result, an exam passed). A second attempt that one tab gives up, which puts the last result back, goes on
+  in the other tab if that tab is still inside it.
+  The exam tab and the exam's briefing say what each part takes, reckoned by one function of the engine
+  (`gnCourse.examTimes`) from the exam file and the clips: a part on a clock says its limit («hasta 25 min»), the
+  listening part the time its audios take (for each one the time to read, the clip twice and the time to answer,
+  rounded up to a minute: «2 audios · cerca de 1 min» with the recorded clips), or its clock when it will be read
+  from its transcript («hasta 20 min»), and the oral part what its task allows («hasta 1 min»); the card and the
+  briefing give the sum rounded up to 5 minutes («hasta 55 min»). While the level's last unit is not written, the
+  tab says how many are («Lo ideal: después de la unidad 8. Hoy hay 5 escritas.»). Before it, each half of a level
   has a mini exam: 20 of that half's week-test questions (6 words, 8 grammar, 3 reading, 3 listening, as many from each
   unit) on a 20-minute clock, open once the last of those week tests is done. A1's first one exists (units 1 to 4);
   where the written path ends, the week path's card and Progreso's next step name it while it is open and not taken.
