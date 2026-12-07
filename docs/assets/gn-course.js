@@ -35,14 +35,33 @@
   C.meta = function (lv) { return META[lv || LEVEL] || META.A1; };
   /* run fn with another level current, for screens that compare levels (the goal screen, the level menu) */
   C.withLevel = function (lv, fn) { var was = LEVEL; C.setLevel(lv); try { return fn(); } finally { LEVEL = was; } };
+  /* What of a level is written, counted in one place for all who ask (the level menu's «30 de 48 días escritos», the
+     plan's arithmetic, the goal screen's plan card, the pace chips of the week path and of Progreso): its sessions (a
+     day with its lessons, a week test with its questions), its days, and its units (a unit is written when its six
+     days and its week test are). from: how many sessions a plan made again leaves behind it; left is then the
+     written sessions from that place on.
+     → { sessions, of, left, days, dayCount, units, unitCount,
+         whole: every session is written, none: no session is, part: some are and some are still to be written } */
+  C.written = function (lv, from) {
+    return C.withLevel(lv || LEVEL, function () {
+      var us = C.units();
+      var list = C.sessions();
+      var f = Math.max(0, Math.floor(+from || 0));
+      var n = 0, left = 0, days = 0, dayCount = 0, units = 0;
+      list.forEach(function (s, k) { if (s.ready) { n++; if (k >= f) left++; } });
+      us.forEach(function (u) {
+        (u.days || []).forEach(function (x) { dayCount++; if (x && x.grammar) days++; });
+        var own = list.filter(function (s) { return s.unit === u.n; });
+        if (own.length && own.every(function (s) { return s.ready; })) units++;
+      });
+      return { sessions: n, of: list.length, left: left, days: days, dayCount: dayCount, units: units, unitCount: us.length, whole: list.length > 0 && n === list.length, none: n === 0, part: n > 0 && n < list.length };
+    });
+  };
   /* the levels of the app, in course order: whether any of their days are written, and how big they are */
   C.levels = function () {
     return ORDER.map(function (lv) {
-      var d = all()[lv];
-      var ready = 0;
-      var days = 0;
-      if (d) d.units.forEach(function (u) { (u.days || []).forEach(function (x) { days++; if (x && x.grammar) ready++; }); });
-      return { level: lv, name: META[lv].name, can: META[lv].can, ready: ready > 0, written: ready, days: days, units: d ? d.units.length : 0 };
+      var w = C.written(lv);
+      return { level: lv, name: META[lv].name, can: META[lv].can, ready: w.days > 0, written: w.days, days: w.dayCount, units: w.unitCount };
     });
   };
   /* the level a session or item id belongs to */
@@ -689,7 +708,13 @@
                  or from Progreso) starts today at the session the learner had reached: from is how many sessions were
                  already behind them. Those keep the days just before start, one a day, and only the rest is laid out
                  from start. A first plan has none (0): every session from start, as before.
-     minutes:    the size of a day; a review sitting is a third of it (C.sitting) */
+     minutes:    the size of a day; a review sitting is a third of it (C.sitting)
+     The plan reckons with what is written. In a level written in part (C.written), only the written sessions take
+     room: the room, the squeeze, C.fits, perDay and behind are reckoned over them. The sessions still to be written
+     stay in the list (the map, «Semana 3 de 8» and the petals count them) and take none: they come one a day after
+     the last written one, and when they are written the same plan is laid out again with them. A level written whole
+     is laid out over every session, as it always was, and so is one with nothing written, where there is nothing to
+     reckon. */
   function dayNo(iso) {
     var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || '');
     if (!m) return null;
@@ -711,25 +736,38 @@
     var f = settings ? Math.floor(+settings.from || 0) : 0;
     return f > 0 ? Math.min(n, f) : 0;
   }
-  C.plan = function (settings) {
+  /* the plan laid out, with what it was reckoned over: rest, the sessions that take room from the start on (the
+     written ones in a level written in part, else all of them), and the days the first and the last of them fall on */
+  function laid(settings) {
     var list = C.sessions();
     var n = list.length;
     var start = dayNo(settings && settings.start) || dayNo(C.today(C.now()));
     var target = dayNo(targetOf(settings));
     var from = fromOf(settings, n);
-    var rest = n - from;
+    var ready = list.filter(function (s) { return s.ready; }).length;
+    var part = ready > 0 && ready < n;
+    var rest = part ? list.filter(function (s, k) { return k >= from && s.ready; }).length : n - from;
     var room = target != null ? target - start - EXAM_WEEK : rest;
     if (target != null && room < 1) room = Math.max(1, target - start);
     var squeeze = target != null && settings && settings.pace !== 'steady' && room < rest;
-    return list.map(function (s, k) {
-      var j = k - from;
-      var at = j < 0 ? start + j : squeeze ? start + Math.floor((j * room) / rest) : start + j;
-      return Object.assign({}, s, { date: iso(at) });
+    var j = 0;
+    var last = start - 1;
+    var plan = list.map(function (s, k) {
+      if (k < from) return Object.assign({}, s, { date: iso(start + k - from) });
+      if (part && !s.ready) return Object.assign({}, s, { date: null });
+      last = squeeze ? start + Math.floor((j * room) / rest) : start + j;
+      j++;
+      return Object.assign({}, s, { date: iso(last) });
     });
-  };
+    var after = last;
+    plan.forEach(function (s) { if (s.date == null) s.date = iso(++after); });
+    return { plan: plan, rest: rest, first: start, last: last };
+  }
+  C.plan = function (settings) { return laid(settings).plan; };
   /* how the plan stands today: the session to do next, how far ahead or behind, how many days are left */
   C.status = function (state, now) {
-    var plan = C.plan(state.plan || {});
+    var lay = laid(state.plan || {});
+    var plan = lay.plan;
     var today = C.today(now);
     var next = null;
     for (var i = 0; i < plan.length; i++) {
@@ -737,25 +775,22 @@
     }
     var dueToday = plan.filter(function (s) { return s.date <= today && s.ready && !C.complete(state, s); }).length;
     var perDay = 1;
-    /* sessions a day, over the part of the plan that is laid out from its start (all of it, for a first plan) */
-    var k0 = Math.min(fromOf(state.plan, plan.length), Math.max(0, plan.length - 1));
-    if (plan.length - k0 > 1) {
-      var span = C.daysBetween(plan[k0].date, plan[plan.length - 1].date) + 1;
-      perDay = Math.max(1, Math.round((plan.length - k0) / Math.max(1, span)));
-    }
+    /* sessions a day, over the sessions that take room from the plan's start (all of them, for a first plan in a
+       level written whole) and the days they are laid on */
+    if (lay.rest > 1) perDay = Math.max(1, Math.round(lay.rest / Math.max(1, lay.last - lay.first + 1)));
     var target = targetOf(state.plan);
     var left = target ? C.daysBetween(today, target) : null;
     var stamps = plan.filter(function (s) { return C.complete(state, s); }).length;
     var behind = next && next.date < today ? C.daysBetween(next.date, today) : 0;
     return { plan: plan, next: next, dueToday: dueToday, perDay: perDay, daysLeft: left, stamps: stamps, today: today, behind: behind, target: target };
   };
-  /* can the whole level (what is left of it, for a plan made again) be done one session a day before the target? */
+  /* can the whole level (what is left of it, for a plan made again; what is written of it, while it is written in
+     part) be done one session a day before the target? */
   C.fits = function (settings) {
     var target = targetOf(settings);
     if (!target) return true;
     var room = C.daysBetween((settings && settings.start) || C.today(C.now()), target) - EXAM_WEEK;
-    var n = C.sessions().length;
-    return room >= n - fromOf(settings, n);
+    return room >= laid(settings).rest;
   };
   /* the sessions a learner has behind them at a level: those complete in a row from the first (what a plan made again
      starts after) */
@@ -1329,7 +1364,12 @@
       tests: state.tests || {},
       exams: state.exams || {},
       exam: (state.exams || {})[LEVEL] || null,
-      tp: state.tp || 0,
+      /* The page of the rule on show. The page that is saved (`tp`) is the page of the session picked (`cur`), and of
+         no other: it is given only while that session is the one in use, so the page of one rule never passes to
+         another (the day that is next by the plan alone, with no session picked, starts its rule at the first form,
+         whatever a save holds). A sealed day looked at again has a page of its own (`ptp`), which is the host's
+         and is never saved. handlers.save keeps both */
+      tp: state.peek && sid === state.peek ? state.ptp || 0 : state.cur === sid ? state.tp || 0 : 0,
       set: state.set || 'day',
       /* the screen that opened the one on show, for the two kinds of screen with more than one door (a practice section,
          the notebook's review: handlers.go keeps it); null on every other screen */
@@ -1379,7 +1419,8 @@
      not change where the learner stands: when it moved `cur` to a sealed day of week 1, the week path, Progreso and
      the map gave week 1 as the learner's own, also after the app was closed and opened again. `peek` lives in the
      host's state while the app is open and is not a saved field (as `look` and `opener`); `go` to any other screen
-     drops it, and so does picking a session (save({ cur })) or changing level */
+     drops it, and so does picking a session (save({ cur })) or changing level. The page of its rule is the host's
+     as well (`ptp`, see the page of a rule in handlers.save): a look saves no page */
   var DAY_SCREENS = { Today: 1, Teach: 1, Compare: 1, Drill: 1, Exam: 1, Words: 1, Reading: 1, Listening: 1, WeekTest: 1, Review: 1, Leer: 1, Escribir: 1, Hablar: 1 };
   /* today added to the days with study, as a change to merge into the state (nothing when today is there already) */
   function sawToday(st, out) {
@@ -1410,6 +1451,7 @@
           if (st.peek && !DAY_SCREENS[to]) {
             var looked = C.parse(st.peek);
             out.peek = null;
+            out.ptp = 0;
             if (to === 'Main' && looked) out.wk = looked.unit;
           }
           if (st.wk && to !== 'Main') out.wk = 0;
@@ -1420,11 +1462,11 @@
       level: function (lv) {
         set(function (st) {
           var was = st.level || 'A1';
-          if (lv === was) return { screen: st.plan ? 'Main' : 'Goal', peek: null, wk: 0 };
+          if (lv === was) return { screen: st.plan ? 'Main' : 'Goal', peek: null, ptp: 0, wk: 0 };
           var plans = Object.assign({}, st.plans || {});
           plans[was] = st.plan;
           var back = plans[lv] || null;
-          return { level: lv, plans: plans, plan: back, cur: null, peek: null, wk: 0, tp: 0, screen: back ? 'Main' : 'Goal' };
+          return { level: lv, plans: plans, plan: back, cur: null, peek: null, ptp: 0, wk: 0, tp: 0, screen: back ? 'Main' : 'Goal' };
         });
       },
       save: function (patch) {
@@ -1434,6 +1476,33 @@
           Object.keys(patch).forEach(function (k) { if (k !== 'prog' && k !== 'result' && k !== 'typed' && k !== 'exam') out[k] = patch[k]; });
           /* a session picked is where the learner stands from now on: nothing is looked back at any more */
           if ('cur' in patch && !('peek' in patch) && st.peek) out.peek = null;
+          /* The page of a rule. One page is saved (`tp`), and it is the page of the session picked (`cur`): the
+             day's button «Seguir con la regla» goes by it, so it must never be another rule's.
+             - A session picked: the page goes back to 0 when the pick names another session than before, or none
+               (the goal screen's «Guardar el plan» and the week test's way back forget the pick). The same session
+               picked again keeps its page, so the place in a rule holds through the week path, Progreso and a
+               return to the app.
+             - A sealed day looked at again (`peek`) starts its rule at the first form and pages in the host's
+               state (`ptp`): its pages are not the picked session's, and nothing of them is saved.
+             - A page turned while no session is picked (the plan's next day, reached through a door that picks
+               nothing: Progreso's «Practicar» and a lesson's cross) is the page of the session in use, which
+               becomes the session picked with it.
+             - A page that comes with a set of questions and no session picked is no rule's page, and is not
+               saved: the Examen tab opens a mini exam with `{ set, tp: 0 }`, and the rule left part way on the
+               day picked is still there after it. */
+          if ('peek' in patch) {
+            out.ptp = 0;
+            delete out.tp;
+          } else if ('cur' in patch) {
+            if (st.peek) out.ptp = 0;
+            if (!('tp' in patch) && (patch.cur || null) !== (st.cur || null)) out.tp = 0;
+          } else if ('tp' in patch && 'set' in patch) {
+            delete out.tp;
+          } else if ('tp' in patch) {
+            var using = C.current(st, C.status(st, C.now()));
+            if (st.peek && using === st.peek) { out.ptp = patch.tp; delete out.tp; }
+            else if (patch.tp > 0 && using && st.cur !== using) out.cur = using;
+          }
           /* words spelled are added to what is kept, never put in its place */
           if (patch.typed) out.typed = C.addTyped(st.typed, patch.typed);
           /* «lo usé»: an entry is added to the log (or today's is taken back), the log is never put in its place */
@@ -1491,6 +1560,99 @@
       miss: function (m) { set(function (st) { return sawToday(st, { mistakes: C.miss(st.mistakes, m, C.now()) }); }); },
       reviewed: function (src, right) { set(function (st) { return sawToday(st, { mistakes: C.reviewed(st.mistakes, src, right, C.now()) }); }); }
     };
+  };
+
+  /* ---------- how long a day's three lessons take ----------
+     Reckoned from the day's own content and never written by hand: a day gets its number when it is written, and a
+     day that is not written has none. The seconds below are ASSUMED, not measured: nobody has timed learners yet
+     (README.md says so, and notes/REVIEW-NEEDED.md asks a teacher to correct this table). Each kind of step has two
+     figures, for a brisk learner who reads everything once and for a careful one; the estimate is the middle of the
+     two, rounded to the nearest 5 minutes, and the screens say «unos».
+                                brisk  careful */
+  var SECONDS = {
+    read:    [3, 2],         /* words read in a SECOND (the one rate here): an explanation, a comparison, a note, a text */
+    example: [4, 8],         /* an example of a form: read, and heard */
+    quick:   [10, 20],       /* the comparison's quick question */
+    choice:  [15, 30],       /* a practice question with options */
+    build:   [22, 40],       /* a practice question built from tiles */
+    say:     [12, 25],       /* a phrase said aloud */
+    exam:    [15, 45],       /* an exam-style question (the day's three have 2:30) */
+    pair:    [5, 10],        /* a pair of sounds, heard and chosen */
+    word:    [4, 8],         /* a word of the scene, tapped and read */
+    recall:  [4, 8],         /* the same word asked back */
+    key:     [0.6, 1.25],    /* a letter of a word to write, in each of its three passes (about half are typed) */
+    pass:    [2.5, 4],       /* a look at the word before each pass */
+    check:   [12, 25],       /* the words lesson's question */
+    answer:  [15, 30],       /* the reading's or the listening's question, once its text is read or heard */
+    line:    [2.5, 2.5]      /* a line of a listening's dialogue, as its clip says it (the clips run about 2.5 s a line) */
+  };
+  var PASSES = 3;            /* a word is written three times: copied, with hints, from memory */
+  var HEARD = 2;             /* a clip is heard twice */
+  /* the words of everything a learner reads in a piece of content (its ids and settings are not read); a word has a
+     letter or a figure in it, so a dash or a dot standing alone is not one */
+  var UNREAD = { id: 1, kind: 1, area: 1, point: 1, answer: 1, audio: 1, clip: 1, mark: 1, seconds: 1 };
+  function wordsIn(x) {
+    if (typeof x === 'string') return C.plain(x).split(/\s+/).filter(function (w) { return /[0-9]/.test(w) || w.toLowerCase() !== w.toUpperCase(); }).length;
+    if (Array.isArray(x)) return x.reduce(function (n, v) { return n + wordsIn(v); }, 0);
+    if (x && typeof x === 'object') return Object.keys(x).reduce(function (n, k) { return n + (UNREAD[k] ? 0 : wordsIn(x[k])); }, 0);
+    return 0;
+  }
+  /* the seconds a written day takes: [brisk, careful] */
+  function daySeconds(id) {
+    var d = C.day(id);
+    if (!d || !d.grammar) return null;
+    var g = d.grammar;
+    var w = d.words || {};
+    var sk = d.skill || {};
+    var list = w.words || [];
+    var item = function (x) { return typeof x === 'string' ? C.item(x) : x; };
+    var says = C.sayings ? C.sayings(id).length : 0;
+    var letters = (w.spell || []).reduce(function (n, key) {
+      var it = list.filter(function (x) { return x && x.id === key; })[0];
+      return n + (it ? C.chars(C.plain(it.gn || '')).filter(function (ch) { return /[^\s.,;:!?¡¿-]/.test(ch); }).length : 0);
+    }, 0);
+    /* the listening is reckoned from the lines of its script and never from the length of its clip: the clip is in
+       a sound file that comes in after the page, and a number on a screen must not depend on whether a file has
+       loaded (a day read one figure before its sound was in and could read another after) */
+    var lines = sk.kind === 'listening' ? ((sk.item && sk.item.script) || sk.audio || []).length : 0;
+    return [0, 1].map(function (i) {
+      var S = function (k) { return SECONDS[k][i]; };
+      var t = 0;
+      /* grammar: the forms with their examples, the comparison and its question, the practice, the phrases, the exam */
+      (g.points || []).forEach(function (p) { t += wordsIn(p) / S('read') + (p.examples || []).length * S('example'); });
+      if (g.compare) t += wordsIn(g.compare) / S('read') + S('quick');
+      (g.drill || []).forEach(function (x) { var it = item(x); t += it && it.kind === 'choice' ? S('choice') : S('build'); });
+      t += says * S('say') + (g.exam || []).length * S('exam');
+      /* words: the sounds, the scene and its words asked back, the words written, the question */
+      if (w.sound) t += wordsIn(w.sound) / S('read') + (w.sound.pairs || []).length * S('pair');
+      t += list.length * (S('word') + S('recall'));
+      t += PASSES * (letters * S('key') + (w.spell || []).length * S('pass'));
+      if (w.check) t += S('check');
+      /* the reading (a careful reader takes the seconds the page suggests) or the listening (its lines, heard twice) */
+      if (sk.kind === 'reading') t += i === 1 && +sk.seconds > 0 ? +sk.seconds : (wordsIn(sk.passage || '') * 1.5 + wordsIn(sk.item || {}) * 0.5) / S('read') + S('answer');
+      else if (sk.kind === 'listening') t += HEARD * lines * S('line') + (wordsIn(sk.item || {}) * 0.5) / S('read') + S('answer');
+      return t;
+    });
+  }
+  /* the seconds a written day's three lessons take, [brisk, careful], or null for a day that is not written (and
+     for a week test, which says its own 20 minutes): what dayMinutes rounds. No screen says them; the checks reckon
+     them again from the day's content and compare, so that a figure changed in the table shows */
+  C.daySeconds = function (id) {
+    return id ? C.withLevel(C.levelOf(id), function () { var x = C.session(id); return x && x.ready && x.kind !== 'test' ? daySeconds(id) : null; }) : null;
+  };
+  /* about how many minutes they take: a multiple of 5, or 0 where there are no seconds to reckon */
+  C.dayMinutes = function (id) {
+    var s = C.daySeconds(id);
+    return s ? Math.max(5, Math.round((s[0] + s[1]) / 2 / 60 / 5) * 5) : 0;
+  };
+  /* what a day of a level asks, lessons only: the median of its written days' minutes (0 with none written) */
+  C.levelMinutes = function (lv) {
+    return C.withLevel(lv || LEVEL, function () {
+      var all = C.sessions().filter(function (s) { return s.ready && s.kind !== 'test'; }).map(function (s) { return C.dayMinutes(s.id); }).filter(function (m) { return m > 0; }).sort(function (a, b) { return a - b; });
+      if (!all.length) return 0;
+      var mid = all.length >> 1;
+      return all.length % 2 ? all[mid] : Math.round((all[mid - 1] + all[mid]) / 2 / 5) * 5;
+    });
   };
 
   C.STEPS = STEPS;
