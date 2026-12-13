@@ -67,7 +67,7 @@ Written on 7 December for the three people who will write unit 6 «Ayer y mañan
 - **Ruling.** «I will not» is not made with -ta. It is the «no» of unit 2 with mo'ã inside it, after the verb: nd + aha + mo'ã + i, ndahamo'ãi (3). It is one word (144 lines joined; the 49 lines that write «mo'ãi» apart are all from one newspaper). No acute accent is written: the strong syllable is the ã. A nasal verb opens with n-: nomba'apomo'ãi (1).
 - **Evidence.** I: ndaikatumo'ãi 6, ndahamo'ãi 3, ndajapomo'ãi 1, ndaikomo'ãi 1. He, she: ndohomo'ãi 4, ndoumo'ãi 3, ndojapomo'ãi 3, ndoikemo'ãi 1, nomba'apomo'ãi 1, nome'ẽmo'ãi 1. We: ndorohomo'ãi 1. You: only three odd verbs, one line each; nderehomo'ãi 0. Not found: ndajumo'ãi, ndakarumo'ãi, ndapytamo'ãi, namba'apomo'ãi.
 - **What else people say.** The ready excuse is one word, Ndaikatumo'ãi, «no voy a poder» (cv: «Ko árape ndaikatumo'ãijey.»). A plain «no» with ko'ẽrõ is rare (5 of 120 lines) and real. The form a Spanish speaker would build, the «no» around the -ta form («ndahatái»), is in no line.
-- **Consequence.** Keys use only ndahamo'ãi, ndajapomo'ãi, ndaikatumo'ãi, ndohomo'ãi, ndoumo'ãi, ndojapomo'ãi. No second person appears in an item; ndajumo'ãi may stand in a dialogue by rule. The wrong options for the negative future are «ndahatái», the form without its last -i («ndahamo'ã»), the positive (aháta) and another person; never the plain «ndahái» after ko'ẽrõ (ruling 1.1).
+- **Consequence.** Keys use only ndahamo'ãi, ndajapomo'ãi, ndaikatumo'ãi, ndohomo'ãi, ndoumo'ãi, ndojapomo'ãi. No second person appears in an item; ndajumo'ãi may stand in a dialogue by rule. The wrong options for the negative future are «ndahatái», the form without its last -i («ndahamo'ã»), the positive (aháta) and another person; never the plain «ndahái» after ko'ẽrõ (ruling 1.1), and never mo'ãi written apart («ndaha mo'ãi»): that is one newspaper's spelling, and the grammar note G2 has the checker accept it.
 - **Taught:** nd-…-mo'ãi for I and for he or she; Ndaikatumo'ãi as a word. **Note only:** the n- of nasal verbs (one rule row, one example). **Kept out:** mo'ãi written apart, -mo'ãvéima, -ichéne, «ndaipóri mo'ãi».
 
 ### 1.4 Yesterday, today, tomorrow and the parts of the day
@@ -160,6 +160,7 @@ The earlier units ruled that an unsettled variant or a newspaper spelling is nev
 
 - kuri written apart («aha kuri», «ou kuri»); the bare verb beside kuri, or kuri beside the bare verb, for something that is over; and the «no» with kuri (ndoúikuri) (1.2);
 - the bare verb after ko'ẽrõ, or with any other moment that is still to come, positive or negative («Ko'ẽrõ aha», «Ko'ẽrõ ndahái», «Ko pyhare akaru ógape») (1.1, 1.3);
+- mo'ãi written apart («ndaha mo'ãi»), one newspaper's spelling, which the grammar note G2 has the checker accept (1.3);
 - the time word at the head or at the end of its sentence; «kuehe pyhare» (1.4);
 - noĩri and noĩrĩ; Opáma where Ndaipóri is the key, and Ndaipóri where Opáma is; opyta where oĩ is the key, and oĩ where opyta is: both say where a place is, as unit 5 day 4 told the learner (1.5);
 - «kilo» without its accent (1.6); aha'ãrõ (1.12);
@@ -360,7 +361,7 @@ Sound focus (fixed): «El puso y la vocal nasal: ndahamo'ãi, ko'ẽ». Skill: l
   4. «Ko jueves ndahamo'ãi mbo'ehaópe: apytáta ógape.» = Este jueves no voy a ir a la escuela: me voy a quedar en casa. (apytáta, 2 lines; apyta got its parts on day 3.)
   5. A dialogue: Moisés asks «Rehótapa távape ko'ẽrõ?» and Ana answers «Nahániri, ndahamo'ãi. Amba'apóta.»
 - The mistake: the learner puts the «no» of unit 2 around the -ta form. Bad: «Ko'ẽrõ ndahatái távape.» Good: «Ko'ẽrõ ndahamo'ãi távape.»
-- Fence: «Ko'ẽrõ ndahái távape.» is real Guarani and is never a wrong option. The wrong options for the negative future are «ndahatái», «ndahamo'ã» (the last -i missing), the positive aháta and another person.
+- Fence: «Ko'ẽrõ ndahái távape.» is real Guarani and is never a wrong option. The wrong options for the negative future are «ndahatái», «ndahamo'ã» (the last -i missing), the positive aháta and another person. «ndaha mo'ãi», written apart, is never one of them, nor a refused spelling (ruling 1.13).
 
 **Point 2.** Form: `ndoumo'ãi · ndohomo'ãi · Ndaikatumo'ãi`, glossed «no va a venir · no va a ir · no voy a poder».
 
@@ -1367,7 +1368,7 @@ Every voice matter that the earlier plan left open was settled by the lead on 13
 12. **The sound steps** stand as the days give them, with three pairs or two: the pairs of unit 6 day 5 and of unit 7 day 2 are the lead's own, and the others are as revised (words to contrast in unit 6 day 4, no bare root in unit 6 day 5 and unit 8 day 5, two Guarani words to a pair in unit 7 day 1, «y» in a frame in unit 7 day 5, frames in unit 8 day 1, different words with their capitals in unit 8 day 3).
 13. **Written only.** kílo, and «ko sábado» and «ko domingo» in two examples of unit 6 day 5, are in nothing that is said; the lead names the card of kílo, the card of vosa and the three examples marked «written only» by their keys in `sound/silent.json` when the units are written.
 14. **The other limits of the voice** (a j before u, «Héẽ», «mbo'ehaópe», a name with a hyphen, a Spanish word quoted inside a line) are rules for the writers, under «How to read this plan» and in the days; none of them waits for a decision.
-15. **kuri.** The plan writes it joined, tells the learner that both spellings are seen, and never marks the spelling apart wrong; the lead brought the grammar note G2 into line (commit 9cfb9bf), and the two agree.
+15. **kuri.** The plan writes it joined, tells the learner that both spellings are seen, and never marks the spelling apart wrong; the lead brought the grammar note G2 into line (commit 9cfb9bf), and the two agree. G2 has the checker accept mo'ãi written apart as well, so rulings 1.3 and 1.13 now fence that spelling too.
 
 **For the lead to know, or still open.**
 
