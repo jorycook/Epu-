@@ -398,7 +398,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
-      "point": "p1",
+      "point": "p2",
       "q": "(Ana llega a la pieza de su mamá y ^quiere pasar^.)\nAna: Ikatúpa (   )?",
       "options": [
        "ake",
@@ -3514,7 +3514,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la respuesta",
-      "point": "p1",
+      "point": "p2",
       "q": "Moisés: ^Mávapepa^ [reme'ẽ|das] chipa?\nAna: (   )",
       "options": [
        "Che membykuérape.",

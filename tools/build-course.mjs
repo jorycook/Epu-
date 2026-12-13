@@ -56,6 +56,9 @@ const seen = new Map();
 // they used to guess it from the words of the question, and opened the wrong page for one question in six. The
 // built item carries the whole id, or '' for "none". placed: every question that names a point, checked against the
 // level's points once all its units are read; unplaced: the grammar questions of written lessons that name none.
+// What is checked here is that the point named is written. Whether it is the right page of a day's two cannot be
+// known by a program: a person read each question against the pages, and check/flows-test.js (part W) keeps a list
+// of questions placed by hand, some of every written unit, that the built course is compared with.
 const placed = [];
 const unplaced = new Map();
 function checkPointOf(where, it, ctx) {

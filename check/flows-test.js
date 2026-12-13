@@ -6473,11 +6473,38 @@ async function partW(browser) {
     'a1u03d6.d6': 'a1u03d4.p1', 'a1u03t.9': 'a1u03d3.p2', 'a1u03t.12': 'a1u03d4.p1',
     'a1u01d4.c1': 'a1u01d4.p2', 'a1u01d4.d3': 'a1u01d4.p2', 'a1u01d4.e2': 'a1u01d4.p2', 'a1u02d1.d5': 'a1u02d1.p2', 'a1u02d5.d1': 'a1u02d5.p1', 'a1u02d5.d4': 'a1u02d5.p1',
     'a1u03d1.e1': 'a1u03d1.p1', 'a1u03d5.d4': 'a1u03d5.p2', 'a1u03d5.e3': 'a1u03d5.p2', 'a1u04d5.d3': 'a1u04d5.p2', 'a1u04d5.e2': 'a1u04d5.p2', 'a1u04d3.d5': 'a1u03d5.p2',
+    /* unit 5: its review day and its week test, and questions of the days whose two pages stand close: the «yo» of
+       ai- on one page and the verbs ke, poru and kotevẽ on the other (Ikatúpa aike? is on the second); the two
+       question words of day 4; the person with -pe on one page, and chéve, ndéve, ichupe and the question
+       Mávapepa…? on the other */
+    'a1u05d6.c1': 'a1u05d4.p2', 'a1u05d6.d1': 'a1u05d1.p2', 'a1u05d6.d3': 'a1u05d3.p1', 'a1u05d6.d5': 'a1u05d1.p2', 'a1u05d6.e2': 'a1u05d5.p2', 'a1u05d6.e3': 'a1u05d2.p1',
+    'a1u05t.7': 'a1u05d1.p2', 'a1u05t.8': 'a1u05d1.p1', 'a1u05t.10': 'a1u05d2.p2', 'a1u05t.12': 'a1u05d4.p1', 'a1u05t.14': 'a1u05d5.p2',
+    'a1u05d1.c1': 'a1u05d1.p2', 'a1u05d1.d4': 'a1u05d1.p2', 'a1u05d1.e1': 'a1u05d1.p1', 'a1u05d2.d3': 'a1u05d2.p2', 'a1u05d3.d4': 'a1u05d3.p2', 'a1u05d4.d2': 'a1u05d4.p1', 'a1u05d4.d4': 'a1u05d4.p2', 'a1u05d5.d3': 'a1u05d5.p2', 'a1u05d5.d4': 'a1u05d5.p2',
   };
   const pagesNow = await page.evaluate((ids) => { const C = window.gnCourse; return ids.map((id) => { const it = C.item(id); const r = it ? C.ruleOf(id) : null; const pt = r ? (C.day(r.sid).grammar.points[r.tp] || {}) : {}; return { id, has: !!it, got: r ? (r.day ? 'the day of ' : '') + (pt.id || '?') : 'none', form: r ? r.form : '', page: C.plain(pt.form || '') }; }); }, Object.keys(PAGES));
   const pagesOff = pagesNow.filter((x) => x.has && (x.got !== PAGES[x.id] || x.form !== x.page));
   check(pagesNow.filter((x) => x.has).length >= 9 && pagesOff.length === 0, `for ${pagesNow.filter((x) => x.has).length} questions placed by hand (of review days, of week tests, of days whose two forms are easily mixed), the engine gives the page each one drills`, pagesOff.map((x) => x.id + ' → ' + x.got + ' (it drills ' + PAGES[x.id] + ')'));
-  /* two of them by taps: a week test's question, and one of a day whose other form the guess used to open */
+  /* The list is a reader's: nothing can prove that a question names the right page of two. So that a unit is not
+     published with nobody having read some of its questions against its pages for this list, every written unit
+     whose questions name their pages has three questions in it at least (unit 5 had none) */
+  const unread = await page.evaluate((ids) => {
+    const C = window.gnCourse;
+    const out = [];
+    C.units().forEach((u) => {
+      const ss = C.sessions().filter((s) => s.unit === u.n);
+      if (!ss.length || !ss.every((s) => s.ready)) return;
+      const test = ss.filter((s) => s.kind === 'test')[0];
+      const names = (test ? (C.asked(test.id) || { items: [] }).items : []).some((it) => typeof it.point === 'string' && it.point);
+      if (!names) return;
+      const at = C.parse(ss[0].id);
+      const n = ids.filter((id) => { const x = C.parse(id.replace(/\.[^.]+$/, '')); return !!x && x.level === at.level && x.unit === u.n && !!C.item(id); }).length;
+      if (n < 3) out.push({ unit: u.n, inTheList: n });
+    });
+    return out;
+  }, Object.keys(PAGES));
+  check(unread.length === 0, 'every written unit whose questions name their pages has questions in that list, placed by a reader: three of each unit at least', unread);
+  /* three of them by taps: a week test's question, one of unit 5 whose page was named again after a second reading,
+     and one of a day whose other form the guess used to open */
   const viaNotebook = async (id) => {
     const want = await page.evaluate((pid) => { const C = window.gnCourse; const sid = pid.replace(/\.p\d+$/, ''); const p = C.day(sid).grammar.points.filter((x) => x.id === pid)[0]; const at = C.parse(sid); return { form: C.plain(p.form), chip: 'Semana ' + at.unit + ' · Día ' + at.day }; }, PAGES[id]);
     await go(page, hook('Notebook', nbState, '&m=' + enc([mk(id, { step: 1, due: iso(2), last: 'right' })])));
@@ -6486,7 +6513,8 @@ async function partW(browser) {
     const tc = await teach();
     check((await screenOf(page)) === 'Teach' && tc.h1 === want.form && tc.text.includes('LA REGLA') && tc.text.includes(want.chip), `a mistake at ${id} offers «Ver la regla: ${want.form}», and it opens that page (${want.chip})`, { h1: tc.h1, text: tc.text.slice(0, 90) });
   };
-  for (const id of ['a1u01t.9', 'a1u01d4.c1']) if (pagesNow.some((x) => x.id === id && x.has)) await viaNotebook(id);
+  /* (the last of them stays in the notebook for the block after this one) */
+  for (const id of ['a1u01t.9', 'a1u05d1.c1', 'a1u01d4.c1']) if (pagesNow.some((x) => x.id === id && x.has)) await viaNotebook(id);
   /* a question the content does not place (a unit written before questions named their page): of a study day, it is
      offered the day's pages and no form is claimed; of a review day or a week test, nothing is offered. Nothing is
      guessed. Seen here by taking the page's name off two questions in this tab's copy of the course */

@@ -45,7 +45,8 @@ combining tilde outside g̃, has unbalanced markup, an answer out of range, opti
 removed, a build item whose `full` does not match its tiles, a day without its parts, a title that differs from the
 syllabus, an arrow outside a «Cómo se forma» rule (the interface typeface has none), or a grammar question whose
 `point` (the teach page it drills, which «Ver la regla» opens) names a point that is not written; it warns, unit by
-unit, of grammar questions that name no page at all. Ids carry the level
+unit, of grammar questions that name no page at all. It cannot tell whether a `point` names the right page of a
+day's two: the points were read, question by question, and are not proven. Ids carry the level
 (`a1u01d4.d5`, `a1u01t.12`), so items never clash across levels.
 
 `smoke-boards.mjs` also reckons the week path for every week of the six levels as if all were written (each session
@@ -436,7 +437,11 @@ from zooming.
   those days, each a way to its page). Under a mistake, in the notebook and in the review's verdict, «Ver la regla»
   opens the page the question drills. The lessons say which page that is: each grammar question of a day, of a
   review day and of a week test names its page (`point`, in the day files), read question by question against the
-  pages, and nothing is guessed from a question's words. A question of a unit that does not name its pages yet is
+  pages, and nothing is guessed from a question's words. That reading is all that stands behind a `point`: the
+  course's build checks that the page named exists, not that it is the right one, and the flows test compares the
+  built course with a list of questions placed by hand, three at least of every written unit (41 today, 20 of them
+  of unit 5, two of whose points a second reading moved to the day's other page: «Ikatúpa aike?» and the answer to
+  «Mávapepa…?»). A question of a unit that does not name its pages yet is
   offered «Ver las reglas del día», the day's first page with no form claimed, and one of a review day or a week
   test, nothing. The page leads back to where the learner was, and looking a rule up studies nothing and moves
   nothing. The rest of it is read from the lessons that are already on the phone.

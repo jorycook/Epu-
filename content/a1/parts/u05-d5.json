@@ -177,7 +177,7 @@
         "kind": "choice",
         "area": "grammar",
         "label": "Elegí la respuesta",
-        "point": "p1",
+        "point": "p2",
         "q": "Moisés: ^Mávapepa^ [reme'ẽ|das] chipa?\nAna: (   )",
         "options": ["Che membykuérape.", "Che membykuéragui.", "Korapýpe.", "Ko ka'aru."],
         "answer": 1,
