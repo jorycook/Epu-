@@ -5,7 +5,7 @@
  * which replaces the stored copy. Each file is stored under a hash of its own content: the first install takes what
  * the browser has just downloaded for the page instead of downloading it again, and a new build downloads only the
  * files that changed (see fresh below). The sound files are stored when first used (see LAZY below). */
-const VERSION = 'f57c38d14d';
+const VERSION = 'efd5bda82f';
 /* the store is named after the folder this copy of the app lives in: a second copy under the same web
    address (a trial version, say) keeps its own store and never touches this one */
 const HOME = new URL('./', self.location.href).pathname;
@@ -52,27 +52,27 @@ const FILES = [
 const HASH = {
  "./": "7675dc12cf",
  "./assets/app.css": "7c9a25ed0e",
- "./assets/build.js": "b264e2be7f",
+ "./assets/build.js": "90924d2e46",
  "./assets/fonts.css": "44dc9ffc0f",
  "./assets/fonts/epuatext-400.woff2": "3926394b28",
  "./assets/fonts/epuatext-700.woff2": "14eec5dfbf",
  "./assets/fonts/nunito-500.woff2": "90e2d48816",
  "./assets/fonts/nunito-700.woff2": "622a9100d8",
  "./assets/fonts/nunito-800.woff2": "06145bc4f1",
- "./assets/gn-app.js": "885215a033",
- "./assets/gn-course-a1.js": "c9c71e40a2",
+ "./assets/gn-app.js": "c712028621",
+ "./assets/gn-course-a1.js": "b807273765",
  "./assets/gn-course-a2.js": "7f2fb81af8",
  "./assets/gn-course-b1.js": "a17ba303f3",
  "./assets/gn-course-b2.js": "b4a16c82b8",
  "./assets/gn-course-c1.js": "83d989ed0a",
  "./assets/gn-course-c2.js": "89e7ec56cd",
- "./assets/gn-course.js": "7c108bcfb8",
+ "./assets/gn-course.js": "6a88987187",
  "./assets/gn-extra.js": "ee0880d89e",
  "./assets/gn-sound-index.js": "8e74fa0559",
  "./assets/gn-sound.js": "09f739bf8c",
  "./assets/gn-spell.js": "522c73fe5a",
  "./assets/preact.min.js": "25aa00978f",
- "./assets/screens-more.js": "e7a414cbc9",
+ "./assets/screens-more.js": "5e09dcca01",
  "./assets/screens.css": "2e4b958ae7",
  "./assets/screens.js": "d0732d0981",
  "./assets/yk-runtime.js": "af6c627d76",
@@ -115,11 +115,11 @@ async function fresh(olds, f) {
    engine fetches it, and once there is a plan the app names the few files to have ahead (keepFiles, below): never a
    whole level. Each file carries a hash of its content, so a new build keeps the ones that did not change. */
 const LAZY = {
- "./assets/gn-sound-a1-u01.js": "8a6b7556a6",
- "./assets/gn-sound-a1-u02.js": "1d04bb14e9",
- "./assets/gn-sound-a1-u03.js": "da5c086ef4",
- "./assets/gn-sound-a1-u04.js": "056ab59bfc",
- "./assets/gn-sound-a1-u05.js": "10bb2dfbf3",
+ "./assets/gn-sound-a1-u01.js": "583598f584",
+ "./assets/gn-sound-a1-u02.js": "00f363645c",
+ "./assets/gn-sound-a1-u03.js": "d5924461d0",
+ "./assets/gn-sound-a1-u04.js": "f32da5b890",
+ "./assets/gn-sound-a1-u05.js": "0b4367bb12",
  "./assets/gn-sound-a1-x.js": "9f1593717a",
  "./assets/gn-sound-pl.js": "ac1c4c140e",
  "./assets/gn-sound-sp.js": "6b43833bda"

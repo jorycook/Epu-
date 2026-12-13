@@ -218,7 +218,11 @@
     });
     return done;
   }
-  /* a week test's result, or a mini exam's (a1m1: kept with the tests): the score, the time it took and the score by area */
+  /* a week test's result, or a mini exam's (a1m1: kept with the tests): the score, the time it took and the score by
+     area. An area whose questions are heard also keeps how many of them were read (`read`, which the runner writes
+     only when it is more than none: the week test's page says «sin audio» of them): a whole number from 0 to the
+     area's `of`. A result from before it has none, which reads as none read; a `read` that does not fit is left out
+     alone, and the area's score stays */
   function testOk(t, id) {
     t = obj(t);
     if (!t || !(sessionOk(id, true) || (typeof id === 'string' && C.mini && (C.mini(id) || {}).ready))) return null;
@@ -229,7 +233,11 @@
       x = obj(x);
       var right = x && whole(x.right, 0, 1000);
       var all = x && whole(x.of, 1, 1000);
-      return C.area(a).key === a && right != null && all != null && right <= all ? { right: right, of: all } : null;
+      if (!(C.area(a).key === a && right != null && all != null && right <= all)) return null;
+      var out = { right: right, of: all };
+      var read = whole(x.read, 0, all);
+      if (read != null) out.read = read;
+      return out;
     });
     return { id: id, score: score, of: of, used: whole(t.used, 0, 86400) || 0, areas: areas, at: when(t.at) || 0 };
   }
@@ -615,7 +623,7 @@
   }
   /* the bytes of each sound file, as the build found them (build.mjs fills this in) */
   var SOUND_BYTES = {};
-  try { SOUND_BYTES = JSON.parse('{"gn-sound-a1-u01.js":729040,"gn-sound-a1-u02.js":895548,"gn-sound-a1-u03.js":826380,"gn-sound-a1-u04.js":1001354,"gn-sound-a1-u05.js":1149068,"gn-sound-a1-x.js":93912,"gn-sound-pl.js":46137,"gn-sound-sp.js":80647}') || {}; } catch (e) { SOUND_BYTES = {}; }
+  try { SOUND_BYTES = JSON.parse('{"gn-sound-a1-u01.js":753021,"gn-sound-a1-u02.js":927081,"gn-sound-a1-u03.js":850617,"gn-sound-a1-u04.js":1030839,"gn-sound-a1-u05.js":1185977,"gn-sound-a1-x.js":93912,"gn-sound-pl.js":46137,"gn-sound-sp.js":80647}') || {}; } catch (e) { SOUND_BYTES = {}; }
   function keepSound(s) {
     if (!(s && s.plan && /^[abc][12]$/i.test(String(s.level || '')))) return;
     if (C.soundWanted && !C.soundWanted()) return;
