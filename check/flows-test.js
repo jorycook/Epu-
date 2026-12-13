@@ -9975,6 +9975,59 @@ async function partL(browser) {
     run = await runOf(page);
     check(p.open && sameRows(p.script, it1) && p.line === NOTE.read && p.off && !p.read && allOpen(p) && mark(run, Q1) === 'read' && plays(run, Q1) === 2 && !(await playsOf(page)).length, 'and a tap on it opens the «Transcripción»: the question is kept as read, with its two plays, and nothing is played', { p, run: run && { p: run.p, r: run.r } });
   });
+
+  /* ----- a sound file that could not be fetched is asked for again from the next screen, whoever asks for it ----- */
+  await step('L15 a mini exam\'s sound file that could not be fetched is asked for again', async () => {
+    const M = W.minis.filter((m) => m.items.some((it) => it.lines.length > 0))[0];
+    if (!M) { pass('no mini exam that is ready asks a question that is heard: a sound file of its own is not walked'); return; }
+    const heard = M.items.filter((it) => it.lines.length > 0);
+    const files = [...new Set(heard.map((it) => it.file))];
+    /* each file as the walk needs it at that moment (the route reads this when the file is asked for). The heard
+       questions' own entries are taken out, so that a build with their takes walks the same way */
+    const cfg = {};
+    files.forEach((f) => { cfg[f] = { drop: heard.filter((it) => it.file === f).map((it) => it.id) }; });
+    ({ ctx, page } = await learner('heard: a mini exam whose sound file is refused once', { plan: { start: iso(-M.days.length - M.tests.length), target: null, pace: 'fit', minutes: 30 }, done: fill(M.days), tests: results(M.tests), seen: [iso(-1)] }, { sound: cfg, expect: REFUSED }));
+    const log = page.__asked;
+    await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
+    await page.waitForTimeout(1200);
+    /* a file that only the mini exam's questions ask for: no screen so far has asked for it (the unit in use is
+       another, whose file every screen asks for by itself), and it has a clip to put under a question */
+    const F = files.filter((f) => !log.includes(f) && clipsIn(f).some((c) => c.ms >= 700))[0];
+    if (!F) { pass('every sound file of the mini exam\'s heard questions was asked for before the mini exam opened, or has no clip to borrow: a file refused once is not walked'); return; }
+    const q = heard.filter((it) => it.file === F)[0];
+    const K = M.items.indexOf(q);
+    const clip = clipsIn(F).filter((c) => c.ms >= 700)[0];
+    cfg[F].fail = true;
+    const count = (from) => log.slice(from).filter((f) => f === F).length;
+    /* the phone's own requests are waited for; the app is asked nothing about sound before they are counted (to ask
+       the engine where a clip stands is to ask for its file) */
+    const until = async (from) => { for (let k = 0; k < 40 && !count(from); k++) await page.waitForTimeout(250); await page.waitForTimeout(700); };
+    const a = log.length;
+    await tap(page, { aria: 'Empezar el mini examen ' + M.n }, 800);
+    await until(a);
+    const once = count(a);
+    /* the engine asked again and again on the screen the file failed on, as every drawing of a control asks it */
+    const st1 = await stateOf(page, q.id);
+    await stateOf(page, q.id);
+    await stateOf(page, q.id);
+    await page.waitForTimeout(700);
+    const still = count(a);
+    check(once === 1 && st1 === 'failed' && still === 1 && (await dotsOf(page)) === 'Pregunta 1 de ' + M.items.length,
+      'mini exam ' + M.n + ' opened while the server refuses ' + F + ', the sound file of its question ' + (K + 1) + ' (another unit\'s than the one in use): the phone asks for it once, the engine says it could not be loaded, and asked again on that screen it fetches nothing more', { F, once, st1, still });
+    /* out with the cross (nothing is answered: it leaves at once); the server answers again, with a clip under that question */
+    await tap(page, { aria: 'Salir del mini examen ' + M.n }, 800);
+    const out = await page.locator('#gn-stage [aria-label="Empezar el mini examen ' + M.n + '"]').count();
+    cfg[F] = Object.assign(cfg[F], { fail: false, put: { [q.id]: clip.key }, drop: cfg[F].drop.filter((id) => id !== q.id) });
+    const b = log.length;
+    await tap(page, { aria: 'Empezar el mini examen ' + M.n }, 800);
+    await until(b);
+    const again = count(b);
+    const came = again > 0 && (await clipIn(page, q.id));
+    check(out === 1 && again === 1 && came, 'the mini exam left and opened again in the same visit, the server answering now: the phone asks for that file once more when the mini exam opens, and its clips arrive (a file that could not be fetched is asked for again from the next screen that wants it, also when only a screen\'s questions ask for it)', { out, again, came, asked: log.slice(b) });
+    for (let i = 0; i < K; i++) { await answerOne(page, M.items[i], true); await tap(page, 'Siguiente', 250); }
+    p = await playerOf(page);
+    check((await dotsOf(page)) === 'Pregunta ' + (K + 1) + ' de ' + M.items.length && p.there && p.line === NOTE.two && !p.open && allShut(p), 'and its question ' + (K + 1) + ' is heard (a clip this check put there): «' + NOTE.two + '», not «No se pudo cargar el audio»', { dots: await dotsOf(page), line: p.line, open: p.open });
+  });
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the

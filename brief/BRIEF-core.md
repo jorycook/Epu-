@@ -382,7 +382,9 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   be fetched, and when it is too long in coming, so the prototype draws the screen again (the installed app holds
   such a request back until its later screens are in or one of them is asked for, since no screen of its first file
   plays a clip: gn-app.js wraps `C.needSoundFile`). A file that could not be fetched is asked for again once from the
-  next screen, and at once when the browser says the connection is back; none is fetched while the voice is off and
+  next screen that wants it, whoever asks there (the engine itself for the unit in use, `C.soundState` for a file
+  that only a screen's controls ask about, such as another unit's in a mini exam or in the notebook), and at once
+  when the browser says the connection is back; none is fetched while the voice is off and
   no other exists (`C.soundWanted()`). `C.soundAhead(state)` names the files a learner with a plan should have on the
   phone ahead of time (the unit in use, the unit after it, the speaking game's): the app's offline worker stores
   those, never a whole level.

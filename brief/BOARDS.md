@@ -641,10 +641,13 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   live line until it is tapped, inside it from then on; the dashed look), the replies stay shut, nothing stands in,
   and nothing starts by itself when the file comes. The clock is then held for its second reason, `'audio'`: the
   timer takes the waiting look and the label "Reloj en pausa: cargando el audio", and the band's status line says
-  the same, until the engine says that the clip is in, failed or late (20 s). Nothing else holds the clock: not a
-  tap, not reading, and it runs while a clip plays. `finish()`, the leave sheet, "Siguiente" and leaving stop the
-  sound. When the runner opens it asks the state of every heard question once, which fetches their sound files: a
-  mini exam's are other units'. The run keeps the plays and the read marks, one of each for every question: `p`,
+  the same, until the engine says that the clip is in, failed or late (20 s). The leave sheet opened meanwhile does
+  not let go of that hold (the replies are shut: the seconds could not be used), and its last sentence says so.
+  Nothing else holds the clock: not a tap, not reading, and it runs while a clip plays. `finish()`, the leave
+  sheet, "Siguiente" and leaving stop the sound. When the runner opens it asks the state of every heard question
+  once, which fetches their sound files: a mini exam's are other units'. A file that could not be fetched then is
+  asked for again the next time the runner opens (the engine's rule for every sound file: once more from the next
+  screen that wants it). The run keeps the plays and the read marks, one of each for every question: `p`,
   the plays (0 to `gnCourse.RUN_PLAYS`, which is 2), and `r`, a mark ('' not read; 'none', 'failed' or 'off' when
   the line was opened for want of a clip, by the clip's state at that tap; 'read' when the learner chose to read or
   the clip would not start). A page dropped and opened again therefore gives no play back. On the result page the

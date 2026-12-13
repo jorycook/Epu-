@@ -1284,7 +1284,8 @@
        'none'    there is no clip under this key: nothing is recorded (the canvas alone, a level without sound, a
                  key without a recording), or the voice must not say it (sound/silent.json): the stand-in, and
                  «todavía no está grabado», which is true of a person's recording.
-     A file nobody has asked for yet (a lesson of another unit, opened from Progreso) is asked for here. */
+     A file nobody has asked for yet (a lesson of another unit, opened from Progreso) is asked for here, and so is one
+     that could not be fetched on an earlier screen, once more (the rule of every sound file: above). */
   C.soundState = function (key) {
     var snd = window.gnSound;
     if (!key || !snd || typeof snd.has !== 'function' || typeof document === 'undefined') return 'none';
@@ -1299,7 +1300,10 @@
     if (was === 'in') return 'none';
     /* nothing is fetched while the voice is off and no other voice exists: every clip of the file is that voice's */
     if (!C.soundWanted()) return 'off';
-    if (typeof was === 'number') return 'failed';
+    /* asked for here when nobody has asked yet, and once more when it could not be fetched on an earlier screen:
+       C.needSoundFile keeps to one try a screen, so the screen it failed on goes on saying 'failed'. Without the second
+       a file that only its controls ask for (another unit's: a mini exam's questions, the notebook's words) was never
+       asked for again in the visit */
     if (was !== 'coming') C.needSoundFile(f);
     if (typeof soundAsked[f] === 'number') return 'failed';
     var now = Date.now();

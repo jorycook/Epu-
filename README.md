@@ -181,8 +181,10 @@ of it sound (units 1 and 2 and Hablar), and none of the sound before the plan is
 and 3.00 MB, 2.26 MB of it sound, all seven files, the first of them on the goal screen. When the browser says the
 learner saves data (`navigator.connection.saveData`) nothing is named ahead: only the file of the unit that is opened
 is fetched and stored, and Progreso's «Voz sintética» says so; it says what the phone stores in the other case too, and
-what a unit weighs. A sound file that could not be fetched is asked for again once from the next screen, and at once when the
-browser says the connection is back; none is fetched while the learner has the synthetic voice turned off.
+what a unit weighs. A sound file that could not be fetched is asked for again once from the next screen that wants
+it, also when only that screen's controls ask for it (another unit's file, for a mini exam's questions or a word of
+the notebook), and at once when the browser says the connection is back; none is fetched while the learner has the
+synthetic voice turned off.
 
 Saved progress is looked after. Once there is a plan the app asks the browser to keep what is saved
 (`navigator.storage.persist`). In Safari on an iPhone the install page, and once a week the week path of a tab kept
@@ -307,7 +309,8 @@ from zooming.
   while a clip plays. The sound stops when the clock runs
   out, on the leave sheet, and when the question or the run is left. When it opens, the runner asks for the sound
   of every question it will play, so a mini exam, whose heard questions are other units', has their files long
-  before it reaches them. A run keeps each question's plays and whether it was read (`p` and `r`, beside the
+  before it reaches them; a file that could not be fetched then is asked for again the next time the mini exam is
+  opened. A run keeps each question's plays and whether it was read (`p` and `r`, beside the
   answers), each checked when the run is read back, so a page dropped and opened again gives no play back. A run
   kept before the player existed has neither: a heard question it had answered is taken as read, because that
   build printed the line. On the result page the row of a heard question prints what was said under
