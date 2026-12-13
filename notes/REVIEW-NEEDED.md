@@ -825,3 +825,17 @@ Made from attested pieces and not found whole. Do they sound right?
 - a1u05d6.e2 and a1u05t.14 offer the same four options (chéve, ndéve, ichupe, chépe).
 - In day 6's sound step the pair oiko · oĩ stands where the plan had mokõi · moõ, so oiko is in two pairs of that
   step.
+
+## A1 units 6 to 8, before they were written
+
+Two sound foci of the syllabus (`content/levels.json`) were changed on 13 December 2026, before any lesson of these
+units was written, because the course's synthetic voice cannot say the words they named. A native teacher may prefer
+the first wording; the lessons can go back to it when a person records the course.
+
+- Unit 7 day 2 was «La l: kílo, ovale». The voice has no l but the one of *ovale*: *kílo* is heard «kino» or «kiro» in
+  every take, *limõ* «nimo». It is now «Repaso: la v escribe la b y la v: sevói, ovale»: the day's words carry it, and
+  it is the twin of day 1 («La s escribe la z y la c: asuka, sevói»). *kílo* stays a word of the day, without audio.
+  So the l is taught nowhere in A1 as a sound of its own: is that a loss a teacher would mend, and on which day?
+- Unit 6 day 5 was «La g, suave también al empezar: guasu, guata». Said alone, *guata* is heard «guasa» in twelve takes
+  of twelve, while *aguata* and *jaguata* are said right. It is now «La g, suave también al empezar: guasu, gueteri»,
+  with the day's own new word.
