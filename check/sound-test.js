@@ -15,7 +15,7 @@
 // served from the store with no connection, the few files to have ahead stored once there is a plan and never the
 // whole level (only the unit that is opened when the browser says the learner saves data), the level exam's file
 // stored when its tab opens, a sound file that could not be fetched asked for again once from the next screen and when the
-// connection comes back, the studio page (recording with a fake microphone, the take kept, the zip exported), and the
+// connection comes back (the unit in use's, which every screen asks for, and a file that only a control asks about), the studio page (recording with a fake microphone, the take kept, the zip exported), and the
 // notebook fetching the exam's and the placement's sound for a mistake made there. Screenshots go to check/out/.
 // usage: node check/sound-test.js      (from the repository root; needs ffmpeg, playwright and the fonts in fonts-src/)
 const fs = require('fs');
@@ -543,6 +543,48 @@ const clipsLoaded = (page, key) => page.waitForFunction((k) => !!(window.__gnCli
     await page.waitForTimeout(400);
     const after = ((await page.locator('#gn-stage').textContent()) || '');
     ok(asked === 2 && back && !/voz sintética/.test(before.replace(/Voz sintética:[^.]*\.[^.]*\./, '')) && /voz sintética/.test(after), 'when the browser says the connection is back, the file is asked for at once and the open screen gets its clips (the tag appears on the examples) without being left', { asked, back });
+    await ctx.close();
+  }
+  {
+    /* A file that no screen asks for by itself: the placement check's, while the week path is open (the engine asks
+       for the unit in use on every screen, and for this one only when a control asks where a clip of it stands:
+       gnCourse.soundState). The rule is the same: once more from the next screen that wants it, never again from
+       the screen it failed on. A mini exam's heard questions and the notebook's words of other units reach their
+       files this way */
+    const ctx = await phone();
+    const page = await ctx.newPage();
+    const KEY = 'pl.1';
+    let down = true;
+    let asked = 0;
+    await page.route('**/assets/gn-sound-pl.js', (route) => { asked += 1; if (down) route.abort('internetdisconnected'); else route.continue(); });
+    await page.goto(BASE + '?gntest&screen=Main&level=A1');
+    await ready(page);
+    await page.waitForTimeout(600);
+    const none = asked;
+    const state = () => page.evaluate((k) => window.gnCourse.soundState(k), KEY);
+    const first = await state();
+    for (let i = 0; i < 40 && asked < 1; i++) await page.waitForTimeout(150);
+    await page.waitForTimeout(500);
+    const failed = await state();
+    for (let i = 0; i < 5; i++) await state();
+    await page.waitForTimeout(500);
+    ok(none === 0 && first === 'coming' && asked === 1 && failed === 'failed', 'a sound file that no screen asks for by itself (the placement check\'s, on the week path) is asked for when a control asks where a clip of it stands; with no connection it is asked for once, and the clip then counts as one that could not be loaded, however often the control asks on that screen', { none, first, asked, failed });
+    await tap(page, 'Cuaderno', 700);
+    const quiet = asked;
+    await state();
+    for (let i = 0; i < 40 && asked < 2; i++) await page.waitForTimeout(150);
+    await page.waitForTimeout(500);
+    for (let i = 0; i < 5; i++) await state();
+    await page.waitForTimeout(500);
+    ok(quiet === 1 && asked === 2, 'on the next screen nothing asks for it by itself; a control that asks there has it asked for once more (still no connection), and only once', { quiet, asked });
+    down = false;
+    await tap(page, 'Camino', 700);
+    await state();
+    const back = await clipsLoaded(page, KEY);
+    await tap(page, 'Cuaderno', 500);
+    const after = await state();
+    await page.waitForTimeout(400);
+    ok(asked === 3 && back && after === 'in', 'with the connection back, a control that asks on the next screen gets the file and its clip; a file that is in is never asked for again', { asked, back, after });
     await ctx.close();
   }
 

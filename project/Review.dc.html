@@ -894,8 +894,11 @@ class Component extends DCLogic {
         return ' ' + (row.num && +row.num <= options.length ? 'Respuesta ' + row.num + ' de ' + options.length : 'Línea ' + (s.line + 1) + ' de ' + ctx.rows.length) + (row.who ? ' · ' + row.who : '');
       })(),
       /* while the card waits for its clip the note says «Cargando el audio…»: beside the live region until «Escuchar» is
-         tapped, inside it from then on, so that a screen reader hears it once, at the tap */
-      playNote: s.playing ? (silent ? 'Se reproduce en silencio…' : 'Sonando…') : !s.played ? (coming ? (pending ? C.SOUND_COMING : '') : silent ? C.soundWhy(quietWhy) + ': tocá y leé lo que se dice.' : 'Escuchá primero: después se abren las respuestas.') : answered ? 'La transcripción está abajo.' : silent ? 'Elegí según lo que se dice.' : 'Elegí lo que escuchaste.',
+         tapped, inside it from then on, so that a screen reader hears it once, at the tap. Once the clip has played:
+         «Elegí según lo que escuchaste.», which is true of a question whose replies were said in the clip («Qué
+         escuchaste») and of one that asks what is answered to the line that was heard (a week test's «Respuesta
+         rápida», where no reply is what was heard) */
+      playNote: s.playing ? (silent ? 'Se reproduce en silencio…' : 'Sonando…') : !s.played ? (coming ? (pending ? C.SOUND_COMING : '') : silent ? C.soundWhy(quietWhy) + ': tocá y leé lo que se dice.' : 'Escuchá primero: después se abren las respuestas.') : answered ? 'La transcripción está abajo.' : silent ? 'Elegí según lo que se dice.' : 'Elegí según lo que escuchaste.',
       playWait: !s.playing && !s.played && coming && !pending ? C.SOUND_COMING : '',
       play: (this.playCard = () => {
         const st = this.state;

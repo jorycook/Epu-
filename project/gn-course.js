@@ -1284,7 +1284,8 @@
        'none'    there is no clip under this key: nothing is recorded (the canvas alone, a level without sound, a
                  key without a recording), or the voice must not say it (sound/silent.json): the stand-in, and
                  «todavía no está grabado», which is true of a person's recording.
-     A file nobody has asked for yet (a lesson of another unit, opened from Progreso) is asked for here. */
+     A file nobody has asked for yet (a lesson of another unit, opened from Progreso) is asked for here, and so is one
+     that could not be fetched on an earlier screen, once more (the rule of every sound file: above). */
   C.soundState = function (key) {
     var snd = window.gnSound;
     if (!key || !snd || typeof snd.has !== 'function' || typeof document === 'undefined') return 'none';
@@ -1299,7 +1300,10 @@
     if (was === 'in') return 'none';
     /* nothing is fetched while the voice is off and no other voice exists: every clip of the file is that voice's */
     if (!C.soundWanted()) return 'off';
-    if (typeof was === 'number') return 'failed';
+    /* asked for here when nobody has asked yet, and once more when it could not be fetched on an earlier screen:
+       C.needSoundFile keeps to one try a screen, so the screen it failed on goes on saying 'failed'. Without the second
+       a file that only its controls ask for (another unit's: a mini exam's questions, the notebook's words) was never
+       asked for again in the visit */
     if (was !== 'coming') C.needSoundFile(f);
     if (typeof soundAsked[f] === 'number') return 'failed';
     var now = Date.now();
@@ -1466,7 +1470,7 @@
       prog: (state.done || {})[sid] || {},
       done: state.done || {},
       tests: state.tests || {},
-      /* by the test's id (a week test's session, a mini exam's own): { ids, a, i, left, at } */
+      /* by the test's id (a week test's session, a mini exam's own): { ids, a, i, left, at, p, r } */
       runs: runs,
       exams: state.exams || {},
       exam: (state.exams || {})[LEVEL] || null,
@@ -1670,7 +1674,7 @@
             }
             out.exams = exams;
           }
-          /* a week test or a mini exam under way (C.runOk): { run: { id, ids, a, i, left } } keeps it as it stands now,
+          /* a week test or a mini exam under way (C.runOk): { run: { id, ids, a, i, left, p, r } } keeps it as it stands now,
              { run: { id, drop: true } } gives it up, and the test's result takes it away in the same change. A run that
              does not fit (no such test, a test that has its result) is not kept, and what was kept stays */
           var runs = null;
@@ -1862,12 +1866,24 @@
          a:   the answers so far, one per question: an option's number, the tile in each place, the word typed, or null,
          i:   the question reached (from 0),
          left: the seconds left on the clock,
-         at:  when it was last kept }.
+         at:  when it was last kept,
+         p:   how many times each question that is heard was played, one number per question (0 to C.RUN_PLAYS; 0
+              for a question that is not heard), so that a page opened again does not give the plays back,
+         r:   how each question that is heard came to be read, one mark per question: '' (it was not read), 'none',
+              'failed' or 'off' (its line was opened to read because its clip was not recorded, could not be loaded,
+              or the voice was off: the clip's state then, C.soundState) or 'read' (it was read with its clip in: the
+              learner chose to read it, or the clip would not start) }.
+     A run kept by a build from before `p` and `r` has neither: it reads as no play and no mark, but for one thing.
+     That build printed a heard question's line in the question itself, so a heard question of such a run that was
+     answered, or left behind, was read: it reads back as 'read'. The same holds for any run: a heard question that
+     is answered or behind, with no play and no mark, can only have been read.
      A day's three questions are never kept. The test's result takes its run away in the same change, and so does
      giving the test up ({ run: { id, drop: true } }).
      C.TEST_SECONDS: the week test's clock (a mini exam says its own: C.minis).
      C.askable(it): a question the runner can ask; anything half-written is left out, so a unit still being written
      never breaks the screen.
+     C.heard(it): a question that is heard: a choice with lines of `audio` (a week test's «Escucha», which a mini exam
+     asks again). The runner plays its clip, under the item's id, at most C.RUN_PLAYS times.
      C.asked(id) → what the runner asks under that id, { test: it is a week test, ids, items, seconds }, or null (no
      such test, or nothing written to ask).
      C.runOk(run, id, tests) → the run as it is kept, or null when it is to be dropped: its test's questions are no
@@ -1879,6 +1895,14 @@
   C.TEST_SECONDS = TEST_SECONDS;
   /* a typed answer is kept up to this many letters */
   var RUN_TEXT = 200;
+  /* a question that is heard is played at most this many times, as in the placement check */
+  var RUN_PLAYS = 2;
+  C.RUN_PLAYS = RUN_PLAYS;
+  /* the marks a heard question can carry in a run (`r`, above) */
+  var RUN_READ = { '': 1, none: 1, failed: 1, off: 1, read: 1 };
+  C.heard = function (it) {
+    return !!(it && it.kind === 'choice' && Array.isArray(it.audio) && it.audio.some(function (l) { return Array.isArray(l) && l[1]; }));
+  };
   C.askable = function (it) {
     if (!it || typeof it !== 'object') return false;
     if (it.kind === 'choice') return Array.isArray(it.options) && it.options.length > 1 && Number.isInteger(it.answer) && it.answer >= 1 && it.answer <= it.options.length;
@@ -1927,6 +1951,20 @@
     if (it.kind === 'spell') return typeof a === 'string' && (how !== 'whole' || a.trim() !== '') ? a.slice(0, RUN_TEXT) : undefined;
     return undefined;
   }
+  /* the plays of a run, read back: one count per question, 0 for a question that is not heard; null when the list
+     does not fit */
+  function runPlays(v, t) {
+    if (v === undefined) return t.items.map(function () { return 0; });
+    if (!Array.isArray(v) || v.length !== t.items.length) return null;
+    var out = [];
+    for (var k = 0; k < v.length; k++) {
+      var x = v[k] === undefined || v[k] === null ? 0 : v[k];
+      if (!C.heard(t.items[k])) { out.push(0); continue; }
+      if (!Number.isInteger(x) || x < 0 || x > RUN_PLAYS) return null;
+      out.push(x);
+    }
+    return out;
+  }
   /* what a run holds: for each key, its value read back (t: what C.asked gives for its test; run: the run as it
      came) or null when it does not fit */
   var RUN = {
@@ -1943,7 +1981,28 @@
     },
     i: function (v, t) { return Number.isInteger(v) && v >= 0 && v < t.ids.length ? v : null; },
     left: function (v, t) { return Number.isInteger(v) && v >= 1 && v <= t.seconds ? v : null; },
-    at: function (v) { return typeof v === 'number' && isFinite(v) && v > 0 ? v : null; }
+    at: function (v) { return typeof v === 'number' && isFinite(v) && v > 0 ? v : null; },
+    /* the plays: a run that has none (it was kept before plays were) reads as no play; a list that is not one number
+       per question, or a number that is no count of plays, does not fit */
+    p: function (v, t) { return runPlays(v, t); },
+    /* the read marks, after the plays and the answers they are read against (the keys are checked in this order, so
+       `a` and `i` fit by now): a run that has none reads as no mark; a list that is not one mark per question, or a
+       mark this table does not know, does not fit. A heard question that is answered or behind, with no play and no
+       mark, was read (see above) */
+    r: function (v, t, run) {
+      var plays = runPlays(run.p, t);
+      if (!plays || (v !== undefined && (!Array.isArray(v) || v.length !== t.items.length))) return null;
+      var out = [];
+      for (var k = 0; k < t.items.length; k++) {
+        var x = v === undefined || v[k] === undefined || v[k] === null ? '' : v[k];
+        if (!C.heard(t.items[k])) { out.push(''); continue; }
+        if (typeof x !== 'string' || !Object.prototype.hasOwnProperty.call(RUN_READ, x)) return null;
+        var a = Array.isArray(run.a) ? run.a[k] : null;
+        if (!x && !plays[k] && (k < run.i || (a !== null && a !== undefined))) x = 'read';
+        out.push(x);
+      }
+      return out;
+    }
   };
   C.runOk = function (run, id, tests) {
     var t = C.asked(id);

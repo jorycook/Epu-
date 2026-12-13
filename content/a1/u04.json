@@ -4134,7 +4134,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "Juan: Mávapa pe kuña?\n¿Qué le responde Rosa?",
+   "q": "¿Qué le responde Rosa?",
+   "audio": [
+    [
+     "M",
+     "Mávapa pe kuña?",
+     "¿Quién es esa mujer?"
+    ]
+   ],
+   "script": [
+    "Juan: Mávapa pe kuña?"
+   ],
    "options": [
     "Che róga.",
     "Mokõi.",
@@ -4148,7 +4158,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(En la despensa.)\nAna: Mboýpa ovale ko kamby?\n¿Qué le responde el vendedor?",
+   "q": "(En la despensa.)\n¿Qué le responde el vendedor?",
+   "audio": [
+    [
+     "F",
+     "Mboýpa ovale ko kamby?",
+     "¿Cuánto cuesta esta leche?"
+    ]
+   ],
+   "script": [
+    "Ana: Mboýpa ovale ko kamby?"
+   ],
    "options": [
     "Cinco mil.",
     "Po mil.",
@@ -4162,7 +4182,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "Vicente: Mba'éichapa héra ne memby?\n¿Qué le responde Rosa?",
+   "q": "¿Qué le responde Rosa?",
+   "audio": [
+    [
+     "M",
+     "Mba'éichapa héra ne memby?",
+     "¿Cómo se llama tu hijo?"
+    ]
+   ],
+   "script": [
+    "Vicente: Mba'éichapa héra ne memby?"
+   ],
    "options": [
     "Che réra Rosa.",
     "Héra Tomás.",

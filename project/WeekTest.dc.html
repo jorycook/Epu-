@@ -59,6 +59,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-for>
 </div>
 <div style="flex-grow: 1"></div>
+<sc-if value="{{ hears }}" hint-placeholder-val="{{ true }}"><div style="flex-shrink: 0; margin-bottom: 10px; font-size: 13px; font-weight: 500; line-height: 1.45; color: #5A6382; text-align: center; text-wrap: balance">{{ hearLine }}</div></sc-if>
 <sc-if value="{{ going }}" hint-placeholder-val="{{ false }}"><div style="flex-shrink: 0; margin-bottom: 10px; font-size: 13px; font-weight: 700; line-height: 1.45; text-align: center">{{ goingLine }}</div></sc-if>
 <a href="Exam.dc.html" onClick="{{ start }}" style="flex-shrink: 0; height: 54px; border-radius: 16px; background: #1B2440; border: 2px solid #1B2440; box-shadow: 0 4px 0 #2F4FD0; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center"><sc-if value="{{ fromStart }}" hint-placeholder-val="{{ true }}"><span><span lang="gn">Ñepyrũ</span> · Empezar la prueba</span></sc-if><sc-if value="{{ going }}" hint-placeholder-val="{{ false }}"><span><span lang="gn">Eku'ejey</span> · Seguir con la prueba</span></sc-if></a>
 </sc-if>
@@ -122,11 +123,11 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ r.hasAreas }}" hint-placeholder-val="{{ true }}">
 <div style="margin-top: 12px; flex-shrink: 0; padding: 14px 16px; border-radius: 20px; background: #FFFFFF; border: 2px solid #1B2440; display: flex; flex-direction: column; gap: 11px">
 <div style="font-size: 14px; font-weight: 800">Por área</div>
-<sc-for list="{{ r.areas }}" as="a" hint-placeholder-count="4">
-<div role="img" aria-label="{{ a.aria }}" style="display: flex; flex-direction: column; gap: 5px">
-<div style="display: flex; align-items: baseline; gap: 6px"><div style="flex-grow: 1; font-size: 13px; font-weight: 700">{{ a.es }}</div><div style="font-size: 14px; font-weight: 800">{{ a.right }} / {{ a.of }}</div></div>
-<div style="height: 8px; border-radius: 4px; background: #D9E0F8; overflow: hidden"><div style="height: 8px; border-radius: 0 4px 4px 0; background: #2F4FD0; width: {{ a.w }}"></div></div>
-<sc-if value="{{ a.weak }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-start; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 10px; background: #FFF4D6; font-size: 12px; font-weight: 800"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2B43A" stroke="#1B2440" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Punto débil</div></sc-if>
+<sc-for list="{{ r.areas }}" as="b" hint-placeholder-count="4">
+<div role="img" aria-label="{{ b.aria }}" style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: baseline; gap: 6px"><div style="flex-grow: 1; font-size: 13px; font-weight: 700">{{ b.es }}</div><div style="font-size: 14px; font-weight: 800">{{ b.right }} / {{ b.of }}<sc-if value="{{ b.hasRead }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #5A6382"> · {{ b.readSays }}</span></sc-if></div></div>
+<div style="height: 8px; border-radius: 4px; background: #D9E0F8; overflow: hidden"><div style="height: 8px; border-radius: 0 4px 4px 0; background: #2F4FD0; width: {{ b.w }}"></div></div>
+<sc-if value="{{ b.weak }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-start; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 10px; background: #FFF4D6; font-size: 12px; font-weight: 800"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2B43A" stroke="#1B2440" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Punto débil</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -174,9 +175,18 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 /* The week test, day 7 of every unit: its intro (the unit's questions in exam format, on one 20-minute clock, counted
    by area) and, once it is taken, its result: the score, the teacher's stamp, the stamp card, the bars by area and
    where the mistakes went. The test itself runs on Exam with set 'test', which saves { result } and comes back here.
+   An area whose questions are heard keeps, in the result, how many of them were read (`read`): its bar says so after
+   the score, «sin audio» when all were read and «2 sin audio» otherwise, and so does the bar's name.
    A test left under way (the app's `runs`, kept by the runner under the test's id) is offered on the intro: one line
    says the question reached, of how many, and the time left («Vas por la pregunta 6 de 20 y te quedan 14:26.»), and
-   the button reads «Seguir con la prueba» in the place of «Empezar la prueba». The runner opens it where it was. */
+   the button reads «Seguir con la prueba» in the place of «Empezar la prueba». The runner opens it where it was.
+   Some of a test's questions are heard (gnCourse.heard: a week test's «Escucha»). The intro says so before the clock
+   starts, in one line over the button (over the line of a test left under way, where there is one), counted from
+   the test's questions and from where the clip of each stands (gnCourse.soundState): how many are heard, and that a
+   learner who cannot listen now reads them («3 preguntas se escuchan. Si no podés escuchar ahora, las leés.»); or,
+   when none of them has a clip to play, why, in the engine's own opening words, and that they are read («Apagaste
+   la voz sintética: las 3 preguntas de escucha se leen.», and likewise «Todavía no está grabado: …» and «No se pudo
+   cargar el audio: …»). A test with no such question has no line. */
 /* the week test's clock, when the engine does not say it (gnCourse.TEST_SECONDS) */
 const TEST_SECONDS = 1200;
 const AREA_KEYS = ['vocab', 'grammar', 'reading', 'listening', 'mediation', 'sound'];
@@ -208,6 +218,18 @@ function fmt(sec) {
   return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60);
 }
 function questions(n) { return n === 1 ? '1 pregunta' : n + ' preguntas'; }
+/* The intro's line about the questions that are heard. stands: where the clip of each of them stands (gnCourse.soundState).
+   One that is in, or on its way, is heard; when none is, the line gives the reason (the one the learner can do
+   something about first: the voice turned off, then a file that could not be loaded, then nothing recorded yet) */
+function hearing(C, stands) {
+  const n = stands.length;
+  if (!n) return '';
+  const hear = stands.filter((x) => x === 'in' || x === 'coming').length;
+  if (hear === 1) return '1 pregunta se escucha. Si no podés escuchar ahora, la leés.';
+  if (hear > 1) return hear + ' preguntas se escuchan. Si no podés escuchar ahora, las leés.';
+  const why = ['off', 'failed', 'none'].filter((x) => stands.indexOf(x) >= 0)[0] || 'none';
+  return C.soundWhy(why) + (n === 1 ? ': la pregunta de escucha se lee.' : ': las ' + n + ' preguntas de escucha se leen.');
+}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -232,6 +254,10 @@ class Component extends DCLogic {
       const test = (Array.isArray(unit.test) ? unit.test : []).map((x) => (typeof x === 'string' ? C.item(x) : x)).filter((x) => x && typeof x === 'object');
       const counts = {};
       test.forEach((it) => { const k = C.area(it.area).key; counts[k] = (counts[k] || 0) + 1; });
+      /* the questions of the test that are heard, and where the clip of each stands now: asked of the engine at every
+         drawing of the intro (the shell draws the screen again when a sound file comes in, fails or is late), and
+         only there: a result asks for no sound file */
+      const hearLine = res ? '' : hearing(C, test.filter((it) => C.askable(it) && C.heard(it)).map((it) => C.soundState(it.clip || it.id)));
       /* the level's ñandutí as this result leaves it, for the unit that is whole: its petals, this unit's own drawn apart */
       let ro = { label: '', frameOpacity: 1, rimOpacity: 0, rimD: 'M0 0', off: 'M0 0', on: 'M0 0', before: 'M0 0', spokes: 'M0 0' };
       let r = { unitOpen: false, unitDone: false, unitSmall: false, smallLine: '', canAsk: '', canHead: '', unitKicker: '', unitHead: '', unitHeadSize: '16px', hasCan: false, can: [], canOpen: false, canLine: '', openCan: () => {}, closeCan: () => {}, cheer: false, waived: false, waiveLine: '', score: 0, of: 0, usedLine: '', hasGn: false, stampGn: '', stampEs: [], esSize: '13px', stampLabel: '', cardLine: '', areas: [], hasAreas: false, anyWrong: false, noWrong: false, wrongLine: '', onward: '', hasOnwardGn: false, onwardGn: '' };
@@ -254,7 +280,11 @@ class Component extends DCLogic {
           const right = Math.max(0, Math.min(x.of, x.right || 0));
           const weak = right / x.of < WEAK;
           const es = C.area(k).es;
-          return { es, right, of: x.of, w: ((right / x.of) * 100).toFixed(1) + '%', weak, aria: es + ': ' + right + ' de ' + x.of + (weak ? ', punto débil' : '') };
+          /* how many of the area's questions were read, not heard (the result's `read`; a result from before it has
+             none, which is none read): the bar says so after its score, «sin audio» when it was all of them */
+          const read = Math.max(0, Math.min(x.of, Math.floor(+x.read || 0)));
+          const readSays = read >= x.of ? 'sin audio' : read > 0 ? read + ' sin audio' : '';
+          return { es, right, of: x.of, w: ((right / x.of) * 100).toFixed(1) + '%', weak, hasRead: !!readSays, readSays, aria: es + ': ' + right + ' de ' + x.of + (readSays ? ', ' + readSays : '') + (weak ? ', punto débil' : '') };
         });
         /* the placement's waiver (gnCourse.waives): with comprensión above producción and 80 % or more, the week's
            readings and listenings count as done, and the result says so (a week already whole had nothing left to waive) */
@@ -346,6 +376,8 @@ class Component extends DCLogic {
         notReady: !res && test.length === 0,
         result: !!res,
         introLine: questions(test.length) + ' en formato de examen, con un solo reloj de ' + Math.round(limit / 60) + ' minutos. Sin pistas ni glosas: las respuestas y las explicaciones, al final. Cada error va a tu cuaderno.',
+        hears: !!hearLine,
+        hearLine,
         /* a test left under way: where it stands, reckoned from the run, and the button goes on with it */
         going: !!run,
         fromStart: !run,

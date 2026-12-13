@@ -4594,7 +4594,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(El papá de Ana llega a la noche.)\nPapá: Mba'éichapa reiko, che rajy?\n¿Qué le responde Ana?",
+   "q": "(El papá de Ana llega a la noche.)\n¿Qué le responde Ana?",
+   "audio": [
+    [
+     "M",
+     "Mba'éichapa reiko, che rajy?",
+     "¿Cómo andás, mi hija?"
+    ]
+   ],
+   "script": [
+    "Papá: Mba'éichapa reiko, che rajy?"
+   ],
    "options": [
     "Aiko Itauguápe.",
     "Aiko porã.",
@@ -4608,7 +4618,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "Moisés: Mba'e aravópa oho mbo'ehaópe ne membykuéra?\n¿Qué le responde Ana?",
+   "q": "¿Qué le responde Ana?",
+   "audio": [
+    [
+     "M",
+     "Mba'e aravópa oho mbo'ehaópe ne membykuéra?",
+     "¿A qué hora van a la escuela tus hijos?"
+    ]
+   ],
+   "script": [
+    "Moisés: Mba'e aravópa oho mbo'ehaópe ne membykuéra?"
+   ],
    "options": [
     "Siete.",
     "Ógape.",
@@ -4622,7 +4642,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(Ana mira por la ventana.)\nMamá: Mávapepa rehecha?\n¿Qué le responde Ana?",
+   "q": "(Ana mira por la ventana.)\n¿Qué le responde Ana?",
+   "audio": [
+    [
+     "F",
+     "Mávapepa rehecha?",
+     "¿A quién ves?"
+    ]
+   ],
+   "script": [
+    "Mamá: Mávapepa rehecha?"
+   ],
    "options": [
     "Pyhare.",
     "Korapýpe.",

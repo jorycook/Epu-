@@ -128,21 +128,27 @@
  },
  {
   "id": "a1u01t.18", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "Rosa: Jajotopáta, Juan.\n¿Qué le responde Juan?",
+  "q": "¿Qué le responde Juan?",
+  "audio": [["F", "Jajotopáta, Juan.", "Nos vemos, Juan."]],
+  "script": ["Rosa: Jajotopáta, Juan."],
   "options": ["Mba'éichapa, Rosa?", "Tereg̃uahẽ porãite, Rosa.", "Jajotopáta, Rosa."],
   "answer": 3,
   "explain": "Rosa se despide, y Juan le responde con otra despedida: Jajotopáta, «nos vemos». Mba'éichapa? es para saludar al llegar y Tereg̃uahẽ porãite, para recibir a quien llega."
  },
  {
   "id": "a1u01t.19", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "(En el mercado, una mujer llega a un puesto.)\nVendedor: Mba'épa reipota?\n¿Qué le responde la mujer?",
+  "q": "(En el mercado, una mujer llega a un puesto.)\n¿Qué le responde la mujer?",
+  "audio": [["M", "Mba'épa reipota?", "¿Qué querés?"]],
+  "script": ["Vendedor: Mba'épa reipota?"],
   "options": ["Chipa.", "Héẽ.", "Che réra Ana."],
   "answer": 1,
   "explain": "Mba'épa reipota? pregunta «¿qué querés?», y se responde con una cosa: chipa. Héẽ responde preguntas de sí o no, y Che réra Ana dice un nombre."
  },
  {
   "id": "a1u01t.20", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "(En el mercado.)\nMujer: Oĩpa mandi'o?\n¿Qué le responde el vendedor?",
+  "q": "(En el mercado.)\n¿Qué le responde el vendedor?",
+  "audio": [["F", "Oĩpa mandi'o?", "¿Hay mandioca?"]],
+  "script": ["Mujer: Oĩpa mandi'o?"],
   "options": ["Che réra Rosa.", "Nahániri. Oĩ kesu.", "Tereg̃uahẽ porãite."],
   "answer": 2,
   "explain": "La mujer pregunta si hay mandioca: es una pregunta de sí o no. El vendedor responde Nahániri, «no», y dice lo que sí hay: Oĩ kesu, «hay queso». Che réra Rosa dice un nombre y Tereg̃uahẽ porãite da la bienvenida."

@@ -127,21 +127,27 @@
  },
  {
   "id": "a1u02t.18", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "(En la fiesta.)\nAna: Mba'épa rejapo, Vicente?\n¿Qué responde Vicente?",
+  "q": "(En la fiesta.)\n¿Qué responde Vicente?",
+  "audio": [["F", "Mba'épa rejapo, Vicente?", "¿Qué hacés, Vicente?"]],
+  "script": ["Ana: Mba'épa rejapo, Vicente?"],
   "options": ["Apurahéi.", "Repurahéi.", "Purahéi."],
   "answer": 1,
   "explain": "Ana pregunta con re-, «vos»: rejapo, «hacés». Vicente responde por él, con a-: apurahéi, «canto». Repurahéi es «cantás», con re-: Vicente hablaría de Ana. Y purahéi sin prefijo es «canción», la cosa: le falta la persona."
  },
  {
   "id": "a1u02t.19", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "(En la terminal.)\nRosa: Moõguipa reju, Juan?\n¿Qué responde Juan?",
+  "q": "(En la terminal.)\n¿Qué responde Juan?",
+  "audio": [["F", "Moõguipa reju, Juan?", "¿De dónde venís, Juan?"]],
+  "script": ["Rosa: Moõguipa reju, Juan?"],
   "options": ["Aha Paraguaýpe.", "Aju Paraguaýgui.", "Ou Paraguaýgui."],
   "answer": 2,
   "explain": "Rosa pregunta de dónde viene Juan, y él responde por él mismo, con a-, y con el lugar y -gui: Aju Paraguaýgui, «vengo de Asunción». Aha Paraguaýpe es «voy a Asunción»: otro verbo y otro sufijo. Ou Paraguaýgui es «viene de Asunción», con o-: Juan hablaría de otra persona."
  },
  {
   "id": "a1u02t.20", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "Rosa: Rejúpa ko pyhare, Ana?\n¿Qué responde Ana?",
+  "q": "¿Qué responde Ana?",
+  "audio": [["F", "Rejúpa ko pyhare, Ana?", "¿Venís esta noche, Ana?"]],
+  "script": ["Rosa: Rejúpa ko pyhare, Ana?"],
   "options": ["Héẽ, reju.", "Nahániri, aju.", "Héẽ, aju."],
   "answer": 3,
   "explain": "Rosa pregunta con re-, «vos», si Ana viene esta noche. Ana responde por ella, con a-: Héẽ, aju, «sí, vengo». Héẽ, reju cambia la persona: reju es «venís», y Ana hablaría de Rosa. Nahániri, aju se contradice: «no, vengo»."

@@ -589,19 +589,23 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   on one clock, and its cross asks first, as the level exam's does: a sheet, "¿Salir de la prueba?" ("¿Salir del
   mini examen?"), "Si salís ahora se pierden tus respuestas: la prueba empieza de nuevo, desde la primera pregunta.
   El reloj sigue mientras decidís.", "Eku'ejey · Seguir con la prueba" and "Salir sin guardar"; its scrim goes on
-  with the test. The system's back presses the cross, so it asks too. (On the canvas alone the cross is a link, and
-  the sheet shows in the prototype.) Designed moment: question 2 of 3 with an option pressed, 1:42.
+  with the test. The sheet's last sentence is true at every moment: while the clock waits for the clip of the
+  question behind the sheet (below) it is "El reloj espera mientras se carga el audio." instead, and it turns back
+  by itself when the wait is over, the sheet no taller or shorter. The system's back presses the cross, so it asks
+  too. (On the canvas alone the cross is a link, and the sheet shows in the prototype.) Designed moment: question 2
+  of 3 with an option pressed, 1:42.
   The clock counts only the time at the screen, for all three sets. While the page is hidden the seconds left stand
   still and the deadline is set again from them when the page is back; a tick that comes more than 3 seconds late (a
   page frozen with no word of it) gives the gap back, and the clock set back takes the deadline back with it, as
-  before. The hold is one mechanism with a reason (`hold(why)`, `release(why)`; today the one reason is `'aside'`):
-  the clock stands while any reason holds it. On the return the band's note gives its place, until the next
+  before. The hold is one mechanism with a reason (`hold(why)`, `release(why)`; the reasons are `'aside'`, here, and
+  `'audio'`, for a question whose clip is on its way, below): the clock stands while any reason holds it. On the return the band's note gives its place, until the next
   question, to a polite status line said once, "El reloj esperó mientras no estabas."; the note keeps its room, so
   nothing on the page moves. `used` in a saved result is the time at the screen. With the page in front the clock
   at 0 still ends the run.
-  A week test or a mini exam left under way is kept as it stands (`save({ run: { id, ids, a, i, left } })`, the
-  engine's `runs`, under the test's id): at each "Siguiente", with the question the learner goes on to, and when the
-  page is hidden, with the answer under way. Nothing is kept with nothing answered, for a day's three questions, or
+  A week test or a mini exam left under way is kept as it stands (`save({ run: { id, ids, a, i, left, p, r } })`, the
+  engine's `runs`, under the test's id): at each "Siguiente", with the question the learner goes on to, when the
+  page is hidden, with the answer under way, and when a play of a heard question is counted or its line is opened to
+  read (`p` and `r`, below). Nothing is kept with nothing answered, for a day's three questions, or
   once the run has ended. Opened again from the test's first page or from the Examen tab, the runner starts on the
   question reached with the answers and the seconds that were left (`app.runs[id]`, which the engine hands over
   only while the run's questions are the ones the test asks), and the band's note gives its place, until the next
@@ -609,6 +613,51 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   for it; "Salir sin guardar" drops it (`save({ run: { id, drop: true } })`), and the cross of a run opened again
   asks first, as it does for any test with something answered. The week test's clock is the engine's
   (`gnCourse.TEST_SECONDS`), the one its first page tells.
+  A question that is heard (an item with `audio` lines, `gnCourse.heard`: the week tests' three "Escucha" questions,
+  which a mini exam asks again) prints its scene and what it asks, never the line, and has the placement check's
+  counted player between the question's card and the replies: the round button "Escuchar el audio", the 22 bars,
+  and its line, with the tag "voz sintética" at its end for a voice model's clip. The state of the clip is the
+  engine's (`gnCourse.soundState`), asked at every drawing and at every tap, and every word is the engine's or the
+  placement check's. With the clip in: "Podés escucharlo dos veces.", "Escuchando…", "Podés escucharlo una vez
+  más." with "Ehendujey · Escuchar otra vez" (44 px), "Ya lo escuchaste dos veces." and the round button shut. Each
+  play is started by the learner. The replies are shut until the first play has ended, and under them stands
+  "Ehendu · Escuchá primero; después elegí."; "Siguiente" still needs an answer. A play is counted as the placement
+  counts it: one that the page being hidden cut short is not, one heard out or stopped any other way is. With no
+  clip to play (not recorded, the file not loaded, the voice turned off) the line gives the reason and "tocá y leé
+  lo que se dice." ("Todavía no está grabado: tocá y leé lo que se dice."), the note under the replies is "Emoñe'ẽ
+  · Tocá reproducir y leé lo que se dice; después elegí.", and one tap opens "Transcripción" under the whole reason
+  (`gnCourse.soundNote`: "Este audio todavía no está grabado: leé lo que se dice."), each line with its speaker's
+  chip and the line `lang="gn"`, and opens the replies with it, brought into view; the silent stand-in then has its
+  turn, which counts as a play. That tap opens the line whatever the plays so far: a question heard twice and met
+  again without its clip (the test left and opened again with the voice turned off, or with its sound not loaded)
+  keeps its round button until the line is open, and the plays stay at two. What was opened stays for that question
+  even if the clip arrives later. With the
+  clip in and the question not read, a text button under the player, "No puedo escuchar: leer lo que se dice" (44
+  px), opens the same without a play and leaves the plays that are left; the line then says "Leé lo que se dice."
+  whenever nothing plays. Those two sentences are the only words this player adds to the placement's. A clip that
+  is in and will not start (the phone's audio is held elsewhere) says "No se pudo reproducir el audio: así se dice."
+  while its silent turn runs, and opens the line, which stays; the clip stays for the plays that are left. While
+  the clip of the question on screen is on its way (`'coming'`) the player waits ("Cargando el audio…" beside its
+  live line until it is tapped, inside it from then on; the dashed look), the replies stay shut, nothing stands in,
+  and nothing starts by itself when the file comes. The clock is then held for its second reason, `'audio'`: the
+  timer takes the waiting look and the label "Reloj en pausa: cargando el audio", and the band's status line says
+  the same, until the engine says that the clip is in, failed or late (20 s). The leave sheet opened meanwhile does
+  not let go of that hold (the replies are shut: the seconds could not be used), and its last sentence says so.
+  Nothing else holds the clock: not a tap, not reading, and it runs while a clip plays. `finish()`, the leave
+  sheet, "Siguiente" and leaving stop the sound. When the runner opens it asks the state of every heard question
+  once, which fetches their sound files: a mini exam's are other units'. A file that could not be fetched then is
+  asked for again the next time the runner opens (the engine's rule for every sound file: once more from the next
+  screen that wants it). The run keeps the plays and the read marks, one of each for every question: `p`,
+  the plays (0 to `gnCourse.RUN_PLAYS`, which is 2), and `r`, a mark ('' not read; 'none', 'failed' or 'off' when
+  the line was opened for want of a clip, by the clip's state at that tap; 'read' when the learner chose to read or
+  the clip would not start). A page dropped and opened again therefore gives no play back. On the result page the
+  row of a heard question shows "Transcripción" and its lines under the question and plays nothing, and its head
+  says so when the question was read: "18 · Escucha · sin audio". The saved result keeps the count of those rows:
+  the area of the heard questions carries `read`, how many of them have a read mark, beside its `right` and `of`
+  (`areas.listening.read`), and only when it is more than none. Third designed moment (the view lever's
+  "listening"; no moment board shows it on the canvas): the sample learner's week test on its first heard question,
+  4:22 on the clock, the stand-in's turn over, the line open under "Este audio todavía no está grabado: leé lo que
+  se dice." and a reply picked. Alone on the canvas no clip is ever in.
   A third set, the mini exams (`set: 'mini1'` or `'mini2'`, from the Examen tab): the band reads "MINI EXAMEN 1", the
   questions are `gnCourse.mini`'s 20 on a 20-minute clock, the result is saved under its own id (`a1m1`) when the
   exam ends, and both ways out of the result page (the cross and "Siguiente") lead back to the Examen tab.
@@ -738,11 +787,25 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   sintética» stands at that line's right end when the clip is a voice model's.
 - WeekTest: intro ("Prueba de la semana", 20 preguntas, one 20-minute clock, "Por área" counts, "Empezar la prueba" → Exam set
   'test'; with the test left under way, `app.runs[sid]`, the button reads "Eku'ejey · Seguir con la prueba" and one
-  line over it says where the test stands, reckoned from the run: "Vas por la pregunta 6 de 20 y te quedan 14:26.")
+  line over it says where the test stands, reckoned from the run: "Vas por la pregunta 6 de 20 y te quedan 14:26.";
+  over that line, or over the button alone, one muted line of 13 px, centred and balanced on two rows, says what is
+  heard before the clock starts. It counts the test's questions that are heard (`gnCourse.heard`) and asks
+  `gnCourse.soundState` where the clip of each stands, at every drawing of the intro and never on the result: "3
+  preguntas se escuchan. Si no podés escuchar ahora, las leés." counts those whose clip is in or on its way ("1
+  pregunta se escucha. Si no podés escuchar ahora, la leés." for one); when none has a clip to play, the reason in
+  the engine's opening words (`gnCourse.soundWhy`: the voice turned off first, then a file that could not be
+  loaded, then nothing recorded) and that they are read: "Apagaste la voz sintética: las 3 preguntas de escucha se
+  leen.", "No se pudo cargar el audio: las 3 preguntas de escucha se leen.", "Todavía no está grabado: las 3
+  preguntas de escucha se leen." ("la pregunta de escucha se lee." for one). A test with no such question has no
+  line. On the canvas nothing is recorded, so the intro's designed moment shows the last of these.)
   and result (score 56px, the result's `<h1>`: for a screen reader it says what it is, "Prueba de la semana: 16 de 20",
   the words clipped to 1 px and the drawn "/ 20" hidden from it; the praise stamp by share ≥ 0.8 / ≥ 0.6 / else with Spanish "¡Excelente!" / "¡Muy bien!" /
   "Seguí practicando" and the Guarani accent from the glossary, bars per area with "Punto débil", "6 errores fueron a tu
-  cuaderno", "Ver errores", "A la semana 2"). Designed moment: the result of a1u01t, 16/20 with Escucha weak. The
+  cuaderno", "Ver errores", "A la semana 2"). Designed moment: the result of a1u01t, 16/20 with Escucha weak. A bar
+  whose area carries `read` in the result says so after its score, in muted 12 px on the bar's own line: "Escucha
+  3 / 3 · sin audio" when every question of the area was read, "Escucha 1 / 3 · 2 sin audio" otherwise, and the
+  bar's name for a screen reader says the same ("Escucha: 1 de 3, 2 sin audio, punto débil"). A result with no such
+  number, as every result saved before it, shows the score alone; the designed moment has none. The
   onward button names the next week only when this week is whole and the next session due is in another week; a test
   taken early, or the test of the last written week, reads "Tapykue · Volver" and leads back to its own week.
   When the result leaves the unit whole (`progress.units[n].full`: its six days sealed and this test taken), the pink

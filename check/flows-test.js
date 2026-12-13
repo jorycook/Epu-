@@ -200,12 +200,53 @@
 //      the test up); a save that went through each of the two builds published before (docs/ of commits f9d98cc and
 //      872e705) comes back whole, and a run left stale that way is dropped; a mini exam's run beside a week test's,
 //      and a mini exam taken again.
+//   L  the week test's «Escucha» questions are heard. Every question of that area in every written week test has
+//      its line as audio lines and as a script that names who says it, and its question prints no line. In the
+//      exam-style runner such a question has the placement check's counted player between the question and its
+//      replies. With no clip recorded the player says so, the replies are shut, one tap opens the «Transcripción»
+//      (who speaks and the line, marked as Guarani) and the replies with it, the question is kept as read in the
+//      run, and the result's row says «sin audio» and prints what was said. With a clip under the question's id
+//      (one this part puts there: the unit's sound file is served with an entry made of a clip it already has)
+//      nothing starts by itself, the replies stay shut until one play has ended, a play the page being hidden cut
+//      short is not counted, the two plays are kept in the run at once and a reload does not give them back; «No
+//      puedo escuchar: leer lo que se dice» opens the line and the replies and leaves the plays; the file refused,
+//      the voice turned off and a clip that will not start each have their own words. While the clip of the
+//      question on screen is on its way the clock waits and says «Reloj en pausa: cargando el audio» (the page
+//      hidden and shown meanwhile, a tap that counts nothing, the file arriving without a sound, the question
+//      before it, which holds nothing, and a file too long in coming). The sound stops when the clock runs out, on
+//      the way out, at «Siguiente» and at «Terminar». A mini exam asks for the sound files of its heard questions
+//      when it opens (the phone's own requests are counted, before the check asks the app anything about sound: to
+//      ask the engine where a clip stands is to fetch its file). A run read back: the engine's reading of plays and marks, a run kept before they were, a run
+//      whose plays do not fit; and a run with a play through the builds published before (docs/ of commit bd85b6d,
+//      which writes the run back without plays and marks, and of f9d98cc, which carries it untouched). The test's
+//      first page says what is heard before the clock starts, in one line over the button: how many questions are
+//      heard, counted from where the clip of each stands (all, some, one), and when none has a clip to play, why
+//      (nothing recorded, the file refused, the voice turned off) and that they are read; with a test left under
+//      way, and on the small phone; a file on its way, after which the line is drawn again by itself; and tests
+//      this part makes with no heard question (no line) and with one. The saved result keeps how many questions
+//      of the area were read (`read`, beside the area's score): all of them, one read by choice, none; what the app
+//      keeps of that number and what it leaves out when it reads the save back. The week test's page says it in
+//      that area's bar, «sin audio» or «2 sin audio», in the bar's line and in its name. And a result with that
+//      number through the builds published before (bd85b6d and f9d98cc): each writes it back without the number
+//      and with everything else, and the bar then says the score alone. What an independent test of this part
+//      found, each repair with its check: the leave sheet opened while the clock waits for a clip says «El reloj
+//      espera mientras se carga el audio.», the clock stands behind it, and the sentence turns back by itself when
+//      the file is in, the sheet no taller or shorter (on both phones); a question heard twice and met again with
+//      no clip to play (the voice turned off, the file refused, nothing recorded) keeps its round button, which
+//      opens the line, and the plays stay at two; a mini exam's sound file that the server refused is asked for
+//      once on that screen and once more when the mini exam is opened again in the same visit; the notebook's
+//      review says «Elegí según lo que escuchaste.» once a clip has played, of a week test's question and of a
+//      day's; the clock is measured inside one play of a long clip; and a question this part makes too long for
+//      the screen has its replies brought into view when its line opens, by the round button and by the way to
+//      read.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 48 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 53 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
-//   part N, ONLY=K part K; I and V take about three minutes each, W two, Y about five, R about two, N about four,
-//   K about seventeen. With ONLY=K, STEPS=K3,K5 runs the steps of part K whose names begin that way.)
+//   part N, ONLY=K part K, ONLY=L part L; I and V take about three minutes each, W two, Y about five, R about two,
+//   N about four, K about seventeen, L about four and a half. With ONLY=K, STEPS=K3,K5 runs the steps of part K
+//   whose names begin that way, and with ONLY=L, STEPS=L2,L5 those of part L; a number is a step's whole number,
+//   so STEPS=L1 is the step L1 alone, without L10 and those after it.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -220,6 +261,9 @@ const OUT = path.join(__dirname, 'out', 'flows');
 const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const want = (part) => !ONLY.length || ONLY.includes(part);
 const STEPS = (process.env.STEPS || '').split(',').map((x) => x.trim()).filter(Boolean);
+/* is a step with this name one of those asked for? What was asked for is the beginning of the step's name, and a number
+   at its end is the step's whole number: STEPS=L1 is the step L1, and not L10 to L19 with it */
+const stepWanted = (name) => !STEPS.length || STEPS.some((x) => name.startsWith(x) && !(/\d$/.test(x) && /^\d/.test(name.slice(x.length))));
 /* saved progress is kept under the folder the app is served from */
 const KEY = 'epua.v1:/';
 const FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
@@ -412,12 +456,28 @@ const itemsOf = (page, ids) => page.evaluate((ids) => {
     return it && { id: it.id, kind: it.kind, answer: it.answer, options: (it.options || []).map((o) => C.plain(o)), tiles: (it.tiles || []).map((t) => C.plain(t)) };
   });
 }, ids);
+/* A question that is heard (a week test's «Escucha», in the exam-style runner and in the notebook's review) keeps its
+   replies shut until its clip has been played once or its line has been opened to read. So, before a reply is tapped:
+   where the screen has the round button «Escuchar el audio» and the reply is shut, the question's sound is given time
+   to settle (its file may be on its way), the round button is tapped, and the reply is waited for: it opens at once
+   where there is no clip to play (the line opens to be read), and at the clip's end where there is one. A screen
+   with no player (every other question, and a build from before the player) is left as it is. */
+async function hearFirst(page, it, reply) {
+  const player = page.locator('#gn-stage [aria-label="Escuchar el audio"]').first();
+  const mine = control(page, reply);
+  if (!(await player.count()) || !(await mine.count()) || !(await mine.isDisabled().catch(() => false))) return;
+  if (it.id) await page.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', it.id, { timeout: 25000 }).catch(() => {});
+  if (!(await player.isDisabled().catch(() => true))) await player.tap({ timeout: 5000 }).catch(() => {});
+  for (let k = 0; k < 80 && (await mine.isDisabled().catch(() => false)); k++) await page.waitForTimeout(250);
+}
 /* a choice by its number and text (the option buttons read "1Iporã"), a build by its tiles in order (or reversed, wrong).
    anyPlace: by its text alone, whatever number it carries (the notebook's review shows the options in another order) */
 async function answerOne(page, it, right, anyPlace) {
   if (it.kind === 'choice') {
     const k = right ? it.answer : (it.answer % it.options.length) + 1;
-    await tap(page, new RegExp('^\\s*' + (anyPlace ? '\\d+' : k) + '\\s*' + esc(it.options[k - 1]) + '\\s*$'), 250);
+    const reply = new RegExp('^\\s*' + (anyPlace ? '\\d+' : k) + '\\s*' + esc(it.options[k - 1]) + '\\s*$');
+    await hearFirst(page, it, reply);
+    await tap(page, reply, 250);
     return k;
   }
   if (it.kind === 'build') {
@@ -6946,6 +7006,42 @@ async function partN(browser) {
   await ctx.close();
 }
 
+/* ---------- the builds published before this one, and the app opened from the Home Screen (parts K and L) ---------- */
+/* docs/ of a commit, as the repository's history has it, written out under check/out/published/ (null: no such commit
+   in this copy of the repository, or no git: said where the build is asked for) */
+const publishedDir = {};
+const published = (commit) => {
+  if (!(commit in publishedDir)) {
+    const dir = path.join(__dirname, 'out', 'published', commit);
+    try {
+      fs.rmSync(dir, { recursive: true, force: true });
+      fs.mkdirSync(dir, { recursive: true });
+      require('child_process').execSync('git archive ' + commit + ' docs | tar -x -C "' + dir + '"', { cwd: ROOT, stdio: 'ignore' });
+    } catch (e) { /* no such commit in this copy of the repository, or no git: said where the build is asked for */ }
+    publishedDir[commit] = fs.existsSync(path.join(dir, 'docs', 'index.html')) ? path.join(dir, 'docs') : null;
+  }
+  return publishedDir[commit];
+};
+/* the app opened from the Home Screen, with a save put on the phone before its first page (no state: the save that is
+   there is left as it is) */
+const fromHome = (pg, state) => pg.addInitScript(([k, v]) => {
+  Object.defineProperty(navigator, 'standalone', { get: () => true });
+  if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
+}, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '']);
+/* a page that is served a published build in this build's place, at the same address: it reads and writes the same save */
+const older = async (context, label, dir) => {
+  const pg = await newPage(context, label);
+  await pg.route((url) => url.href.startsWith(BASE), (route) => {
+    let p = decodeURIComponent(new URL(route.request().url()).pathname);
+    if (p.endsWith('/')) p += 'index.html';
+    const f = path.join(dir, p);
+    if (!f.startsWith(dir) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' });
+    return route.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }, body: fs.readFileSync(f) });
+  });
+  return pg;
+};
+const buildOf = (pg) => pg.evaluate(() => String(window.__gnBuild || ''));
+
 /* ---------- K: exams and the clock ----------
    A phone call, a locked screen or a page the phone dropped must not end an exam, hand a part in, or throw answers
    away. Each check failed on the build it was written against, where every clock followed the wall: a week test put
@@ -7034,7 +7130,7 @@ async function partK(browser) {
   let t;
   /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
   const step = async (name, fn) => {
-    if (STEPS.length && !STEPS.some((x) => name.startsWith(x))) return;
+    if (!stepWanted(name)) return;
     part = name;
     try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
     try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
@@ -7699,39 +7795,11 @@ async function partK(browser) {
   /* ----- the builds published before this one: docs/ of a commit, as the repository's history has it ----- */
   /* f9d98cc is the build the phones ran when these checks were written, 872e705 the one before it */
   const PUBLISHED = ['f9d98cc', '872e705'];
-  const publishedDir = {};
-  const published = (commit) => {
-    if (!(commit in publishedDir)) {
-      const dir = path.join(__dirname, 'out', 'published', commit);
-      try {
-        fs.rmSync(dir, { recursive: true, force: true });
-        fs.mkdirSync(dir, { recursive: true });
-        require('child_process').execSync('git archive ' + commit + ' docs | tar -x -C "' + dir + '"', { cwd: ROOT, stdio: 'ignore' });
-      } catch (e) { /* no such commit in this copy of the repository, or no git: said where the build is asked for */ }
-      publishedDir[commit] = fs.existsSync(path.join(dir, 'docs', 'index.html')) ? path.join(dir, 'docs') : null;
-    }
-    return publishedDir[commit];
-  };
   /* A context for a build published before and this one side by side: no offline worker (the worker of one build
      would serve its files to the other), and the app opened from the Home Screen. `older` gives a page that is
-     served the published build in this build's place, at the same address: it reads and writes the same save */
+     served the published build in this build's place, at the same address: it reads and writes the same save
+     (published, fromHome, older and buildOf stand before this part: part L uses them too) */
   const twoBuilds = () => phone(browser, { serviceWorkers: 'block' });
-  const fromHome = (pg, state) => pg.addInitScript(([k, v]) => {
-    Object.defineProperty(navigator, 'standalone', { get: () => true });
-    if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
-  }, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '']);
-  const older = async (context, label, dir) => {
-    const pg = await newPage(context, label);
-    await pg.route((url) => url.href.startsWith(BASE), (route) => {
-      let p = decodeURIComponent(new URL(route.request().url()).pathname);
-      if (p.endsWith('/')) p += 'index.html';
-      const f = path.join(dir, p);
-      if (!f.startsWith(dir) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' });
-      return route.fulfill({ status: 200, headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }, body: fs.readFileSync(f) });
-    });
-    return pg;
-  };
-  const buildOf = (pg) => pg.evaluate(() => String(window.__gnBuild || ''));
 
   /* ----- item 5: the part of the level exam that is under way is kept as it stands ----- */
   if (!E || !E.P1.length || E.P1.length < 2 || !E.P4.length || !E.P4[0]) pass('the level exam is not written: a part left under way is not walked');
@@ -8463,7 +8531,7 @@ async function partK(browser) {
         const C = window.gnCourse;
         C.setLevel('A1');
         const can = (it) => !!it && typeof it === 'object' && (it.kind === 'choice' ? Array.isArray(it.options) && it.options.length > 1 && Number.isInteger(it.answer) && it.answer >= 1 && it.answer <= it.options.length : it.kind === 'build' ? Array.isArray(it.tiles) && it.tiles.length > 1 : it.kind === 'spell' ? typeof it.answer === 'string' && it.answer.trim() !== '' : false);
-        const shape = (ids) => ids.map((x) => (typeof x === 'string' ? C.item(x) : x)).filter(can).map((it) => ({ id: it.id, kind: it.kind, right: it.kind === 'build' ? it.tiles.map((_, k) => k) : it.answer, options: (it.options || []).length }));
+        const shape = (ids) => ids.map((x) => (typeof x === 'string' ? C.item(x) : x)).filter(can).map((it) => ({ id: it.id, kind: it.kind, right: it.kind === 'build' ? it.tiles.map((_, k) => k) : it.answer, options: (it.options || []).length, heard: typeof C.heard === 'function' && C.heard(it) }));
         const all = C.sessions();
         const weeks = all.filter((x) => x.kind === 'test' && x.ready).map((x) => ({ id: x.id, seconds, items: shape(C.unit(x.unit).test || []) }));
         const minis = C.minis('A1').filter((m) => m.ready).map((m) => ({ id: m.id, seconds: m.seconds, items: shape(m.items) }));
@@ -8474,8 +8542,9 @@ async function partK(browser) {
       const mine = T.tests.filter((x) => x.id === W.test.id)[0];
       const spare = T.tests.filter((x) => x.id !== W.test.id);
       if (!mine || spare.length < 2) { pass('fewer than three tests are written: runs that do not fit are not walked'); return; }
-      /* a run that fits: the first n questions answered right and left behind */
-      const good = (x, n) => ({ ids: x.items.map((it) => it.id), a: x.items.map((it, k) => (k < n ? it.right : null)), i: n, left: x.seconds - 500, at: Date.now() - HOUR });
+      /* a run that fits: the first n questions answered right and left behind. For every question it keeps the plays
+         of its clip and whether its line was read (part L): a question that is heard and left behind has one play */
+      const good = (x, n) => ({ ids: x.items.map((it) => it.id), a: x.items.map((it, k) => (k < n ? it.right : null)), i: n, left: x.seconds - 500, at: Date.now() - HOUR, p: x.items.map((it, k) => (it.heard && k < n ? 1 : 0)), r: x.items.map(() => '') });
       const first = (x, kind) => x.items.findIndex((it) => it.kind === kind);
       /* one thing wrong in each, in a run that fits otherwise (undefined: this test has no question of that kind) */
       const WRONG = [
@@ -8788,15 +8857,1315 @@ async function partK(browser) {
   }
 }
 
+/* ---------- L: the week test's «Escucha» questions are heard ----------
+   Every written week test ends with questions of the area «Escucha». Their line is heard, not printed: the question
+   keeps its scene and what it asks, the exam-style runner has the placement check's counted player between the
+   question and its replies, and in every state of the sound the question can still be answered. The sessions, the
+   questions, their lines and who says them are read from the course.
+   THE CLIPS. A check of a state in which the clip is in serves the unit's sound file as built, with an entry added
+   under the question's id that is made of a clip the file already has (its bytes and its length): the check's name
+   says that the clip is one this check put there. A check of the state «not recorded» serves the file with the
+   questions' entries taken out. Each therefore holds whether the build has the questions' own clips or not. */
+async function partL(browser) {
+  const iso = (n) => { const d = new Date(Date.now() + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const FULL = { g: 3, k: 1, r: 1 };
+  const q = (o) => Object.keys(o).map((k) => '&' + k + '=' + encodeURIComponent(typeof o[k] === 'string' ? o[k] : JSON.stringify(o[k]))).join('');
+  const MIN = 60e3;
+  /* the player's controls and words */
+  const HEAR = { aria: 'Escuchar el audio' };
+  const AGAIN = 'Escuchar otra vez';
+  const READ = 'No puedo escuchar: leer lo que se dice';
+  const NOTE = { two: 'Podés escucharlo dos veces.', one: 'Podés escucharlo una vez más.', spent: 'Ya lo escuchaste dos veces.', playing: 'Escuchando…', read: 'Leé lo que se dice.', coming: 'Cargando el audio…' };
+  const HEARD = 'Ehendu · Escuchá primero; después elegí.';
+  const TOREAD = "Emoñe'ẽ · Tocá reproducir y leé lo que se dice; después elegí.";
+  const LOADING = 'Reloj en pausa: cargando el audio';
+  const CROSS = { aria: 'Salir de la prueba de la semana' };
+  let ctx;
+  let page;
+  let s;
+  let t;
+  let p;
+  let run;
+  /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
+  const step = async (name, fn) => {
+    if (!stepWanted(name)) return;
+    part = name;
+    try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
+    try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
+  };
+
+  part = 'L0 the course';
+  ctx = await phone(browser);
+  page = await newPage(ctx, 'heard: the course');
+  await go(page, '?gntest&screen=Main' + q({ plan: { start: iso(0), target: null, pace: 'fit', minutes: 30 } }));
+  /* the course as it is today: every written week test and every mini exam that is ready, with what each asks */
+  const W = await page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const flat = (x) => C.plain(x == null ? '' : x).replace(/\s+/g, ' ').trim();
+    const ready = C.sessions().filter((x) => x.ready);
+    const days = ready.filter((x) => x.kind !== 'test');
+    const shape = (it) => ({
+      id: it.id,
+      kind: it.kind,
+      answer: it.answer,
+      options: (it.options || []).map((o) => C.plain(o)),
+      tiles: (it.tiles || []).map((x) => C.plain(x)),
+      /* a right answer as the runner holds it */
+      right: it.kind === 'build' ? it.tiles.map((_, k) => k) : it.answer,
+      listening: C.area(it.area).key === 'listening',
+      area: C.area(it.area).key,
+      areaEs: C.area(it.area).es,
+      kindLine: [C.area(it.area).es, C.plain(it.label || '')].filter(Boolean).join(' · '),
+      q: flat(it.q),
+      /* what is heard, line by line, and the script that names who says each line («Name: line») */
+      lines: (Array.isArray(it.audio) ? it.audio : []).filter((l) => Array.isArray(l) && l[1]).map((l) => flat(l[1])),
+      script: (Array.isArray(it.script) ? it.script : []).map(flat),
+      file: C.soundFileOf(it.id),
+    });
+    const asked = (id) => { const x = C.asked(id); return x ? { items: x.items.map(shape), seconds: x.seconds } : { items: [], seconds: 0 }; };
+    const tests = ready.filter((x) => x.kind === 'test').map((x) => Object.assign({ id: x.id, unit: x.unit }, asked(x.id))).filter((x) => x.items.length > 0);
+    const minis = C.minis('A1').filter((m) => m.ready).map((m) => Object.assign({ id: m.id, n: m.n, days: days.filter((x) => x.unit <= m.after).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit <= m.after).map((x) => x.id) }, asked(m.id)));
+    /* the question of each day's listening lesson (the lesson «Escucha»), as the notebook would ask it again: its
+       clip's key and the file the key is in */
+    const lessons = days.map((x) => {
+      const d = C.day(x.id);
+      const one = d && d.skill && d.skill.kind === 'listening' ? d.skill.item || (d.skill.items || [])[0] : null;
+      const it = one && one.id ? C.item(one.id) : null;
+      return it && it.kind === 'choice' && C.area(it.area).key === 'listening' ? { id: it.id, unit: x.unit, key: it.clip || it.id, file: C.soundFileOf(it.clip || it.id), options: (it.options || []).map((o) => C.plain(o)) } : null;
+    }).filter(Boolean);
+    return { tests, minis, lessons, days: days.map((x) => ({ id: x.id, unit: x.unit })), files: (window.__gnSoundFiles || []).slice() };
+  });
+  await ctx.close();
+  if (!W.tests.length) { pass('no week test is written: this part has nothing to walk'); return; }
+  /* who says a line and the line, as the «Transcripción» shows them: the name the script gives before its colon */
+  const said = (it) => it.script.map((l, j) => { const m = /^([^:]{1,24}):\s+([\s\S]*)$/.exec(l); return { who: m ? m[1].trim() : '', t: m ? m[2].replace(/\s+/g, ' ').trim() : it.lines[j] || '' }; });
+  const sameRows = (rows, it) => { const want = said(it); return want.length > 0 && rows.length === want.length && rows.every((r, j) => r.who === want[j].who && r.who !== '' && r.t === want[j].t && r.lang === 'gn'); };
+  /* how long the silent stand-in of a question takes: 600 ms a line and 120 ms a letter (the placement check's) */
+  const standIn = (it) => it.lines.reduce((a, l) => a + 600 + l.length * 120, 0);
+  const listening = [].concat(...W.tests.map((x) => x.items.filter((it) => it.listening)));
+  const heardAll = [].concat(...W.tests.map((x) => x.items.filter((it) => it.lines.length > 0)));
+  check(listening.length > 0 && listening.every((it) => it.lines.length > 0 && it.script.length === it.lines.length && said(it).every((x, j) => x.who !== '' && x.t === it.lines[j]) && !it.lines.some((l) => it.q.includes(l)) && it.kind === 'choice') && heardAll.length === listening.length,
+    'each of the ' + listening.length + ' «Escucha» questions of the ' + W.tests.length + ' written week tests has its line to be heard (lines of `audio`), a script that names who says it («Name: line», the same line), and a question that does not print the line; and no other question is heard',
+    listening.filter((it) => !(it.lines.length > 0 && it.script.length === it.lines.length && !it.lines.some((l) => it.q.includes(l)))).map((it) => it.id + ': ' + it.q.slice(0, 60)).slice(0, 6).concat(heardAll.filter((it) => !it.listening).map((it) => it.id)));
+
+  /* the first written week test: T. Its heard questions, by place (the ones of the area «Escucha» where the build
+     has no line to hear yet: the checks then say what is missing) */
+  const T = W.tests[0];
+  T.days = W.days.filter((d) => d.unit <= T.unit).map((d) => d.id);
+  T.before = W.tests.filter((x) => x.unit < T.unit).map((x) => x.id);
+  const N = T.items.length;
+  const H = T.items.map((it, k) => (it.lines.length > 0 ? k : -1)).filter((k) => k >= 0);
+  const HL = H.length ? H : T.items.map((it, k) => (it.listening ? k : -1)).filter((k) => k >= 0);
+  if (HL.length < 3 || HL[0] < 1 || HL[2] !== N - 1 || HL[1] !== N - 2 || HL[0] !== N - 3) { pass('the first written week test does not end with three «Escucha» questions after another one: its player is not walked'); return; }
+  const [Q1, Q2, Q3] = HL;
+  const [it1, it2, it3] = [T.items[Q1], T.items[Q2], T.items[Q3]];
+  const at = (k) => 'Pregunta ' + (k + 1) + ' de ' + N;
+  /* the unit's sound file as built, and three clips of it for this part to put under a question's id: MID, long
+     enough to be cut part way and short enough to be heard out; LONG, the longest; QUICK, soon over */
+  const FILE = it1.file;
+  /* the clips of one of this build's sound files, the shortest first (none: the build does not have the file), without
+     a week test's own, which a build that has the questions' takes holds under the ids this part puts clips under */
+  const clipsIn = (file) => {
+    let src = '';
+    try { src = W.files.includes(file) ? fs.readFileSync(path.join(DIR, 'assets', file), 'utf8') : ''; } catch (e) { src = ''; }
+    return [...src.matchAll(/c\['([^']+)'\] = \{ ms: (\d+)/g)].map((m) => ({ key: m[1], ms: +m[2] })).filter((c) => !/^[abc][12]u\d\dt\./.test(c.key)).sort((a, b) => a.ms - b.ms);
+  };
+  const clips = clipsIn(FILE);
+  const MID = clips.filter((c) => c.ms >= 2600 && c.ms <= 4500)[0] || null;
+  const LONG = clips.filter((c) => c.ms >= 9000).pop() || null;
+  const QUICK = clips.filter((c) => c.ms >= 700)[0] || null;
+  const noClips = 'this build has no sound file for the unit with clips to borrow: a clip under the question\'s id is not walked';
+  const secs = (c) => (c.ms / 1000).toFixed(1) + ' s';
+
+  /* ----- the learner, the sound file, and what is on the screen ----- */
+  const fill = (ids) => { const d = {}; ids.forEach((id) => { d[id] = FULL; }); return d; };
+  const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - DAY });
+  const results = (ids) => { const r = {}; ids.forEach((id) => { r[id] = result(id); }); return r; };
+  /* a learner whose next session is the week test T */
+  const atTest = (more) => Object.assign({ plan: { start: iso(-T.days.length), target: null, pace: 'fit', minutes: 30 }, done: fill(T.days), tests: results(T.before), seen: [iso(-1)] }, more || {});
+  /* a run of T left on its question n (from 0), the ones before it answered right. more.left: its seconds; more.p,
+     more.r: the plays and the read marks of some questions, by place (a run without them is one kept before plays
+     and marks were) */
+  const runAt = (n, more) => {
+    const r = { ids: T.items.map((it) => it.id), a: T.items.map((it, k) => (k < n ? it.right : null)), i: n, left: (more && more.left) || T.seconds - 300, at: Date.now() - MIN };
+    if (more && more.p) r.p = T.items.map((_, k) => more.p[k] || 0);
+    if (more && more.r) r.r = T.items.map((_, k) => more.r[k] || '');
+    return r;
+  };
+  const withRun = (n, more, state) => atTest(Object.assign({ runs: { [T.id]: runAt(n, more) } }, state || {}));
+  /* The unit's sound file as a check needs it, served in the built file's place (part N's way with a level's file;
+     these pages run no offline worker). cfg.put: { a question's id: a clip's key }, entries added under those ids,
+     each made of a clip the file already has; cfg.drop: ids whose entries are taken out (not recorded); cfg.wait: a
+     promise the file waits for (it is on its way until then); cfg.fail: the file is refused */
+  const sounds = (pg, file, cfg) => pg.route('**/assets/' + file, async (route) => {
+    try {
+      if (cfg.wait) await cfg.wait;
+      if (cfg.fail) { await route.fulfill({ status: 503, contentType: 'text/plain', body: 'unavailable' }); return; }
+      const res = await route.fetch();
+      const put = Object.keys(cfg.put || {}).map((k) => 'c[' + JSON.stringify(k) + '] = c[' + JSON.stringify(cfg.put[k]) + '];').join(' ');
+      const drop = (cfg.drop || []).map((k) => 'delete c[' + JSON.stringify(k) + '];').join(' ');
+      await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body: (await res.text()) + '\n;(function () { var c = window.__gnClips = window.__gnClips || {}; ' + drop + ' ' + put + ' })();\n' });
+    } catch (e) { /* the page went before its file came */ }
+  });
+  /* every clip asked of the player is written down (window.__plays), from the moment the player exists */
+  const SPY = () => {
+    let snd;
+    window.__plays = [];
+    Object.defineProperty(window, 'gnSound', { configurable: true, get: () => snd, set: (v) => {
+      snd = v;
+      if (v && typeof v.play === 'function') { const play = v.play; v.play = function (k, from) { window.__plays.push(String(k)); return play.call(v, k, from); }; }
+    } });
+  };
+  /* an audio output that decodes every clip and never runs: a phone whose audio is held elsewhere (part V's) */
+  const STUCK = () => {
+    class Stuck {
+      constructor() { this.state = 'suspended'; this.currentTime = 0; this.destination = {}; }
+      resume() { return Promise.resolve(); }
+      close() { return Promise.resolve(); }
+      addEventListener() {}
+      removeEventListener() {}
+      decodeAudioData(data, done) { const buffer = { duration: 2 }; if (done) done(buffer); return Promise.resolve(buffer); }
+      createBufferSource() { return { buffer: null, onended: null, connect() {}, start() {}, stop() {} }; }
+    }
+    window.AudioContext = Stuck;
+    window.webkitAudioContext = Stuck;
+  };
+  /* A learner whose progress is saved on the phone (the app from the Home Screen), with no offline worker, so that
+     the sound file can be served changed. opts.sound: { file: cfg } (sounds); opts.clock: a clock this test can move
+     (it runs by itself until it is told to jump); opts.held: a file is held back, so the page is not waited for to
+     finish loading; opts.init: a script for the page before its own; opts.expect: what the check arranges itself;
+     opts.small: the small phone, 375 x 667; opts.course: the level's file is served changed (part N's way: the
+     function is given the level's data, to change it). The page's own requests for sound files are in page.__asked */
+  const learner = async (label, state, opts) => {
+    opts = opts || {};
+    const c = await phone(browser, Object.assign({ serviceWorkers: 'block' }, opts.small ? { viewport: { width: 375, height: 667 } } : {}));
+    await c.addInitScript(SPY);
+    if (opts.init) await c.addInitScript(opts.init);
+    const pg = await newPage(c, label);
+    if (opts.expect) pg.__expect = opts.expect;
+    /* every sound file the page asks for is written down as it asks (pg.__asked): the page's own requests, so a file
+       that a check refuses is among them, and nothing another page asked for is */
+    pg.__asked = [];
+    pg.on('request', (r) => { const m = /\/assets\/(gn-sound-(?!index)[^/?#]+\.js)(?:[?#]|$)/.exec(r.url()); if (m) pg.__asked.push(m[1]); });
+    await fromHome(pg, state);
+    if (opts.clock) await pg.clock.install({ time: new Date() });
+    for (const file of Object.keys(opts.sound || {})) await sounds(pg, file, opts.sound[file]);
+    if (opts.course) {
+      await pg.route('**/assets/gn-course-a1.js', async (route) => {
+        try {
+          const res = await route.fetch();
+          const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => { const data = JSON.parse(json); opts.course(data); return pre + JSON.stringify(data) + ';\n'; });
+          await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+        } catch (e) { /* the page went before its file came */ }
+      });
+    }
+    await pg.goto(BASE, { waitUntil: opts.held ? 'domcontentloaded' : 'load' });
+    await ready(pg);
+    return { ctx: c, page: pg };
+  };
+  const REFUSED = /503|Failed to load resource|gn-sound-/;
+  const hide = (pg) => pg.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+  const show = (pg) => pg.evaluate(() => { delete document.visibilityState; delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
+  /* the page put aside for a moment, as a call or the lock screen puts it aside */
+  const away = async (pg) => { await hide(pg); await pg.waitForTimeout(400); await show(pg); await pg.waitForTimeout(400); };
+  const toIntro = (pg) => tap(pg, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700);
+  /* into the runner from the week path: the test's first page, then «Empezar la prueba» or «Seguir con la prueba» */
+  const toRun = async (pg) => { await toIntro(pg); await tap(pg, /(Empezar|Seguir con) la prueba/, 800); };
+  const stateOf = (pg, key) => pg.evaluate((k) => window.gnCourse.soundState(k), key);
+  /* the sound of a question has settled (it is no longer on its way), or is in */
+  const settled = async (pg, key) => { await pg.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', key, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(300); };
+  const clipIn = async (pg, key) => { const came = await pg.waitForFunction((k) => window.gnCourse.soundState(k) === 'in', key, { timeout: 15000 }).then(() => true, () => false); await pg.waitForTimeout(300); return came; };
+  /* is a clip coming out (the audio's own clock runs, some way into the clip)? */
+  const sounding = (pg) => pg.waitForFunction(() => window.gnSound.on() && window.gnSound.at() > 150, null, { timeout: 5000, polling: 50 }).then(() => true, () => false);
+  /* no clip is sounding: none was started, or the one started was stopped or is over */
+  const silent = (pg) => pg.evaluate(() => { const x = window.gnSound; return !(x.on() && x.at() >= 0 && x.over() < 0); });
+  const playsOf = (pg) => pg.evaluate(() => (window.__plays || []).slice());
+  const leftOf = async (pg) => { const m = /^(\d+):(\d\d)$/.exec(((await pg.locator('#gn-stage [role="timer"]').first().textContent().catch(() => '')) || '').trim()); return m ? +m[1] * 60 + +m[2] : -1; };
+  const timerOf = (pg) => pg.evaluate(() => { const el = document.querySelector('#gn-stage [role="timer"]'); return el ? { label: el.getAttribute('aria-label') || '', edge: getComputedStyle(el).borderTopStyle } : { label: '', edge: '' }; });
+  const dotsOf = (pg) => pg.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="img"]')].filter((x) => /^(Pregunta \d+ de \d+|Terminado)$/.test(x.getAttribute('aria-label') || ''))[0]; return el ? el.getAttribute('aria-label') : ''; });
+  /* where the runner's band says something: in how many places, whether in the band and as a polite status line; and
+     the band's height */
+  const bandOf = (pg, say) => pg.evaluate((say) => {
+    const h1 = document.querySelector('#gn-stage h1');
+    const band = h1 && h1.parentElement;
+    const own = [...document.querySelectorAll('#gn-stage *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes(say)));
+    const el = own[0];
+    return { said: own.length, inBand: !!(el && band && band.contains(el)), polite: !!(el && el.closest('[role="status"], [aria-live="polite"]')) && !(el && el.closest('[role="alert"], [aria-live="assertive"]')), h: band ? Math.round(band.getBoundingClientRect().height * 10) / 10 : -1 };
+  }, say);
+  /* the run of a test as the save holds it, and of one of its questions the plays and the read mark */
+  const runOf = async (pg, id) => { const x = (await saved(pg)) || {}; return (x.runs && typeof x.runs === 'object' ? x.runs : {})[id || T.id] || null; };
+  const plays = (r, k) => (r && Array.isArray(r.p) ? r.p[k] : undefined);
+  const mark = (r, k) => (r && Array.isArray(r.r) ? r.r[k] : undefined);
+  /* the question on screen: its card, the player between the card and the replies, the replies, and what is under them */
+  const playerOf = (pg) => pg.evaluate(() => {
+    const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+    const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; };
+    const btn = document.querySelector('#gn-stage button[aria-label="Escuchar el audio"]');
+    const opts = [...document.querySelectorAll('#gn-stage button[aria-pressed]')];
+    const card = btn ? btn.parentElement.parentElement : null;
+    const live = card ? card.querySelector('[aria-live="polite"]') : null;
+    const within = (re) => (card ? [...card.querySelectorAll('button')].filter((b) => re.test(flat(b)))[0] : null);
+    const again = within(/Escuchar otra vez/);
+    const read = within(/No puedo escuchar/);
+    const label = card ? [...card.querySelectorAll('div')].filter((d) => flat(d) === 'Transcripción')[0] : null;
+    const rows = label ? [...label.parentElement.children].filter((el) => el !== label).map((row) => { const line = row.querySelector('[lang]'); return { who: flat(row.querySelector('span')), t: flat(line), lang: line ? line.getAttribute('lang') : '' }; }) : [];
+    const under = [...document.querySelectorAll('#gn-stage div')].filter((d) => /después elegí\.$/.test(flat(d)) && !d.querySelector('div'))[0];
+    const next = [...document.querySelectorAll('#gn-stage button')].filter((b) => /Siguiente|Terminar/.test(flat(b)) && !b.hasAttribute('aria-pressed'))[0];
+    const floor = next ? next.getBoundingClientRect().top : 0;
+    return {
+      there: !!btn,
+      off: !!(btn && btn.disabled),
+      edge: btn ? getComputedStyle(btn).borderTopStyle : '',
+      size: box(btn),
+      /* the player's line: what it shows (its live part and what stands beside it), and the live part alone */
+      line: flat(live ? live.parentElement : null),
+      live: flat(live),
+      tag: !!(card && card.querySelector('[data-gn-voice="tag"]')),
+      again: again ? Object.assign(box(again), { gn: flat(again.querySelector('[lang="gn"]')) }) : null,
+      read: read ? box(read) : null,
+      open: !!label,
+      script: rows,
+      shut: opts.map((b) => b.disabled),
+      picked: opts.map((b) => b.getAttribute('aria-pressed') === 'true'),
+      /* every reply shows whole above the button at the foot of the page */
+      inView: opts.length > 0 && opts.every((b) => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= floor + 1; }),
+      under: under ? { t: flat(under), gn: flat(under.querySelector('[lang="gn"]')) } : null,
+      next: next ? next.disabled : null,
+      ask: flat(card ? card.previousElementSibling : null),
+    };
+  });
+  const allShut = (x) => x.shut.length > 1 && x.shut.every(Boolean);
+  const allOpen = (x) => x.shut.length > 1 && x.shut.every((v) => !v);
+  /* the result page's rows: the head of each («18 · Escucha»), what its «Transcripción» holds, and its controls that
+     would play something */
+  const rowsOf = (pg) => pg.evaluate(() => {
+    const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+    return [...document.querySelectorAll('#gn-stage button[aria-label^="¿Algo raro en la pregunta"]')].map((b) => {
+      const row = b.parentElement;
+      const head = row.firstElementChild;
+      const title = head ? [...head.children].filter((el) => el.tagName === 'DIV')[0] : null;
+      const label = [...row.querySelectorAll('div')].filter((d) => flat(d) === 'Transcripción')[0];
+      const lines = label ? [...label.parentElement.children].filter((el) => el !== label).map((r) => { const line = r.querySelector('[lang]'); return { who: flat(r.querySelector('span')), t: flat(line), lang: line ? line.getAttribute('lang') : '' }; }) : [];
+      return { title: flat(title), script: lines, sound: row.querySelectorAll('[aria-label*="scuchar"], [aria-label*="eproducir"]').length };
+    });
+  });
+  const reply = (it, k) => new RegExp('^\\s*' + k + '\\s*' + esc(it.options[k - 1]) + '\\s*$');
+
+  /* ----- item 2: the question, its player and its result row, with no clip recorded ----- */
+  await step('L1 a question that is heard, its clip not recorded', async () => {
+    ({ ctx, page } = await learner('heard: a week test from its first page, no clip recorded', atTest(), { sound: { [FILE]: { drop: [it1.id, it2.id, it3.id] } } }));
+    await toRun(page);
+    for (let i = 0; i < Q1; i++) { await answerOne(page, T.items[i], true); await tap(page, 'Siguiente', 250); }
+    await settled(page, it1.id);
+    t = await text(page);
+    p = await playerOf(page);
+    check((await dotsOf(page)) === at(Q1) && t.includes(it1.kindLine) && p.ask === it1.q && it1.lines.length > 0 && !it1.lines.some((l) => t.includes(l)), at(Q1) + ' of the week test, reached by taps, is a question of «' + it1.areaEs + '» («' + it1.kindLine + '»): its card asks what the course asks, and the line to be heard is nowhere on the screen', { dots: await dotsOf(page), ask: p.ask, want: it1.q, screen: t.slice(0, 260) });
+    check(p.there && !p.off && !!p.size && p.size.w >= 44 && p.size.h >= 44 && p.line === 'Todavía no está grabado: tocá y leé lo que se dice.' && !p.tag && !p.open && !p.read && !p.again, 'between the question and its replies stands the player: the round button «Escuchar el audio» and its line, «Todavía no está grabado: tocá y leé lo que se dice.»; no «voz sintética», no «Transcripción», no other button', p);
+    check(allShut(p) && p.shut.length === it1.options.length && p.next === true && !!p.under && p.under.t === TOREAD && p.under.gn === "Emoñe'ẽ", 'its ' + it1.options.length + ' replies are shut, and «Siguiente» with them; under them: «' + TOREAD + '», the Guarani word marked as Guarani', { shut: p.shut, next: p.next, under: p.under });
+    await tap(page, reply(it1, it1.answer), 250, true);
+    const forced = await playerOf(page);
+    const left0 = await leftOf(page);
+    await page.waitForTimeout(2300);
+    const left1 = await leftOf(page);
+    const tm = await timerOf(page);
+    check(!forced.picked.some(Boolean) && forced.next === true, 'a finger on a reply that is shut picks nothing', forced.picked);
+    check(left0 - left1 >= 1 && left0 - left1 <= 4 && /^Tiempo que queda: \d+:\d\d$/.test(tm.label) && tm.edge === 'solid', 'there is no clip to wait for: the clock runs on, and its label is the time left', { left0, left1, tm });
+    await tap(page, HEAR, 350);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(p.open && sameRows(p.script, it1) && p.live === 'Este audio todavía no está grabado: leé lo que se dice.' && allOpen(p) && !p.under && p.inView, 'a tap on the round button opens the «Transcripción»: who speaks (' + said(it1).map((x) => x.who).join(', ') + ', as the course names them) and the line, marked as Guarani, under the whole reason, said politely: «Este audio todavía no está grabado: leé lo que se dice.»; the replies open with it, all in view', p);
+    check(!!run && run.i === Q1 && mark(run, Q1) === 'none' && (run.r || []).filter(Boolean).length === 1, 'and the question is kept as read from that tap on, for want of a recording (the run\'s mark for it)', run && { i: run.i, p: run.p, r: run.r });
+    await page.waitForTimeout(standIn(it1) + 600);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(plays(run, Q1) === 1 && p.open && !p.off && allOpen(p), 'the silent turn over, it counts as one of the two plays, as in the placement check, and the «Transcripción» stays', { p: run && run.p, open: p.open });
+    /* the page dropped, and the app opened again */
+    await reload(page);
+    await toIntro(page);
+    t = await text(page);
+    await tap(page, /(Empezar|Seguir con) la prueba/, 800);
+    await settled(page, it1.id);
+    p = await playerOf(page);
+    check(t.includes('Seguir con la prueba') && (await dotsOf(page)) === at(Q1) && p.open && sameRows(p.script, it1) && p.line === 'Este audio todavía no está grabado: leé lo que se dice.' && allOpen(p), 'the page dropped and the test opened again on that question: it is still read, its «Transcripción» open under the same reason and its replies open', { intro: t.slice(0, 200), dots: await dotsOf(page), p });
+    /* to the end: the two questions that follow are heard too, and the helper reads each first */
+    await answerOne(page, it1, true);
+    await tap(page, 'Siguiente', 300);
+    await answerOne(page, it2, true);
+    await tap(page, 'Siguiente', 300);
+    await answerOne(page, it3, true);
+    await tap(page, exact('Terminar'), 700);
+    const rows = await rowsOf(page);
+    check(rows.length === N && [Q1, Q2, Q3].every((k) => rows[k].title === (k + 1) + ' · ' + T.items[k].areaEs + ' · sin audio' && sameRows(rows[k].script, T.items[k])) && rows.every((r, k) => [Q1, Q2, Q3].includes(k) || (!r.script.length && !/sin audio/.test(r.title))), 'the result page: the rows of the three questions that were read say so in their heads («' + (Q1 + 1) + ' · ' + it1.areaEs + ' · sin audio») and print what was said under «Transcripción», who speaks and the line marked as Guarani; no other row has either', rows.slice(Q1 - 1).map((r) => ({ title: r.title, script: r.script })));
+    s = await saved(page);
+    const res = (s.tests || {})[T.id];
+    const areas = {};
+    T.items.forEach((it) => { areas[it.area] = (areas[it.area] || 0) + 1; });
+    check(rows.every((r) => r.sound === 0) && (await silent(page)) && !(await playsOf(page)).length, 'nothing is played on the result page, and no clip was asked of the player on the way', await playsOf(page));
+    check(!!res && Object.keys(res).sort().join() === 'areas,at,id,of,score,used' && res.score === N && res.of === N && Object.keys(res.areas).sort().join() === Object.keys(areas).sort().join() && Object.keys(areas).every((k) => res.areas[k].right === areas[k] && res.areas[k].of === areas[k]) && !(T.id in (s.runs || {})) && !(s.mistakes || []).length, 'the result is saved in the shape it had: its score, its time and the right answers of each area, all ' + N + ' right; the run is gone, and nothing went to the notebook', res);
+    check(!!res && Object.keys(areas).every((k) => Object.keys(res.areas[k]).sort().join() === (k === it1.area ? 'of,read,right' : 'of,right')) && res.areas[it1.area].read === [Q1, Q2, Q3].length, 'one thing more is kept with it: the area of the ' + [Q1, Q2, Q3].length + ' questions that were read holds how many were (`read`), and no other area holds such a number', res && res.areas);
+  });
+
+  /* ----- item 2: the counted player, with a clip under the question's id ----- */
+  await step('L2 two plays of a clip this check put there', async () => {
+    if (!MID) { pass(noClips); return; }
+    ({ ctx, page } = await learner('heard: the two plays', withRun(Q1), { sound: { [FILE]: { put: Object.assign({ [it1.id]: MID.key }, LONG ? { [it2.id]: LONG.key } : {}) } } }));
+    await toRun(page);
+    const came = await clipIn(page, it1.id);
+    const synth = await page.evaluate((k) => !!window.gnCourse.synth(k), it1.id);
+    await page.waitForTimeout(900);
+    p = await playerOf(page);
+    const none = await playsOf(page);
+    check(came && (await dotsOf(page)) === at(Q1) && p.there && !p.off && p.line === NOTE.two && p.tag === synth && !p.open && allShut(p) && p.next === true && !!p.under && p.under.t === HEARD && p.under.gn === 'Ehendu', 'with a clip under the question\'s id (one this check put there: a clip of the unit\'s file, ' + secs(MID) + ' long) the player says «' + NOTE.two + '»' + (synth ? ', with the tag «voz sintética»' : '') + '; the replies are shut, and under them: «' + HEARD + '»', p);
+    check(!none.length && (await silent(page)), 'nothing starts by itself: no clip has been asked of the player', none);
+    /* a first play that the page being hidden cuts short */
+    await tap(page, HEAR, 100);
+    const on1 = await sounding(page);
+    const mid1 = await playerOf(page);
+    await away(page);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(on1 && mid1.live === NOTE.playing && allShut(mid1) && p.line === NOTE.two && allShut(p) && (await silent(page)) && plays(run, Q1) === 0 && !mark(run, Q1), 'a first play cut short because the page was hidden is not one of the two: the player still says «' + NOTE.two + '», the replies stay shut, and the run kept at that moment counts no play', { on1, during: mid1.live, after: p.line, shut: p.shut, p: run && run.p });
+    /* heard to its end */
+    const leftA = await leftOf(page);
+    await tap(page, HEAR, 100);
+    const on2 = await sounding(page);
+    const mid2 = await playerOf(page);
+    const tm = await timerOf(page);
+    await page.waitForTimeout(MID.ms + 900);
+    const leftB = await leftOf(page);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(on2 && mid2.live === NOTE.playing && allShut(mid2) && mid2.next === true, 'while the clip plays the line says «' + NOTE.playing + '» and the replies stay shut', { on2, live: mid2.live, shut: mid2.shut });
+    check(leftA - leftB >= 1 && /^Tiempo que queda: /.test(tm.label) && tm.edge === 'solid', 'meanwhile the timer has the look and the label of a clock that runs, and nothing says that it waits (how far it runs while a clip plays is measured below, inside a long clip)', { leftA, leftB, tm });
+    check(p.line === NOTE.one && allOpen(p) && !!p.again && p.again.h >= 44 && p.again.gn === 'Ehendujey' && plays(run, Q1) === 1 && !mark(run, Q1), 'heard to its end: «' + NOTE.one + '», the replies open, «Ehendujey · Escuchar otra vez» is offered (44 px tall, its Guarani marked), and the play is kept at once', { line: p.line, shut: p.shut, again: p.again, p: run && run.p });
+    /* the second play, cut the same way, then heard out */
+    await tap(page, AGAIN, 100);
+    const on3 = await sounding(page);
+    await away(page);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(on3 && p.line === NOTE.one && !!p.again && plays(run, Q1) === 1, 'the second play cut the same way leaves the count as it was, and «Escuchar otra vez» is still offered', { on3, line: p.line, p: run && run.p });
+    await tap(page, AGAIN, 100);
+    const on4 = await sounding(page);
+    await page.waitForTimeout(MID.ms + 900);
+    p = await playerOf(page);
+    run = await runOf(page);
+    const asked = await playsOf(page);
+    check(on4 && p.line === NOTE.spent && p.off && !p.again && plays(run, Q1) === 2, 'the second play heard out: «' + NOTE.spent + '», the round button shut, no «Escuchar otra vez», two plays kept', { on4, line: p.line, off: p.off, p: run && run.p });
+    check(asked.length === 4 && asked.every((k) => k === it1.id), 'each play was started by a tap and asked the player for the clip under the question\'s id (four taps: two plays cut short, two heard out)', asked);
+    /* the page dropped: the plays are not given back */
+    await reload(page);
+    await toRun(page);
+    await clipIn(page, it1.id);
+    p = await playerOf(page);
+    check((await dotsOf(page)) === at(Q1) && p.line === NOTE.spent && p.off && allOpen(p) && !(await playsOf(page)).length, 'the page dropped and the test opened again: the plays are not given back («' + NOTE.spent + '», the round button shut), and the replies are open as they were', { dots: await dotsOf(page), line: p.line, off: p.off, shut: p.shut });
+    /* The clock while a clip plays, measured inside one play of a long clip (the next question's): both readings are
+       taken while it sounds, some seconds apart, so a clock that stood still for the length of a play could not pass
+       (the 2 seconds asked of the short clip above were once met by such a clock, on what ran before and after it) */
+    if (!LONG) { pass('this build has no clip of 9 seconds or more to borrow: how far the clock runs while a clip plays is not measured'); return; }
+    await answerOne(page, it1, true);
+    await tap(page, 'Siguiente', 300);
+    await clipIn(page, it2.id);
+    await tap(page, HEAR, 100);
+    const on5 = await sounding(page);
+    const m0 = await playerOf(page);
+    const c0 = await leftOf(page);
+    const SPAN = Math.min(7, Math.floor(LONG.ms / 1000) - 3);
+    await page.waitForTimeout(SPAN * 1000);
+    const c1 = await leftOf(page);
+    const m1 = await playerOf(page);
+    const tmP = await timerOf(page);
+    check(on5 && (await dotsOf(page)) === at(Q2) && m0.live === NOTE.playing && m1.live === NOTE.playing && c0 - c1 >= SPAN - 1 && c0 - c1 <= SPAN + 1 && /^Tiempo que queda: \d+:\d\d$/.test(tmP.label) && tmP.edge === 'solid', 'the clock runs while a clip plays: inside one play of a clip of ' + secs(LONG) + ' (one this check put under the next question), two readings ' + SPAN + ' seconds apart, «' + NOTE.playing + '» at both, show ' + (c0 - c1) + ' seconds fewer on the clock', { on5, c0, c1, live: [m0.live, m1.live], tmP });
+  });
+
+  await step('L3 a way to read, and what the result says of each question', async () => {
+    if (!MID || !QUICK) { pass(noClips); return; }
+    ({ ctx, page } = await learner('heard: the way to read', withRun(Q1), { sound: { [FILE]: { put: { [it1.id]: MID.key, [it2.id]: QUICK.key }, drop: [it3.id] } } }));
+    await toRun(page);
+    await clipIn(page, it1.id);
+    p = await playerOf(page);
+    check(!!p.read && p.read.h >= 44 && p.read.w >= 44 && !p.open && allShut(p), 'with the clip in (one this check put there) and the question not read, a text button stands under the player, 44 px tall: «' + READ + '»', p.read);
+    await tap(page, READ, 800);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(p.open && sameRows(p.script, it1) && p.line === NOTE.read && allOpen(p) && p.inView && !p.read && !p.off && !(await playsOf(page)).length && mark(run, Q1) === 'read' && plays(run, Q1) === 0, 'a tap on it opens the «Transcripción» with the line and the replies, all in view; the player\'s line says «' + NOTE.read + '»; the button is gone; nothing was played, the plays that were left stay, and the question is kept as read', { p, r: run && run.r, pl: run && run.p });
+    await tap(page, HEAR, 100);
+    const on = await sounding(page);
+    const mid = await playerOf(page);
+    await page.waitForTimeout(MID.ms + 900);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(on && mid.live === NOTE.playing && p.line === NOTE.read && p.open && !!p.again && plays(run, Q1) === 1 && mark(run, Q1) === 'read', 'the round button still plays the clip («' + NOTE.playing + '»): that play is counted, one is left, and the question stays read', { on, during: mid.live, after: p.line, p: run && run.p, r: run && run.r });
+    /* on to the result: the first question read by choice, the second heard, the third with no clip recorded */
+    await answerOne(page, it1, true);
+    await tap(page, 'Siguiente', 300);
+    await clipIn(page, it2.id);
+    await answerOne(page, it2, true);
+    const second = await playerOf(page);
+    run = await runOf(page);
+    await tap(page, 'Siguiente', 300);
+    await settled(page, it3.id);
+    await answerOne(page, it3, true);
+    const asked = await playsOf(page);
+    await tap(page, exact('Terminar'), 700);
+    const rows = await rowsOf(page);
+    check(second.line === NOTE.one && !second.open && plays(run, Q2) === 1 && !mark(run, Q2) && asked.join() === [it1.id, it2.id].join(), 'the walk\'s helper plays the next question first (a clip this check put there) and answers when its replies open: one play, no «Transcripción»', { line: second.line, p: run && run.p, asked });
+    check(rows.length === N && rows[Q1].title === (Q1 + 1) + ' · ' + it1.areaEs + ' · sin audio' && rows[Q2].title === (Q2 + 1) + ' · ' + it2.areaEs && rows[Q3].title === (Q3 + 1) + ' · ' + it3.areaEs + ' · sin audio' && [Q1, Q2, Q3].every((k) => sameRows(rows[k].script, T.items[k])), 'the result page: the question read by choice and the one with no recording say «sin audio» in their heads, the one that was heard does not («' + (Q2 + 1) + ' · ' + it2.areaEs + '»); each of the three prints what was said under «Transcripción»', rows.slice(Q1).map((r) => ({ title: r.title, script: r.script })));
+    check(rows.every((r) => r.sound === 0) && (await silent(page)) && (await playsOf(page)).length === asked.length, 'and nothing is played on the result page');
+  });
+
+  await step('L4 the clip not loaded, the voice turned off, a clip that will not start', async () => {
+    ({ ctx, page } = await learner('heard: the sound file refused', withRun(Q1), { sound: { [FILE]: { fail: true } }, expect: REFUSED }));
+    await toRun(page);
+    await settled(page, it1.id);
+    p = await playerOf(page);
+    let st = await stateOf(page, it1.id);
+    const left0 = await leftOf(page);
+    await page.waitForTimeout(2300);
+    const left1 = await leftOf(page);
+    let tm = await timerOf(page);
+    check(st === 'failed' && p.line === 'No se pudo cargar el audio: tocá y leé lo que se dice.' && !p.tag && !p.read && !p.open && allShut(p) && !!p.under && p.under.t === TOREAD && left0 - left1 >= 1 && /^Tiempo que queda: /.test(tm.label), 'the unit\'s sound file refused by the server: the player says «No se pudo cargar el audio: tocá y leé lo que se dice.», the replies are shut, and the clock runs', { st, p, left0, left1 });
+    await tap(page, HEAR, 350);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(p.open && sameRows(p.script, it1) && p.live === 'No se pudo cargar el audio: leé lo que se dice.' && allOpen(p) && mark(run, Q1) === 'failed', 'one tap: the «Transcripción» under «No se pudo cargar el audio: leé lo que se dice.», the replies open, the question kept as read for that reason', { p, r: run && run.r });
+    await ctx.close();
+    ({ ctx, page } = await learner('heard: the voice turned off', withRun(Q1, null, { voice: false }), { sound: { [FILE]: { put: MID ? { [it1.id]: MID.key } : {} } } }));
+    await toRun(page);
+    await settled(page, it1.id);
+    p = await playerOf(page);
+    st = await stateOf(page, it1.id);
+    check(st === 'off' && p.line === 'Apagaste la voz sintética: tocá y leé lo que se dice.' && !p.tag && !p.read && !p.open && allShut(p) && !!p.under && p.under.t === TOREAD, 'the synthetic voice turned off (Progreso): the player says «Apagaste la voz sintética: tocá y leé lo que se dice.», with no tag and no other button', { st, p });
+    await tap(page, HEAR, 350);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(p.open && sameRows(p.script, it1) && p.live === 'Apagaste la voz sintética: leé lo que se dice. La activás de nuevo en Progreso.' && allOpen(p) && mark(run, Q1) === 'off' && !(await playsOf(page)).length, 'one tap: the «Transcripción» under «Apagaste la voz sintética: leé lo que se dice. La activás de nuevo en Progreso.», the replies open, the question kept as read for that reason, nothing played', { p, r: run && run.r });
+    await ctx.close();
+    if (!MID) { pass(noClips); return; }
+    ({ ctx, page } = await learner('heard: an audio output that never runs', withRun(Q1), { sound: { [FILE]: { put: { [it1.id]: MID.key } } }, init: STUCK }));
+    await toRun(page);
+    await clipIn(page, it1.id);
+    await tap(page, HEAR, 0);
+    const told = await page.waitForFunction(() => [...document.querySelectorAll('#gn-stage [aria-live]')].some((el) => /No se pudo reproducir el audio: así se dice\./.test(el.textContent || '')), null, { timeout: 6000 }).then(() => true, () => false);
+    p = await playerOf(page);
+    run = await runOf(page);
+    t = await text(page);
+    check(told && p.open && sameRows(p.script, it1) && allOpen(p) && mark(run, Q1) === 'read' && !/no está grabado|No se pudo cargar/.test(t), 'a clip that is in and will not start (an audio output that decodes and never runs stands for a phone whose audio is held elsewhere): after a moment the line says «No se pudo reproducir el audio: así se dice.», the line opens under «Transcripción» and the replies with it; not that it is not recorded, nor that it could not be loaded', { told, p, r: run && run.r });
+    await page.waitForTimeout(standIn(it1) + 700);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(p.line === NOTE.read && p.open && !!p.again && plays(run, Q1) === 1 && mark(run, Q1) === 'read', 'its turn over, the line stays to be read («' + NOTE.read + '»), the turn is one of the two plays, and the clip is still offered for the other', { line: p.line, open: p.open, again: p.again, p: run && run.p });
+  });
+
+  /* ----- item 2: the clock waits only while the clip of the question on screen is on its way ----- */
+  await step('L5 the clip on its way: the clock waits', async () => {
+    if (!MID) { pass(noClips); return; }
+    let letGo = () => {};
+    const wait = new Promise((r) => { letGo = r; });
+    try {
+      ({ ctx, page } = await learner('heard: the sound file on its way', withRun(Q1), { sound: { [FILE]: { wait, put: { [it1.id]: MID.key } } }, clock: true, held: true, expect: /gn-sound-/ }));
+      await toRun(page);
+      await page.waitForTimeout(400);
+      const st = await stateOf(page, it1.id);
+      p = await playerOf(page);
+      check(st === 'coming' && (await dotsOf(page)) === at(Q1) && p.there && p.edge === 'dashed' && p.line === NOTE.coming && p.live === '' && !p.open && !p.read && !p.tag && allShut(p) && !!p.under && p.under.t === HEARD, 'the question\'s sound file still on its way: the player waits (the dashed look; «' + NOTE.coming + '» beside its live line), nothing stands in, there is no «Transcripción» and no way to read yet, and the replies are shut', { st, p });
+      const tm0 = await timerOf(page);
+      const band0 = await bandOf(page, LOADING);
+      const left0 = await leftOf(page);
+      /* the page put aside while it waits, its timers running all the while, then in front for 3 seconds more (the
+         jumps of this step stay well under the engine's 20 seconds for a file that is too long in coming) */
+      await hide(page);
+      await page.clock.runFor(4000);
+      await show(page);
+      await page.clock.runFor(3000);
+      const left1 = await leftOf(page);
+      const tmA = await timerOf(page);
+      check(tm0.label === LOADING && tm0.edge === 'dashed' && band0.said === 1 && band0.inBand && band0.polite && left0 > 0 && left1 === left0 && tmA.label === LOADING, 'and the clock waits for it: the timer\'s label and the band, politely and in one place, say «' + LOADING + '», the timer has the waiting look, and 7 seconds later (4 of them with the page hidden and its timers running) it shows the same time', { tm0, band0, left0, left1 });
+      await tap(page, HEAR, 300);
+      p = await playerOf(page);
+      run = await runOf(page);
+      await page.clock.runFor(2000);
+      const left2 = await leftOf(page);
+      check(p.live === NOTE.coming && p.line === NOTE.coming && !p.open && allShut(p) && !(await playsOf(page)).length && !plays(run, Q1) && !mark(run, Q1) && left2 === left0, 'a tap on the round button meanwhile: «' + NOTE.coming + '» is said politely; nothing stands in, no play is counted, the question is not read, and the clock still waits', { p, run: run && { p: run.p, r: run.r }, left2, left0 });
+      letGo();
+      const came = await clipIn(page, it1.id);
+      await page.waitForTimeout(500);
+      p = await playerOf(page);
+      const tm1 = await timerOf(page);
+      const band1 = await bandOf(page, LOADING);
+      const left3 = await leftOf(page);
+      check(came && p.edge === 'solid' && p.line === NOTE.two && allShut(p) && !(await playsOf(page)).length && (await silent(page)), 'the file arrives (with a clip this check put under the question\'s id): nothing starts to play by itself; the player is at rest («' + NOTE.two + '») and the replies still wait for the first play', { came, p, asked: await playsOf(page) });
+      check(/^Tiempo que queda: \d+:\d\d$/.test(tm1.label) && tm1.edge === 'solid' && band1.said === 0 && band1.h === band0.h && left3 <= left0 && left3 >= left0 - 2, 'and the wait ends by itself: the timer and the band are as they were, the band no taller or shorter, and the clock stands at the seconds it had (' + left0 + ')', { tm1, band0, band1, left0, left3 });
+      await page.clock.runFor(5000);
+      const left4 = await leftOf(page);
+      check(left3 - left4 >= 4 && left3 - left4 <= 6, 'from there the clock runs again: 5 seconds later it shows 5 seconds fewer', { left3, left4 });
+    } finally { letGo(); }
+    try { await ctx.close(); } catch (e) { /* closed already */ }
+    /* nothing else holds the clock: the same file on its way while the question on screen is not heard; and a wait
+       that lasts too long ends by itself */
+    let letGo2 = () => {};
+    const wait2 = new Promise((r) => { letGo2 = r; });
+    try {
+      ({ ctx, page } = await learner('heard: the sound file on its way, on a question that is not heard', withRun(Q1 - 1), { sound: { [FILE]: { wait: wait2, put: { [it1.id]: MID.key } } }, clock: true, held: true, expect: /gn-sound-/ }));
+      await toRun(page);
+      const tmB = await timerOf(page);
+      const a0 = await leftOf(page);
+      await page.clock.runFor(5000);
+      const a1 = await leftOf(page);
+      check((await dotsOf(page)) === at(Q1 - 1) && (await stateOf(page, it1.id)) === 'coming' && /^Tiempo que queda: /.test(tmB.label) && tmB.edge === 'solid' && a0 - a1 >= 4 && a0 - a1 <= 6, 'on the question before it, which is not heard, nothing holds the clock while that same file is on its way: 5 seconds later it shows 5 seconds fewer', { dots: await dotsOf(page), tmB, a0, a1 });
+      await answerOne(page, T.items[Q1 - 1], true);
+      await tap(page, 'Siguiente', 400);
+      const tmC = await timerOf(page);
+      /* the engine's limit: 20 seconds from the moment a control first waited for the file */
+      await page.clock.runFor(21000);
+      await page.waitForTimeout(400);
+      const st = await stateOf(page, it1.id);
+      p = await playerOf(page);
+      const tmD = await timerOf(page);
+      const b0 = await leftOf(page);
+      await page.clock.runFor(4000);
+      const b1 = await leftOf(page);
+      check(tmC.label === LOADING && st === 'failed' && p.line === 'No se pudo cargar el audio: tocá y leé lo que se dice.' && p.edge === 'solid' && allShut(p) && /^Tiempo que queda: /.test(tmD.label) && tmD.edge === 'solid' && b0 - b1 >= 3 && b0 - b1 <= 5, 'the file too long in coming (the engine\'s limit is 20 seconds): the wait ends by itself, the player says «No se pudo cargar el audio: tocá y leé lo que se dice.», and the clock runs again', { tmC, st, line: p.line, tmD, b0, b1 });
+      await tap(page, HEAR, 350);
+      const read = await playerOf(page);
+      letGo2();
+      await clipIn(page, it1.id);
+      await page.waitForTimeout(500);
+      p = await playerOf(page);
+      run = await runOf(page);
+      check(read.open && allOpen(read) && p.open && sameRows(p.script, it1) && p.live === 'No se pudo cargar el audio: leé lo que se dice.' && !p.tag && allOpen(p) && mark(run, Q1) === 'failed' && !(await playsOf(page)).length, 'the line opened to be read, and then the file arrives after all: what was shown stays, under its reason, and nothing starts to play (nothing flips under the learner)', { before: read.open, p, r: run && run.r });
+    } finally { letGo2(); }
+  });
+
+  /* ----- item 2: the sound stops with the run, on the way out, and with its question ----- */
+  await step('L6 the sound stops', async () => {
+    if (!MID || !LONG) { pass(noClips); return; }
+    ({ ctx, page } = await learner('heard: the clock runs out while a clip plays', withRun(Q1, { left: 5 }), { sound: { [FILE]: { put: { [it1.id]: LONG.key } } } }));
+    await toRun(page);
+    await clipIn(page, it1.id);
+    await tap(page, HEAR, 100);
+    const on0 = await sounding(page);
+    const ended = await page.waitForFunction(() => /Se acabó el tiempo/.test((document.querySelector('#gn-stage') || document.body).innerText || ''), null, { timeout: 15000 }).then(() => true, () => false);
+    const quiet0 = await silent(page);
+    s = await saved(page);
+    check(on0 && ended && quiet0 && !!(s.tests || {})[T.id] && !(T.id in (s.runs || {})), 'the clock runs out while a clip plays (one this check put there, ' + secs(LONG) + ' long, on a run with 5 seconds left): the run ends on its result, «Se acabó el tiempo», and the sound stops there', { on0, ended, quiet0, res: (s.tests || {})[T.id] });
+    await ctx.close();
+    ({ ctx, page } = await learner('heard: the way out while a clip plays', withRun(Q1), { sound: { [FILE]: { put: { [it1.id]: LONG.key } } } }));
+    await toRun(page);
+    await clipIn(page, it1.id);
+    await tap(page, HEAR, 100);
+    const on1 = await sounding(page);
+    await tap(page, CROSS, 500);
+    const sheet = await text(page);
+    const quiet1 = await silent(page);
+    run = await runOf(page);
+    check(on1 && /¿Salir de la prueba\?/.test(sheet) && quiet1 && plays(run, Q1) === 1, 'the cross while a clip plays: the leave sheet opens and the sound stops; that play is one of the two, as a clip stopped any other way than by the page being hidden is', { on1, quiet1, p: run && run.p, sheet: sheet.slice(-200) });
+    await tap(page, 'Seguir con la prueba', 500);
+    p = await playerOf(page);
+    check(p.line === NOTE.one && allOpen(p) && !!p.again, '«Seguir con la prueba»: the question is as that play left it: «' + NOTE.one + '», the replies open', { line: p.line, shut: p.shut });
+    await tap(page, AGAIN, 100);
+    const on2 = await sounding(page);
+    await tap(page, CROSS, 500);
+    await tap(page, 'Salir sin guardar', 800);
+    s = await saved(page);
+    check(on2 && (await screenOf(page)) === 'Main' && (await silent(page)) && !(T.id in (s.runs || {})), '«Salir sin guardar» with the second play stopped by the sheet: the app is on the week path, nothing sounds, and no run is left', { on2, on: await screenOf(page), runs: s.runs });
+    await ctx.close();
+    ({ ctx, page } = await learner('heard: on to the next question while a clip plays', withRun(Q2, { p: { [Q1]: 1 } }), { sound: { [FILE]: { put: { [it2.id]: MID.key, [it3.id]: MID.key } } } }));
+    await toRun(page);
+    await clipIn(page, it2.id);
+    await answerOne(page, it2, true);
+    await tap(page, AGAIN, 100);
+    const on3 = await sounding(page);
+    await tap(page, 'Siguiente', 400);
+    const quiet3 = await silent(page);
+    run = await runOf(page);
+    check(on3 && (await dotsOf(page)) === at(Q3) && quiet3 && plays(run, Q2) === 2 && plays(run, Q1) === 1 && run.i === Q3, '«Siguiente» while a question\'s second play sounds: the next question opens, the sound stops, and that play is kept with the question it belongs to', { on3, dots: await dotsOf(page), quiet3, p: run && run.p });
+    await answerOne(page, it3, true);
+    await tap(page, AGAIN, 100);
+    const on4 = await sounding(page);
+    await tap(page, exact('Terminar'), 700);
+    check(on4 && (await has(page, 'Prueba de la semana terminada')) && (await silent(page)), '«Terminar» while a clip plays: the result page, and the sound stops', { on4, head: (await text(page)).slice(0, 120) });
+  });
+
+  /* ----- item 2: a mini exam's heard questions are other units' ----- */
+  await step('L7 a mini exam asks for the sound of its heard questions when it opens', async () => {
+    const M = W.minis.filter((m) => m.items.some((it) => it.listening))[0];
+    if (!M) { pass('no mini exam that is ready asks a question of «Escucha»: its sound is not walked'); return; }
+    const heard = M.items.filter((it) => it.lines.length > 0);
+    const first = M.items.findIndex((it) => it.lines.length > 0);
+    const files = [...new Set(heard.map((it) => it.file))];
+    ({ ctx, page } = await learner('heard: a mini exam', { plan: { start: iso(-M.days.length - M.tests.length), target: null, pace: 'fit', minutes: 30 }, done: fill(M.days), tests: results(M.tests), seen: [iso(-1)] }, { sound: Object.assign({}, ...files.map((f) => ({ [f]: { drop: heard.filter((it) => it.file === f).map((it) => it.id) } }))) }));
+    /* what this phone asks for is read from its own requests (page.__asked), in the order it asks */
+    const log = page.__asked;
+    await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
+    await page.waitForTimeout(1200);
+    const had = files.filter((f) => log.includes(f));
+    const due = files.filter((f) => !had.includes(f));
+    const from = log.length;
+    await tap(page, { aria: 'Empezar el mini examen ' + M.n }, 800);
+    /* The files are waited for in the phone's requests, and never through the engine: to ask the engine where a clip
+       stands is to ask for its file (gnCourse.soundState fetches it), so a check that waited that way asked for the
+       files itself, and passed on a runner that asked for none. Until `asked` is taken, this step asks the page
+       nothing about sound */
+    for (let k = 0; k < 40 && !due.every((f) => log.slice(from).includes(f)); k++) await page.waitForTimeout(250);
+    const asked = log.slice(from);
+    const onFirst = await dotsOf(page);
+    check(heard.length > 0 && heard.length === M.items.filter((it) => it.listening).length && first > 0 && onFirst === 'Pregunta 1 de ' + M.items.length && due.length > 0 && due.every((f) => asked.filter((x) => x === f).length === 1), 'mini exam ' + M.n + ' asks ' + heard.length + ' questions that are heard, of ' + files.length + ' units: when it opens, on its first question (the first that is heard is question ' + (first + 1) + '), the phone asks for the sound files of those units that it did not have yet, each once (its own requests are counted, before this check asks the app anything about sound)', { files, had, due, asked, onFirst });
+    if (first <= 0) return;
+    for (let i = 0; i < first; i++) { await answerOne(page, M.items[i], true); await tap(page, 'Siguiente', 250); }
+    const it = M.items[first];
+    await settled(page, it.id);
+    t = await text(page);
+    p = await playerOf(page);
+    await tap(page, HEAR, 350);
+    const open = await playerOf(page);
+    run = await runOf(page, M.id);
+    check(p.there && p.ask === it.q && !it.lines.some((l) => t.includes(l)) && p.line === 'Todavía no está grabado: tocá y leé lo que se dice.' && allShut(p) && open.open && sameRows(open.script, it) && allOpen(open) && mark(run, first) === 'none', 'its question ' + (first + 1) + ', a week test\'s «' + it.areaEs + '» asked again, has the same player (no clip recorded: one tap opens the «Transcripción» and the replies), and the mini exam\'s run keeps it as read', { p, open: open.script, r: run && run.r });
+  });
+
+  /* ----- item 2: a run read back: the plays and the read marks are checked, and a run from before them fits ----- */
+  await step('L8 a run read back', async () => {
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'heard: runs read back');
+    await go(page, '?gntest&screen=Main&level=A1');
+    const X = T.items.findIndex((it) => !it.lines.length);
+    const zeros = T.items.map(() => 0);
+    const blank = T.items.map(() => '');
+    const set = (list, k, v) => { const out = list.slice(); out[k] = v; return out; };
+    const with2 = (list, k, v) => Object.assign(T.items.map((_, j) => list[j]), { [k]: v });
+    /* runs that fit, and what each is read back as */
+    const fit = [
+      ['a run kept before plays and marks were, on its first heard question', runAt(Q1), zeros, blank],
+      ['such a run with two heard questions behind it: they were read, the line was printed then', runAt(Q3), zeros, set(set(blank, Q1, 'read'), Q2, 'read')],
+      ['such a run with its heard question answered and not left yet', Object.assign(runAt(Q1), { a: with2(runAt(Q1).a, Q1, it1.right) }), zeros, set(blank, Q1, 'read')],
+      ['two plays of a question left behind', runAt(Q2, { p: { [Q1]: 2 }, r: {} }), set(zeros, Q1, 2), blank],
+      ['a question read for want of a recording', runAt(Q2, { p: {}, r: { [Q1]: 'none' } }), zeros, set(blank, Q1, 'none')],
+      ['a question read by choice and then played once', runAt(Q2, { p: { [Q1]: 1 }, r: { [Q1]: 'read' } }), set(zeros, Q1, 1), set(blank, Q1, 'read')],
+      ['a play counted on the question reached, not answered yet', runAt(Q1, { p: { [Q1]: 1 }, r: {} }), set(zeros, Q1, 1), blank],
+      ['plays and a mark on a question that is not heard: they read as none', runAt(Q1, { p: { [X]: 2 }, r: { [X]: 'read' } }), zeros, blank],
+    ];
+    /* one thing wrong in each, in a run that fits otherwise */
+    const wrong = [
+      ['a word in the place of the plays', Object.assign(runAt(Q2), { p: 'x' })],
+      ['a play fewer than the test has questions', Object.assign(runAt(Q2), { p: zeros.slice(1) })],
+      ['three plays of one question', Object.assign(runAt(Q2), { p: set(zeros, Q1, 3) })],
+      ['a play less than none', Object.assign(runAt(Q2), { p: set(zeros, Q1, -1) })],
+      ['half a play', Object.assign(runAt(Q2), { p: set(zeros, Q1, 1.5) })],
+      ['a play written as a word', Object.assign(runAt(Q2), { p: set(zeros, Q1, '1') })],
+      ['a word in the place of the marks', Object.assign(runAt(Q2), { r: 'read' })],
+      ['a mark fewer than the test has questions', Object.assign(runAt(Q2), { r: blank.slice(1) })],
+      ['a mark this build does not know', Object.assign(runAt(Q2), { r: set(blank, Q1, 'heard') })],
+      ['a number in the place of a mark', Object.assign(runAt(Q2), { r: set(blank, Q1, 1) })],
+    ];
+    const got = await page.evaluate(([id, runs]) => runs.map((r) => (typeof window.gnCourse.runOk === 'function' ? window.gnCourse.runOk(r, id, {}) : undefined)), [T.id, fit.map((x) => x[1]).concat(wrong.map((x) => x[1]))]);
+    const badFit = fit.filter((x, k) => !(got[k] && JSON.stringify(got[k].p) === JSON.stringify(x[2]) && JSON.stringify(got[k].r) === JSON.stringify(x[3]) && got[k].i === x[1].i && JSON.stringify(got[k].a) === JSON.stringify(x[1].a))).map((x) => x[0]);
+    const kept = wrong.filter((x, k) => got[fit.length + k] !== null).map((x) => x[0]);
+    check(!badFit.length, 'the engine reads ' + fit.length + ' runs back as they are to be kept, each with one number of plays and one mark for every question (' + fit.map((x) => x[0]).join('; ') + ')', { badFit, first: got[0] && { p: got[0].p, r: got[0].r } });
+    check(!kept.length, 'and drops ' + wrong.length + ' runs whose plays or marks do not fit (' + wrong.map((x) => x[0]).join('; ') + ')', kept);
+    await ctx.close();
+    /* through the app: a run from before plays and marks, two heard questions behind it */
+    ({ ctx, page } = await learner('heard: a run kept by the build before', withRun(Q3), { sound: { [FILE]: { drop: [it1.id, it2.id, it3.id] } } }));
+    await toIntro(page);
+    t = await text(page);
+    await tap(page, /(Empezar|Seguir con) la prueba/, 800);
+    run = await runOf(page);
+    await settled(page, it3.id);
+    p = await playerOf(page);
+    check(t.includes('Seguir con la prueba') && (await dotsOf(page)) === at(Q3) && !!run && JSON.stringify(run.p) === JSON.stringify(zeros) && JSON.stringify(run.r) === JSON.stringify(set(set(blank, Q1, 'read'), Q2, 'read')) && p.there && !p.open && allShut(p), 'a week test left under way before its «' + it1.areaEs + '» questions were heard, with two of them answered: the app offers it as before and opens on the question reached, whose player is at rest; the run is kept with no plays, and with those two questions as read', { intro: t.slice(0, 160), dots: await dotsOf(page), run: run && { p: run.p, r: run.r } });
+    await answerOne(page, it3, true);
+    await tap(page, exact('Terminar'), 700);
+    const rows = await rowsOf(page);
+    s = await saved(page);
+    check(rows.length === N && [Q1, Q2, Q3].every((k) => rows[k].title === (k + 1) + ' · ' + T.items[k].areaEs + ' · sin audio') && !!(s.tests || {})[T.id] && (s.tests[T.id].score === N), 'and its result says «sin audio» of the two that were answered when the line was printed, as of the one read now; every answer kept counts (' + N + ' of ' + N + ')', { titles: rows.slice(Q1).map((r) => r.title), res: (s.tests || {})[T.id] });
+    await ctx.close();
+    /* and a run whose plays do not fit is dropped alone when the save is read */
+    const bad = withRun(Q2);
+    bad.runs[T.id].p = set(zeros, Q1, 3);
+    ({ ctx, page } = await learner('heard: a run whose plays do not fit', bad));
+    await toIntro(page);
+    t = await text(page);
+    s = await saved(page);
+    check(t.includes('Empezar la prueba') && !t.includes('Seguir con la prueba') && !(T.id in (s.runs || {})) && JSON.stringify(s.done) === JSON.stringify(bad.done) && JSON.stringify(s.plan) === JSON.stringify(bad.plan), 'a saved run with three plays of one question is dropped when the save is read, alone: the test is offered as new, and the plan and the days are as they were', { intro: t.slice(0, 160), runs: s.runs });
+  });
+
+  /* ----- item 2: a run with plays, through the builds published before ----- */
+  for (const commit of ['bd85b6d', 'f9d98cc']) {
+    await step('L9 a run with plays through the build published before (' + commit + ')', async () => {
+      const dir = published(commit);
+      if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: a run with plays is not taken through it'); return; }
+      if (!QUICK) { pass(noClips); return; }
+      ctx = await phone(browser, { serviceWorkers: 'block' });
+      await ctx.addInitScript(SPY);
+      page = await newPage(ctx, 'this build: a heard question played and left behind');
+      await fromHome(page, withRun(Q1));
+      await sounds(page, FILE, { put: { [it1.id]: QUICK.key } });
+      await go(page, '');
+      const now = await buildOf(page);
+      await toRun(page);
+      await clipIn(page, it1.id);
+      await answerOne(page, it1, true);
+      await tap(page, 'Siguiente', 400);
+      const mine = await runOf(page);
+      await page.close();
+      /* the build published before, on the same save: it reads it, and saves a change of its own (the test's first
+         page opened and closed) */
+      const old = await older(ctx, 'the build published before (' + commit + '): the test\'s page opened and closed', dir);
+      await fromHome(old, null);
+      await go(old, '');
+      const was = await buildOf(old);
+      /* the run as that build's page finds it in the save, before it saves anything itself */
+      const found = await runOf(old);
+      await toIntro(old);
+      const offers = await text(old);
+      await tap(old, { aria: 'Cerrar' }, 700);
+      const through = await runOf(old);
+      await old.close();
+      const keepsRuns = offers.includes('Seguir con la prueba');
+      check(!!was && !!now && was !== now && plays(mine, Q1) === 1 && !mark(mine, Q1) && !!mine && mine.i === Q2 && !!through && through.i === Q2 && JSON.stringify(through.a) === JSON.stringify(mine.a) && (keepsRuns ? !('p' in through) && !('r' in through) : JSON.stringify(through) === JSON.stringify(found) && plays(through, Q1) === 1 && !mark(through, Q1)), 'a heard question played once (a clip this check put there) and left behind, then the build published before (' + was + '; this one is ' + now + ') opens the same save and saves a change of its own: ' + (keepsRuns ? 'it knows runs, offers this one, and writes it back with its answers and its place but without the plays and the marks, which it does not know' : 'it does not know runs, and what it writes still holds this one untouched, plays and marks with it'), { was, now, mine: mine && { i: mine.i, p: mine.p, r: mine.r }, through: through && { i: through.i, keys: Object.keys(through) } });
+      /* this build again */
+      page = await newPage(ctx, 'this build again: the run that build wrote back');
+      await fromHome(page, null);
+      await sounds(page, FILE, { put: { [it1.id]: QUICK.key, [it2.id]: QUICK.key, [it3.id]: QUICK.key } });
+      await go(page, '');
+      await toIntro(page);
+      t = await text(page);
+      await tap(page, /(Empezar|Seguir con) la prueba/, 800);
+      run = await runOf(page);
+      check(t.includes('Seguir con la prueba') && (await dotsOf(page)) === at(Q2) && !!run && JSON.stringify(run.a) === JSON.stringify(mine.a) && (keepsRuns ? plays(run, Q1) === 0 && mark(run, Q1) === 'read' : plays(run, Q1) === 1 && !mark(run, Q1)), 'back in this build no answer is lost and the test goes on from the question it had reached; ' + (keepsRuns ? 'the question left behind, which comes back with no play and no mark, reads as read (a build that writes a run without them printed the line): its row will say «sin audio»' : 'the play of the question left behind is still counted'), { intro: t.slice(0, 160), dots: await dotsOf(page), run: run && { i: run.i, p: run.p, r: run.r } });
+    });
+  }
+
+  /* ----- item 3: the test's first page says what is heard, before the clock starts ----- */
+  await step('L10 the first page says what is heard before the clock starts', async () => {
+    /* the line, by how many of the test's heard questions have a clip to play, and by the reason when none has */
+    const HEARS = (k) => (k === 1 ? '1 pregunta se escucha. Si no podés escuchar ahora, la leés.' : k + ' preguntas se escuchan. Si no podés escuchar ahora, las leés.');
+    const READS = (why, k) => why + (k === 1 ? ': la pregunta de escucha se lee.' : ': las ' + k + ' preguntas de escucha se leen.');
+    const WHY = { off: 'Apagaste la voz sintética', failed: 'No se pudo cargar el audio', none: 'Todavía no está grabado' };
+    const n = H.length;
+    const ids = H.map((k) => T.items[k].id);
+    /* the first page: what it says about the questions that are heard, the line of a test left under way, the button,
+       and where each lies */
+    const introOf = (pg) => pg.evaluate(() => {
+      const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+      const stage = document.querySelector('#gn-stage');
+      /* a line of words: the element that holds the text itself (the app draws a value in a span of its own) */
+      const leaves = [...stage.querySelectorAll('div, span')].filter((d) => !d.children.length);
+      const said = leaves.filter((d) => /se escuchan?\.|se leen?\.$/.test(flat(d)));
+      const going = leaves.filter((d) => /^Vas por la pregunta /.test(flat(d)))[0] || null;
+      const go = [...stage.querySelectorAll('a')].filter((a) => /(Empezar|Seguir con) la prueba/.test(flat(a)))[0] || null;
+      const card = [...stage.querySelectorAll('div')].filter((d) => d.firstElementChild && flat(d.firstElementChild) === 'Por área')[0] || null;
+      const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) }; };
+      const rows = (el) => { if (!el) return 0; const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; };
+      return { said: said.map(flat), line: box(said[0]), rows: rows(said[0]), going: flat(going), goingBox: box(going), go: flat(go), goBox: box(go), card: box(card), timer: !!stage.querySelector('[role="timer"]'), w: window.innerWidth, h: window.innerHeight };
+    });
+    /* one line, under the areas and over the button (over the line of a test left under way, which stays next to the
+       button), inside the screen, on two rows at most */
+    const placed = (x) => x.said.length === 1 && !!x.line && !!x.card && !!x.goBox && x.line.top >= x.card.bottom && x.line.bottom <= (x.goingBox ? x.goingBox.top : x.goBox.top) && (!x.goingBox || x.goingBox.bottom <= x.goBox.top) && x.line.left >= 0 && x.line.right <= x.w && x.goBox.bottom <= x.h && x.rows >= 1 && x.rows <= 2;
+    const says = (x, line) => placed(x) && x.said[0] === line && !x.timer;
+    const put = (list) => Object.assign({}, ...list.map((id) => ({ [id]: MID.key })));
+    let x;
+    if (MID) {
+      ({ ctx, page } = await learner('first page: the clips in', atTest(), { sound: { [FILE]: { put: put(ids) } } }));
+      await toIntro(page);
+      await clipIn(page, it1.id);
+      x = await introOf(page);
+      s = await saved(page);
+      check(says(x, HEARS(n)) && /Empezar la prueba/.test(x.go) && !x.going && !(T.id in (s.runs || {})), 'the week test\'s first page, with a clip under each of its ' + n + ' questions that are heard (clips this check put there): over the button, before any clock runs, one line says «' + HEARS(n) + '»', x);
+      await ctx.close();
+      ({ ctx, page } = await learner('first page: the clips in, a test left under way', withRun(Q1), { sound: { [FILE]: { put: put(ids) } } }));
+      await toIntro(page);
+      await clipIn(page, it1.id);
+      x = await introOf(page);
+      check(says(x, HEARS(n)) && /Seguir con la prueba/.test(x.go) && /^Vas por la pregunta \d+ de \d+ y te quedan \d+:\d\d\.$/.test(x.going), 'with a test left under way the line stands over the line about it («' + x.going + '»), which stays next to its button', x);
+      await ctx.close();
+      for (const k of [...new Set([n - 1, 1])].filter((v) => v > 0 && v < n)) {
+        ({ ctx, page } = await learner('first page: ' + k + ' of the clips in', atTest(), { sound: { [FILE]: { put: put(ids.slice(0, k)), drop: ids.slice(k) } } }));
+        await toIntro(page);
+        await clipIn(page, it1.id);
+        x = await introOf(page);
+        check(says(x, HEARS(k)), 'with a clip under ' + k + ' of the ' + n + ' (put there by this check) and nothing recorded for the rest, the line counts the ' + k + ' that ' + (k === 1 ? 'is' : 'are') + ' heard: «' + HEARS(k) + '»', x);
+        await ctx.close();
+      }
+    } else pass(noClips);
+    ({ ctx, page } = await learner('first page: no clip recorded', atTest(), { sound: { [FILE]: { drop: ids } } }));
+    await toIntro(page);
+    await settled(page, it1.id);
+    x = await introOf(page);
+    check(says(x, READS(WHY.none, n)), 'with no clip recorded for any of them the line says why, and that they are read: «' + READS(WHY.none, n) + '»', x);
+    await ctx.close();
+    ({ ctx, page } = await learner('first page: the sound file refused', atTest(), { sound: { [FILE]: { fail: true } }, expect: REFUSED }));
+    await toIntro(page);
+    await settled(page, it1.id);
+    x = await introOf(page);
+    check(says(x, READS(WHY.failed, n)), 'with the unit\'s sound file refused by the server: «' + READS(WHY.failed, n) + '»', x);
+    await ctx.close();
+    ({ ctx, page } = await learner('first page at 375x667: the sound file refused, a test left under way', withRun(Q1), { small: true, sound: { [FILE]: { fail: true } }, expect: REFUSED }));
+    await toIntro(page);
+    await settled(page, it1.id);
+    x = await introOf(page);
+    check(x.w === 375 && x.h === 667 && says(x, READS(WHY.failed, n)) && /^Vas por la pregunta /.test(x.going) && /Seguir con la prueba/.test(x.go), 'on the small phone (375 x 667) with a test left under way, the page at its fullest: the line (on ' + x.rows + ' row' + (x.rows === 1 ? '' : 's') + '), the line about the test and the button lie one over the other under the areas, all inside the screen', x);
+    await ctx.close();
+    const from = net.hits.length;
+    ({ ctx, page } = await learner('first page: the voice turned off', atTest({ voice: false }), { sound: { [FILE]: { put: MID ? put(ids) : {} } } }));
+    await toIntro(page);
+    await page.waitForTimeout(900);
+    x = await introOf(page);
+    const asked = net.hits.slice(from).filter((u) => u.endsWith('/' + FILE));
+    check(says(x, READS(WHY.off, n)) && !asked.length, 'with the synthetic voice turned off (Progreso): «' + READS(WHY.off, n) + '», and the page asks for no sound file', { x, asked });
+    await ctx.close();
+    /* on its way: counted as heard meanwhile, and the line is drawn again by itself when the file is in */
+    let letGo = () => {};
+    const wait = new Promise((r) => { letGo = r; });
+    try {
+      ({ ctx, page } = await learner('first page: the sound file on its way', atTest(), { sound: { [FILE]: { wait, drop: ids } }, held: true, expect: /gn-sound-/ }));
+      await toIntro(page);
+      await page.waitForTimeout(600);
+      const st = await stateOf(page, it1.id);
+      x = await introOf(page);
+      letGo();
+      const changed = await page.waitForFunction((line) => [...document.querySelectorAll('#gn-stage div, #gn-stage span')].some((d) => !d.children.length && (d.textContent || '').replace(/\s+/g, ' ').trim() === line), READS(WHY.none, n), { timeout: 15000 }).then(() => true, () => false);
+      const after = await introOf(page);
+      check(st === 'coming' && says(x, HEARS(n)) && changed && says(after, READS(WHY.none, n)), 'while the unit\'s sound file is on its way its questions count as heard («' + HEARS(n) + '»); the file in, with nothing recorded under their ids (this check serves it so), the line is drawn again by itself: «' + READS(WHY.none, n) + '»', { st, before: x.said, changed, after: after.said });
+    } finally { letGo(); }
+    await ctx.close();
+    /* tests this check makes by taking the lines out of the course's questions: none heard, and one */
+    const unheard = (list) => (data) => { list.forEach((id) => { if (data.items && data.items[id]) { delete data.items[id].audio; delete data.items[id].script; } }); };
+    ({ ctx, page } = await learner('first page: a test with no question that is heard', atTest(), { course: unheard(ids), sound: { [FILE]: { drop: ids } } }));
+    await toIntro(page);
+    await page.waitForTimeout(900);
+    x = await introOf(page);
+    t = await text(page);
+    check(!x.said.length && /Empezar la prueba/.test(x.go) && !/se escucha|se lee/.test(t) && t.includes('Por área'), 'a week test with no question that is heard (the course served with the lines taken out of these ' + n + ' by this check): the first page has no such line', { said: x.said, page: t.slice(0, 300) });
+    await ctx.close();
+    if (n > 1) {
+      if (MID) {
+        ({ ctx, page } = await learner('first page: a test with one question that is heard', atTest(), { course: unheard(ids.slice(1)), sound: { [FILE]: { put: put(ids.slice(0, 1)) } } }));
+        await toIntro(page);
+        await clipIn(page, it1.id);
+        x = await introOf(page);
+        check(says(x, HEARS(1)), 'a week test with one question that is heard (made the same way, its clip put there by this check): «' + HEARS(1) + '»', x);
+        await ctx.close();
+      }
+      ({ ctx, page } = await learner('first page: one question that is heard, the voice turned off', atTest({ voice: false }), { course: unheard(ids.slice(1)) }));
+      await toIntro(page);
+      await page.waitForTimeout(900);
+      x = await introOf(page);
+      check(says(x, READS(WHY.off, 1)), 'and with the voice turned off: «' + READS(WHY.off, 1) + '»', x);
+    }
+  });
+
+  /* ----- item 4: the saved result remembers how many questions were read ----- */
+  /* the area of the questions that are heard, as a result keeps it, and how many questions of it the test asks */
+  const AREA = it1.area;
+  const OF = T.items.filter((it) => it.area === AREA).length;
+  /* the week test's page: the bars by area, each with its line («Escucha 3 / 3») and its name for a screen reader */
+  const barsOf = (pg) => pg.evaluate(() => {
+    const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+    const card = [...document.querySelectorAll('#gn-stage div')].filter((d) => d.firstElementChild && flat(d.firstElementChild) === 'Por área')[0];
+    return card ? [...card.querySelectorAll('[role="img"]')].map((row) => { const line = row.firstElementChild; return { name: row.getAttribute('aria-label') || '', line: flat(line), weak: /Punto débil/.test(flat(row)), fits: !!line && line.scrollWidth <= line.clientWidth + 1 && line.getBoundingClientRect().height < 30 }; }) : [];
+  });
+  const barOf = async (pg) => { const bars = await barsOf(pg); return Object.assign({ line: '', name: '', weak: false, fits: false, said: bars.filter((b) => /sin audio/.test(b.line + ' ' + b.name)).length }, bars.filter((b) => b.name.startsWith(it1.areaEs + ':'))[0] || {}); };
+  /* what the bar should say of `read` questions read, in its line and in its name */
+  const quiet = (read) => (read >= OF ? 'sin audio' : read > 0 ? read + ' sin audio' : '');
+  const LINE = (right, read) => it1.areaEs + ' ' + right + ' / ' + OF + (quiet(read) ? ' · ' + quiet(read) : '');
+  const NAMED = (right, read, weak) => it1.areaEs + ': ' + right + ' de ' + OF + (quiet(read) ? ', ' + quiet(read) : '') + (weak ? ', punto débil' : '');
+  const withRead = (id, read, right) => { const r = result(id); r.areas[AREA] = Object.assign({ right: right == null ? OF : right, of: OF }, read === undefined ? {} : { read }); return r; };
+  /* the result page of a week test that is taken, from the week path (the week before, when the path has moved on) */
+  const TAKEN = '#gn-stage a[aria-label^="Día 7, prueba de la semana, hecha"]';
+  const toTaken = async (pg) => {
+    if (!(await pg.locator(TAKEN).count())) await tap(pg, { aria: 'Semana anterior: semana ' + T.unit }, 600);
+    await tap(pg, { sel: TAKEN }, 700);
+  };
+  await step('L11 the result remembers how many questions were read', async () => {
+    const ids = [it1.id, it2.id, it3.id];
+    const walk = async (pg, read2) => {
+      await answerOne(pg, it1, true);
+      await tap(pg, 'Siguiente', 300);
+      if (read2) await tap(pg, READ, 300);
+      await answerOne(pg, it2, true);
+      await tap(pg, 'Siguiente', 300);
+      await answerOne(pg, it3, true);
+      await tap(pg, exact('Terminar'), 700);
+    };
+    const plain = (areas) => Object.keys(areas || {}).filter((k) => k !== AREA).every((k) => Object.keys(areas[k]).sort().join() === 'of,right');
+    /* all three read, for want of a recording */
+    ({ ctx, page } = await learner('result: every heard question read', withRun(Q1), { sound: { [FILE]: { drop: ids } } }));
+    await toRun(page);
+    await settled(page, it1.id);
+    await walk(page, false);
+    let rows = await rowsOf(page);
+    s = await saved(page);
+    let res = (s.tests || {})[T.id];
+    check(!!res && !!res.areas && !!res.areas[AREA] && res.areas[AREA].read === OF && res.areas[AREA].right === OF && res.areas[AREA].of === OF && plain(res.areas) && rows.filter((r) => /sin audio/.test(r.title)).length === OF, 'a week test whose ' + OF + ' questions of «' + it1.areaEs + '» were all read (nothing is recorded for them): the saved result keeps that with the area\'s score (`read`: ' + OF + ', as many as the rows that say «sin audio»), and no other area has such a number', res && res.areas);
+    await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 800);
+    let b = await barOf(page);
+    check((await screenOf(page)) === 'WeekTest' && b.line === LINE(OF, OF) && b.name === NAMED(OF, OF, false) && b.said === 1 && b.fits, 'the week test\'s page says it in that area\'s bar, after the score and on its line («' + LINE(OF, OF) + '»), and in the bar\'s name («' + NAMED(OF, OF, false) + '»); no other bar says it', b);
+    await reload(page);
+    await toTaken(page);
+    b = await barOf(page);
+    s = await saved(page);
+    check((await screenOf(page)) === 'WeekTest' && b.line === LINE(OF, OF) && b.name === NAMED(OF, OF, false) && ((s.tests || {})[T.id] || { areas: {} }).areas[AREA].read === OF, 'the app closed and opened again, and the result opened from the week path: the bar still says it, and the save still holds it', { b, areas: ((s.tests || {})[T.id] || {}).areas });
+    await ctx.close();
+    if (QUICK) {
+      const put = { [it1.id]: QUICK.key, [it2.id]: QUICK.key, [it3.id]: QUICK.key };
+      /* one read by choice, two heard */
+      ({ ctx, page } = await learner('result: one heard question read, two heard', withRun(Q1), { sound: { [FILE]: { put } } }));
+      await toRun(page);
+      await clipIn(page, it1.id);
+      await walk(page, true);
+      rows = await rowsOf(page);
+      s = await saved(page);
+      res = (s.tests || {})[T.id];
+      check(!!res && res.areas[AREA].read === 1 && res.areas[AREA].right === OF && plain(res.areas) && rows.filter((r) => /sin audio/.test(r.title)).length === 1 && / · sin audio$/.test(rows[Q2].title), 'with a clip under each (clips this check put there), the second read by «' + READ + '» and the others heard: the result keeps `read`: 1, the one row that says «sin audio»', { areas: res && res.areas, titles: rows.slice(Q1).map((r) => r.title) });
+      await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 800);
+      b = await barOf(page);
+      check(b.line === LINE(OF, 1) && b.name === NAMED(OF, 1, false) && b.fits, 'and the bar counts it: «' + LINE(OF, 1) + '», named «' + NAMED(OF, 1, false) + '»', b);
+      await ctx.close();
+      /* all three heard */
+      ({ ctx, page } = await learner('result: every heard question heard', withRun(Q1), { sound: { [FILE]: { put } } }));
+      await toRun(page);
+      await clipIn(page, it1.id);
+      await walk(page, false);
+      rows = await rowsOf(page);
+      s = await saved(page);
+      res = (s.tests || {})[T.id];
+      const heardAll3 = !!res && Object.keys(res.areas[AREA]).sort().join() === 'of,right' && plain(res.areas) && !rows.some((r) => /sin audio/.test(r.title));
+      await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 800);
+      b = await barOf(page);
+      check(heardAll3 && b.line === LINE(OF, 0) && b.name === NAMED(OF, 0, false) && b.said === 0, 'all three heard: the result has no such number (the area keeps its score alone, as before), and the bar says nothing more than its score («' + LINE(OF, 0) + '»)', { areas: res && res.areas, b });
+      await ctx.close();
+    } else pass(noClips);
+    /* what the app keeps of a saved `read` when it reads the save back: several results, one value each */
+    const others = W.tests.map((x) => x.id).filter((id) => id !== T.id);
+    const tries = [[OF - 1, true], [0, true], [OF, true], [OF + 1, false], [1.5, false], ['2', false], [-1, false], [true, false], [null, false]];
+    const kept = [];
+    for (let k = 0; k < tries.length && others.length; k += others.length) {
+      const some = tries.slice(k, k + others.length);
+      ({ ctx, page } = await learner('result: a saved `read` of each kind', atTest({ tests: Object.assign(results(T.before), ...some.map((x, j) => ({ [others[j]]: withRead(others[j], x[0]) }))) })));
+      await toIntro(page);
+      s = await saved(page);
+      some.forEach((x, j) => kept.push({ given: x[0], fits: x[1], got: ((s.tests || {})[others[j]] || {}).areas || null }));
+      await ctx.close();
+    }
+    const want = JSON.stringify(withRead('x', undefined).areas);
+    const badKept = kept.filter((x) => !x.got || !x.got[AREA] || JSON.stringify(Object.assign({}, x.got, { [AREA]: { right: x.got[AREA].right, of: x.got[AREA].of } })) !== want || (x.fits ? x.got[AREA].read !== x.given : 'read' in x.got[AREA]));
+    if (others.length) check(kept.length === tries.length && !badKept.length, 'read back by the app and saved again, a result keeps a `read` that is a whole number from 0 to the area\'s questions (' + tries.filter((x) => x[1]).map((x) => JSON.stringify(x[0])).join(', ') + '), and loses one that is not (' + tries.filter((x) => !x[1]).map((x) => JSON.stringify(x[0])).join(', ') + '), alone: the area\'s score and the other areas stay', badKept);
+    else pass('the course has one written week test: a saved `read` of each kind is not read back beside it');
+    /* and what the bar says of each, a result from before `read` among them */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'result: the bar by what was read');
+    const weakRight = Math.max(0, Math.ceil(OF / 2) - 1);
+    const cases = [[OF, OF, OF], [weakRight, OF - 1, OF - 1], [OF, 0, 0], [OF, undefined, 0], [OF, OF + 1, 0], [OF, '1', 0]].filter((c) => c[1] === undefined || typeof c[1] !== 'number' || c[1] >= 0);
+    const shown = [];
+    for (const [right, read, counts] of cases) {
+      await go(page, '?gntest&screen=WeekTest&level=A1' + q({ cur: T.id, plan: { start: iso(-T.days.length), target: null, pace: 'fit', minutes: 30 }, done: fill(T.days), tests: Object.assign(results(T.before), { [T.id]: withRead(T.id, read, right) }) }));
+      b = await barOf(page);
+      const weak = right / OF < 0.5;
+      shown.push({ right, read: read === undefined ? 'none' : read, ok: b.line === LINE(right, counts) && b.name === NAMED(right, counts, weak) && b.weak === weak && b.fits && b.said === (counts > 0 ? 1 : 0), line: b.line, name: b.name });
+    }
+    check(shown.every((x) => x.ok) && shown[0].line === LINE(OF, OF) && (OF < 2 || shown[1].line === LINE(weakRight, OF - 1)), 'the bar by what the result holds: all read, «' + LINE(OF, OF) + '»; some read and the area weak, «' + LINE(weakRight, OF - 1) + '» with «Punto débil», named «' + NAMED(weakRight, OF - 1, weakRight / OF < 0.5) + '»; none read, a result from before the number, and a number that does not fit: the score alone, as before', shown);
+  });
+
+  /* ----- item 4: a result with `read`, through the builds published before ----- */
+  for (const commit of ['bd85b6d', 'f9d98cc']) {
+    await step('L12 a result with questions read through the build published before (' + commit + ')', async () => {
+      const dir = published(commit);
+      if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: a result with questions read is not taken through it'); return; }
+      const next = W.tests.filter((x) => x.unit > T.unit)[0];
+      if (!next) { pass('the course has no week test after its first: a build has no page of another test to open and close beside the result'); return; }
+      /* the unit whole, its test taken with every heard question read: the week path is on the week after */
+      const state = atTest({ tests: Object.assign(results(T.before), { [T.id]: withRead(T.id, OF) }) });
+      /* a change of a build's own, in any build: the next week's test opened from the path and closed again */
+      const change = async (pg) => { await toIntro(pg); const said = await text(pg); await tap(pg, { aria: 'Cerrar' }, 700); return said; };
+      ctx = await phone(browser, { serviceWorkers: 'block' });
+      page = await newPage(ctx, 'this build: a result with every heard question read');
+      await fromHome(page, state);
+      await go(page, '');
+      const now = await buildOf(page);
+      await change(page);
+      const mine = ((await saved(page)).tests || {})[T.id] || null;
+      await toTaken(page);
+      const b0 = await barOf(page);
+      await page.close();
+      /* the build published before, on the same save: it reads it, and saves a change of its own */
+      const old = await older(ctx, 'the build published before (' + commit + '): another test\'s page opened and closed', dir);
+      await fromHome(old, null);
+      await go(old, '');
+      const was = await buildOf(old);
+      const intro = await change(old);
+      const whole = (await saved(old)) || {};
+      const through = (whole.tests || {})[T.id] || null;
+      await old.close();
+      const less = mine ? JSON.parse(JSON.stringify(mine)) : null;
+      if (less && less.areas && less.areas[AREA]) delete less.areas[AREA].read;
+      check(!!was && !!now && was !== now && b0.line === LINE(OF, OF) && !!mine && !!mine.areas[AREA] && mine.areas[AREA].read === OF && /Empezar la prueba/.test(intro) && !!through && !!through.areas[AREA] && !('read' in through.areas[AREA]) && JSON.stringify(through) === JSON.stringify(less), 'a result with every question of «' + it1.areaEs + '» read, kept by this build (' + now + ') through a save of its own (its bar says «' + LINE(OF, OF) + '»); then the build published before (' + was + ') opens the same save and saves a change of its own: the result it writes back has lost the number of questions read and nothing else (the score, the time, every area\'s score and the moment are as they were)', { mine: mine && mine.areas, through: through && through.areas, b0 });
+      /* this build again */
+      page = await newPage(ctx, 'this build again: the result that build wrote back');
+      await fromHome(page, null);
+      await go(page, '');
+      await toTaken(page);
+      const b1 = await barOf(page);
+      t = await text(page);
+      s = await saved(page);
+      check(b1.line === LINE(OF, 0) && b1.name === NAMED(OF, 0, false) && b1.said === 0 && t.includes('Respuestas correctas') && JSON.stringify((s.tests || {})[T.id]) === JSON.stringify(through) && JSON.stringify(s.done) === JSON.stringify(whole.done) && JSON.stringify(s.plan) === JSON.stringify(whole.plan), 'back in this build the result reads as one from before the number: its bar says the score alone («' + LINE(OF, 0) + '»), the page is whole, and the save holds what that build wrote, the days and the plan with it', { b1, res: (s.tests || {})[T.id] });
+    });
+  }
+
+  /* ---------- what an independent test of this part found: each repair with its check ---------- */
+
+  /* ----- the leave sheet says what the clock does, also while the clock waits for the clip of the question behind it ----- */
+  await step('L13 the leave sheet while the clock waits for a clip', async () => {
+    if (!MID) { pass(noClips); return; }
+    const RUNS = 'El reloj sigue mientras decidís.';
+    const WAITS = 'El reloj espera mientras se carga el audio.';
+    /* the leave sheet: its name, its words, its height, and whether it lies whole on the screen */
+    const sheetOf = (pg) => pg.evaluate(() => {
+      const flat = (x) => (x ? (x.innerText || x.textContent || '').replace(/\s+/g, ' ').trim() : '');
+      const el = document.querySelector('#gn-stage [role="dialog"]');
+      if (!el) return { there: false, name: '', t: '', h: -1, whole: false };
+      const r = el.getBoundingClientRect();
+      return { there: true, name: el.getAttribute('aria-label') || '', t: flat(el), h: Math.round(r.height * 10) / 10, whole: r.top >= -0.5 && r.bottom <= window.innerHeight + 0.5 && r.left >= -0.5 && r.right <= window.innerWidth + 0.5 };
+    });
+    for (const small of [false, true]) {
+      const where = small ? ' (the small phone, 375 x 667)' : '';
+      let letGo = () => {};
+      const wait = new Promise((r) => { letGo = r; });
+      try {
+        ({ ctx, page } = await learner('heard: the leave sheet, the sound file on its way' + where, withRun(Q1), { sound: { [FILE]: { wait, put: { [it1.id]: MID.key } } }, clock: true, held: true, small, expect: /gn-sound-/ }));
+        await toRun(page);
+        await page.waitForTimeout(400);
+        const tm0 = await timerOf(page);
+        const left0 = await leftOf(page);
+        await tap(page, CROSS, 500);
+        const s0 = await sheetOf(page);
+        /* the jumps of this step stay well under the engine's 20 seconds for a file that is too long in coming */
+        await page.clock.runFor(6000);
+        const left1 = await leftOf(page);
+        const tm1 = await timerOf(page);
+        const s1 = await sheetOf(page);
+        check(tm0.label === LOADING && s0.there && s0.name === '¿Salir de la prueba?' && s0.t.includes(WAITS) && !s0.t.includes(RUNS) && s0.whole && left0 > 0 && left1 === left0 && tm1.label === LOADING && s1.t === s0.t,
+          'the cross while the clock waits for the question\'s clip' + where + ': the leave sheet says «' + WAITS + '» and not «' + RUNS + '», and that is true: 6 seconds later, the sheet still open, the clock shows the same time', { tm0, sheet: s0, left0, left1, tm1 });
+        letGo();
+        const came = await clipIn(page, it1.id);
+        await page.waitForTimeout(500);
+        const s2 = await sheetOf(page);
+        const tm2 = await timerOf(page);
+        const left2 = await leftOf(page);
+        await page.clock.runFor(5000);
+        const left3 = await leftOf(page);
+        check(came && s2.there && s2.t.includes(RUNS) && !s2.t.includes(WAITS) && s2.h === s0.h && s2.whole && /^Tiempo que queda: \d+:\d\d$/.test(tm2.label) && left2 - left3 >= 4 && left2 - left3 <= 6,
+          'the file arrives under the open sheet (with a clip this check put under the question\'s id): the sheet\'s sentence turns back by itself to «' + RUNS + '», the sheet no taller or shorter, and from there the clock runs: 5 seconds later it shows 5 seconds fewer', { came, sheet: s2, was: s0.h, tm2, left2, left3 });
+        await tap(page, 'Seguir con la prueba', 500);
+        p = await playerOf(page);
+        check(!(await sheetOf(page)).there && p.line === NOTE.two && allShut(p) && !(await playsOf(page)).length, '«Seguir con la prueba»: the question is at rest behind it («' + NOTE.two + '»), its replies shut, and nothing was played', { line: p.line, shut: p.shut });
+      } finally { letGo(); }
+      try { await ctx.close(); } catch (e) { /* closed already */ }
+    }
+  });
+
+  /* ----- both plays spent, and then no clip to play: the round button still leads to reading ----- */
+  await step('L14 both plays spent, and then no clip to play', async () => {
+    if (!MID) { pass(noClips); return; }
+    const twice = { p: { [Q1]: 2 }, r: {} };
+    /* a question heard twice, and the test left and opened again with its clip gone: what took it away, what the
+       engine then says of the clip, and the player's words before the tap and after it */
+    const ways = [
+      { name: 'the synthetic voice turned off (Progreso)', state: { voice: false }, sound: { put: { [it1.id]: MID.key } }, st: 'off', before: 'Apagaste la voz sintética: tocá y leé lo que se dice.', after: 'Apagaste la voz sintética: leé lo que se dice. La activás de nuevo en Progreso.' },
+      { name: 'the unit\'s sound file refused by the server', state: null, sound: { fail: true }, expect: REFUSED, st: 'failed', before: 'No se pudo cargar el audio: tocá y leé lo que se dice.', after: 'No se pudo cargar el audio: leé lo que se dice.' },
+      { name: 'no clip under the question\'s id', state: null, sound: { drop: [it1.id, it2.id, it3.id] }, st: 'none', before: 'Todavía no está grabado: tocá y leé lo que se dice.', after: 'Este audio todavía no está grabado: leé lo que se dice.' },
+    ];
+    for (const w of ways) {
+      ({ ctx, page } = await learner('heard: two plays, then ' + w.name, withRun(Q1, twice, w.state), Object.assign({ sound: { [FILE]: w.sound } }, w.expect ? { expect: w.expect } : {})));
+      await toRun(page);
+      await settled(page, it1.id);
+      const st = await stateOf(page, it1.id);
+      p = await playerOf(page);
+      run = await runOf(page);
+      check(st === w.st && (await dotsOf(page)) === at(Q1) && plays(run, Q1) === 2 && !mark(run, Q1) && p.there && p.line === w.before && !p.off && !p.open && !p.read && !p.again && allOpen(p),
+        'a question heard twice, and the test opened again with ' + w.name + ': the player says «' + w.before + '», and there is something to tap: the round button is not shut (the replies are open, as the two plays left them)', { st, p, run: run && { p: run.p, r: run.r } });
+      /* (a finger on the button whatever it says of itself: where it is shut the checks below say so, way by way) */
+      await tap(page, HEAR, 350, true);
+      const open = await playerOf(page);
+      run = await runOf(page);
+      check(open.open && sameRows(open.script, it1) && open.live === w.after && allOpen(open) && open.inView && mark(run, Q1) === w.st && plays(run, Q1) === 2 && !(await playsOf(page)).length,
+        'one tap opens the «Transcripción» (who speaks and the line) under «' + w.after + '»; the question is kept as read for that reason, the plays stay at two, and no clip was asked of the player', { open, run: run && { p: run.p, r: run.r } });
+      await page.waitForTimeout(standIn(it1) + 700);
+      p = await playerOf(page);
+      run = await runOf(page);
+      check(p.open && sameRows(p.script, it1) && p.line === w.after && p.off && allOpen(p) && plays(run, Q1) === 2 && mark(run, Q1) === w.st, 'its silent turn over, no third play is counted; the round button is shut now, and the line stays to be read', { line: p.line, off: p.off, run: run && { p: run.p, r: run.r } });
+      await ctx.close();
+    }
+    /* with the clip in, the round button of a question heard twice has nothing more to do; the way to read stays */
+    ({ ctx, page } = await learner('heard: two plays, the clip in', withRun(Q1, twice), { sound: { [FILE]: { put: { [it1.id]: MID.key } } } }));
+    await toRun(page);
+    const came = await clipIn(page, it1.id);
+    p = await playerOf(page);
+    await tap(page, HEAR, 500, true);
+    const forced = await playerOf(page);
+    check(came && p.line === NOTE.spent && p.off && !!p.read && !p.again && allOpen(p) && !forced.open && forced.line === NOTE.spent && !(await playsOf(page)).length && (await silent(page)),
+      'with the clip in (one this check put there) a question heard twice says «' + NOTE.spent + '», its round button shut: a finger on it plays nothing and opens nothing; «' + READ + '» is still offered', { came, p, forced: { open: forced.open, line: forced.line }, asked: await playsOf(page) });
+    await tap(page, READ, 800);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(p.open && sameRows(p.script, it1) && p.line === NOTE.read && p.off && !p.read && allOpen(p) && mark(run, Q1) === 'read' && plays(run, Q1) === 2 && !(await playsOf(page)).length, 'and a tap on it opens the «Transcripción»: the question is kept as read, with its two plays, and nothing is played', { p, run: run && { p: run.p, r: run.r } });
+  });
+
+  /* ----- a sound file that could not be fetched is asked for again from the next screen, whoever asks for it ----- */
+  await step('L15 a mini exam\'s sound file that could not be fetched is asked for again', async () => {
+    const M = W.minis.filter((m) => m.items.some((it) => it.lines.length > 0))[0];
+    if (!M) { pass('no mini exam that is ready asks a question that is heard: a sound file of its own is not walked'); return; }
+    const heard = M.items.filter((it) => it.lines.length > 0);
+    const files = [...new Set(heard.map((it) => it.file))];
+    /* each file as the walk needs it at that moment (the route reads this when the file is asked for). The heard
+       questions' own entries are taken out, so that a build with their takes walks the same way */
+    const cfg = {};
+    files.forEach((f) => { cfg[f] = { drop: heard.filter((it) => it.file === f).map((it) => it.id) }; });
+    ({ ctx, page } = await learner('heard: a mini exam whose sound file is refused once', { plan: { start: iso(-M.days.length - M.tests.length), target: null, pace: 'fit', minutes: 30 }, done: fill(M.days), tests: results(M.tests), seen: [iso(-1)] }, { sound: cfg, expect: REFUSED }));
+    const log = page.__asked;
+    await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
+    await page.waitForTimeout(1200);
+    /* a file that only the mini exam's questions ask for: no screen so far has asked for it (the unit in use is
+       another, whose file every screen asks for by itself), and it has a clip to put under a question */
+    const F = files.filter((f) => !log.includes(f) && clipsIn(f).some((c) => c.ms >= 700))[0];
+    if (!F) { pass('every sound file of the mini exam\'s heard questions was asked for before the mini exam opened, or has no clip to borrow: a file refused once is not walked'); return; }
+    const q = heard.filter((it) => it.file === F)[0];
+    const K = M.items.indexOf(q);
+    const clip = clipsIn(F).filter((c) => c.ms >= 700)[0];
+    cfg[F].fail = true;
+    const count = (from) => log.slice(from).filter((f) => f === F).length;
+    /* the phone's own requests are waited for; the app is asked nothing about sound before they are counted (to ask
+       the engine where a clip stands is to ask for its file) */
+    const until = async (from) => { for (let k = 0; k < 40 && !count(from); k++) await page.waitForTimeout(250); await page.waitForTimeout(700); };
+    const a = log.length;
+    await tap(page, { aria: 'Empezar el mini examen ' + M.n }, 800);
+    await until(a);
+    const once = count(a);
+    /* the engine asked again and again on the screen the file failed on, as every drawing of a control asks it */
+    const st1 = await stateOf(page, q.id);
+    await stateOf(page, q.id);
+    await stateOf(page, q.id);
+    await page.waitForTimeout(700);
+    const still = count(a);
+    check(once === 1 && st1 === 'failed' && still === 1 && (await dotsOf(page)) === 'Pregunta 1 de ' + M.items.length,
+      'mini exam ' + M.n + ' opened while the server refuses ' + F + ', the sound file of its question ' + (K + 1) + ' (another unit\'s than the one in use): the phone asks for it once, the engine says it could not be loaded, and asked again on that screen it fetches nothing more', { F, once, st1, still });
+    /* out with the cross (nothing is answered: it leaves at once); the server answers again, with a clip under that question */
+    await tap(page, { aria: 'Salir del mini examen ' + M.n }, 800);
+    const out = await page.locator('#gn-stage [aria-label="Empezar el mini examen ' + M.n + '"]').count();
+    cfg[F] = Object.assign(cfg[F], { fail: false, put: { [q.id]: clip.key }, drop: cfg[F].drop.filter((id) => id !== q.id) });
+    const b = log.length;
+    await tap(page, { aria: 'Empezar el mini examen ' + M.n }, 800);
+    await until(b);
+    const again = count(b);
+    const came = again > 0 && (await clipIn(page, q.id));
+    check(out === 1 && again === 1 && came, 'the mini exam left and opened again in the same visit, the server answering now: the phone asks for that file once more when the mini exam opens, and its clips arrive (a file that could not be fetched is asked for again from the next screen that wants it, also when only a screen\'s questions ask for it)', { out, again, came, asked: log.slice(b) });
+    for (let i = 0; i < K; i++) { await answerOne(page, M.items[i], true); await tap(page, 'Siguiente', 250); }
+    p = await playerOf(page);
+    check((await dotsOf(page)) === 'Pregunta ' + (K + 1) + ' de ' + M.items.length && p.there && p.line === NOTE.two && !p.open && allShut(p), 'and its question ' + (K + 1) + ' is heard (a clip this check put there): «' + NOTE.two + '», not «No se pudo cargar el audio»', { dots: await dotsOf(page), line: p.line, open: p.open });
+  });
+
+  /* ----- the notebook's review of a question that is heard: what it says once the clip has played ----- */
+  await step('L16 the notebook\'s review, once the clip has played', async () => {
+    if (!QUICK) { pass(noClips); return; }
+    const AFTER = 'Elegí según lo que escuchaste.';
+    /* the review's card of a question that is heard: its round button, its note, and whether the replies are shut */
+    const cardOf = (pg) => pg.evaluate(() => {
+      const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+      const btn = [...document.querySelectorAll('#gn-stage button[aria-label]')].filter((b) => /^(Escuchar el audio|Escuchar otra vez|Sonando el audio|Se reproduce en silencio)$/.test(b.getAttribute('aria-label')))[0];
+      const card = btn ? btn.parentElement : null;
+      const opts = [...document.querySelectorAll('#gn-stage button[aria-pressed]')];
+      return { there: !!btn, label: btn ? btn.getAttribute('aria-label') : '', note: flat(card ? card.querySelector('[aria-live="polite"]') : null), shut: opts.map((b) => b.disabled) };
+    });
+    /* a missed question in the notebook, due today, with a clip this check puts under its key; the review by taps */
+    const review = async (label, id, key, more) => {
+      ({ ctx, page } = await learner(label, atTest(Object.assign({ tests: results(T.before.concat([T.id])), mistakes: [{ src: id, wrong: 'x', at: Date.now() - DAY, step: 0, due: iso(0) }] }, more || {})), { sound: { [FILE]: { put: { [key]: QUICK.key } } } }));
+      await tap(page, { sel: '#gn-stage nav a:has-text("Cuaderno")' }, 700);
+      await tap(page, 'Repasar ahora', 800);
+      const came = await clipIn(page, key);
+      const c0 = await cardOf(page);
+      t = await text(page);
+      await tap(page, HEAR, 100);
+      const on = await sounding(page);
+      await page.waitForTimeout(QUICK.ms + 1000);
+      const c1 = await cardOf(page);
+      const after = await text(page);
+      return { came, c0, on, c1, before: t, after };
+    };
+    /* a week test's «Escucha»: the clip says one line, and the question asks what is answered to it */
+    let r = await review('heard: the review of a week test\'s question', it1.id, it1.id);
+    check(r.came && (await screenOf(page)) === 'Review' && r.c0.there && r.c0.label === 'Escuchar el audio' && r.c0.shut.length === it1.options.length && r.c0.shut.every(Boolean) && r.before.includes(it1.q),
+      'a week test\'s «' + it1.areaEs + '» question that was missed (' + at(Q1) + ' of the test) comes back in the notebook\'s review with a card to play (a clip this check put under its id): what it asks, and its replies shut', { came: r.came, card: r.c0, screen: r.before.slice(0, 220) });
+    check(r.on && r.c1.label === 'Escuchar otra vez' && r.c1.note === AFTER && !r.after.includes('Elegí lo que escuchaste.') && r.c1.shut.every((v) => !v),
+      'the clip played, the card says «' + AFTER + '» and the replies open: the question asks what is answered to the line, so the card does not tell the learner to pick what was heard («Elegí lo que escuchaste.»)', { on: r.on, card: r.c1, heard: it1.lines, replies: it1.options });
+    await ctx.close();
+    /* a day's listening lesson, whose clip says the replies too: the same words fit */
+    const L = W.lessons.filter((x) => x.unit === T.unit && x.file === FILE)[0];
+    if (!L) { pass('no day of the test\'s unit has a listening lesson with a question of its own: the review of one is not walked'); return; }
+    r = await review('heard: the review of a day\'s listening question', L.id, L.key, { tests: results(T.before) });
+    check(r.came && r.c0.there && r.c0.shut.length === L.options.length && r.c0.shut.every(Boolean) && r.on && r.c1.label === 'Escuchar otra vez' && r.c1.note === AFTER && r.c1.shut.every((v) => !v) && !r.after.includes('Elegí lo que escuchaste.'),
+      'a day\'s listening question (the first of the unit\'s days that has one) in the review, with a clip this check put under its key: once it has played the card says the same, «' + AFTER + '», and the replies open', { id: L.id, before: r.c0, on: r.on, card: r.c1 });
+  });
+
+  /* ----- a question that is read and does not fit the screen: its replies are brought into view ----- */
+  await step('L17 a long question that is read: its replies are brought into view', async () => {
+    /* The course's questions are short: every reply of each shows without any move, and the checks above («all in
+       view») held on a runner that moved nothing. So this check makes a long one of the course's own words: what
+       the first heard question asks, written TIMES times over. Nothing else of the course is changed */
+    const TIMES = 12;
+    const longer = (data) => { const it = data.items && data.items[it1.id]; if (it && typeof it.q === 'string') it.q = Array.from({ length: TIMES }, () => it.q).join(' '); };
+    /* the question's own scroll box: how far it is moved, how much it could move, where the first line of what is
+       said and each reply lie in it (from its top, and from its foot: under 0 is out of view) */
+    const boxOf = (pg) => pg.evaluate(() => {
+      const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+      const opts = [...document.querySelectorAll('#gn-stage button[aria-pressed]')];
+      let box = opts[0] ? opts[0].parentElement : null;
+      while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+      if (!box) return null;
+      const b = box.getBoundingClientRect();
+      const label = [...box.querySelectorAll('div')].filter((d) => flat(d) === 'Transcripción')[0];
+      const line = label ? label.parentElement.querySelector('[lang]') : null;
+      const place = (el) => { const r = el.getBoundingClientRect(); return { top: Math.round(r.top - b.top), foot: Math.round(b.bottom - r.bottom) }; };
+      return { at: Math.round(box.scrollTop), room: Math.round(box.scrollHeight - box.clientHeight), line: line ? place(line) : null, replies: opts.map(place) };
+    });
+    /* the box at rest: the move is smooth, so it is read until it stands still */
+    const rest = async (pg) => { let was = await boxOf(pg); for (let k = 0; k < 20; k++) { await pg.waitForTimeout(200); const now = await boxOf(pg); if (now && was && now.at === was.at) return now; was = now; } return was; };
+    const shows = (b) => !!b && b.replies.length > 1 && b.replies.every((r) => r.top >= -1 && r.foot >= -1);
+    const walks = [
+      { name: 'no clip recorded, the round button', small: false, sound: { drop: [it1.id, it2.id, it3.id] }, what: HEAR, live: 'Este audio todavía no está grabado: leé lo que se dice.' },
+      { name: 'the clip in (one this check put there), «' + READ + '», on the small phone (375 x 667)', small: true, sound: MID ? { put: { [it1.id]: MID.key } } : null, what: READ, live: NOTE.read },
+    ];
+    for (const w of walks) {
+      if (!w.sound) { pass(noClips); continue; }
+      ({ ctx, page } = await learner('heard: a long question, ' + w.name, withRun(Q1), { course: longer, small: w.small, sound: { [FILE]: w.sound } }));
+      await toRun(page);
+      await settled(page, it1.id);
+      p = await playerOf(page);
+      /* the control is brought to the finger first, as a learner would, and the box is read there: what moves after
+         the tap is the runner's own doing */
+      await control(page, w.what).scrollIntoViewIfNeeded({ timeout: 5000 });
+      await page.waitForTimeout(300);
+      const b0 = await boxOf(page);
+      await tap(page, w.what, 500);
+      const b1 = await rest(page);
+      const open = await playerOf(page);
+      check((await dotsOf(page)) === at(Q1) && p.ask.length > it1.q.length * (TIMES - 1) && !!b0 && b0.room > 40,
+        'a question made long for this check (what the first heard question asks, ' + TIMES + ' times over; ' + w.name + '): it does not fit the screen, and its own box scrolls (' + (b0 ? b0.room : '?') + ' px of it are out of view)', { dots: await dotsOf(page), ask: p.ask.length, b0 });
+      check(open.open && open.live === w.live && allOpen(open) && !!b1 && b1.at > b0.at + 1 && shows(b1) && open.inView && !!b1.line && b1.line.top >= -1,
+        'a tap opens the «Transcripción» and the replies, and the runner brings them into view by itself: the box moves down (from ' + (b0 ? b0.at : '?') + ' to ' + (b1 ? b1.at : '?') + ' px), every reply shows whole above the button at the foot, and the first line of what is said is still in view', { b0, b1, inView: open.inView, live: open.live });
+      await ctx.close();
+    }
+  });
+}
+
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
    run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
    run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
-   says that the date changed. The whole run is given 45 minutes, one or two parts 15. */
+   says that the date changed. The whole run is given 60 minutes (it takes about 53), one or two parts 15. */
 const dateOf = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 async function pastMidnight() {
   const now = new Date();
   const left = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
-  const need = (ONLY.length && ONLY.length <= 2 ? 15 : 45) * 6e4;
+  const need = (ONLY.length && ONLY.length <= 2 ? 15 : 60) * 6e4;
   if (left > need || process.env.FLOWS_NOWAIT) return;
   console.log(`midnight is ${Math.ceil(left / 6e4)} minute(s) away and this run counts days: it starts when the date has changed (FLOWS_NOWAIT=1 starts at once)`);
   await new Promise((r) => setTimeout(r, left + 5000));
@@ -8820,6 +10189,7 @@ async function pastMidnight() {
   parts.push(['W', partW]);
   parts.push(['N', partN]);
   parts.push(['K', partK]);
+  parts.push(['L', partL]);
   for (const [name, fn] of parts) {
     if (!want(name)) continue;
     try {
