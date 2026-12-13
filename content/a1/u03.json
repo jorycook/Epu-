@@ -4017,7 +4017,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(Juan perdió el partido.)\nRosa: Ndepochýpa, Juan?\n¿Qué responde Juan?",
+   "q": "(Juan perdió el partido.)\n¿Qué responde Juan?",
+   "audio": [
+    [
+     "F",
+     "Ndepochýpa, Juan?",
+     "¿Estás enojado, Juan?"
+    ]
+   ],
+   "script": [
+    "Rosa: Ndepochýpa, Juan?"
+   ],
    "options": [
     "Héẽ, chepochy.",
     "Héẽ, ndepochy.",
@@ -4031,7 +4041,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(En la fiesta de San Juan, una vecina nueva conoce a Juan.)\nVecina: Ndépa chokokue, Juan?\n¿Qué responde Juan?",
+   "q": "(En la fiesta de San Juan, una vecina nueva conoce a Juan.)\n¿Qué responde Juan?",
+   "audio": [
+    [
+     "F",
+     "Ndépa chokokue, Juan?",
+     "¿Vos sos agricultor, Juan?"
+    ]
+   ],
+   "script": [
+    "Vecina: Ndépa chokokue, Juan?"
+   ],
    "options": [
     "Héẽ, ha'e chokokue.",
     "Héẽ, che chokokue.",
@@ -4045,7 +4065,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(En la plaza, Moisés ve a Ana con un señor. No es el papá de Ana.)\nMoisés: Ha'épa nde ru?\n¿Qué responde Ana?",
+   "q": "(En la plaza, Moisés ve a Ana con un señor. No es el papá de Ana.)\n¿Qué responde Ana?",
+   "audio": [
+    [
+     "M",
+     "Ha'épa nde ru?",
+     "¿Él es tu papá?"
+    ]
+   ],
+   "script": [
+    "Moisés: Ha'épa nde ru?"
+   ],
    "options": [
     "Héẽ, ndaha'éi che ru.",
     "Nahániri, ha'e che ru.",

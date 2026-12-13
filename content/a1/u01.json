@@ -3871,7 +3871,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "Rosa: Jajotopáta, Juan.\n¿Qué le responde Juan?",
+   "q": "¿Qué le responde Juan?",
+   "audio": [
+    [
+     "F",
+     "Jajotopáta, Juan.",
+     "Nos vemos, Juan."
+    ]
+   ],
+   "script": [
+    "Rosa: Jajotopáta, Juan."
+   ],
    "options": [
     "Mba'éichapa, Rosa?",
     "Tereg̃uahẽ porãite, Rosa.",
@@ -3885,7 +3895,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(En el mercado, una mujer llega a un puesto.)\nVendedor: Mba'épa reipota?\n¿Qué le responde la mujer?",
+   "q": "(En el mercado, una mujer llega a un puesto.)\n¿Qué le responde la mujer?",
+   "audio": [
+    [
+     "M",
+     "Mba'épa reipota?",
+     "¿Qué querés?"
+    ]
+   ],
+   "script": [
+    "Vendedor: Mba'épa reipota?"
+   ],
    "options": [
     "Chipa.",
     "Héẽ.",
@@ -3899,7 +3919,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(En el mercado.)\nMujer: Oĩpa mandi'o?\n¿Qué le responde el vendedor?",
+   "q": "(En el mercado.)\n¿Qué le responde el vendedor?",
+   "audio": [
+    [
+     "F",
+     "Oĩpa mandi'o?",
+     "¿Hay mandioca?"
+    ]
+   ],
+   "script": [
+    "Mujer: Oĩpa mandi'o?"
+   ],
    "options": [
     "Che réra Rosa.",
     "Nahániri. Oĩ kesu.",

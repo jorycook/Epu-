@@ -4400,7 +4400,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(En la fiesta.)\nAna: Mba'épa rejapo, Vicente?\n¿Qué responde Vicente?",
+   "q": "(En la fiesta.)\n¿Qué responde Vicente?",
+   "audio": [
+    [
+     "F",
+     "Mba'épa rejapo, Vicente?",
+     "¿Qué hacés, Vicente?"
+    ]
+   ],
+   "script": [
+    "Ana: Mba'épa rejapo, Vicente?"
+   ],
    "options": [
     "Apurahéi.",
     "Repurahéi.",
@@ -4414,7 +4424,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "(En la terminal.)\nRosa: Moõguipa reju, Juan?\n¿Qué responde Juan?",
+   "q": "(En la terminal.)\n¿Qué responde Juan?",
+   "audio": [
+    [
+     "F",
+     "Moõguipa reju, Juan?",
+     "¿De dónde venís, Juan?"
+    ]
+   ],
+   "script": [
+    "Rosa: Moõguipa reju, Juan?"
+   ],
    "options": [
     "Aha Paraguaýpe.",
     "Aju Paraguaýgui.",
@@ -4428,7 +4448,17 @@
    "kind": "choice",
    "area": "listening",
    "label": "Respuesta rápida",
-   "q": "Rosa: Rejúpa ko pyhare, Ana?\n¿Qué responde Ana?",
+   "q": "¿Qué responde Ana?",
+   "audio": [
+    [
+     "F",
+     "Rejúpa ko pyhare, Ana?",
+     "¿Venís esta noche, Ana?"
+    ]
+   ],
+   "script": [
+    "Rosa: Rejúpa ko pyhare, Ana?"
+   ],
    "options": [
     "Héẽ, reju.",
     "Nahániri, aju.",

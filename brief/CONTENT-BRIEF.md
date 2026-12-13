@@ -102,9 +102,10 @@ every unit; a line that names unit 1 gives an example.
   the point exists and warns, unit by unit, of grammar questions that name none: for those the screens open the
   day's pages without claiming a form, or, on a review day and in a week test, offer nothing. Words questions,
   readings and listenings take no `point`.
-- Listening: `audio` is a list of lines `[speaker, text]` with speaker `N` (narrador, in Spanish at A1), `F` (mujer) or `M` (hombre);
-  the item's `script` repeats the lines as `["Narrador: …", "Mujer: …"]`. No clips exist yet; the screens show a silent
-  stand-in. Keep each line short.
+- Listening: `audio` is a list of lines `[speaker, text, the text in Spanish]` with speaker `N` (narrador, in Spanish at A1), `F` (mujer) or `M` (hombre);
+  the item's `script` repeats the lines as `["Narrador: …", "Mujer: …"]`. You write no clip: the lead's voice run makes
+  the clips from the list that `tools/sound-list.mjs` writes (`sound/`). Until a line has its clip, the screen says
+  that the audio is not recorded yet and gives the line to read. Keep each line short.
 - Mediation at A1: relay one concrete fact in Spanish from a Guarani sign or message (G6 notes), as a choice item, `area: "mediation"`.
 
 ## Day shape (one file per day: `$B/content/a1/parts/u<NN>-d<N>.json`)
@@ -166,8 +167,14 @@ mínimos»); never invent a word to make a pair. Where a day's focus is typing (
   once more, though they were typed on their own days, because writing them again is the review. On days 1 to 5 the
   screen leaves out a word typed on an earlier day, so list there words that are new to the learner's keyboard.
 - Week test: 20 items, ids `a1u<NN>t.1` … `a1u<NN>t.20`, each with `explain` (no `why`): 6 vocab, 8 grammar (each with a `point`, a whole id), 3 reading (with `passage`
-  repeated on each item that reads it, and `short` labels), 3 listening-as-text (a written "respuesta rápida": which reply fits),
-  build items allowed. Answers spread over positions 1-4.
+  repeated on each item that reads it, and `short` labels), 3 listening (a "respuesta rápida": one line is heard, and the
+  learner chooses the reply that fits), build items allowed. Answers spread over positions 1-4.
+- A listening item of the week test is a choice whose line is heard, never printed: `q` holds the scene in brackets,
+  where there is one, and the Spanish question (`"(En el mercado.)\n¿Qué le responde el vendedor?"`); the line is in
+  `audio`, one line `[speaker, text, the text in Spanish]` with speaker `F` or `M`, and in `script` as
+  `["<who speaks>: <text>"]`, with the name or the role the learner reads beside the line when it is shown (`"Mujer: Oĩpa mandi'o?"`).
+  The replies stay printed. The build refuses a listening item of a week test without `audio` lines, with a `script`
+  of another length, or with a line of its `audio` in `q`.
 
 ## Report
 

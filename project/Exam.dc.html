@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Paso de examen</title>
 <script src="./support.js"></script>
+<script src="./gn-sound.js"></script>
 <script src="./gn-course-a1.js"></script>
 <script src="./gn-course-a2.js"></script>
 <script src="./gn-course-b1.js"></script>
@@ -38,7 +39,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="height: 10px; border-radius: 5px; background: {{ d.bg }}"></div>
 </sc-for>
 </div>
-<div role="timer" aria-label="{{ clockLabel }}" style="flex-shrink: 0; display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 16px; background: #FFFFFF; font-size: 13px; font-weight: 800; border: 2px solid {{ clockEdge }}; color: {{ clockInk }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>{{ clock }}</div>
+<div role="timer" aria-label="{{ clockLabel }}" style="flex-shrink: 0; display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: 16px; font-size: 13px; font-weight: 800; background: {{ clockBg }}; border: {{ clockEdge }}; color: {{ clockInk }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>{{ clock }}</div>
 </div>
 
 <div style="margin-top: 6px; flex-shrink: 0; padding: 8px 12px; border-radius: 12px; background: #1B2440; color: #FFFFFF; display: flex; flex-direction: column; gap: 1px">
@@ -60,17 +61,43 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-if>
 
 <sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
-<div style="flex-grow: 1; min-height: 0; overflow-y: auto; margin: 0 -16px; padding: 0 16px 12px; display: flex; flex-direction: column">
+<div ref="{{ boxRef }}" style="flex-grow: 1; min-height: 0; overflow-y: auto; margin: 0 -16px; padding: 0 16px 12px; display: flex; flex-direction: column">
 <div style="flex-shrink: 0; font-size: 12px; font-weight: 800; color: #5A6382; margin-top: {{ q.kindTop }}">{{ q.kind }}</div>
 <sc-if value="{{ q.hasPassage }}" hint-placeholder-val="{{ false }}"><div lang="gn" style="margin-top: 8px; max-height: 260px; overflow-y: auto; flex-shrink: 0; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 2px solid #DDE1EC; font-family: 'Andika', 'Nunito', sans-serif; font-weight: 400; white-space: pre-line; overflow-wrap: anywhere; font-size: {{ q.passSize }}; line-height: {{ q.passLead }}">{{ q.passageText }}</div></sc-if>
 
 <sc-if value="{{ q.isChoice }}" hint-placeholder-val="{{ true }}">
 <div lang="{{ q.qLang }}" style="margin-top: 8px; flex-shrink: 0; border-radius: 18px; background: #FFFFFF; border: 2px solid #1B2440; font-family: 'Andika', 'Nunito', sans-serif; font-weight: 400; overflow-wrap: anywhere; padding: {{ q.qPad }}; font-size: {{ q.qSize }}; line-height: {{ q.qLead }}"><sc-for list="{{ q.segs }}" as="g" hint-placeholder-count="3"><sc-if value="{{ g.text }}" hint-placeholder-val="{{ true }}"><span lang="{{ g.lang }}" style="white-space: pre-line; border-bottom: {{ g.line }}">{{ g.t }}</span></sc-if><sc-if value="{{ g.blank }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="espacio en blanco" style="display: inline-block; width: 40px; height: 22px; margin: 0 3px; border-bottom: 2px solid #1B2440; vertical-align: text-bottom"></span></sc-if></sc-for></div>
-<div style="flex-shrink: 0; display: flex; flex-direction: column; margin-top: {{ q.optTop }}; gap: {{ q.optGap }}">
+<sc-if value="{{ q.heard }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; flex-shrink: 0; padding: 14px; border-radius: 20px; background: #FFFFFF; border: 2px solid #1B2440; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 14px">
+<button aria-label="Escuchar el audio" disabled="{{ pl.noPlay }}" onClick="{{ pl.play }}" style="width: 60px; height: 60px; box-sizing: border-box; border-radius: 50%; border: {{ pl.edge }}; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 150ms; background: {{ pl.bg }}; box-shadow: {{ pl.shadow }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="{{ pl.ink }}" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div aria-hidden="true" style="height: 40px; display: flex; align-items: center; justify-content: space-between"><sc-for list="{{ pl.bars }}" as="h" hint-placeholder-count="22"><div style="width: 4px; border-radius: 2px; height: {{ h.h }}; background: {{ h.bg }}"></div></sc-for></div>
+<div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1 1 auto; min-width: 0; min-height: 15px; font-size: 11px; font-weight: 700; line-height: 1.35; color: #5A6382"><span aria-live="polite">{{ pl.note }}</span><span>{{ pl.wait }}</span></div><sc-if value="{{ pl.synth }}" hint-placeholder-val="{{ false }}"><span data-gn-voice="tag" style="flex-shrink: 0; padding: 1px 8px; border-radius: 8px; background: #EEF0F6; color: #5A6382; font-size: 11px; font-weight: 800; line-height: 16px; white-space: nowrap">voz sintética</span></sc-if></div>
+</div>
+</div>
+<sc-if value="{{ pl.canReplay }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ pl.play }}" style="align-self: flex-start; height: 44px; padding: 0 14px; border-radius: 12px; border: 2px solid #1B2440; background: #FFFFFF; font-size: 13px; font-weight: 800; white-space: nowrap"><span lang="gn">Ehendujey</span> · Escuchar otra vez</button>
+</sc-if>
+<sc-if value="{{ pl.canRead }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ pl.toRead }}" style="align-self: flex-start; height: 44px; margin: -6px 0; padding: 0; border: 0; background: none; color: #2F4FD0; font-size: 13px; font-weight: 800; text-align: left">No puedo escuchar: leer lo que se dice</button>
+</sc-if>
+<sc-if value="{{ pl.reading }}" hint-placeholder-val="{{ false }}">
+<div ref="{{ linesRef }}" style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 800; color: #5A6382">Transcripción</div>
+<sc-for list="{{ pl.script }}" as="l" hint-placeholder-count="1"><div style="margin: 0 -6px; padding: 3px 6px; border-radius: 10px; display: flex; align-items: flex-start; gap: 8px; transition: background 200ms; background: {{ l.bg }}"><span style="flex-shrink: 0; box-sizing: border-box; min-width: 72px; margin-top: 3px; padding: 2px 8px; border-radius: 8px; background: #EEF0F6; font-size: 11px; font-weight: 800; line-height: 1.4; text-align: center">{{ l.who }}</span><div lang="gn" style="flex: 1 1 auto; min-width: 0; font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere">{{ l.t }}</div></div></sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div ref="{{ optsRef }}" style="flex-shrink: 0; display: flex; flex-direction: column; margin-top: {{ q.optTop }}; gap: {{ q.optGap }}">
 <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
-<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height: {{ o.minH }}; padding: 6px 14px; border-radius: 14px; display: flex; align-items: center; gap: 10px; font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 700; text-align: left; overflow-wrap: anywhere; border: {{ o.border }}; background: {{ o.bg }}; box-shadow: {{ o.shadow }}; transform: {{ o.press }}"><span style="flex-shrink: 0; font-family: 'Nunito', 'Avenir Next', sans-serif; font-size: 12px; font-weight: 800; color: {{ o.numColor }}">{{ o.n }}</span><span lang="{{ o.lang }}" style="min-width: 0">{{ o.label }}</span></button>
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" disabled="{{ o.off }}" style="min-height: {{ o.minH }}; padding: 6px 14px; border-radius: 14px; display: flex; align-items: center; gap: 10px; font-family: 'Andika', 'Nunito', sans-serif; font-size: 16px; font-weight: 700; text-align: left; overflow-wrap: anywhere; border: {{ o.border }}; background: {{ o.bg }}; box-shadow: {{ o.shadow }}; color: {{ o.ink }}; transform: {{ o.press }}"><span style="flex-shrink: 0; font-family: 'Nunito', 'Avenir Next', sans-serif; font-size: 12px; font-weight: 800; color: {{ o.numColor }}">{{ o.n }}</span><span lang="{{ o.lang }}" style="min-width: 0">{{ o.label }}</span></button>
 </sc-for>
 </div>
+<sc-if value="{{ pl.waiting }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 10px; flex-shrink: 0; font-size: 12px; font-weight: 700; color: #5A6382; text-align: center"><span lang="gn">{{ pl.waitGn }}</span> · {{ pl.waitNote }}</div>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{ q.isBuild }}" hint-placeholder-val="{{ false }}">
@@ -143,6 +170,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ r.blankAnswer }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 700; color: #5A6382">Sin respuesta</div></sc-if>
 </div>
 <div lang="{{ r.fullLang }}" style="font-family: 'Andika', 'Nunito', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere"><sc-for list="{{ r.full }}" as="g" hint-placeholder-count="3"><span lang="{{ g.lang }}" style="border-radius: 4px; background: {{ g.bg }}; padding: {{ g.pad }}; border-bottom: {{ g.line }}">{{ g.t }}</span></sc-for></div>
+<sc-if value="{{ r.hasScript }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 12px; font-weight: 800; color: #5A6382">Transcripción</div><sc-for list="{{ r.script }}" as="w" hint-placeholder-count="1"><div style="display: flex; align-items: flex-start; gap: 8px"><span style="flex-shrink: 0; box-sizing: border-box; min-width: 72px; margin-top: 3px; padding: 2px 8px; border-radius: 8px; background: #EEF0F6; font-size: 11px; font-weight: 800; line-height: 1.4; text-align: center">{{ w.who }}</span><div lang="gn" style="flex: 1 1 auto; min-width: 0; font-family: 'Andika', 'Nunito', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere">{{ w.t }}</div></div></sc-for></div></sc-if>
 <sc-if value="{{ r.hasEs }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 500; line-height: 1.4; color: #5A6382; white-space: pre-line">{{ r.es }}</div></sc-if>
 <sc-if value="{{ r.hasAns }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 800; line-height: 1.4">La correcta: <span lang="{{ r.ansLang }}" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700">{{ r.ans }}</span></div></sc-if>
 <sc-if value="{{ r.hasWhy }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; font-weight: 500; line-height: 1.45">{{ r.why }}</div></sc-if>
@@ -174,24 +202,44 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["question","result"],"default":"question"},"go":{"editor":null},"app":{"editor":null},"save":{"editor":null},"miss":{"editor":null},"reviewed":{"editor":null},"level":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["question","result","listening"],"default":"question"},"go":{"editor":null},"app":{"editor":null},"save":{"editor":null},"miss":{"editor":null},"reviewed":{"editor":null},"level":{"editor":null},"$preview":{"width":390,"height":844}}'>
 /* The exam-style step at the end of a day's grammar (its 3 questions, 2:30), the week test (every item of the
    unit, 20 minutes) and the mini exams of the Examen tab (20 questions of the week tests already taken, 20 minutes:
    gnCourse.mini; set 'mini1' or 'mini2', the result kept with the tests at a1m1 or a1m2, and back to the tab):
    one runner, one clock, no hints, no glosses, no highlights, answers only at the end.
+   A question that is heard (gnCourse.heard: a week test's «Escucha», which has lines of `audio`) has the placement
+   check's counted player between its card and its replies: two plays, each started by the learner; the replies stay
+   shut until the first play ends; a play that the page being hidden cut short is not counted. Where its clip stands
+   is the engine's rule, asked at every drawing and at every tap (gnCourse.soundState). While the clip is on its way
+   nothing stands in and the clock waits (below). Not recorded, not loaded, or the voice turned off: the round button
+   leads to reading, with the reason over the «Transcripción», and the question counts as read. With the clip in,
+   «No puedo escuchar: leer lo que se dice» opens the same «Transcripción» for a learner who cannot listen now; the
+   plays left stay. A clip that is in and will not start (the phone's audio held elsewhere) says so in the placement
+   check's words, «No se pudo reproducir el audio: así se dice.», while its turn runs on in silence; its line opens in
+   the same «Transcripción» and stays (the placement shows it for the turn only: these clips are one short line, and
+   the turn would be over before it was read), and the clip stays for the plays that are left. The result's row
+   prints what was said, and its head says «sin audio» of a question that was read. When the runner opens it asks
+   for the sound of every question it will play, so the files are in, or known to have failed, long before the
+   question comes up.
    The clock counts only the time at the screen. While the page is hidden (a call, the lock screen, another app)
    the seconds left stand still, and the deadline is set again from them when the page is back; a tick that comes
    more than 3 seconds late (a page that was frozen with no word of it) gives the gap back. On the return the band
    says so once, in its note's place: «El reloj esperó mientras no estabas.» The time a result keeps (`used`) is
    therefore the time at the screen. The hold is one small mechanism with a reason (hold, release): the clock
-   stands while any reason holds it. With the page in front the clock runs out as before, and that ends the run.
+   stands while any reason holds it. The one other reason is 'audio': the question on screen is heard, has not been
+   read, and its clip is on its way (tune). The band and the timer then say «Reloj en pausa: cargando el audio», and
+   the wait ends by itself when the engine says the clip is in, has failed or is late. Nothing else holds the clock:
+   not a tap, not reading, not a clip that plays. With the page in front the clock runs out as before, and that
+   ends the run; the sound stops there.
    A week test or a mini exam under way is kept (gnCourse: `runs`, by the test's id): the questions asked, the
-   answers so far, the question reached and the seconds left, on each «Siguiente» and when the page is hidden, once
-   something is answered. A page the phone dropped therefore costs nothing: the test's way in (the week test's first
-   page, the Examen tab's card) offers to go on, and the runner opens on the question reached, with the answers kept
-   and the seconds that were left; its band says once, in its note's place: «Seguís donde estabas.» The result takes
-   the run away in the same save, and so does leaving the test («Salir sin guardar», or the cross with nothing
-   answered). A day's three questions are never kept.
+   answers so far, the question reached, the seconds left, and of each question that is heard its plays and how it
+   came to be read, on each «Siguiente», when the page is hidden, and when a play is counted or a question is read,
+   once something is answered, played or read: a page opened again does not give the plays back. A page the phone
+   dropped therefore costs nothing: the test's way in (the week test's first page, the Examen tab's card) offers to
+   go on, and the runner opens on the question reached, with the answers kept and the seconds that were left; its
+   band says once, in its note's place: «Seguís donde estabas.» The result takes the run away in the same save, and
+   so does leaving the test («Salir sin guardar», or the cross with nothing answered). A day's three questions are
+   never kept.
    A choice item is picked; a build item is asked as tiles in order (here the whole order counts: Guarani words are
    short in tiles); a spell item is typed with the phone's keyboard and a small row of Guarani keys. When the exam ends
    («Terminar», or the clock at 0) every wrong or unanswered item goes to the notebook and the result is saved, in
@@ -208,6 +256,48 @@ const LATE = 3000;
 const WAITED = 'El reloj esperó mientras no estabas.';
 /* …and when a test left under way opens on the question it had reached */
 const RESUMED = 'Seguís donde estabas.';
+/* …and, with the timer, while the clock waits for the clip of the question on screen */
+const LOADING = 'Reloj en pausa: cargando el audio';
+/* the player's line once a question whose clip is in is read (the learner chose to, or the clip would not start) */
+const READ = 'Leé lo que se dice.';
+/* …and while the turn of a clip that is in and would not start runs on in silence: the placement check's words */
+const MUTE = 'No se pudo reproducir el audio: así se dice.';
+/* who speaks, where a line of the script does not name them: the voice's word, as the placement check has it */
+const SAY = { N: 'Narrador', F: 'Mujer', M: 'Hombre' };
+/* the player's bars, as the placement check draws them */
+const HEIGHTS = [10, 20, 30, 16, 34, 24, 12, 28, 38, 22, 14, 26, 32, 18, 10, 24, 30, 20, 12, 26, 16, 8];
+/* how many times a question that is heard may be played (the engine's count: a run kept is read back against it) */
+function most() { const C = window.gnCourse; return (C && C.RUN_PLAYS) || 2; }
+/* what a question that is heard says, as the «Transcripción» shows it: who speaks (the name its `script` gives
+   before the colon, «Rosa: …», else the voice's word) and the line */
+function scriptOf(it) {
+const C = window.gnCourse;
+const audio = Array.isArray(it && it.audio) ? it.audio.filter((l) => Array.isArray(l) && l[1]) : [];
+const script = Array.isArray(it && it.script) ? it.script : [];
+return audio.map((l, j) => {
+const m = /^([^:]{1,24}):\s+([\s\S]*)$/.exec(typeof script[j] === 'string' ? script[j] : '');
+return { who: m ? C.plain(m[1]).trim() : SAY[String(l[0] == null ? '' : l[0]).trim().toUpperCase()] || 'Voz', t: C.plain(m ? m[2] : l[1]).trim() };
+});
+}
+/* a question that is read: its «Transcripción» has just opened above the replies, and they open with it. The
+   question's own scroll box (never the page) moves down, smoothly, until every reply shows, as far as the first line
+   of what is said stays in view, and at least far enough to show the first reply (the placement check's recipe; the
+   app scales the design to the phone: distances in its pixels) */
+function reveal(box, lines, list) {
+if (!box || !list || !box.getBoundingClientRect || !list.getBoundingClientRect) return;
+const b = box.getBoundingClientRect();
+const k = box.offsetHeight > 0 && b.height > 0 ? b.height / box.offsetHeight : 1;
+const at = (r) => (r - b.top) / k + box.scrollTop;
+const view = box.clientHeight;
+const all = at(list.getBoundingClientRect().bottom) + 12 - view;
+const first = list.firstElementChild ? at(list.firstElementChild.getBoundingClientRect().bottom) + 12 - view : all;
+const keep = lines && lines.getBoundingClientRect ? at(lines.getBoundingClientRect().top) - 4 : all;
+const top = Math.round(Math.max(first, Math.min(all, keep)));
+if (!(top > box.scrollTop + 1)) return;
+let calm = false;
+try { calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { calm = false; }
+try { box.scrollTo({ top, behavior: calm ? 'auto' : 'smooth' }); } catch (e) { box.scrollTop = top; }
+}
 /* the designed moment's learner, relative to today so it never drifts: unit 1, days 1-3 stamped, day 4's drill done */
 function sample() {
 const C = window.gnCourse;
@@ -281,10 +371,15 @@ constructor(props) {
 super(props);
 /* the result's list, which scrolls */
 this.listRef = (el) => { this.listEl = el; };
+/* the question's own scroll box, the «Transcripción» of a question that is read, and its replies (reveal) */
+this.boxRef = (el) => { this.boxEl = el; };
+this.linesRef = (el) => { this.linesEl = el; };
+this.optsRef = (el) => { this.optsEl = el; };
 const list = this.list(props);
 /* inside the prototype the clock starts at the full time on question 1 (or, for a test left under way, where it
-   was: opening); on its own the artboard shows a designed moment: question 2 of 3 with an option pressed at 1:42, or
-   (view "result") 2 of 3 in 1:48 with the build item wrong */
+   was: opening); on its own the artboard shows a designed moment: question 2 of 3 with an option pressed at 1:42,
+   (view "result") 2 of 3 in 1:48 with the build item wrong, or (view "listening") the week test's first question
+   that is heard, its line opened to read: alone on the canvas no clip is ever in */
 this.state = props && props.go ? this.opening(props, list) : this.demo(props);
 }
 /* The id a run of this set is kept under: the week test's session, a mini exam's own id. None for a day's three
@@ -299,14 +394,30 @@ return mini ? mini.id : this.setKey(props) === 'test' ? this.appOf(props).sid ||
 opening(props, list) {
 const run = (this.appOf(props).runs || {})[this.runId(props)] || null;
 if (run && run.ids.length === list.length && list.every((q, k) => q.id === run.ids[k])) {
-return { i: run.i, answers: run.a.map((x) => (Array.isArray(x) ? x.slice() : x)), t: run.left, done: false, resumed: true };
+/* …and of each question that is heard, its plays and how it came to be read (the run's `p` and `r`) */
+const kept = (v, none) => list.map((_, k) => (Array.isArray(v) && v[k] ? v[k] : none));
+return Object.assign(this.player(list), { i: run.i, answers: run.a.map((x) => (Array.isArray(x) ? x.slice() : x)), t: run.left, done: false, resumed: true, plays: kept(run.p, 0), read: kept(run.r, '') });
 }
-return { i: 0, answers: list.map(() => null), t: this.setOf(props).seconds, done: false };
+return Object.assign(this.player(list), { i: 0, answers: list.map(() => null), t: this.setOf(props).seconds, done: false });
+}
+/* The player of the questions that are heard, at rest. plays: how many times each question was played; read: how
+   each came to be read ('' it was not; 'none', 'failed', 'off': its line was opened because there was no clip to
+   play, for that reason; 'read': it was read with its clip in, because the learner chose to or because the clip
+   would not start). Of the question on screen: playing, how far the play has come (progress, 0 to 1), the line that
+   sounds (line), whether the play runs without sound (silent), and whether the button was tapped while the clip was
+   on its way (asked) */
+player(list) {
+return { plays: list.map(() => 0), read: list.map(() => ''), playing: false, progress: 0, line: -1, silent: false, asked: false };
 }
 appOf(props) {
 if (props && props.app) return props.app;
-if (!this.sampleApp && window.gnCourse) this.sampleApp = window.gnCourse.view(sample());
-return this.sampleApp || {};
+const C = window.gnCourse;
+if (!C) return {};
+/* on the canvas, the designed moments' learner; the third moment (view "listening") is that learner's week test */
+const test = !!props && props.view === 'listening';
+const key = test ? 'sampleTest' : 'sampleApp';
+if (!this[key]) this[key] = C.view(Object.assign(sample(), test ? { set: 'test' } : {}));
+return this[key];
 }
 /* which questions the runner asks: a day's ('day'), the week test's ('test') or a mini exam's ('mini1', 'mini2').
    Once the exam has ended it stays the exam it was (this.kept, set in finish): its result is saved at that moment, so
@@ -343,28 +454,52 @@ const raw = mini ? mini.items : app.set === 'test' ? app.unit && app.unit.test :
 return (Array.isArray(raw) ? raw : []).map((x) => (typeof x === 'string' ? C.item(x) : x)).filter(C.askable);
 }
 demo(props) {
+const C = window.gnCourse;
 const list = this.list(props);
 const n = list.length;
+const rest = this.player(list);
 if (props && props.view === 'result') {
 let bad = -1;
 list.forEach((it, k) => { if (it.kind === 'build') bad = k; });
 if (bad < 0) bad = n - 1;
-return { i: Math.max(0, n - 1), answers: list.map((it, k) => answerFor(it, k !== bad)), t: 42, done: n > 0 };
+return Object.assign(rest, { i: Math.max(0, n - 1), answers: list.map((it, k) => answerFor(it, k !== bad)), t: 42, done: n > 0 });
+}
+if (props && props.view === 'listening') {
+/* the week test's first question that is heard, the ones before it answered: the stand-in has had one turn, so the
+   line is open to read («Este audio todavía no está grabado: leé lo que se dice.»), and a reply is picked */
+let at = list.findIndex((it) => C.heard(it));
+const heard = at >= 0;
+if (!heard) at = Math.max(0, n - 1);
+if (heard) { rest.plays[at] = 1; rest.read[at] = 'none'; }
+return Object.assign(rest, { i: at, answers: list.map((it, k) => (k < at || !heard ? answerFor(it, true) : k === at ? Math.min(2, it.options.length) : null)), t: 262, done: false });
 }
 const i = Math.min(1, Math.max(0, n - 1));
-return { i, answers: list.map((it, k) => (k <= i ? answerFor(it, true) : null)), t: 102, done: false };
+return Object.assign(rest, { i, answers: list.map((it, k) => (k <= i ? answerFor(it, true) : null)), t: 102, done: false });
 }
 componentDidMount() {
 if (!this.props.go || !this.list(this.props).length) return;
+const C = window.gnCourse;
+/* the sound of every question that is heard is asked for now (gnCourse.soundState asks for its file and counts the
+   wait from here), so that it is in, or known to have failed, long before the question comes up; in a mini exam
+   these are the files of other units than the one in use */
+this.list(this.props).forEach((q) => { if (C.heard(q)) C.soundState(q.clip || q.id); });
 /* the clock is a deadline on the phone's own clock, looked at five times a second; it counts only the time at the screen */
 this.ends = Date.now() + this.state.t * 1000;
 this.last = Date.now();
 this.holds = {};
-this.onHide = () => { if (document.visibilityState === 'hidden') { this.hold('aside'); this.keep(); } else this.release('aside'); };
+/* the page hidden while a clip sounds (a call, the lock screen): that play ends there and is not one of the two (cut) */
+this.onHide = () => { if (document.visibilityState === 'hidden') { if (this.cut) this.cut(); this.hold('aside'); this.keep(); } else this.release('aside'); };
 document.addEventListener('visibilitychange', this.onHide);
 if (document.visibilityState === 'hidden') this.hold('aside');
+/* a sound file came in, failed or is late (the engine's `gnsound`): the clock's wait for it ends by itself (tune).
+   Nothing starts to play: the plays are counted, and each is the learner's own */
+this.onSound = () => this.tune();
+document.addEventListener('gnsound', this.onSound);
+this.tune();
 this.timer = setInterval(() => {
-if (this.state.done || this.held()) return;
+if (this.state.done) return;
+this.tune();
+if (this.held()) return;
 const now = this.look();
 const t = Math.max(0, Math.ceil((this.ends - now) / 1000));
 if (t <= 0) this.finish(0);
@@ -382,8 +517,9 @@ else if (now - this.last > LATE) { this.ends += now - this.last; this.late = tru
 this.last = now;
 return now;
 }
-/* The clock's hold: while anything holds it (a reason: 'aside', the page is hidden), the seconds left stand still;
-   when the last reason lets go, the deadline is set again from them. One reason held twice is held once. */
+/* The clock's hold: while anything holds it (a reason: 'aside', the page is hidden; 'audio', the clip of the question
+   on screen is on its way), the seconds left stand still; when the last reason lets go, the deadline is set again
+   from them. One reason held twice is held once. */
 held() {
 return !!this.holds && Object.keys(this.holds).length > 0;
 }
@@ -395,18 +531,35 @@ this.holds[why] = true;
 release(why) {
 if (!this.holds || !this.holds[why]) return;
 delete this.holds[why];
+/* back at the screen: the band says once that the clock waited (whatever else still holds it) */
+if (why === 'aside' && !this.state.done && !this.state.waited) this.setState({ waited: true });
 if (this.held()) return;
 this.last = Date.now();
 this.ends = this.last + this.left;
-/* back at the screen: the band says once that the clock waited */
-if (why === 'aside' && !this.state.done && !this.state.waited) this.setState({ waited: true });
+}
+/* The clock waits for a clip ('audio') while the question on screen is heard, has not been read, and its clip is on
+   its way: asked of the engine afresh here (gnCourse.soundState), at every tick, at the engine's `gnsound` and when
+   the question changes, so the wait ends by itself once the clip is in, has failed or is late. i: the question about
+   to be on screen, where it is not the state's yet */
+tune(i) {
+if (!this.holds) return;
+const C = window.gnCourse;
+const s = this.state;
+const list = this.list(this.props);
+const k = Math.min(i == null ? s.i : i, list.length - 1);
+const it = list[k];
+const waits = !s.done && !this.finished && C.heard(it) && !this.marksNow()[k] && C.soundState(it.clip || it.id) === 'coming';
+if (waits) this.hold('audio'); else this.release('audio');
+/* the band and the timer are drawn again when the wait begins or ends */
+if (waits !== !!s.loading) this.setState({ loading: waits });
 }
 /* something of the set is answered, or a question is behind */
 begun(i, answers) {
 return i > 0 || answers.some((x) => x !== null && x !== undefined && x !== '' && !(Array.isArray(x) && x.every((t) => t === null)));
 }
-/* A week test or a mini exam under way is kept as it stands (the engine's save, { run }): on each «Siguiente» and when
-   the page is hidden, once something of it is answered. patch: what the state is about to become */
+/* A week test or a mini exam under way is kept as it stands (the engine's save, { run }): on each «Siguiente», when
+   the page is hidden, and when a play is counted or a question is read, once something of it is answered, played or
+   read. patch: what the state is about to become */
 keep(patch) {
 const s = Object.assign({}, this.state, patch || {});
 const id = this.runId(this.props);
@@ -414,8 +567,10 @@ const list = this.list(this.props);
 if (!this.props.go || !this.props.save || !id || !list.length || s.done || this.finished || !(s.t >= 1)) return;
 const had = Array.isArray(s.answers) ? s.answers : [];
 const a = list.map((_, k) => (had[k] === undefined ? null : had[k]));
-if (!this.begun(s.i, a)) return;
-this.props.save({ run: { id, ids: list.map((q) => q.id), a, i: Math.min(s.i, list.length - 1), left: s.t } });
+const p = list.map((_, k) => (Array.isArray(s.plays) && s.plays[k]) || 0);
+const r = list.map((_, k) => (Array.isArray(s.read) && s.read[k]) || '');
+if (!this.begun(s.i, a) && !p.some((x) => x > 0) && !r.some(Boolean)) return;
+this.props.save({ run: { id, ids: list.map((q) => q.id), a, i: Math.min(s.i, list.length - 1), left: s.t, p, r } });
 }
 /* leaving a week test or a mini exam that is not over gives up what was kept of it (its result has taken the run
    away already: finish) */
@@ -424,11 +579,22 @@ const id = this.runId(this.props);
 if (this.props.go && this.props.save && id && !this.state.done && !this.finished) this.props.save({ run: { id, drop: true } });
 }
 componentDidUpdate(prev) {
-/* on the canvas, the view tweak switches between the two designed moments (and the question can be finished again) */
+/* on the canvas, the view tweak switches between the designed moments (and the question can be finished again) */
 if (!this.props.go && prev && prev.view !== this.props.view) {
 this.finished = false;
 this.kept = null;
+this.halt();
 this.setState(this.demo(this.props));
+}
+/* a new question opens at its top, whatever the one before was moved to */
+if (this.boxEl && this.shown !== this.state.i) {
+this.shown = this.state.i;
+this.boxEl.scrollTop = 0;
+}
+/* the replies of a question that is read have just opened with its «Transcripción»: they are brought into view */
+if (this.reveal) {
+this.reveal = false;
+reveal(this.boxEl, this.linesEl, this.optsEl);
 }
 /* after a Guarani key, the caret goes right after the letter it put in */
 if (this.caret != null) {
@@ -443,11 +609,152 @@ try { el.setSelectionRange(at, at); } catch (x) { /* not a text field any more *
 componentWillUnmount() {
 clearInterval(this.timer);
 if (this.onHide) document.removeEventListener('visibilitychange', this.onHide);
+if (this.onSound) document.removeEventListener('gnsound', this.onSound);
+/* leaving stops the sound */
+this.halt();
+}
+/* the plays and the read marks of the questions, one each, as the state holds them */
+playsNow() {
+const had = Array.isArray(this.state.plays) ? this.state.plays : [];
+return this.list(this.props).map((_, k) => had[k] || 0);
+}
+marksNow() {
+const had = Array.isArray(this.state.read) ? this.state.read : [];
+return this.list(this.props).map((_, k) => had[k] || '');
+}
+/* Where the clip of a question that is heard stands at this moment (the engine's rule, asked afresh each time): it
+   can be played (hasClip), it is on its way (coming), or the question is read, and why. mark: how the question came
+   to be read so far. A line that was opened because there was no clip to play stays, with its reason, whatever
+   arrives later; a question read with its clip in ('read': the learner chose to, or the clip would not start)
+   keeps its clip and the plays that are left */
+stand(it, mark) {
+const C = window.gnCourse;
+const now = C.heard(it) ? C.soundState(it.clip || it.id) : 'none';
+const shut = !!mark && mark !== 'read';
+return { hasClip: now === 'in' && !shut, coming: now === 'coming' && !shut, why: shut ? mark : now === 'in' || now === 'coming' ? 'failed' : now };
+}
+/* The sound stops here: the run ends, the learner leaves or opens the leave sheet, or goes on to the next question.
+   A clip that was sounding counts as played, as the placement check counts one that is stopped (only the page being
+   hidden leaves a play uncounted: cut). → what the state becomes, for the caller to set and to keep with its own change */
+halt() {
+const live = !!this.sounding || !!this.state.playing;
+clearInterval(this.sounding);
+this.sounding = null;
+this.cut = null;
+if (live && window.gnSound) window.gnSound.stop();
+if (!this.state.playing) return {};
+const plays = this.playsNow();
+const k = Math.min(this.state.i, plays.length - 1);
+if (k >= 0) plays[k] = Math.min(most(), plays[k] + 1);
+return { playing: false, progress: 1, line: -1, plays };
+}
+/* The clip of the question on screen, or its silent stand-in (the placement check's player): each line "plays" in
+   turn for 600 ms + 120 ms per character. With no clip the question is read from the first tap on: its line opens,
+   and the replies with it */
+play() {
+const C = window.gnCourse;
+const s = this.state;
+if (s.done || this.finished) return;
+const list = this.list(this.props);
+const k = Math.min(s.i, list.length - 1);
+const it = list[k];
+if (!C.heard(it) || s.playing || this.playsNow()[k] >= most()) return;
+const mark = this.marksNow()[k];
+const at = this.stand(it, mark);
+/* its clip is on its way: the player waits and says so; nothing stands in, and no play is counted */
+if (at.coming) { if (!s.asked) this.setState({ asked: true }); return; }
+clearInterval(this.sounding);
+const lines = it.audio.filter((l) => Array.isArray(l) && l[1]);
+const ms = lines.map((l) => 600 + C.plain(l[1]).length * 120);
+const standIn = ms.reduce((a, x) => a + x, 0);
+const ends = [];
+ms.reduce((a, x) => { ends.push((a + x) / standIn); return a + x; }, 0);
+const lineAt = (f) => { for (let n = 0; n < ends.length; n++) if (f < ends[n]) return n; return ends.length - 1; };
+const snd = window.gnSound;
+const key = it.clip || it.id;
+let sound = !!(at.hasClip && snd && key && snd.has(key) && snd.unlock() && snd.play(key));
+/* how the question comes to be read by this tap, if it does: there is no clip to play (why: the clip's state), or
+   the clip is in and will not start ('read': the line opens to be read, and the clip stays for the plays that are
+   left). A mark it has already stays */
+const marked = (why) => {
+const marks = this.marksNow();
+if (marks[k] || !why) return null;
+marks[k] = why;
+/* its line and its replies open: the replies come into view */
+this.reveal = true;
+return marks;
+};
+let got = false;
+let over = false;
+/* how far into the clip this play has come, in ms */
+let far = 0;
+const started = Date.now();
+/* where a turn in silence counts its time from: the tap, or the moment the sound was given up */
+let from = started;
+/* The page hidden stops a clip that sounds (gn-sound.js does, before this is asked). The learner did not hear it out:
+   the play ends there, the player goes back to how it stood, and the play is not counted, unless the clip was at its
+   end anyway (the tick then counts it). Only that case: a clip stopped any other way is counted (halt), and so is the
+   silent stand-in, which the page being hidden does not stop */
+this.cut = sound ? () => {
+if (over || !sound || far >= (snd.ms(key) || standIn) - 250) return;
+over = true;
+clearInterval(this.sounding);
+this.sounding = null;
+this.cut = null;
+snd.stop();
+this.setState({ playing: false, progress: 0, line: -1 });
+} : null;
+const first = { playing: true, progress: 0, line: 0, silent: !sound, asked: false };
+const read = marked(at.hasClip ? (sound ? '' : 'read') : at.why);
+if (read) first.read = read;
+this.setState(first);
+if (read) this.keep(first);
+this.sounding = setInterval(() => {
+/* a tick that comes after the end counts nothing */
+if (over) return;
+const gone = Date.now() - started;
+let done = (Date.now() - from) / standIn;
+const patch = {};
+if (sound) {
+/* with sound it keeps time with the clip itself, which may start a moment after the tap */
+const on = snd.on();
+const pos = snd.at ? snd.at() : gone;
+if (on && pos > 0) { got = true; far = Math.max(far, pos); }
+/* it stopped after it had started (a call, the app put aside), or it never started: stop waiting */
+if (got && (!on || pos < 0)) { done = 1; snd.stop(); }
+else if (!got && (!snd.has(key) || gone > (snd.worked && snd.worked() ? 4000 : 1200))) {
+/* the clip will not start: its line opens to be read, and its turn runs in silence from here, each line lit for as
+   long as it would take to say (the wait for the sound is not taken off the time to read it) */
+sound = false;
+snd.stop();
+from = Date.now();
+done = 0;
+patch.silent = true;
+const lost = marked('read');
+if (lost) patch.read = lost;
+} else done = Math.max(0, pos) / (snd.ms(key) || standIn);
+if (snd.over && snd.over() >= 0) done = 1;
+}
+if (done >= 1) {
+over = true;
+clearInterval(this.sounding);
+this.sounding = null;
+this.cut = null;
+const plays = this.playsNow();
+plays[k] = Math.min(most(), plays[k] + 1);
+Object.assign(patch, { playing: false, progress: 1, line: -1, plays });
+} else Object.assign(patch, { progress: done, line: lineAt(done) });
+this.setState(patch);
+/* a play that is counted, a question that is read: kept at once, so a page opened again does not give them back */
+if (patch.plays || patch.read) this.keep(patch);
+}, 80);
 }
 /* the exam ends: «Terminar» on the last question, or the clock at 0. Everything it leaves is recorded here and now,
    the misses in the notebook and the result in the app's memory, so nothing depends on how the result page is left */
 finish(t) {
 if (this.finished) return;
+/* the sound stops with the run («Terminar» while a clip plays, or the clock at 0) */
+const stop = this.halt();
 this.finished = true;
 const C = window.gnCourse;
 const app = this.appOf(this.props);
@@ -475,7 +782,7 @@ if (spelled.length) patch.typed = spelled;
 this.props.save(patch);
 }
 clearInterval(this.timer);
-this.setState({ done: true, t, waited: false });
+this.setState(Object.assign({}, stop, { done: true, t, waited: false, loading: false }));
 }
 /* one answer per item: a choice is its option number, a build the tile in each slot, a spell the typed text */
 answersNow() {
@@ -557,6 +864,28 @@ const answers = Array.isArray(s.answers) ? s.answers : [];
 const a = it ? answers[ix] : null;
 const kind = it ? it.kind : '';
 const word = kind === 'build' && it.join === 'word';
+/* a question that is heard: its plays so far, how it came to be read (mark), and where its clip stands now. With no
+   clip (none is recorded yet, it could not be loaded or played, or the voice is off) the round button still lights
+   up, but the line shows at its first tap and stays, to be read instead of heard, and the replies open with it, as
+   in the placement check. While the clip is on its way nothing of that happens: the player waits, and so does the
+   clock */
+const done = n > 0 && !!s.done;
+const heard = !!it && C.heard(it);
+const playsAll = this.playsNow();
+const marksAll = this.marksNow();
+const plays = heard ? playsAll[ix] : 0;
+const mark = heard ? marksAll[ix] : '';
+const here = heard ? this.stand(it, mark) : { hasClip: false, coming: false, why: 'none' };
+const hasClip = here.hasClip;
+const coming = here.coming;
+const WAIT = C.SOUND_WAIT;
+const PLAYS = most();
+const reading = heard && !!mark;
+/* the replies stay shut until the first play has ended, or the line is open to read */
+const locked = heard && plays === 0 && !reading;
+const spent = plays >= PLAYS && !s.playing;
+/* the clock waits for this question's clip (tune holds it; the band and the timer say so) */
+const loading = !done && heard && !mark && coming;
 let ready = false;
 let opts = [];
 let segs = [];
@@ -579,10 +908,12 @@ label: C.plain(label),
 lang: C.langOf(C.plain(label), it),
 minH: it.passage ? '48px' : '50px',
 on,
-pick: () => this.setAnswer(num),
-border: on ? '2.5px solid #2F4FD0' : '2px solid #1B2440',
+off: locked,
+pick: () => { if (!locked) this.setAnswer(num); },
+border: on ? '2.5px solid #2F4FD0' : locked ? '2px solid #DDE1EC' : '2px solid #1B2440',
 bg: on ? '#E8ECFB' : '#FFFFFF',
-shadow: on ? 'none' : '0 3px 0 #1B2440',
+shadow: on || locked ? 'none' : '0 3px 0 #1B2440',
+ink: locked ? '#5A6382' : '#1B2440',
 numColor: on ? '#2F4FD0' : '#5A6382',
 press: on ? 'translateY(3px)' : 'none',
 };
@@ -649,6 +980,7 @@ qLead: tight ? '1.7' : '1.9',
 optTop: tight ? '10px' : '14px',
 optGap: tight ? '8px' : '10px',
 kind: it ? [C.area(it.area).es, C.plain(it.label || '')].filter(Boolean).join(' · ') : '',
+heard,
 isChoice: kind === 'choice',
 isBuild: kind === 'build',
 isSpell: kind === 'spell',
@@ -672,6 +1004,52 @@ afterPull: /^[.,;:!?…»)]/.test(afterText) ? '-6px' : '0',
 postLines: post.slice(1).filter((t) => t.trim()).map((t) => ({ t, lang: C.langOf(t, it) })),
 prompt: kind === 'spell' ? C.plain(it.prompt || '') : '',
 };
+/* the player of a question that is heard: the placement check's, with its words */
+const said = heard ? scriptOf(it) : [];
+const bar = s.playing ? s.progress : plays > 0 ? 1 : 0;
+const pl = {
+play: () => this.play(),
+noPlay: spent,
+bg: s.playing ? '#F2B43A' : spent ? '#DDE1EC' : coming ? WAIT.bg : '#2F4FD0',
+ink: s.playing ? '#1B2440' : spent ? '#9AA1B5' : coming ? WAIT.ink : '#FFFFFF',
+edge: !s.playing && !spent && coming ? WAIT.border : '2px solid #1B2440',
+shadow: spent || (coming && !s.playing) ? 'none' : '0 4px 0 #1B2440',
+bars: HEIGHTS.map((h, j) => ({ h: h + 'px', bg: j < Math.round(bar * HEIGHTS.length) ? '#2F4FD0' : '#C9D0E3' })),
+/* the player's line. While the clip is on its way it says «Cargando el audio…»: beside the live region until the
+   button is tapped, inside it from then on, so that a screen reader hears it once, at the tap, and hears the line
+   that follows when the clip is in. With no clip to play, the reason: before the tap as the opening of «tocá y leé
+   lo que se dice.», after it whole, over the «Transcripción». A question read with its clip in says «Leé lo que se
+   dice.» whenever nothing plays, and while the turn of a clip that would not start runs in silence, that the audio
+   could not be played (the placement check's words) */
+note: !heard ? '' : coming ? (s.asked ? C.SOUND_COMING : '')
+: !hasClip
+? (reading ? C.soundNote(here.why, 'leé lo que se dice.') : C.soundWhy(here.why) + ': tocá y leé lo que se dice.')
+: s.playing ? (s.silent ? MUTE : 'Escuchando…')
+: mark ? READ
+: plays === 0 ? 'Podés escucharlo dos veces.' : plays < PLAYS ? 'Podés escucharlo una vez más.' : 'Ya lo escuchaste dos veces.',
+wait: heard && coming && !s.asked ? C.SOUND_COMING : '',
+canReplay: hasClip && plays >= 1 && plays < PLAYS && !s.playing,
+/* a way to read, for a learner who cannot listen now: only while the clip is in and the question has not been read */
+canRead: hasClip && !mark,
+toRead: () => {
+if (this.state.done || this.finished || !heard) return;
+const marks = this.marksNow();
+if (marks[ix]) return;
+marks[ix] = 'read';
+this.reveal = true;
+this.setState({ read: marks });
+this.keep({ read: marks });
+},
+/* the question's clip is a voice model's: the tag «voz sintética» stands at the end of the player's line, outside its
+   live region, from the start */
+synth: heard && hasClip && C.synth(it.clip || it.id),
+reading,
+script: reading ? said.map((l, j) => ({ who: l.who, t: l.t, bg: s.playing && s.line === j ? '#FFE9B0' : 'transparent' })) : [],
+waiting: locked && !s.playing,
+/* with no clip there is nothing to hear: the line is read (Emoñe'ẽ · Leer) */
+waitGn: hasClip || coming ? 'Ehendu' : "Emoñe'ẽ",
+waitNote: hasClip || coming ? 'Escuchá primero; después elegí.' : 'Tocá reproducir y leé lo que se dice; después elegí.',
+};
 const last = ix >= n - 1;
 const rows = list.map((item, k) => {
 const ans = answers[k];
@@ -683,10 +1061,15 @@ const hasBlank = item.kind === 'choice' && !item.full && C.rich(item.q || '').so
 const extra = item.kind === 'choice' && !item.full && !hasBlank ? item.answer + ' ' + C.plain(item.options[item.answer - 1] || '') : '';
 const gloss = item.kind === 'build' ? C.plain(item.es || '') : item.kind === 'spell' ? C.plain(item.prompt || '') : '';
 const full = this.fullOf(item);
+/* a question that was heard: what was said is printed under the question (nothing plays on the row), and the head
+   says when the question was answered by reading (its line opened for want of a clip, or the learner chose to read) */
+const lines = C.heard(item) ? scriptOf(item) : [];
 return {
 ok,
 bad: !ok,
-title: (k + 1) + ' · ' + C.area(item.area).es,
+title: (k + 1) + ' · ' + C.area(item.area).es + (lines.length && marksAll[k] ? ' · sin audio' : ''),
+hasScript: lines.length > 0,
+script: lines,
 answered: !ok && !!mine,
 blankAnswer: !ok && !mine,
 yours: mine,
@@ -734,7 +1117,6 @@ code: how === 'manual' && item ? C.mixed(C.reportText(item.id, this.yours(item, 
 });
 });
 const wrongCount = rows.filter((r) => r.bad).length;
-const done = n > 0 && !!s.done;
 const low = !done && s.t <= 30;
 const many = n > 6;
 const timeUp = done && s.t === 0;
@@ -746,7 +1128,7 @@ const leave = nav(mini ? 'ExamTab' : test ? 'Main' : 'Today');
 const begun = this.begun(ix, answers);
 const asks = !!this.props.go && (test || !!mini) && n > 0 && !done && begun;
 /* out of a week test or a mini exam that is not over: what was kept of it goes (drop), as the sheet says */
-const giveUp = (e) => { this.drop(); leave(e); };
+const giveUp = (e) => { this.halt(); this.drop(); leave(e); };
 const doneLabel = timeUp ? 'Se acabó el tiempo' : set.done;
 const out = {
 empty: n === 0,
@@ -754,6 +1136,10 @@ emptyNote: set.empty,
 asking: n > 0 && !done,
 done,
 q,
+pl,
+boxRef: this.boxRef,
+linesRef: this.linesRef,
+optsRef: this.optsRef,
 opts,
 slots,
 bank,
@@ -766,16 +1152,19 @@ bandNote: set.note,
 /* back from being put aside, the note's place says that the clock waited (a status line: said once, politely); the
    note keeps its room under it, so nothing on the page moves, and comes back with the next question. A test left
    under way and opened again says there, the same way, that it goes on from where it was */
-bandNoteShown: waited || resumed ? 'hidden' : 'visible',
-bandSays: waited ? WAITED : resumed ? RESUMED : '',
+bandNoteShown: loading || waited || resumed ? 'hidden' : 'visible',
+/* …and while the clock waits for the clip of the question on screen, that comes first: it is what is happening now */
+bandSays: loading ? LOADING : waited ? WAITED : resumed ? RESUMED : '',
 dots: list.map((_, k) => ({ bg: done || k < ix ? '#2F4FD0' : k === ix ? '#1B2440' : '#DDE1EC' })),
 dotCols: 'repeat(' + Math.max(1, n) + ', minmax(0, 1fr))',
 dotGap: many ? '2px' : '6px',
 dotsLabel: done ? 'Terminado' : n ? 'Pregunta ' + (ix + 1) + ' de ' + n : 'En preparación',
 clock: fmt(s.t),
-clockLabel: 'Tiempo que queda: ' + fmt(s.t),
-clockEdge: low ? '#C7361E' : '#DDE1EC',
-clockInk: low ? '#C7361E' : '#1B2440',
+/* the timer while the clock waits for a clip: its label says so, and it takes the look of a control that waits */
+clockLabel: loading ? LOADING : 'Tiempo que queda: ' + fmt(s.t),
+clockEdge: loading ? WAIT.border : low ? '2px solid #C7361E' : '2px solid #DDE1EC',
+clockInk: loading ? WAIT.ink : low ? '#C7361E' : '#1B2440',
+clockBg: loading ? WAIT.bg : '#FFFFFF',
 noPick: !ready,
 ck: ready
 ? { border: '2px solid #1B2440', bg: '#2F4FD0', color: '#FFFFFF', shadow: '0 4px 0 #1B2440' }
@@ -788,8 +1177,11 @@ this.typedEl = null;
 this.caret = null;
 if (last) this.finish(this.state.t);
 else {
-this.setState({ i: ix + 1, waited: false, resumed: false });
-this.keep({ i: ix + 1 });
+/* a clip that still sounds stops with its question */
+const patch = Object.assign({}, this.halt(), { i: ix + 1, playing: false, progress: 0, line: -1, asked: false });
+this.setState(Object.assign({ waited: false, resumed: false }, patch));
+this.keep(patch);
+this.tune(ix + 1);
 }
 },
 doneLabel,
@@ -808,7 +1200,13 @@ leaveHref: mini ? 'ExamTab.dc.html' : test ? 'Main.dc.html' : 'Today.dc.html',
    the answers away and the set starts again, so there it asks first, as the level exam's does; so does the system's
    back, which presses it. A day's three questions are left at once, and so are a set with nothing answered yet and a
    result page (its result is saved). On the canvas alone the cross is a link, as before */
-toLeave: asks ? (e) => { e.preventDefault(); this.setState({ leaving: true }); } : giveUp,
+toLeave: asks ? (e) => {
+e.preventDefault();
+/* the leave sheet stops the sound (a clip that was sounding counts as played) */
+const stop = this.halt();
+this.setState(Object.assign({ leaving: true }, stop));
+if (stop.plays) this.keep(stop);
+} : giveUp,
 quit: {
 open: asks && !!s.leaving,
 title: mini ? '¿Salir del mini examen?' : '¿Salir de la prueba?',

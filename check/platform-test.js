@@ -25,6 +25,11 @@
 // card with the line that says where the test stands, and the runner opened again. A running part of the level exam
 // has no heading of its own, so its two states are reported with the states reached inside a screen; what can still
 // be wrong with their headings is an error there (a heading that is not an <h1> first, a sheet with no heading).
+// The states of a week test's question that is heard are looked at with them, on both phones: the first such question
+// of the first written week test as it opens (the player between the question and its replies), its line opened to
+// read, its clip on its way (this check holds the unit's sound file back: the band and the timer say that the clock
+// waits), and the result page's rows that print what was said. Each holds with the question's clip recorded and
+// without it.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2391,9 +2396,26 @@ async function fontsUsed(page, cdp, facts) {
         Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
         Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => (how === 'copy' ? Promise.resolve() : Promise.reject(new Error('no clipboard here'))) } });
       }, how);
+      /* A question that is heard (a week test's «Escucha») keeps its replies shut until its clip was played once or its
+         line was opened to read. Where the screen has the round button «Escuchar el audio» and the reply is shut, the
+         question's sound is given time to settle, the round button is tapped, and the reply is waited for: it opens
+         at once where there is no clip to play (the line opens to be read), at the clip's end where there is one */
+      const LOADING = 'Reloj en pausa: cargando el audio';
+      const settle = async (pg) => { await pg.waitForFunction((say) => !document.querySelector('#gn-stage').textContent.includes(say), LOADING, { timeout: 25000 }).catch(() => {}); await pg.waitForTimeout(250); };
+      const hearIt = async (pg, reply) => {
+        const player = pg.locator('#gn-stage [aria-label="Escuchar el audio"]').first();
+        if (!(await player.count()) || !(await reply.count()) || !(await reply.isDisabled().catch(() => false))) return;
+        await settle(pg);
+        if (!(await player.isDisabled().catch(() => true))) await player.click({ timeout: 5000 }).catch(() => {});
+        for (let k = 0; k < 80 && (await reply.isDisabled().catch(() => false)); k++) await pg.waitForTimeout(250);
+      };
       const answerIt = (it, right) => async (pg) => {
-        if (it.kind === 'choice') { const k = right ? it.answer : (it.answer % it.options.length) + 1; await tapOn(new RegExp('^\\s*' + k + '\\s*' + escRe(it.options[k - 1]) + '\\s*$'), 250)(pg); }
-        else for (const t of it.tiles) await tapOn({ sel: `#gn-stage button[aria-label="${t}"]` }, 180)(pg);
+        if (it.kind === 'choice') {
+          const k = right ? it.answer : (it.answer % it.options.length) + 1;
+          const reply = new RegExp('^\\s*' + k + '\\s*' + escRe(it.options[k - 1]) + '\\s*$');
+          await hearIt(pg, pg.locator('#gn-stage').locator('button, a').filter({ hasText: reply }).first());
+          await tapOn(reply, 250)(pg);
+        } else for (const t of it.tiles) await tapOn({ sel: `#gn-stage button[aria-label="${t}"]` }, 180)(pg);
       };
       await page.goto(L.base + '?gntest&screen=Main');
       await ready(page, 200);
@@ -2444,7 +2466,9 @@ async function fontsUsed(page, cdp, facts) {
          not an <h1> first, or a sheet that is up without a heading of its own to start on (the heading that takes
          the focus when the sheet opens) */
       const seeState = async (scr, label, url, steps, says, fits, inside) => {
-        const reach = async (pg) => { await pg.goto(L.base + url); await ready(pg, 250); for (const st of steps || []) await st(pg); await pg.waitForTimeout(150); };
+        /* url: the address, or { url, until } for a page that is not waited for to its last file (a sound file that
+           a check holds back keeps the page's `load` from coming) */
+        const reach = async (pg) => { await pg.goto(L.base + (url.url || url), url.until ? { waitUntil: url.until } : {}); await ready(pg, 250); for (const st of steps || []) await st(pg); await pg.waitForTimeout(150); };
         let t = '';
         try { await reach(page); t = await stageText(page); } catch (e) { ok(false, `${scr} (${label}): the state should be reached`, String(e.message).split('\n')[0]); return; }
         const said = says instanceof RegExp ? says.test(t) : t.includes(says);
@@ -2885,7 +2909,119 @@ async function fontsUsed(page, cdp, facts) {
         if (ok(!!u, 'a week test to leave under way: the course should have a whole unit whose test can be asked', going.tests.map((x) => x.id))) {
           const st = upTo(byId(u.last), FULL, { cur: u.test, runs: { [t.id]: t.run } });
           await seeState('WeekTest', 'a test left under way', hook('WeekTest', st), [], lineOf(t.run), goingFits);
-          await seeState('Exam', 'a week test opened again where it was left', hook('Exam', Object.assign({}, st, { set: 'test' })), [], 'Seguís donde estabas.', bandFits);
+          /* its last question is one that is heard: while that question's sound file is on its way the band says that
+             the clock waits, so the band is read once the sound has settled */
+          await seeState('Exam', 'a week test opened again where it was left', hook('Exam', Object.assign({}, st, { set: 'test' })), [settle], 'Seguís donde estabas.', bandFits);
+          /* ---------- the week test's «Escucha» questions are heard ----------
+             The first question of the test that is heard (found from the course), in a run left on it: the player
+             between the question and its replies as the question opens (with no clip recorded it says so, with its
+             clip in it offers two plays: the state holds in both worlds); its line opened to read (by the way to read
+             where the clip is in, by the round button where there is none); the clip on its way (the unit's sound
+             file is held back by this check: the band and the timer say that the clock waits); and the result page
+             of a run whose heard questions were answered when their line was still printed, which says «sin audio»
+             in their rows and prints what was said */
+          const H = await page.evaluate((id) => {
+            const C = window.gnCourse;
+            C.setLevel('A1');
+            const asked = C.asked(id);
+            const whole = (it) => (it.kind === 'build' ? it.tiles.map((_, k) => k) : it.answer);
+            const first = asked && typeof C.heard === 'function' ? asked.items.findIndex((it) => C.heard(it)) : -1;
+            if (first < 0) return null;
+            const last = asked.items[asked.items.length - 1];
+            return {
+              first,
+              file: C.soundFileOf(asked.items[first].id),
+              run: { ids: asked.ids, a: asked.items.map((it, k) => (k < first ? whole(it) : null)), i: first, left: asked.seconds - 300, at: Date.now() - 3600e3 },
+              last: { id: last.id, kind: last.kind, answer: last.answer, options: (last.options || []).map((o) => C.plain(o)), tiles: (last.tiles || []).map((x) => C.plain(x)) },
+            };
+          }, t.id);
+          if (ok(!!H, 'a week test with a question that is heard: the first written week test should have one', t.id)) {
+            const onHeard = hook('Exam', Object.assign({}, st, { set: 'test', runs: { [t.id]: H.run } }));
+            /* the player's card lies between the question's card and the replies, inside the screen; its round button
+               is 44 px or more each way; with `open`, the «Transcripción» is in the card, its lines marked as Guarani;
+               every reply shows whole above the button at the foot of the page */
+            const playerFits = (open) => {
+              const flat = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+              const host = document.querySelector('#gn-stage > .sc-host').getBoundingClientRect();
+              const btn = document.querySelector('#gn-stage button[aria-label="Escuchar el audio"]');
+              const card = btn && btn.parentElement.parentElement;
+              const ask = card && card.previousElementSibling;
+              const replies = [...document.querySelectorAll('#gn-stage button[aria-pressed]')];
+              const next = [...document.querySelectorAll('#gn-stage button')].filter((b) => /Siguiente|Terminar/.test(b.textContent) && !b.hasAttribute('aria-pressed'))[0];
+              if (!btn || !card || !ask || replies.length < 2 || !next) return 'no player between a question and its replies';
+              const b = btn.getBoundingClientRect();
+              const c = card.getBoundingClientRect();
+              const a = ask.getBoundingClientRect();
+              const r = replies.map((x) => x.getBoundingClientRect());
+              const foot = next.getBoundingClientRect().top;
+              if (b.width < 44 || b.height < 44) return `the round button is ${b.width.toFixed(0)}x${b.height.toFixed(0)}`;
+              if (c.top < a.bottom - 0.5 || c.bottom > r[0].top + 0.5 || c.left < host.left - 0.5 || c.right > host.right + 0.5) return `the player (${c.top.toFixed(0)} to ${c.bottom.toFixed(0)}) does not lie between the question (which ends at ${a.bottom.toFixed(0)}) and the first reply (which starts at ${r[0].top.toFixed(0)})`;
+              if (r.some((x) => x.top < 0 || x.bottom > foot + 0.5)) return `a reply (${r.map((x) => x.top.toFixed(0) + ' to ' + x.bottom.toFixed(0)).join(', ')}) does not show whole above the button at the foot (${foot.toFixed(0)})`;
+              const label = [...card.querySelectorAll('div')].filter((d) => flat(d) === 'Transcripción')[0];
+              if (!open) return label ? 'the «Transcripción» is open before anything was tapped' : '';
+              if (!label) return 'no «Transcripción» in the player';
+              const lines = [...label.parentElement.children].filter((el) => el !== label);
+              if (!lines.length || lines.some((el) => !el.querySelector('[lang="gn"]') || !flat(el.querySelector('span')))) return 'a line of the «Transcripción» without its speaker, or not marked as Guarani';
+              return replies.some((x) => x.disabled) ? 'a reply is still shut with the line open' : '';
+            };
+            await seeState('Exam', 'a question that is heard, as it opens', onHeard, [settle], /Todavía no está grabado: tocá y leé lo que se dice\.|Podés escucharlo dos veces\./, `(${playerFits})(false)`);
+            const openLine = async (pg) => {
+              const read = pg.locator('#gn-stage button').filter({ hasText: 'No puedo escuchar: leer lo que se dice' }).first();
+              if (await read.count()) await read.click({ timeout: 5000 });
+              else await pg.locator('#gn-stage button[aria-label="Escuchar el audio"]').first().click({ timeout: 5000 });
+              await pg.waitForTimeout(900);
+            };
+            await seeState('Exam', 'a question that is heard, its line opened to read', onHeard, [settle, openLine], 'Transcripción', `(${playerFits})(true)`);
+            /* the clip on its way: this check keeps the unit's sound file back on both phones, and lets it go after */
+            const kept = [];
+            const keep = (route) => { kept.push(route); };
+            await page.route('**/' + H.file, keep);
+            await sp.route('**/' + H.file, keep);
+            const waitFits = () => {
+              const say = 'Reloj en pausa: cargando el audio';
+              const line = [...document.querySelectorAll('#gn-stage [role="status"]')].filter((el) => el.textContent.includes(say))[0];
+              const head = document.querySelector('#gn-stage h1');
+              const band = head && head.parentElement;
+              const timer = document.querySelector('#gn-stage [role="timer"]');
+              const btn = document.querySelector('#gn-stage button[aria-label="Escuchar el audio"]');
+              if (!line || !band || !band.contains(line)) return 'no status line in the band';
+              if (!timer || timer.getAttribute('aria-label') !== say || getComputedStyle(timer).borderTopStyle !== 'dashed') return 'the timer does not say that it waits, or has not the waiting look';
+              if (!btn || getComputedStyle(btn).borderTopStyle !== 'dashed') return 'the round button has not the waiting look';
+              if ([...document.querySelectorAll('#gn-stage button[aria-pressed]')].some((x) => !x.disabled)) return 'a reply is open while the clip is on its way';
+              const a = line.getBoundingClientRect();
+              const b = band.getBoundingClientRect();
+              const c = head.getBoundingClientRect();
+              return a.height < 1 || a.top < c.bottom - 0.5 || a.bottom > b.bottom + 0.5 || a.left < b.left - 0.5 || a.right > b.right + 0.5 ? `the line (${a.left.toFixed(0)},${a.top.toFixed(0)} to ${a.right.toFixed(0)},${a.bottom.toFixed(0)}) is not under the title inside the band (which ends at ${b.bottom.toFixed(0)})` : '';
+            };
+            await seeState('Exam', 'a question that is heard, its clip on its way: the clock waits', { url: onHeard, until: 'domcontentloaded' }, [], LOADING, waitFits);
+            await page.unroute('**/' + H.file, keep);
+            await sp.unroute('**/' + H.file, keep);
+            for (const route of kept) await route.continue().catch(() => {});
+            await settle(page);
+            await settle(sp);
+            /* the result: the run left on the last question, with the heard questions before it answered and no play
+               kept (a run from before the player: their line was printed), the last one answered now */
+            const row = H.first + 1;
+            const toRow = async (pg) => { await pg.locator(`#gn-stage button[aria-label="¿Algo raro en la pregunta ${row}? Avisar"]`).first().scrollIntoViewIfNeeded({ timeout: 5000 }); await pg.waitForTimeout(250); };
+            const rowFits = (row) => {
+              const flat = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+              const host = document.querySelector('#gn-stage > .sc-host').getBoundingClientRect();
+              const flag = document.querySelector(`#gn-stage button[aria-label="¿Algo raro en la pregunta ${row}? Avisar"]`);
+              const box = flag && flag.parentElement;
+              if (!box) return 'no row for that question';
+              const head = box.firstElementChild;
+              const label = [...box.querySelectorAll('div')].filter((d) => flat(d) === 'Transcripción')[0];
+              if (!/^\d+ · [^·]+ · sin audio/.test(flat(head))) return `the row's head says «${flat(head).slice(0, 60)}»`;
+              if (!label) return 'no «Transcripción» in the row';
+              const lines = [...label.parentElement.children].filter((el) => el !== label);
+              if (!lines.length || lines.some((el) => !el.querySelector('[lang="gn"]') || !flat(el.querySelector('span')))) return 'a line of the «Transcripción» without its speaker, or not marked as Guarani';
+              if (box.querySelector('[aria-label*="scuchar"], [aria-label*="eproducir"]')) return 'the row has a control that plays';
+              const a = label.parentElement.getBoundingClientRect();
+              const b = box.getBoundingClientRect();
+              return a.left < b.left - 0.5 || a.right > b.right + 0.5 || b.left < host.left - 0.5 || b.right > host.right + 0.5 ? `the «Transcripción» (${a.left.toFixed(0)} to ${a.right.toFixed(0)}) leaves its row (${b.left.toFixed(0)} to ${b.right.toFixed(0)})` : '';
+            };
+            await seeState('Exam', 'the result of a week test, with what was said in the rows of the questions that were read', hook('Exam', Object.assign({}, st, { set: 'test' })), [settle, answerIt(H.last, true), tapOn(whole('Terminar'), 700), toRow], new RegExp(row + ' · [^·]+ · sin audio'), `(${rowFits})(${row})`);
+          }
         }
         if (ok(!!going.mini, 'a mini exam to leave under way: the level should have one that is written')) {
           const m = going.mini;

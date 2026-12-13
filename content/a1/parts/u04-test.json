@@ -128,21 +128,27 @@
  },
  {
   "id": "a1u04t.18", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "Juan: Mávapa pe kuña?\n¿Qué le responde Rosa?",
+  "q": "¿Qué le responde Rosa?",
+  "audio": [["M", "Mávapa pe kuña?", "¿Quién es esa mujer?"]],
+  "script": ["Juan: Mávapa pe kuña?"],
   "options": ["Che róga.", "Mokõi.", "Che sy."],
   "answer": 3,
   "explain": "Mávapa pe kuña? pregunta quién es esa mujer, y se responde con una persona: Che sy, «mi mamá». Che róga es «mi casa», una cosa, y Mokõi, «dos», es una cantidad: respondería a Mboýpa?"
  },
  {
   "id": "a1u04t.19", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "(En la despensa.)\nAna: Mboýpa ovale ko kamby?\n¿Qué le responde el vendedor?",
+  "q": "(En la despensa.)\n¿Qué le responde el vendedor?",
+  "audio": [["F", "Mboýpa ovale ko kamby?", "¿Cuánto cuesta esta leche?"]],
+  "script": ["Ana: Mboýpa ovale ko kamby?"],
   "options": ["Cinco mil.", "Po mil.", "Héẽ."],
   "answer": 1,
   "explain": "Mboýpa ovale? pregunta el precio, y en la charla el precio se dice entero en castellano: cinco mil. Po mil mezcla los dos sistemas en una misma cifra: po es «cinco» en guaraní, pero cinco mil se dice cinco mil. Héẽ, «sí», responde preguntas de sí o no, como Oĩpa kamby?"
  },
  {
   "id": "a1u04t.20", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
-  "q": "Vicente: Mba'éichapa héra ne memby?\n¿Qué le responde Rosa?",
+  "q": "¿Qué le responde Rosa?",
+  "audio": [["M", "Mba'éichapa héra ne memby?", "¿Cómo se llama tu hijo?"]],
+  "script": ["Vicente: Mba'éichapa héra ne memby?"],
   "options": ["Che réra Rosa.", "Héra Tomás.", "Mokõi memby."],
   "answer": 2,
   "explain": "Vicente pregunta el nombre del hijo de Rosa, ne memby, y ella dice el nombre de él: Héra Tomás, «se llama Tomás». Che réra Rosa sería el nombre de ella misma, y Mokõi memby, «dos hijos», responde cuántos son, no cómo se llama."

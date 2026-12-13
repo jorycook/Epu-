@@ -127,6 +127,22 @@ function checkItem(where, it, ctx, opts = {}) {
   return point === undefined ? { ...it, ...ctx.tag } : { ...it, point, ...ctx.tag };
 }
 
+// A week test's listening question is heard: the runner plays its line (tools/sound-list.mjs lists the clip under the
+// item's id) and prints only the scene and the question. So the line is in `audio` (each line: the voice N, F or M,
+// the line, the line in Spanish), it is again in `script` («Rosa: …», as many lines), which the screens show to a
+// learner who reads instead, and it is not in `q`. The runner's player belongs to a choice question, so an item with
+// `audio` lines is one.
+function checkHeard(where, it) {
+  const audio = Array.isArray(it.audio) ? it.audio : [];
+  const lines = audio.filter((l) => Array.isArray(l) && ['N', 'F', 'M'].includes(l[0]) && typeof l[1] === 'string' && plain(l[1]).trim());
+  if (it.area === 'listening' && !audio.length) { err(where, 'a listening item of a week test needs audio lines (its line is heard: not printed in q)'); return; }
+  if (!audio.length) return;
+  if (lines.length !== audio.length) err(where, 'an audio line is [voice (N, F or M), line, the line in Spanish]');
+  if (it.kind !== 'choice') err(where, 'audio lines are for a choice item (the runner plays them before its replies)');
+  if (!Array.isArray(it.script) || it.script.length !== audio.length || it.script.some((l) => typeof l !== 'string' || !l.trim())) err(where, `script needs as many lines as audio (${audio.length}), each as "Name: line"`);
+  lines.forEach((l) => { if (fold(it.q || '').includes(fold(l[1]))) err(where, `q holds a line of its audio (${JSON.stringify(plain(l[1]))}): the line is heard, not printed`); });
+}
+
 // ---------- days ----------
 function checkPoint(where, p, prefix) {
   if (!p.id || !p.id.startsWith(prefix)) err(where, `point id should start with ${prefix}`);
@@ -242,7 +258,7 @@ for (const lv of LEVELS) {
     if (written && Array.isArray(written.test)) {
       const tid = `${pre}u${String(u.n).padStart(2, '0')}t`;
       if (written.test.length < 12) warn(`${pre}/u${String(u.n).padStart(2, '0')}.json test`, `only ${written.test.length} items (Yaoki's week tests have 24)`);
-      test = written.test.map((it, i) => { const c = checkItem(`${pre}/u${String(u.n).padStart(2, '0')}.json test[${i}]`, it, { prefix: tid + '.', unit: `${pre}/u${String(u.n).padStart(2, '0')}.json`, tag: { step: 'test', unit: u.n } }, { free: true }); if (c) items[c.id] = c; return c ? c.id : null; }).filter(Boolean);
+      test = written.test.map((it, i) => { const c = checkItem(`${pre}/u${String(u.n).padStart(2, '0')}.json test[${i}]`, it, { prefix: tid + '.', unit: `${pre}/u${String(u.n).padStart(2, '0')}.json`, tag: { step: 'test', unit: u.n } }, { free: true }); if (c) { checkHeard(`${pre}/u${String(u.n).padStart(2, '0')}.json test[${i}]`, c); items[c.id] = c; } return c ? c.id : null; }).filter(Boolean);
     }
     if (written) {
       if (written.n !== u.n) err(`${pre}/u${String(u.n).padStart(2, '0')}.json`, `n ${written.n} differs from the syllabus ${u.n}`);
