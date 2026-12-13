@@ -1,0 +1,121 @@
+[F] vosa                 P 000000 OUT «mosa»/«mosá» «mosaa»/«mosá» «mosa»/«mosa» «mosa»/«mosá» «mosaa»/«mosá» «mosava»/«mosá»
+      SOFT 100011 «vosa»/«bosa» «yosa»/«slosa» «yosa»/«bosa» «yosa»/«sbosa» «vosa»/«bosa» «yosa»/«vosa»
+      SOFTF 000010 «yosa»/«obosa» «yosa»/«osa» «yosa»/«goza» «yvosa»/«cuosa» «vosa»/«bosa» «yosa»/«osa»
+[F] guata                P 000000 OUT «yguasa»/«guasa» «yguasa»/«uguasa» «guasa»/«guasa» «gguata»/«uguata» «yguasa»/«uasa» «yguasa»/«guaza»
+      SOFT 100002 «guata»/«uata» «yata»/«uata» «yuata»/«uata» «yguata»/«uata» «kata»/«uata» «guata»/«guata»
+      SOFTF 111001 «guata»/«uata» «guata»/«uata» «guata»/«uata» «kuata»/«uata» «kuata»/«uata» «guata»/«uata»
+[F] achegety             P 000000 OUT «achehety»/«ache hety» «achehety»/«ache hety» «achehety»/«ache hety» «achehety»/«ache hety» «achehete»/«ache hety» «ache hety»/«ache hety»
+      SOFT 000000 OUT «achehety»/«ache hety» «achehety»/«ache hety» «achehety»/«ache hety» «achehety»/«ache hety» «achehete»/«ache hety» «ache hety»/«ache hety»
+      SOFTF 000000 OUT «achehety»/«ache hety» «achehety»/«ache hety» «achehety»/«ache hety» «achehety»/«ache hety» «achehete»/«ache hety» «ache hety»/«ache hety»
+[F] viru                 P 000100 «miru»/«biru» «miru»/«biru» «miru»/«biru» «miru»/«viru» «mbiru»/«mbiru» «miru»/«miru»
+      SOFT 12 «miru»/«viru» «viru»/«viru»
+      SOFTF 12 «miru»/«viru» «viru»/«viru»
+[F] vaka                 P 102 «yvaka»/«vaca» «yvaka»/«uvaca» «vaka»/«vaka»
+      SOFT 2 «vaka»/«vaka»
+      SOFTF 2 «vaka»/«vaka»
+[F] gueteri              P 12 «mueteri»/«gueteri» «gueteri»/«gueteri»
+      SOFT 2 «gueteri»/«gueteri»
+      SOFTF 02 «guete'i»/«guete'i» «gueteri»/«gueteri»
+[F] guasu                P 12 «gguasu»/«guasu» «guasu»/«guasu»
+      SOFT 2 «guasu»/«guasu»
+      SOFTF 12 «guasu»/«uasu» «guasu»/«guasu»
+[F] guampa               P 110101 «yvoaampa»/«guámpa» «yguaampa»/«guampa» «guaampa»/«juámpa» «guampa»/«juámpa» «yvoaampa»/«iguámpa» «yguampa»/«guámpa»
+      SOFT 011000 «kuampa»/«juampa» «guampa»/«uampa» «guampa»/«uanpa» «guapa»/«uampa» «yguampa»/«yguanpa» «gguampa»/«guanpa»
+      SOFTF 011110 «gguapa»/«guanpa» «guampa»/«guanpa» «guampa»/«guanpa» «guampa»/«guanpa» «guampa»/«guanpa» «kuampa»/«guanpa»
+[F] g̃uarã               P 100000 «mouarã»/«guarã» «mouarã»/«muarã» «mouarã»/«muara» «moarã»/«muara» «mouarã»/«muarã» «moarã»/«muarã»
+      SOFT 12 «guara»/«uara» «guarã»/«guarã»
+      SOFTF 02 «kguarã»/«uorã» «guarã»/«guarã»
+[F] vy'a guasu           P 000000 OUT «mby'aguasu»/«mby'a guasu» «mby'aguasu»/«mvy'a guasu» «my'aguasu»/«mby'a guasu» «mby'aguasu»/«mby'a guasu» «mby'aguasu»/«mby'a guasu» «my'aguasu»/«mvy'a guasu»
+      SOFT 000101 «py'aguasu»/«ipy'a guasu» «myra guasu»/«yvyra guasu» «py'aguasu»/«iby'agasuc» «vy'aguasu»/«ivy'a guasu» «yy'aguasu»/«ivy'a guasu» «yy'aguasu»/«vy'a guasu»
+      SOFTF 12 «vy'aguasu»/«yvy'a guasu» «vy'a guasu»/«vy'a guasu»
+[F] roju                 P 000000 OUT «noivu»/«rovu» «moyu»/«rdu» «rogu»/«ronu» «rogu»/«rolu» «royngu»/«rolu» «rogy'u»/«rovu»
+      SOFT 000000 OUT «iotu»/«élodu» «ioju»/«ilodu» «eoju»/«ilodu» «eoidu»/«lndu» «ioju»/«lodu» «ioju»/«lodu»
+      SOFTF 010000 «moju»/«produ» «roju»/«proju» «moju»/«prdu» «moju»/«produ» «moju»/«prondu» «moju»/«rndu»
+[F] roho                 P 000000 OUT «yoho»/«loho» «yoho»/«loho» «yoho»/«loho» «jovoro»/«joo» «joho»/«johoo» «yohovo»/«lohoo»
+      SOFT 000000 OUT «joho»/«joho» «joho»/«loho» «joho»/«loho» «joho»/«civoho» «yoho»/«iloho» «joho»/«rh»
+      SOFTF 100011 «moho»/«roho» «moho»/«noho» «moho»/«loho» «moho»/«noho» «lohu»/«roho» «moho»/«roho»
+[F] ru                   P 010001 «yduu»/«lu» «yru»/«ru» «ydou»/«slu» «you»/«ju» «ndu»/«lu» «yru»/«ru»
+      SOFT 011000 «ju»/«lu» «ju»/«ru» «ju»/«ru» «iu»/«du» «du»/«lu» «iu»/«du»
+      SOFTF 110100 «du»/«ru» «ndu»/«ru» «yu»/«lu» «ydu»/«ru» «yu»/«lu» «ydu»/«lu»
+[F] ro'y                 P 000000 OUT «yrohy»/«lohy» «yo'y»/«lo'y» «yohy»/«lohy» «ndohy»/«rohy» «yro'y»/«lo'y» «loky»/«roy»
+      SOFT 001000 «yo'y»/«lo'y» «jo'y»/«jo'l» «ro'y»/«lo'y» «yo'y»/«lo'y» «yo'y»/«lo'y» «yo'y»/«lo'y»
+      SOFTF 111111 «yo'y»/«ro'y» «yo'y»/«ro'y» «mo'y»/«ro'y» «mo'y»/«ro'y» «mo'y»/«ro'y» «mo'y»/«ro'y»
+[F] reju                 P 000010 «ndeitu»/«rezu» «peju»/«peju» «ndeiju»/«velu» «neju»/«velu» «neju»/«reju» «lei'u»/«vegu»
+      SOFT 000000 OUT «keju»/«cjelu» «peju»/«bireju» «yeju»/«cilieju» «jeju»/«ile jou» «ieru»/«oocehu» «peju»/«corieju»
+      SOFTF 000100 «teju»/«lelu» «yeju»/«relu» «teju»/«bejup» «teju»/«reju» «yeju»/«ireju» «ndeju»/«jcreju»
+[F] ryguasu              P 001100 «ndyyguasu»/«ndy guasu» «ndeyguasu»/«ly guasu» «ndeyguasu»/«ry guasu» «ndaiyguasu»/«ryguasu» «ndyguasu»/«ly guasu» «ndeyguasu»/«ly guasu»
+      SOFT 1112 «tuguasu»/«ryguasu» «pyguasu»/«ryguasu» «juguasu»/«ryguasu» «ryguasu»/«ryguasu»
+      SOFTF 1212 «pyguasu»/«ryguasu» «ryguasu»/«ry guasu» «yyvasu»/«ryguasu» «ryguasu»/«ryguasu»
+[F] ñu                   P 100011 «u»/«ñu» «ju»/«nu» «iñũ»/«ñuc» «u»/«nu» «iu»/«ñu» «jiu»/«ñu»
+      SOFT 000001 OUT «du»/«nu» «iũ»/«inu» «iu»/«nu» «ju»/«nu» «ndu»/«nu» «iivũ»/«ñu»
+      SOFTF 011000 «nu»/«nu» «eju»/«ñu» «ju»/«ñu» «nu»/«no» «nu»/«nu» «nu»/«nu»
+[F] ñúme                 P 000000 OUT «indu me»/«nume» «indu me»/«inume» «ndume»/«nume» «nndume»/«nume» «nndu me»/«indume» «ndu me»/«nume»
+      SOFT 011111 «jñũme»/«iñume» «jũme»/«ñume» «jũmbe»/«ñúme» «jume»/«ñume» «jũmbe»/«ñume» «jũme»/«ñume»
+      SOFTF 110001 «jume»/«ñume» «jume»/«ñume» «jume»/«uñume» «jume»/«nume» «jume»/«oñume» «jume»/«ñume»
+[F] ñemuhára             P 000000 OUT «ñemohára»/«ñemohára» «ñemohára»/«ñemohára» «ñemohára»/«ñemohára» «ñemohára»/«ñemohára» «ñemohára»/«ñemohára» «ñemohára»/«ñemohára»
+      SOFT 2 «ñemuhára»/«ñemuhára»
+      SOFTF 2 «ñemuhára»/«ñemuhára»
+[F] mante                P 2 «mante»/«mante»
+      SOFT 12 «mbante»/«mante» «mante»/«mante»
+      SOFTF 2 «mante»/«mante»
+[F] mbo'y                P 2 «mbo'y»/«mbo'y»
+      SOFT 12 «mbo'y»/«smmboy» «mbo'y»/«mbo'y»
+      SOFTF 111111 «mbo'y»/«ombo'y» «mbo'y»/«ombo'y» «mbo'y»/«ombo'y» «mbo'y»/«umbo'y» «mbo'y»/«ombo'y» «mbo'y»/«ommbo'y»
+[F] mboy                 P 02 «mbovy»/«mbo'y» «mboy»/«mboy»
+      SOFT 000010 «mbovy»/«simbol» «mbovy»/«smbol» «mmbovy»/«mbol» «mbovy»/«simbol» «mmbovy»/«mboy» «mbovy»/«simbol»
+      SOFTF 101000 «mboy»/«umboy» «mbovy»/«omboyu» «mboy»/«umboyo» «mmbovy»/«umboy» «mbovy»/«umboyo» «mmboy»/«umbol»
+[F] nde réra             P 222112 «nderéra»/«nde réra» «nderéra»/«nde réra» «nderera»/«nde réra» «nderéra»/«deréra» «nderéra»/«de réra» «nderéra»/«nde réra»
+      SOFT 120100 «nderéra»/«inderéra» «nderéra»/«nde réra» «inderéra»/«inde réra» «nderéra»/«inderéra» «inderéra»/«inderéra» «inderéra»/«inderéra»
+      SOFTF 201111 «nderéra»/«nde réra» «ndevéra»/«nde déra» «nderéra»/«inde réra» «nderéra»/«inde réra» «nderéra»/«inde réra» «nderéra»/«inde réra»
+[F] ndaipotái            P 000010 «ndaipotáhe»/«ndaipotáe» «ndaipotáe»/«ndaipotáe» «ndaipotahe»/«ndaitota'e» «ndaipotáe»/«ndaipotáe» «ndaipotáe»/«ndaipotái» «ndaipotae»/«ndaipotae»
+      SOFT 2 «ndaipotái»/«ndaipotái»
+      SOFTF 12 «ndaipotái»/«ondaipotái» «ndaipotái»/«ndaipotái»
+[F] hi'ag̃ui             P 001100 «he 'aguĩ»/«he'agui» «he 'agũi»/«heaguýi» «hi 'agui»/«hi'anguii» «hi 'agui»/«hi'aguii» «he 'angui»/«heangui» «he'agui»/«he'aguii»
+      SOFT 111111 «hi'agui»/«híagui» «hi'agui»/«híagui» «hi'agui»/«hiagui» «hi'agui»/«hiagui» «hi'agui»/«hiagui» «hi'agui»/«hiagui»
+      SOFTF 111111 «hi'agui»/«híagui» «hi'agui»/«híagui» «hi'agui»/«hiagui» «hi'agui»/«hiagui» «hi'agui»/«hiagui» «hi'agui»/«hiagui»
+[F] chero'y              P 000000 OUT «cherohy»/«che rohy» «che rohy»/«che rohy» «che rohy»/«che rohy» «cherohy»/«che rohy» «che rohy»/«che rohy» «che rohy»/«che rohy»
+      SOFT 000001 «cheroy»/«che roy» «cherovy»/«echerol» «cherovy»/«che roy» «cheroy»/«cherol» «cherovy»/«echerol» «chero'y»/«cheroy»
+      SOFTF 100101 «chero'y»/«jecheroy» «cheroy»/«echero'y» «cherogy»/«eceroy» «chero'y»/«echeroy» «cherogy»/«céchero'y» «chero'y»/«eche ro'y»
+[F] chemandu'a           P 002202 «che manduha»/«che manduha» «che manduha»/«che manduha» «che mandu'a»/«che mandu'a» «che mandu'a»/«che mandu'a» «che manduha»/«che manduha» «che mandu'a»/«che mandu'a»
+      SOFT 000001 «chemanduva»/«ice mandua» «chemandua»/«isẽ mandua» «chemandua»/«iche mandua» «chemandua»/«chẽ mandua» «che mandua»/«cẽ mandua» «che mandu'a»/«che mandua»
+      SOFTF 000000 OUT «se manduva»/«esẽ mandua» «semandua»/«jesemandua» «ssemandua»/«esẽ mandua» «ssemandu'a»/«ese mandua» «ssemandu'a»/«ese mandua» «ssemandu'a»/«ese mandua»
+[F] che irũ              P 100100 «che'iro»/«che iru» «chehiro»/«che'ivo» «che 'irũ»/«ca'iro» «chehirũ»/«che irũ» «che'imu»/«chéi'ivu» «che'iro»/«ca'iro»
+      SOFT 200020 «cheiru»/«chéiru» «cheivu»/«ichéivu» «chei ivu»/«chéivu» «cheivu»/«chéivu» «cheirũ»/«chéiru» «cheivu»/«ichéivu»
+      SOFTF 000001 «chei ivu»/«chéi imu» «cheivu»/«chéimu» «cheivu»/«chéiivu» «cheivu»/«chéivu» «cheivu»/«chéivu» «cheirũ»/«chliru»
+[F] ha'eño               P 000000 OUT «ha eño»/«ha'éiño» «ha eiño»/«ha'éino» «ha 'eiño»/«ha'ino» «ha eino»/«ha'eino» «ha 'eino»/«ha'einu» «ha eiño»/«ha'eino»
+      SOFT 000000 OUT «ha'eino»/«caino» «ha'eiro»/«caino» «ha'eiro»/«caino» «ha'eino»/«ca'ino» «ha'eino»/«iha'éino» «ha 'eino»/«ha'ino»
+      SOFTF 000000 OUT «ha eino»/«ha'éino» «ha 'eino»/«ha'ino» «ha 'eino»/«ha'ino» «ha 'eino»/«ha'éino» «hha eino»/«aha'éino» «ha 'eino»/«ha'éino»
+[F] he                   P 122110 «hhe»/«hé» «he»/«hé» «he»/«hé» «hhe»/«hé» «hhe»/«hé» «ke»/«pe»
+      SOFT 122212 «hhe»/«he» «he»/«hé» «he»/«hé» «he»/«hé» «hhe»/«hé» «he»/«he»
+      SOFTF 2 «he»/«he»
+[F] hũ                   P 000000 OUT «y»/«ou» «yo»/«ou» «hou»/«pou» «ou»/«ou» «ho»/«pou» «hou»/«po»
+      SOFT 010111 «yu»/«tu» «hu»/«tu» «su»/«fu» «hu»/«i'hu» «hu»/«thu» «hu»/«u»
+      SOFTF 221222 «hu»/«hu» «hu»/«hu» «hu»/«ju» «hu»/«hu» «hu»/«hu» «hu»/«hu»
+[F] sópa                 P 111111 «ssopa»/«sopa» «ssopa»/«sopa» «ssopa»/«sopa» «ssopa»/«sopa» «ssopa»/«sopa» «ssopa»/«sopa»
+      SOFT 011110 «ssopa»/«pisopa» «ssopa»/«sopa» «ssopa»/«sopa» «sopa»/«isopa» «sopa»/«isopa» «ssopa»/«isopa»
+      SOFTF 222222 «sopa»/«sopa» «sopa»/«sopa» «sopa»/«sopa» «sopa»/«sopa» «sopa»/«sopa» «sópa»/«sopa»
+[F] sevói                P 111210 «ssevoi»/«se vói» «ssevoi»/«se vói» «ssevoi»/«se vói» «sevoi»/«se vói» «ssevoi»/«se voi» «ssevoi»/«ce vói»
+      SOFT 002000 «ssevoi»/«isẽ voi» «ssevoi»/«ise voi» «sevoi»/«sevoi» «ssevoi»/«ise voi» «ssevoi»/«seboi» «ssevói»/«ese voi»
+      SOFTF 000110 «ssevoi»/«ese voi» «ssevoi»/«ese voi» «ssevoi»/«ese voi» «sevoi»/«jese boi» «ssevoi»/«se voi» «ssevoi»/«ese boi»
+[M] Reju.                P 000000 OUT «veiu»/«vegu» «veiju»/«vedu» «ndeaidu»/«reydu» «reitu»/«vegu» «ndairu»/«veju» «eju»/«eju»
+      SOFT 000000 OUT «teju»/«ogeju» «jeihu»/«jéivu» «kejũ»/«ogejo» «keju»/«geju» «teihu»/«ujéjo» «keju»/«ojeru»
+      SOFTF 000010 «teju»/«rejun» «teihũ»/«ojéihon» «teju»/«keju» «teu»/«peju» «teju»/«reju» «yeju»/«leju»
+[M] Guãpa.               P 000000 OUT «muapa»/«muapa» «moapa»/«muapa» «mouapa»/«muapa» «moapa»/«muápa» «moapa»/«muapa» «mouapa»/«muapa»
+      SOFT 011100 «moapa»/«u apa» «muapa»/«guãpa» «moapa»/«guãpa» «moapa»/«guãpa» «moapa»/«umapa» «muapa»/«uapa»
+      SOFTF 121112 «gguapa»/«guapa» «guapa»/«guapa» «moapa»/«guãpa» «moapa»/«guãpa» «muapa»/«guãpa» «guapa»/«guãpa»
+[M] Roho.                P 000000 OUT «yohoo»/«roo» «nogo»/«loo» «mohovo»/«kohoo» «ndohoo»/«loho» «novo»/«loo» «ndopo»/«loho»
+      SOFT 000000 OUT «juhu»/«joho» «yohu»/«zoho» «johu»/«joco» «johu»/«joho» «kuhu»/«jogo» «juhu»/«joco»
+      SOFTF 100000 «muhu»/«roho» «muhu»/«ruhu» «muku»/«loco» «muhu»/«rojo» «muhu»/«loco» «muhu»/«loco»
+
+a   P rows 1 kept 0 both 0 none 6/6 | SOFT rows 1 kept 0 both 0 none 6/6 | SOFTF rows 1 kept 0 both 0 none 6/6
+ch  P rows 3 kept 2 both 1 none 13/18 | SOFT rows 3 kept 3 both 1 none 14/18 | SOFTF rows 3 kept 2 both 0 none 14/18
+g   P rows 6 kept 4 both 2 none 19/28 | SOFT rows 6 kept 6 both 4 none 11/22 | SOFTF rows 6 kept 6 both 4 none 6/24
+h   P rows 4 kept 2 both 1 none 17/24 | SOFT rows 4 kept 3 both 1 none 8/24 | SOFTF rows 4 kept 3 both 2 none 6/19
+m   P rows 1 kept 1 both 1 none 0/1 | SOFT rows 1 kept 1 both 1 none 0/2 | SOFTF rows 1 kept 1 both 1 none 0/1
+mb  P rows 2 kept 2 both 2 none 1/3 | SOFT rows 2 kept 2 both 1 none 5/8 | SOFTF rows 2 kept 2 both 0 none 4/12
+nd  P rows 2 kept 2 both 1 none 5/12 | SOFT rows 2 kept 2 both 2 none 3/7 | SOFTF rows 2 kept 2 both 2 none 1/8
+r   P rows 8 kept 3 both 0 none 43/48 | SOFT rows 8 kept 3 both 1 none 39/46 | SOFTF rows 8 kept 8 both 1 none 26/46
+s   P rows 2 kept 2 both 1 none 1/12 | SOFT rows 2 kept 2 both 1 none 7/12 | SOFTF rows 2 kept 2 both 1 none 4/12
+v   P rows 4 kept 2 both 1 none 18/21 | SOFT rows 4 kept 4 both 2 none 7/15 | SOFTF rows 4 kept 4 both 3 none 5/11
+ñ   P rows 3 kept 1 both 0 none 15/18 | SOFT rows 3 kept 2 both 1 none 6/13 | SOFTF rows 3 kept 3 both 1 none 7/13
+all P rows 36 kept 21 both 10 none 138/191 | SOFT rows 36 kept 28 both 15 none 106/173 | SOFTF rows 36 kept 33 both 15 none 79/170

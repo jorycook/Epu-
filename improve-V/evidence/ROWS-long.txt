@@ -1,0 +1,53 @@
+[F] Rosa ou ko pyhareve.   P1 2 «rosa oúko pyhareve»/«rósa ou ko pyhareve» | O1 1 «rosa'ouko pyhareve»/«rosa ou ko pyha réve» | P2 0 «mbosa oúko pyhareve»/«osa ou kopyhareve» | O2 0 «rosaóyko pyhareve»/«rosa'ouko pyhareve» | P3 2 «rosaoúko pyha reve»/«rosa ou ko pyhareve» | O3 2 «rosa oúko pyhareve»/«rósa ou ko pyhareve»
+[F] Rejúpa ko pyhare?      P1 2 «reju pako pyhare»/«rejúpa ko pyhare» | O1 1 «yejúpako pyhare»/«rejúpa ko pyhare» | P2 1 «ndejúpako pyhare»/«rejúpa ko pyhare» | O2 1 «tejúpako pyhare»/«rejúpa ko pyhare» | P3 1 «lejúpako pyhare»/«rejúpa ko pyhare» | O3 1 «pejúpako opyhare»/«rejúpa ko pyhare»
+[F] Vicente oho ko ka'aru, ha che aha ko pyhare. P1 1 «visénte ohoko ka'aru a che 'aha ko pyhare»/«visénte oho ko ka'aru ha cheaha ko pyhare» | O1 0 «visénte ohoko ka'aru ha che aha opyhare»/«risénte oho ko ka'aru ha che aha ko pyhare» | P2 1 «visénte ohoko ka'arua che ahako opyhare»/«visénte oho ko ka'aru ha che aha ko pyhare» | O2 1 «visénte ohoko ka'aru ha che aha opyhare»/«visénte oho ko ka'aru ha che aha ko pyhare» | P3 1 «visénte ohoko ka'aru a che aháko pyhare»/«vicénte oho ko ka'aru ha che aha ko pyhare» | O3 1 «visénte ohoko ka'aru ha che aha kopyhare»/«risénte oho ko ka'aru ha che aha ko pyhare»
+[F] Vicente oho Ñembýpe, ha Rosa oho ñúme. P1 0 «noisénte oho ñembype ha rosa ohoñúme»/«nuisénte oho ñembýpe ha rosa oho ñúme» | O1 2 «visénte oho ñembýpe harosa ohoñũme»/«visénte oho ñembýpe ha rósa oho ñúme» | P2 0 «nuisénte oho ñembype ha rosa ohoñúme»/«grisénte oho ñembýpe ha rósa oho ñúme» | O2 0 «yisénte ohoñembýpe ha rosa ohoñũme»/«yrisénte oho ñembýpe ha rosa ohoñúme» | P3 0 «misénte oho ñembype ha rosa ohoñúme»/«misénte oho ñembýpe ha rosa oho ñúme» | O3 2 «visénte oho ñembýpe ha rosa ohoñũme»/«visénte oho ñembýpe ha rosa oho ñúme»
+[F] Rosa ou Paraguaýgui.   P1 2 «rosa ouparaguaýgui»/«rõsa ouparaguaýgui» | O1 1 «rosao uparaguaýgui»/«rosa'oupara guaýgui» | P2 0 «ndosa ouparaguaýgui»/«rõsa ouparã guarýgui» | O2 2 «rosa o uparaguaýgui»/«rosa ou paraguaýgui» | P3 2 «rosa ou paraguaýgui»/«rosa ouparaguaýgui» | O3 2 «rosa ouparaguaýgui»/«rosa ou paraguaýgui»
+[F] Vicente osẽ mbo'ehaógui ko ka'aru. P1 0 «visénte osẽ mbo'eha ogui kokaaru»/«umisénte osẽ mbo'ehaógui ko ka'aru» | O1 1 «visénte osẽ mbo'ehaógui oka'aru»/«visénte osẽ mbo'e haógui ko ka'aru» | P2 1 «visénte osẽ mbo'ehaógui okaaru»/«vicénte osẽ mbo'e haógui ko ka'aru» | O2 1 «visénte osẽ mbo'ehaógui okaaru»/«visénte osẽ mbo'e haógui ko ka'aru» | P3 2 «visénte osẽ mbo'eha ogui koka'aru»/«vicénte osẽ mbo'ehaógui ko ka'aru» | O3 1 «visénte osẽ mbo'ehavógui oka'aru»/«visénte osẽ mbo'e haógui ko ka'aru»
+[F] Rehópa mbo'ehaópe ko ka'aru, Vicente? P1 1 «rehópa mbo'ehaópe oka'aruvisénte»/«rehópa mbo'ehaópe ko ka'aru visénte» | O1 1 «rehópa mbo'eha ópe oka'aruvisénte»/«rehópa mbo'ehaópe ko ka'aru visénte» | P2 1 «rehopa mbo'eha ópeoka'aruvisénte»/«rehópa mbo'ehaópe ko ka'aru visénte» | O2 1 «rehópa mbo'eha ópe oka'aruvisente»/«rehópa mbo'ehaópe ko ka'a ruvisénte» | P3 1 «rehópa mbo'eha ópeoka'aru vi sénte»/«rehópa mbo'ehaópe ko ka'aru visénte» | O3 1 «rehópa mbo'ehaópe o ka'aruvisénte»/«rehópa mbo'e haópe ko ka'arúvi sénte»
+[F] Vicente ndaha'éi mbo'ehára, ha'e pohanohára. P1 1 «visénte ndahaéi mbo'ehára a epohãnohára»/«visénte ndaha'éi mbo'ehára ha'e pohanohára» | O1 0 «visénte ndahaéi mbo'ehára a 'epohãnohára»/«disénte ndaha'éi mbo'ehára ha'e pohanohára» | P2 0 «visénte ndaha éimbo'ehára aepohãnohára»/«grisénte ndaha'éi mbo'ehára ha'e pohanohára» | O2 0 «visénte ndahaéi mboveháraa 'epohãnohára»/«disénte ndaha'éi mbovehára ha'e pohanohára» | P3 1 «nduisénte ndahaéimbo'ehára a 'epohãnohára»/«visénte ndaha'éi mbo'ehára ha'e pohanohára» | O3 0 «visénte ndahaéi mbo'ehára a 'epohãnohára»/«crisénte ndaha'éi mbo'ehára ha'e pohanohára»
+[F] Rehótapa távape ko jueves? P1 2 «rehótapa távape kohueves»/«reho tapa távape ko juéves» | O1 1 «rehó tapa távape kohueve»/«rehótapa távape ko juéves» | P2 0 «reihó tapa távape kohueres»/«rehótapa távape ko juéres» | O2 1 «reho tapa távape kohueres»/«rehótapa távape ko juéves» | P3 2 «rehótapa távape kohueves»/«rehótapa távape ko juéves» | O3 0 «rehótapa távape ohuere»/«rehótapa távape ko juéres»
+[F] Rehótapa Paraguaýpe ko'ẽrõ? P1 0 «reho tapa paraguáy pe ko ẽvo»/«reho ta papára guaýpe ko'ẽvo» | O1 1 «rehótapa praguaýpe ko'ẽrõ»/«rehóta papara guaýpe ko'ẽrõ» | P2 0 «rehótapa paraguáepe ko'ẽvo»/«erehóta papara guaépe ko'ẽvo» | O2 1 «rehótapa paraguaýpe o'ẽrõ»/«rehóta paparaguaýpe ko'ẽrõ» | P3 0 «reho tapaparaguaýpe ko'ẽvo»/«reho tapaparaguaýpe ko'ẽvo» | O3 1 «tehótapa paraguaýpe ko'ẽmõ»/«rehótapa para guaýpe ko'ẽrõ»
+[M] Rehótapa Paraguaýpe ko'ẽrõ? P1 0 «rehóntapa paraguáyý pe ko'eẽru»/«reho tapápara guaípe ko'ẽvo» | O1 0 «tehótapa paraguay peko'ẽru»/«rehóta papára guaýpe ko'ẽvõ» | P2 1 «rehótapa pãraguaýpe ko'ẽro»/«rehótapaparaguaýpe ko'ẽvo» | O2 0 «tehótapa paraguaýpe ko'ẽr»/«rehóta paparaguarýpe ko'ẽo» | P3 0 «rehótapa pãraguái peko'erõ»/«rehotapa paraguaépe ko'évo» | O3 1 «rehótapa paraguayý peko'ẽrũ»/«rehótapa pára guaýpe ko'ẽrõ»
+[F] Rehótapa távape ko'ẽrõ? P1 2 «rehótapa távape ko'ẽro»/«rehótapa távape ko'ẽrõ» | O1 0 «rehótapa távape ko'ẽ ru»/«rehótapa távape ko'ẽvõ» | P2 0 «rehótapa távape ko'ẽvo»/«rehótapa távape ko'ẽvo» | O2 0 «tehó tapa távape koẽvõ»/«rehótapa távape ko'ẽvõ» | P3 2 «rehótapa távape ko'ẽro»/«rehótapa távape ko'ẽrõ» | O3 1 «tehótapa távape koẽrũ»/«rehótapa távape ko'ẽrõ»
+[M] Rehótapa távape ko'ẽrõ? P1 1 «rehóta pa távape ko'ẽro»/«rehótapa távape ko'ẽvo» | O1 0 «ehtapa távape ikoheru»/«ehótapa távape ko'ẽrõ» | P2 1 «rehótapa távapeko'ẽro»/«rehótapa távape ko'ẽvo» | O2 0 «tehó tapa távape ko'ẽru»/«rehótapa távape ko'ẽrũ» | P3 2 «rehótapa távape ko'ẽro»/«reho tapa távape ko'ẽrõ» | O3 0 «tehótapa távape u'ẽru»/«rehótapa távape ko'ẽvo»
+[M] Rejúpa ko pyhare?      P1 1 «rejúpako pyhare»/«rejúpa eko pyhare» | O1 1 «tejúpako pyhare»/«rejúpako pyhare» | P2 2 «reju pako pyhare»/«rejúpako pyhare» | O2 1 «pejúpako pyhare»/«rejúpa ko pyhare» | P3 2 «reju pako pyhare»/«rejúpako pyhare» | O3 1 «pejúpako yhare»/«rejúpako pyhare»
+[F] Re'usépa chipa guasu?  P1 1 «nde'usépa chipaguasu»/«re'usépa chipa guasu» | O1 2 «re'usépa chipa guasu»/«re'usépa chipa guasu» | P2 1 «re'usépa hipa guasu»/«re'usépa chipa guasu» | O2 2 «re'usépa chipa guasu»/«re'usépa chipa guasu» | P3 1 «nde'uchépa ipaguasu»/«re'usépa chipa guasu» | O3 0 «te'usépa chipa guasu»/«re'usépa che ipa guasu»
+[M] Re'usépa chipa guasu?  P1 1 «nde'usépa chipa guasu»/«re'usépa chipa guasu» | O1 1 «re'usýlpa chipa guasu»/«re'usé pa chipa guasu» | P2 1 «rei'usépa hipaguasu»/«re'usépa chipa guasu» | O2 2 «re'usépa chipa guasu»/«re'usépa chípa guasu» | P3 1 «le'usépa hipa guasu»/«re'usépa chipa guasu» | O3 2 «re'usépa chipa guasu»/«re'usépa chipa guasu»
+
+('r', 3, 'O1') rows 9, none 3, both 1
+('r', 3, 'O2') rows 9, none 3, both 3
+('r', 3, 'O3') rows 9, none 2, both 2
+('r', 3, 'P1') rows 9, none 2, both 3
+('r', 3, 'P2') rows 9, none 3, both 1
+('r', 3, 'P3') rows 9, none 2, both 4
+('r', 4, 'O1') rows 2, none 0, both 0
+('r', 4, 'O2') rows 2, none 1, both 0
+('r', 4, 'O3') rows 2, none 1, both 1
+('r', 4, 'P1') rows 2, none 0, both 2
+('r', 4, 'P2') rows 2, none 2, both 0
+('r', 4, 'P3') rows 2, none 0, both 2
+('r', 5, 'O1') rows 1, none 0, both 0
+('r', 5, 'O2') rows 1, none 0, both 0
+('r', 5, 'O3') rows 1, none 0, both 0
+('r', 5, 'P1') rows 1, none 0, both 0
+('r', 5, 'P2') rows 1, none 0, both 0
+('r', 5, 'P3') rows 1, none 0, both 0
+('v', 5, 'O1') rows 2, none 1, both 0
+('v', 5, 'O2') rows 2, none 1, both 0
+('v', 5, 'O3') rows 2, none 1, both 0
+('v', 5, 'P1') rows 2, none 1, both 0
+('v', 5, 'P2') rows 2, none 1, both 0
+('v', 5, 'P3') rows 2, none 0, both 1
+('v', 7, 'O1') rows 1, none 0, both 1
+('v', 7, 'O2') rows 1, none 1, both 0
+('v', 7, 'O3') rows 1, none 0, both 1
+('v', 7, 'P1') rows 1, none 1, both 0
+('v', 7, 'P2') rows 1, none 1, both 0
+('v', 7, 'P3') rows 1, none 1, both 0
+('v', 9, 'O1') rows 1, none 1, both 0
+('v', 9, 'O2') rows 1, none 0, both 0
+('v', 9, 'O3') rows 1, none 0, both 0
+('v', 9, 'P1') rows 1, none 0, both 0
+('v', 9, 'P2') rows 1, none 0, both 0
+('v', 9, 'P3') rows 1, none 0, both 0

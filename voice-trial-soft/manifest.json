@@ -1,0 +1,372 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "soft run-in trial",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 36,
+ "clips": [
+  {
+   "key": "soft01.f",
+   "voice": "F",
+   "text": "vosa",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "soft02.f",
+   "voice": "F",
+   "text": "guata",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "soft03.f",
+   "voice": "F",
+   "text": "achegety",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "soft04.f",
+   "voice": "F",
+   "text": "viru",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "soft05.f",
+   "voice": "F",
+   "text": "vaka",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "soft06.f",
+   "voice": "F",
+   "text": "gueteri",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "soft07.f",
+   "voice": "F",
+   "text": "guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "soft08.f",
+   "voice": "F",
+   "text": "guampa",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "soft09.f",
+   "voice": "F",
+   "text": "g̃uarã",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "soft10.f",
+   "voice": "F",
+   "text": "vy'a guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "units 6-8",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "soft11.f",
+   "voice": "F",
+   "text": "roju",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "soft12.f",
+   "voice": "F",
+   "text": "roho",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "soft13.f",
+   "voice": "F",
+   "text": "ru",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "soft14.f",
+   "voice": "F",
+   "text": "ro'y",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "soft15.f",
+   "voice": "F",
+   "text": "reju",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "soft16.f",
+   "voice": "F",
+   "text": "ryguasu",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 16
+  },
+  {
+   "key": "soft17.f",
+   "voice": "F",
+   "text": "ñu",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 17
+  },
+  {
+   "key": "soft18.f",
+   "voice": "F",
+   "text": "ñúme",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 18
+  },
+  {
+   "key": "soft19.f",
+   "voice": "F",
+   "text": "ñemuhára",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 19
+  },
+  {
+   "key": "soft20.f",
+   "voice": "F",
+   "text": "mante",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 20
+  },
+  {
+   "key": "soft21.f",
+   "voice": "F",
+   "text": "mbo'y",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 21
+  },
+  {
+   "key": "soft22.f",
+   "voice": "F",
+   "text": "mboy",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 22
+  },
+  {
+   "key": "soft23.f",
+   "voice": "F",
+   "text": "nde réra",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 23
+  },
+  {
+   "key": "soft24.f",
+   "voice": "F",
+   "text": "ndaipotái",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 24
+  },
+  {
+   "key": "soft25.f",
+   "voice": "F",
+   "text": "hi'ag̃ui",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 25
+  },
+  {
+   "key": "soft26.f",
+   "voice": "F",
+   "text": "chero'y",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 26
+  },
+  {
+   "key": "soft27.f",
+   "voice": "F",
+   "text": "chemandu'a",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 27
+  },
+  {
+   "key": "soft28.f",
+   "voice": "F",
+   "text": "che irũ",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 28
+  },
+  {
+   "key": "soft29.f",
+   "voice": "F",
+   "text": "ha'eño",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 29
+  },
+  {
+   "key": "soft30.f",
+   "voice": "F",
+   "text": "he",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 30
+  },
+  {
+   "key": "soft31.f",
+   "voice": "F",
+   "text": "hũ",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 31
+  },
+  {
+   "key": "soft32.f",
+   "voice": "F",
+   "text": "sópa",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 32
+  },
+  {
+   "key": "soft33.f",
+   "voice": "F",
+   "text": "sevói",
+   "es": "",
+   "lang": "gn",
+   "where": "units 1-5",
+   "file": "gn-sound-try.js",
+   "order": 33
+  },
+  {
+   "key": "soft34.m",
+   "voice": "M",
+   "text": "Reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "man",
+   "file": "gn-sound-try.js",
+   "order": 34
+  },
+  {
+   "key": "soft35.m",
+   "voice": "M",
+   "text": "Guãpa.",
+   "es": "",
+   "lang": "gn",
+   "where": "man",
+   "file": "gn-sound-try.js",
+   "order": 35
+  },
+  {
+   "key": "soft36.m",
+   "voice": "M",
+   "text": "Roho.",
+   "es": "",
+   "lang": "gn",
+   "where": "man",
+   "file": "gn-sound-try.js",
+   "order": 36
+  }
+ ]
+}

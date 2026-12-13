@@ -1,0 +1,8 @@
+«Ver la regla» opens the page that answers two questions of unit 5
+
+Under a mistake, «Ver la regla» opens the page of the rule that the question names. Two questions of unit 5 named the day's first page where the second answers them. «Ikatúpa (…)?», whose answer is aike, named the page of ai-, rei-, oi-, which never mentions the verb ke; the page of jai-, roi-, pei- is the one that says «ke, "entrar", el de Ikatúpa aike?». And «Mávapepa reme'ẽ chipa?» named the page of che sýpe and mitãme, while the question word Mávapepa and a question answered like this one are on the page of chéve, ndéve, ichupe. Both now name the second page. No text that is spoken changed.
+
+A program cannot know whether a question names the right page of a day's two, and the course's build and the README no longer read as if it did: the points were read, not proven. The flows test's list of questions placed by hand grows from 21 to 41, with 20 of unit 5, a mistake at the first of the two questions is walked by taps, and the test now fails when a written unit has fewer than three questions in that list.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

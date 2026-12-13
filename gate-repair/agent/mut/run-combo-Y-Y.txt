@@ -1,0 +1,144 @@
+serving /tmp/claude-0/s/063964463969/scratchpad/gate-repair/mut/combo-Y at http://localhost:8963/
+  ok   the day's grammar card has a fourth step, «Decir», still to do (a1u01d1 has 3 phrases to say)
+  ok   a right answer is met by Kaguare and by the reason of the right option alone, with «Ver por qué las otras no»
+  ok   one tap opens the reasons of the other options (3 of them), and the button to go on stays in view
+  ok   the last question's button says what comes next: «Siguiente: decilo vos»
+  ok   the questions done, the practice counts (g 2) before a phrase is said; the round is not done yet
+  ok   the round says that nobody listens: the app does not recognise speech
+  ok   the phrase's card carries the tag «voz sintética», outside every live region, before anything is played
+  ok   the phrase's speaker plays its clip and lights up while it sounds
+  ok   a phrase marked «No me salió» comes back once, at the end of the round («Una vez más»)
+  FAIL [Y1 the «Decir» round] the last phrase marked, the round is saved as done (say 1) and its last page lists what was said
+        {"done":{"g":2},"t":"¡Lo dijiste vos! 3 frases en voz alta: 2 te salieron y una casi. PRÁCTICA ¡Lo dijiste vos! 3 frases en voz alta: 2 te salieron y una casi. Mba'éichapa reiko, Ana? ¿Cómo andás, Ana? Me salió Jajotopáta, Rosa. Nos vemos, Rosa. Casi Jajotopáta ko ka'aru. Nos vemo"}
+  FAIL [Y1 the «Decir» round] back on the day the step «Decir» is done and the exam is next
+        Pasos: Aprender, hecho; Practicar, hecho; Decir, por hacer; Examen, ahora
+  ok   «Saltar» leaves the round undone and the drill done: the day offers the phrases once more, before the exam
+  ok   «Antes, decilo vos» opens the drill at the round, not at its questions
+  ok   the cross leaves the round undone as well
+  FAIL [Y1 the «Decir» round] said later, the round counts and the offer is gone
+        {"g":2}
+  ok   the review day's round (a1u01d6) takes its phrases from the week's days, one day each
+  ok   and asks the first of them
+  ok   on all 180 drill items of the 30 written days the button to go on is in view under the answer sheet, with the other reasons open too
+  ok   a right choice shows the right option's reason alone and opens the others at one tap; a wrong one shows them all; «¿Algo raro? Avisar» is 44 px tall on every sheet
+  ok   the drill's «Avisar» hands the phone a text with the build, the question's id and what was answered, and thanks
+  ok   the exam's result has «Avisar» on each of its 3 rows, and a row's text names its own question
+  ok   the review's «Avisar», with no share menu: the text is copied (the option by its own number in the lesson), and the screen says what to do with it
+  ok   with neither, the sheet shows the line to send, in view, the app's name marked as Guarani
+  ok   (the grammar lesson and the words lesson of a1u01d2 are done by taps: 3 words written of the 3 the day's list asks for; the day is not sealed yet)
+  ok   the day is open: two lessons done, the reading to do
+  ok   the step that seals the day writes which day it was and the date (sealed)
+  FAIL [Y4 a day sealed: what it came to, the mission, «Lo usé»] the sealed day says what it came to: the forms and the words counted from the course, the words written as the words lesson saved them and the phrases said as the round saved them, all three lessons done by taps («Hoy: 2 formas, 7 palabras, 3 escritas y 3 frases dichas.»)
+        {"says":"Semana 1 · Día 2 HOY · DÍA COMPLETO Decir quién: che, nde, ñande, ore TUS TRES LECCIONES · HECHAS Gramática Palabras Lectura ¡Día 2 completo! Quedó sellado en tu tarjeta. Volver 3 4 5 6 Hoy: 2 formas, 7 palabras y 3 escritas. 1 error vuelve mañana al cuaderno. Sigue el día 3. MISIÓN DE HOY Mandá algo en guaraní por WhatsApp. Por ejemplo: Che añe'ẽ guaraníme. Yo hablo guaraní. Copiar Lo usé ¿Un rato más? Emoñe'ẽ Leer Ehai Escribir Eñe'ẽ Hablar","done":{"g":3,"ks":1,"kw":1,"k":1,"kq":7,"kc":7,"kn":3,"kb":1,"r":1}}
+  ok   and what waits: the day's mistake comes back tomorrow, and which day follows
+  ok   Kaguare cheers, the week's stamp card shows the new stamp, the three lessons are three tiles, and nothing ends under the phone's own bar
+  ok   the mission is one phrase of the day, with the place the goal screen was given («Mandá algo en guaraní por WhatsApp.»)
+  ok   «Copiar» puts the phrase, and nothing else, on the clipboard and says so
+  ok   the week path's callout carries the mission of the day sealed today
+  ok   its row opens that day's page, where the phrase is
+  FAIL [Y4 a day sealed: what it came to, the mission, «Lo usé»] the next day, the mission still open, the week path names no mission: its row is for the day the day was sealed
+        {"rows":1,"sealed":{"id":"a1u01d2","on":"2026-12-13"},"used":{"log":[],"more":0},"says":"A1 2 a tu ritmo Semana 1 de 8 Mba'éichapa Saludos y sonidos 3 4 5 6 Día 1 Saludar y despedirse 3 Día 6 Repaso de la semana Día 7 Prueba de la semana formato de examen Últimos 7 días SIGUIENTE · 3 LECCIONES Presentarse: che réra Antes de empezar · 1 min 1 para repasar Misión de hoy Una frase del día "}
+  ok   and the day's page, opened again from the path that next day, keeps the mission open and calls it that day's
+  ok   (back on the day of the seal the row is there again and opens the day's page; looking at it a day later moved nothing saved)
+  ok   «Lo usé» writes the day's entry in the log (the place, today, the day whose mission it was)
+  ok   and is met with «¡Iporã!» and the count; the mission is done
+  ok   the week path no longer names a mission that is done
+  ok   Progreso shows the log: this week 1, in all 1, and today's place pressed
+  ok   a chip adds today's entry for its place
+  ok   a second tap takes it back, and nothing else
+  ok   the log is kept across a reload
+  ok   eight days on, the mission marked as used, the week path still names none (the path with the mission open on a later day is looked at above, before «Lo usé»)
+  ok   eight days on the chips are free again and the total stays: the week left its trace
+  ok   opened again on a later day, the sealed day says «En este día» and keeps its mission done
+  ok   a day sealed earlier keeps its mission open, named as that day's («MISIÓN DEL DÍA N»), with «Lo usé»
+  ok   a save that holds no log yet (the chips of the builds from before it, in `exposure`): the chips marked this week count in the week and in the total; no day is made up for them, so no chip is today's (the chips an older copy marks once the log exists: part R, step R9, with the older builds themselves)
+  ok   the first mark after the update is added to them: nothing marked this week is lost, and the old field is left as it was
+  ok   chips of an earlier week count in the total alone
+  ok   two tabs, both on Progreso: a place marked in each is in the log, neither written over
+  ok   a mark taken back in one of them goes, and the other tab's mark stays (both tabs on Progreso)
+  ok   and the first tab shows the log as both left it
+  ok   a log and a sealed day that do not fit do not stop the app
+  ok   an entry is kept when all of it reads (a place, a real day, a session of the course) and once; one with a part that does not read is dropped whole, and so is a sealed day that is none
+  ok   a save whose log is a text: the app starts an empty log and goes on
+  ok   a save whose log is a list: the app starts an empty log and goes on
+  ok   a save whose log is a log that is no list: the app starts an empty log and goes on
+  ok   (the save before the erase, as the app writes it: the first day sealed today with its round said, its words counted and its round «¿Te acordás?» kept, two marks of «lo usé», the second day under way, a mistake that waits)
+  ok   the row above the tab bar holds «Acerca de» and the two progress buttons, each whole and 44 px tall
+  ok   «Acerca de» opens a sheet that names the build as the app has it
+  ok   it says what is written, counted from the course (A1 5/8)
+  ok   it says that the lessons still wait for a native teacher's review, and how to say that something looks wrong
+  ok   it names the voice in one sentence
+  ok   and its button opens the sheet that explains the voice (it does not repeat it)
+  ok   its «Licencias» shows the whole of the app's licenses.txt
+  ok   a tap outside the licences steps back to «Acerca de»
+  ok   «Borrar mi progreso» asks first and erases nothing yet
+  ok   the page offers the progress code first, and copying it says so
+  ok   «Cancelar» steps back with nothing changed
+  ok   erased, the app starts again on the goal screen's first step, and what is saved holds nothing
+  ok   the goal screen says the progress was erased and offers to take that back; the notice covers no control
+  ok   opened again on the fresh start, the app still offers to take the erasing back (part R looks at that way back)
+  ok   the notice closed, the app is a first visit's: the goal screen, no notice, and the way to paste a progress code
+  FAIL [Y6 «Acerca de», and the progress erased] the code copied before erasing brings the progress back to the letter: the steps of each day (the round said, the words counted, the round «¿Te acordás?», a day left under way), the day sealed and its date, the log of «lo usé» with the mission's mark, the words written, the days with study, the mistake that waits and the goal's answers
+        {"on":"Main","differ":[{"field":"done","before":{"a1u01d1":{"g":3,"ks":1,"kw":1,"k":1,"r":1,"kq":8,"kc":7,"kn":4,"km":1,"say":1,"kb":1},"a1u01d2":{"g":2,"kq":3,"kc":2,"km":1}},"after":{"a1u01d1":{"g":3,"ks":1,"kw":1,"k":1,"r":1,"kq":8,"kc":7,"kn":4,"km":1,"kb":1},"a1u01d2":{"g":2,"kq":3,"kc":2,"km":1}}},{"field":"sealed","before":{"id":"a1u01d1","on":"2026-12-13"},"after":null}],"other":["born"]}
+  ok   and nothing else of the save differs but what is the pasted copy's own (its place on the path, its mark, the measure of its course)
+  ok   and Progreso counts the uses as before the erase («esta semana 2 · en total 2»)
+  ok   the voice's switch is a setting, not progress: turned off before, it is still off on the fresh start
+  ok   «Deshacer» stores the erased progress again, to the letter, and opens the app on it
+  ok   a second tab of the app opens on the same progress
+  ok   another tab of the app, standing on the week path, takes the fresh start by itself: it shows the goal screen too
+  ok   and what that tab does on the goal screen does not write the erased progress back
+  ok   the result that holds the unit's seventh stamp shows the level's ñandutí and the petal woven (1 of 8)
+  ok   with the unit's card, a weak area and the line about the notebook, the result still fits: nothing of it lies under a fold
+  ok   «Ver lo que ya sabés» opens a sheet: the ñandutí large, and the unit's 5 study days as what the learner now knows
+  ok   «Listo» closes the sheet onto the result
+  ok   a test taken early says how far the week is, and weaves no petal
+  ok   step 1 says what its answers do today: the places choose the day's mission (no example depends on them)
+  ok   weaving the first thread opens a sheet with the level's ñandutí at 128 px, its ring woven, and the one «Empezar»
+  ok   the goal is saved when the thread is woven, as before
+  ok   «Ajustar el plan» closes the sheet onto step 3, woven, with its «Empezar»
+  ok   and «Empezar» leads to the week path
+  ok   the round, the unit's sound still on its way: the card says «cargando el audio…» where the tag goes
+  ok   a tap waits: nothing lights up, no stand-in runs, and its line says «Cargando el audio…»
+  ok   when the file arrives the phrase that waited plays by itself, and the tag stands where «cargando…» was
+  ok   the file could not be fetched: the phrase lights up in silence and says the audio could not be loaded
+  ok   with the voice turned off the phrase says so, and where to turn it on again; no tag
+  ok   a phrase without a clip (a1u03d6, phrase 3): the stand-in, «todavía no está grabado», and no tag
+  how each screen was reached:
+    Goal: tap (Y6 «Acerca de», and the progress erased: erased)
+    Placement: NOT REACHED
+    Main: NOT REACHED
+    Today: tap (Y4 a day sealed: what it came to, the mission, «Lo usé»: the day sealed)
+    Levels: NOT REACHED
+    Progress: NOT REACHED
+    Teach: NOT REACHED
+    Compare: NOT REACHED
+    Drill: tap (Y1 the «Decir» round: the round)
+    Exam: NOT REACHED
+    Words: NOT REACHED
+    Reading: NOT REACHED
+    Listening: NOT REACHED
+    WeekTest: hook (Y7 the unit complete, and the first thread woven: the unit complete)
+    Notebook: NOT REACHED
+    Review: NOT REACHED
+    ExamTab: NOT REACHED
+    LevelExam: NOT REACHED
+    Leer: NOT REACHED
+    Escribir: NOT REACHED
+    Hablar: NOT REACHED
+  ok   no console error, console warning, page error or failed request on any page
+
+93 checks passed, 6 failed
+FAILURES:
+- [Y1 the «Decir» round] the last phrase marked, the round is saved as done (say 1) and its last page lists what was said
+    {"done":{"g":2},"t":"¡Lo dijiste vos! 3 frases en voz alta: 2 te salieron y una casi. PRÁCTICA ¡Lo dijiste vos! 3 frases en voz alta: 2 te salieron y una casi. Mba'éichapa reiko, Ana? ¿Cómo andás, Ana? Me salió Jajotopáta, Rosa. Nos vemos, Rosa. Casi Jajotopáta ko ka'aru. Nos vemo"}
+- [Y1 the «Decir» round] back on the day the step «Decir» is done and the exam is next
+    Pasos: Aprender, hecho; Practicar, hecho; Decir, por hacer; Examen, ahora
+- [Y1 the «Decir» round] said later, the round counts and the offer is gone
+    {"g":2}
+- [Y4 a day sealed: what it came to, the mission, «Lo usé»] the sealed day says what it came to: the forms and the words counted from the course, the words written as the words lesson saved them and the phrases said as the round saved them, all three lessons done by taps («Hoy: 2 formas, 7 palabras, 3 escritas y 3 frases dichas.»)
+    {"says":"Semana 1 · Día 2 HOY · DÍA COMPLETO Decir quién: che, nde, ñande, ore TUS TRES LECCIONES · HECHAS Gramática Palabras Lectura ¡Día 2 completo! Quedó sellado en tu tarjeta. Volver 3 4 5 6 Hoy: 2 formas, 7 palabras y 3 escritas. 1 error vuelve mañana al cuaderno. Sigue el día 3. MISIÓN DE HOY Mandá algo en guaraní por WhatsApp. Por ejemplo: Che añe'ẽ guaraníme. Yo hablo guaraní. Copiar Lo usé ¿Un rato más? Emoñe'ẽ Leer Ehai Escribir Eñe'ẽ Hablar","done":{"g":3,"ks":1,"kw":1,"k":1,"kq":7,"kc":7,"kn":3,"kb":1,"r":1}}
+- [Y4 a day sealed: what it came to, the mission, «Lo usé»] the next day, the mission still open, the week path names no mission: its row is for the day the day was sealed
+    {"rows":1,"sealed":{"id":"a1u01d2","on":"2026-12-13"},"used":{"log":[],"more":0},"says":"A1 2 a tu ritmo Semana 1 de 8 Mba'éichapa Saludos y sonidos 3 4 5 6 Día 1 Saludar y despedirse 3 Día 6 Repaso de la semana Día 7 Prueba de la semana formato de examen Últimos 7 días SIGUIENTE · 3 LECCIONES Presentarse: che réra Antes de empezar · 1 min 1 para repasar Misión de hoy Una frase del día "}
+- [Y6 «Acerca de», and the progress erased] the code copied before erasing brings the progress back to the letter: the steps of each day (the round said, the words counted, the round «¿Te acordás?», a day left under way), the day sealed and its date, the log of «lo usé» with the mission's mark, the words written, the days with study, the mistake that waits and the goal's answers
+    {"on":"Main","differ":[{"field":"done","before":{"a1u01d1":{"g":3,"ks":1,"kw":1,"k":1,"r":1,"kq":8,"kc":7,"kn":4,"km":1,"say":1,"kb":1},"a1u01d2":{"g":2,"kq":3,"kc":2,"km":1}},"after":{"a1u01d1":{"g":3,"ks":1,"kw":1,"k":1,"r":1,"kq":8,"kc":7,"kn":4,"km":1,"kb":1},"a1u01d2":{"g":2,"kq":3,"kc":2,"km":1}}},{"field":"sealed","before":{"id":"a1u01d1","on":"2026-12-13"},"after":null}],"other":["born"]}
+FLOWS TEST: 6 problem(s)

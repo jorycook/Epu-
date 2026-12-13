@@ -1,0 +1,27 @@
+per run: rows where NO recogniser hears the letters / rows where BOTH do. per strategy: rows left out / rows with a take both hear right
+ch            41 | P1  6/26 | P2  6/29 | O1  9/20 | O2  7/25 | two_seeds  3/32 | pause_then_onset  4/30 | onset_then_pause  4/30 |
+h             36 | P1  9/18 | P2 12/17 | O1 12/16 | O2 10/18 | two_seeds  8/19 | pause_then_onset  8/21 | onset_then_pause  8/21 |
+mb            31 | P1  4/22 | P2  7/18 | O1  7/11 | O2  8/10 | two_seeds  4/23 | pause_then_onset  3/25 | onset_then_pause  3/25 |
+m             31 | P1  2/21 | P2  4/22 | O1  3/18 | O2  4/15 | two_seeds  2/25 | pause_then_onset  1/27 | onset_then_pause  1/27 |
+nd            29 | P1  5/13 | P2  4/14 | O1  5/14 | O2  6/11 | two_seeds  3/19 | pause_then_onset  2/19 | onset_then_pause  2/19 |
+n             15 | P1  5/ 6 | P2  2/ 9 | O1  2/ 6 | O2  1/ 8 | two_seeds  2/ 9 | pause_then_onset  2/ 9 | onset_then_pause  2/ 9 |
+r             15 | P1  9/ 0 | P2  9/ 0 | O1  1/ 2 | O2  5/ 3 | two_seeds  7/ 0 | pause_then_onset  1/ 2 | onset_then_pause  1/ 2 |
+ñ             13 | P1  3/ 8 | P2  4/ 7 | O1  2/ 4 | O2  4/ 6 | two_seeds  3/ 8 | pause_then_onset  1/ 9 | onset_then_pause  1/ 9 |
+g             11 | P1  7/ 2 | P2  4/ 2 | O1  1/ 7 | O2  0/ 6 | two_seeds  3/ 4 | pause_then_onset  1/ 8 | onset_then_pause  1/ 8 |
+s             10 | P1  2/ 3 | P2  1/ 2 | O1  1/ 7 | O2  0/ 6 | two_seeds  0/ 5 | pause_then_onset  0/ 8 | onset_then_pause  0/ 8 |
+v              5 | P1  2/ 1 | P2  4/ 0 | O1  1/ 1 | O2  3/ 0 | two_seeds  2/ 1 | pause_then_onset  1/ 1 | onset_then_pause  1/ 1 |
+
+1 word(s)    128 | P1 30/63 | P2 30/65 | O1 22/57 | O2 23/55 | two_seeds 22/78 | pause_then_onset 12/85 | onset_then_pause 12/85 |
+2 word(s)    109 | P1 24/57 | P2 27/55 | O1 22/49 | O2 25/53 | two_seeds 15/67 | pause_then_onset 12/74 | onset_then_pause 12/74 |
+ch 1 word     16 | P1  2/ 9 | P2  1/13 | O1  5/ 6 | O2  3/ 6 | two_seeds  1/13 | pause_then_onset  2/10 | onset_then_pause  2/10 |
+h 1 word      21 | P1  3/11 | P2  4/11 | O1  3/11 | O2  3/11 | two_seeds  3/12 | pause_then_onset  2/14 | onset_then_pause  2/14 |
+mb 1 word     17 | P1  4/11 | P2  6/ 8 | O1  4/ 6 | O2  4/ 6 | two_seeds  4/11 | pause_then_onset  3/12 | onset_then_pause  3/12 |
+m 1 word      17 | P1  1/11 | P2  1/14 | O1  2/ 9 | O2  3/ 8 | two_seeds  1/15 | pause_then_onset  1/14 | onset_then_pause  1/14 |
+nd 1 word     11 | P1  1/ 6 | P2  1/ 7 | O1  2/ 5 | O2  1/ 5 | two_seeds  1/ 8 | pause_then_onset  0/ 8 | onset_then_pause  0/ 8 |
+n 1 word       5 | P1  0/ 3 | P2  0/ 4 | O1  0/ 4 | O2  0/ 2 | two_seeds  0/ 4 | pause_then_onset  0/ 4 | onset_then_pause  0/ 4 |
+r 1 word       7 | P1  6/ 0 | P2  5/ 0 | O1  1/ 0 | O2  2/ 1 | two_seeds  4/ 0 | pause_then_onset  1/ 0 | onset_then_pause  1/ 0 |
+ñ 1 word      11 | P1  3/ 6 | P2  4/ 5 | O1  2/ 2 | O2  4/ 4 | two_seeds  3/ 6 | pause_then_onset  1/ 7 | onset_then_pause  1/ 7 |
+g 1 word      10 | P1  6/ 2 | P2  4/ 2 | O1  1/ 6 | O2  0/ 6 | two_seeds  3/ 4 | pause_then_onset  1/ 7 | onset_then_pause  1/ 7 |
+s 1 word       9 | P1  2/ 3 | P2  1/ 1 | O1  1/ 7 | O2  0/ 6 | two_seeds  0/ 4 | pause_then_onset  0/ 8 | onset_then_pause  0/ 8 |
+v 1 word       4 | P1  2/ 1 | P2  3/ 0 | O1  1/ 1 | O2  3/ 0 | two_seeds  2/ 1 | pause_then_onset  1/ 1 | onset_then_pause  1/ 1 |
+all          237 | P1 54/120 | P2 57/120 | O1 44/106 | O2 48/108 | two_seeds 37/145 | pause_then_onset 24/159 | onset_then_pause 24/159 |

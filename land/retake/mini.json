@@ -1,0 +1,78 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "Every clip the course needs: key (what the screens ask gn-sound.js for), voice (F the woman, the main voice; M the man; N the narrator, in Spanish), text, es, lang, where, file (the unit file make-sound.mjs puts it in), order (the suggested recording order; none for a row with \"same\", said already under that key, for a row with \"parts\", put together from those keys, and for the tone; the slower takes come after the rest, and the recordings no screen plays today last of all), unused (true on a key no screen asks for today: of the two words of a sound pair the Words step plays one, always the same, and the other word is the unused one. It stays in the list, and is recorded, because a pair needs both voices if its words, and with them the word that plays, ever change; its recording comes last in the order unless a key in use shares it through \"same\"). Rights: the recordings a person makes of this list in the studio (docs/estudio) are released under CC BY 4.0, with the speaker credited (notes/G4-resources-licensing.md §6). The synthetic voice's clips are not: the list in their folder (sound/A1/voz/manifest.json) says under what they are.",
+ "voices": {
+  "F": "mujer, voz principal: palabras, ejemplos, pares y carteles",
+  "M": "hombre: sus líneas de los diálogos",
+  "N": "narrador en castellano: consignas y números de las opciones"
+ },
+ "files": [
+  "gn-sound-a1-u01.js",
+  "gn-sound-a1-u02.js",
+  "gn-sound-a1-u03.js",
+  "gn-sound-a1-u04.js",
+  "gn-sound-a1-u05.js",
+  "gn-sound-pl.js",
+  "gn-sound-a1-x.js",
+  "gn-sound-sp.js"
+ ],
+ "count": {
+  "rows": 961,
+  "toRecord": 650,
+  "slow": 55,
+  "byVoice": {
+   "F": 536,
+   "M": 85,
+   "N": 29
+  },
+  "composed": 79,
+  "same": 231,
+  "unused": 105,
+  "toRecordUnused": 29
+ },
+ "clips": [
+  {
+   "key": "a1u01t.20.l0",
+   "voice": "F",
+   "text": "Oĩpa mandi'o?",
+   "es": "¿Hay mandioca?",
+   "lang": "gn",
+   "where": "U1 · prueba de la semana · pregunta 20 · línea 1 de 1",
+   "file": "gn-sound-a1-u01.js",
+   "order": 640
+  },
+  {
+   "key": "a1u01t.20",
+   "parts": [
+    "a1u01t.20.l0"
+   ],
+   "voice": "F",
+   "text": "Oĩpa mandi'o?",
+   "es": "¿Hay mandioca?",
+   "where": "U1 · prueba de la semana · pregunta 20",
+   "file": "gn-sound-a1-u01.js"
+  },
+  {
+   "key": "a1u02t.19.l0",
+   "voice": "F",
+   "text": "Moõguipa reju, Juan?",
+   "es": "¿De dónde venís, Juan?",
+   "lang": "gn",
+   "where": "U2 · prueba de la semana · pregunta 19 · línea 1 de 1",
+   "file": "gn-sound-a1-u02.js",
+   "order": 641
+  },
+  {
+   "key": "a1u02t.19",
+   "parts": [
+    "a1u02t.19.l0"
+   ],
+   "voice": "F",
+   "text": "Moõguipa reju, Juan?",
+   "es": "¿De dónde venís, Juan?",
+   "where": "U2 · prueba de la semana · pregunta 19",
+   "file": "gn-sound-a1-u02.js"
+  }
+ ]
+}

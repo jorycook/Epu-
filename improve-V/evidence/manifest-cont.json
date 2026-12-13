@@ -1,0 +1,362 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "continuants",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 35,
+ "clips": [
+  {
+   "key": "cont01.f",
+   "voice": "F",
+   "text": "vosa",
+   "es": "",
+   "lang": "gn",
+   "where": "v",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "cont02.f",
+   "voice": "F",
+   "text": "viru",
+   "es": "",
+   "lang": "gn",
+   "where": "v",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "cont03.f",
+   "voice": "F",
+   "text": "vaka",
+   "es": "",
+   "lang": "gn",
+   "where": "v",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "cont04.f",
+   "voice": "F",
+   "text": "vy'a guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "v",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "cont05.f",
+   "voice": "F",
+   "text": "vúrro",
+   "es": "",
+   "lang": "gn",
+   "where": "v",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "cont06.f",
+   "voice": "F",
+   "text": "voi",
+   "es": "",
+   "lang": "gn",
+   "where": "v",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "cont07.f",
+   "voice": "F",
+   "text": "vera",
+   "es": "",
+   "lang": "gn",
+   "where": "v",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "cont08.f",
+   "voice": "F",
+   "text": "sa'i",
+   "es": "",
+   "lang": "gn",
+   "where": "s",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "cont09.f",
+   "voice": "F",
+   "text": "so'o",
+   "es": "",
+   "lang": "gn",
+   "where": "s",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "cont10.f",
+   "voice": "F",
+   "text": "sevói",
+   "es": "",
+   "lang": "gn",
+   "where": "s",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "cont11.f",
+   "voice": "F",
+   "text": "sópa",
+   "es": "",
+   "lang": "gn",
+   "where": "s",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "cont12.f",
+   "voice": "F",
+   "text": "sa'yju",
+   "es": "",
+   "lang": "gn",
+   "where": "s",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "cont13.f",
+   "voice": "F",
+   "text": "sy",
+   "es": "",
+   "lang": "gn",
+   "where": "s",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "cont14.f",
+   "voice": "F",
+   "text": "ñu",
+   "es": "",
+   "lang": "gn",
+   "where": "ñ",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "cont15.f",
+   "voice": "F",
+   "text": "ñúme",
+   "es": "",
+   "lang": "gn",
+   "where": "ñ",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "cont16.f",
+   "voice": "F",
+   "text": "ñemuhára",
+   "es": "",
+   "lang": "gn",
+   "where": "ñ",
+   "file": "gn-sound-try.js",
+   "order": 16
+  },
+  {
+   "key": "cont17.f",
+   "voice": "F",
+   "text": "ñe'ẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "ñ",
+   "file": "gn-sound-try.js",
+   "order": 17
+  },
+  {
+   "key": "cont18.f",
+   "voice": "F",
+   "text": "ñandu",
+   "es": "",
+   "lang": "gn",
+   "where": "ñ",
+   "file": "gn-sound-try.js",
+   "order": 18
+  },
+  {
+   "key": "cont19.f",
+   "voice": "F",
+   "text": "he",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 19
+  },
+  {
+   "key": "cont20.f",
+   "voice": "F",
+   "text": "hũ",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 20
+  },
+  {
+   "key": "cont21.f",
+   "voice": "F",
+   "text": "hi'ag̃ui",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 21
+  },
+  {
+   "key": "cont22.f",
+   "voice": "F",
+   "text": "ha'eño",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 22
+  },
+  {
+   "key": "cont23.f",
+   "voice": "F",
+   "text": "haku",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 23
+  },
+  {
+   "key": "cont24.f",
+   "voice": "F",
+   "text": "he'ẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 24
+  },
+  {
+   "key": "cont25.f",
+   "voice": "F",
+   "text": "chero'y",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 25
+  },
+  {
+   "key": "cont26.f",
+   "voice": "F",
+   "text": "chipa",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 26
+  },
+  {
+   "key": "cont27.f",
+   "voice": "F",
+   "text": "chemandu'a",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 27
+  },
+  {
+   "key": "cont28.f",
+   "voice": "F",
+   "text": "mante",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 28
+  },
+  {
+   "key": "cont29.f",
+   "voice": "F",
+   "text": "mesa",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 29
+  },
+  {
+   "key": "cont30.f",
+   "voice": "F",
+   "text": "mbo'y",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 30
+  },
+  {
+   "key": "cont31.f",
+   "voice": "F",
+   "text": "mboy",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 31
+  },
+  {
+   "key": "cont32.f",
+   "voice": "F",
+   "text": "nde réra",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 32
+  },
+  {
+   "key": "cont33.f",
+   "voice": "F",
+   "text": "ndaipóri",
+   "es": "",
+   "lang": "gn",
+   "where": "other",
+   "file": "gn-sound-try.js",
+   "order": 33
+  },
+  {
+   "key": "cont34.m",
+   "voice": "M",
+   "text": "Vosa.",
+   "es": "",
+   "lang": "gn",
+   "where": "v man",
+   "file": "gn-sound-try.js",
+   "order": 34
+  },
+  {
+   "key": "cont35.m",
+   "voice": "M",
+   "text": "Viru.",
+   "es": "",
+   "lang": "gn",
+   "where": "v man",
+   "file": "gn-sound-try.js",
+   "order": 35
+  }
+ ]
+}

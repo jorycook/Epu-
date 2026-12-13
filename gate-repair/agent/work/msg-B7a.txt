@@ -1,0 +1,10 @@
+Marks of «lo usé» and a test left under way count as progress, and a plan cannot count days nobody studied as days behind
+
+A progress that held nothing but «lo usé» marks, or nothing but a week test or mini exam left under way, counted as no progress at all: its code was refused where it was pasted, the install page did not offer to take it along, and an erase kept no way back to it. No learner comes to such a save by taps, since both need a plan, but each is something a learner did. They count now, with everything else a learner did; a sitting of the level exam with nothing handed in counted already. The last day sealed, which says nothing without its day's steps, is not asked.
+
+A plan made again part way through a level keeps how many sessions its learner had behind them. Read from a save, that number is now never more than the sessions done in a row from the level's first. A save with a larger one, which the app never writes, dated sessions nobody did before the plan's start, and Progreso said «45 días atrás» of a plan begun the same day.
+
+The flows test (part R, steps R18 and R19) asks the app's own doors about both saves and walks the plan; both steps fail on the build before this change.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

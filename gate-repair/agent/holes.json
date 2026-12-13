@@ -1,0 +1,682 @@
+{
+ "App.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Build.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Compare.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Drill.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Escribir.dc.html": {
+  "alone": [
+   "c.badgeA",
+   "c.badgeL",
+   "c.badgeTf",
+   "c.ring",
+   "c.text",
+   "c.tf",
+   "c.tickO",
+   "c.upO"
+  ],
+  "app:fresh": [
+   "c.badgeA",
+   "c.badgeL",
+   "c.badgeTf",
+   "c.ring",
+   "c.text",
+   "c.tf",
+   "c.tickO",
+   "c.upO"
+  ],
+  "app:sample": [
+   "c.badgeA",
+   "c.badgeL",
+   "c.badgeTf",
+   "c.ring",
+   "c.text",
+   "c.tf",
+   "c.tickO",
+   "c.upO"
+  ],
+  "moment from EscribirFall.dc.html {\"demo\":\"fall\"}": [
+   "c.badgeA",
+   "c.badgeL",
+   "c.badgeTf",
+   "c.ring",
+   "c.text",
+   "c.tf",
+   "c.tickO",
+   "c.upO",
+   "s.alpha",
+   "s.pts",
+   "s.rot"
+  ]
+ },
+ "EscribirFall.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Exam.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": [],
+  "moment from ExamResult.dc.html {\"view\":\"result\"}": [
+   "g.blank",
+   "g.text"
+  ]
+ },
+ "ExamFull.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "ExamListening.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "ExamMediation.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "ExamReading.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "ExamResult.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "ExamSpeaking.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "ExamTab.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Goal.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": [],
+  "moment from GoalPlan.dc.html {\"view\":\"plan\"}": [],
+  "moment from GoalStart.dc.html {\"view\":\"start\"}": []
+ },
+ "GoalPlan.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "GoalStart.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Hablar.dc.html": {
+  "alone": [
+   "g.alpha",
+   "g.badgeA",
+   "g.badgeL",
+   "g.badgeTf",
+   "g.bw",
+   "g.d",
+   "g.fs",
+   "g.gn",
+   "g.h",
+   "g.left",
+   "g.ring",
+   "g.rot",
+   "g.tickO",
+   "g.top",
+   "g.upO",
+   "g.w",
+   "t.t"
+  ],
+  "app:fresh": [
+   "g.alpha",
+   "g.badgeA",
+   "g.badgeL",
+   "g.badgeTf",
+   "g.bw",
+   "g.d",
+   "g.fs",
+   "g.gn",
+   "g.h",
+   "g.left",
+   "g.ring",
+   "g.rot",
+   "g.tickO",
+   "g.top",
+   "g.upO",
+   "g.w"
+  ],
+  "app:sample": [
+   "g.alpha",
+   "g.badgeA",
+   "g.badgeL",
+   "g.badgeTf",
+   "g.bw",
+   "g.d",
+   "g.fs",
+   "g.gn",
+   "g.h",
+   "g.left",
+   "g.ring",
+   "g.rot",
+   "g.tickO",
+   "g.top",
+   "g.upO",
+   "g.w"
+  ],
+  "moment from HablarCompare.dc.html {\"demo\":\"compare\"}": [
+   "g.alpha",
+   "g.badgeA",
+   "g.badgeL",
+   "g.badgeTf",
+   "g.bw",
+   "g.d",
+   "g.fs",
+   "g.gn",
+   "g.h",
+   "g.left",
+   "g.ring",
+   "g.rot",
+   "g.tickO",
+   "g.top",
+   "g.upO",
+   "g.w",
+   "l.t",
+   "s.alpha",
+   "s.left",
+   "s.pts",
+   "s.rot",
+   "s.top",
+   "t.alpha",
+   "t.bg",
+   "t.border",
+   "t.color",
+   "t.es",
+   "t.esFs",
+   "t.frame",
+   "t.fs",
+   "t.gn",
+   "t.h",
+   "t.left",
+   "t.off",
+   "t.rot",
+   "t.shadow",
+   "t.tap",
+   "t.top",
+   "t.w"
+  ]
+ },
+ "HablarCompare.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Icon.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Leer.dc.html": {
+  "alone": [
+   "g.line"
+  ],
+  "app:fresh": [
+   "g.line"
+  ],
+  "app:sample": [
+   "g.line"
+  ],
+  "moment from LeerSettings.dc.html {\"view\":\"settings\"}": [
+   "g.line"
+  ]
+ },
+ "LeerHeld.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "LeerSettings.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "LevelExam.dc.html": {
+  "alone": [
+   "g.aria",
+   "g.fill",
+   "g.ink",
+   "g.name",
+   "g.parts",
+   "g.pct",
+   "g.sub",
+   "g.w",
+   "o.aria",
+   "p.icon",
+   "p.name",
+   "p.pct",
+   "p.status",
+   "p.verdict",
+   "r.ask",
+   "r.askFont",
+   "r.askLang",
+   "r.bad",
+   "r.es",
+   "r.fullFont",
+   "r.fullLang",
+   "r.guide",
+   "r.hasScript",
+   "r.icon",
+   "r.ink",
+   "r.open",
+   "r.opts",
+   "r.right",
+   "r.script",
+   "r.title",
+   "r.toggle",
+   "r.toggleLabel",
+   "r.val",
+   "r.verdict",
+   "r.why",
+   "r.yours",
+   "t.es",
+   "t.shadow"
+  ],
+  "app:fresh": [
+   "g.aria",
+   "g.fill",
+   "g.ink",
+   "g.name",
+   "g.parts",
+   "g.pct",
+   "g.sub",
+   "g.w",
+   "o.aria",
+   "p.icon",
+   "p.name",
+   "p.pct",
+   "p.status",
+   "p.verdict",
+   "r.ask",
+   "r.askFont",
+   "r.askLang",
+   "r.bad",
+   "r.es",
+   "r.fullFont",
+   "r.fullLang",
+   "r.guide",
+   "r.hasScript",
+   "r.icon",
+   "r.ink",
+   "r.open",
+   "r.opts",
+   "r.right",
+   "r.script",
+   "r.title",
+   "r.toggle",
+   "r.toggleLabel",
+   "r.val",
+   "r.verdict",
+   "r.why",
+   "r.yours",
+   "t.es",
+   "t.shadow"
+  ],
+  "app:sample": [
+   "g.aria",
+   "g.fill",
+   "g.ink",
+   "g.name",
+   "g.parts",
+   "g.pct",
+   "g.sub",
+   "g.w",
+   "o.aria",
+   "p.icon",
+   "p.name",
+   "p.pct",
+   "p.status",
+   "p.verdict",
+   "r.ask",
+   "r.askFont",
+   "r.askLang",
+   "r.bad",
+   "r.es",
+   "r.fullFont",
+   "r.fullLang",
+   "r.guide",
+   "r.hasScript",
+   "r.icon",
+   "r.ink",
+   "r.open",
+   "r.opts",
+   "r.right",
+   "r.script",
+   "r.title",
+   "r.toggle",
+   "r.toggleLabel",
+   "r.val",
+   "r.verdict",
+   "r.why",
+   "r.yours",
+   "t.es",
+   "t.shadow"
+  ],
+  "moment from ExamFull.dc.html {\"view\":\"result\"}": [
+   "o.aria",
+   "p.icon",
+   "p.status",
+   "p.verdict",
+   "r.ask",
+   "r.askFont",
+   "r.askLang",
+   "r.bad",
+   "r.es",
+   "r.fullFont",
+   "r.fullLang",
+   "r.guide",
+   "r.hasScript",
+   "r.icon",
+   "r.ink",
+   "r.open",
+   "r.opts",
+   "r.right",
+   "r.script",
+   "r.title",
+   "r.toggle",
+   "r.toggleLabel",
+   "r.val",
+   "r.verdict",
+   "r.why",
+   "r.yours",
+   "t.es",
+   "t.shadow"
+  ],
+  "moment from ExamListening.dc.html {\"view\":\"listening\"}": [
+   "g.aria",
+   "g.fill",
+   "g.ink",
+   "g.name",
+   "g.parts",
+   "g.pct",
+   "g.sub",
+   "g.w",
+   "o.aria",
+   "p.icon",
+   "p.name",
+   "p.pct",
+   "p.status",
+   "p.verdict",
+   "r.ask",
+   "r.askFont",
+   "r.askLang",
+   "r.bad",
+   "r.es",
+   "r.fullFont",
+   "r.fullLang",
+   "r.guide",
+   "r.hasScript",
+   "r.icon",
+   "r.ink",
+   "r.open",
+   "r.opts",
+   "r.right",
+   "r.script",
+   "r.title",
+   "r.toggle",
+   "r.toggleLabel",
+   "r.val",
+   "r.verdict",
+   "r.why",
+   "r.yours",
+   "t.es",
+   "t.shadow"
+  ],
+  "moment from ExamMediation.dc.html {\"view\":\"mediation\"}": [
+   "g.aria",
+   "g.fill",
+   "g.ink",
+   "g.name",
+   "g.parts",
+   "g.pct",
+   "g.sub",
+   "g.w",
+   "o.aria",
+   "p.icon",
+   "p.name",
+   "p.pct",
+   "p.status",
+   "p.verdict",
+   "r.ask",
+   "r.askFont",
+   "r.askLang",
+   "r.bad",
+   "r.es",
+   "r.fullFont",
+   "r.fullLang",
+   "r.guide",
+   "r.hasScript",
+   "r.icon",
+   "r.ink",
+   "r.open",
+   "r.opts",
+   "r.right",
+   "r.script",
+   "r.title",
+   "r.toggle",
+   "r.toggleLabel",
+   "r.val",
+   "r.verdict",
+   "r.why",
+   "r.yours",
+   "t.es",
+   "t.shadow"
+  ],
+  "moment from ExamReading.dc.html {\"view\":\"reading\"}": [
+   "g.aria",
+   "g.fill",
+   "g.ink",
+   "g.name",
+   "g.parts",
+   "g.pct",
+   "g.sub",
+   "g.w",
+   "o.aria",
+   "p.icon",
+   "p.name",
+   "p.pct",
+   "p.status",
+   "p.verdict",
+   "r.ask",
+   "r.askFont",
+   "r.askLang",
+   "r.bad",
+   "r.es",
+   "r.fullFont",
+   "r.fullLang",
+   "r.guide",
+   "r.hasScript",
+   "r.icon",
+   "r.ink",
+   "r.open",
+   "r.opts",
+   "r.right",
+   "r.script",
+   "r.title",
+   "r.toggle",
+   "r.toggleLabel",
+   "r.val",
+   "r.verdict",
+   "r.why",
+   "r.yours",
+   "t.es",
+   "t.shadow"
+  ],
+  "moment from ExamSpeaking.dc.html {\"view\":\"speaking\"}": [
+   "g.aria",
+   "g.fill",
+   "g.ink",
+   "g.name",
+   "g.parts",
+   "g.pct",
+   "g.sub",
+   "g.w",
+   "o.aria",
+   "p.icon",
+   "p.name",
+   "p.pct",
+   "p.status",
+   "p.verdict",
+   "r.ask",
+   "r.askFont",
+   "r.askLang",
+   "r.bad",
+   "r.es",
+   "r.fullFont",
+   "r.fullLang",
+   "r.guide",
+   "r.hasScript",
+   "r.icon",
+   "r.ink",
+   "r.open",
+   "r.opts",
+   "r.right",
+   "r.script",
+   "r.title",
+   "r.toggle",
+   "r.toggleLabel",
+   "r.val",
+   "r.verdict",
+   "r.why",
+   "r.yours",
+   "t.es",
+   "t.shadow"
+  ]
+ },
+ "Levels.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Listening.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Main.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Mascot.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Notebook.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Placement.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": [],
+  "moment from PlacementResult.dc.html {\"view\":\"result\"}": []
+ },
+ "PlacementResult.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Progress.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Reading.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Review.dc.html": {
+  "alone": [
+   "p.t"
+  ],
+  "app:fresh": [
+   "p.t"
+  ],
+  "app:sample": [
+   "p.t"
+  ]
+ },
+ "Rules.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Sound.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Spell.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Teach.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Today.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": [],
+  "moment from TodaySealed.dc.html {\"view\":\"sealed\"}": []
+ },
+ "TodaySealed.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "WeekTest.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ },
+ "Words.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": [],
+  "moment from Sound.dc.html {\"view\":\"sound\"}": [],
+  "moment from WordsSpell.dc.html {\"view\":\"spell\"}": []
+ },
+ "WordsSpell.dc.html": {
+  "alone": [],
+  "app:fresh": [],
+  "app:sample": []
+ }
+}
