@@ -2326,6 +2326,9 @@ async function fontsUsed(page, cdp, facts) {
       };
       const WEAK = Object.assign({}, BACK, { tests: { a1u01t: Object.assign(result('a1u01t'), { score: 14, areas: { vocab: { right: 3, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 1, of: 3 } } }) } });
       const LATE = Object.assign({}, WEAK, { plan: { start: day(-80), target: day(-3), pace: 'fit', minutes: 15 } });
+      /* the weak area's step when the session in use is a week test (the second week's days done, its test next): the
+         button leads to the test's own page and says so, «A la prueba», where «Practicar» had no lesson to open */
+      const ATTEST = more.three[1] && more.three[1].test ? Object.assign({}, WEAK, { done: fill(more.week1.concat(more.three[1].days)) }) : null;
       /* the weak area's step at its longest: three week tests taken with half of the grammar right in each, so its
          title takes two lines («Gramática: 12 de 24,» and «bajo la línea») and the line under it two more, behind the
          plan (a state only while a fourth week is written: else the learner is up to date with what is written) */
@@ -2339,6 +2342,7 @@ async function fontsUsed(page, cdp, facts) {
         ['Progress', 'back after days', BACK, 'Rearmar mi plan', listFits],
         ['Progress', 'behind the plan, a weak area', WEAK, ', bajo la línea', listFits],
         ['Progress', 'past the date, a weak area', LATE, 'fecha pasada', listFits],
+        ...(ATTEST ? [['Progress', 'behind the plan, a weak area, the week test next', ATTEST, 'A la prueba', listFits]] : []),
         ...(GRAM ? [['Progress', 'behind the plan, a weak area whose step takes four lines', GRAM, more.grammar + ': ' + half.right + ' de ' + half.of + ', bajo la línea', listFits]] : []),
         ['Goal', 'a plan that exists', BACK, 'Guardar el plan'],
         ['Main', 'the end of the written path', END, 'MIENTRAS TANTO'],

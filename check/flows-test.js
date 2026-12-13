@@ -4468,6 +4468,62 @@ async function partR(browser) {
     await ctx.close();
   });
 
+  await step('R21 Progreso\'s step for an area under the line, when the session in use is a week test', async () => {
+    /* «Practicar» opens the lesson of the session in use. A week test has no lessons: with the test next and no day
+       picked, the learner landed on «En preparación · La práctica de este día todavía no está escrita» */
+    const U = W.units[0];
+    const U2 = W.units[1];
+    if (!U2) { skip('fewer than two whole units are written: the week test as the session in use, with an area under the line, is not walked'); return; }
+    const names = await (async () => { ctx = await phone(browser); page = await newPage(ctx, 'the areas\' names'); await go(page, '?gntest&screen=Main' + q({ plan })); const x = await page.evaluate(() => ({ grammar: window.gnCourse.area('grammar').es })); await ctx.close(); return x; })();
+    const low = [5, 3, 3, 3];
+    const fill = (ids) => { const d = {}; ids.forEach((id) => { d[id] = FULL; }); return d; };
+    /* the step's card as it is drawn: its words, its button, and whether the two keep apart inside the card */
+    const stepNow = (pg) => pg.evaluate(() => {
+      const k = [...document.querySelectorAll('#gn-stage div')].filter((d) => !d.children.length && d.textContent.trim() === 'PRÓXIMO PASO')[0];
+      const col = k && k.parentElement;
+      const card = col && col.parentElement;
+      if (!card) return null;
+      const a = card.querySelector('a');
+      const said = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+      const cb = col.getBoundingClientRect();
+      const ab = a ? a.getBoundingClientRect() : null;
+      const box = card.getBoundingClientRect();
+      const words = (el) => { const r = document.createRange(); r.selectNodeContents(el); return Math.max(0, ...[...r.getClientRects()].map((x) => x.right)); };
+      return { title: said(col.children[1]), sub: said(col.children[2]), cta: said(a), href: a ? a.getAttribute('href') : '', ctaH: ab ? Math.round(ab.height) : 0, ctaW: ab ? Math.round(ab.width) : 0, past: Math.round(Math.max(0, ...[...col.children].map((el) => words(el) - cb.right))), apart: ab ? Math.round(ab.left - cb.right) : -1, inside: !!ab && ab.right <= box.right - 8 && ab.left > box.left, label: a ? Math.round(a.scrollWidth - a.clientWidth) : 0 };
+    });
+    const title = `${names.grammar}: ${low[1]} de 8, bajo la línea`;
+    /* 1 · the week test is next, no session picked */
+    ({ ctx, page } = await learner('an area under the line, the week test next', { plan: { start: iso(-14), target: null, pace: 'fit', minutes: 30 }, done: fill(U.days.concat(U2.days)), tests: { [U.test]: result(U.test, low) }, seen: [iso(-1)] }));
+    await toTab(page, 'Progreso');
+    let st = await stepNow(page);
+    const SAYS = 'Sigue la prueba de la semana: la vuelve a medir.';
+    check(!!st && st.title === title && st.sub === SAYS && st.cta === 'A la prueba' && st.href === 'WeekTest.dc.html', `with the week test next and an area under the line, the step says «${title}», «${SAYS}», and its button says where it leads: «A la prueba»`, st);
+    check(!!st && st.ctaH >= 44 && st.ctaW >= 44 && st.past === 0 && st.apart >= 8 && st.inside && st.label <= 0, 'the words fit: the title and its line end before the button, the button is 44 px and stands inside the card', st);
+    await shot(page, 'R21-progreso-the-week-test-next');
+    await tap(page, { sel: '#gn-stage a[href="' + ((st && st.href) || 'WeekTest.dc.html') + '"]:has-text("' + ((st && st.cta) || 'A la prueba') + '")' }, 800);
+    t = await text(page);
+    s = await saved(page);
+    check((await screenOf(page)) === 'WeekTest' && /Empezar la prueba/.test(t) && !/En preparación/.test(t) && s.cur === U2.test && s.set === 'test', 'the button opens the week test\'s own page («Empezar la prueba»), with that test picked: no lesson that is not written', { on: await screenOf(page), text: t.slice(0, 160), cur: s.cur, set: s.set });
+    await ctx.close();
+    /* 2 · a day is next: «Practicar», as before, opens that day's practice */
+    ({ ctx, page } = await learner('an area under the line, a day next', { plan: { start: iso(-8), target: null, pace: 'fit', minutes: 30 }, done: fill(U.days), tests: { [U.test]: result(U.test, low) }, seen: [iso(-1)] }));
+    await toTab(page, 'Progreso');
+    st = await stepNow(page);
+    await tap(page, exact('Practicar'), 800);
+    t = await text(page);
+    check(!!st && st.title === title && st.cta === 'Practicar' && /Mientras, practicá\./.test(st.sub) && (await screenOf(page)) === 'Drill' && !/En preparación/.test(t), 'with a day next the step keeps «Practicar», and it opens that day\'s practice', { st, on: await screenOf(page), text: t.slice(0, 120) });
+    await ctx.close();
+    /* 3 · a pick left on a week test that has its result (a save can hold one): the practice is the next day's */
+    ({ ctx, page } = await learner('an area under the line, a pick left on a test that is taken', { plan: { start: iso(-8), target: null, pace: 'fit', minutes: 30 }, cur: U.test, set: 'test', done: fill(U.days), tests: { [U.test]: result(U.test, low) }, seen: [iso(-1)] }));
+    await toTab(page, 'Progreso');
+    st = await stepNow(page);
+    if (st && st.cta === 'Practicar') await tap(page, exact('Practicar'), 800);
+    t = await text(page);
+    s = await saved(page);
+    check(!!st && st.cta === 'Practicar' && (await screenOf(page)) === 'Drill' && !/En preparación/.test(t) && s.cur === U2.days[0], 'with the session picked left on a week test that has its result, «Practicar» opens the practice of the day that is next, and picks that day', { st, on: await screenOf(page), text: t.slice(0, 120), cur: s.cur });
+    await ctx.close();
+  });
+
   return {};
 }
 

@@ -417,7 +417,10 @@ paso" card linking to the weakest area (red CTA "Practicar"; its title says wher
 línea", and the line under it what will move it: "La próxima prueba de la semana la vuelve a medir. Mientras, practicá." while
 a week test is still ahead in what is written, "Practicá con las lecciones de esta área." when none is. It promises no count
 of answers: the bars come from the week tests, and a week test is not taken again. A title that does not fit on one line
-breaks after its comma, "Gramática: 12 de 24," and "bajo la línea", and never inside the count), else to the next session, else, with no day left to do,
+breaks after its comma, "Gramática: 12 de 24," and "bajo la línea", and never inside the count. "Practicar" opens the lesson
+of the session in use, and a week test has none: when the session in use is a week test still to take, the line reads
+"Sigue la prueba de la semana: la vuelve a medir." and the button, "A la prueba", leads to that test's own page; a pick left
+on a test that has its result leads to the practice of the next day, which it picks), else to the next session, else, with no day left to do,
 to a mini exam that is open and not taken yet ("Sigue: Mini examen 1 · 20 preguntas, 20 min", "Abrir" → the Examen
 tab); the «lo usé» log (G6 §6, G3 "Lo usé"): "Hoy usé el guaraní", toggle chips for today (familia · trabajo ·
 calle · WhatsApp), self-reported, never checked, with the count at the right of the heading (below); footnote "Es una
