@@ -59,6 +59,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </sc-for>
 </div>
 <div style="flex-grow: 1"></div>
+<sc-if value="{{ hears }}" hint-placeholder-val="{{ true }}"><div style="flex-shrink: 0; margin-bottom: 10px; font-size: 13px; font-weight: 500; line-height: 1.45; color: #5A6382; text-align: center; text-wrap: balance">{{ hearLine }}</div></sc-if>
 <sc-if value="{{ going }}" hint-placeholder-val="{{ false }}"><div style="flex-shrink: 0; margin-bottom: 10px; font-size: 13px; font-weight: 700; line-height: 1.45; text-align: center">{{ goingLine }}</div></sc-if>
 <a href="Exam.dc.html" onClick="{{ start }}" style="flex-shrink: 0; height: 54px; border-radius: 16px; background: #1B2440; border: 2px solid #1B2440; box-shadow: 0 4px 0 #2F4FD0; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center"><sc-if value="{{ fromStart }}" hint-placeholder-val="{{ true }}"><span><span lang="gn">Ñepyrũ</span> · Empezar la prueba</span></sc-if><sc-if value="{{ going }}" hint-placeholder-val="{{ false }}"><span><span lang="gn">Eku'ejey</span> · Seguir con la prueba</span></sc-if></a>
 </sc-if>
@@ -176,7 +177,14 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
    where the mistakes went. The test itself runs on Exam with set 'test', which saves { result } and comes back here.
    A test left under way (the app's `runs`, kept by the runner under the test's id) is offered on the intro: one line
    says the question reached, of how many, and the time left («Vas por la pregunta 6 de 20 y te quedan 14:26.»), and
-   the button reads «Seguir con la prueba» in the place of «Empezar la prueba». The runner opens it where it was. */
+   the button reads «Seguir con la prueba» in the place of «Empezar la prueba». The runner opens it where it was.
+   Some of a test's questions are heard (gnCourse.heard: a week test's «Escucha»). The intro says so before the clock
+   starts, in one line over the button (over the line of a test left under way, where there is one), counted from
+   the test's questions and from where the clip of each stands (gnCourse.soundState): how many are heard, and that a
+   learner who cannot listen now reads them («3 preguntas se escuchan. Si no podés escuchar ahora, las leés.»); or,
+   when none of them has a clip to play, why, in the engine's own opening words, and that they are read («Apagaste
+   la voz sintética: las 3 preguntas de escucha se leen.», and likewise «Todavía no está grabado: …» and «No se pudo
+   cargar el audio: …»). A test with no such question has no line. */
 /* the week test's clock, when the engine does not say it (gnCourse.TEST_SECONDS) */
 const TEST_SECONDS = 1200;
 const AREA_KEYS = ['vocab', 'grammar', 'reading', 'listening', 'mediation', 'sound'];
@@ -208,6 +216,18 @@ function fmt(sec) {
   return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60);
 }
 function questions(n) { return n === 1 ? '1 pregunta' : n + ' preguntas'; }
+/* The intro's line about the questions that are heard. stands: where the clip of each of them stands (gnCourse.soundState).
+   One that is in, or on its way, is heard; when none is, the line gives the reason (the one the learner can do
+   something about first: the voice turned off, then a file that could not be loaded, then nothing recorded yet) */
+function hearing(C, stands) {
+  const n = stands.length;
+  if (!n) return '';
+  const hear = stands.filter((x) => x === 'in' || x === 'coming').length;
+  if (hear === 1) return '1 pregunta se escucha. Si no podés escuchar ahora, la leés.';
+  if (hear > 1) return hear + ' preguntas se escuchan. Si no podés escuchar ahora, las leés.';
+  const why = ['off', 'failed', 'none'].filter((x) => stands.indexOf(x) >= 0)[0] || 'none';
+  return C.soundWhy(why) + (n === 1 ? ': la pregunta de escucha se lee.' : ': las ' + n + ' preguntas de escucha se leen.');
+}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -232,6 +252,10 @@ class Component extends DCLogic {
       const test = (Array.isArray(unit.test) ? unit.test : []).map((x) => (typeof x === 'string' ? C.item(x) : x)).filter((x) => x && typeof x === 'object');
       const counts = {};
       test.forEach((it) => { const k = C.area(it.area).key; counts[k] = (counts[k] || 0) + 1; });
+      /* the questions of the test that are heard, and where the clip of each stands now: asked of the engine at every
+         drawing of the intro (the shell draws the screen again when a sound file comes in, fails or is late), and
+         only there: a result asks for no sound file */
+      const hearLine = res ? '' : hearing(C, test.filter((it) => C.askable(it) && C.heard(it)).map((it) => C.soundState(it.clip || it.id)));
       /* the level's ñandutí as this result leaves it, for the unit that is whole: its petals, this unit's own drawn apart */
       let ro = { label: '', frameOpacity: 1, rimOpacity: 0, rimD: 'M0 0', off: 'M0 0', on: 'M0 0', before: 'M0 0', spokes: 'M0 0' };
       let r = { unitOpen: false, unitDone: false, unitSmall: false, smallLine: '', canAsk: '', canHead: '', unitKicker: '', unitHead: '', unitHeadSize: '16px', hasCan: false, can: [], canOpen: false, canLine: '', openCan: () => {}, closeCan: () => {}, cheer: false, waived: false, waiveLine: '', score: 0, of: 0, usedLine: '', hasGn: false, stampGn: '', stampEs: [], esSize: '13px', stampLabel: '', cardLine: '', areas: [], hasAreas: false, anyWrong: false, noWrong: false, wrongLine: '', onward: '', hasOnwardGn: false, onwardGn: '' };
@@ -346,6 +370,8 @@ class Component extends DCLogic {
         notReady: !res && test.length === 0,
         result: !!res,
         introLine: questions(test.length) + ' en formato de examen, con un solo reloj de ' + Math.round(limit / 60) + ' minutos. Sin pistas ni glosas: las respuestas y las explicaciones, al final. Cada error va a tu cuaderno.',
+        hears: !!hearLine,
+        hearLine,
         /* a test left under way: where it stands, reckoned from the run, and the button goes on with it */
         going: !!run,
         fromStart: !run,

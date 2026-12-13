@@ -217,7 +217,12 @@
 //      the way out, at «Siguiente» and at «Terminar». A mini exam asks for the sound files of its heard questions
 //      when it opens. A run read back: the engine's reading of plays and marks, a run kept before they were, a run
 //      whose plays do not fit; and a run with a play through the builds published before (docs/ of commit bd85b6d,
-//      which writes the run back without plays and marks, and of f9d98cc, which carries it untouched).
+//      which writes the run back without plays and marks, and of f9d98cc, which carries it untouched). The test's
+//      first page says what is heard before the clock starts, in one line over the button: how many questions are
+//      heard, counted from where the clip of each stands (all, some, one), and when none has a clip to play, why
+//      (nothing recorded, the file refused, the voice turned off) and that they are read; with a test left under
+//      way, and on the small phone; a file on its way, after which the line is drawn again by itself; and tests
+//      this part makes with no heard question (no line) and with one.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 48 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -8998,10 +9003,12 @@ async function partL(browser) {
   /* A learner whose progress is saved on the phone (the app from the Home Screen), with no offline worker, so that
      the sound file can be served changed. opts.sound: { file: cfg } (sounds); opts.clock: a clock this test can move
      (it runs by itself until it is told to jump); opts.held: a file is held back, so the page is not waited for to
-     finish loading; opts.init: a script for the page before its own; opts.expect: what the check arranges itself */
+     finish loading; opts.init: a script for the page before its own; opts.expect: what the check arranges itself;
+     opts.small: the small phone, 375 x 667; opts.course: the level's file is served changed (part N's way: the
+     function is given the level's data, to change it) */
   const learner = async (label, state, opts) => {
     opts = opts || {};
-    const c = await phone(browser, { serviceWorkers: 'block' });
+    const c = await phone(browser, Object.assign({ serviceWorkers: 'block' }, opts.small ? { viewport: { width: 375, height: 667 } } : {}));
     await c.addInitScript(SPY);
     if (opts.init) await c.addInitScript(opts.init);
     const pg = await newPage(c, label);
@@ -9009,6 +9016,15 @@ async function partL(browser) {
     await fromHome(pg, state);
     if (opts.clock) await pg.clock.install({ time: new Date() });
     for (const file of Object.keys(opts.sound || {})) await sounds(pg, file, opts.sound[file]);
+    if (opts.course) {
+      await pg.route('**/assets/gn-course-a1.js', async (route) => {
+        try {
+          const res = await route.fetch();
+          const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => { const data = JSON.parse(json); opts.course(data); return pre + JSON.stringify(data) + ';\n'; });
+          await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+        } catch (e) { /* the page went before its file came */ }
+      });
+    }
     await pg.goto(BASE, { waitUntil: opts.held ? 'domcontentloaded' : 'load' });
     await ready(pg);
     return { ctx: c, page: pg };
@@ -9558,6 +9574,125 @@ async function partL(browser) {
       check(t.includes('Seguir con la prueba') && (await dotsOf(page)) === at(Q2) && !!run && JSON.stringify(run.a) === JSON.stringify(mine.a) && (keepsRuns ? plays(run, Q1) === 0 && mark(run, Q1) === 'read' : plays(run, Q1) === 1 && !mark(run, Q1)), 'back in this build no answer is lost and the test goes on from the question it had reached; ' + (keepsRuns ? 'the question left behind, which comes back with no play and no mark, reads as read (a build that writes a run without them printed the line): its row will say «sin audio»' : 'the play of the question left behind is still counted'), { intro: t.slice(0, 160), dots: await dotsOf(page), run: run && { i: run.i, p: run.p, r: run.r } });
     });
   }
+
+  /* ----- item 3: the test's first page says what is heard, before the clock starts ----- */
+  await step('L10 the first page says what is heard before the clock starts', async () => {
+    /* the line, by how many of the test's heard questions have a clip to play, and by the reason when none has */
+    const HEARS = (k) => (k === 1 ? '1 pregunta se escucha. Si no podés escuchar ahora, la leés.' : k + ' preguntas se escuchan. Si no podés escuchar ahora, las leés.');
+    const READS = (why, k) => why + (k === 1 ? ': la pregunta de escucha se lee.' : ': las ' + k + ' preguntas de escucha se leen.');
+    const WHY = { off: 'Apagaste la voz sintética', failed: 'No se pudo cargar el audio', none: 'Todavía no está grabado' };
+    const n = H.length;
+    const ids = H.map((k) => T.items[k].id);
+    /* the first page: what it says about the questions that are heard, the line of a test left under way, the button,
+       and where each lies */
+    const introOf = (pg) => pg.evaluate(() => {
+      const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+      const stage = document.querySelector('#gn-stage');
+      /* a line of words: the element that holds the text itself (the app draws a value in a span of its own) */
+      const leaves = [...stage.querySelectorAll('div, span')].filter((d) => !d.children.length);
+      const said = leaves.filter((d) => /se escuchan?\.|se leen?\.$/.test(flat(d)));
+      const going = leaves.filter((d) => /^Vas por la pregunta /.test(flat(d)))[0] || null;
+      const go = [...stage.querySelectorAll('a')].filter((a) => /(Empezar|Seguir con) la prueba/.test(flat(a)))[0] || null;
+      const card = [...stage.querySelectorAll('div')].filter((d) => d.firstElementChild && flat(d.firstElementChild) === 'Por área')[0] || null;
+      const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) }; };
+      const rows = (el) => { if (!el) return 0; const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; };
+      return { said: said.map(flat), line: box(said[0]), rows: rows(said[0]), going: flat(going), goingBox: box(going), go: flat(go), goBox: box(go), card: box(card), timer: !!stage.querySelector('[role="timer"]'), w: window.innerWidth, h: window.innerHeight };
+    });
+    /* one line, under the areas and over the button (over the line of a test left under way, which stays next to the
+       button), inside the screen, on two rows at most */
+    const placed = (x) => x.said.length === 1 && !!x.line && !!x.card && !!x.goBox && x.line.top >= x.card.bottom && x.line.bottom <= (x.goingBox ? x.goingBox.top : x.goBox.top) && (!x.goingBox || x.goingBox.bottom <= x.goBox.top) && x.line.left >= 0 && x.line.right <= x.w && x.goBox.bottom <= x.h && x.rows >= 1 && x.rows <= 2;
+    const says = (x, line) => placed(x) && x.said[0] === line && !x.timer;
+    const put = (list) => Object.assign({}, ...list.map((id) => ({ [id]: MID.key })));
+    let x;
+    if (MID) {
+      ({ ctx, page } = await learner('first page: the clips in', atTest(), { sound: { [FILE]: { put: put(ids) } } }));
+      await toIntro(page);
+      await clipIn(page, it1.id);
+      x = await introOf(page);
+      s = await saved(page);
+      check(says(x, HEARS(n)) && /Empezar la prueba/.test(x.go) && !x.going && !(T.id in (s.runs || {})), 'the week test\'s first page, with a clip under each of its ' + n + ' questions that are heard (clips this check put there): over the button, before any clock runs, one line says «' + HEARS(n) + '»', x);
+      await ctx.close();
+      ({ ctx, page } = await learner('first page: the clips in, a test left under way', withRun(Q1), { sound: { [FILE]: { put: put(ids) } } }));
+      await toIntro(page);
+      await clipIn(page, it1.id);
+      x = await introOf(page);
+      check(says(x, HEARS(n)) && /Seguir con la prueba/.test(x.go) && /^Vas por la pregunta \d+ de \d+ y te quedan \d+:\d\d\.$/.test(x.going), 'with a test left under way the line stands over the line about it («' + x.going + '»), which stays next to its button', x);
+      await ctx.close();
+      for (const k of [...new Set([n - 1, 1])].filter((v) => v > 0 && v < n)) {
+        ({ ctx, page } = await learner('first page: ' + k + ' of the clips in', atTest(), { sound: { [FILE]: { put: put(ids.slice(0, k)), drop: ids.slice(k) } } }));
+        await toIntro(page);
+        await clipIn(page, it1.id);
+        x = await introOf(page);
+        check(says(x, HEARS(k)), 'with a clip under ' + k + ' of the ' + n + ' (put there by this check) and nothing recorded for the rest, the line counts the ' + k + ' that ' + (k === 1 ? 'is' : 'are') + ' heard: «' + HEARS(k) + '»', x);
+        await ctx.close();
+      }
+    } else pass(noClips);
+    ({ ctx, page } = await learner('first page: no clip recorded', atTest(), { sound: { [FILE]: { drop: ids } } }));
+    await toIntro(page);
+    await settled(page, it1.id);
+    x = await introOf(page);
+    check(says(x, READS(WHY.none, n)), 'with no clip recorded for any of them the line says why, and that they are read: «' + READS(WHY.none, n) + '»', x);
+    await ctx.close();
+    ({ ctx, page } = await learner('first page: the sound file refused', atTest(), { sound: { [FILE]: { fail: true } }, expect: REFUSED }));
+    await toIntro(page);
+    await settled(page, it1.id);
+    x = await introOf(page);
+    check(says(x, READS(WHY.failed, n)), 'with the unit\'s sound file refused by the server: «' + READS(WHY.failed, n) + '»', x);
+    await ctx.close();
+    ({ ctx, page } = await learner('first page at 375x667: the sound file refused, a test left under way', withRun(Q1), { small: true, sound: { [FILE]: { fail: true } }, expect: REFUSED }));
+    await toIntro(page);
+    await settled(page, it1.id);
+    x = await introOf(page);
+    check(x.w === 375 && x.h === 667 && says(x, READS(WHY.failed, n)) && /^Vas por la pregunta /.test(x.going) && /Seguir con la prueba/.test(x.go), 'on the small phone (375 x 667) with a test left under way, the page at its fullest: the line (on ' + x.rows + ' row' + (x.rows === 1 ? '' : 's') + '), the line about the test and the button lie one over the other under the areas, all inside the screen', x);
+    await ctx.close();
+    const from = net.hits.length;
+    ({ ctx, page } = await learner('first page: the voice turned off', atTest({ voice: false }), { sound: { [FILE]: { put: MID ? put(ids) : {} } } }));
+    await toIntro(page);
+    await page.waitForTimeout(900);
+    x = await introOf(page);
+    const asked = net.hits.slice(from).filter((u) => u.endsWith('/' + FILE));
+    check(says(x, READS(WHY.off, n)) && !asked.length, 'with the synthetic voice turned off (Progreso): «' + READS(WHY.off, n) + '», and the page asks for no sound file', { x, asked });
+    await ctx.close();
+    /* on its way: counted as heard meanwhile, and the line is drawn again by itself when the file is in */
+    let letGo = () => {};
+    const wait = new Promise((r) => { letGo = r; });
+    try {
+      ({ ctx, page } = await learner('first page: the sound file on its way', atTest(), { sound: { [FILE]: { wait, drop: ids } }, held: true, expect: /gn-sound-/ }));
+      await toIntro(page);
+      await page.waitForTimeout(600);
+      const st = await stateOf(page, it1.id);
+      x = await introOf(page);
+      letGo();
+      const changed = await page.waitForFunction((line) => [...document.querySelectorAll('#gn-stage div, #gn-stage span')].some((d) => !d.children.length && (d.textContent || '').replace(/\s+/g, ' ').trim() === line), READS(WHY.none, n), { timeout: 15000 }).then(() => true, () => false);
+      const after = await introOf(page);
+      check(st === 'coming' && says(x, HEARS(n)) && changed && says(after, READS(WHY.none, n)), 'while the unit\'s sound file is on its way its questions count as heard («' + HEARS(n) + '»); the file in, with nothing recorded under their ids (this check serves it so), the line is drawn again by itself: «' + READS(WHY.none, n) + '»', { st, before: x.said, changed, after: after.said });
+    } finally { letGo(); }
+    await ctx.close();
+    /* tests this check makes by taking the lines out of the course's questions: none heard, and one */
+    const unheard = (list) => (data) => { list.forEach((id) => { if (data.items && data.items[id]) { delete data.items[id].audio; delete data.items[id].script; } }); };
+    ({ ctx, page } = await learner('first page: a test with no question that is heard', atTest(), { course: unheard(ids), sound: { [FILE]: { drop: ids } } }));
+    await toIntro(page);
+    await page.waitForTimeout(900);
+    x = await introOf(page);
+    t = await text(page);
+    check(!x.said.length && /Empezar la prueba/.test(x.go) && !/se escucha|se lee/.test(t) && t.includes('Por área'), 'a week test with no question that is heard (the course served with the lines taken out of these ' + n + ' by this check): the first page has no such line', { said: x.said, page: t.slice(0, 300) });
+    await ctx.close();
+    if (n > 1) {
+      if (MID) {
+        ({ ctx, page } = await learner('first page: a test with one question that is heard', atTest(), { course: unheard(ids.slice(1)), sound: { [FILE]: { put: put(ids.slice(0, 1)) } } }));
+        await toIntro(page);
+        await clipIn(page, it1.id);
+        x = await introOf(page);
+        check(says(x, HEARS(1)), 'a week test with one question that is heard (made the same way, its clip put there by this check): «' + HEARS(1) + '»', x);
+        await ctx.close();
+      }
+      ({ ctx, page } = await learner('first page: one question that is heard, the voice turned off', atTest({ voice: false }), { course: unheard(ids.slice(1)) }));
+      await toIntro(page);
+      await page.waitForTimeout(900);
+      x = await introOf(page);
+      check(says(x, READS(WHY.off, 1)), 'and with the voice turned off: «' + READS(WHY.off, 1) + '»', x);
+    }
+  });
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the

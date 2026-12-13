@@ -308,7 +308,14 @@ from zooming.
   kept before the player existed has neither: a heard question it had answered is taken as read, because that
   build printed the line. On the result page the row of a heard question prints what was said under
   «Transcripción» and plays nothing, and its head says «sin audio» when the question was read («18 · Escucha · sin
-  audio»).
+  audio»). The test's first page says it before the clock starts, in one line over the button (over the line about
+  a test left under way, where there is one). The line counts the test's questions that are heard and asks the
+  engine where the clip of each stands: «3 preguntas se escuchan. Si no podés escuchar ahora, las leés.» counts
+  those whose clip is in or on its way. When none of them has a clip to play the line gives the reason in the
+  engine's opening words and says that they are read: «Apagaste la voz sintética: las 3 preguntas de escucha se
+  leen.», and in the same way «No se pudo cargar el audio: …» and «Todavía no está grabado: …». The shell draws the
+  page again when a sound file comes in, fails or is late, so the line follows the sound. A test with no question
+  that is heard has no such line.
 - **Saying it yourself.** A day's drill ends with a short round, «Decir»: up to three of the day's own example
   sentences, one at a time, in Spanish; the learner says it aloud in Guarani, taps «Ver cómo se dice» to see it (and
   to hear it, where it has a clip), and marks how it went: «Me salió», «Casi», «No me salió» (that one comes back once).

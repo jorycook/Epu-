@@ -776,7 +776,17 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   sintética» stands at that line's right end when the clip is a voice model's.
 - WeekTest: intro ("Prueba de la semana", 20 preguntas, one 20-minute clock, "Por área" counts, "Empezar la prueba" → Exam set
   'test'; with the test left under way, `app.runs[sid]`, the button reads "Eku'ejey · Seguir con la prueba" and one
-  line over it says where the test stands, reckoned from the run: "Vas por la pregunta 6 de 20 y te quedan 14:26.")
+  line over it says where the test stands, reckoned from the run: "Vas por la pregunta 6 de 20 y te quedan 14:26.";
+  over that line, or over the button alone, one muted line of 13 px, centred and balanced on two rows, says what is
+  heard before the clock starts. It counts the test's questions that are heard (`gnCourse.heard`) and asks
+  `gnCourse.soundState` where the clip of each stands, at every drawing of the intro and never on the result: "3
+  preguntas se escuchan. Si no podés escuchar ahora, las leés." counts those whose clip is in or on its way ("1
+  pregunta se escucha. Si no podés escuchar ahora, la leés." for one); when none has a clip to play, the reason in
+  the engine's opening words (`gnCourse.soundWhy`: the voice turned off first, then a file that could not be
+  loaded, then nothing recorded) and that they are read: "Apagaste la voz sintética: las 3 preguntas de escucha se
+  leen.", "No se pudo cargar el audio: las 3 preguntas de escucha se leen.", "Todavía no está grabado: las 3
+  preguntas de escucha se leen." ("la pregunta de escucha se lee." for one). A test with no such question has no
+  line. On the canvas nothing is recorded, so the intro's designed moment shows the last of these.)
   and result (score 56px, the result's `<h1>`: for a screen reader it says what it is, "Prueba de la semana: 16 de 20",
   the words clipped to 1 px and the drawn "/ 20" hidden from it; the praise stamp by share ≥ 0.8 / ≥ 0.6 / else with Spanish "¡Excelente!" / "¡Muy bien!" /
   "Seguí practicando" and the Guarani accent from the glossary, bars per area with "Punto débil", "6 errores fueron a tu

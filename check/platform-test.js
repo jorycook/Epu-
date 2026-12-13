@@ -29,7 +29,8 @@
 // of the first written week test as it opens (the player between the question and its replies), its line opened to
 // read, its clip on its way (this check holds the unit's sound file back: the band and the timer say that the clock
 // waits), and the result page's rows that print what was said. Each holds with the question's clip recorded and
-// without it.
+// without it. So does the test's first page, which says what is heard in one line over its button: alone, over the
+// line about a test left under way, and with the voice turned off.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2871,7 +2872,9 @@ async function fontsUsed(page, cdp, facts) {
           const runOf = (id) => { const t = C.asked(id); return t ? { ids: t.ids, a: t.items.map((it, k) => (k < t.ids.length - 1 ? whole(it) : null)), i: t.ids.length - 1, left: t.seconds - 1, at: Date.now() - 3600e3 } : null; };
           const mini = C.minis('A1').filter((m) => m.ready && runOf(m.id))[0] || null;
           const weeks = mini ? C.sessions().filter((s) => s.ready && s.unit <= mini.after) : [];
-          return { tests: tests.map((id) => ({ id, run: runOf(id) })).filter((x) => x.run), mini: mini ? { id: mini.id, run: runOf(mini.id), days: weeks.filter((s) => s.kind !== 'test').map((s) => s.id), tests: weeks.filter((s) => s.kind === 'test').map((s) => s.id) } : null };
+          /* the questions of a test that are heard: how many, and the id of the first (its clip's key) */
+          const heardOf = (id) => { const t = C.asked(id); return t && typeof C.heard === 'function' ? t.items.filter((it) => C.heard(it)).map((it) => it.id) : []; };
+          return { tests: tests.map((id) => ({ id, run: runOf(id), heard: heardOf(id) })).filter((x) => x.run), mini: mini ? { id: mini.id, run: runOf(mini.id), days: weeks.filter((s) => s.kind !== 'test').map((s) => s.id), tests: weeks.filter((s) => s.kind === 'test').map((s) => s.id) } : null };
         }, W.units.map((u) => u.test));
         const lineOf = (run) => `Vas por la pregunta ${run.i + 1} de ${run.ids.length} y te quedan ${Math.floor(run.left / 60)}:${String(run.left % 60).padStart(2, '0')}.`;
         const goingFits = () => {
@@ -2904,11 +2907,43 @@ async function fontsUsed(page, cdp, facts) {
           if (words.getClientRects().length > 2) return `the line takes ${words.getClientRects().length} lines beside the button`;
           return a.right > b.left - 4 || a.bottom < b.top || a.top > b.bottom ? `the line (${a.left.toFixed(0)},${a.top.toFixed(0)} to ${a.right.toFixed(0)},${a.bottom.toFixed(0)}) does not end before the button beside it (${b.left.toFixed(0)},${b.top.toFixed(0)} to ${b.right.toFixed(0)},${b.bottom.toFixed(0)})` : '';
         };
+        /* the line about the questions that are heard, on the test's first page: one line of words, on two rows at
+           most, between the areas and the button, over the line about a test left under way where there is one */
+        const hearFits = () => {
+          const stage = document.querySelector('#gn-stage');
+          const host = document.querySelector('#gn-stage > .sc-host').getBoundingClientRect();
+          const leaves = [...stage.querySelectorAll('div, span')].filter((d) => !d.children.length);
+          const said = leaves.filter((d) => /se escuchan?\.|se leen?\.$/.test(d.textContent.trim()));
+          const run = leaves.filter((d) => /^Vas por la pregunta \d+ de \d+ y te quedan \d+:\d\d\.$/.test(d.textContent.trim()))[0];
+          const go = [...stage.querySelectorAll('a')].filter((a) => /(Empezar|Seguir con) la prueba/.test(a.textContent))[0];
+          const card = [...stage.querySelectorAll('div')].filter((d) => d.firstElementChild && d.firstElementChild.textContent.trim() === 'Por área')[0];
+          if (said.length !== 1 || !go || !card) return `${said.length} line(s) about the questions that are heard between the test's areas and its button`;
+          const words = document.createRange();
+          words.selectNodeContents(said[0]);
+          const a = words.getBoundingClientRect();
+          const rows = new Set([...words.getClientRects()].map((r) => Math.round(r.top))).size;
+          const c = card.getBoundingClientRect();
+          const floor = (run || go).getBoundingClientRect().top;
+          if (rows > 2) return `the line about what is heard takes ${rows} rows`;
+          if (a.left < host.left - 0.5 || a.right > host.right + 0.5) return `the line about what is heard (${a.left.toFixed(0)} to ${a.right.toFixed(0)}) leaves the screen`;
+          return a.top < c.bottom - 0.5 || a.bottom > floor + 0.5 ? `the line about what is heard (${a.top.toFixed(0)} to ${a.bottom.toFixed(0)}) does not lie between the areas (which end at ${c.bottom.toFixed(0)}) and what stands over the button (${floor.toFixed(0)})` : '';
+        };
         const t = going.tests[0];
         const u = t && W.units.filter((x) => x.test === t.id)[0];
         if (ok(!!u, 'a week test to leave under way: the course should have a whole unit whose test can be asked', going.tests.map((x) => x.id))) {
           const st = upTo(byId(u.last), FULL, { cur: u.test, runs: { [t.id]: t.run } });
-          await seeState('WeekTest', 'a test left under way', hook('WeekTest', st), [], lineOf(t.run), goingFits);
+          /* The test's first page also says what is heard, before the clock starts: one line over the button, over
+             the line about the test left under way. With no clip recorded it says that the questions are read,
+             with the clips in it counts them (the states hold in both worlds, so the page is read once the sound has
+             settled); with the voice turned off it says that, whatever is recorded */
+          const heardSettled = async (pg) => { if (t.heard.length) await pg.waitForFunction((k) => window.gnCourse.soundState(k) !== 'coming', t.heard[0], { timeout: 25000 }).catch(() => {}); await pg.waitForTimeout(250); };
+          await seeState('WeekTest', 'a test left under way', hook('WeekTest', st), [heardSettled], lineOf(t.run), t.heard.length ? `(${goingFits})() || (${hearFits})()` : goingFits);
+          if (ok(t.heard.length > 0, 'a week test with questions that are heard: the first written week test should have some', t.id)) {
+            const HEARS = /1 pregunta se escucha\. Si no podés escuchar ahora, la leés\.|\d+ preguntas se escuchan\. Si no podés escuchar ahora, las leés\.|Todavía no está grabado: (la pregunta de escucha se lee|las \d+ preguntas de escucha se leen)\./;
+            const fresh = upTo(byId(u.last), FULL, { cur: u.test });
+            await seeState('WeekTest', 'its first page: what is heard, said over the button', hook('WeekTest', fresh), [heardSettled], HEARS, hearFits);
+            await seeState('WeekTest', 'its first page, the voice turned off', hook('WeekTest', fresh) + '&voice=off', [], 'Apagaste la voz sintética: ' + (t.heard.length === 1 ? 'la pregunta de escucha se lee.' : 'las ' + t.heard.length + ' preguntas de escucha se leen.'), hearFits);
+          }
           /* its last question is one that is heard: while that question's sound file is on its way the band says that
              the clock waits, so the band is read once the sound has settled */
           await seeState('Exam', 'a week test opened again where it was left', hook('Exam', Object.assign({}, st, { set: 'test' })), [settle], 'Seguís donde estabas.', bandFits);
