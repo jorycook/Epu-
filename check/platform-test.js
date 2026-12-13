@@ -2591,9 +2591,13 @@ async function fontsUsed(page, cdp, facts) {
         const low = [...host.querySelectorAll('a, button, [role="status"], [role="img"]')].filter((el) => el.getBoundingClientRect().width > 0).map((el) => ({ what: (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 28), bottom: (el.getBoundingClientRect().bottom - box.top) / k })).filter((x) => x.bottom > 844 - 34 + 0.5);
         return low.length ? 'under the line the phone keeps for its own bar (810): ' + low.map((x) => `«${x.what}» ends at ${x.bottom.toFixed(1)}`).join(', ') : '';
       };
+      /* Every written day has a mission. A study day has three phrases to say or more (the build refuses a written
+         study day with fewer) and a review day takes its phrases from its week's study days, and the mission is one
+         of them. So the page of a day sealed today must name its mission whatever the engine answers when it is
+         asked for one: a day that lost its mission fails here, and is not passed over as a day that never had one. */
       for (const d of W.days) {
         const two = d.drill.slice(0, 2).map((it) => ({ src: it.id, wrong: 'x', at: Date.now(), step: 0, due: day(1) }));
-        await seeState('Today', `sealed today, ${d.id}`, hook('Today', sealedNow(d, { m: two })), [], d.mission ? 'MISIÓN DE HOY' : '¡Día ' + d.day + ' completo!', footFits);
+        await seeState('Today', `sealed today, with its mission, ${d.id}`, hook('Today', sealedNow(d, { m: two })), [], 'MISIÓN DE HOY', footFits);
       }
       for (const u of W.units) {
         const d = byId(u.last);
