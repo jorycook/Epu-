@@ -192,7 +192,8 @@ Una raíz nasal es la que tiene una vocal con virgulilla o una consonante nasal 
 ABC Color trata -ve, -ha y a menudo -gua como átonos (*hetáve*, *ikatúha*, *paraguáigua*); SPL no (*hetave*, *ikatuha*, *Paraguaigua*). Además, *kuri*, *hína* y *mo'ãi* aparecen unidas o sueltas, y *g̃* alterna con *ĝ* o *gã* (*ko'ág̃a* 162 frente a *ko'ágã* 471, casi todo de ABC).
 
 **Propuesta.**
-- El texto de la app sigue el uso de SPL: -ve, -ha y -gua tónicos, *kuri* y *hína* sueltas, -va'ekue y -va'erã unidas, *ko'ág̃a*.
+- El texto de la app sigue el uso de SPL: -ve, -ha y -gua tónicos, *hína* suelta, -va'ekue y -va'erã unidas, *ko'ág̃a*.
+- *kuri* y *mo'ãi* se escriben unidas al verbo: *ahákuri* (con la tilde, como con -ta), *ndahamo'ãi*. Así lo escribe el título de la unidad 6 («Decir qué hiciste: ahákuri») y así lo hace la mayoría de los textos del curso: *kuri* unida en 1.157 líneas y suelta en 197; *mo'ãi* unida en 144 y suelta en un solo diario (recuento del plan de las unidades 6 a 8, `notes/PLAN-a1-u06-u08.md`, diciembre de 2026). La forma suelta (*aha kuri*) es una grafía viva: nunca se muestra como error ni como opción falsa, y la nota de la unidad 6, día 2, le dice al estudiante que verá las dos.
 - El corrector acepta la otra variante, pero sin reconocerla como norma.
 
 ---
