@@ -248,9 +248,11 @@ Ejemplos: *Pe jagua opo* 'ese perro saltó', *umi arai hũ* 'esas nubes oscuras'
 
 **U7 · -se 'querer'.** Ver §1. Negación: *che namanoséi* 'yo no quería morir' [J:hk]. **A**
 
-**U7 · -na 'por favor'.** Ver §1. **M**
+**U7 · ndive 'con'.** Después de un nombre va suelta: *che aiko che ru ha che sy ndive* 'vivo con mis padres' [J:hk]. Con che, nde y ha'e va unida y cambia: *chendive*, *nendive*, *hendive* (14, 19 y 126 líneas en los textos; «che ndive», «nde ndive» y «ha'e ndive», ninguna); igual *orendive* (*eju orendive* 'vení con nosotros' [J:blog]), *ñanendive* y *penendive*. Su forma breve *-ndi* va unida: *túvandi* [UNA]. **A**
 
-**U8 · Imperativo, -ke/-py, ani, -ndive.** Ver §1. -ndive se escribe separado; su forma breve *-ndi* va unida. Ejemplos: *eju orendive* 'vení con nosotros' [J:blog]; *che aiko che ru ha che sy ndive* 'vivo con mis padres' [J:hk]; *túvandi* [UNA]. **A**
+**U8 · Imperativo, -ke/-py, ani.** Ver §1. **A**
+
+**U8 · -na 'por favor'.** Ver §1. **M**
 
 ### A2
 
