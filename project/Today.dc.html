@@ -414,9 +414,14 @@ const sub = !written || allDone ? ''
    says «En este día». */
 const sealedToday = !!(app.sealed && app.sealed.id === sid && app.sealed.on === today) || (alone && allDone);
 /* the words written in this day's words lesson, as that lesson counted them (kn): not the day's list, of which a word
-   typed before (on an earlier day, or in Escribir) is not asked again. A day done before the count was kept has
-   none, and the sentence leaves the written words out */
-const nWritten = words ? Math.max(0, Math.floor(p.kn || 0)) : 0;
+   typed before (on an earlier day, or in Escribir) is not asked again. The number is said only where the save proves
+   it: when it is the whole list (every word of it was written here and counted), or when the day carries the mark
+   that its writing began with the count (kb: gn-course.js, handlers.save). A count short of the list on a day
+   without that mark may miss words that an older build of the app wrote in this lesson without counting them: the
+   sentence then leaves the written words out, as it does for a day done before the count was kept */
+const kn = words ? Math.max(0, Math.floor(p.kn || 0)) : 0;
+const listed = words && Array.isArray(words.spell) ? words.spell.length : 0;
+const nWritten = kn && (p.kb || kn >= listed) ? kn : 0;
 const did = [
 points.length ? points.length + (points.length === 1 ? ' forma' : ' formas') : forms.length ? forms.length + (forms.length === 1 ? ' forma' : ' formas') : '',
 words ? words.words.length + ' palabras' : '',

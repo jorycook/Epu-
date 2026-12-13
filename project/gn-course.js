@@ -1631,6 +1631,13 @@
             var next = Object.assign({}, had);
             /* steps only ever move forward: going back over a lesson never undoes it */
             Object.keys(patch.prog).forEach(function (k) { next[k] = Math.max(had[k] || 0, patch.prog[k]); });
+            /* The words lesson leaves its scene for the first time (ks), so its writing begins here: from now on every
+               word that writing writes is counted with the day (kn), and the day is marked for it (kb). The day's
+               page says «3 escritas» of a count that is short of the day's list only where this mark stands: the
+               words missing from it were then typed somewhere else before, and the lesson did not ask for them. A
+               day whose writing began without the mark (with a build from before it, which may have written words
+               without counting them) says the number only when it is the whole list. */
+            if (patch.prog.ks >= 1 && !(had.ks || had.kw || had.k)) next.kb = 1;
             done[sid] = next;
             out.done = done;
             /* the step that seals the day (its three lessons are done now, and were not before): which day, and on

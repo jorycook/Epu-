@@ -112,20 +112,40 @@
       return s && typeof s === 'object' && !Array.isArray(s) ? s : null;
     } catch (e) { return null; }
   }
-  /* The save says which form it is in (v). A save with a higher number was written by a newer build of the app: this
-     build reads what it understands of it and never writes over it (later, below), and the shell asks the learner to
-     open the app again. */
-  var SAVE_V = 1;
+  /* The save says which form it is in (v) and, beside it, how much course the build that wrote it had (course: for
+     each level with something written, the number of its written sessions; a mini exam is ready exactly when the
+     last week test of its units is written, so the sessions count it too). A save from a later build is one with a
+     higher form number, or with this form and more written sessions at some level than this build has: this build
+     reads what it understands of it and never writes over it (later, below), and the shell asks the learner to open
+     the app again. The rule for whoever changes what is saved: a build that starts to save something an older build
+     of the same form would lose or misread raises the form number; a larger course fences itself, by its measure.
+     The measure counts only between saves of the same form, so content withdrawn one day (the form number is raised
+     then) locks nobody out.
+     Form 1 is what the builds published up to 13 December 2026 wrote. This build reads a save and a progress code
+     of form 1 whole and writes form 2; none of those builds writes over a save of form 2 or takes its code. */
+  var SAVE_V = 2;
   var later = false;
-  function fromLater(s) { return !!s && typeof s.v === 'number' && s.v > SAVE_V; }
-  /* The top-level fields of a save that this build does not know (a newer build's, in the same form) are kept as they
-     are and written back with every save: an older copy of the app, still open in another tab or stored on the phone,
-     does not strip what a newer one saved. A name that could reach an object's own workings is never carried. */
+  var COURSE = {};
+  C.ORDER.forEach(function (lv) { var n = C.written(lv).sessions; if (n > 0) COURSE[lv] = n; });
+  var COURSE_TEXT = JSON.stringify(COURSE);
+  function fromLater(s) {
+    if (!s || typeof s.v !== 'number') return false;
+    if (s.v !== SAVE_V) return s.v > SAVE_V;
+    var theirs = s.course && typeof s.course === 'object' && !Array.isArray(s.course) ? s.course : {};
+    return Object.keys(theirs).some(function (lv) { return typeof theirs[lv] === 'number' && theirs[lv] > (Object.prototype.hasOwnProperty.call(COURSE, lv) ? COURSE[lv] : 0); });
+  }
+  /* a save of form 1 (and one that names no form: no build wrote such a save): see checked() for what is read
+     differently from it */
+  function formOne(s) { return !(s && typeof s.v === 'number' && s.v >= 2); }
+  /* The top-level fields of a save that this build does not know (a later build's, in the same form and with the
+     same course) are kept as they are and written back with every save. A name that could reach an object's own
+     workings is never carried; nor are the form number and the measure, which this build writes itself, nor doneMore,
+     which is read from a save of form 1 and never written again (LATER, below). */
   var extras = '';
   function extrasOf(s) {
     var out = '';
     Object.keys(s || {}).forEach(function (k) {
-      if (k === 'v' || FIELDS.indexOf(k) >= 0 || k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+      if (k === 'v' || k === 'course' || k === 'doneMore' || FIELDS.indexOf(k) >= 0 || k === '__proto__' || k === 'constructor' || k === 'prototype') return;
       var text;
       try { text = JSON.stringify(s[k]); } catch (e) { text = undefined; }
       if (text !== undefined) out += ',' + JSON.stringify(k) + ':' + text;
@@ -185,6 +205,10 @@
   var PROG = { g: 3, ks: 1, kw: 1, k: 1, r: 1, kq: 60, kc: 60, kn: 60, km: 1073741823 };
   /* say: the «Decir» round at the end of the drill, done (it seals nothing: a day from before the round is whole without it) */
   PROG.say = 1;
+  /* kb: the words lesson left its scene under a build that counts every word its writing writes (the engine's save
+     marks it then): on such a day kn is the whole of what the lesson wrote. A day without the mark may hold words
+     that a build of form 1 wrote and did not count */
+  PROG.kb = 1;
   function spellCount(id) { var d = C.day(id); var w = d && d.words; return w && Array.isArray(w.spell) ? w.spell.length : 0; }
   function progOk(p, id) {
     p = obj(p);
@@ -197,19 +221,14 @@
     });
     return out;
   }
-  /* The steps of a day that came after the first public build (LATER). That build, and any copy of it still open in a
-     tab or stored on a phone, keeps of `done` only the steps it knows and drops the rest when it next saves; what it
-     does not know beside `done` it carries along untouched (extras, above). So these steps are saved twice: inside
-     `done`, where every screen reads them, and beside it as `doneMore` ({ session: { say, kn } }), from where they
-     are put back when a save comes home from such a build. The larger value counts: a step is never undone. */
+  /* Two steps of a day that a save of form 1 may hold beside `done` (LATER). The builds of form 1 that knew these
+     steps wrote them twice: inside `done`, where every screen reads them, and beside it as `doneMore`
+     ({ session: { say, kn } }), because the two builds published before them keep of `done` only the steps they know
+     and carry what stands beside it untouched. A save of form 1 that such a build wrote last has them only in
+     `doneMore`: they are put back from there whenever a save or a code of form 1 is read, for good (a learner may
+     update months from now). The larger value counts: a step is never undone. A save of form 2 has no `doneMore`:
+     no build that would drop a step writes over it, so nothing is saved twice any more. */
   var LATER = ['say', 'kn'];
-  function laterOf(done) {
-    var out = {};
-    Object.keys(obj(done) || {}).forEach(function (id) {
-      LATER.forEach(function (k) { if (done[id] && done[id][k] >= 1) { out[id] = out[id] || {}; out[id][k] = done[id][k]; } });
-    });
-    return out;
-  }
   /* put back into `done` (already checked) what `more` holds of a day that is in it: each value checked as a step is */
   function laterBack(done, more) {
     Object.keys(obj(more) || {}).forEach(function (id) {
@@ -347,10 +366,20 @@
   }
   /* the «lo usé» log (gnCourse.usedLog keeps what reads as an entry: a place, a real day, a session of the syllabus):
      { log: [{ w, d, s? }…], more }. A save from before the log existed has only the week's chips (exposure): they are
-     taken over as that week's entries, so nothing a learner marked this week is lost */
-  function usedOk(x, exposure) {
+     taken over as that week's entries, so nothing a learner marked this week is lost.
+     old: the save is of form 1. The two builds published before the log go on writing the week's chips into
+     `exposure` and carry the log untouched, so a save of form 1 can hold a log and, in `exposure`, places marked in
+     such a copy after the log began: each place of that week which the log does not hold for that week is counted
+     once, as that week's entry. (A chip taken back in such a copy cannot be known, and stays counted.) A save of
+     form 2 was never written by those builds: its log alone counts */
+  function usedOk(x, exposure, old) {
     x = obj(x);
-    var u = C.usedLog(x && Array.isArray(x.log) ? { log: x.log.filter(function (e) { e = obj(e); return !!e && (e.d === undefined || dateOk(e.d)) && (e.week === undefined || dateOk(e.week)) && (e.s === undefined || sessionOk(e.s, false)); }), more: whole(x.more, 0, 1e6) || 0 } : null, exposure);
+    var has = !!x && Array.isArray(x.log);
+    var u = C.usedLog(has ? { log: x.log.filter(function (e) { e = obj(e); return !!e && (e.d === undefined || dateOk(e.d)) && (e.week === undefined || dateOk(e.week)) && (e.s === undefined || sessionOk(e.s, false)); }), more: whole(x.more, 0, 1e6) || 0 } : null, exposure);
+    if (old && has && exposure) {
+      var missing = exposure.with.filter(function (w) { return !u.log.some(function (e) { return e.w === w && (e.d ? C.weekStart(e.d) : e.week) === exposure.week; }); });
+      if (missing.length) u = C.usedLog({ log: u.log.concat(missing.map(function (w) { return { w: w, week: exposure.week }; })), more: u.more });
+    }
     return u;
   }
   /* the last day sealed and the date it was sealed on: a study or review day of the syllabus, a real date */
@@ -365,7 +394,12 @@
     return out.sort().slice(-800);
   }
 
+  /* from: a save, a progress code, or a state this build checked before (which then names this build's form). What
+     is read differently from a save of form 1 (formOne): `doneMore` is put back into `done` (LATER), the week's
+     chips an older copy marked after the log began are counted (usedOk), and the page of a rule is not believed
+     (`tp`, below) */
   function checked(from) {
+    var old = formOne(from);
     var s = C.fresh();
     s.started = from.started === true;
     s.level = levelOk(from.level);
@@ -374,12 +408,16 @@
     s.plans = each(from.plans, function (p, lv) { return levelOk(lv) ? planOk(p) : null; });
     s.cur = sessionOk(from.cur, false) || sessionOk(from.cur, true) ? from.cur : null;
     s.done = each(from.done, progOk);
-    /* the later steps, also from beside `done` (a save that an older build wrote last); doneMore is what is saved of them */
-    s.doneMore = laterOf(laterBack(s.done, from.doneMore));
+    /* the later steps, also from beside `done` (a save of form 1 that one of the two oldest builds wrote last) */
+    if (old) laterBack(s.done, from.doneMore);
     s.tests = each(from.tests, testOk);
     s.exams = each(from.exams, function (e, lv) { return levelOk(lv) ? examOk(e, lv, false) : null; });
     s.mistakes = mistakesOk(from.mistakes);
-    s.tp = whole(from.tp, 0, 50) || 0;
+    /* The page of a rule belongs to the session picked (`cur`; gn-course.js, handlers.save). The builds of form 1
+       published before that rule saved a page with no owner (a sealed day's rule read again left its page under
+       whatever day was picked), and nothing in a save of form 1 says which kind wrote it: from such a save the page
+       is always 0. The price is one rule that opens at its first form once, at the update */
+    s.tp = old ? 0 : whole(from.tp, 0, 50) || 0;
     /* what the exam-style runner asks: a day's three questions, a week test, or a mini exam */
     s.set = from.set === 'test' || from.set === 'mini1' || from.set === 'mini2' ? from.set : 'day';
     s.placement = placementOk(from.placement);
@@ -387,7 +425,7 @@
     s.typed = C.addTyped([], words(from.typed, 20000, 80));
     s.profile = profileOk(from.profile);
     s.exposure = exposureOk(from.exposure);
-    s.used = usedOk(from.used, s.exposure);
+    s.used = usedOk(from.used, s.exposure, old);
     s.sealed = sealedOk(from.sealed);
     /* the days with study (a save from before the app kept them has none: the record starts today) */
     s.seen = seenOk(from.seen);
@@ -412,8 +450,8 @@
       var screen = null;
       var opening = false;   /* the first start of this tab, from what is stored */
       if (restored) {
-        /* the app opened again on a progress code (see importProgress) */
-        from = restored;
+        /* the app opened again on a progress code (see importProgress): a state this build has checked already */
+        from = Object.assign({}, restored, { v: SAVE_V });
         restored = null;
       } else if (TEST) {
         /* ?gntest&screen=Main&level=A1&plan={…}&done={…}&m=[…] (and cur, tp, set, tests, exams, placement, typed,
@@ -422,7 +460,7 @@
         var json = function (name, fallback) { try { var v = JSON.parse(query.get(name) || 'null'); return v == null ? fallback : v; } catch (e) { return fallback; } };
         if (query.get('now')) window.__gnNow = +query.get('now');
         screen = query.get('screen') || 'Goal';
-        from = { started: screen !== 'Goal', level: query.get('level') || null, plan: json('plan', null), plans: json('plans', {}), cur: query.get('cur') || null, done: json('done', {}), tests: json('tests', {}), exams: json('exams', {}), mistakes: json('m', []), tp: +(query.get('tp') || 0), set: query.get('set') || 'day', placement: json('placement', null), typed: json('typed', []), profile: json('profile', null), exposure: json('exposure', null), seen: json('seen', []), voice: query.get('voice') !== 'off' };
+        from = { v: SAVE_V, started: screen !== 'Goal', level: query.get('level') || null, plan: json('plan', null), plans: json('plans', {}), cur: query.get('cur') || null, done: json('done', {}), tests: json('tests', {}), exams: json('exams', {}), mistakes: json('m', []), tp: +(query.get('tp') || 0), set: query.get('set') || 'day', placement: json('placement', null), typed: json('typed', []), profile: json('profile', null), exposure: json('exposure', null), seen: json('seen', []), voice: query.get('voice') !== 'off' };
         if (from.started && !from.plan) from.plan = { start: C.today(C.now()), target: null, pace: 'fit', minutes: 30 };
         /* …and used (the «lo usé» log) and sealed (the day sealed last, and when) */
         from.used = json('used', undefined);
@@ -462,15 +500,13 @@
   var FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
   /* used: the «lo usé» log; sealed: the day sealed last and its date */
   FIELDS.push('used', 'sealed');
-  /* doneMore: the later steps of the days, a second time (LATER, above): always worked out from `done` as it is saved */
-  FIELDS.push('doneMore');
   /* runs: the week tests and mini exams left under way, by the test's id (gnCourse.runOk) */
   FIELDS.push('runs');
   /* each field as it is saved, in JSON (undefined: not saved) */
   function fieldTexts(s) {
     var out = {};
     FIELDS.forEach(function (k) {
-      var v = k === 'doneMore' ? laterOf(s.done) : s[k];
+      var v = s[k];
       /* a second sitting of the level exam that is still open is not a result yet: the last result is what is kept */
       if (k === 'exams' && obj(v)) v = each(v, function (e) { return e && e.again && !e.partial ? Object.assign({}, e, { again: false }) : e; });
       out[k] = v === undefined ? undefined : JSON.stringify(v);
@@ -478,7 +514,7 @@
     return out;
   }
   function textOf(parts) {
-    return '{"v":' + SAVE_V + FIELDS.map(function (k) { return parts[k] === undefined ? '' : ',' + JSON.stringify(k) + ':' + parts[k]; }).join('') + extras + '}';
+    return '{"v":' + SAVE_V + ',"course":' + COURSE_TEXT + FIELDS.map(function (k) { return parts[k] === undefined ? '' : ',' + JSON.stringify(k) + ':' + parts[k]; }).join('') + extras + '}';
   }
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function readBack(text) { return checked(load(text) || {}); }
@@ -741,7 +777,8 @@
      the other. Progress moves as a text code instead: EPUA1: and, in base64, the save as remember() writes it (only the
      fields that hold something; the rest read back as a fresh start has them). importProgress reads a code with the
      checks start() uses, saves it and opens the app again on it; a code it cannot read, or one that holds nothing,
-     changes nothing. */
+     changes nothing. The code says its form and its course as a save does: a code of form 1 is read whole, a code of
+     a later build is refused (codeLater), and the builds of form 1 refuse a code of this one (they take v 1 only). */
   var CODE = 'EPUA1:';
   var held = null;       /* the fields the screens hold now, as remember() saves them (JSON per field) */
   var restored = null;   /* the state a code brought, for the next start() */
@@ -797,15 +834,19 @@
     for (var i = 0; i < counts.length; i++) {
       try {
         var from = JSON.parse(fromBase64(pieces.slice(0, counts[i]).join('').replace(/-/g, '+').replace(/_/g, '/')));
-        if (obj(from) && from.v === 1) return from;
+        if (obj(from) && whole(from.v, 1, 1e6) != null) return from;
       } catch (e) { /* not this way */ }
     }
     return null;
   }
+  /* the text holds a code that a later build of the app made (a higher form, or this form and more course): it is
+     never taken, since this build would drop what it does not know of it; the screen that asked says why */
+  function codeLater(code) { var from = readCode(code); return !!from && fromLater(from); }
   function importProgress(code) {
     /* a newer build's save is never written over, by a code either */
     if (later) return false;
     var from = readCode(code);
+    if (from && fromLater(from)) return false;
     var s = null;
     try { s = from ? checked(from) : null; } catch (e) { s = null; }
     if (!s || !holdsSomething(s)) return false;
@@ -1524,6 +1565,8 @@
        not read (nothing is changed then); whether this copy holds any progress to move */
     exportProgress: exportProgress,
     importProgress: importProgress,
+    /* why a code was not taken, where it was a later build's: the screens then say so in place of «Ese código no sirve» */
+    codeLater: codeLater,
     hasProgress: function () { return holdsSomething(holding()); },
     /* the last paste can still be taken back (until the app is opened again, keepPaste, or the first thing studied
        on the pasted progress: remember withdraws the offer then): undoPaste stores the progress it replaced again and

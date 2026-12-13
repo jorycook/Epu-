@@ -324,7 +324,9 @@ what the day came to ("Hoy: 2 formas, 7 palabras, 3 escritas y 3 frases dichas."
 forms and the words are the day's own; the words written are the ones its words lesson had written, as that lesson
 counted them (`done[sid].kn`: a word typed before, on an earlier day or in Escribir, is not asked again, so the count
 can be under the day's list; a day done before the count was kept has none, and the sentence leaves the written words
-out); the phrases only when the round was done. Then what waits ("1 error vuelve mañana al cuaderno.", "2 errores de
+out; it leaves them out too when the count is short of the day's list and the day lacks the mark `done[sid].kb`,
+which the engine sets when the lesson leaves its scene: a build of the app that keeps no count may then have written
+the rest, and the number would be too small); the phrases only when the round was done. Then what waits ("1 error vuelve mañana al cuaderno.", "2 errores de
 este día siguen en tu cuaderno.", or "Ningún error fue al cuaderno." when none of the day's ever went there: a
 mistake learnt since did go) and what follows ("Sigue el día 5.", "Sigue la prueba de la semana."); on the date a day
 closes its unit (the week test taken before it) a first line in bold, "¡Unidad 1 completa! Tejiste el pétalo 1 de
@@ -681,7 +683,8 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
 - Words steps: Sonido (A1-A2 days with `words.sound`) → Aprender → Escribir → Examen; step chips at the top right
   ("SONIDO", "APRENDER", …); progress `ks` (learnt), `kw` (written), `k` (done), and four places kept inside a
   step: `kq`, `kc` and `km` (the round that asks the words back: prompts answered, how many of them right, and
-  which were missed) and `kn` (the review day's writing: words written again).
+  which were missed) and `kn` (the review day's writing: words written again). `save({ prog: { ks: 1 } })`, as the
+  scene is left, is also where the engine marks the day `kb` (BRIEF-core §6, Progress): the board sends no `kb`.
 - Sonido: the focus title (e.g. "El puso (')"), the letters big (Andika 700 40px tiles), the note, and the pairs as
   listen-and-choose cards: two words side by side with their Spanish, a big play button that plays one of them (stand-in), the
   learner taps which one they heard (✓/✗, no notebook); "Seguir" → Aprender. The two words of a pair are set at one

@@ -109,8 +109,9 @@ const day = (n) => { const d = new Date(Date.now() + n * 864e5); return d.getFul
 const FULL = { g: 3, k: 1, r: 1 };
 const SAMPLE = { level: 'A1', plan: { start: day(-3), target: day(60), pace: 'fit', minutes: 30 }, done: { a1u01d1: FULL, a1u01d2: FULL, a1u01d3: FULL, a1u01d4: { g: 1 } }, m: [{ src: 'a1u01d2.d1', wrong: 'ore', at: Date.now() - 864e5, step: 0, due: day(0) }], cur: 'a1u01d4', placement: { comp: 'A2', prod: 'A1', start: 'A1', measured: true } };
 const address = (o) => Object.keys(o).map((k) => '&' + k + '=' + encodeURIComponent(typeof o[k] === 'string' ? o[k] : JSON.stringify(o[k]))).join('');
-/* the same learner as progress saved on the phone (what a normal start reads back) */
-const SAVED = { v: 1, started: true, level: 'A1', plan: SAMPLE.plan, plans: {}, cur: SAMPLE.cur, done: SAMPLE.done, tests: {}, exams: {}, mistakes: SAMPLE.m, tp: 0, set: 'day', placement: SAMPLE.placement, typed: [], profile: null, exposure: null };
+/* the same learner as progress saved on the phone (what a normal start reads back), in the form this build writes */
+const FORM = 2;
+const SAVED = { v: FORM, started: true, level: 'A1', plan: SAMPLE.plan, plans: {}, cur: SAMPLE.cur, done: SAMPLE.done, tests: {}, exams: {}, mistakes: SAMPLE.m, tp: 0, set: 'day', placement: SAMPLE.placement, typed: [], profile: null, exposure: null };
 
 /* ---------- results ---------- */
 let fails = 0;
@@ -2204,7 +2205,7 @@ async function fontsUsed(page, cdp, facts) {
       const noteNow = () => page.evaluate(() => [...document.querySelectorAll('#gn-stage > .sc-host > div > [role="status"]')].map((e) => e.innerText.replace(/\s+/g, ' ').trim()).join(' | '));
       await page.goto(L.base + '?browser');
       await ready(page, 200);
-      await seed({ ...SAVED, v: 2, later: { x: 1 } });
+      await seed({ ...SAVED, v: FORM + 1, later: { x: 1 } });
       await page.goto(L.base + '?browser&state=later');
       await ready(page, 250);
       ok(/Hay una versión más nueva de la app/.test(await noteNow()), 'a save of a newer build should be said on the week path', await noteNow());

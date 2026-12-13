@@ -469,9 +469,10 @@ device: (kit && kit.device) || 'teléfono',
 code: this.state.code,
 text: pasted,
 bad: !!this.state.bad,
-/* why nothing changed: the code does not read; or this copy holds the save of a newer build of the app, which is
-   never written over (gnApp.later), and the code itself may be good */
-badText: kit && kit.later && kit.later() ? 'Ahora no se puede: hay una versión más nueva de la app. Cerrala, abrila de nuevo y pegá el código otra vez.' : 'Ese código no sirve: no cambió nada. Copialo de nuevo, entero, y pegalo acá.',
+/* why nothing changed: this copy holds the save of a newer build of the app, which is never written over
+   (gnApp.later), and the code itself may be good; or the code itself is a newer build's (this copy would drop what it
+   does not know of it: gnApp.codeLater); or the code does not read */
+badText: kit && kit.later && kit.later() ? 'Ahora no se puede: hay una versión más nueva de la app. Cerrala, abrila de nuevo y pegá el código otra vez.' : this.state.bad === 'later' ? 'Ese código es de una versión más nueva de la app. Cerrá la app, abrila de nuevo y pegalo otra vez.' : 'Ese código no sirve: no cambió nada. Copialo de nuevo, entero, y pegalo acá.',
 empty: !pasted.trim(),
 ck: pasted.trim()
 ? { border: '2px solid #1B2440', bg: '#2F4FD0', color: '#FFFFFF', shadow: '0 4px 0 #1B2440' }
@@ -492,7 +493,7 @@ selectAll: (e) => { try { e.target.select(); e.target.setSelectionRange(0, e.tar
 openPaste: () => this.setState({ move: 'paste', paste: '', bad: false }),
 type: (e) => this.setState({ paste: e && e.target ? e.target.value : '', bad: false }),
 /* a code that reads is saved and the app opens again on it; one that does not changes nothing */
-use: () => { if (kit && pasted.trim() && !kit.importProgress(pasted)) this.setState({ bad: true }); },
+use: () => { if (kit && pasted.trim() && !kit.importProgress(pasted)) this.setState({ bad: kit.codeLater && kit.codeLater(pasted) ? 'later' : true }); },
 close: () => this.setState({ move: '', bad: false }),
 };
 /* Voz sintética: the one place that explains the voice of the clips (sound/VOICE.md, in a learner's words), with the

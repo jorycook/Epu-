@@ -48,10 +48,19 @@
 //      tap where the button was; the way back still offered when the app is opened again, until the notice is closed
 //      or something is saved on the new start; a second tab on a tab's screen); the note for the drill's round that
 //      never reached its drill; an earlier unit's result weaving its own petal; a week test that went badly, the unit
-//      whole; the exam result's «Avisar» answered in view; a save that an older build wrote last (the round said and
-//      the words written kept beside `done`); the typefaces by their shipped names, a cleared mistake, «Copiar» said
-//      once, one definition for each keyframe, no exchange in a round, a day's mission as its content names it, and
-//      the sealed day's board alone.
+//      whole; the exam result's «Avisar» answered in view; the typefaces by their shipped names, a cleared mistake,
+//      «Copiar» said once, one definition for each keyframe, no exchange in a round, a day's mission as its content
+//      names it, and the sealed day's board alone. Then the save across builds, each older build the real one, read
+//      from the repository's history and served beside this build on one phone (see published() and builtBefore()):
+//      a save that one of the two oldest builds wrote last, after the newest build of form 1 (the round said and the
+//      words written come back from beside `done`, a place marked there counts once, and what this build writes has
+//      no second copy); a save of this build's form, which no build of form 1 writes over (the tab that was open all
+//      along, the build opened anew, its notice, this build's code refused there), and every build's own save and
+//      code read whole here; «N escritas» said only where the save proves it (a lesson that two builds shared, one
+//      this build did whole in two visits with a word typed on another day, the review day); the page of a rule left
+//      by a build that kept it with no day; and a copy with one unit fewer or one unit more than the course (made
+//      here, in the level's file as it is served): the smaller copy keeps off the larger one's save and code and
+//      says why, on the goal screen and inside Progreso's sheet.
 //   V  the voice of the clips: the tag «voz sintética» on every screen that offers a synthetic clip (there before
 //      the tap, outside every live region; what it means said once a visit), a clip really playing and its control
 //      back at rest, Listening's status line and the notebook's play card naming the speaker by the clip's cues, the
@@ -182,8 +191,10 @@
 //      again as it stood); a part kept with nothing handed in is no study (a learner with no day on record yet is
 //      not marked as one whose days began late, the first part handed in is the first day, and what is study in an
 //      exam still marks a save that holds no day); the first part of an exam begun again after its days ran out is a
-//      day with study; a sitting saved by the build published before (docs/ of commit f9d98cc, read from the
-//      repository's history and served in this build's place) opens as before; a sitting given up in one tab while
+//      day with study; a sitting saved by a build published before (the first that kept one and the newest of form
+//      1, each read from the repository's history and run beside this build) is read whole, and once this build has
+//      saved, that build says that there is a newer version and writes nothing; a part under way and a message
+//      handed in, saved by the newest build of form 1, are read whole; a sitting given up in one tab while
 //      another tab saves; what one tab hands in (part 1, the message of part 4, the whole exam passed) staying when
 //      another tab, left inside that part, is put aside again, marks an answer or gives its part up; a second
 //      attempt given up in one tab after a part of it was handed in in the other (the part stays), and given up in
@@ -197,9 +208,11 @@
 //      test, wrong types, an answer that is no option, too many seconds, a test that has its result) is dropped
 //      alone and the rest of the save kept; two tabs, each with a test under way; two tabs with the same test (the
 //      tab that is behind takes no answers back: hidden again, beginning anew from the test's first page, or giving
-//      the test up); a save that went through each of the two builds published before (docs/ of commits f9d98cc and
-//      872e705) comes back whole, and a run left stale that way is dropped; a mini exam's run beside a week test's,
-//      and a mini exam taken again.
+//      the test up); a run in a save of form 1 that went through each of the two builds published before it was
+//      kept (f9d98cc and 872e705, the real builds) comes back whole, and a run left stale that way is dropped; a
+//      run in a save of this build's form, which those builds and the newest of form 1 keep off (the notice, a
+//      question answered there, nothing written); a mini exam's run beside a week test's, and a mini exam taken
+//      again.
 //   L  the week test's «Escucha» questions are heard. Every question of that area in every written week test has
 //      its line as audio lines and as a script that names who says it, and its question prints no line. In the
 //      exam-style runner such a question has the placement check's counted player between the question and its
@@ -217,8 +230,9 @@
 //      the way out, at «Siguiente» and at «Terminar». A mini exam asks for the sound files of its heard questions
 //      when it opens (the phone's own requests are counted, before the check asks the app anything about sound: to
 //      ask the engine where a clip stands is to fetch its file). A run read back: the engine's reading of plays and marks, a run kept before they were, a run
-//      whose plays do not fit; and a run with a play through the builds published before (docs/ of commit bd85b6d,
-//      which writes the run back without plays and marks, and of f9d98cc, which carries it untouched). The test's
+//      whose plays do not fit; and a run with plays in a save of this build's form, which the builds published
+//      before (bd85b6d, f9d98cc and the newest of form 1, the real builds) keep off: the notice, nothing written,
+//      the run whole afterwards. The test's
 //      first page says what is heard before the clock starts, in one line over the button: how many questions are
 //      heard, counted from where the clip of each stands (all, some, one), and when none has a clip to play, why
 //      (nothing recorded, the file refused, the voice turned off) and that they are read; with a test left under
@@ -226,9 +240,10 @@
 //      this part makes with no heard question (no line) and with one. The saved result keeps how many questions
 //      of the area were read (`read`, beside the area's score): all of them, one read by choice, none; what the app
 //      keeps of that number and what it leaves out when it reads the save back. The week test's page says it in
-//      that area's bar, «sin audio» or «2 sin audio», in the bar's line and in its name. And a result with that
-//      number through the builds published before (bd85b6d and f9d98cc): each writes it back without the number
-//      and with everything else, and the bar then says the score alone. What an independent test of this part
+//      that area's bar, «sin audio» or «2 sin audio», in the bar's line and in its name. A run with plays and
+//      marks and a result with a question read, made by taps in the newest build of form 1 and saved by it, are
+//      read whole here; and a result with that number in a save of this build's form is kept from the builds
+//      published before (the notice, nothing written). What an independent test of this part
 //      found, each repair with its check: the leave sheet opened while the clock waits for a clip says «El reloj
 //      espera mientras se carga el audio.», the clock stands behind it, and the sentence turns back by itself when
 //      the file is in, the sheet no taller or shorter (on both phones); a question heard twice and met again with
@@ -266,11 +281,13 @@ const STEPS = (process.env.STEPS || '').split(',').map((x) => x.trim()).filter(B
 const stepWanted = (name) => !STEPS.length || STEPS.some((x) => name.startsWith(x) && !(/\d$/.test(x) && /^\d/.test(name.slice(x.length))));
 /* saved progress is kept under the folder the app is served from */
 const KEY = 'epua.v1:/';
+/* the form of the save this build writes (its `v`). A learner a check puts on the phone is this build's unless the check
+   says otherwise: `v: 1` in its state is a save of a build published before (such a save is read whole, with three
+   things read from it differently: part R) */
+const FORM = 2;
 const FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
 /* used: the «lo usé» log; sealed: the day sealed last and its date (part Y) */
 FIELDS.push('used', 'sealed');
-/* doneMore: the later steps of a day (the round said, the words written), saved a second time beside `done` (part R) */
-FIELDS.push('doneMore');
 /* runs: the week tests and mini exams left under way, by the test's id (part K) */
 FIELDS.push('runs');
 const SCREENS = ['Goal', 'Placement', 'Main', 'Today', 'Levels', 'Progress', 'Teach', 'Compare', 'Drill', 'Exam', 'Words', 'Reading', 'Listening', 'WeekTest', 'Notebook', 'Review', 'ExamTab', 'LevelExam', 'Leer', 'Escribir', 'Hablar'];
@@ -290,6 +307,10 @@ function ok(cond, what, evidence) {
   return false;
 }
 const pass = (what) => { passes.push(`[${part}] ${what}`); console.log(`  ok   ${what}`); };
+/* a check that could not be run here (a published build that this copy of the repository's history does not hold):
+   said where it is skipped and again, loudly, at the end of the run. It never counts as passed */
+const skipped = [];
+const skip = (what) => { skipped.push(`[${part}] ${what}`); console.log(`  SKIPPED ${what}`); };
 /* a check that is passed when it holds and reported when it does not */
 const check = (cond, what, evidence) => { if (ok(cond, what, evidence)) pass(what); return !!cond; };
 
@@ -621,10 +642,12 @@ async function partA(browser) {
   h = await look(page, 'Empezar', { expect: 'Main', shot: 'A07-main' });
   const today = await isoIn(page, 0);
   let s = await saved(page);
-  check(s && s.v === 1 && s.started === true && s.level === 'A1', 'Empezar saves a started learner at A1', s);
+  check(s && s.v === FORM && s.started === true && s.level === 'A1', 'Empezar saves a started learner at A1, in the form this build writes (v ' + FORM + ')', s);
   check(s && s.plan && s.plan.start === today && s.plan.target === in3 && s.plan.pace === 'fit' && s.plan.minutes === 45, 'the plan is saved as chosen: from today, a target in 3 months, 45 minutes', s && s.plan);
   check(s && s.profile && s.profile.why.join() === 'familia,trabajo' && s.profile.work === 'salud' && s.profile.where.join() === 'casa,whatsapp' && s.profile.understand === 3 && s.profile.speak === 1, 'the goal screen\'s answers are saved as the profile', s && s.profile);
-  check(s && Object.keys(s).sort().join() === ['v'].concat(FIELDS).sort().join(), 'only the ' + FIELDS.length + ' fields (and v) are saved', s && Object.keys(s));
+  check(s && Object.keys(s).sort().join() === ['v', 'course'].concat(FIELDS).sort().join(), 'only the ' + FIELDS.length + ' fields are saved, with the form and the measure of the course beside them (v, course)', s && Object.keys(s));
+  const measure = await page.evaluate(() => { const C = window.gnCourse; const out = {}; C.ORDER.forEach((lv) => { const n = C.written(lv).sessions; if (n > 0) out[lv] = n; }); return out; });
+  check(s && JSON.stringify(s.course) === JSON.stringify(measure) && Object.keys(measure).length > 0, 'the measure saved is the course\'s own count: for each level with something written, its written sessions', { saved: s && s.course, course: measure });
   check(await has(page, 'Semana 1 de 8') && await has(page, "Mba'éichapa") && await has(page, 'faltan ' + left + ' días'), 'Main shows week 1 of 8 and the days left to the target', h.head);
 
   part = 'A3 tabs and levels';
@@ -1234,7 +1257,7 @@ async function partC(browser) {
     if (!sessionStorage.getItem('seeded')) { localStorage.setItem('epua.v1:/', v); sessionStorage.setItem('seeded', '1'); }
     window.__locks = 0;
     if (navigator.wakeLock && navigator.wakeLock.request) { const r = navigator.wakeLock.request.bind(navigator.wakeLock); navigator.wakeLock.request = (t) => { window.__locks += 1; return r(t); }; }
-  }, JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: today, target: null, pace: 'fit', minutes: 30 } }));
+  }, JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: today, target: null, pace: 'fit', minutes: 30 } }));
   const fromProgress = async (label, screen, shotName) => {
     if ((await screenOf(page)) !== 'Progress') await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 500);
     await tap(page, { sel: `#gn-stage a[aria-label="${label}"]` }, 700);
@@ -1410,7 +1433,7 @@ async function partD(browser) {
   const iso = (n) => { const d = new Date(Date.now() + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const plan = { start: iso(-1), target: null, pace: 'fit', minutes: 30 };
   const deep = {
-    v: 1, started: true, level: 'A1', plan,
+    v: FORM, started: true, level: 'A1', plan,
     done: { a1u01d1: { g: 'NaN', k: Infinity, r: -1, ks: null }, a1u01d2: null, a1u01t: { g: 3 }, a1u01d1x: { g: 3 }, a1u01d3: { g: 2.6, kw: '1', r: 1e9 } },
     tests: { a1u01t: { score: 1.5, of: 20, areas: { grammar: { right: 9, of: 3 }, foo: { right: 1, of: 1 } } }, a1u02t: { score: 25, of: 20 }, a1u01d1: { score: 1, of: 1 } },
     exams: { A1: { parts: { P1: { right: 'x', of: -2 }, P9: {} }, done: 'P1', a: [1, 2], picks: { x: 'y' }, text: { P4: 5 }, rate: [], used: { P1: 'x' }, prev: { prev: { prev: {} } }, partial: 'yes', until: 'tomorrow', level: 'A1' }, B1: { level: 'A1' } },
@@ -1419,7 +1442,7 @@ async function partD(browser) {
     exposure: { week: iso(0), with: 'familia' }, cur: 'a1u01t', tp: 3.7, set: 'test',
     seen: [iso(-2), '2026-13-45', 5, null, iso(-2), 'ayer', iso(-9), { d: 1 }],
   };
-  const many = { v: 1, started: true, level: 'A1', plan, typed: Array.from({ length: 20000 }, (_, i) => 'w' + i), mistakes: Array.from({ length: 3000 }, (_, i) => ({ src: 'a1u01d' + (1 + (i % 6)) + '.d' + (1 + (i % 6)), wrong: 'x', at: Date.now(), step: 0, due: iso(0) })), done: {} };
+  const many = { v: FORM, started: true, level: 'A1', plan, typed: Array.from({ length: 20000 }, (_, i) => 'w' + i), mistakes: Array.from({ length: 3000 }, (_, i) => ({ src: 'a1u01d' + (1 + (i % 6)) + '.d' + (1 + (i % 6)), wrong: 'x', at: Date.now(), step: 0, due: iso(0) })), done: {} };
   const CASES = [
     ['not JSON', 'not json', 'Goal'],
     ['cut-off JSON', '{"started":true,"plan":{"start":"2026-11-0', 'Goal'],
@@ -1429,18 +1452,33 @@ async function partD(browser) {
     ['a string', '"hola"', 'Goal'],
     ['true', 'true', 'Goal'],
     ['an empty object', '{}', 'Goal'],
-    ['every field the wrong type', JSON.stringify({ v: 1, started: 'yes', level: 5, plan: [], plans: 'x', cur: 7, done: [], tests: 'x', exams: 9, mistakes: {}, tp: 'x', set: [], placement: [], typed: 'abc', profile: 'x', exposure: [], seen: 'ayer' }), 'Goal'],
+    ['every field the wrong type', JSON.stringify({ v: FORM, started: 'yes', level: 5, plan: [], plans: 'x', cur: 7, done: [], tests: 'x', exams: 9, mistakes: {}, tp: 'x', set: [], placement: [], typed: 'abc', profile: 'x', exposure: [], seen: 'ayer' }), 'Goal'],
     ['a plan, the rest odd deep down', JSON.stringify(deep), 'Main'],
     ['__proto__ keys', '{"__proto__":{"started":true,"plan":{"start":"2026-01-01"}},"done":{"__proto__":{"g":3}},"constructor":{"prototype":{"x":1}},"mistakes":[{"src":"__proto__"}]}', 'Goal'],
     ['a very large save', JSON.stringify(many), 'Main'],
-    ['a level not written yet (C2)', JSON.stringify({ v: 1, started: true, level: 'C2', plan }), 'Main'],
-    ['a plan that starts in a month', JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(30), target: null, pace: 'fit', minutes: 15 } }), 'Main'],
-    ['a target before the start', JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(0), target: iso(-10), pace: 'fit', minutes: 30 } }), 'Main'],
-    ['started, its plan broken, progress kept', JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: 'x' }, done: { a1u01d1: { g: 3, k: 1, r: 1 } } }), 'Goal'],
-    ['a later version (v 2)', JSON.stringify({ v: 2, started: true, level: 'A1', plan, future: { x: 1 } }), 'Main', 'later'],
-    ['fields of a newer build, in the same form', JSON.stringify({ v: 1, started: true, level: 'A1', plan, streak: { days: 3, best: 9 }, theme: 'x' }), 'Main', 'extra'],
+    ['a level not written yet (C2)', JSON.stringify({ v: FORM, started: true, level: 'C2', plan }), 'Main'],
+    ['a plan that starts in a month', JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: iso(30), target: null, pace: 'fit', minutes: 15 } }), 'Main'],
+    ['a target before the start', JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: iso(0), target: iso(-10), pace: 'fit', minutes: 30 } }), 'Main'],
+    ['started, its plan broken, progress kept', JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: 'x' }, done: { a1u01d1: { g: 3, k: 1, r: 1 } } }), 'Goal'],
+    ['a later form (v ' + (FORM + 1) + ')', JSON.stringify({ v: FORM + 1, started: true, level: 'A1', plan, future: { x: 1 } }), 'Main', 'later'],
+    ['this form, with more course than this build has (one session more at A1, by hand: part R makes such a build)', (course) => JSON.stringify({ v: FORM, course: Object.assign({}, course, { A1: (course.A1 || 0) + 1 }), started: true, level: 'A1', plan }), 'Main', 'later'],
+    ['this form, with a level this build does not have', (course) => JSON.stringify({ v: FORM, course: Object.assign({}, course, { D1: 1 }), started: true, level: 'A1', plan }), 'Main', 'later'],
+    ['this form, with less course than this build has', (course) => JSON.stringify({ v: FORM, course: { A1: 1 }, started: true, level: 'A1', plan }), 'Main'],
+    ['a measure that is no measure', JSON.stringify({ v: FORM, course: ['x', { A1: 1e9 }], started: true, level: 'A1', plan }), 'Main'],
+    ['top-level fields this build does not know, in this form (carried as they are)', JSON.stringify({ v: FORM, started: true, level: 'A1', plan, streak: { days: 3, best: 9 }, theme: 'x' }), 'Main', 'extra'],
+    ['top-level fields this build does not know, in a save of form 1 (carried as they are, but not doneMore, which is read and not written again)', JSON.stringify({ v: 1, started: true, level: 'A1', plan, streak: { days: 3, best: 9 }, theme: 'x', doneMore: { a1u01d1: { say: 1 } } }), 'Main', 'extra'],
   ];
-  for (const [label, value, expect, kind] of CASES) {
+  /* the measure of this build's course, as its saves carry it: for each level with something written, its written sessions */
+  let measure = {};
+  {
+    const ctx = await phone(browser);
+    const page = await newPage(ctx, 'saved: the course');
+    await go(page, '?gntest&screen=Main&level=A1');
+    measure = await page.evaluate(() => { const C = window.gnCourse; const out = {}; C.ORDER.forEach((lv) => { const n = C.written(lv).sessions; if (n > 0) out[lv] = n; }); return out; });
+    await ctx.close();
+  }
+  for (const [label, made, expect, kind] of CASES) {
+    const value = typeof made === 'function' ? made(measure) : made;
     const ctx = await phone(browser);
     const page = await newPage(ctx, 'saved: ' + label);
     await page.addInitScript(([k, v]) => {
@@ -1496,15 +1534,17 @@ async function partD(browser) {
       try { s = JSON.parse(localStorage.getItem('epua.v1:/')); } catch (e) { return { err: 'not JSON' }; }
       if (!s || typeof s !== 'object') return { err: 'nothing saved', s };
       const back = window.gnApp.start();
-      const odd = Object.keys(s).filter((k) => k !== 'v' && FIELDS.indexOf(k) < 0);
+      const odd = Object.keys(s).filter((k) => k !== 'v' && k !== 'course' && FIELDS.indexOf(k) < 0);
       const differ = FIELDS.filter((f) => JSON.stringify(s[f] === undefined ? null : s[f]) !== JSON.stringify(back[f] === undefined ? null : back[f]));
-      return { odd, kept: JSON.stringify(odd.map((k) => s[k])), differ, proto: ({}).started !== undefined || ({}).x !== undefined };
+      return { v: s.v, course: JSON.stringify(s.course), odd, kept: JSON.stringify(odd.map((k) => s[k])), differ, proto: ({}).started !== undefined || ({}).x !== undefined };
     }, FIELDS);
     const given = kind === 'extra' ? JSON.parse(value) : {};
-    const carried = Object.keys(given).filter((k) => k !== 'v' && FIELDS.indexOf(k) < 0);
+    /* (doneMore is no field of this form: what a save of form 1 holds there is read, and not written again) */
+    const carried = Object.keys(given).filter((k) => k !== 'v' && k !== 'course' && k !== 'doneMore' && FIELDS.indexOf(k) < 0);
     const oddOk = !clean.err && JSON.stringify(clean.odd) === JSON.stringify(carried) && clean.kept === JSON.stringify(carried.map((k) => given[k]));
-    ok(used && !clean.err && oddOk && !clean.differ.length && !clean.proto, `saved ${label}: after a tap the save is rewritten clean${carried.length ? ', with the fields of a newer build as they were' : ''}`, clean);
-    if (used && !mine().length && !clean.err && oddOk && !clean.differ.length) pass(`saved ${label}: starts on ${expect} in ${ms} ms, stays usable, saved clean${carried.length ? ' (' + carried.join(', ') + ' carried along)' : ''}`);
+    const formOk = !clean.err && clean.v === FORM && clean.course === JSON.stringify(measure);
+    ok(used && !clean.err && oddOk && formOk && !clean.differ.length && !clean.proto, `saved ${label}: after a tap the save is rewritten clean, in this build's form and with its measure${carried.length ? ', with the fields this build does not know as they were' : ''}`, clean);
+    if (used && !mine().length && !clean.err && oddOk && formOk && !clean.differ.length) pass(`saved ${label}: starts on ${expect} in ${ms} ms, stays usable, saved clean${carried.length ? ' (' + carried.join(', ') + ' carried along)' : ''}`);
     await ctx.close();
   }
 
@@ -1538,7 +1578,7 @@ async function partD(browser) {
   {
     const ctx = await phone(browser);
     const page = await newPage(ctx, 'other copy');
-    await page.addInitScript((v) => { Object.defineProperty(navigator, 'standalone', { get: () => true }); localStorage.setItem('epua.v1:/otra/', v); }, JSON.stringify({ v: 1, started: true, level: 'A1', plan }));
+    await page.addInitScript((v) => { Object.defineProperty(navigator, 'standalone', { get: () => true }); localStorage.setItem('epua.v1:/otra/', v); }, JSON.stringify({ v: FORM, started: true, level: 'A1', plan }));
     await go(page, '');
     check((await screenOf(page)) === 'Goal', 'a save of another copy (epua.v1:/otra/) is not read by this one', await screenOf(page));
     await ctx.close();
@@ -1589,7 +1629,7 @@ async function partH(browser) {
 
   part = 'H2 the last written week: its review day';
   /* the same learner as saved progress, opened from the Home Screen */
-  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ v: 1, started: true, level: 'A1', plan, plans: {}, cur: null, done: seed.done, tests, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed: seed.typed, profile: null, exposure: null })]);
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ v: FORM, started: true, level: 'A1', plan, plans: {}, cur: null, done: seed.done, tests, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed: seed.typed, profile: null, exposure: null })]);
   await go(page, '');
   h = await look(page, 'the last written week', { expect: 'Main', shot: 'H01-main-last-week' });
   const D6 = sid(n, 6);
@@ -1748,7 +1788,7 @@ async function partI(browser) {
     await page.addInitScript(([k, v]) => {
       Object.defineProperty(navigator, 'standalone', { get: () => true });
       if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
-    }, [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state))]);
+    }, [KEY, JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1' }, state))]);
     await go(page, '');
     return { ctx, page };
   };
@@ -2133,7 +2173,7 @@ async function partI(browser) {
     }, JSON.stringify(full));
     const tests = {};
     W.tests.forEach((id) => { tests[id] = result(id); });
-    await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(-7 * W.last), target: null, pace: 'fit', minutes: 30 }, done: W.done, tests, seen: [iso(-6)] })]);
+    await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: iso(-7 * W.last), target: null, pace: 'fit', minutes: 30 }, done: W.done, tests, seen: [iso(-6)] })]);
     await go(page, '');
     let h = await look(page, 'Main at the end of the written path', { expect: 'Main', shot: 'I15-main-end' });
     const links = await page.evaluate(() => [...document.querySelectorAll('#gn-stage [aria-labelledby="mientras-tanto"] a')].map((a) => a.getAttribute('href')));
@@ -2380,7 +2420,7 @@ async function partY(browser) {
       window.__copied = [];
       if (stubs.indexOf('share') >= 0) Object.defineProperty(navigator, 'share', { configurable: true, value: (d) => { window.__shared.push(d); return Promise.resolve(); } });
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => (stubs.indexOf('copy') >= 0 ? (window.__copied.push(t), Promise.resolve()) : Promise.reject(new Error('no clipboard here'))) } });
-    }, [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)), stubs || []]);
+    }, [KEY, JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1' }, state)), stubs || []]);
     await go(page, '');
     return { ctx, page };
   };
@@ -3008,7 +3048,7 @@ async function partR(browser) {
       if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
       window.__copied = [];
       if (hand) Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => (hand === 'copy' ? (window.__copied.push(t), Promise.resolve()) : Promise.reject(new Error('no clipboard here'))) } });
-    }, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '', !!opts.safari, opts.hand || '']);
+    }, [KEY, state ? JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1' }, state)) : '', !!opts.safari, opts.hand || '']);
     await go(page, '');
     return { ctx, page };
   };
@@ -3029,8 +3069,10 @@ async function partR(browser) {
   let page;
   let s;
   let t;
-  /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
+  /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at
+     (with ONLY=R, STEPS=R9,R11 runs the steps whose names begin that way, after R0) */
   const step = async (name, fn) => {
+    if (!stepWanted(name)) return;
     part = name;
     try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
     try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
@@ -3051,12 +3093,57 @@ async function partR(browser) {
       of: C.units().length, days,
       units: whole.map((n) => ({ n, days: all.filter((x) => x.unit === n && x.kind !== 'test').map((x) => x.id), test: all.filter((x) => x.unit === n && x.kind === 'test')[0].id })),
       sound: (window.__gnSoundFiles || []).length > 0,
+      /* the measure of the course, as a save carries it: for each level with something written, its written sessions */
+      measure: (() => { const out = {}; C.ORDER.forEach((lv) => { const n = C.written(lv).sessions; if (n > 0) out[lv] = n; }); return out; })(),
     };
   });
   await ctx.close();
   const D1 = W.days[0];
   const study = W.days.filter((d) => d.kind === 'study');
   check(W.days.length > 1 && study.length > 1 && W.units.length > 0, `the course has days to look at (${W.days.length} written days, ${W.units.length} whole units of ${W.of})`, { days: W.days.length, units: W.units.length });
+
+  /* ---------- helpers for the steps about the save across builds (R2, R9, R11 to R14) ---------- */
+  /* a phone on which two builds of the app are opened at one address: no service worker, so that each page is served
+     the build its check gives it */
+  const twoBuilds = () => phone(browser, { serviceWorkers: 'block' });
+  const toTab = (pg, name) => tap(pg, { sel: '#gn-stage nav a:has-text("' + name + '")' }, 600);
+  const shows = async (pg, what) => { const c = control(pg, what); return (await c.count()) > 0 && (await c.isVisible().catch(() => false)); };
+  const NEWER = 'Hay una versión más nueva de la app';
+  /* a field as two builds may save it: nothing, null and an empty list or table are the same */
+  const canon = (x) => JSON.stringify(x == null || (typeof x === 'object' && !Object.keys(x).length) ? null : x);
+  /* the fields that every build of form 1 saved and this build reads as they are (not `tp`: step R13) */
+  const SAME = ['started', 'level', 'plan', 'plans', 'cur', 'done', 'tests', 'exams', 'mistakes', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'voice'];
+  /* A day's words lesson from the day's page, in this build or in one published before: the sound page and the scene
+     passed (the round «¿Te acordás?» answered right where the build has it), then `write` words written, or every
+     word the lesson asks for when write is null. With all of them written the question is answered and the lesson
+     ends on the day's page; else the lesson is left by its cross. → the words written in this visit, in order */
+  const wordsLesson = async (pg, sid, write) => {
+    await tap(pg, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+    if (await shows(pg, 'Siguiente: las palabras')) await tap(pg, 'Siguiente: las palabras', 600);
+    if (await shows(pg, '¿te acordás?')) await recallRound(pg, sid);
+    if (await shows(pg, 'Siguiente: escribir')) await tap(pg, 'Siguiente: escribir', 650);
+    else if ((await shows(pg, 'Siguiente: la pregunta')) && !(await shows(pg, 'Escribí la palabra primero'))) await tap(pg, 'Siguiente: la pregunta', 650);
+    const list = await spellList(pg, sid);
+    const wrote = [];
+    for (let guard = 0; guard < 24 && (await shows(pg, 'Escribí la palabra primero')); guard++) {
+      /* the word asked for: the one of the day's list that the page shows (the longest, where one holds another) */
+      const on = await text(pg);
+      const w = list.filter((x) => on.includes(x.gn)).sort((a, b) => b.gn.length - a.gn.length)[0];
+      if (!w) throw new Error('the writing of ' + sid + ' asks for a word that is not on the day\'s list: ' + on.slice(0, 200));
+      await spellOne(pg, w);
+      wrote.push(w.gn);
+      if (write != null && wrote.length >= write) break;
+      await tap(pg, (await shows(pg, 'Siguiente: la pregunta')) ? 'Siguiente: la pregunta' : 'Siguiente:', 600);
+    }
+    if (write != null) { await tap(pg, { aria: 'Cerrar la lección' }, 600); return wrote; }
+    const kc = await pg.evaluate((id) => { const C = window.gnCourse; const plain = C.plain || ((x) => String(x).replace(/[{}]/g, '')); const it = C.day(id).words.check; return { answer: it.answer, options: it.options.map((o) => plain(o)) }; }, sid);
+    await tap(pg, exact(kc.answer + ' ' + kc.options[kc.answer - 1]), 500);
+    await tap(pg, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Siguiente")' }, 800);
+    return wrote;
+  };
+  /* the sentence of a sealed day that says what the day came to («Hoy: 2 formas, 8 palabras y 4 escritas.») */
+  const cameTo = (t) => (/(Hoy|En este día): [^.]*\./.exec(t) || [''])[0];
+  const written = (n) => n + (n === 1 ? ' escrita' : ' escritas');
 
   await step('R1 the round left for later fits the day\'s page', async () => {
     /* by taps: the drill's questions done and the round skipped; the day's page offers the round beside «Al examen» */
@@ -3103,39 +3190,42 @@ async function partR(browser) {
 
   await step('R2 the words written are the ones the lesson asked for', async () => {
     /* a learner who typed one of the day's words before (in Escribir, or on an earlier day): the words lesson does not
-       ask for it again, and the sealed day counts what was written here, not the day's list */
+       ask for it again, and the sealed day counts what was written here, not the day's list. The lesson is done whole
+       with this build, from its first page on: the day then carries the mark that its writing began under the count
+       (kb), which is what lets its page say a number short of its list. (Step R12 has the days without the mark: the
+       lessons in which a build that keeps no count had a hand.) */
     const d = study.filter((x) => x.spell.length >= 2)[0];
     if (!d) ok(false, 'a written study day with two words or more to write should exist for this part');
     else {
       const before = d.spell[0];
-      ({ ctx, page } = await learner('one word typed before', { plan, cur: d.id, done: { [d.id]: { g: 3, ks: 1, r: 1 } }, typed: [before] }));
+      const n = d.spell.length;
+      ({ ctx, page } = await learner('one word typed before', { plan, cur: d.id, done: { [d.id]: { g: 3, r: 1 } }, typed: [before] }));
       await toDay(page);
-      await tap(page, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
-      const todo = (await spellList(page, d.id)).filter((w) => w.gn !== before);
-      for (let n = 0; n < todo.length; n++) {
-        await spellOne(page, todo[n]);
-        await tap(page, n < todo.length - 1 ? 'Siguiente:' : 'Siguiente: la pregunta', 600);
-      }
+      const todo = await wordsLesson(page, d.id, null);
       s = await saved(page);
-      check(s.done[d.id].kw === 1 && s.done[d.id].kn === todo.length && todo.length === d.spell.length - 1 && s.doneMore && s.doneMore[d.id] && s.doneMore[d.id].kn === todo.length, `the words lesson asks for the ${todo.length} words not typed before (of the day's ${d.spell.length}) and saves how many it had written (kn ${todo.length})`, { done: s.done[d.id], doneMore: s.doneMore });
-      const kc = await page.evaluate((id) => { const C = window.gnCourse; const it = C.day(id).words.check; return { answer: it.answer, options: it.options.map((o) => C.plain(o)) }; }, d.id);
-      await tap(page, exact(kc.answer + ' ' + kc.options[kc.answer - 1]), 500);
-      await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Siguiente")' }, 800);
+      check(todo.length === n - 1 && todo.indexOf(before) < 0 && s.done[d.id].kw === 1 && s.done[d.id].k === 1 && s.done[d.id].kn === todo.length && s.done[d.id].kb === 1 && !('doneMore' in s), `the words lesson asks for the ${n - 1} words not typed before (of the day's ${n}), saves how many it wrote (kn ${n - 1}) and that its writing began under the count (kb); nothing is saved a second time beside \`done\``, { todo, done: s.done[d.id], keys: Object.keys(s) });
       t = await text(page);
-      const wrote = (n) => n + (n === 1 ? ' escrita' : ' escritas');
-      check(t.includes('¡Día ' + d.day + ' completo!') && t.includes(wrote(todo.length)) && !t.includes(wrote(d.spell.length)), `the sealed day says «${wrote(todo.length)}»: what was written today, not the ${d.spell.length} of the day's list`, t.slice(-420));
+      check(t.includes('¡Día ' + d.day + ' completo!') && cameTo(t).includes(written(n - 1)) && !t.includes(written(n)), `the sealed day says «${written(n - 1)}»: what was written today, not the ${n} of the day's list`, t.slice(-420));
       await shot(page, 'R02-today-written');
       await ctx.close();
-      /* a day done before the count was kept has none: the sentence leaves the written words out; a count larger than
-         the day's list is cut to it */
+      /* What the day's page says for each thing a save can hold (the day put on the page whole, through the hook). A
+         count is said when it is the day's whole list, or when the day carries the mark; a count short of the list on
+         a day without the mark is not said, since a build that keeps no count may have written the rest */
       ctx = await phone(browser);
-      page = await newPage(ctx, 'a day done before the count');
-      await go(page, '?gntest&screen=Today&level=A1&cur=' + d.id + q({ plan, done: { [d.id]: FULL }, sealed: { id: d.id, on: iso(0) } }));
-      t = await text(page);
-      check(t.includes('Hoy: ') && !/\d+ escritas?/.test(t), 'a day sealed without that count (an older save) says what it came to without the written words', t.slice(-420));
-      await go(page, '?gntest&screen=Today&level=A1&cur=' + d.id + q({ plan, done: { [d.id]: Object.assign({ kn: 99 }, FULL) }, sealed: { id: d.id, on: iso(0) } }));
-      t = await text(page);
-      check(t.includes(wrote(d.spell.length)) && !t.includes('99'), 'a count that does not fit the day is cut to the day\'s own list when the save is read', t.slice(-420));
+      page = await newPage(ctx, 'the written words of a sealed day, by what its progress holds');
+      const STATES = [
+        ['no count (a day done before the count was kept)', {}, 0],
+        ['a count short of the list, and no mark that the writing began under the count', { kn: n - 1 }, 0],
+        ['the same count on a day that carries the mark (kb)', { kn: n - 1, kb: 1 }, n - 1],
+        ['a count that is the whole list, with no mark', { kn: n }, n],
+        ['a count past the list (cut to the list when the save is read)', { kn: 99 }, n],
+      ];
+      for (const [label, more, said] of STATES) {
+        await go(page, '?gntest&screen=Today&level=A1&cur=' + d.id + q({ plan, done: { [d.id]: Object.assign({}, more, FULL) }, sealed: { id: d.id, on: iso(0) } }));
+        t = cameTo(await text(page));
+        const nums = (t.match(/\d+ escritas?/g) || []).join();
+        check(/^Hoy: /.test(t) && nums === (said ? written(said) : '') && !t.includes('99'), `a sealed day whose progress holds ${label}: ${said ? 'says «' + written(said) + '»' : 'says what it came to without the written words'}`, t);
+      }
       await ctx.close();
     }
   });
@@ -3143,7 +3233,7 @@ async function partR(browser) {
   await step('R3 a paste and Safari\'s week notice, both due', async () => {
     const week = {};
     W.days.slice(0, 3).forEach((d) => { week[d.id] = FULL; });
-    const big = JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, done: week, typed: ['maitei'] });
+    const big = JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, done: week, typed: ['maitei'] });
     const small = 'EPUA1:' + Buffer.from(JSON.stringify({ v: 1, started: true, level: 'A1', plan, done: { [D1.id]: FULL } })).toString('base64');
     ({ ctx, page } = await learner('paste, the week notice due', null, { safari: true }));
     /* a tab of Safari kept open: it chose the browser, and was last told of Safari's week eight days ago */
@@ -3281,7 +3371,7 @@ async function partR(browser) {
     page = await ctx.newPage();
     let fail = true;
     await page.route('**/assets/screens-more.js', (route) => (fail ? route.abort() : route.continue().catch(() => {})));
-    await page.addInitScript(([k, v]) => { Object.defineProperty(navigator, 'standalone', { get: () => true }); if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); } }, [KEY, JSON.stringify({ v: 1, started: true, level: 'A1', plan, cur: A.id, done: { [A.id]: { g: 2, k: 1, r: 1 } } })]);
+    await page.addInitScript(([k, v]) => { Object.defineProperty(navigator, 'standalone', { get: () => true }); if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); } }, [KEY, JSON.stringify({ v: FORM, started: true, level: 'A1', plan, cur: A.id, done: { [A.id]: { g: 2, k: 1, r: 1 } } })]);
     await go(page, '');
     await toDay(page);
     await tap(page, 'Antes, decilo vos', 700);
@@ -3390,37 +3480,83 @@ async function partR(browser) {
   });
 
   await step('R9 a save that an older build wrote last', async () => {
-    /* The build that was public before the «Decir» round keeps of a day's progress the steps it knows (g, ks, kw, k,
-       r) and carries what it does not know beside `done` as it is. This is its hand, played on the stored text: the
-       steps it drops are gone from `done`, everything else is left */
-    const older = (pg) => pg.evaluate((k) => { const st = JSON.parse(localStorage.getItem(k)); Object.keys(st.done).forEach((id) => { const p = {}; ['g', 'ks', 'kw', 'k', 'r'].forEach((x) => { if (st.done[id][x]) p[x] = st.done[id][x]; }); st.done[id] = p; }); localStorage.setItem(k, JSON.stringify(st)); return st; }, KEY);
+    /* A phone may hold a save of form 1 that one of the two builds published first wrote last, after a later build of
+       form 1 had been at it. Those two keep of a day's progress the steps they know (g, ks, kw, k, r) and carry what
+       stands beside `done` as it is (doneMore, where the later builds of form 1 kept the round said and the words
+       written a second time); and they write the week's «lo usé» chips into `exposure`, where the later builds no
+       longer read. Both are run here, after the newest build of form 1. This build reads such a save whole, and will
+       for good: the steps come back from doneMore, and a place marked in the older copy counts once. What it writes
+       is form 2, with no second copy beside `done`: no build of form 1 writes over it (step R11). */
     const A = study[0];
     const B = study[1] || study[0];
-    ({ ctx, page } = await learner('a save an older build wrote last', { plan, cur: B.id, done: { [A.id]: Object.assign({ say: 1 }, A.spell.length ? { kn: 1 } : {}, FULL), [B.id]: { g: 2, say: 1 } } }));
-    const knA = A.spell.length ? 1 : undefined;
-    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
-    await tap(page, exact('familia'), 400);
-    s = await saved(page);
-    check(s.doneMore && s.doneMore[A.id] && s.doneMore[A.id].say === 1 && s.doneMore[A.id].kn === knA && s.doneMore[B.id] && s.doneMore[B.id].say === 1 && s.done[B.id].say === 1 && Object.keys(s.doneMore[B.id]).join() === 'say', 'the round said and the words written are saved twice: inside `done`, and beside it (doneMore), where an older build carries what it does not know', { done: s.done, doneMore: s.doneMore });
-    const left = await older(page);
-    await reload(page);
-    await toDay(page);
-    t = await pills(page);
-    check(!left.done[B.id].say && /Decir, hecho/.test(t) && !(await has(page, 'Antes, decilo vos')), 'read back from a save that an older build wrote last (the round gone from `done`), the day still shows «Decir, hecho» and does not offer the round again', { left: left.done[B.id], pills: t });
-    await tap(page, { aria: 'Volver al camino de la semana' }, 500);
-    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
-    await tap(page, exact('trabajo'), 400);
-    s = await saved(page);
-    check(s.done[B.id].say === 1 && s.done[A.id].say === 1 && s.done[A.id].kn === knA && s.used.log.length === 2, 'and the next save puts both back inside `done`', { done: s.done, doneMore: s.doneMore });
-    await ctx.close();
-    /* what stands beside `done` is read as carefully as `done` itself: only steps of a day that is in `done`, only
-       the later steps, never more than a step can be */
-    ({ ctx, page } = await learner('doneMore that does not fit', { plan, cur: B.id, done: { [B.id]: { g: 2 } }, doneMore: { [B.id]: { say: 7, g: 3, k: 1, kn: 99, x: 1 }, [A.id]: { say: 1 }, zzz: { say: 1 }, [W.units.length ? W.units[0].test : 'a1u01t']: { say: 1 } } }));
-    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    const knA = A.spell.length || undefined;
+    const newest = builtBefore(FORM1_NEWEST);
+    for (const commit of newest ? FORM1_OLDEST : []) {
+      const dir = builtBefore(commit);
+      if (!dir) continue;
+      ctx = await twoBuilds();
+      /* the newest build of form 1: the round said and the words written are saved twice, «familia» goes to the log */
+      const last = await older(ctx, 'the newest build of form 1', newest);
+      await fromHome(last, { v: 1, plan, cur: B.id, done: { [A.id]: Object.assign({ say: 1 }, knA ? { kn: knA } : {}, FULL), [B.id]: { g: 2, say: 1 } } });
+      await go(last, '');
+      await toTab(last, 'Progreso');
+      await tap(last, exact('familia'), 450);
+      const one = await saved(last);
+      await last.close();
+      /* one of the two builds published first: it marks «WhatsApp» its way, and writes the save its way */
+      const old = await older(ctx, 'the build of ' + commit, dir);
+      await fromHome(old, null);
+      await go(old, '');
+      await toTab(old, 'Progreso');
+      await tap(old, exact('WhatsApp'), 450);
+      const textOld = await stored(old);
+      const two = JSON.parse(textOld);
+      await old.close();
+      check(one.v === 1 && one.doneMore && one.doneMore[B.id] && one.doneMore[B.id].say === 1 && one.done[B.id].say === 1 && one.used && one.used.log.length === 1
+        && two.v === 1 && !two.done[B.id].say && !two.done[A.id].say && !two.done[A.id].kn && two.doneMore && two.doneMore[B.id].say === 1 && two.doneMore[A.id].kn === knA && !!two.exposure && two.exposure.with.join() === 'whatsapp' && two.used.log.length === 1,
+        `the build of ${commit}, writing after the newest build of form 1: the round said and the words written are gone from \`done\` and stand beside it (doneMore), and the place it marked is in \`exposure\`, not in the log`, { first: { done: one.done, doneMore: one.doneMore, used: one.used }, then: { done: two.done, doneMore: two.doneMore, exposure: two.exposure, used: two.used } });
+      /* this build, on that save */
+      page = await newPage(ctx, 'this build, on the save that the build of ' + commit + ' wrote last');
+      await fromHome(page, null);
+      await go(page, '');
+      const untouched = (await stored(page)) === textOld;
+      await toDay(page);
+      t = await pills(page);
+      check(untouched && /Decir, hecho/.test(t) && !(await has(page, 'Antes, decilo vos')), 'read by this build (opening it writes nothing), the day still shows «Decir, hecho» and does not offer the round again', { untouched, pills: t });
+      await tap(page, { aria: 'Volver al camino de la semana' }, 500);
+      await toTab(page, 'Progreso');
+      const line = async () => (/esta semana \d+ · en total \d+/.exec(await text(page)) || [''])[0];
+      const first = await line();
+      check(first === 'esta semana 2 · en total 2', 'the place marked in the older copy counts once, beside the one in the log: Progreso says «esta semana 2 · en total 2»', { first, stored: textOld.slice(0, 400) });
+      await tap(page, exact('trabajo'), 450);
+      s = await saved(page);
+      const places = s.used.log.map((e) => e.w).sort().join();
+      check(s.v === FORM && !('doneMore' in s) && s.done[B.id].say === 1 && s.done[A.id].say === 1 && s.done[A.id].kn === knA && places === 'familia,trabajo,whatsapp' && (await line()) === 'esta semana 3 · en total 3',
+        `and the next save is form ${FORM}: the round and the count are inside \`done\` again, nothing stands beside it, and the log holds the three places once each`, { v: s.v, keys: Object.keys(s), done: s.done, used: s.used });
+      await reload(page);
+      await toTab(page, 'Progreso');
+      const s2 = await saved(page);
+      check((await line()) === 'esta semana 3 · en total 3' && s2.used.log.length === 3, 'opened again, the count is the same: a place taken over from the older copy\'s chips is not taken a second time', { line: await line(), used: s2.used });
+      await ctx.close();
+    }
+    /* what stands beside `done` in a save of form 1 is read as carefully as `done` itself: only steps of a day that is
+       in `done`, only the later steps, never more than a step can be; and it is not written again */
+    ({ ctx, page } = await learner('doneMore that does not fit', { v: 1, plan, cur: B.id, done: { [B.id]: { g: 2 } }, doneMore: { [B.id]: { say: 7, g: 3, k: 1, kn: 99, x: 1 }, [A.id]: { say: 1 }, zzz: { say: 1 }, [W.units.length ? W.units[0].test : 'a1u01t']: { say: 1 } } }));
+    await toTab(page, 'Progreso');
     await tap(page, exact('familia'), 400);
     s = await saved(page);
     const spellB = B.spell.length;
-    check(Object.keys(s.done).join() === B.id && s.done[B.id].g === 2 && s.done[B.id].say === 1 && !s.done[B.id].k && (s.done[B.id].kn || 0) === Math.min(40, spellB) && Object.keys(s.doneMore).join() === B.id, 'a doneMore that does not fit: only a day that is in `done` takes from it, only the later steps (not g or k), and none past what the step can be', { done: s.done, doneMore: s.doneMore });
+    check(s.v === FORM && Object.keys(s.done).join() === B.id && s.done[B.id].g === 2 && s.done[B.id].say === 1 && !s.done[B.id].k && (s.done[B.id].kn || 0) === Math.min(40, spellB) && !('doneMore' in s), 'a doneMore that does not fit, in a save of form 1: only a day that is in `done` takes from it, only the later steps (not g or k), and none past what the step can be; the save written then has none', { done: s.done, keys: Object.keys(s) });
+    await ctx.close();
+    /* in a save of form 2 nothing is read from beside `done`: no build that writes form 2 puts anything there */
+    ({ ctx, page } = await learner('doneMore in a save of form 2', { plan, cur: B.id, done: { [B.id]: { g: 2 } }, doneMore: { [B.id]: { say: 1 } } }));
+    await toDay(page);
+    t = await pills(page);
+    await tap(page, { aria: 'Volver al camino de la semana' }, 500);
+    await toTab(page, 'Progreso');
+    await tap(page, exact('familia'), 400);
+    s = await saved(page);
+    check(!/Decir, hecho/.test(t) && !s.done[B.id].say && !('doneMore' in s), `a doneMore in a save of form ${FORM} is not read (the day's round is not done) and not kept`, { pills: t, done: s.done, keys: Object.keys(s) });
     await ctx.close();
   });
 
@@ -3519,6 +3655,431 @@ async function partR(browser) {
     await shot(page, 'R10-today-sealed-alone');
     await ctx.close();
   });
+
+  await step('R11 a save of form ' + FORM + ', and every build published in form 1', async () => {
+    /* Every build published before this one wrote form 1, and keeps off a save whose form number is higher than its
+       own. Each of them is run here (docs/ of its commit, at this build's address). This build reads the save that
+       build wrote, whole, and opening it writes nothing. Once this build has saved, that build writes nothing more:
+       not in a tab that was open all along, not opened anew. And it takes no progress code of this build, while this
+       build takes its code whole. */
+    const two = study[1] || study[0];
+    const state = { v: 1, plan: { start: iso(-2), target: null, pace: 'fit', minutes: 30 }, done: { [D1.id]: { g: 3, ks: 1, kw: 1, k: 1, r: 1 }, [two.id]: { g: 2 } }, mistakes: [{ src: D1.d0, wrong: 'x', at: Date.now() - DAY, step: 0, due: iso(1) }], typed: D1.spell.slice(0, 2), profile: { why: ['familia'], work: null, where: ['casa', 'calle'], understand: 1, speak: 0 }, seen: [iso(-1)] };
+    for (const commit of FORM1) {
+      const dir = builtBefore(commit);
+      if (!dir) continue;
+      ctx = await twoBuilds();
+      const open = await older(ctx, 'the build of ' + commit + ', a tab open all along', dir);
+      await fromHome(open, state);
+      await go(open, '');
+      const was = await buildOf(open);
+      await toTab(open, 'Progreso');
+      await tap(open, exact('familia'), 450);
+      const text1 = await stored(open);
+      const one = JSON.parse(text1);
+      const codeOld = await open.evaluate(() => window.gnApp.exportProgress());
+      page = await newPage(ctx, 'this build, on the save of the build of ' + commit);
+      await fromHome(page, null);
+      await go(page, '');
+      const now = await buildOf(page);
+      const untouched = (await stored(page)) === text1;
+      await toTab(page, 'Progreso');
+      await tap(page, exact('trabajo'), 450);
+      const text2 = await stored(page);
+      const mine = JSON.parse(text2);
+      const differ = SAME.filter((k) => canon(one[k]) !== canon(mine[k]));
+      check(!!was && !!now && was !== now && one.v === 1 && untouched && !differ.length && mine.v === FORM && JSON.stringify(mine.course) === JSON.stringify(W.measure) && mine.used.log.length === 2,
+        `the save that the build of ${commit} wrote (form 1) is read whole by this build: opening it writes nothing, and the first change writes form ${FORM} with the course's measure, every field as that build saved it and both places marked`, { was, now, v: [one.v, mine.v], untouched, differ: differ.map((k) => [k, one[k], mine[k]]), course: mine.course, used: mine.used });
+      /* the tab of that build that was open all along: the save tells it, and it writes nothing more */
+      await tap(open, exact('calle'), 500);
+      const kept1 = (await stored(open)) === text2;
+      await toTab(open, 'Camino');
+      const said1 = await has(open, NEWER);
+      check(kept1 && said1, `a tab of the build of ${commit} that was open before this build saved writes nothing over the save of form ${FORM} (a place marked there is not saved), and its week path says «${NEWER}»`, { kept1, said1, stored: ((await stored(open)) || '').slice(0, 200) });
+      /* that build opened anew on the save of form 2 */
+      const again = await older(ctx, 'the build of ' + commit + ', opened again', dir);
+      await fromHome(again, null);
+      await go(again, '');
+      const said2 = (await screenOf(again)) === 'Main' && (await has(again, NEWER));
+      await toTab(again, 'Progreso');
+      await tap(again, exact('calle'), 450);
+      await toTab(again, 'Camino');
+      await toDay(again);
+      const kept2 = (await stored(again)) === text2;
+      check(said2 && kept2, `the build of ${commit} opened on the save of form ${FORM} shows the week path with «${NEWER}» and writes nothing (a place marked, a day opened)`, { said2, kept2, on: await screenOf(again) });
+      /* the progress codes, each way */
+      const code = await page.evaluate(() => window.gnApp.exportProgress());
+      const other = await twoBuilds();
+      const fresh = await older(other, 'the build of ' + commit + ', on another phone', dir);
+      await fromHome(fresh, null);
+      await go(fresh, '');
+      const before = await stored(fresh);
+      const took = await fresh.evaluate((c) => window.gnApp.importProgress(c), code);
+      await fresh.waitForTimeout(400);
+      check(/^EPUA1:/.test(code) && took === false && (await stored(fresh)) === before && (await screenOf(fresh)) === 'Goal', `a progress code copied from this build is refused by the build of ${commit}: nothing is saved there, and it stays on its first screen`, { took, stored: await stored(fresh), on: await screenOf(fresh) });
+      await other.close();
+      const third = await phone(browser);
+      const home = await newPage(third, 'this build, on another phone: the code of the build of ' + commit);
+      await fromHome(home, null);
+      await go(home, '');
+      const got = await home.evaluate((c) => window.gnApp.importProgress(c), codeOld);
+      await home.waitForTimeout(700);
+      const brought = await saved(home);
+      const lost = brought ? SAME.filter((k) => canon(one[k]) !== canon(brought[k])) : SAME;
+      check(got === true && !!brought && brought.v === FORM && !lost.length && (await screenOf(home)) === 'Main', `a progress code copied from the build of ${commit} (form 1) is taken whole by this build, which saves it in form ${FORM}`, { got, lost: lost.map((k) => [k, one[k], brought && brought[k]]), on: await screenOf(home) });
+      await third.close();
+      await ctx.close();
+    }
+  });
+
+  await step('R12 «N escritas» is said only where the save proves it', async () => {
+    /* The day's page says how many words its lesson wrote, from the lesson's own count (kn). The two builds published
+       first keep no count: a lesson whose writing one of them began, or ended, has written more than its count says.
+       Such a day must not say the smaller number: it leaves the written words out, as a day from before the count
+       does. Every older build here is the real one, and every word is written by taps on the pad. */
+    const d = study.filter((x) => x.spell.length >= 3)[0];
+    const newest = builtBefore(FORM1_NEWEST);
+    if (!d) { ok(false, 'a written study day with three words or more to write should exist for this part'); return; }
+    const n = d.spell.length;
+    const begun = { plan, cur: d.id, done: { [d.id]: { g: 3, r: 1 } } };
+    /* (1) the writing begun with one of the two builds published first (two words, no count), ended with this one */
+    for (const commit of FORM1_OLDEST) {
+      const dir = builtBefore(commit);
+      if (!dir) continue;
+      ctx = await twoBuilds();
+      const old = await older(ctx, 'the build of ' + commit + ': two words written', dir);
+      await fromHome(old, Object.assign({ v: 1 }, begun));
+      await go(old, '');
+      await toDay(old);
+      const first = await wordsLesson(old, d.id, 2);
+      const left = await saved(old);
+      await old.close();
+      page = await newPage(ctx, 'this build: the writing ended');
+      await fromHome(page, null);
+      await go(page, '');
+      await toDay(page);
+      const rest = await wordsLesson(page, d.id, null);
+      t = await text(page);
+      s = await saved(page);
+      check(first.length === 2 && left.v === 1 && !left.done[d.id].kn && left.done[d.id].ks === 1 && rest.length === n - 2 && s.typed.length === n && s.done[d.id].kn === rest.length && !s.done[d.id].kb && t.includes('¡Día ' + d.day + ' completo!') && cameTo(t).length > 0 && !/\d+ escritas?/.test(cameTo(t)),
+        `a lesson whose writing the build of ${commit} began (2 of its ${n} words, which that build does not count) and this build ended: the sealed day does not say «${written(rest.length)}» of a lesson that wrote ${n}; it leaves the written words out`, { first, rest, line: cameTo(t), done: s.done[d.id], typed: s.typed.length });
+      await ctx.close();
+    }
+    /* (2) the other way round: the newest build of form 1 begins (it counts two words), one of the two first builds
+       ends the writing and seals the day (it counts none, and carries the count of two beside `done`) */
+    const oldest = builtBefore(FORM1_OLDEST[FORM1_OLDEST.length - 1]);
+    if (newest && oldest) {
+      ctx = await twoBuilds();
+      const last = await older(ctx, 'the newest build of form 1: two words written', newest);
+      await fromHome(last, Object.assign({ v: 1 }, begun));
+      await go(last, '');
+      await toDay(last);
+      const first = await wordsLesson(last, d.id, 2);
+      const mid = await saved(last);
+      await last.close();
+      const old = await older(ctx, 'one of the two first builds: the writing ended, the day sealed', oldest);
+      await fromHome(old, null);
+      await go(old, '');
+      await toDay(old);
+      const rest = await wordsLesson(old, d.id, null);
+      const sealedBy = await saved(old);
+      await old.close();
+      page = await newPage(ctx, 'this build: the day sealed by an older build');
+      await fromHome(page, null);
+      await go(page, '');
+      await tap(page, { aria: 'Día ' + d.day + ', sellado. Abrilo de nuevo' }, 700);
+      t = await text(page);
+      check(first.length === 2 && mid.done[d.id].kn === 2 && rest.length === n - 2 && sealedBy.v === 1 && sealedBy.done[d.id].k === 1 && !sealedBy.done[d.id].kn && sealedBy.typed.length === n && /DÍA (SELLADO|COMPLETO)/.test(t) && cameTo(t).length > 0 && !/\d+ escritas?/.test(cameTo(t)),
+        `a lesson that the newest build of form 1 began (kn 2) and one of the two first builds ended and sealed: read by this build, the day does not say «${written(2)}» of a lesson that wrote ${n}; it leaves the written words out`, { first, rest, line: cameTo(t), old: sealedBy.done[d.id], more: sealedBy.doneMore });
+      await ctx.close();
+    }
+    /* (3) a save of form 1 in which the lesson's scene was left and one of its words is typed, with no count: the
+       word may have been typed on another day (then it was not asked here), or written in this lesson by a build
+       that keeps no count. The save cannot tell which, so the day says no number */
+    ({ ctx, page } = await learner('form 1: the scene left, one word typed, no count', { v: 1, plan, cur: d.id, done: { [d.id]: { g: 3, ks: 1, r: 1 } }, typed: [d.spell[0]] }));
+    await toDay(page);
+    const some = await wordsLesson(page, d.id, null);
+    t = await text(page);
+    s = await saved(page);
+    check(some.length === n - 1 && s.done[d.id].kn === some.length && !s.done[d.id].kb && t.includes('¡Día ' + d.day + ' completo!') && cameTo(t).length > 0 && !/\d+ escritas?/.test(cameTo(t)),
+      'a save of form 1 whose lesson had left its scene, one of its words typed and no count: this build ends the writing, and the sealed day leaves the written words out (the save cannot say whether that word was written in this lesson)', { some, line: cameTo(t), done: s.done[d.id] });
+    await ctx.close();
+    /* (4) the whole lesson with this build, in two visits, a word of its list typed on another day before: that word
+       is not asked again and is not a word this lesson wrote. The day carries the mark that its writing began under
+       the count (kb) from the moment its scene is left, and says the number the lesson wrote, over both visits */
+    ({ ctx, page } = await learner('this build: one word typed on another day, the writing in two visits', { plan, cur: d.id, done: { [d.id]: { g: 3, r: 1 } }, typed: [d.spell[0]] }));
+    await toDay(page);
+    const here = await wordsLesson(page, d.id, 1);
+    s = await saved(page);
+    const marked = s.done[d.id].kb === 1 && s.done[d.id].kn === 1 && s.done[d.id].ks === 1;
+    await reload(page);
+    await toDay(page);
+    const then = await wordsLesson(page, d.id, null);
+    t = await text(page);
+    s = await saved(page);
+    check(marked && here.length === 1 && then.length === n - 2 && s.done[d.id].kn === n - 1 && s.done[d.id].kb === 1 && t.includes('¡Día ' + d.day + ' completo!') && cameTo(t).includes(written(n - 1)) && !t.includes(written(n)) && !t.includes(written(then.length)),
+      `the whole lesson with this build, in two visits (1 word, then ${n - 2}), one word of its list typed on another day: the day is marked when its scene is left (kb), and sealed it says «${written(n - 1)}»: what the lesson wrote over both visits, not the ${n} of its list and not the ${n - 2} of the second visit`, { here, then, line: cameTo(t), done: s.done[d.id] });
+    await ctx.close();
+    /* (5) the review day: its count is also the place its writing stands at. One of the two first builds asks for the
+       review's words without counting any: a review that the newest build of form 1 began (two words, kn 2) and that
+       build ended is read with the count at 2 */
+    const rv = W.days.filter((x) => x.kind === 'review' && x.spell.length >= 3)[0];
+    if (!rv) pass('no written review day has three words to write: the review day\'s count across builds is not walked');
+    else if (newest && oldest) {
+      const week = {};
+      W.days.filter((x) => x.unit === rv.unit && x.id !== rv.id).forEach((x) => { week[x.id] = { g: 3, ks: 1, kw: 1, k: 1, r: 1 }; });
+      ctx = await twoBuilds();
+      const last = await older(ctx, 'the newest build of form 1: two words of the review written', newest);
+      await fromHome(last, { v: 1, plan: { start: iso(-6), target: null, pace: 'fit', minutes: 30 }, cur: rv.id, done: Object.assign({ [rv.id]: { g: 3, r: 1 } }, week), typed: rv.spell.slice() });
+      await go(last, '');
+      await toDay(last);
+      const first = await wordsLesson(last, rv.id, 2);
+      const mid = await saved(last);
+      await last.close();
+      const old = await older(ctx, 'one of the two first builds: the review ended', oldest);
+      await fromHome(old, null);
+      await go(old, '');
+      await toDay(old);
+      const rest = await wordsLesson(old, rv.id, null);
+      const sealedBy = await saved(old);
+      await old.close();
+      page = await newPage(ctx, 'this build: the review day sealed by an older build');
+      await fromHome(page, null);
+      await go(page, '');
+      await tap(page, { aria: 'Día ' + rv.day + ', sellado. Abrilo de nuevo' }, 700);
+      t = await text(page);
+      check(first.length === 2 && mid.done[rv.id].kn === 2 && sealedBy.done[rv.id].k === 1 && !sealedBy.done[rv.id].kn && /DÍA (SELLADO|COMPLETO)/.test(t) && cameTo(t).length > 0 && !/\d+ escritas?/.test(cameTo(t)),
+        `the review day that the newest build of form 1 began (kn 2) and one of the two first builds ended (${rest.length} more words written there, none counted): read by this build, the day does not say «${written(2)}»; it leaves the written words out`, { first, rest, line: cameTo(t), old: sealedBy.done[rv.id] });
+      await ctx.close();
+    }
+  });
+
+  await step('R13 the page of a rule in a save of form 1', async () => {
+    /* Since the page of a rule that is saved (`tp`) belongs to the session picked, the day's button «Seguir con la
+       regla» goes by it. A build from before that rule saved a page with no owner: there a sealed day's rule read
+       again, while another day is the one picked, leaves its page under that day. Nothing in a save of form 1 says
+       which kind its page is, so this build reads the page of every save of form 1 as 0. The older build is run and
+       tapped here (docs/ of its commit); this build then opens the day picked */
+    const commit = FORM1[2];
+    const dir = builtBefore(commit);
+    const U = W.units[0];
+    const next = W.units[1] ? W.days.filter((x) => x.unit === W.units[1].n)[0] : null;
+    if (!dir) return;
+    if (!U || !next) { ok(false, 'two whole units should be written for this part'); return; }
+    const done = {};
+    U.days.forEach((id) => { done[id] = { g: 3, ks: 1, kw: 1, k: 1, r: 1 }; });
+    const tests = { [U.test]: result(U.test) };
+    ctx = await twoBuilds();
+    const old = await older(ctx, 'the build of ' + commit + ': a sealed day\'s rule read again', dir);
+    await fromHome(old, { v: 1, plan: { start: iso(-8), target: null, pace: 'fit', minutes: 30 }, done, tests, cur: null, tp: 0 });
+    await go(old, '');
+    /* the next day opened (it is the day picked from here on) and left; then the week before, its first day looked at
+       again, and its rule turned to the second page */
+    await toDay(old);
+    const picked = await text(old);
+    await tap(old, { aria: 'Volver al camino de la semana' }, 600);
+    await tap(old, { aria: 'Semana anterior: semana ' + U.n }, 600);
+    await tap(old, { aria: 'Día 1, sellado. Abrilo de nuevo' }, 600);
+    await tap(old, { sel: '#gn-stage a[aria-label^="Gramática, hecha"]' }, 600);
+    await tap(old, 'Siguiente', 500);
+    await tap(old, { aria: 'Cerrar la lección' }, 500);
+    await tap(old, { aria: 'Volver al camino de la semana' }, 600);
+    const left = await saved(old);
+    await old.close();
+    page = await newPage(ctx, 'this build: the rule of the day picked, never opened');
+    await fromHome(page, null);
+    await go(page, '');
+    await toDay(page);
+    t = await text(page);
+    const button = (await controls(page)).filter((c) => /con la regla/.test(c) && !/^\[/.test(c))[0] || '';
+    await tap(page, 'con la regla', 600);
+    const pageNo = await page.evaluate(() => [...document.querySelectorAll('#gn-stage [aria-label]')].map((e) => e.getAttribute('aria-label')).filter((x) => /^Página/.test(x))[0] || '');
+    check(picked.includes('Semana ' + next.unit + ' · Día ' + next.day) && left.v === 1 && left.cur === next.id && left.tp >= 1 && !left.done[next.id] && t.includes('Semana ' + next.unit + ' · Día ' + next.day) && /Empezar con la regla/.test(button) && /^Página 1 de/.test(pageNo),
+      `the build of ${commit} leaves the page of a sealed day's rule in its save while another day is the one picked (tp ${left.tp}, form 1). This build reads the page of a save of form 1 as 0: the rule of the day picked, never opened, is offered with «Empezar con la regla» and opens at «Página 1»`, { tp: left.tp, cur: left.cur, button, pageNo, head: t.slice(0, 80) });
+    await ctx.close();
+  });
+
+  await step('R14 a copy with less course keeps off the save of a copy with more', async () => {
+    /* The save carries how much course the build that wrote it had: for each level, its written sessions. A copy with
+       fewer of them at some level reads what it understands and writes nothing, as with a higher form number; else
+       it would drop from the save what its own course lacks (the notebook entries of the unit it does not have, that
+       unit's days with their count of written words). Two builds are made here from this one: its A1 file served
+       with the last written unit not written (one unit fewer), and with the unit after it written (one unit more: its
+       days and its test are the last written unit's, under its own ids). */
+    const U = W.units[W.units.length - 1];
+    const srcPre = U.test.replace(/t$/, '');
+    const dstPre = srcPre.replace(/\d+$/, (x) => String(+x + 1).padStart(x.length, '0'));
+    const FILE = '**/assets/gn-course-a1.js';
+    const withCourse = async (context, label, how) => {
+      const pg = await newPage(context, label);
+      await pg.route(FILE, async (route) => {
+        try {
+          const res = await route.fetch();
+          const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => { const data = JSON.parse(json); how(data); return pre + JSON.stringify(data) + ';\n'; });
+          await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+        } catch (e) { /* the page went before its file came */ }
+      });
+      return pg;
+    };
+    const fewer = (data) => {
+      data.units = data.units.map((u) => (u.n === U.n ? Object.assign({}, u, { days: (u.days || []).map((x) => ({ title: x.title })), test: [] }) : u));
+      Object.keys(data.items).forEach((k) => { if (k.indexOf(srcPre) === 0) delete data.items[k]; });
+    };
+    const more = (data) => {
+      const src = data.units.filter((u) => u.n === U.n)[0];
+      data.units = data.units.map((u) => (u.n === U.n + 1 ? Object.assign(JSON.parse(JSON.stringify(src).split(srcPre).join(dstPre)), { n: u.n, gn: u.gn, es: u.es }) : u));
+      Object.keys(data.items).forEach((k) => { if (k.indexOf(srcPre) === 0) data.items[k.replace(srcPre, dstPre)] = JSON.parse(JSON.stringify(data.items[k]).split(srcPre).join(dstPre)); });
+    };
+    if (W.of <= U.n) { ok(false, 'the syllabus should have a unit after the last written one for this part'); return; }
+    const FULL5 = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+    const lastDay = W.days.filter((x) => x.unit === U.n)[0];
+    const all = {};
+    W.days.forEach((x) => { all[x.id] = FULL5; });
+    const tests = {};
+    W.units.forEach((u) => { tests[u.test] = result(u.test); });
+    const long = { start: iso(-60), target: null, pace: 'fit', minutes: 30 };
+    const noteOf = (id) => ({ src: id, wrong: 'x', at: Date.now() - DAY, step: 0, due: iso(2) });
+    const measureOf = (pg) => pg.evaluate(() => window.gnCourse.written('A1').sessions);
+    const alertOf = (pg) => pg.evaluate(() => [...document.querySelectorAll('#gn-stage [role="alert"]')].map((e) => e.textContent.trim()).join(' | '));
+    const LATER_CODE = 'Ese código es de una versión más nueva de la app. Cerrá la app, abrila de nuevo y pegalo otra vez.';
+
+    /* (1) one unit fewer. A tab of the smaller copy is open on its own save; this build opens that save (it reads a
+       save with less course whole), the learner goes on into the unit the smaller copy lacks, and it saves */
+    const before = {};
+    W.days.filter((x) => x.unit < U.n).forEach((x) => { before[x.id] = FULL5; });
+    const testsBefore = {};
+    W.units.filter((u) => u.n < U.n).forEach((u) => { testsBefore[u.test] = result(u.test); });
+    ctx = await phone(browser);
+    const small = await withCourse(ctx, 'a build with one unit fewer, open all along', fewer);
+    await fromHome(small, { plan: long, done: before, tests: testsBefore });
+    await go(small, '');
+    const less = await measureOf(small);
+    await toTab(small, 'Progreso');
+    await tap(small, exact('trabajo'), 450);
+    const text0 = await stored(small);
+    page = await newPage(ctx, 'this build: it goes on into its last unit, and saves');
+    await fromHome(page, null);
+    await go(page, '');
+    const mineN = await measureOf(page);
+    const untouched = (await stored(page)) === text0;
+    await toDay(page);
+    await tap(page, { aria: 'Volver al camino de la semana' }, 500);
+    await toTab(page, 'Progreso');
+    await tap(page, exact('familia'), 450);
+    const text1 = await stored(page);
+    s = JSON.parse(text1);
+    check(less > 0 && less < mineN && JSON.parse(text0).course.A1 === less && untouched && s.v === FORM && s.course.A1 === mineN && s.cur === lastDay.id && s.used.log.length === 2,
+      `this build reads the save of a copy with less course whole (A1: ${less} written sessions there; opening it writes nothing), and what it saves carries its own measure (A1: ${mineN}) with the day picked in the unit the smaller copy lacks`, { less, mineN, untouched, was: JSON.parse(text0).course, course: s.course, cur: s.cur, used: s.used });
+    await tap(small, exact('calle'), 500);
+    const kept1 = (await stored(small)) === text1;
+    await toTab(small, 'Camino');
+    const said1 = await has(small, NEWER);
+    check(kept1 && said1, `the tab of the copy with one unit fewer, open before this build saved, writes nothing over that save (a place marked there is not saved), and its week path says «${NEWER}»`, { kept1, said1, stored: ((await stored(small)) || '').slice(0, 200) });
+    await ctx.close();
+    /* the smaller copy opened on a save of this build that holds what its course lacks */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'this build: a progress through its last unit');
+    await fromHome(page, { plan: long, done: all, tests, mistakes: [noteOf(lastDay.d0), noteOf(D1.d0)] });
+    await go(page, '');
+    await toTab(page, 'Progreso');
+    await tap(page, exact('familia'), 450);
+    const text2 = await stored(page);
+    s = JSON.parse(text2);
+    const rich = s.course.A1 === mineN && s.mistakes.some((m) => m.src === lastDay.d0) && !!s.done[lastDay.id] && !!s.tests[U.test];
+    const again = await withCourse(ctx, 'a build with one unit fewer, opened on that save', fewer);
+    await fromHome(again, null);
+    await go(again, '');
+    const said2 = (await screenOf(again)) === 'Main' && (await has(again, NEWER));
+    await toTab(again, 'Progreso');
+    await tap(again, exact('calle'), 450);
+    await toTab(again, 'Cuaderno');
+    const kept2 = (await stored(again)) === text2;
+    check(rich && said2 && kept2, `the copy with one unit fewer, opened on a save of this build, shows the week path with «${NEWER}» and writes nothing: the days, the week test and the notebook entry of the unit it lacks stay in the save`, { rich, said2, kept2 });
+    /* this build's code pasted into the smaller copy on another phone: refused, and the first screen says why */
+    const code = await page.evaluate(() => window.gnApp.exportProgress());
+    const other = await phone(browser);
+    const fresh = await withCourse(other, 'a build with one unit fewer, on another phone', fewer);
+    await fromHome(fresh, null);
+    await go(fresh, '');
+    await tap(fresh, 'Pegá tu progreso', 500);
+    await fresh.locator('#gn-stage textarea').first().fill(code);
+    await tap(fresh, 'Usar este progreso', 700);
+    t = await alertOf(fresh);
+    check((await screenOf(fresh)) === 'Goal' && t === LATER_CODE && (await stored(fresh)) === null, `a progress code of a build with more course is refused by the copy with less, and its first screen says why: «${LATER_CODE}»; nothing is saved`, { alert: t, stored: await stored(fresh) });
+    await fresh.locator('#gn-stage textarea').first().fill('EPUA1:esto-no-es-un-codigo');
+    await tap(fresh, 'Usar este progreso', 700);
+    t = await alertOf(fresh);
+    check(/^Ese código no sirve: no cambió nada\./.test(t) && !/versión más nueva/.test(t), 'a code that cannot be read keeps its own words there («Ese código no sirve: no cambió nada. …»)', t);
+    await other.close();
+    await ctx.close();
+
+    /* (2) one unit more. A tab of this build is open on its own save; the larger copy opens that save, the learner
+       goes on into the unit this build lacks, and it saves */
+    const dayMore = lastDay.id.replace(srcPre, dstPre);
+    const itemMore = lastDay.d0.replace(srcPre, dstPre);
+    const knMore = Math.min(2, lastDay.spell.length);
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'this build, open all along');
+    await fromHome(page, { plan: long, done: all, tests });
+    await go(page, '');
+    await toTab(page, 'Progreso');
+    await tap(page, exact('trabajo'), 450);
+    const text3 = await stored(page);
+    const big = await withCourse(ctx, 'a build with one unit more: it goes on into its last unit, and saves', more);
+    await fromHome(big, null);
+    await go(big, '');
+    const moreN = await measureOf(big);
+    await toDay(big);
+    await tap(big, { aria: 'Volver al camino de la semana' }, 500);
+    await toTab(big, 'Progreso');
+    await tap(big, exact('familia'), 450);
+    const text4 = await stored(big);
+    s = JSON.parse(text4);
+    check(moreN > mineN && JSON.parse(text3).course.A1 === mineN && s.v === FORM && s.course.A1 === moreN && s.cur === dayMore && s.used.log.length === 2,
+      `the build made with one unit more reads this build's save whole and saves its own measure (A1: ${moreN}, for this build's ${mineN}) with the day picked in the unit this build lacks`, { moreN, mineN, was: JSON.parse(text3).course, course: s.course, cur: s.cur, used: s.used });
+    await tap(page, exact('calle'), 500);
+    const kept3 = (await stored(page)) === text4;
+    await toTab(page, 'Camino');
+    const said3 = await has(page, NEWER);
+    check(kept3 && said3, `the tab of this build, open before the larger copy saved, writes nothing over that save (a place marked here is not saved), and its week path says «${NEWER}»`, { kept3, said3, stored: ((await stored(page)) || '').slice(0, 200) });
+    await ctx.close();
+    /* this build opened on a save of the larger copy that holds what this build's course lacks */
+    ctx = await phone(browser);
+    const big2 = await withCourse(ctx, 'a build with one unit more: a progress into its last unit', more);
+    await fromHome(big2, { plan: long, done: Object.assign({ [dayMore]: Object.assign({ say: 1 }, knMore ? { kn: knMore, kb: 1 } : {}, FULL5) }, all), tests, mistakes: [noteOf(itemMore), noteOf(D1.d0)] });
+    await go(big2, '');
+    await toTab(big2, 'Progreso');
+    await tap(big2, exact('familia'), 450);
+    const text5 = await stored(big2);
+    s = JSON.parse(text5);
+    const rich2 = s.course.A1 === moreN && s.mistakes.some((m) => m.src === itemMore) && !!s.done[dayMore] && (s.done[dayMore].kn || 0) === knMore;
+    const codeMore = await big2.evaluate(() => window.gnApp.exportProgress());
+    const mineAgain = await newPage(ctx, 'this build, opened on the larger copy\'s save');
+    await fromHome(mineAgain, null);
+    await go(mineAgain, '');
+    const said4 = (await screenOf(mineAgain)) === 'Main' && (await has(mineAgain, NEWER));
+    await toTab(mineAgain, 'Progreso');
+    await tap(mineAgain, exact('trabajo'), 450);
+    /* a code pasted here, over the save that is a later build's: the sheet says that a newer version is on the phone */
+    await tap(mineAgain, 'Pegar un progreso', 500);
+    await mineAgain.locator('#gn-stage textarea').first().fill(codeMore);
+    await tap(mineAgain, 'Usar este progreso', 700);
+    t = await alertOf(mineAgain);
+    const kept4 = (await stored(mineAgain)) === text5;
+    check(rich2 && said4 && kept4 && /hay una versión más nueva de la app/.test(t), `this build, opened on a save of the copy with one unit more, shows «${NEWER}» and writes nothing, by a place marked or by a code pasted: the day of the unit it lacks, its count of written words and that unit's notebook entry stay in the save`, { rich2, said4, kept4, alert: t, day: s.done[dayMore], notes: s.mistakes.map((m) => m.src) });
+    await ctx.close();
+    /* the larger copy's code pasted into this build on a phone with a progress of its own: Progreso's sheet says why */
+    ({ ctx, page } = await learner('this build, a progress of its own: the larger copy\'s code', { plan, done: { [D1.id]: FULL } }));
+    await toTab(page, 'Progreso');
+    const own = await stored(page);
+    await tap(page, 'Pegar un progreso', 500);
+    await page.locator('#gn-stage textarea').first().fill(codeMore);
+    await tap(page, 'Usar este progreso', 700);
+    const box = await page.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="alert"]')][0]; if (!el) return null; const r = el.getBoundingClientRect(); const d = el.closest('[role="dialog"]'); const b = d ? d.getBoundingClientRect() : { left: 0, right: 390, top: 0, bottom: 844 }; return { text: el.textContent.trim(), inside: r.left >= b.left && r.right <= b.right && r.bottom <= b.bottom && r.top >= b.top && r.bottom <= 844 }; });
+    check(!!box && box.text === LATER_CODE && box.inside && (await stored(page)) === own && (await screenOf(page)) === 'Progress', `a progress code of a build with more course, pasted on Progreso: the sheet says «${LATER_CODE}» inside its box, and the progress here is untouched`, box);
+    await shot(page, 'R14-code-of-a-later-build');
+    await ctx.close();
+  });
+
   return {};
 }
 
@@ -3678,7 +4239,7 @@ async function partS(browser) {
   {
     const week = {};
     for (let d = 1; d <= 6; d++) week['a1u01d' + d] = FULL;
-    const big = JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, done: week, typed: ['maitei'] });
+    const big = JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, done: week, typed: ['maitei'] });
     const small = 'EPUA1:' + Buffer.from(JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(0), target: null, pace: 'fit', minutes: 30 }, done: { a1u01d1: FULL } })).toString('base64');
     ctx = await phone(browser);
     page = await newPage(ctx, 'paste');
@@ -3731,7 +4292,7 @@ async function partS(browser) {
 
   part = 'S5 Safari and a page left for a week';
   {
-    const save = JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, done: { a1u01d1: FULL } });
+    const save = JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, done: { a1u01d1: FULL } });
     ctx = await phone(browser);
     page = await newPage(ctx, 'safari week');
     await go(page, '');
@@ -3787,7 +4348,7 @@ async function partS(browser) {
     /* the sound files the page asks for (a unit's is larger than all the later screens together) */
     const sound = [];
     page.on('request', (r) => { const m = /\/assets\/(gn-sound-[a-z0-9-]+\.js)/.exec(r.url()); if (m && !/gn-sound-index/.test(m[1])) sound.push(m[1]); });
-    const start = JSON.stringify({ v: 1, started: true, level: 'A1', plan: { start: iso(-1), target: null, pace: 'fit', minutes: 30 } });
+    const start = JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: iso(-1), target: null, pace: 'fit', minutes: 30 } });
     await page.addInitScript(([k, v]) => { localStorage.setItem(k, v); }, [KEY, start]);
     await go(page, '');
     check((await screenOf(page)) === 'Main' && (await page.evaluate(() => window.gnApp.screens())) === 'coming', 'the week path is up and usable while the other screens are still on their way', await page.evaluate(() => window.gnApp.screens()));
@@ -4052,7 +4613,7 @@ async function partS(browser) {
        code was no good) */
     ctx = await phone(browser);
     page = await newPage(ctx, 'paste on a newer save');
-    const newer = JSON.stringify({ v: 2, started: true, level: 'A1', plan: { start: iso(-3), target: null, pace: 'fit', minutes: 30 }, done: week1 });
+    const newer = JSON.stringify({ v: FORM + 1, started: true, level: 'A1', plan: { start: iso(-3), target: null, pace: 'fit', minutes: 30 }, done: week1 });
     await page.addInitScript(([k, v]) => { Object.defineProperty(navigator, 'standalone', { get: () => true }); localStorage.setItem(k, v); }, [KEY, newer]);
     await go(page, '');
     await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 500);
@@ -4081,7 +4642,7 @@ async function partV(browser) {
     await page.addInitScript(([k, v]) => {
       Object.defineProperty(navigator, 'standalone', { get: () => true });
       if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
-    }, [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state))]);
+    }, [KEY, JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1' }, state))]);
     await go(page, '');
     return { ctx, page };
   };
@@ -4777,7 +5338,7 @@ async function partVmore(browser, h) {
   const settle = async (n) => { let got = await stored(); for (let i = 0; i < 60 && got.length < n; i++) { await page.waitForTimeout(250); got = await stored(); } await page.waitForTimeout(2500); return stored(); };
   const all = await page.evaluate(() => (window.__gnSoundFiles || []).slice().sort());
   check((await screenOf(page)) === 'Goal' && soundHits().length === 0 && (await stored()).length === 0, 'a first visit, on the goal screen and with no plan yet: no sound file is asked of the server and none is stored', soundHits());
-  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ v: 1, started: true, level: 'A1', plan })]);
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ v: FORM, started: true, level: 'A1', plan })]);
   await reload(page);
   const ahead = (await page.evaluate((k) => window.gnCourse.soundAhead(JSON.parse(localStorage.getItem(k))), KEY)).sort();
   check(JSON.stringify(ahead) === JSON.stringify(['gn-sound-a1-u01.js', 'gn-sound-a1-u02.js', 'gn-sound-sp.js']), 'with a plan in unit 1, the sound to have ahead is unit 1\'s, unit 2\'s and the speaking game\'s', ahead);
@@ -4788,7 +5349,7 @@ async function partVmore(browser, h) {
   /* the learner moves on to unit 2: unit 3's file follows, and nothing else */
   const next = await page.evaluate(() => { const C = window.gnCourse; const done = {}; const tests = {}; C.sessions().filter((x) => x.unit === 1).forEach((x) => { if (x.kind === 'test') tests[x.id] = { id: x.id, score: 18, of: 20, at: Date.now() }; else done[x.id] = { g: 3, ks: 1, kw: 1, k: 1, r: 1 }; }); return { done, tests }; });
   net.hits.length = 0;
-  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1', plan }, next))]);
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1', plan }, next))]);
   await reload(page);
   const unitNow = await page.evaluate((k) => { const C = window.gnCourse; return C.view(Object.assign(C.fresh(), JSON.parse(localStorage.getItem(k)), { screen: 'Main' })).session.unit; }, KEY);
   const ahead2 = (await page.evaluate((k) => window.gnCourse.soundAhead(JSON.parse(localStorage.getItem(k))), KEY)).sort();
@@ -5091,7 +5652,7 @@ async function partW(browser) {
   {
     const first = K.units[0];
     const st = at(U, 2);
-    const save = { v: 1, started: true, level: 'A1', plan: { start: iso(-12), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done: st.done, tests: st.tests, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
+    const save = { v: FORM, started: true, level: 'A1', plan: { start: iso(-12), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done: st.done, tests: st.tests, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
     const unitLine = async (pg) => ((await text(pg)).match(/Unidad \d+ de \d+/) || [''])[0];
     /* the unit the map draws with the ink edge: the learner's */
     const edged = (pg) => pg.evaluate(() => [...document.querySelectorAll('#gn-stage [role="dialog"] [role="group"]')].filter((g) => /rgb\(27, 36, 64\)/.test(getComputedStyle(g).borderTopColor)).map((g) => ((g.children[1] && g.children[1].children[0]) || g).textContent.replace(/\s+/g, ' ').trim()));
@@ -5532,7 +6093,7 @@ async function partW(browser) {
 
   /* the same with what is saved: looking a rule up studies nothing and moves nothing */
   {
-    const save = { v: 1, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: sidOf(U, 3), done: Object.assign({}, nbState.done, { [sidOf(U, 3)]: { g: 1 } }), tests: nbState.tests, exams: {}, mistakes: notes4, tp: 1, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
+    const save = { v: FORM, started: true, level: 'A1', plan: { start: iso(-10), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: sidOf(U, 3), done: Object.assign({}, nbState.done, { [sidOf(U, 3)]: { g: 1 } }), tests: nbState.tests, exams: {}, mistakes: notes4, tp: 1, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
     ctx = await phone(browser);
     page = await newPage(ctx, 'way: a rule looked up, what is saved');
     await seeded(page, save);
@@ -5602,7 +6163,7 @@ async function partW(browser) {
   {
     /* a real save, on the first whole week's second day (its words lesson not begun) */
     const d2 = sidOf(K.whole[0], 2);
-    const save = { v: 1, started: true, level: 'A1', plan: { start: iso(-1), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done: { [sidOf(K.whole[0], 1)]: full }, tests: {}, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
+    const save = { v: FORM, started: true, level: 'A1', plan: { start: iso(-1), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done: { [sidOf(K.whole[0], 1)]: full }, tests: {}, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed: [], profile: null, exposure: null, seen: [iso(-1)] };
     ctx = await phone(browser);
     page = await newPage(ctx, 'words: the round left part way');
     await seeded(page, save);
@@ -5747,7 +6308,7 @@ async function partW(browser) {
     else {
       const done = {};
       daysOf(u).filter((s) => s.day < 6).forEach((s) => { done[s.id] = full; });
-      const save = { v: 1, started: true, level: 'A1', plan: { start: iso(-6), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done, tests: {}, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed, profile: null, exposure: null, seen: [iso(-1)] };
+      const save = { v: FORM, started: true, level: 'A1', plan: { start: iso(-6), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: null, done, tests: {}, exams: {}, mistakes: [], tp: 0, set: 'day', placement: null, typed, profile: null, exposure: null, seen: [iso(-1)] };
       ctx = await phone(browser);
       page = await newPage(ctx, 'words: the review day, saved');
       await seeded(page, save);
@@ -6300,7 +6861,7 @@ async function partN(browser) {
   const srcs = (await page.evaluate((ids) => { const C = window.gnCourse; const out = []; ids.forEach((id) => { const d = C.day(id); ((d && d.grammar && d.grammar.drill) || []).forEach((x) => out.push(typeof x === 'string' ? x : x.id)); }); return out; }, two.filter((x) => x.kind !== 'test').map((x) => x.id))).slice(0, 30);
   const sized = await asked();
   const st4 = upTo(K, two.length);
-  const state4 = { v: 1, started: true, level: 'A1', plan: planOf(K, -two.length, null), done: st4.done, tests: st4.tests, mistakes: srcs.map((src, k) => ({ src, wrong: 'x', at: Date.now() - (10 + k) * DAY, step: 0, due: isoAt(K, -9) })), seen: [isoAt(K, -1)] };
+  const state4 = { v: FORM, started: true, level: 'A1', plan: planOf(K, -two.length, null), done: st4.done, tests: st4.tests, mistakes: srcs.map((src, k) => ({ src, wrong: 'x', at: Date.now() - (10 + k) * DAY, step: 0, due: isoAt(K, -9) })), seen: [isoAt(K, -1)] };
   const ctx4 = await phone(browser);
   const p4 = await newPage(ctx4, 'numbers: the minutes saved');
   await p4.addInitScript(([k, v]) => {
@@ -6434,7 +6995,7 @@ async function partN(browser) {
     await p.addInitScript(([k, v]) => {
       Object.defineProperty(navigator, 'standalone', { get: () => true });
       if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
-    }, [KEY, JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state))]);
+    }, [KEY, JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1' }, state))]);
     await go(p, '');
     return { c, p };
   };
@@ -6602,7 +7163,7 @@ async function partN(browser) {
       await tap(pP, 'Seguir con la práctica', 700);
       let leftP = await leaveAtThree();
       /* a code pasted: the same day at the same step, with no mistake in its notebook */
-      const code = 'EPUA1:' + Buffer.from(JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state7))).toString('base64');
+      const code = 'EPUA1:' + Buffer.from(JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1' }, state7))).toString('base64');
       await tap(pP, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
       await tap(pP, 'Pegar un progreso', 500);
       await pP.locator('#gn-stage textarea').first().fill(code);
@@ -7022,12 +7583,28 @@ const published = (commit) => {
   }
   return publishedDir[commit];
 };
+/* The builds published in form 1, oldest first (docs/ of each commit). The first two know of a day's steps only g, ks,
+   kw, k and r, write the week's «lo usé» chips into `exposure` and carry what they do not know beside `done`; the
+   third is the first with the «Decir» round, the count of written words and the log; the fifth the first that keeps
+   a test left under way; the last is the newest build of form 1. */
+const FORM1 = ['8a9117c', '872e705', 'f9d98cc', 'bbaeee0', 'bd85b6d', '17cee10'];
+const FORM1_OLDEST = FORM1.slice(0, 2);
+const FORM1_NEWEST = FORM1[FORM1.length - 1];
+/* a published build's folder, or null: said aloud then, and at the end of the run (the checks that run that build are
+   not run, and do not count as passed) */
+const builtBefore = (commit) => {
+  const dir = published(commit);
+  if (!dir) skip('docs/ of commit ' + commit + ' cannot be read from this repository\'s history here (a shallow clone, or no git): the checks that run that build were not run');
+  return dir;
+};
 /* the app opened from the Home Screen, with a save put on the phone before its first page (no state: the save that is
-   there is left as it is) */
+   there is left as it is). The save is this build's unless the state says `v: 1` (what a build published before reads) */
 const fromHome = (pg, state) => pg.addInitScript(([k, v]) => {
   Object.defineProperty(navigator, 'standalone', { get: () => true });
   if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
-}, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '']);
+  /* the save as this page found it, before the app read it (foundText) */
+  try { window.__flowsFound = localStorage.getItem(k); } catch (e) { window.__flowsFound = null; }
+}, [KEY, state ? JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1' }, state)) : '']);
 /* a page that is served a published build in this build's place, at the same address: it reads and writes the same save */
 const older = async (context, label, dir) => {
   const pg = await newPage(context, label);
@@ -7041,6 +7618,13 @@ const older = async (context, label, dir) => {
   return pg;
 };
 const buildOf = (pg) => pg.evaluate(() => String(window.__gnBuild || ''));
+/* the save as it is stored, to the letter (null: nothing is stored), and as a page opened by fromHome found it when it
+   was loaded: what the page before it left there, with whatever that page saved as it was closed (a test or a part of
+   the exam under way is saved once more then) */
+const storedText = (pg) => pg.evaluate((k) => localStorage.getItem(k), KEY);
+const foundText = (pg) => pg.evaluate(() => (window.__flowsFound === undefined ? null : window.__flowsFound));
+/* what the week path says in a copy of the app that found the save of a later build */
+const NEWER_NOTICE = 'Hay una versión más nueva de la app';
 
 /* ---------- K: exams and the clock ----------
    A phone call, a locked screen or a page the phone dropped must not end an exam, hand a part in, or throw answers
@@ -7067,7 +7651,7 @@ async function partK(browser) {
     await page.addInitScript(([k, v]) => {
       Object.defineProperty(navigator, 'standalone', { get: () => true });
       if (v && !sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); sessionStorage.setItem('seeded', '1'); }
-    }, [KEY, state ? JSON.stringify(Object.assign({ v: 1, started: true, level: 'A1' }, state)) : '']);
+    }, [KEY, state ? JSON.stringify(Object.assign({ v: FORM, started: true, level: 'A1' }, state)) : '']);
     await page.clock.install({ time: new Date() });
     await go(page, '');
     return { ctx, page };
@@ -7793,7 +8377,8 @@ async function partK(browser) {
   }
 
   /* ----- the builds published before this one: docs/ of a commit, as the repository's history has it ----- */
-  /* f9d98cc is the build the phones ran when these checks were written, 872e705 the one before it */
+  /* f9d98cc is the build the phones ran when these checks were written, 872e705 the one before it: neither knows a
+     test left under way (`runs`). Both wrote form 1, as did every build up to FORM1_NEWEST */
   const PUBLISHED = ['f9d98cc', '872e705'];
   /* A context for a build published before and this one side by side: no offline worker (the worker of one build
      would serve its files to the other), and the app opened from the Home Screen. `older` gives a page that is
@@ -8120,31 +8705,113 @@ async function partK(browser) {
       check(/Pasaron más de 7 días/.test(card) && before.seen.indexOf(iso(0)) < 0 && !!e && e.partial === true && (e.done || []).join() === 'P1' && e.started === iso(0) && s.seen.indexOf(iso(0)) >= 0 && s.seen.length === before.seen.length + 1, 'an exam whose days ran out with two parts handed in is begun again, and its part 1 handed in with nothing marked: the new sitting holds that one part, and today is a day with study', { card: card.slice(0, 200), before: before.seen, seen: s.seen, e: e && { done: e.done, started: e.started } });
     });
 
-    await step('K5 a sitting saved by the build published before', async () => {
-      const commit = PUBLISHED[0];
-      const dir = published(commit);
-      if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: its sitting is not walked'); return; }
+    /* A sitting that a build of form 1 saved is read whole by this build; and once this build has saved, that build
+       keeps off the sitting. Two builds published in form 1 are run: the one the phones ran when the sitting first
+       had to be read, and the newest. */
+    for (const commit of [PUBLISHED[0], FORM1_NEWEST]) {
+      await step('K5 a sitting saved by a build published before (' + commit + ')', async () => {
+        const dir = builtBefore(commit);
+        if (!dir) return;
+        ctx = await twoBuilds();
+        const old = await older(ctx, 'the build of ' + commit + ': part 1 handed in', dir);
+        await fromHome(old, Object.assign({ v: 1 }, atExam(0)));
+        await go(old, '');
+        const was = await buildOf(old);
+        await toExam(old, 1);
+        for (let i = 0; i < E.P1.length; i++) { await tap(old, option(E.P1[i], E.P1[i].answer), 300); await tap(old, i < E.P1.length - 1 ? exact('Siguiente') : exact('Hoja de respuestas'), 400); }
+        await tap(old, exact('Entregar'), 800);
+        const wrote = await examOf(old);
+        await old.close();
+        page = await newPage(ctx, 'this build, on the sitting of the build of ' + commit);
+        await fromHome(page, null);
+        await go(page, '');
+        const now = await buildOf(page);
+        const textOld = await foundText(page);
+        const untouched = (await storedText(page)) === textOld;
+        t = await tabOf(page);
+        check(!!was && !!now && was !== now && JSON.parse(textOld).v === 1 && untouched && !!wrote && wrote.partial === true && (wrote.done || []).join() === 'P1' && /EN CURSO/.test(t) && t.includes('1 de 5 partes entregadas.') && /Seguir con la parte 2/.test(t), 'a sitting with part 1 handed in, saved in form 1 by the build of ' + commit + ' (' + was + '; this one is ' + now + '): opening it writes nothing, the tab says «1 de 5 partes entregadas.» and offers «Seguir con la parte 2»', { was, now, untouched, wrote: wrote && wrote.done, tab: t.slice(0, 300) });
+        const brief = await fromTab(page, 2);
+        t = await text(page);
+        const e = await examOf(page);
+        const held = (x) => JSON.stringify(x && [x.partial, x.done, x.parts, x.a, x.used, x.started, x.until, x.at]);
+        check(brief.includes('Lo entregado quedó guardado.') && /Antes de la parte 2/.test(t) && !(await resumedOf(page)).said && held(e) === held(wrote), 'its briefing says «Lo entregado quedó guardado.», «Seguir con la parte 2» leads to the pause before part 2, and what the sitting holds is untouched', { head: t.slice(0, 160), e, wrote });
+        await page.close();
+        /* this build saves (form 2 from here on); the older build, opened again, shows the notice and writes nothing,
+           whatever is tapped in its exam */
+        const mark = await newPage(ctx, 'this build: a save of its own');
+        await fromHome(mark, null);
+        await go(mark, '');
+        await tap(mark, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+        await tap(mark, exact('familia'), 450);
+        await mark.close();
+        const again = await older(ctx, 'the build of ' + commit + ', on the save of form ' + FORM, dir);
+        await fromHome(again, null);
+        await go(again, '');
+        const textNew = await foundText(again);
+        const mine = JSON.parse(textNew);
+        const said = (await screenOf(again)) === 'Main' && (await has(again, NEWER_NOTICE));
+        await tabOf(again);
+        await fromTab(again, 2);
+        await again.waitForTimeout(400);
+        const kept = (await storedText(again)) === textNew;
+        check(mine.v === FORM && held((mine.exams || {}).A1) === held(wrote) && said && kept, 'once this build has saved (form ' + FORM + ', the sitting as it was), the build of ' + commit + ' opened again says «' + NEWER_NOTICE + '» and writes nothing, its exam opened and «Seguir con la parte 2» tapped', { v: mine.v, said, kept });
+      });
+    }
+
+    await step('K5 a part under way and a message handed in, saved by the newest build of form 1', async () => {
+      const dir = builtBefore(FORM1_NEWEST);
+      if (!dir) return;
+      /* part 1 with two answers and nothing handed in (a sitting that is only a draft) */
       ctx = await twoBuilds();
-      const old = await older(ctx, 'the build published before: part 1 handed in', dir);
-      await fromHome(old, atExam(0));
+      let old = await older(ctx, 'the newest build of form 1: part 1, two answers', dir);
+      await fromHome(old, Object.assign({ v: 1 }, atExam(0)));
       await go(old, '');
       const was = await buildOf(old);
       await toExam(old, 1);
-      for (let i = 0; i < E.P1.length; i++) { await tap(old, option(E.P1[i], E.P1[i].answer), 300); await tap(old, i < E.P1.length - 1 ? exact('Siguiente') : exact('Hoja de respuestas'), 400); }
-      await tap(old, exact('Entregar'), 800);
-      const wrote = await examOf(old);
+      await tap(old, option(E.P1[0], E.P1[0].answer), 300);
+      await tap(old, exact('Siguiente'), 300);
+      await tap(old, option(E.P1[1], E.P1[1].answer), 300);
+      let wrote = await examOf(old);
       await old.close();
-      page = await newPage(ctx, 'this build, on the sitting of the build published before');
+      page = await newPage(ctx, 'this build, on that part under way');
       await fromHome(page, null);
       await go(page, '');
       const now = await buildOf(page);
+      let textOld = await foundText(page);
+      let untouched = (await storedText(page)) === textOld;
       t = await tabOf(page);
-      check(!!was && !!now && was !== now && !!wrote && wrote.partial === true && (wrote.done || []).join() === 'P1' && /EN CURSO/.test(t) && t.includes('1 de 5 partes entregadas.') && /Seguir con la parte 2/.test(t), 'a sitting with part 1 handed in, saved by the build published before (' + was + '; this one is ' + now + '): the tab says «1 de 5 partes entregadas.» and offers «Seguir con la parte 2», as before', { was, now, wrote: wrote && wrote.done, tab: t.slice(0, 300) });
-      const brief = await fromTab(page, 2);
+      const brief = await fromTab(page, 1);
+      const first = await pressed(page, option(E.P1[0], E.P1[0].answer));
+      await tap(page, exact('Siguiente'), 300);
+      const second = await pressed(page, option(E.P1[1], E.P1[1].answer));
+      let e = await examOf(page);
+      check(!!was && !!now && was !== now && JSON.parse(textOld).v === 1 && untouched && !!wrote && wrote.partial === true && Array.isArray(wrote.done) && !wrote.done.length && /EN CURSO/.test(t) && t.includes('Todavía no entregaste ninguna parte.') && /Seguir con la parte 1/.test(t) && brief.includes('Lo que hiciste quedó guardado.') && first && second && !!e && e.a[E.P1[0].id] === E.P1[0].answer && e.a[E.P1[1].id] === E.P1[1].answer && Array.isArray(e.done) && !e.done.length,
+        'part 1 with two answers and nothing handed in, saved in form 1 by the newest build of that form (' + was + '): this build reads it whole (opening it writes nothing): the tab says «Todavía no entregaste ninguna parte.» and offers «Seguir con la parte 1», which opens with both answers marked', { was, now, untouched, wrote, tab: t.slice(0, 200), first, second, e });
+      await ctx.close();
+      /* part 4 with its message handed in and no criterion rated (the sitting's mark `p4In`) */
+      ctx = await twoBuilds();
+      old = await older(ctx, 'the newest build of form 1: the message of part 4 handed in', dir);
+      await fromHome(old, Object.assign({ v: 1 }, atExam(3)));
+      await go(old, '');
+      await toExam(old, 4);
+      const whole = await normed(old, E.P4[0]);
+      await box(old).fill(E.P4[0]);
+      await old.waitForTimeout(250);
+      await tap(old, 'Entregar y evaluarme', 500);
+      await tap(old, exact('Entregar'), 800);
+      wrote = await examOf(old);
+      await old.close();
+      page = await newPage(ctx, 'this build, on that message');
+      await fromHome(page, null);
+      await go(page, '');
+      textOld = await foundText(page);
+      untouched = (await storedText(page)) === textOld;
+      await tabOf(page);
+      await fromTab(page, 4);
       t = await text(page);
-      const e = await examOf(page);
-      const held = (x) => JSON.stringify(x && [x.partial, x.done, x.parts, x.a, x.used, x.started, x.until, x.at]);
-      check(brief.includes('Lo entregado quedó guardado.') && /Antes de la parte 2/.test(t) && !(await resumedOf(page)).said && held(e) === held(wrote), 'its briefing says «Lo entregado quedó guardado.», «Seguir con la parte 2» leads to the pause before part 2, and what the sitting holds is untouched', { head: t.slice(0, 160), e, wrote });
+      e = await examOf(page);
+      check(JSON.parse(textOld).v === 1 && untouched && !!wrote && wrote.p4In === true && (wrote.done || []).join() === 'P1,P2,P3' && /Parte 4 de 5 · te evaluás con la guía/.test(t) && (await box(page).count()) === 0 && (await mineOf(page)) === whole && !!e && e.p4In === true && !!e.text && e.text[0] === whole && !!e.used && e.used.P4 === wrote.used.P4,
+        'the message of part 4 handed in with the newest build of form 1 (the sitting says so: `p4In`): this build reads it whole, and part 4 opens at its rating, the message shown as it was handed in, with no box to write in', { untouched, wrote: wrote && { p4In: wrote.p4In, done: wrote.done, used: wrote.used }, head: t.slice(0, 160), e: e && { p4In: e.p4In, text: e.text, used: e.used } });
     });
 
     await step('K5 a sitting given up in one tab while another tab saves', async () => {
@@ -8728,20 +9395,30 @@ async function partK(browser) {
       check(same(r, ahead) && !!ahead && t.includes('Seguir con la prueba') && t.includes(lineOf(ahead)), 'the tab that was left behind gives the test up by «Salir sin guardar»: the run of the tab in front stays in the save, and that tab\'s week path now offers it («' + (ahead ? lineOf(ahead) : '') + '»)', { r: r && { i: r.i, a: r.a }, intro: t.slice(0, 300) });
     });
 
+    /* A week test left under way (`runs`) and the builds published before. The two that the phones ran when runs were
+       first kept do not know them, and carry the field as it is: a save of form 1 that such a build wrote last still
+       holds the run, and this build reads it whole; where that build took the test to its end meanwhile, the run is
+       stale and this build drops it. The run is begun by the newest build of form 1, and every build is the real one */
     for (const commit of PUBLISHED) {
-      await step('K6 a run through the build published before (' + commit + ')', async () => {
-        const dir = published(commit);
-        if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: a run is not taken through it'); return; }
-        ctx = await twoBuilds();
-        /* this build: a week test begun, three questions left behind */
-        page = await newPage(ctx, 'this build: a week test begun');
-        await fromHome(page, atTest());
-        await go(page, '');
-        const now = await buildOf(page);
-        await toTest(page);
-        const list = await itemsOf(page, W.test.items);
-        for (let i = 0; i < 3; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
-        await page.close();
+      await step('K6 a run in a save of form 1, through the build published before (' + commit + ')', async () => {
+        const dir = builtBefore(commit);
+        const newest = builtBefore(FORM1_NEWEST);
+        if (!dir || !newest) return;
+        /* the newest build of form 1: a week test begun, three questions left behind */
+        const begin = async () => {
+          const c = await twoBuilds();
+          const first = await older(c, 'the newest build of form 1: a week test begun', newest);
+          await fromHome(first, Object.assign({ v: 1 }, atTest()));
+          await go(first, '');
+          const made = await buildOf(first);
+          await toTest(first);
+          const list = await itemsOf(first, W.test.items);
+          for (let i = 0; i < 3; i++) { await answerOne(first, list[i], true); await tap(first, 'Siguiente', 300); }
+          await first.close();
+          return { c, made, list };
+        };
+        let { c, made, list } = await begin();
+        ctx = c;
         /* the build published before, on the same save: it knows nothing of the run (its page offers the test as
            new), and it saves a change of its own: the test's page opened and closed */
         let old = await older(ctx, 'the build published before (' + commit + '): the test\'s page opened and closed', dir);
@@ -8755,18 +9432,24 @@ async function partK(browser) {
         await tap(old, { aria: 'Cerrar' }, 700);
         const through = await saved(old);
         await old.close();
-        check(!!was && !!now && was !== now && !!mine && mine.i === 3 && offers.includes('Empezar la prueba') && !offers.includes('Seguir con la prueba') && wrote.cur === W.test.id && through.cur === null && JSON.stringify(through.runs) === JSON.stringify(wrote.runs), 'a week test left on its fourth question, then the build published before (' + was + '; this one is ' + now + ') opens the same save and saves a change of its own: it offers the test as new, and what it writes still holds the run, untouched', { was, now, mine: mine || null, cur: [wrote.cur, through.cur], runs: through.runs });
+        check(!!was && !!made && was !== made && through.v === 1 && !!mine && mine.i === 3 && offers.includes('Empezar la prueba') && !offers.includes('Seguir con la prueba') && wrote.cur === W.test.id && through.cur === null && JSON.stringify(through.runs) === JSON.stringify(wrote.runs), 'a week test left on its fourth question with the newest build of form 1 (' + made + '), then the build published before (' + was + ') opens the same save and saves a change of its own: it offers the test as new, and what it writes still holds the run, untouched', { was, made, mine: mine || null, cur: [wrote.cur, through.cur], runs: through.runs });
         if (!mine) return;
-        /* this build again: the run is whole */
-        page = await newPage(ctx, 'this build again: the run came back whole');
+        /* this build: the run is whole */
+        page = await newPage(ctx, 'this build: the run came whole');
         await fromHome(page, null);
         await go(page, '');
+        const now = await buildOf(page);
+        const untouched = (await storedText(page)) === (await foundText(page));
         await toIntro(page);
         t = await text(page);
         await tap(page, /(Empezar|Seguir con) la prueba/, 800);
-        check(t.includes('Seguir con la prueba') && t.includes(lineOf(mine)) && (await dotsOf(page)) === 'Pregunta 4 de ' + list.length && (await resumedOf(page)).said === 1, 'back in this build the run is whole: the test\'s page says «' + lineOf(mine) + '» and the runner opens on question 4', { intro: t.slice(0, 300), dots: await dotsOf(page) });
-        await page.close();
-        /* the build published before takes the whole test: it saves the result, and carries the run along */
+        let r = (await runsOf(page))[W.test.id];
+        check(!!now && now !== made && now !== was && untouched && t.includes('Seguir con la prueba') && t.includes(lineOf(mine)) && (await dotsOf(page)) === 'Pregunta 4 de ' + list.length && (await resumedOf(page)).said === 1 && !!r && r.i === 3 && r.ids.join() === mine.ids.join() && JSON.stringify(r.a) === JSON.stringify(mine.a), 'read by this build (' + now + '; opening the save writes nothing) the run is whole: the test\'s page says «' + lineOf(mine) + '» and the runner opens on question 4 with the answers given', { untouched, intro: t.slice(0, 300), dots: await dotsOf(page), r: r && { i: r.i, a: r.a } });
+        await ctx.close();
+        /* the same again, and the build published before takes the whole test: it saves the result, and carries the
+           run along */
+        ({ c, made, list } = await begin());
+        ctx = c;
         old = await older(ctx, 'the build published before (' + commit + '): the test taken', dir);
         await fromHome(old, null);
         await go(old, '');
@@ -8777,7 +9460,7 @@ async function partK(browser) {
         const after = await saved(old);
         await old.close();
         const res = (after.tests || {})[W.test.id];
-        check(!!res && res.score === asked.length && !!held && !!held[W.test.id] && JSON.stringify(after.runs) === JSON.stringify(held), 'the build published before then takes the test to its end: it saves the result, and the run, which it does not know, is still in what it writes', { res, runs: after.runs });
+        check(after.v === 1 && !!res && res.score === asked.length && !!held && !!held[W.test.id] && JSON.stringify(after.runs) === JSON.stringify(held), 'the build published before takes the test to its end: it saves the result, and the run, which it does not know, is still in what it writes', { res, runs: after.runs });
         /* this build: the run is stale (its test has a result) and is dropped; the result stays */
         page = await newPage(ctx, 'this build: the test was finished meanwhile');
         await fromHome(page, null);
@@ -8788,7 +9471,53 @@ async function partK(browser) {
         s = await saved(page);
         await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700).catch(() => {});
         t = await text(page);
-        check(!(W.test.id in (s.runs || {})) && JSON.stringify((s.tests || {})[W.test.id]) === JSON.stringify(res) && !path0.includes('Seguir con la prueba') && !t.includes('Seguir con la prueba') && !t.includes('Empezar la prueba'), 'back in this build the run is stale (its test was finished meanwhile): it is dropped when the save is read, the result stays as the other build saved it, and no page offers to go on with the test', { runs: s.runs, res: (s.tests || {})[W.test.id], page: t.slice(0, 200) });
+        check(s.v === FORM && !(W.test.id in (s.runs || {})) && JSON.stringify((s.tests || {})[W.test.id]) === JSON.stringify(res) && !path0.includes('Seguir con la prueba') && !t.includes('Seguir con la prueba') && !t.includes('Empezar la prueba'), 'read by this build the run is stale (its test was finished meanwhile): it is dropped when the save is read, the result stays as the other build saved it, and no page offers to go on with the test', { v: s.v, runs: s.runs, res: (s.tests || {})[W.test.id], page: t.slice(0, 200) });
+      });
+    }
+
+    /* A run in a save of form 2: no build of form 1 writes over it. The two builds that do not know runs, and the
+       newest build of form 1, which knows them: each opens the save, shows the notice, and writes nothing, whatever
+       is done in its test */
+    for (const commit of PUBLISHED.concat([FORM1_NEWEST])) {
+      await step('K6 a run in a save of form ' + FORM + ', and the build published before (' + commit + ')', async () => {
+        const dir = builtBefore(commit);
+        if (!dir) return;
+        ctx = await twoBuilds();
+        page = await newPage(ctx, 'this build: a week test begun');
+        await fromHome(page, atTest());
+        await go(page, '');
+        const now = await buildOf(page);
+        await toTest(page);
+        const list = await itemsOf(page, W.test.items);
+        for (let i = 0; i < 3; i++) { await answerOne(page, list[i], true); await tap(page, 'Siguiente', 300); }
+        await page.close();
+        /* the build published before, on that save: the notice; its test's page, its runner, a question answered */
+        const old = await older(ctx, 'the build published before (' + commit + '), on the save of form ' + FORM, dir);
+        await fromHome(old, null);
+        await go(old, '');
+        const was = await buildOf(old);
+        const textMine = await foundText(old);
+        const mine = (JSON.parse(textMine).runs || {})[W.test.id];
+        const said = (await screenOf(old)) === 'Main' && (await has(old, NEWER_NOTICE));
+        await toIntro(old);
+        await tap(old, /(Empezar|Seguir con) la prueba/, 800);
+        const asked = await itemsOf(old, await old.evaluate((u) => window.gnCourse.unit(u).test, W.test.unit));
+        const at = +((/^Pregunta (\d+) de/.exec(await dotsOf(old)) || [])[1] || 0);
+        if (at) { await answerOne(old, asked[at - 1], true); await tap(old, 'Siguiente', 400); }
+        const textAfter = await storedText(old);
+        const kept = textAfter === textMine;
+        const moved = kept ? [] : (() => { try { const x = JSON.parse(textMine); const y = JSON.parse(textAfter); return Object.keys(Object.assign({}, x, y)).filter((k) => JSON.stringify(x[k]) !== JSON.stringify(y[k])).map((k) => [k, JSON.stringify(x[k]).slice(0, 120), JSON.stringify(y[k]).slice(0, 120)]); } catch (e) { return String(e); } })();
+        await old.close();
+        check(!!was && !!now && was !== now && JSON.parse(textMine).v === FORM && !!mine && mine.i === 3 && said && at > 0 && kept, 'a week test left on its fourth question in a save of form ' + FORM + ', then the build published before (' + was + '; this one is ' + now + ') opens the save: its week path says «' + NEWER_NOTICE + '», and it writes nothing, its test opened and a question answered there', { was, now, said, at, kept, moved });
+        if (!mine) return;
+        /* this build again: the run is whole */
+        page = await newPage(ctx, 'this build again: the run is as it was');
+        await fromHome(page, null);
+        await go(page, '');
+        await toIntro(page);
+        t = await text(page);
+        await tap(page, /(Empezar|Seguir con) la prueba/, 800);
+        check(t.includes('Seguir con la prueba') && t.includes(lineOf(mine)) && (await dotsOf(page)) === 'Pregunta 4 de ' + list.length && (await resumedOf(page)).said === 1, 'back in this build the run is as it was: the test\'s page says «' + lineOf(mine) + '» and the runner opens on question 4', { intro: t.slice(0, 300), dots: await dotsOf(page) });
       });
     }
 
@@ -9589,11 +10318,15 @@ async function partL(browser) {
     check(t.includes('Empezar la prueba') && !t.includes('Seguir con la prueba') && !(T.id in (s.runs || {})) && JSON.stringify(s.done) === JSON.stringify(bad.done) && JSON.stringify(s.plan) === JSON.stringify(bad.plan), 'a saved run with three plays of one question is dropped when the save is read, alone: the test is offered as new, and the plan and the days are as they were', { intro: t.slice(0, 160), runs: s.runs });
   });
 
-  /* ----- item 2: a run with plays, through the builds published before ----- */
-  for (const commit of ['bd85b6d', 'f9d98cc']) {
-    await step('L9 a run with plays through the build published before (' + commit + ')', async () => {
-      const dir = published(commit);
-      if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: a run with plays is not taken through it'); return; }
+  /* ----- item 2: a run with plays in a save of form 2, and the builds published before ----- */
+  /* No build of form 1 writes over a save of form 2. bd85b6d knows runs but not their plays and marks (over a save of
+     its own form it writes a run back without them); f9d98cc does not know runs; the newest build of form 1 knows all
+     of it. Each opens the save, shows the notice, and writes nothing. (Step L12 has the run and the result that the
+     newest build of form 1 saves, read by this build.) */
+  for (const commit of ['bd85b6d', 'f9d98cc', FORM1_NEWEST]) {
+    await step('L9 a run with plays in a save of form ' + FORM + ', and the build published before (' + commit + ')', async () => {
+      const dir = builtBefore(commit);
+      if (!dir) return;
       if (!QUICK) { pass(noClips); return; }
       ctx = await phone(browser, { serviceWorkers: 'block' });
       await ctx.addInitScript(SPY);
@@ -9606,25 +10339,23 @@ async function partL(browser) {
       await clipIn(page, it1.id);
       await answerOne(page, it1, true);
       await tap(page, 'Siguiente', 400);
-      const mine = await runOf(page);
       await page.close();
-      /* the build published before, on the same save: it reads it, and saves a change of its own (the test's first
-         page opened and closed) */
-      const old = await older(ctx, 'the build published before (' + commit + '): the test\'s page opened and closed', dir);
+      /* the build published before, on the same save: the notice, and a change of its own that is not saved (the
+         test's first page opened and closed) */
+      const old = await older(ctx, 'the build published before (' + commit + '), on the save of form ' + FORM, dir);
       await fromHome(old, null);
       await go(old, '');
       const was = await buildOf(old);
-      /* the run as that build's page finds it in the save, before it saves anything itself */
-      const found = await runOf(old);
+      const textMine = await foundText(old);
+      const mine = (JSON.parse(textMine).runs || {})[T.id] || null;
+      const said = (await screenOf(old)) === 'Main' && (await has(old, NEWER_NOTICE));
       await toIntro(old);
-      const offers = await text(old);
       await tap(old, { aria: 'Cerrar' }, 700);
-      const through = await runOf(old);
+      const kept = (await storedText(old)) === textMine;
       await old.close();
-      const keepsRuns = offers.includes('Seguir con la prueba');
-      check(!!was && !!now && was !== now && plays(mine, Q1) === 1 && !mark(mine, Q1) && !!mine && mine.i === Q2 && !!through && through.i === Q2 && JSON.stringify(through.a) === JSON.stringify(mine.a) && (keepsRuns ? !('p' in through) && !('r' in through) : JSON.stringify(through) === JSON.stringify(found) && plays(through, Q1) === 1 && !mark(through, Q1)), 'a heard question played once (a clip this check put there) and left behind, then the build published before (' + was + '; this one is ' + now + ') opens the same save and saves a change of its own: ' + (keepsRuns ? 'it knows runs, offers this one, and writes it back with its answers and its place but without the plays and the marks, which it does not know' : 'it does not know runs, and what it writes still holds this one untouched, plays and marks with it'), { was, now, mine: mine && { i: mine.i, p: mine.p, r: mine.r }, through: through && { i: through.i, keys: Object.keys(through) } });
+      check(!!was && !!now && was !== now && JSON.parse(textMine).v === FORM && plays(mine, Q1) === 1 && !mark(mine, Q1) && !!mine && mine.i === Q2 && said && kept, 'a heard question played once (a clip this check put there) and left behind, in a save of form ' + FORM + '; then the build published before (' + was + '; this one is ' + now + ') opens the save: its week path says «' + NEWER_NOTICE + '», and it writes nothing, the test\'s page opened and closed', { was, now, said, kept, mine: mine && { i: mine.i, p: mine.p, r: mine.r } });
       /* this build again */
-      page = await newPage(ctx, 'this build again: the run that build wrote back');
+      page = await newPage(ctx, 'this build again: the run as it was');
       await fromHome(page, null);
       await sounds(page, FILE, { put: { [it1.id]: QUICK.key, [it2.id]: QUICK.key, [it3.id]: QUICK.key } });
       await go(page, '');
@@ -9632,7 +10363,7 @@ async function partL(browser) {
       t = await text(page);
       await tap(page, /(Empezar|Seguir con) la prueba/, 800);
       run = await runOf(page);
-      check(t.includes('Seguir con la prueba') && (await dotsOf(page)) === at(Q2) && !!run && JSON.stringify(run.a) === JSON.stringify(mine.a) && (keepsRuns ? plays(run, Q1) === 0 && mark(run, Q1) === 'read' : plays(run, Q1) === 1 && !mark(run, Q1)), 'back in this build no answer is lost and the test goes on from the question it had reached; ' + (keepsRuns ? 'the question left behind, which comes back with no play and no mark, reads as read (a build that writes a run without them printed the line): its row will say «sin audio»' : 'the play of the question left behind is still counted'), { intro: t.slice(0, 160), dots: await dotsOf(page), run: run && { i: run.i, p: run.p, r: run.r } });
+      check(t.includes('Seguir con la prueba') && (await dotsOf(page)) === at(Q2) && !!run && JSON.stringify(run.a) === JSON.stringify(mine.a) && plays(run, Q1) === 1 && !mark(run, Q1), 'back in this build no answer is lost, the test goes on from the question it had reached, and the play of the question left behind is still counted', { intro: t.slice(0, 160), dots: await dotsOf(page), run: run && { i: run.i, p: run.p, r: run.r } });
     });
   }
 
@@ -9867,11 +10598,87 @@ async function partL(browser) {
     check(shown.every((x) => x.ok) && shown[0].line === LINE(OF, OF) && (OF < 2 || shown[1].line === LINE(weakRight, OF - 1)), 'the bar by what the result holds: all read, «' + LINE(OF, OF) + '»; some read and the area weak, «' + LINE(weakRight, OF - 1) + '» with «Punto débil», named «' + NAMED(weakRight, OF - 1, weakRight / OF < 0.5) + '»; none read, a result from before the number, and a number that does not fit: the score alone, as before', shown);
   });
 
-  /* ----- item 4: a result with `read`, through the builds published before ----- */
-  for (const commit of ['bd85b6d', 'f9d98cc']) {
-    await step('L12 a result with questions read through the build published before (' + commit + ')', async () => {
-      const dir = published(commit);
-      if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: a result with questions read is not taken through it'); return; }
+  /* ----- item 4: a run and a result of the newest build of form 1, read by this build ----- */
+  await step('L12 a run with plays and marks, and a result with a question read, saved by the newest build of form 1', async () => {
+    const dir = builtBefore(FORM1_NEWEST);
+    if (!dir) return;
+    /* that build, by taps, with the clips it ships: the first heard question read by choice and answered, the second
+       played and answered; then the test left there (whole: false), or taken to its end */
+    const walkOld = async (c, whole) => {
+      const old = await older(c, 'the newest build of form 1: ' + (whole ? 'the test taken, one question read' : 'a question read, the next played, the test left'), dir);
+      await fromHome(old, Object.assign({ v: 1 }, withRun(Q1)));
+      await go(old, '');
+      const was = await buildOf(old);
+      await toRun(old);
+      let came = await clipIn(old, it1.id);
+      await tap(old, READ, 800);
+      await answerOne(old, it1, true);
+      await tap(old, 'Siguiente', 400);
+      came = (await clipIn(old, it2.id)) && came;
+      await answerOne(old, it2, true);
+      await tap(old, 'Siguiente', 400);
+      if (whole) {
+        came = (await clipIn(old, it3.id)) && came;
+        await answerOne(old, it3, true);
+        await tap(old, exact('Terminar'), 700);
+      }
+      await old.close();
+      return { was, came };
+    };
+    /* (1) the run: read whole, and taken to its end here */
+    ctx = await phone(browser, { serviceWorkers: 'block' });
+    let made = await walkOld(ctx, false);
+    page = await newPage(ctx, 'this build, on the run of the newest build of form 1');
+    await fromHome(page, null);
+    await go(page, '');
+    const now = await buildOf(page);
+    let text0 = await foundText(page);
+    let from = JSON.parse(text0);
+    const mine = (from.runs || {})[T.id] || null;
+    let untouched = (await storedText(page)) === text0;
+    await toIntro(page);
+    t = await text(page);
+    await tap(page, /(Empezar|Seguir con) la prueba/, 800);
+    run = await runOf(page);
+    check(made.came && !!made.was && !!now && made.was !== now && from.v === 1 && !!mine && mine.i === Q3 && mark(mine, Q1) === 'read' && plays(mine, Q2) === 1 && untouched && t.includes('Seguir con la prueba') && (await dotsOf(page)) === at(Q3) && !!run && JSON.stringify(run.a) === JSON.stringify(mine.a) && JSON.stringify(run.p) === JSON.stringify(mine.p) && JSON.stringify(run.r) === JSON.stringify(mine.r),
+      'a week test left with the newest build of form 1 (' + made.was + '), its first heard question read by choice and its second played once: this build (' + now + ') reads the run whole (opening the save writes nothing), offers it and opens on the question it had reached, with every answer, play and mark as that build saved them', { came: made.came, untouched, mine: mine && { i: mine.i, p: mine.p, r: mine.r }, run: run && { i: run.i, p: run.p, r: run.r }, dots: await dotsOf(page) });
+    await clipIn(page, it3.id);
+    await answerOne(page, it3, true);
+    await tap(page, exact('Terminar'), 700);
+    const rows = await rowsOf(page);
+    s = await saved(page);
+    let res = (s.tests || {})[T.id];
+    check(s.v === FORM && !!res && !!res.areas[AREA] && res.areas[AREA].read === 1 && res.score === N && rows.length === N && / · sin audio$/.test(rows[Q1].title) && rows[Q2].title === (Q2 + 1) + ' · ' + it2.areaEs && rows.filter((r) => /sin audio/.test(r.title)).length === 1,
+      'taken to its end here, the result counts what that build kept: the question read there says «sin audio», the one played there does not, and the saved result (form ' + FORM + ') holds `read`: 1 with every answer right', { areas: res && res.areas, titles: rows.slice(Q1).map((r) => r.title) });
+    await ctx.close();
+    /* (2) the result: the test taken to its end with that build, one question read */
+    ctx = await phone(browser, { serviceWorkers: 'block' });
+    made = await walkOld(ctx, true);
+    page = await newPage(ctx, 'this build, on the result of the newest build of form 1');
+    await fromHome(page, null);
+    await go(page, '');
+    text0 = await foundText(page);
+    from = JSON.parse(text0);
+    const theirs = (from.tests || {})[T.id] || null;
+    untouched = (await storedText(page)) === text0;
+    await toTaken(page);
+    const b = await barOf(page);
+    await tap(page, { aria: 'Cerrar' }, 700);
+    await tap(page, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+    await tap(page, exact('familia'), 450);
+    s = await saved(page);
+    res = (s.tests || {})[T.id];
+    check(made.came && from.v === 1 && !!theirs && !!theirs.areas[AREA] && theirs.areas[AREA].read === 1 && untouched && b.line === LINE(OF, 1) && b.name === NAMED(OF, 1, false) && s.v === FORM && JSON.stringify(res) === JSON.stringify(theirs),
+      'a week test taken with the newest build of form 1, one of its heard questions read: this build reads the result whole (opening the save writes nothing): the bar says «' + LINE(OF, 1) + '», and the save it writes (form ' + FORM + ') holds the result as that build saved it, `read` with it', { came: made.came, untouched, theirs: theirs && theirs.areas, b, res: res && res.areas });
+  });
+
+  /* ----- a result with `read` in a save of form 2, and the builds published before ----- */
+  /* Over a save of their own form bd85b6d and f9d98cc write a result back without `read`. A save of form 2 they leave
+     alone, as the newest build of form 1 does: the notice, and nothing written */
+  for (const commit of ['bd85b6d', 'f9d98cc', FORM1_NEWEST]) {
+    await step('L12 a result with questions read in a save of form ' + FORM + ', and the build published before (' + commit + ')', async () => {
+      const dir = builtBefore(commit);
+      if (!dir) return;
       const next = W.tests.filter((x) => x.unit > T.unit)[0];
       if (!next) { pass('the course has no week test after its first: a build has no page of another test to open and close beside the result'); return; }
       /* the unit whole, its test taken with every heard question read: the week path is on the week after */
@@ -9888,27 +10695,26 @@ async function partL(browser) {
       await toTaken(page);
       const b0 = await barOf(page);
       await page.close();
-      /* the build published before, on the same save: it reads it, and saves a change of its own */
-      const old = await older(ctx, 'the build published before (' + commit + '): another test\'s page opened and closed', dir);
+      /* the build published before, on the same save: the notice, and its change is not saved */
+      const old = await older(ctx, 'the build published before (' + commit + '), on the save of form ' + FORM, dir);
       await fromHome(old, null);
       await go(old, '');
       const was = await buildOf(old);
+      const textMine = await foundText(old);
+      const said = (await screenOf(old)) === 'Main' && (await has(old, NEWER_NOTICE));
       const intro = await change(old);
-      const whole = (await saved(old)) || {};
-      const through = (whole.tests || {})[T.id] || null;
+      const kept = (await storedText(old)) === textMine;
       await old.close();
-      const less = mine ? JSON.parse(JSON.stringify(mine)) : null;
-      if (less && less.areas && less.areas[AREA]) delete less.areas[AREA].read;
-      check(!!was && !!now && was !== now && b0.line === LINE(OF, OF) && !!mine && !!mine.areas[AREA] && mine.areas[AREA].read === OF && /Empezar la prueba/.test(intro) && !!through && !!through.areas[AREA] && !('read' in through.areas[AREA]) && JSON.stringify(through) === JSON.stringify(less), 'a result with every question of «' + it1.areaEs + '» read, kept by this build (' + now + ') through a save of its own (its bar says «' + LINE(OF, OF) + '»); then the build published before (' + was + ') opens the same save and saves a change of its own: the result it writes back has lost the number of questions read and nothing else (the score, the time, every area\'s score and the moment are as they were)', { mine: mine && mine.areas, through: through && through.areas, b0 });
+      check(!!was && !!now && was !== now && JSON.parse(textMine).v === FORM && b0.line === LINE(OF, OF) && !!mine && !!mine.areas[AREA] && mine.areas[AREA].read === OF && said && /Empezar la prueba/.test(intro) && kept, 'a result with every question of «' + it1.areaEs + '» read, in a save of form ' + FORM + ' (its bar says «' + LINE(OF, OF) + '»); then the build published before (' + was + '; this one is ' + now + ') opens the save: its week path says «' + NEWER_NOTICE + '», and it writes nothing, another test\'s page opened and closed', { was, now, said, kept, mine: mine && mine.areas, b0 });
       /* this build again */
-      page = await newPage(ctx, 'this build again: the result that build wrote back');
+      page = await newPage(ctx, 'this build again: the result as it was');
       await fromHome(page, null);
       await go(page, '');
       await toTaken(page);
       const b1 = await barOf(page);
       t = await text(page);
       s = await saved(page);
-      check(b1.line === LINE(OF, 0) && b1.name === NAMED(OF, 0, false) && b1.said === 0 && t.includes('Respuestas correctas') && JSON.stringify((s.tests || {})[T.id]) === JSON.stringify(through) && JSON.stringify(s.done) === JSON.stringify(whole.done) && JSON.stringify(s.plan) === JSON.stringify(whole.plan), 'back in this build the result reads as one from before the number: its bar says the score alone («' + LINE(OF, 0) + '»), the page is whole, and the save holds what that build wrote, the days and the plan with it', { b1, res: (s.tests || {})[T.id] });
+      check(b1.line === LINE(OF, OF) && b1.name === NAMED(OF, OF, false) && t.includes('Respuestas correctas') && JSON.stringify((s.tests || {})[T.id]) === JSON.stringify(mine), 'back in this build the result is as it was: its bar still says «' + LINE(OF, OF) + '», and the save holds the number of questions read', { b1, res: (s.tests || {})[T.id] });
     });
   }
 
@@ -10215,11 +11021,12 @@ async function pastMidnight() {
   server.close();
   if (late.length) console.log(`\nnote: ${late.length} time(s) a preloaded typeface was not used within a few seconds of a page's load (a slow start: is the machine busy?): ${[...new Set(late)].slice(0, 6).join(' ; ')}`);
   if (dateOf(Date.now()) !== startedOn) console.log(`\nnote: the date changed during this run (${startedOn} when it began): a check that counts days may have failed for that alone. Run it again.`);
-  console.log('\n' + passes.length + ' checks passed, ' + failures.length + ' failed');
+  if (skipped.length) console.log('\nNOT RUN: ' + skipped.length + ' group(s) of checks were skipped here, and prove nothing:\n' + skipped.map((x) => '- ' + x).join('\n'));
+  console.log('\n' + passes.length + ' checks passed, ' + failures.length + ' failed' + (skipped.length ? ', ' + skipped.length + ' group(s) NOT RUN' : ''));
   if (failures.length) {
     console.log('FAILURES:');
     failures.forEach((f) => console.log(`- [${f.part}] ${f.what}${f.evidence ? '\n    ' + f.evidence : ''}`));
   }
-  console.log(failures.length ? 'FLOWS TEST: ' + failures.length + ' problem(s)' : 'FLOWS TEST PASS');
+  console.log(failures.length ? 'FLOWS TEST: ' + failures.length + ' problem(s)' : skipped.length ? 'FLOWS TEST PASS, BUT ' + skipped.length + ' GROUP(S) OF CHECKS NOT RUN (see above)' : 'FLOWS TEST PASS');
   process.exit(failures.length ? 1 : 0);
 })().catch((e) => { console.error('FLOWS TEST CRASH', e); process.exit(2); });
