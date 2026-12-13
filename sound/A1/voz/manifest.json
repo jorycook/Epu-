@@ -1,6 +1,6 @@
 {
  "level": "A1",
- "made": "2026-11-22",
+ "made": "2026-12-13",
  "about": "Every clip the course needs: key (what the screens ask gn-sound.js for), voice (F the woman, the main voice; M the man; N the narrator, in Spanish), text, es, lang, where, file (the unit file make-sound.mjs puts it in), order (the suggested recording order; none for a row with \"same\", said already under that key, for a row with \"parts\", put together from those keys, and for the tone; the slower takes come after the rest, and the recordings no screen plays today last of all), unused (true on a key no screen asks for today: of the two words of a sound pair the Words step plays one, always the same, and the other word is the unused one. It stays in the list, and is recorded, because a pair needs both voices if its words, and with them the word that plays, ever change; its recording comes last in the order unless a key in use shares it through \"same\"). Rights: the clips next to this list are the synthetic voice's, made with Meta AI's MMS-TTS models: CC BY-NC 4.0, non-commercial use only, with attribution (voices.json in this folder has the models and the notice; sound/VOICE.md, «The models and the licence»). They are not under CC BY 4.0, the licence the studio's recordings by a person are to have.",
  "voices": {
   "F": "mujer, voz principal: palabras, ejemplos, pares y carteles",
@@ -18,16 +18,16 @@
   "gn-sound-sp.js"
  ],
  "count": {
-  "rows": 931,
-  "toRecord": 637,
+  "rows": 961,
+  "toRecord": 650,
   "slow": 55,
   "byVoice": {
-   "F": 528,
-   "M": 80,
+   "F": 536,
+   "M": 85,
    "N": 29
   },
-  "composed": 64,
-  "same": 229,
+  "composed": 79,
+  "same": 231,
   "unused": 105,
   "toRecordUnused": 29
  },
@@ -214,7 +214,7 @@
    "where": "U1 D1 · par 2, palabra b (Las vocales orales) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 693
+   "order": 706
   },
   {
    "key": "a1u01d1.s2a",
@@ -256,7 +256,7 @@
    "where": "U1 D1 · par 4, palabra b (Las vocales orales) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 694
+   "order": 707
   },
   {
    "key": "a1u01d1.r1.l0",
@@ -365,7 +365,7 @@
    "slow": true,
    "where": "U1 D1 · escucha «Respuesta rápida» · línea 2 de 8, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 638
+   "order": 651
   },
   {
    "key": "a1u01d1.r1.l5.slow",
@@ -376,7 +376,7 @@
    "slow": true,
    "where": "U1 D1 · escucha «Respuesta rápida» · línea 6 de 8, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 640
+   "order": 653
   },
   {
    "key": "a1u01d1.r1.l7.slow",
@@ -387,7 +387,7 @@
    "slow": true,
    "where": "U1 D1 · escucha «Respuesta rápida» · línea 8 de 8, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 641
+   "order": 654
   },
   {
    "key": "a1u01d2.p1.x0",
@@ -679,7 +679,7 @@
    "where": "U1 D3 · par 2, palabra a (La y, sexta vocal) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 696
+   "order": 709
   },
   {
    "key": "a1u01d3.s1b",
@@ -731,7 +731,7 @@
    "where": "U1 D3 · par 4, palabra b (La y, sexta vocal) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 697
+   "order": 710
   },
   {
    "key": "a1u01d3.r1.l0",
@@ -983,7 +983,7 @@
    "where": "U1 D4 · par 3, palabra b (El puso (')) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 698
+   "order": 711
   },
   {
    "key": "a1u01d4.r1.l0",
@@ -1081,7 +1081,7 @@
    "slow": true,
    "where": "U1 D4 · escucha «Comprensión de puntos clave» · línea 2 de 7, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 646
+   "order": 659
   },
   {
    "key": "a1u01d4.r1.l2.slow",
@@ -1092,7 +1092,7 @@
    "slow": true,
    "where": "U1 D4 · escucha «Comprensión de puntos clave» · línea 3 de 7, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 647
+   "order": 660
   },
   {
    "key": "a1u01d4.r1.l5.slow",
@@ -1103,7 +1103,7 @@
    "slow": true,
    "where": "U1 D4 · escucha «Comprensión de puntos clave» · línea 6 de 7, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 650
+   "order": 663
   },
   {
    "key": "a1u01d5.p1.x0",
@@ -1701,7 +1701,7 @@
    "slow": true,
    "where": "U2 D1 · escucha «Respuesta rápida» · línea 2 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 651
+   "order": 664
   },
   {
    "key": "a1u02d1.r1.l3.slow",
@@ -1712,7 +1712,7 @@
    "slow": true,
    "where": "U2 D1 · escucha «Respuesta rápida» · línea 4 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 652
+   "order": 665
   },
   {
    "key": "a1u02d1.r1.l5.slow",
@@ -1723,7 +1723,7 @@
    "slow": true,
    "where": "U2 D1 · escucha «Respuesta rápida» · línea 6 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 653
+   "order": 666
   },
   {
    "key": "a1u02d1.r1.l7.slow",
@@ -1734,7 +1734,7 @@
    "slow": true,
    "where": "U2 D1 · escucha «Respuesta rápida» · línea 8 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 654
+   "order": 667
   },
   {
    "key": "a1u02d1.r1.slow",
@@ -2097,7 +2097,7 @@
    "where": "U2 D3 · par 2, palabra a (La tilde con sufijo: ógape, kotýpe) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u02.js",
    "unused": true,
-   "order": 702
+   "order": 715
   },
   {
    "key": "a1u02d3.s1b",
@@ -2183,7 +2183,7 @@
    "slow": true,
    "where": "U2 D3 · escucha «Comprensión de puntos clave» · línea 2 de 5, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 655
+   "order": 668
   },
   {
    "key": "a1u02d4.p1.x0",
@@ -2643,7 +2643,7 @@
    "where": "U2 D5 · par 3, palabra a (Las letras mb, nd, ng, nt) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u02.js",
    "unused": true,
-   "order": 704
+   "order": 717
   },
   {
    "key": "a1u02d5.s2b",
@@ -2734,7 +2734,7 @@
    "slow": true,
    "where": "U2 D5 · escucha «Respuesta rápida» · línea 6 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 660
+   "order": 673
   },
   {
    "key": "a1u02d6.w.jaha",
@@ -3059,7 +3059,7 @@
    "where": "U3 D1 · par 1, palabra a (La ch: che, chepochy) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 705
+   "order": 718
   },
   {
    "key": "a1u03d1.s0b",
@@ -3080,7 +3080,7 @@
    "where": "U3 D1 · par 3, palabra a (La ch: che, chepochy) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 707
+   "order": 720
   },
   {
    "key": "a1u03d1.s2b",
@@ -3155,7 +3155,7 @@
    "slow": true,
    "where": "U3 D1 · escucha «Comprensión de puntos clave» · línea 2 de 4, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 662
+   "order": 675
   },
   {
    "key": "a1u03d1.r1.l2.slow",
@@ -3166,7 +3166,7 @@
    "slow": true,
    "where": "U3 D1 · escucha «Comprensión de puntos clave» · línea 3 de 4, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 663
+   "order": 676
   },
   {
    "key": "a1u03d2.p1.x0",
@@ -3379,7 +3379,7 @@
    "where": "U3 D2 · par 3, palabra b (Sin marca, el acento va al final: ajahu, akyhyje) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 708
+   "order": 721
   },
   {
    "key": "a1u03d3.p1.x0",
@@ -3573,7 +3573,7 @@
    "where": "U3 D3 · par 3, palabra a (La ñ, sin ~ al lado: kuña, ñemuhára) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 710
+   "order": 723
   },
   {
    "key": "a1u03d3.s2b",
@@ -3659,7 +3659,7 @@
    "slow": true,
    "where": "U3 D3 · escucha «Comprensión de puntos clave» · línea 3 de 5, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 666
+   "order": 679
   },
   {
    "key": "a1u03d3.r1.l4.slow",
@@ -3670,7 +3670,7 @@
    "slow": true,
    "where": "U3 D3 · escucha «Comprensión de puntos clave» · línea 5 de 5, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 668
+   "order": 681
   },
   {
    "key": "a1u03d4.p1.x0.l0",
@@ -4175,7 +4175,7 @@
    "where": "U3 D5 · par 1, palabra a (La tilde nasal (~) también es tilde) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 711
+   "order": 724
   },
   {
    "key": "a1u03d5.s0b",
@@ -4196,7 +4196,7 @@
    "where": "U3 D5 · par 2, palabra a (La tilde nasal (~) también es tilde) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 712
+   "order": 725
   },
   {
    "key": "a1u03d5.s1b",
@@ -4227,7 +4227,7 @@
    "where": "U3 D5 · par 3, palabra b (La tilde nasal (~) también es tilde) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 713
+   "order": 726
   },
   {
    "key": "a1u03d5.r1.l0",
@@ -4292,7 +4292,7 @@
    "slow": true,
    "where": "U3 D5 · escucha «Buscar el dato» · línea 3 de 4, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 670
+   "order": 683
   },
   {
    "key": "a1u03d6.w.kaneo",
@@ -4648,7 +4648,7 @@
    "where": "U4 D1 · par 2, palabra a (La tilde en dos vocales juntas: jarýi, ramói) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u04.js",
    "unused": true,
-   "order": 714
+   "order": 727
   },
   {
    "key": "a1u04d1.s1b",
@@ -4669,7 +4669,7 @@
    "where": "U4 D1 · par 3, palabra a (La tilde en dos vocales juntas: jarýi, ramói) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u04.js",
    "unused": true,
-   "order": 715
+   "order": 728
   },
   {
    "key": "a1u04d1.s2b",
@@ -4799,7 +4799,7 @@
    "slow": true,
    "where": "U4 D1 · escucha «Comprensión de puntos clave» · línea 3 de 9, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 672
+   "order": 685
   },
   {
    "key": "a1u04d1.r1.l5.slow",
@@ -4810,7 +4810,7 @@
    "slow": true,
    "where": "U4 D1 · escucha «Comprensión de puntos clave» · línea 6 de 9, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 674
+   "order": 687
   },
   {
    "key": "a1u04d2.p1.x0",
@@ -5012,7 +5012,7 @@
    "where": "U4 D2 · par 3, palabra b (El acento se mueve: ogakuéra) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u04.js",
    "unused": true,
-   "order": 717
+   "order": 730
   },
   {
    "key": "a1u04d2.s3a",
@@ -5322,7 +5322,7 @@
    "slow": true,
    "where": "U4 D3 · escucha «Comprensión de puntos clave» · línea 3 de 6, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 678
+   "order": 691
   },
   {
    "key": "a1u04d3.r1.l3.slow",
@@ -5333,7 +5333,7 @@
    "slow": true,
    "where": "U4 D3 · escucha «Comprensión de puntos clave» · línea 4 de 6, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 679
+   "order": 692
   },
   {
    "key": "a1u04d3.r1.l4.slow",
@@ -5344,7 +5344,7 @@
    "slow": true,
    "where": "U4 D3 · escucha «Comprensión de puntos clave» · línea 5 de 6, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 680
+   "order": 693
   },
   {
    "key": "a1u04d4.p1.x0.l0",
@@ -6031,7 +6031,7 @@
    "slow": true,
    "where": "U4 D5 · escucha «Comprensión de puntos clave» · línea 2 de 7, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 681
+   "order": 694
   },
   {
    "key": "a1u04d5.r1.l4.slow",
@@ -6874,7 +6874,7 @@
    "slow": true,
    "where": "U5 D2 · escucha «Comprensión de puntos clave» · línea 3 de 6, versión lenta",
    "file": "gn-sound-a1-u05.js",
-   "order": 686
+   "order": 699
   },
   {
    "key": "a1u05d2.r1.l3.slow",
@@ -6885,7 +6885,7 @@
    "slow": true,
    "where": "U5 D2 · escucha «Comprensión de puntos clave» · línea 4 de 6, versión lenta",
    "file": "gn-sound-a1-u05.js",
-   "order": 687
+   "order": 700
   },
   {
    "key": "a1u05d3.p1.x0.l0",
@@ -7527,7 +7527,7 @@
    "where": "U5 D4 · par 2, palabra b (Dos vocales, dos sílabas: moõ, oĩ) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u05.js",
    "unused": true,
-   "order": 718
+   "order": 731
   },
   {
    "key": "a1u05d4.s2a",
@@ -7635,7 +7635,7 @@
    "slow": true,
    "where": "U5 D4 · escucha «Comprensión de puntos clave» · línea 3 de 6, versión lenta",
    "file": "gn-sound-a1-u05.js",
-   "order": 690
+   "order": 703
   },
   {
    "key": "a1u05d4.r1.l4.slow",
@@ -7646,7 +7646,7 @@
    "slow": true,
    "where": "U5 D4 · escucha «Comprensión de puntos clave» · línea 5 de 6, versión lenta",
    "file": "gn-sound-a1-u05.js",
-   "order": 692
+   "order": 705
   },
   {
    "key": "a1u05d5.p1.x0",
@@ -7879,7 +7879,7 @@
    "where": "U5 D5 · par 1, palabra a (Repaso: la armonía nasal: che sýpe, mitãme) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u05.js",
    "unused": true,
-   "order": 719
+   "order": 732
   },
   {
    "key": "a1u05d5.s0b",
@@ -7900,7 +7900,7 @@
    "where": "U5 D5 · par 2, palabra a (Repaso: la armonía nasal: che sýpe, mitãme) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u05.js",
    "unused": true,
-   "order": 720
+   "order": 733
   },
   {
    "key": "a1u05d5.s1b",
@@ -7921,7 +7921,7 @@
    "where": "U5 D5 · par 3, palabra a (Repaso: la armonía nasal: che sýpe, mitãme) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u05.js",
    "unused": true,
-   "order": 721
+   "order": 734
   },
   {
    "key": "a1u05d5.s2b",
@@ -8416,6 +8416,321 @@
    "where": "Hablá · cartel 6",
    "file": "gn-sound-sp.js",
    "order": 637
+  },
+  {
+   "key": "a1u01t.18.l0",
+   "voice": "F",
+   "text": "Jajotopáta, Juan.",
+   "es": "Nos vemos, Juan.",
+   "lang": "gn",
+   "where": "U1 · prueba de la semana · pregunta 18 · línea 1 de 1",
+   "file": "gn-sound-a1-u01.js",
+   "order": 638
+  },
+  {
+   "key": "a1u01t.18",
+   "parts": [
+    "a1u01t.18.l0"
+   ],
+   "voice": "F",
+   "text": "Jajotopáta, Juan.",
+   "es": "Nos vemos, Juan.",
+   "where": "U1 · prueba de la semana · pregunta 18",
+   "file": "gn-sound-a1-u01.js"
+  },
+  {
+   "key": "a1u01t.19.l0",
+   "voice": "M",
+   "text": "Mba'épa reipota?",
+   "es": "¿Qué querés?",
+   "lang": "gn",
+   "where": "U1 · prueba de la semana · pregunta 19 · línea 1 de 1",
+   "file": "gn-sound-a1-u01.js",
+   "order": 639
+  },
+  {
+   "key": "a1u01t.19",
+   "parts": [
+    "a1u01t.19.l0"
+   ],
+   "voice": "M",
+   "text": "Mba'épa reipota?",
+   "es": "¿Qué querés?",
+   "where": "U1 · prueba de la semana · pregunta 19",
+   "file": "gn-sound-a1-u01.js"
+  },
+  {
+   "key": "a1u01t.20.l0",
+   "voice": "F",
+   "text": "Oĩpa mandi'o?",
+   "es": "¿Hay mandioca?",
+   "lang": "gn",
+   "where": "U1 · prueba de la semana · pregunta 20 · línea 1 de 1",
+   "file": "gn-sound-a1-u01.js",
+   "order": 640
+  },
+  {
+   "key": "a1u01t.20",
+   "parts": [
+    "a1u01t.20.l0"
+   ],
+   "voice": "F",
+   "text": "Oĩpa mandi'o?",
+   "es": "¿Hay mandioca?",
+   "where": "U1 · prueba de la semana · pregunta 20",
+   "file": "gn-sound-a1-u01.js"
+  },
+  {
+   "key": "a1u02t.18.l0",
+   "voice": "F",
+   "text": "Mba'épa rejapo, Vicente?",
+   "es": "¿Qué hacés, Vicente?",
+   "lang": "gn",
+   "where": "U2 · prueba de la semana · pregunta 18 · línea 1 de 1",
+   "file": "gn-sound-a1-u02.js",
+   "same": "a1u02d1.r1.l1"
+  },
+  {
+   "key": "a1u02t.18",
+   "parts": [
+    "a1u02d1.r1.l1"
+   ],
+   "voice": "F",
+   "text": "Mba'épa rejapo, Vicente?",
+   "es": "¿Qué hacés, Vicente?",
+   "where": "U2 · prueba de la semana · pregunta 18",
+   "file": "gn-sound-a1-u02.js"
+  },
+  {
+   "key": "a1u02t.19.l0",
+   "voice": "F",
+   "text": "Moõguipa reju, Juan?",
+   "es": "¿De dónde venís, Juan?",
+   "lang": "gn",
+   "where": "U2 · prueba de la semana · pregunta 19 · línea 1 de 1",
+   "file": "gn-sound-a1-u02.js",
+   "order": 641
+  },
+  {
+   "key": "a1u02t.19",
+   "parts": [
+    "a1u02t.19.l0"
+   ],
+   "voice": "F",
+   "text": "Moõguipa reju, Juan?",
+   "es": "¿De dónde venís, Juan?",
+   "where": "U2 · prueba de la semana · pregunta 19",
+   "file": "gn-sound-a1-u02.js"
+  },
+  {
+   "key": "a1u02t.20.l0",
+   "voice": "F",
+   "text": "Rejúpa ko pyhare, Ana?",
+   "es": "¿Venís esta noche, Ana?",
+   "lang": "gn",
+   "where": "U2 · prueba de la semana · pregunta 20 · línea 1 de 1",
+   "file": "gn-sound-a1-u02.js",
+   "order": 642
+  },
+  {
+   "key": "a1u02t.20",
+   "parts": [
+    "a1u02t.20.l0"
+   ],
+   "voice": "F",
+   "text": "Rejúpa ko pyhare, Ana?",
+   "es": "¿Venís esta noche, Ana?",
+   "where": "U2 · prueba de la semana · pregunta 20",
+   "file": "gn-sound-a1-u02.js"
+  },
+  {
+   "key": "a1u03t.18.l0",
+   "voice": "F",
+   "text": "Ndepochýpa, Juan?",
+   "es": "¿Estás enojado, Juan?",
+   "lang": "gn",
+   "where": "U3 · prueba de la semana · pregunta 18 · línea 1 de 1",
+   "file": "gn-sound-a1-u03.js",
+   "order": 643
+  },
+  {
+   "key": "a1u03t.18",
+   "parts": [
+    "a1u03t.18.l0"
+   ],
+   "voice": "F",
+   "text": "Ndepochýpa, Juan?",
+   "es": "¿Estás enojado, Juan?",
+   "where": "U3 · prueba de la semana · pregunta 18",
+   "file": "gn-sound-a1-u03.js"
+  },
+  {
+   "key": "a1u03t.19.l0",
+   "voice": "F",
+   "text": "Ndépa chokokue, Juan?",
+   "es": "¿Vos sos agricultor, Juan?",
+   "lang": "gn",
+   "where": "U3 · prueba de la semana · pregunta 19 · línea 1 de 1",
+   "file": "gn-sound-a1-u03.js",
+   "order": 644
+  },
+  {
+   "key": "a1u03t.19",
+   "parts": [
+    "a1u03t.19.l0"
+   ],
+   "voice": "F",
+   "text": "Ndépa chokokue, Juan?",
+   "es": "¿Vos sos agricultor, Juan?",
+   "where": "U3 · prueba de la semana · pregunta 19",
+   "file": "gn-sound-a1-u03.js"
+  },
+  {
+   "key": "a1u03t.20.l0",
+   "voice": "M",
+   "text": "Ha'épa nde ru?",
+   "es": "¿Él es tu papá?",
+   "lang": "gn",
+   "where": "U3 · prueba de la semana · pregunta 20 · línea 1 de 1",
+   "file": "gn-sound-a1-u03.js",
+   "order": 645
+  },
+  {
+   "key": "a1u03t.20",
+   "parts": [
+    "a1u03t.20.l0"
+   ],
+   "voice": "M",
+   "text": "Ha'épa nde ru?",
+   "es": "¿Él es tu papá?",
+   "where": "U3 · prueba de la semana · pregunta 20",
+   "file": "gn-sound-a1-u03.js"
+  },
+  {
+   "key": "a1u04t.18.l0",
+   "voice": "M",
+   "text": "Mávapa pe kuña?",
+   "es": "¿Quién es esa mujer?",
+   "lang": "gn",
+   "where": "U4 · prueba de la semana · pregunta 18 · línea 1 de 1",
+   "file": "gn-sound-a1-u04.js",
+   "order": 646
+  },
+  {
+   "key": "a1u04t.18",
+   "parts": [
+    "a1u04t.18.l0"
+   ],
+   "voice": "M",
+   "text": "Mávapa pe kuña?",
+   "es": "¿Quién es esa mujer?",
+   "where": "U4 · prueba de la semana · pregunta 18",
+   "file": "gn-sound-a1-u04.js"
+  },
+  {
+   "key": "a1u04t.19.l0",
+   "voice": "F",
+   "text": "Mboýpa ovale ko kamby?",
+   "es": "¿Cuánto cuesta esta leche?",
+   "lang": "gn",
+   "where": "U4 · prueba de la semana · pregunta 19 · línea 1 de 1",
+   "file": "gn-sound-a1-u04.js",
+   "order": 647
+  },
+  {
+   "key": "a1u04t.19",
+   "parts": [
+    "a1u04t.19.l0"
+   ],
+   "voice": "F",
+   "text": "Mboýpa ovale ko kamby?",
+   "es": "¿Cuánto cuesta esta leche?",
+   "where": "U4 · prueba de la semana · pregunta 19",
+   "file": "gn-sound-a1-u04.js"
+  },
+  {
+   "key": "a1u04t.20.l0",
+   "voice": "M",
+   "text": "Mba'éichapa héra ne memby?",
+   "es": "¿Cómo se llama tu hijo?",
+   "lang": "gn",
+   "where": "U4 · prueba de la semana · pregunta 20 · línea 1 de 1",
+   "file": "gn-sound-a1-u04.js",
+   "same": "a1u04d1.r1.l6"
+  },
+  {
+   "key": "a1u04t.20",
+   "parts": [
+    "a1u04d1.r1.l6"
+   ],
+   "voice": "M",
+   "text": "Mba'éichapa héra ne memby?",
+   "es": "¿Cómo se llama tu hijo?",
+   "where": "U4 · prueba de la semana · pregunta 20",
+   "file": "gn-sound-a1-u04.js"
+  },
+  {
+   "key": "a1u05t.18.l0",
+   "voice": "M",
+   "text": "Che rajy, mba'éichapa reiko?",
+   "es": "Mi hija, ¿cómo andás?",
+   "lang": "gn",
+   "where": "U5 · prueba de la semana · pregunta 18 · línea 1 de 1",
+   "file": "gn-sound-a1-u05.js",
+   "order": 648
+  },
+  {
+   "key": "a1u05t.18",
+   "parts": [
+    "a1u05t.18.l0"
+   ],
+   "voice": "M",
+   "text": "Che rajy, mba'éichapa reiko?",
+   "es": "Mi hija, ¿cómo andás?",
+   "where": "U5 · prueba de la semana · pregunta 18",
+   "file": "gn-sound-a1-u05.js"
+  },
+  {
+   "key": "a1u05t.19.l0",
+   "voice": "M",
+   "text": "Mba'e aravópa oho mbo'ehaópe ne membykuéra?",
+   "es": "¿A qué hora van a la escuela tus hijos?",
+   "lang": "gn",
+   "where": "U5 · prueba de la semana · pregunta 19 · línea 1 de 1",
+   "file": "gn-sound-a1-u05.js",
+   "order": 649
+  },
+  {
+   "key": "a1u05t.19",
+   "parts": [
+    "a1u05t.19.l0"
+   ],
+   "voice": "M",
+   "text": "Mba'e aravópa oho mbo'ehaópe ne membykuéra?",
+   "es": "¿A qué hora van a la escuela tus hijos?",
+   "where": "U5 · prueba de la semana · pregunta 19",
+   "file": "gn-sound-a1-u05.js"
+  },
+  {
+   "key": "a1u05t.20.l0",
+   "voice": "F",
+   "text": "Mávapepa rehecha?",
+   "es": "¿A quién ves?",
+   "lang": "gn",
+   "where": "U5 · prueba de la semana · pregunta 20 · línea 1 de 1",
+   "file": "gn-sound-a1-u05.js",
+   "order": 650
+  },
+  {
+   "key": "a1u05t.20",
+   "parts": [
+    "a1u05t.20.l0"
+   ],
+   "voice": "F",
+   "text": "Mávapepa rehecha?",
+   "es": "¿A quién ves?",
+   "where": "U5 · prueba de la semana · pregunta 20",
+   "file": "gn-sound-a1-u05.js"
   }
  ],
  "silent": {

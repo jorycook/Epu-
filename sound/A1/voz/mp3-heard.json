@@ -1,5 +1,5 @@
 {
- "made": "2026-11-22",
+ "made": "2026-12-13",
  "about": "What each recogniser hears in the app's MP3 of every line (tools/hear-sound.py): a clip of one recording whole, a clip put together from lines cut at its cues. heard: for each recogniser what it wrote in three hearings: padded, trimmed, bare (the clip as it ships with 150 ms of silence round it; without its air; as it ships and nothing round it). wrong: for each hearing, the recognisers whose letters are not the line's. heard_wrong: every recogniser wrong in two hearings of the three or more. fails: why the clip may not ship as it is (short, a word silent.json names, a form its lesson calls wrong); a row with fails is a line of a listening item that a person has not ruled on, or is named under \"keep\". tried: the seeds it was said again with, none of which passed (it is not said again while its MP3 is this one). sha: the SHA-1 of the MP3 that was heard; a line whose MP3 is the same is not heard again.",
  "recognisers": {
   "ivan": "ivangtorre/wav2vec2-xlsr-300m-guarani",
@@ -19924,6 +19924,563 @@
      "jajotopáta",
      "jajotopáta",
      "jajotopáta"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u01t.18#1",
+   "key": "a1u01t.18",
+   "line": 1,
+   "row": "a1u01t.18.l0",
+   "recording": "a1u01t.18.l0",
+   "keys": [
+    "a1u01t.18"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Jajotopáta, Juan.",
+   "said": "jajotopáta huan",
+   "sha": "96ede142a94981d0d7a36d1017fa11d81fd01443",
+   "from": 0,
+   "to": 1490,
+   "heard": {
+    "ivan": [
+     "Jajotopáta huaar.",
+     "Jajotopáta huarõ.",
+     "Jajotopáta huan"
+    ],
+    "mms": [
+     "jajotopáta juan",
+     "jajotopáta juan",
+     "jajotopáta juan"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u01t.19#1",
+   "key": "a1u01t.19",
+   "line": 1,
+   "row": "a1u01t.19.l0",
+   "recording": "a1u01t.19.l0",
+   "keys": [
+    "a1u01t.19"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mba'épa reipota?",
+   "said": "mba'épa reipota",
+   "sha": "e821c3b7c3fe998aa34ec2301e2b8a6d30b3c7a1",
+   "from": 0,
+   "to": 1295,
+   "heard": {
+    "ivan": [
+     "Mba'épa reipota.",
+     "Mba'épa reipota.",
+     "Mba'épa reipota."
+    ],
+    "mms": [
+     "mba'épa reipota",
+     "mba'épa reipota",
+     "mba'épa reipota"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u01t.20#1",
+   "key": "a1u01t.20",
+   "line": 1,
+   "row": "a1u01t.20.l0",
+   "recording": "a1u01t.20.l0",
+   "keys": [
+    "a1u01t.20"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Oĩpa mandi'o?",
+   "said": "oĩpa mandi'o",
+   "sha": "5d097a0e5716c08dba0f8ed97263ce25a18a88cd",
+   "from": 0,
+   "to": 1315,
+   "heard": {
+    "ivan": [
+     "Oĩpa mandi'o.",
+     "Oĩpa mandi'o.",
+     "Oĩpa mandi'o."
+    ],
+    "mms": [
+     "oĩpa mandi'o",
+     "oĩpa mandi'o",
+     "oĩpa mandi'o"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u02t.18#1",
+   "key": "a1u02t.18",
+   "line": 1,
+   "row": "a1u02t.18.l0",
+   "recording": "a1u02d1.r1.l1",
+   "keys": [
+    "a1u02t.18"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mba'épa rejapo, Vicente?",
+   "said": "mba'épa rejapo visénte",
+   "sha": "20a3346c02f3172930227b219aacd22b3a5b7e5c",
+   "from": 0,
+   "to": 1790,
+   "heard": {
+    "ivan": [
+     "Mba'épa rejapovisénte.",
+     "Mba'épa rejapovisénte.",
+     "Mba'épa rejapovisénte."
+    ],
+    "mms": [
+     "mba'épa rejapo visénte",
+     "mba'épa rejapo visénte",
+     "mba'épa rejapo visénte"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u02t.19#1",
+   "key": "a1u02t.19",
+   "line": 1,
+   "row": "a1u02t.19.l0",
+   "recording": "a1u02t.19.l0",
+   "keys": [
+    "a1u02t.19"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Moõguipa reju, Juan?",
+   "said": "moõguipa reju huan",
+   "sha": "4bb845165e93ca6333e4c7f5df4fac0900cd5ddd",
+   "from": 0,
+   "to": 1730,
+   "heard": {
+    "ivan": [
+     "Moo guipa reju hua.",
+     "Moo guipa reju hua.",
+     "Moo guipa reju huaa."
+    ],
+    "mms": [
+     "moõguipa reju juan",
+     "moõguipa reju juan",
+     "moõguipa reju juan"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u02t.20#1",
+   "key": "a1u02t.20",
+   "line": 1,
+   "row": "a1u02t.20.l0",
+   "recording": "a1u02t.20.l0",
+   "keys": [
+    "a1u02t.20"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Rejúpa ko pyhare, Ana?",
+   "said": "rejúpa ko pyhare ãna",
+   "sha": "76833a4c58f46638409ffc7cf927f1db377f1bf3",
+   "from": 0,
+   "to": 1980,
+   "heard": {
+    "ivan": [
+     "Rejúpako pyhare ána.",
+     "Rejúpa ko pyhare ána.",
+     "Rejúpa ko pyhare ana."
+    ],
+    "mms": [
+     "rejúpa ko pyhare ana",
+     "rejúpa ko pyhare ana",
+     "rejúpa ko pyhare ana"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u03t.18#1",
+   "key": "a1u03t.18",
+   "line": 1,
+   "row": "a1u03t.18.l0",
+   "recording": "a1u03t.18.l0",
+   "keys": [
+    "a1u03t.18"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ndepochýpa, Juan?",
+   "said": "ndepochýpa huan",
+   "sha": "ca770b4208e8d701590a6933f5376ca17a08c2ed",
+   "from": 0,
+   "to": 1287,
+   "heard": {
+    "ivan": [
+     "Ndepochúpa hu am",
+     "Ndepochúpa hu am",
+     "Ndepochypa hu am"
+    ],
+    "mms": [
+     "nde pochýpa juan",
+     "ndepochýpa juan",
+     "ndepochýpa juan"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u03t.19#1",
+   "key": "a1u03t.19",
+   "line": 1,
+   "row": "a1u03t.19.l0",
+   "recording": "a1u03t.19.l0",
+   "keys": [
+    "a1u03t.19"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ndépa chokokue, Juan?",
+   "said": "ndépa chokokue huan",
+   "sha": "d95efa5b5ba694cd592093f3d08d1bd9c86f142c",
+   "from": 0,
+   "to": 1534,
+   "heard": {
+    "ivan": [
+     "Ndéipa chukokue hu an.",
+     "Ndéipa chukokue ho an.",
+     "Ndéipa chukokue hu an."
+    ],
+    "mms": [
+     "ndépa chokokue juan",
+     "ndépa chokokue juan",
+     "ndépa chokokue juan"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u03t.20#1",
+   "key": "a1u03t.20",
+   "line": 1,
+   "row": "a1u03t.20.l0",
+   "recording": "a1u03t.20.l0",
+   "keys": [
+    "a1u03t.20"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ha'épa nde ru?",
+   "said": "ha'épa nde ru",
+   "sha": "458864cb4114cd5b7e382ba4baf2348aebc2750e",
+   "from": 0,
+   "to": 1320,
+   "heard": {
+    "ivan": [
+     "Ha'épa nderu.",
+     "Ha'épa nde ru.",
+     "Ha'épa nde ru."
+    ],
+    "mms": [
+     "ha'épa nde ru",
+     "ha'épa nde ru",
+     "ha'épa nde ru"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u04t.18#1",
+   "key": "a1u04t.18",
+   "line": 1,
+   "row": "a1u04t.18.l0",
+   "recording": "a1u04t.18.l0",
+   "keys": [
+    "a1u04t.18"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mávapa pe kuña?",
+   "said": "mávapa pe kuña",
+   "sha": "7efd6fa67a99e815617916d80bc7194cef463ba1",
+   "from": 0,
+   "to": 1405,
+   "heard": {
+    "ivan": [
+     "Mavapape kuña.",
+     "Máava pape kuña.",
+     "Máva pape kuña."
+    ],
+    "mms": [
+     "mávapa pe kuña",
+     "mávapape kuña",
+     "mávapape kuña"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "ivan"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u04t.19#1",
+   "key": "a1u04t.19",
+   "line": 1,
+   "row": "a1u04t.19.l0",
+   "recording": "a1u04t.19.l0",
+   "keys": [
+    "a1u04t.19"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mboýpa ovale ko kamby?",
+   "said": "mboýpa ovale ko kamby",
+   "sha": "c97a4bbe513bc51a56db76c8855156519d31a692",
+   "from": 0,
+   "to": 1825,
+   "heard": {
+    "ivan": [
+     "Mboypa ovaléko kamby.",
+     "Mmboypa ovaléko kamby.",
+     "Mmboypa ovaléko kamby."
+    ],
+    "mms": [
+     "mboýpa ovale kokamby",
+     "mboýpa ovale kokamby",
+     "mboýpa ovale kokamby"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u04t.20#1",
+   "key": "a1u04t.20",
+   "line": 1,
+   "row": "a1u04t.20.l0",
+   "recording": "a1u04d1.r1.l6",
+   "keys": [
+    "a1u04t.20"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mba'éichapa héra ne memby?",
+   "said": "mba'éichapa héra ne memby",
+   "sha": "da53e2d5255cd374250f4f2230f2b64185b9491b",
+   "from": 0,
+   "to": 1885,
+   "heard": {
+    "ivan": [
+     "Mba'ichapa héra nememby.",
+     "Mba'éichapa héra ne memby.",
+     "Mba'ichapa héra ne memby."
+    ],
+    "mms": [
+     "mba'éichapa héra ne memby",
+     "mba'éichapa héra ne memby",
+     "mba'éichapa héra ne memby"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u05t.18#1",
+   "key": "a1u05t.18",
+   "line": 1,
+   "row": "a1u05t.18.l0",
+   "recording": "a1u05t.18.l0",
+   "keys": [
+    "a1u05t.18"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Che rajy, mba'éichapa reiko?",
+   "said": "che rajy mba'éichapa reiko",
+   "sha": "3d20735c8ac57a7e4fe14706558cf8ce8ea20a30",
+   "from": 0,
+   "to": 1938,
+   "heard": {
+    "ivan": [
+     "Che rajy mba'éichapa reiko.",
+     "Che rajy mba'éichapa reiko.",
+     "Che rajy mba'éichapa reiko."
+    ],
+    "mms": [
+     "che rajy mba'éichapa reiko",
+     "che rajy mba'éichapa reiko",
+     "che rajy mba'éichapa reiko"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u05t.19#1",
+   "key": "a1u05t.19",
+   "line": 1,
+   "row": "a1u05t.19.l0",
+   "recording": "a1u05t.19.l0",
+   "keys": [
+    "a1u05t.19"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mba'e aravópa oho mbo'ehaópe ne membykuéra?",
+   "said": "mba'e aravópa oho mbo'ehaópe ne membykuéra",
+   "sha": "6bb4cee4df43129cacb4d347f568410ab4568d51",
+   "from": 0,
+   "to": 3090,
+   "heard": {
+    "ivan": [
+     "Mba'e aravópa oho mbo'eha ope nemembykuéra.",
+     "Mba'e aravópa oho mbo'eha ope nemembykuéra",
+     "Mba'e aravópa oho mbo'eha ope nemembykuéra"
+    ],
+    "mms": [
+     "mba'e aravópa oho mbo'ehao pene memby kuéra",
+     "mba'e aravópa oho mbo'ehao pene memby kuéra",
+     "mba'e aravópa oho mbo'ehao pene memby kuéra"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u05t.20#1",
+   "key": "a1u05t.20",
+   "line": 1,
+   "row": "a1u05t.20.l0",
+   "recording": "a1u05t.20.l0",
+   "keys": [
+    "a1u05t.20"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mávapepa rehecha?",
+   "said": "mávapepa rehecha",
+   "sha": "506a74ec3bcf14e8fae7a725f96aaa0b3c15bd79",
+   "from": 0,
+   "to": 1505,
+   "heard": {
+    "ivan": [
+     "Mavape pa rehecha.",
+     "Mavape pa rehecha.",
+     "Mavape pa rehecha."
+    ],
+    "mms": [
+     "mávapepa rehecha",
+     "mávapepa rehecha",
+     "mávapepa rehecha"
     ]
    },
    "wrong": [
