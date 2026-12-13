@@ -228,13 +228,23 @@
 //      keeps of that number and what it leaves out when it reads the save back. The week test's page says it in
 //      that area's bar, «sin audio» or «2 sin audio», in the bar's line and in its name. And a result with that
 //      number through the builds published before (bd85b6d and f9d98cc): each writes it back without the number
-//      and with everything else, and the bar then says the score alone.
+//      and with everything else, and the bar then says the score alone. What an independent test of this part
+//      found, each repair with its check: the leave sheet opened while the clock waits for a clip says «El reloj
+//      espera mientras se carga el audio.», the clock stands behind it, and the sentence turns back by itself when
+//      the file is in, the sheet no taller or shorter (on both phones); a question heard twice and met again with
+//      no clip to play (the voice turned off, the file refused, nothing recorded) keeps its round button, which
+//      opens the line, and the plays stay at two; a mini exam's sound file that the server refused is asked for
+//      once on that screen and once more when the mini exam is opened again in the same visit; the notebook's
+//      review says «Elegí según lo que escuchaste.» once a clip has played, of a week test's question and of a
+//      day's; the clock is measured inside one play of a long clip; and a question this part makes too long for
+//      the screen has its replies brought into view when its line opens, by the round button and by the way to
+//      read.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 52 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 53 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
 //   part N, ONLY=K part K, ONLY=L part L; I and V take about three minutes each, W two, Y about five, R about two,
-//   N about four, K about seventeen, L about three and a half. With ONLY=K, STEPS=K3,K5 runs the steps of part K
+//   N about four, K about seventeen, L about four and a half. With ONLY=K, STEPS=K3,K5 runs the steps of part K
 //   whose names begin that way, and with ONLY=L, STEPS=L2,L5 those of part L; a number is a step's whole number,
 //   so STEPS=L1 is the step L1 alone, without L10 and those after it.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
@@ -9199,7 +9209,7 @@ async function partL(browser) {
   /* ----- item 2: the counted player, with a clip under the question's id ----- */
   await step('L2 two plays of a clip this check put there', async () => {
     if (!MID) { pass(noClips); return; }
-    ({ ctx, page } = await learner('heard: the two plays', withRun(Q1), { sound: { [FILE]: { put: { [it1.id]: MID.key } } } }));
+    ({ ctx, page } = await learner('heard: the two plays', withRun(Q1), { sound: { [FILE]: { put: Object.assign({ [it1.id]: MID.key }, LONG ? { [it2.id]: LONG.key } : {}) } } }));
     await toRun(page);
     const came = await clipIn(page, it1.id);
     const synth = await page.evaluate((k) => !!window.gnCourse.synth(k), it1.id);
@@ -9227,7 +9237,7 @@ async function partL(browser) {
     p = await playerOf(page);
     run = await runOf(page);
     check(on2 && mid2.live === NOTE.playing && allShut(mid2) && mid2.next === true, 'while the clip plays the line says «' + NOTE.playing + '» and the replies stay shut', { on2, live: mid2.live, shut: mid2.shut });
-    check(leftA - leftB >= Math.floor(MID.ms / 1000) && /^Tiempo que queda: /.test(tm.label) && tm.edge === 'solid', 'and the clock runs while it plays (' + (leftA - leftB) + ' s went by on it)', { leftA, leftB, tm });
+    check(leftA - leftB >= 1 && /^Tiempo que queda: /.test(tm.label) && tm.edge === 'solid', 'meanwhile the timer has the look and the label of a clock that runs, and nothing says that it waits (how far it runs while a clip plays is measured below, inside a long clip)', { leftA, leftB, tm });
     check(p.line === NOTE.one && allOpen(p) && !!p.again && p.again.h >= 44 && p.again.gn === 'Ehendujey' && plays(run, Q1) === 1 && !mark(run, Q1), 'heard to its end: «' + NOTE.one + '», the replies open, «Ehendujey · Escuchar otra vez» is offered (44 px tall, its Guarani marked), and the play is kept at once', { line: p.line, shut: p.shut, again: p.again, p: run && run.p });
     /* the second play, cut the same way, then heard out */
     await tap(page, AGAIN, 100);
@@ -9250,6 +9260,23 @@ async function partL(browser) {
     await clipIn(page, it1.id);
     p = await playerOf(page);
     check((await dotsOf(page)) === at(Q1) && p.line === NOTE.spent && p.off && allOpen(p) && !(await playsOf(page)).length, 'the page dropped and the test opened again: the plays are not given back («' + NOTE.spent + '», the round button shut), and the replies are open as they were', { dots: await dotsOf(page), line: p.line, off: p.off, shut: p.shut });
+    /* The clock while a clip plays, measured inside one play of a long clip (the next question's): both readings are
+       taken while it sounds, some seconds apart, so a clock that stood still for the length of a play could not pass
+       (the 2 seconds asked of the short clip above were once met by such a clock, on what ran before and after it) */
+    if (!LONG) { pass('this build has no clip of 9 seconds or more to borrow: how far the clock runs while a clip plays is not measured'); return; }
+    await answerOne(page, it1, true);
+    await tap(page, 'Siguiente', 300);
+    await clipIn(page, it2.id);
+    await tap(page, HEAR, 100);
+    const on5 = await sounding(page);
+    const m0 = await playerOf(page);
+    const c0 = await leftOf(page);
+    const SPAN = Math.min(7, Math.floor(LONG.ms / 1000) - 3);
+    await page.waitForTimeout(SPAN * 1000);
+    const c1 = await leftOf(page);
+    const m1 = await playerOf(page);
+    const tmP = await timerOf(page);
+    check(on5 && (await dotsOf(page)) === at(Q2) && m0.live === NOTE.playing && m1.live === NOTE.playing && c0 - c1 >= SPAN - 1 && c0 - c1 <= SPAN + 1 && /^Tiempo que queda: \d+:\d\d$/.test(tmP.label) && tmP.edge === 'solid', 'the clock runs while a clip plays: inside one play of a clip of ' + secs(LONG) + ' (one this check put under the next question), two readings ' + SPAN + ' seconds apart, «' + NOTE.playing + '» at both, show ' + (c0 - c1) + ' seconds fewer on the clock', { on5, c0, c1, live: [m0.live, m1.live], tmP });
   });
 
   await step('L3 a way to read, and what the result says of each question', async () => {
@@ -10078,12 +10105,62 @@ async function partL(browser) {
     check(r.came && r.c0.there && r.c0.shut.length === L.options.length && r.c0.shut.every(Boolean) && r.on && r.c1.label === 'Escuchar otra vez' && r.c1.note === AFTER && r.c1.shut.every((v) => !v) && !r.after.includes('Elegí lo que escuchaste.'),
       'a day\'s listening question (the first of the unit\'s days that has one) in the review, with a clip this check put under its key: once it has played the card says the same, «' + AFTER + '», and the replies open', { id: L.id, before: r.c0, on: r.on, card: r.c1 });
   });
+
+  /* ----- a question that is read and does not fit the screen: its replies are brought into view ----- */
+  await step('L17 a long question that is read: its replies are brought into view', async () => {
+    /* The course's questions are short: every reply of each shows without any move, and the checks above («all in
+       view») held on a runner that moved nothing. So this check makes a long one of the course's own words: what
+       the first heard question asks, written TIMES times over. Nothing else of the course is changed */
+    const TIMES = 12;
+    const longer = (data) => { const it = data.items && data.items[it1.id]; if (it && typeof it.q === 'string') it.q = Array.from({ length: TIMES }, () => it.q).join(' '); };
+    /* the question's own scroll box: how far it is moved, how much it could move, where the first line of what is
+       said and each reply lie in it (from its top, and from its foot: under 0 is out of view) */
+    const boxOf = (pg) => pg.evaluate(() => {
+      const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+      const opts = [...document.querySelectorAll('#gn-stage button[aria-pressed]')];
+      let box = opts[0] ? opts[0].parentElement : null;
+      while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+      if (!box) return null;
+      const b = box.getBoundingClientRect();
+      const label = [...box.querySelectorAll('div')].filter((d) => flat(d) === 'Transcripción')[0];
+      const line = label ? label.parentElement.querySelector('[lang]') : null;
+      const place = (el) => { const r = el.getBoundingClientRect(); return { top: Math.round(r.top - b.top), foot: Math.round(b.bottom - r.bottom) }; };
+      return { at: Math.round(box.scrollTop), room: Math.round(box.scrollHeight - box.clientHeight), line: line ? place(line) : null, replies: opts.map(place) };
+    });
+    /* the box at rest: the move is smooth, so it is read until it stands still */
+    const rest = async (pg) => { let was = await boxOf(pg); for (let k = 0; k < 20; k++) { await pg.waitForTimeout(200); const now = await boxOf(pg); if (now && was && now.at === was.at) return now; was = now; } return was; };
+    const shows = (b) => !!b && b.replies.length > 1 && b.replies.every((r) => r.top >= -1 && r.foot >= -1);
+    const walks = [
+      { name: 'no clip recorded, the round button', small: false, sound: { drop: [it1.id, it2.id, it3.id] }, what: HEAR, live: 'Este audio todavía no está grabado: leé lo que se dice.' },
+      { name: 'the clip in (one this check put there), «' + READ + '», on the small phone (375 x 667)', small: true, sound: MID ? { put: { [it1.id]: MID.key } } : null, what: READ, live: NOTE.read },
+    ];
+    for (const w of walks) {
+      if (!w.sound) { pass(noClips); continue; }
+      ({ ctx, page } = await learner('heard: a long question, ' + w.name, withRun(Q1), { course: longer, small: w.small, sound: { [FILE]: w.sound } }));
+      await toRun(page);
+      await settled(page, it1.id);
+      p = await playerOf(page);
+      /* the control is brought to the finger first, as a learner would, and the box is read there: what moves after
+         the tap is the runner's own doing */
+      await control(page, w.what).scrollIntoViewIfNeeded({ timeout: 5000 });
+      await page.waitForTimeout(300);
+      const b0 = await boxOf(page);
+      await tap(page, w.what, 500);
+      const b1 = await rest(page);
+      const open = await playerOf(page);
+      check((await dotsOf(page)) === at(Q1) && p.ask.length > it1.q.length * (TIMES - 1) && !!b0 && b0.room > 40,
+        'a question made long for this check (what the first heard question asks, ' + TIMES + ' times over; ' + w.name + '): it does not fit the screen, and its own box scrolls (' + (b0 ? b0.room : '?') + ' px of it are out of view)', { dots: await dotsOf(page), ask: p.ask.length, b0 });
+      check(open.open && open.live === w.live && allOpen(open) && !!b1 && b1.at > b0.at + 1 && shows(b1) && open.inView && !!b1.line && b1.line.top >= -1,
+        'a tap opens the «Transcripción» and the replies, and the runner brings them into view by itself: the box moves down (from ' + (b0 ? b0.at : '?') + ' to ' + (b1 ? b1.at : '?') + ' px), every reply shows whole above the button at the foot, and the first line of what is said is still in view', { b0, b1, inView: open.inView, live: open.live });
+      await ctx.close();
+    }
+  });
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
    run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
    run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
-   says that the date changed. The whole run is given 60 minutes (it takes about 52), one or two parts 15. */
+   says that the date changed. The whole run is given 60 minutes (it takes about 53), one or two parts 15. */
 const dateOf = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 async function pastMidnight() {
   const now = new Date();
