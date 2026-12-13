@@ -9928,6 +9928,53 @@ async function partL(browser) {
       try { await ctx.close(); } catch (e) { /* closed already */ }
     }
   });
+
+  /* ----- both plays spent, and then no clip to play: the round button still leads to reading ----- */
+  await step('L14 both plays spent, and then no clip to play', async () => {
+    if (!MID) { pass(noClips); return; }
+    const twice = { p: { [Q1]: 2 }, r: {} };
+    /* a question heard twice, and the test left and opened again with its clip gone: what took it away, what the
+       engine then says of the clip, and the player's words before the tap and after it */
+    const ways = [
+      { name: 'the synthetic voice turned off (Progreso)', state: { voice: false }, sound: { put: { [it1.id]: MID.key } }, st: 'off', before: 'Apagaste la voz sintética: tocá y leé lo que se dice.', after: 'Apagaste la voz sintética: leé lo que se dice. La activás de nuevo en Progreso.' },
+      { name: 'the unit\'s sound file refused by the server', state: null, sound: { fail: true }, expect: REFUSED, st: 'failed', before: 'No se pudo cargar el audio: tocá y leé lo que se dice.', after: 'No se pudo cargar el audio: leé lo que se dice.' },
+      { name: 'no clip under the question\'s id', state: null, sound: { drop: [it1.id, it2.id, it3.id] }, st: 'none', before: 'Todavía no está grabado: tocá y leé lo que se dice.', after: 'Este audio todavía no está grabado: leé lo que se dice.' },
+    ];
+    for (const w of ways) {
+      ({ ctx, page } = await learner('heard: two plays, then ' + w.name, withRun(Q1, twice, w.state), Object.assign({ sound: { [FILE]: w.sound } }, w.expect ? { expect: w.expect } : {})));
+      await toRun(page);
+      await settled(page, it1.id);
+      const st = await stateOf(page, it1.id);
+      p = await playerOf(page);
+      run = await runOf(page);
+      check(st === w.st && (await dotsOf(page)) === at(Q1) && plays(run, Q1) === 2 && !mark(run, Q1) && p.there && p.line === w.before && !p.off && !p.open && !p.read && !p.again && allOpen(p),
+        'a question heard twice, and the test opened again with ' + w.name + ': the player says «' + w.before + '», and there is something to tap: the round button is not shut (the replies are open, as the two plays left them)', { st, p, run: run && { p: run.p, r: run.r } });
+      /* (a finger on the button whatever it says of itself: where it is shut the checks below say so, way by way) */
+      await tap(page, HEAR, 350, true);
+      const open = await playerOf(page);
+      run = await runOf(page);
+      check(open.open && sameRows(open.script, it1) && open.live === w.after && allOpen(open) && open.inView && mark(run, Q1) === w.st && plays(run, Q1) === 2 && !(await playsOf(page)).length,
+        'one tap opens the «Transcripción» (who speaks and the line) under «' + w.after + '»; the question is kept as read for that reason, the plays stay at two, and no clip was asked of the player', { open, run: run && { p: run.p, r: run.r } });
+      await page.waitForTimeout(standIn(it1) + 700);
+      p = await playerOf(page);
+      run = await runOf(page);
+      check(p.open && sameRows(p.script, it1) && p.line === w.after && p.off && allOpen(p) && plays(run, Q1) === 2 && mark(run, Q1) === w.st, 'its silent turn over, no third play is counted; the round button is shut now, and the line stays to be read', { line: p.line, off: p.off, run: run && { p: run.p, r: run.r } });
+      await ctx.close();
+    }
+    /* with the clip in, the round button of a question heard twice has nothing more to do; the way to read stays */
+    ({ ctx, page } = await learner('heard: two plays, the clip in', withRun(Q1, twice), { sound: { [FILE]: { put: { [it1.id]: MID.key } } } }));
+    await toRun(page);
+    const came = await clipIn(page, it1.id);
+    p = await playerOf(page);
+    await tap(page, HEAR, 500, true);
+    const forced = await playerOf(page);
+    check(came && p.line === NOTE.spent && p.off && !!p.read && !p.again && allOpen(p) && !forced.open && forced.line === NOTE.spent && !(await playsOf(page)).length && (await silent(page)),
+      'with the clip in (one this check put there) a question heard twice says «' + NOTE.spent + '», its round button shut: a finger on it plays nothing and opens nothing; «' + READ + '» is still offered', { came, p, forced: { open: forced.open, line: forced.line }, asked: await playsOf(page) });
+    await tap(page, READ, 800);
+    p = await playerOf(page);
+    run = await runOf(page);
+    check(p.open && sameRows(p.script, it1) && p.line === NOTE.read && p.off && !p.read && allOpen(p) && mark(run, Q1) === 'read' && plays(run, Q1) === 2 && !(await playsOf(page)).length, 'and a tap on it opens the «Transcripción»: the question is kept as read, with its two plays, and nothing is played', { p, run: run && { p: run.p, r: run.r } });
+  });
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the

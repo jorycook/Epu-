@@ -295,8 +295,10 @@ from zooming.
   started by the learner; the replies stay shut until the first play has ended, and a play that the page being
   hidden cut short is not counted. With no clip to play (not recorded yet, the sound file not loaded, the voice
   turned off) the player says which, and one tap opens the line under «Transcripción», with who says it, and the
-  replies with it. With the clip in, «No puedo escuchar: leer lo que se dice» does the same for a learner who
-  cannot listen now, and a clip that will not start says «No se pudo reproducir el audio: así se dice.» and opens
+  replies with it. That holds whatever the plays so far: a question heard twice, and met again without its clip
+  when the test is opened again, can still be read. With the clip in, «No puedo escuchar: leer lo que se dice»
+  does the same for a learner who cannot listen now, and a clip that will not start says «No se pudo reproducir
+  el audio: así se dice.» and opens
   the line too. While the clip of the question on screen is on its way the clock waits for a second reason: the
   band and the timer say «Reloj en pausa: cargando el audio», the replies stay shut, and nothing starts by itself
   when the file comes. That wait ends when the engine says that the clip is in, failed or late. The leave sheet

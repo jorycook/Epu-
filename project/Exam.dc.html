@@ -212,7 +212,8 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
    shut until the first play ends; a play that the page being hidden cut short is not counted. Where its clip stands
    is the engine's rule, asked at every drawing and at every tap (gnCourse.soundState). While the clip is on its way
    nothing stands in and the clock waits (below). Not recorded, not loaded, or the voice turned off: the round button
-   leads to reading, with the reason over the «Transcripción», and the question counts as read. With the clip in,
+   leads to reading, with the reason over the «Transcripción», and the question counts as read; it does so whatever
+   the plays so far, so a question heard twice and met again without its clip can still be read. With the clip in,
    «No puedo escuchar: leer lo que se dice» opens the same «Transcripción» for a learner who cannot listen now; the
    plays left stay. A clip that is in and will not start (the phone's audio held elsewhere) says so in the placement
    check's words, «No se pudo reproducir el audio: así se dice.», while its turn runs on in silence; its line opens in
@@ -259,9 +260,9 @@ const WAITED = 'El reloj esperó mientras no estabas.';
 const RESUMED = 'Seguís donde estabas.';
 /* …and, with the timer, while the clock waits for the clip of the question on screen */
 const LOADING = 'Reloj en pausa: cargando el audio';
-/* the player's line once a question whose clip is in is read (the learner chose to, or the clip would not start) */
 /* …and what the leave sheet says of the clock meanwhile, in the place of «El reloj sigue mientras decidís.» */
 const HELD = 'El reloj espera mientras se carga el audio.';
+/* the player's line once a question whose clip is in is read (the learner chose to, or the clip would not start) */
 const READ = 'Leé lo que se dice.';
 /* …and while the turn of a clip that is in and would not start runs on in silence: the placement check's words */
 const MUTE = 'No se pudo reproducir el audio: así se dice.';
@@ -661,9 +662,13 @@ if (s.done || this.finished) return;
 const list = this.list(this.props);
 const k = Math.min(s.i, list.length - 1);
 const it = list[k];
-if (!C.heard(it) || s.playing || this.playsNow()[k] >= most()) return;
+if (!C.heard(it) || s.playing) return;
 const mark = this.marksNow()[k];
 const at = this.stand(it, mark);
+/* both plays are spent: the round button has nothing more to do, unless there is no clip to play now and the line has
+   not been opened (a question heard twice and met again with the voice turned off, or with its sound not loaded):
+   then this tap opens the line, as it does on any question that has no clip */
+if (this.playsNow()[k] >= most() && (at.hasClip || at.coming || mark)) return;
 /* its clip is on its way: the player waits and says so; nothing stands in, and no play is counted */
 if (at.coming) { if (!s.asked) this.setState({ asked: true }); return; }
 clearInterval(this.sounding);
@@ -889,7 +894,11 @@ const PLAYS = most();
 const reading = heard && !!mark;
 /* the replies stay shut until the first play has ended, or the line is open to read */
 const locked = heard && plays === 0 && !reading;
-const spent = plays >= PLAYS && !s.playing;
+/* there is no clip to play, none is on its way, and the line has not been opened: the round button opens it, whatever
+   the plays so far. The player's line then says «…: tocá y leé lo que se dice.», and there must be something to tap */
+const opens = heard && !hasClip && !coming && !reading;
+/* both plays are spent, and the round button has nothing more to do */
+const spent = plays >= PLAYS && !s.playing && !opens;
 /* the clock waits for this question's clip (tune holds it; the band and the timer say so) */
 const loading = !done && heard && !mark && coming;
 let ready = false;

@@ -628,7 +628,10 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   · Tocá reproducir y leé lo que se dice; después elegí.", and one tap opens "Transcripción" under the whole reason
   (`gnCourse.soundNote`: "Este audio todavía no está grabado: leé lo que se dice."), each line with its speaker's
   chip and the line `lang="gn"`, and opens the replies with it, brought into view; the silent stand-in then has its
-  turn, which counts as a play. What was opened stays for that question even if the clip arrives later. With the
+  turn, which counts as a play. That tap opens the line whatever the plays so far: a question heard twice and met
+  again without its clip (the test left and opened again with the voice turned off, or with its sound not loaded)
+  keeps its round button until the line is open, and the plays stay at two. What was opened stays for that question
+  even if the clip arrives later. With the
   clip in and the question not read, a text button under the player, "No puedo escuchar: leer lo que se dice" (44
   px), opens the same without a play and leaves the plays that are left; the line then says "Leé lo que se dice."
   whenever nothing plays. Those two sentences are the only words this player adds to the placement's. A clip that
