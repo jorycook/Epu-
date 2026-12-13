@@ -9448,11 +9448,14 @@ async function partL(browser) {
     const heard = M.items.filter((it) => it.lines.length > 0);
     const first = M.items.findIndex((it) => it.lines.length > 0);
     const files = [...new Set(heard.map((it) => it.file))];
+    /* what this phone has asked for is counted from here: the log of the paths served is the whole run's, and the
+       parts before this one have had every unit's sound file */
+    const start = net.hits.length;
     ({ ctx, page } = await learner('heard: a mini exam', { plan: { start: iso(-M.days.length - M.tests.length), target: null, pace: 'fit', minutes: 30 }, done: fill(M.days), tests: results(M.tests), seen: [iso(-1)] }, { sound: Object.assign({}, ...files.map((f) => ({ [f]: { drop: heard.filter((it) => it.file === f).map((it) => it.id) } }))) }));
     await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
     await page.waitForTimeout(1200);
     const from = net.hits.length;
-    const had = files.filter((f) => net.hits.includes('/assets/' + f));
+    const had = files.filter((f) => net.hits.slice(start, from).includes('/assets/' + f));
     await tap(page, { aria: 'Empezar el mini examen ' + M.n }, 800);
     await page.waitForFunction((keys) => keys.every((k) => window.gnCourse.soundState(k) !== 'coming'), heard.map((it) => it.id), { timeout: 20000 }).catch(() => {});
     const asked = net.hits.slice(from).filter((x) => /gn-sound-/.test(x)).map((x) => x.replace(/^.*\//, ''));
