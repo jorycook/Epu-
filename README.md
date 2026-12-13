@@ -380,7 +380,10 @@ from zooming.
   escucha: la app no reconoce la voz.»). The round can be left for later («Ahora no puedo hablar · Saltar»): the day
   goes on without it and its page offers it once more, beside «Al examen». No content was written for it: the
   phrases are the lessons' own examples, those that are one speaker's single line (a dialogue, or a question with its
-  answer after it, is read on the teach page, not said); the review day's round is made of the week's.
+  answer after it, is read on the teach page, not said); the review day's round is made of the week's. The course's
+  build (`tools/build-course.mjs`) stops on a written study day whose round has fewer than three phrases, and lists
+  each form that has no phrase to say (two have none today, the first of unit 1 day 4 and the second of unit 3 day 4:
+  their rounds are filled by the day's other form).
 - **The good moments say what was done.** A right answer in the drill is met by Kaguare and by the reason of the
   right option alone; why the others are wrong is one tap away («Ver por qué las otras no»). A sealed day shows
   Kaguare cheering, the week's stamp card with the new stamp, what the day came to («Hoy: 2 formas, 7 palabras, 3

@@ -156,6 +156,28 @@ function checkPoint(where, p, prefix) {
   if (!p.watch || !p.watch.note) warn(where, 'point without watch note');
   walkText(where, p);
 }
+// The phrases a learner says aloud. The «Decir» round that ends a day's drill, and the day's mission, are made of the
+// day's own teach examples (project/gn-course.js, C.sayings): an example is said when it is one speaker's own single
+// line. sayable(x) is the engine's rule, word for word: one line in both languages, no speaker's name in front
+// («Who: …»), nothing after a question mark on the line (a question with its answer is two speakers). The round takes
+// SAY_N phrases, in turn from the day's forms. A written study day must fill its round: with fewer the day ends on a
+// round of one or two phrases, or on none (unit 5 day 4, «Preguntar dónde está y cuándo», asked its learner to say one
+// statement and no question, since each of its questions stood beside its answer). And each form should have a
+// phrase of its own: a form with none is never said in its day's round, and is listed.
+const SAY_N = 3;
+function sayable(x) {
+  const gn = x && typeof x.gn === 'string' ? plain(x.gn).trim() : '';
+  const es = x && typeof x.es === 'string' ? plain(x.es).trim() : '';
+  if (!gn || !es || /\n/.test(gn) || /\n/.test(es)) return false;
+  if (/^[^\s:]+(?:\s[^\s:]+)?:\s/.test(gn)) return false;
+  return !/\?\s*\S/.test(gn);
+}
+function checkSayings(where, g) {
+  const by = g.points.map((p) => (p && Array.isArray(p.examples) ? p.examples : []).filter(sayable).length);
+  const round = Math.min(SAY_N, by.reduce((a, n) => a + n, 0));
+  if (round < SAY_N) err(where, `the «Decir» round has ${round === 0 ? 'no phrase' : round === 1 ? 'one phrase' : round + ' phrases'} to say and needs ${SAY_N}: an example is said when it is one speaker's single line (no «Name:» in front, no second line, nothing after a question mark). Per form: ${by.join(', ')}`);
+  by.forEach((n, i) => { if (!n) warn(`${where}.grammar.points[${i}]`, `no example of this form can be said: the day's «Decir» round never asks for ${JSON.stringify(plain((g.points[i] || {}).form || ''))} (an example that is one speaker's single line would be taken)`); });
+}
 // the day's mission, where the content names it (optional): the clip key of ONE teach example, «a1u04d3.p1.x1», that a
 // learner can say to someone as it stands. A study day names one of its own examples, the review day (day 6) one of its
 // unit's. The example must be one the engine lets a learner say (gn-course.js sayable): one line in both languages, no
@@ -170,8 +192,7 @@ function checkMission(where, d, n, sid, unitDays) {
   const p = day && day.grammar && Array.isArray(day.grammar.points) ? day.grammar.points.find((x) => x && x.id === `${m[1]}.p${m[3]}`) : null;
   const x = p && Array.isArray(p.examples) ? p.examples[+m[4]] : null;
   if (!x) { err(where, `mission ${d.mission}: no such example`); return; }
-  const gn = plain(x.gn).trim();
-  if (/\n/.test(gn) || /\n/.test(plain(x.es)) || /^[^\s:]+(?:\s[^\s:]+)?:\s/.test(gn) || /\?\s*\S/.test(gn)) err(where, `mission ${d.mission} is a dialogue or an exchange: name an example that is one speaker's single line`);
+  if (!sayable(x)) err(where, `mission ${d.mission} is a dialogue or an exchange: name an example that is one speaker's single line`);
 }
 function checkDay(where, d, n, sid, items, title, unit) {
   if (!d.title) err(where, 'day without title');
@@ -182,6 +203,7 @@ function checkDay(where, d, n, sid, items, title, unit) {
   if (review) { if (Array.isArray(g.points) && g.points.length) err(where, 'the review day has no points (points: [])'); }
   else if (!Array.isArray(g.points) || g.points.length !== 2) err(where, 'a study day has exactly 2 points');
   (g.points || []).forEach((p, i) => checkPoint(`${where}.grammar.points[${i}]`, p, sid + '.p'));
+  if (!review && Array.isArray(g.points) && g.points.length) checkSayings(where, g);
   if (!g.compare || !Array.isArray(g.compare.forms) || g.compare.forms.length < 2) err(where, 'compare needs 2+ forms');
   else {
     g.compare.forms.forEach((f, i) => { if (!f.form || !f.gn || !f.es || !['dot', 'down', 'up'].includes(f.mark)) err(`${where}.compare.forms[${i}]`, 'form needs form, gn, es, mark dot|down|up'); });

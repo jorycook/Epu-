@@ -3618,10 +3618,21 @@ async function partR(browser) {
     const odd = await page.evaluate(() => {
       const C = window.gnCourse;
       C.setLevel('A1');
-      const out = { days: 0, two: [], named: 0, wrong: [] };
+      const out = { days: 0, two: [], named: 0, wrong: [], study: 0, short: [], unsaid: [], none: [] };
       C.sessions().filter((x) => x.ready && x.kind !== 'test').forEach((x) => {
         out.days += 1;
         C.sayings(x.id).forEach((p) => { if (/\?\s*\S/.test(C.plain(p.gn).trim()) || /\n/.test(p.gn)) out.two.push(p.key); });
+        /* a study day's round is full (three phrases), and says each of the day's forms that has a line to say */
+        if (x.kind === 'study') {
+          out.study += 1;
+          const keys = C.sayings(x.id).map((p) => p.key);
+          if (keys.length !== 3) out.short.push(x.id + ': ' + keys.length);
+          C.day(x.id).grammar.points.forEach((p) => {
+            const can = p.examples.filter((e) => { const gn = C.plain(e.gn).trim(); return !/\n/.test(gn) && !/\n/.test(C.plain(e.es)) && !/^[^\s:]+(?:\s[^\s:]+)?:\s/.test(gn) && !/\?\s*\S/.test(gn); }).length;
+            if (!can) out.none.push(p.id);
+            else if (!keys.some((k) => k.indexOf(p.id + '.x') === 0)) out.unsaid.push(p.id);
+          });
+        }
         const want = C.day(x.id).mission;
         const m = C.mission(x.id, null);
         if (typeof want === 'string') { out.named += 1; if (!m || m.key !== want || /\n/.test(m.gn)) out.wrong.push({ day: x.id, want, got: m && m.key }); }
@@ -3652,6 +3663,7 @@ async function partR(browser) {
       return out;
     });
     check(odd.days === W.days.length && odd.two.length === 0, 'no phrase of any written day\'s round is a question with its answer after it (two speakers): each is one speaker\'s line', odd.two);
+    check(odd.study === study.length && odd.short.length === 0 && odd.unsaid.length === 0, `the round of each of the ${odd.study} written study days asks for three phrases, one at least of each of the day's forms that has a line to say (${odd.none.length} forms have none, and the course's build lists them)`, { short: odd.short, unsaid: odd.unsaid, none: odd.none });
     check(odd.wrong.length === 0 && odd.tried > 0, `a day's mission is the example its content names (${odd.named} of the ${odd.days} written days name one; ${odd.tried} examples of a day tried as its mission, ${odd.refused} exchanges refused), else one of the day's own phrases`, { wrong: odd.wrong.slice(0, 6), tried: odd.tried });
 
     /* the sealed day as the canvas shows it alone (the moment board TodaySealed mounts Today with view "sealed"): no

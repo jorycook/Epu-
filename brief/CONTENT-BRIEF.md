@@ -153,6 +153,13 @@ speaker's single line: no dialogue, no name in front, no answer after a question
 examples too). `build-course.mjs` checks all of it. When no example of the day fits better than the rule's, leave
 the field out.
 
+The phrases to say. A day's drill ends with the round «Decir»: three of the day's teach examples, taken in turn from
+its two points, said aloud by the learner. Only an example that is one speaker's single line is said (the same rule
+as the mission's). So a study day needs three such examples, and at least one under each point: a day that teaches a
+question must hold that question alone in some example, not only beside its answer («Araka'épa reho mbo'ehaópe?»
+on one line, the exchange in the day's dialogue or its listening). `build-course.mjs` stops on a study day whose
+round has fewer than three phrases, and lists as a warning each point that has none.
+
 Sound pairs: only REAL minimal pairs you have verified (G1 lists them with sources). If a focus has no safe pair, give contrasting
 words instead and say so in the note, in plain words («Los pares de hoy son palabras para contrastar», not «pares
 mínimos»); never invent a word to make a pair. Where a day's focus is typing (unit 1, day 5), its

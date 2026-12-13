@@ -2461,8 +2461,8 @@
         ]
        },
        {
-        "gn": "{Moõpa oĩ} che aranduka? Upépe.",
-        "es": "¿Dónde está mi libro? Ahí.",
+        "gn": "{Moõpa oĩ} che aranduka?",
+        "es": "¿Dónde está mi libro?",
         "parts": [
          [
           "moõpa",
@@ -2475,10 +2475,6 @@
          [
           "che aranduka",
           "mi libro"
-         ],
-         [
-          "upépe",
-          "ahí"
          ]
         ]
        },
@@ -2535,8 +2531,8 @@
       ],
       "examples": [
        {
-        "gn": "Moisés: {Araka'épa} reho mbo'ehaópe?\nAna: Pyhareve, ára ha ára.",
-        "es": "Moisés: ¿Cuándo vas a la escuela?\nAna: A la mañana, todos los días.",
+        "gn": "{Araka'épa} reho mbo'ehaópe?",
+        "es": "¿Cuándo vas a la escuela?",
         "parts": [
          [
           "araka'e",
@@ -2553,14 +2549,6 @@
          [
           "mbo'ehaópe",
           "a la escuela"
-         ],
-         [
-          "pyhareve",
-          "a la mañana"
-         ],
-         [
-          "ára ha ára",
-          "todos los días"
          ]
         ]
        },

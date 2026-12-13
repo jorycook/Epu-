@@ -29,9 +29,9 @@
             "parts": [["moõpa", "¿dónde?"], ["oĩ", "está, están"], ["ne membykuéra", "tus hijos"], ["ógape", "en casa"]]
           },
           {
-            "gn": "{Moõpa oĩ} che aranduka? Upépe.",
-            "es": "¿Dónde está mi libro? Ahí.",
-            "parts": [["moõpa", "¿dónde?"], ["oĩ", "está"], ["che aranduka", "mi libro"], ["upépe", "ahí"]]
+            "gn": "{Moõpa oĩ} che aranduka?",
+            "es": "¿Dónde está mi libro?",
+            "parts": [["moõpa", "¿dónde?"], ["oĩ", "está"], ["che aranduka", "mi libro"]]
           },
           {
             "gn": "Che róga {opyta} Itauguápe.",
@@ -57,9 +57,9 @@
         ],
         "examples": [
           {
-            "gn": "Moisés: {Araka'épa} reho mbo'ehaópe?\nAna: Pyhareve, ára ha ára.",
-            "es": "Moisés: ¿Cuándo vas a la escuela?\nAna: A la mañana, todos los días.",
-            "parts": [["araka'e", "cuándo"], ["-pa", "pregunta"], ["reho", "vas"], ["mbo'ehaópe", "a la escuela"], ["pyhareve", "a la mañana"], ["ára ha ára", "todos los días"]]
+            "gn": "{Araka'épa} reho mbo'ehaópe?",
+            "es": "¿Cuándo vas a la escuela?",
+            "parts": [["araka'e", "cuándo"], ["-pa", "pregunta"], ["reho", "vas"], ["mbo'ehaópe", "a la escuela"]]
           },
           {
             "gn": "Moisés: {Araka'épa} og̃uahẽ nde ru?\nAna: Pyhare.",

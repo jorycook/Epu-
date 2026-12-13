@@ -18,16 +18,16 @@
   "gn-sound-sp.js"
  ],
  "count": {
-  "rows": 961,
+  "rows": 959,
   "toRecord": 650,
   "slow": 55,
   "byVoice": {
-   "F": 536,
-   "M": 85,
+   "F": 537,
+   "M": 84,
    "N": 29
   },
-  "composed": 79,
-  "same": 231,
+  "composed": 78,
+  "same": 230,
   "unused": 105,
   "toRecordUnused": 29
  },
@@ -8465,8 +8465,8 @@
   {
    "key": "a1u05d4.p1.x3",
    "voice": "F",
-   "text": "Moõpa oĩ che aranduka? Upépe.",
-   "es": "¿Dónde está mi libro? Ahí.",
+   "text": "Moõpa oĩ che aranduka?",
+   "es": "¿Dónde está mi libro?",
    "lang": "gn",
    "where": "U5 D4 · punto 1, ejemplo 4",
    "file": "gn-sound-a1-u05.js",
@@ -8483,36 +8483,14 @@
    "order": 572
   },
   {
-   "key": "a1u05d4.p2.x0.l0",
-   "voice": "M",
+   "key": "a1u05d4.p2.x0",
+   "voice": "F",
    "text": "Araka'épa reho mbo'ehaópe?",
-   "es": "",
+   "es": "¿Cuándo vas a la escuela?",
    "lang": "gn",
-   "where": "U5 D4 · punto 2, ejemplo 1 (diálogo) · línea 1 de 2",
+   "where": "U5 D4 · punto 2, ejemplo 1",
    "file": "gn-sound-a1-u05.js",
    "order": 573
-  },
-  {
-   "key": "a1u05d4.p2.x0.l1",
-   "voice": "F",
-   "text": "Pyhareve, ára ha ára.",
-   "es": "",
-   "lang": "gn",
-   "where": "U5 D4 · punto 2, ejemplo 1 (diálogo) · línea 2 de 2",
-   "file": "gn-sound-a1-u05.js",
-   "order": 574
-  },
-  {
-   "key": "a1u05d4.p2.x0",
-   "parts": [
-    "a1u05d4.p2.x0.l0",
-    "a1u05d4.p2.x0.l1"
-   ],
-   "voice": "M+F",
-   "text": "Araka'épa reho mbo'ehaópe? / Pyhareve, ára ha ára.",
-   "es": "",
-   "where": "U5 D4 · punto 2, ejemplo 1 (diálogo)",
-   "file": "gn-sound-a1-u05.js"
   },
   {
    "key": "a1u05d4.p2.x1.l0",
@@ -8522,7 +8500,7 @@
    "lang": "gn",
    "where": "U5 D4 · punto 2, ejemplo 2 (diálogo) · línea 1 de 2",
    "file": "gn-sound-a1-u05.js",
-   "order": 575
+   "order": 574
   },
   {
    "key": "a1u05d4.p2.x1.l1",
@@ -8532,7 +8510,7 @@
    "lang": "gn",
    "where": "U5 D4 · punto 2, ejemplo 2 (diálogo) · línea 2 de 2",
    "file": "gn-sound-a1-u05.js",
-   "order": 576
+   "order": 575
   },
   {
    "key": "a1u05d4.p2.x1",
@@ -8554,7 +8532,7 @@
    "lang": "gn",
    "where": "U5 D4 · punto 2, ejemplo 3 (diálogo) · línea 1 de 2",
    "file": "gn-sound-a1-u05.js",
-   "order": 577
+   "order": 576
   },
   {
    "key": "a1u05d4.p2.x2.l1",
@@ -8564,7 +8542,7 @@
    "lang": "gn",
    "where": "U5 D4 · punto 2, ejemplo 3 (diálogo) · línea 2 de 2",
    "file": "gn-sound-a1-u05.js",
-   "order": 578
+   "order": 577
   },
   {
    "key": "a1u05d4.p2.x2",
@@ -8586,7 +8564,7 @@
    "lang": "gn",
    "where": "U5 D4 · punto 2, ejemplo 4 (diálogo) · línea 1 de 2",
    "file": "gn-sound-a1-u05.js",
-   "order": 579
+   "order": 578
   },
   {
    "key": "a1u05d4.p2.x3.l1",
@@ -8596,7 +8574,7 @@
    "lang": "gn",
    "where": "U5 D4 · punto 2, ejemplo 4 (diálogo) · línea 2 de 2",
    "file": "gn-sound-a1-u05.js",
-   "order": 580
+   "order": 579
   },
   {
    "key": "a1u05d4.p2.x3",
@@ -8618,7 +8596,7 @@
    "lang": "gn",
    "where": "U5 D4 · palabra 1 de la escena «En el centro de Itauguá, frente a la iglesia»",
    "file": "gn-sound-a1-u05.js",
-   "order": 581
+   "order": 580
   },
   {
    "key": "a1u05d4.w.upepe",
@@ -8628,7 +8606,7 @@
    "lang": "gn",
    "where": "U5 D4 · palabra 2 de la escena «En el centro de Itauguá, frente a la iglesia»",
    "file": "gn-sound-a1-u05.js",
-   "order": 582
+   "order": 581
   },
   {
    "key": "a1u05d4.w.mombyry",
@@ -8638,7 +8616,7 @@
    "lang": "gn",
    "where": "U5 D4 · palabra 3 de la escena «En el centro de Itauguá, frente a la iglesia»",
    "file": "gn-sound-a1-u05.js",
-   "order": 583
+   "order": 582
   },
   {
    "key": "a1u05d4.w.hiagui",
@@ -8648,7 +8626,7 @@
    "lang": "gn",
    "where": "U5 D4 · palabra 4 de la escena «En el centro de Itauguá, frente a la iglesia»",
    "file": "gn-sound-a1-u05.js",
-   "order": 584
+   "order": 583
   },
   {
    "key": "a1u05d4.w.tupao",
@@ -8658,7 +8636,7 @@
    "lang": "gn",
    "where": "U5 D4 · palabra 5 de la escena «En el centro de Itauguá, frente a la iglesia»",
    "file": "gn-sound-a1-u05.js",
-   "order": 585
+   "order": 584
   },
   {
    "key": "a1u05d4.w.tape",
@@ -8668,7 +8646,7 @@
    "lang": "gn",
    "where": "U5 D4 · palabra 6 de la escena «En el centro de Itauguá, frente a la iglesia»",
    "file": "gn-sound-a1-u05.js",
-   "order": 586
+   "order": 585
   },
   {
    "key": "a1u05d4.w.nemuha",
@@ -8678,7 +8656,7 @@
    "lang": "gn",
    "where": "U5 D4 · palabra 7 de la escena «En el centro de Itauguá, frente a la iglesia»",
    "file": "gn-sound-a1-u05.js",
-   "order": 587
+   "order": 586
   },
   {
    "key": "a1u05d4.w.opyta",
@@ -8688,7 +8666,7 @@
    "lang": "gn",
    "where": "U5 D4 · palabra 8 de la escena «En el centro de Itauguá, frente a la iglesia»",
    "file": "gn-sound-a1-u05.js",
-   "order": 588
+   "order": 587
   },
   {
    "key": "a1u05d4.s0a",
@@ -8761,7 +8739,7 @@
    "lang": "es",
    "where": "U5 D4 · escucha «Comprensión de puntos clave» · línea 1 de 6",
    "file": "gn-sound-a1-u05.js",
-   "order": 590
+   "order": 589
   },
   {
    "key": "a1u05d4.r1.l1",
@@ -8791,7 +8769,7 @@
    "lang": "gn",
    "where": "U5 D4 · escucha «Comprensión de puntos clave» · línea 4 de 6",
    "file": "gn-sound-a1-u05.js",
-   "order": 591
+   "order": 590
   },
   {
    "key": "a1u05d4.r1.l4",
@@ -8801,7 +8779,7 @@
    "lang": "gn",
    "where": "U5 D4 · escucha «Comprensión de puntos clave» · línea 5 de 6",
    "file": "gn-sound-a1-u05.js",
-   "same": "a1u05d4.p2.x0.l1"
+   "order": 591
   },
   {
    "key": "a1u05d4.r1.l5",
@@ -8820,7 +8798,7 @@
     "a1u05d4.p1.x0.l0",
     "a1u05d4.p1.x0.l1",
     "a1u05d4.r1.l3",
-    "a1u05d4.p2.x0.l1",
+    "a1u05d4.r1.l4",
     "a1u05d4.r1.l5"
    ],
    "voice": "N+M+F",
