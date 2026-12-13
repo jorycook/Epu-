@@ -8916,7 +8916,15 @@ async function partL(browser) {
     const asked = (id) => { const x = C.asked(id); return x ? { items: x.items.map(shape), seconds: x.seconds } : { items: [], seconds: 0 }; };
     const tests = ready.filter((x) => x.kind === 'test').map((x) => Object.assign({ id: x.id, unit: x.unit }, asked(x.id))).filter((x) => x.items.length > 0);
     const minis = C.minis('A1').filter((m) => m.ready).map((m) => Object.assign({ id: m.id, n: m.n, days: days.filter((x) => x.unit <= m.after).map((x) => x.id), tests: ready.filter((x) => x.kind === 'test' && x.unit <= m.after).map((x) => x.id) }, asked(m.id)));
-    return { tests, minis, days: days.map((x) => ({ id: x.id, unit: x.unit })), files: (window.__gnSoundFiles || []).slice() };
+    /* the question of each day's listening lesson (the lesson «Escucha»), as the notebook would ask it again: its
+       clip's key and the file the key is in */
+    const lessons = days.map((x) => {
+      const d = C.day(x.id);
+      const one = d && d.skill && d.skill.kind === 'listening' ? d.skill.item || (d.skill.items || [])[0] : null;
+      const it = one && one.id ? C.item(one.id) : null;
+      return it && it.kind === 'choice' && C.area(it.area).key === 'listening' ? { id: it.id, unit: x.unit, key: it.clip || it.id, file: C.soundFileOf(it.clip || it.id), options: (it.options || []).map((o) => C.plain(o)) } : null;
+    }).filter(Boolean);
+    return { tests, minis, lessons, days: days.map((x) => ({ id: x.id, unit: x.unit })), files: (window.__gnSoundFiles || []).slice() };
   });
   await ctx.close();
   if (!W.tests.length) { pass('no week test is written: this part has nothing to walk'); return; }
@@ -10027,6 +10035,48 @@ async function partL(browser) {
     for (let i = 0; i < K; i++) { await answerOne(page, M.items[i], true); await tap(page, 'Siguiente', 250); }
     p = await playerOf(page);
     check((await dotsOf(page)) === 'Pregunta ' + (K + 1) + ' de ' + M.items.length && p.there && p.line === NOTE.two && !p.open && allShut(p), 'and its question ' + (K + 1) + ' is heard (a clip this check put there): «' + NOTE.two + '», not «No se pudo cargar el audio»', { dots: await dotsOf(page), line: p.line, open: p.open });
+  });
+
+  /* ----- the notebook's review of a question that is heard: what it says once the clip has played ----- */
+  await step('L16 the notebook\'s review, once the clip has played', async () => {
+    if (!QUICK) { pass(noClips); return; }
+    const AFTER = 'Elegí según lo que escuchaste.';
+    /* the review's card of a question that is heard: its round button, its note, and whether the replies are shut */
+    const cardOf = (pg) => pg.evaluate(() => {
+      const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+      const btn = [...document.querySelectorAll('#gn-stage button[aria-label]')].filter((b) => /^(Escuchar el audio|Escuchar otra vez|Sonando el audio|Se reproduce en silencio)$/.test(b.getAttribute('aria-label')))[0];
+      const card = btn ? btn.parentElement : null;
+      const opts = [...document.querySelectorAll('#gn-stage button[aria-pressed]')];
+      return { there: !!btn, label: btn ? btn.getAttribute('aria-label') : '', note: flat(card ? card.querySelector('[aria-live="polite"]') : null), shut: opts.map((b) => b.disabled) };
+    });
+    /* a missed question in the notebook, due today, with a clip this check puts under its key; the review by taps */
+    const review = async (label, id, key, more) => {
+      ({ ctx, page } = await learner(label, atTest(Object.assign({ tests: results(T.before.concat([T.id])), mistakes: [{ src: id, wrong: 'x', at: Date.now() - DAY, step: 0, due: iso(0) }] }, more || {})), { sound: { [FILE]: { put: { [key]: QUICK.key } } } }));
+      await tap(page, { sel: '#gn-stage nav a:has-text("Cuaderno")' }, 700);
+      await tap(page, 'Repasar ahora', 800);
+      const came = await clipIn(page, key);
+      const c0 = await cardOf(page);
+      t = await text(page);
+      await tap(page, HEAR, 100);
+      const on = await sounding(page);
+      await page.waitForTimeout(QUICK.ms + 1000);
+      const c1 = await cardOf(page);
+      const after = await text(page);
+      return { came, c0, on, c1, before: t, after };
+    };
+    /* a week test's «Escucha»: the clip says one line, and the question asks what is answered to it */
+    let r = await review('heard: the review of a week test\'s question', it1.id, it1.id);
+    check(r.came && (await screenOf(page)) === 'Review' && r.c0.there && r.c0.label === 'Escuchar el audio' && r.c0.shut.length === it1.options.length && r.c0.shut.every(Boolean) && r.before.includes(it1.q),
+      'a week test\'s «' + it1.areaEs + '» question that was missed (' + at(Q1) + ' of the test) comes back in the notebook\'s review with a card to play (a clip this check put under its id): what it asks, and its replies shut', { came: r.came, card: r.c0, screen: r.before.slice(0, 220) });
+    check(r.on && r.c1.label === 'Escuchar otra vez' && r.c1.note === AFTER && !r.after.includes('Elegí lo que escuchaste.') && r.c1.shut.every((v) => !v),
+      'the clip played, the card says «' + AFTER + '» and the replies open: the question asks what is answered to the line, so the card does not tell the learner to pick what was heard («Elegí lo que escuchaste.»)', { on: r.on, card: r.c1, heard: it1.lines, replies: it1.options });
+    await ctx.close();
+    /* a day's listening lesson, whose clip says the replies too: the same words fit */
+    const L = W.lessons.filter((x) => x.unit === T.unit && x.file === FILE)[0];
+    if (!L) { pass('no day of the test\'s unit has a listening lesson with a question of its own: the review of one is not walked'); return; }
+    r = await review('heard: the review of a day\'s listening question', L.id, L.key, { tests: results(T.before) });
+    check(r.came && r.c0.there && r.c0.shut.length === L.options.length && r.c0.shut.every(Boolean) && r.on && r.c1.label === 'Escuchar otra vez' && r.c1.note === AFTER && r.c1.shut.every((v) => !v) && !r.after.includes('Elegí lo que escuchaste.'),
+      'a day\'s listening question (the first of the unit\'s days that has one) in the review, with a clip this check put under its key: once it has played the card says the same, «' + AFTER + '», and the replies open', { id: L.id, before: r.c0, on: r.on, card: r.c1 });
   });
 }
 
