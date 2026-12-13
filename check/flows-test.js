@@ -215,7 +215,8 @@
 //      hidden and shown meanwhile, a tap that counts nothing, the file arriving without a sound, the question
 //      before it, which holds nothing, and a file too long in coming). The sound stops when the clock runs out, on
 //      the way out, at «Siguiente» and at «Terminar». A mini exam asks for the sound files of its heard questions
-//      when it opens. A run read back: the engine's reading of plays and marks, a run kept before they were, a run
+//      when it opens (the phone's own requests are counted, before the check asks the app anything about sound: to
+//      ask the engine where a clip stands is to fetch its file). A run read back: the engine's reading of plays and marks, a run kept before they were, a run
 //      whose plays do not fit; and a run with a play through the builds published before (docs/ of commit bd85b6d,
 //      which writes the run back without plays and marks, and of f9d98cc, which carries it untouched). The test's
 //      first page says what is heard before the clock starts, in one line over the button: how many questions are
@@ -234,7 +235,8 @@
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
 //   part N, ONLY=K part K, ONLY=L part L; I and V take about three minutes each, W two, Y about five, R about two,
 //   N about four, K about seventeen, L about three and a half. With ONLY=K, STEPS=K3,K5 runs the steps of part K
-//   whose names begin that way, and with ONLY=L, STEPS=L2,L5 those of part L.)
+//   whose names begin that way, and with ONLY=L, STEPS=L2,L5 those of part L; a number is a step's whole number,
+//   so STEPS=L1 is the step L1 alone, without L10 and those after it.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -249,6 +251,9 @@ const OUT = path.join(__dirname, 'out', 'flows');
 const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const want = (part) => !ONLY.length || ONLY.includes(part);
 const STEPS = (process.env.STEPS || '').split(',').map((x) => x.trim()).filter(Boolean);
+/* is a step with this name one of those asked for? What was asked for is the beginning of the step's name, and a number
+   at its end is the step's whole number: STEPS=L1 is the step L1, and not L10 to L19 with it */
+const stepWanted = (name) => !STEPS.length || STEPS.some((x) => name.startsWith(x) && !(/\d$/.test(x) && /^\d/.test(name.slice(x.length))));
 /* saved progress is kept under the folder the app is served from */
 const KEY = 'epua.v1:/';
 const FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
@@ -7115,7 +7120,7 @@ async function partK(browser) {
   let t;
   /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
   const step = async (name, fn) => {
-    if (STEPS.length && !STEPS.some((x) => name.startsWith(x))) return;
+    if (!stepWanted(name)) return;
     part = name;
     try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
     try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
@@ -8873,7 +8878,7 @@ async function partL(browser) {
   let run;
   /* one finding, looked at: a tap that finds nothing is that finding's failure, and the next one is still looked at */
   const step = async (name, fn) => {
-    if (STEPS.length && !STEPS.some((x) => name.startsWith(x))) return;
+    if (!stepWanted(name)) return;
     part = name;
     try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
     try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
@@ -8941,11 +8946,14 @@ async function partL(browser) {
   /* the unit's sound file as built, and three clips of it for this part to put under a question's id: MID, long
      enough to be cut part way and short enough to be heard out; LONG, the longest; QUICK, soon over */
   const FILE = it1.file;
-  const clips = (() => {
+  /* the clips of one of this build's sound files, the shortest first (none: the build does not have the file), without
+     a week test's own, which a build that has the questions' takes holds under the ids this part puts clips under */
+  const clipsIn = (file) => {
     let src = '';
-    try { src = W.files.includes(FILE) ? fs.readFileSync(path.join(DIR, 'assets', FILE), 'utf8') : ''; } catch (e) { src = ''; }
+    try { src = W.files.includes(file) ? fs.readFileSync(path.join(DIR, 'assets', file), 'utf8') : ''; } catch (e) { src = ''; }
     return [...src.matchAll(/c\['([^']+)'\] = \{ ms: (\d+)/g)].map((m) => ({ key: m[1], ms: +m[2] })).filter((c) => !/^[abc][12]u\d\dt\./.test(c.key)).sort((a, b) => a.ms - b.ms);
-  })();
+  };
+  const clips = clipsIn(FILE);
   const MID = clips.filter((c) => c.ms >= 2600 && c.ms <= 4500)[0] || null;
   const LONG = clips.filter((c) => c.ms >= 9000).pop() || null;
   const QUICK = clips.filter((c) => c.ms >= 700)[0] || null;
@@ -9010,7 +9018,7 @@ async function partL(browser) {
      (it runs by itself until it is told to jump); opts.held: a file is held back, so the page is not waited for to
      finish loading; opts.init: a script for the page before its own; opts.expect: what the check arranges itself;
      opts.small: the small phone, 375 x 667; opts.course: the level's file is served changed (part N's way: the
-     function is given the level's data, to change it) */
+     function is given the level's data, to change it). The page's own requests for sound files are in page.__asked */
   const learner = async (label, state, opts) => {
     opts = opts || {};
     const c = await phone(browser, Object.assign({ serviceWorkers: 'block' }, opts.small ? { viewport: { width: 375, height: 667 } } : {}));
@@ -9018,6 +9026,10 @@ async function partL(browser) {
     if (opts.init) await c.addInitScript(opts.init);
     const pg = await newPage(c, label);
     if (opts.expect) pg.__expect = opts.expect;
+    /* every sound file the page asks for is written down as it asks (pg.__asked): the page's own requests, so a file
+       that a check refuses is among them, and nothing another page asked for is */
+    pg.__asked = [];
+    pg.on('request', (r) => { const m = /\/assets\/(gn-sound-(?!index)[^/?#]+\.js)(?:[?#]|$)/.exec(r.url()); if (m) pg.__asked.push(m[1]); });
     await fromHome(pg, state);
     if (opts.clock) await pg.clock.install({ time: new Date() });
     for (const file of Object.keys(opts.sound || {})) await sounds(pg, file, opts.sound[file]);
@@ -9448,18 +9460,23 @@ async function partL(browser) {
     const heard = M.items.filter((it) => it.lines.length > 0);
     const first = M.items.findIndex((it) => it.lines.length > 0);
     const files = [...new Set(heard.map((it) => it.file))];
-    /* what this phone has asked for is counted from here: the log of the paths served is the whole run's, and the
-       parts before this one have had every unit's sound file */
-    const start = net.hits.length;
     ({ ctx, page } = await learner('heard: a mini exam', { plan: { start: iso(-M.days.length - M.tests.length), target: null, pace: 'fit', minutes: 30 }, done: fill(M.days), tests: results(M.tests), seen: [iso(-1)] }, { sound: Object.assign({}, ...files.map((f) => ({ [f]: { drop: heard.filter((it) => it.file === f).map((it) => it.id) } }))) }));
+    /* what this phone asks for is read from its own requests (page.__asked), in the order it asks */
+    const log = page.__asked;
     await tap(page, { sel: '#gn-stage nav a:has-text("Examen")' }, 600);
     await page.waitForTimeout(1200);
-    const from = net.hits.length;
-    const had = files.filter((f) => net.hits.slice(start, from).includes('/assets/' + f));
+    const had = files.filter((f) => log.includes(f));
+    const due = files.filter((f) => !had.includes(f));
+    const from = log.length;
     await tap(page, { aria: 'Empezar el mini examen ' + M.n }, 800);
-    await page.waitForFunction((keys) => keys.every((k) => window.gnCourse.soundState(k) !== 'coming'), heard.map((it) => it.id), { timeout: 20000 }).catch(() => {});
-    const asked = net.hits.slice(from).filter((x) => /gn-sound-/.test(x)).map((x) => x.replace(/^.*\//, ''));
-    check(heard.length > 0 && heard.length === M.items.filter((it) => it.listening).length && first > 0 && (await dotsOf(page)) === 'Pregunta 1 de ' + M.items.length && files.every((f) => had.includes(f) || asked.includes(f)) && files.some((f) => !had.includes(f)), 'mini exam ' + M.n + ' asks ' + heard.length + ' questions that are heard, of ' + files.length + ' units: when it opens, on its first question (the first that is heard is question ' + (first + 1) + '), it asks for the sound files of those units that the phone did not have yet', { files, had, asked });
+    /* The files are waited for in the phone's requests, and never through the engine: to ask the engine where a clip
+       stands is to ask for its file (gnCourse.soundState fetches it), so a check that waited that way asked for the
+       files itself, and passed on a runner that asked for none. Until `asked` is taken, this step asks the page
+       nothing about sound */
+    for (let k = 0; k < 40 && !due.every((f) => log.slice(from).includes(f)); k++) await page.waitForTimeout(250);
+    const asked = log.slice(from);
+    const onFirst = await dotsOf(page);
+    check(heard.length > 0 && heard.length === M.items.filter((it) => it.listening).length && first > 0 && onFirst === 'Pregunta 1 de ' + M.items.length && due.length > 0 && due.every((f) => asked.filter((x) => x === f).length === 1), 'mini exam ' + M.n + ' asks ' + heard.length + ' questions that are heard, of ' + files.length + ' units: when it opens, on its first question (the first that is heard is question ' + (first + 1) + '), the phone asks for the sound files of those units that it did not have yet, each once (its own requests are counted, before this check asks the app anything about sound)', { files, had, due, asked, onFirst });
     if (first <= 0) return;
     for (let i = 0; i < first; i++) { await answerOne(page, M.items[i], true); await tap(page, 'Siguiente', 250); }
     const it = M.items[first];
