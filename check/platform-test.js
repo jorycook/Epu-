@@ -26,12 +26,15 @@
 // has no heading of its own, so its two states are reported with the states reached inside a screen; what can still
 // be wrong with their headings is an error there (a heading that is not an <h1> first, a sheet with no heading).
 // The states of a week test's question that is heard are looked at with them, on both phones: the first such question
-// of the first written week test as it opens (the player between the question and its replies), its line opened to
-// read, its clip on its way (this check holds the unit's sound file back: the band and the timer say that the clock
-// waits), and the result page's rows that print what was said. Each holds with the question's clip recorded and
-// without it. So does the test's first page, which says what is heard in one line over its button: alone, over the
-// line about a test left under way, and with the voice turned off. And the test's result with questions that were
-// read: the bar of their area says «sin audio» after its score, or «2 sin audio» over «Punto débil», on one line.
+// of the first written week test as it opens (the player between the question and its replies) and with its line
+// opened to read, each with no clip recorded and with its clip in (this check makes both worlds on any build: it
+// serves the unit's sound file without the questions' clips, and with a clip of the file under the question's id);
+// the question heard twice and met again with the voice turned off, whose round button still leads to reading; its
+// clip on its way (this check holds the unit's sound file back: the band and the timer say that the clock waits),
+// and the leave sheet over it, which says that the clock waits; and the result page's rows that print what was said.
+// The test's first page says what is heard in one line over its button: alone, over the line about a test left
+// under way, and with the voice turned off. And the test's result with questions that were read: the bar of their
+// area says «sin audio» after its score, or «2 sin audio» over «Punto débil», on one line.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2991,12 +2994,14 @@ async function fontsUsed(page, cdp, facts) {
           await seeState('Exam', 'a week test opened again where it was left', hook('Exam', Object.assign({}, st, { set: 'test' })), [settle], 'Seguís donde estabas.', bandFits);
           /* ---------- the week test's «Escucha» questions are heard ----------
              The first question of the test that is heard (found from the course), in a run left on it: the player
-             between the question and its replies as the question opens (with no clip recorded it says so, with its
-             clip in it offers two plays: the state holds in both worlds); its line opened to read (by the way to read
-             where the clip is in, by the round button where there is none); the clip on its way (the unit's sound
-             file is held back by this check: the band and the timer say that the clock waits); and the result page
-             of a run whose heard questions were answered when their line was still printed, which says «sin audio»
-             in their rows and prints what was said */
+             between the question and its replies as the question opens, with no clip recorded (it says so) and with
+             its clip in (it offers two plays, and a way to read), each world made by this check on any build; its
+             line opened to read (by the round button where there is no clip, by the way to read where the clip is
+             in); the question heard twice and met again with the voice turned off (the round button still leads to
+             reading); the clip on its way (the unit's sound file is held back by this check: the band and the timer
+             say that the clock waits), and the leave sheet over it, which says so too; and the result page of a run
+             whose heard questions were answered when their line was still printed, which says «sin audio» in their
+             rows and prints what was said */
           const H = await page.evaluate((id) => {
             const C = window.gnCourse;
             C.setLevel('A1');
@@ -3007,6 +3012,7 @@ async function fontsUsed(page, cdp, facts) {
             const last = asked.items[asked.items.length - 1];
             return {
               first,
+              heard: asked.items.filter((it) => C.heard(it)).map((it) => it.id),
               file: C.soundFileOf(asked.items[first].id),
               run: { ids: asked.ids, a: asked.items.map((it, k) => (k < first ? whole(it) : null)), i: first, left: asked.seconds - 300, at: Date.now() - 3600e3 },
               last: { id: last.id, kind: last.kind, answer: last.answer, options: (last.options || []).map((o) => C.plain(o)), tiles: (last.tiles || []).map((x) => C.plain(x)) },
@@ -3041,14 +3047,68 @@ async function fontsUsed(page, cdp, facts) {
               if (!lines.length || lines.some((el) => !el.querySelector('[lang="gn"]') || !flat(el.querySelector('span')))) return 'a line of the «Transcripción» without its speaker, or not marked as Guarani';
               return replies.some((x) => x.disabled) ? 'a reply is still shut with the line open' : '';
             };
-            await seeState('Exam', 'a question that is heard, as it opens', onHeard, [settle], /Todavía no está grabado: tocá y leé lo que se dice\.|Podés escucharlo dos veces\./, `(${playerFits})(false)`);
             const openLine = async (pg) => {
               const read = pg.locator('#gn-stage button').filter({ hasText: 'No puedo escuchar: leer lo que se dice' }).first();
               if (await read.count()) await read.click({ timeout: 5000 });
               else await pg.locator('#gn-stage button[aria-label="Escuchar el audio"]').first().click({ timeout: 5000 });
               await pg.waitForTimeout(900);
             };
-            await seeState('Exam', 'a question that is heard, its line opened to read', onHeard, [settle, openLine], 'Transcripción', `(${playerFits})(true)`);
+            /* The two worlds of a heard question, each made by this check whatever the build holds, so that both are
+               looked at on every build: «not recorded» (the unit's sound file is served with the test's heard
+               questions taken out of it) and «the clip in» (it is served with a clip of its own under the first
+               heard question's id, where the build has none there). A build without that sound file, or with no
+               clip in it to borrow, has the first world only */
+            const borrow = (() => {
+              let src = '';
+              try { src = fs.readFileSync(path.join(SITE, 'assets', H.file), 'utf8'); } catch (e) { src = ''; }
+              const fit = [...src.matchAll(/c\['([^']+)'\] = \{ ms: (\d+)/g)].map((m) => ({ key: m[1], ms: +m[2] })).filter((c) => !H.heard.includes(c.key) && c.ms >= 700 && c.ms <= 5000);
+              return fit.length ? fit[0].key : '';
+            })();
+            const world = (clipIn) => async (route) => {
+              try {
+                const res = await route.fetch();
+                const tail = clipIn
+                  ? 'var id = ' + JSON.stringify(H.heard[0]) + '; if (!c[id]) c[id] = c[' + JSON.stringify(borrow) + '];'
+                  : JSON.stringify(H.heard) + '.forEach(function (k) { delete c[k]; });';
+                await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body: (await res.text()) + '\n;(function () { var c = window.__gnClips = window.__gnClips || {}; ' + tail + ' })();\n' });
+              } catch (e) { /* the page went before its file came */ }
+            };
+            const inWorld = async (clipIn, states) => {
+              const serve = world(clipIn);
+              await page.route('**/' + H.file, serve);
+              await sp.route('**/' + H.file, serve);
+              try { await states(); } finally { await page.unroute('**/' + H.file, serve); await sp.unroute('**/' + H.file, serve); }
+            };
+            await inWorld(false, async () => {
+              await seeState('Exam', 'a question that is heard, as it opens, no clip recorded', onHeard, [settle], 'Todavía no está grabado: tocá y leé lo que se dice.', `(${playerFits})(false)`);
+              await seeState('Exam', 'a question that is heard, no clip recorded, its line opened by the round button', onHeard, [settle, openLine], 'Este audio todavía no está grabado: leé lo que se dice.', `(${playerFits})(true)`);
+            });
+            if (borrow) {
+              /* with the clip in, the way to read stands under the player, 44 px or more tall, inside the player's card */
+              const readFits = () => {
+                const btn = document.querySelector('#gn-stage button[aria-label="Escuchar el audio"]');
+                const card = btn && btn.parentElement.parentElement;
+                const read = card && [...card.querySelectorAll('button')].filter((b) => /No puedo escuchar: leer lo que se dice/.test(b.textContent))[0];
+                if (!read) return 'no «No puedo escuchar: leer lo que se dice» in the player';
+                const r = read.getBoundingClientRect();
+                const c = card.getBoundingClientRect();
+                return r.height < 44 || r.width < 44 ? `the way to read is ${r.width.toFixed(0)}x${r.height.toFixed(0)}` : r.left < c.left - 0.5 || r.right > c.right + 0.5 || r.bottom > c.bottom + 0.5 ? `the way to read (${r.left.toFixed(0)} to ${r.right.toFixed(0)}, ends at ${r.bottom.toFixed(0)}) leaves the player's card (${c.left.toFixed(0)} to ${c.right.toFixed(0)}, ends at ${c.bottom.toFixed(0)})` : '';
+              };
+              await inWorld(true, async () => {
+                await seeState('Exam', 'a question that is heard, as it opens, its clip in', onHeard, [settle], 'Podés escucharlo dos veces.', `(${playerFits})(false) || (${readFits})()`);
+                await seeState('Exam', 'a question that is heard, its clip in, its line opened by the way to read', onHeard, [settle, openLine], 'Leé lo que se dice.', `(${playerFits})(true)`);
+              });
+            } else note('the unit\'s sound file has no clip to put under a heard question: the question with its clip in is not looked at');
+            /* both plays spent, and then no clip to play (the voice turned off since: that holds on every build): the
+               player's line says to tap, so the round button is there to be tapped, and the replies are open */
+            const twice = Object.assign({}, H.run, { p: H.run.ids.map((_, k) => (k === H.first ? 2 : 0)), r: H.run.ids.map(() => '') });
+            const tapFits = () => {
+              const btn = document.querySelector('#gn-stage button[aria-label="Escuchar el audio"]');
+              if (!btn) return 'no round button';
+              if (btn.disabled) return 'the round button is shut while the player\'s line says to tap it';
+              return [...document.querySelectorAll('#gn-stage button[aria-pressed]')].some((x) => x.disabled) ? 'a reply is shut on a question that was heard twice' : '';
+            };
+            await seeState('Exam', 'a question heard twice, the voice turned off since', hook('Exam', Object.assign({}, st, { set: 'test', runs: { [t.id]: twice } })) + '&voice=off', [settle], 'Apagaste la voz sintética: tocá y leé lo que se dice.', `(${playerFits})(false) || (${tapFits})()`);
             /* the clip on its way: this check keeps the unit's sound file back on both phones, and lets it go after */
             const kept = [];
             const keep = (route) => { kept.push(route); };
@@ -3071,6 +3131,25 @@ async function fontsUsed(page, cdp, facts) {
               return a.height < 1 || a.top < c.bottom - 0.5 || a.bottom > b.bottom + 0.5 || a.left < b.left - 0.5 || a.right > b.right + 0.5 ? `the line (${a.left.toFixed(0)},${a.top.toFixed(0)} to ${a.right.toFixed(0)},${a.bottom.toFixed(0)}) is not under the title inside the band (which ends at ${b.bottom.toFixed(0)})` : '';
             };
             await seeState('Exam', 'a question that is heard, its clip on its way: the clock waits', { url: onHeard, until: 'domcontentloaded' }, [], LOADING, waitFits);
+            /* the leave sheet over it: its last sentence says what the clock does meanwhile, the sheet lies whole
+               on the screen, and its words end above its first button */
+            const leaveFits = () => {
+              const say = 'El reloj espera mientras se carga el audio.';
+              const sheet = document.querySelector('#gn-stage [role="dialog"][aria-modal="true"]');
+              if (!sheet) return 'no leave sheet';
+              const t = sheet.textContent.replace(/\s+/g, ' ').trim();
+              if (!t.includes(say) || t.includes('El reloj sigue mientras decidís.')) return `the sheet says «${t.slice(0, 200)}»`;
+              const host = document.querySelector('#gn-stage > .sc-host').getBoundingClientRect();
+              const s = sheet.getBoundingClientRect();
+              if (s.left < host.left - 0.5 || s.right > host.right + 0.5 || s.top < host.top - 0.5 || s.bottom > host.bottom + 0.5) return `the sheet (${s.left.toFixed(0)},${s.top.toFixed(0)} to ${s.right.toFixed(0)},${s.bottom.toFixed(0)}) leaves the screen`;
+              const line = [...sheet.querySelectorAll('div')].filter((d) => d.textContent.includes(say) && !d.querySelector('div'))[0];
+              const stay = [...sheet.querySelectorAll('button')].filter((b) => /Seguir con la prueba/.test(b.textContent))[0];
+              if (!line || !stay) return 'the sheet has no line of text, or no «Seguir con la prueba»';
+              const a = line.getBoundingClientRect();
+              const b = stay.getBoundingClientRect();
+              return a.left < s.left - 0.5 || a.right > s.right + 0.5 || a.bottom > b.top + 0.5 ? `the sheet's words (${a.left.toFixed(0)} to ${a.right.toFixed(0)}, end at ${a.bottom.toFixed(0)}) leave the sheet or run into its button (which starts at ${b.top.toFixed(0)})` : b.height < 44 ? `«Seguir con la prueba» is ${b.height.toFixed(0)} px tall` : '';
+            };
+            await seeState('Exam', 'the leave sheet while the clock waits for a clip', { url: onHeard, until: 'domcontentloaded' }, [tapOn({ aria: 'Salir de la prueba de la semana' }, 500)], 'El reloj espera mientras se carga el audio.', leaveFits);
             await page.unroute('**/' + H.file, keep);
             await sp.unroute('**/' + H.file, keep);
             for (const route of kept) await route.continue().catch(() => {});
