@@ -60,7 +60,14 @@
 //      this build did whole in two visits with a word typed on another day, the review day); the page of a rule left
 //      by a build that kept it with no day; and a copy with one unit fewer or one unit more than the course (made
 //      here, in the level's file as it is served): the smaller copy keeps off the larger one's save and code and
-//      says why, on the goal screen and inside Progreso's sheet.
+//      says why, on the goal screen and inside Progreso's sheet. Then two tabs where a tab does not take what the
+//      other saved (a sealed day's page, a lesson): a «lo usé» mark taken back in one tab stays taken back when the
+//      other saves, and the day's page counts what is saved; another progress put in this one's place by the other
+//      tab (everything erased, a new start after that, a code pasted, a paste taken back) ends this tab's at once,
+//      on the goal screen's first question or the week path of what is stored, with nothing written, also in a tab
+//      that the browser did not tell (at its next save, or when it is shown again), and the offer to take an erase
+//      or a paste back ends when the other tab studies on the new progress; and the page of a rule is saved with
+//      its day, so a page turned in one tab is not the page of the day the other tab picked.
 //   V  the voice of the clips: the tag «voz sintética» on every screen that offers a synthetic clip (there before
 //      the tap, outside every live region; what it means said once a visit), a clip really playing and its control
 //      back at rest, Listening's status line and the notebook's play card naming the speaker by the clip's cues, the
@@ -212,7 +219,9 @@
 //      kept (f9d98cc and 872e705, the real builds) comes back whole, and a run left stale that way is dropped; a
 //      run in a save of this build's form, which those builds and the newest of form 1 keep off (the notice, a
 //      question answered there, nothing written); a mini exam's run beside a week test's, and a mini exam taken
-//      again.
+//      again. And a week test's run or a part of the level exam under way when another tab erases everything: the
+//      tab is on the goal screen at once, and nothing of the run or the part is written onto the fresh start, then
+//      or three hours on, in a tab that was not told either.
 //   L  the week test's «Escucha» questions are heard. Every question of that area in every written week test has
 //      its line as audio lines and as a script that names who says it, and its question prints no line. In the
 //      exam-style runner such a question has the placement check's counted player between the question and its
@@ -253,7 +262,8 @@
 //      review says «Elegí según lo que escuchaste.» once a clip has played, of a week test's question and of a
 //      day's; the clock is measured inside one play of a long clip; and a question this part makes too long for
 //      the screen has its replies brought into view when its line opens, by the round button and by the way to
-//      read.
+//      read. And a heard question, its clip sounding, when another tab erases everything: the goal screen at once,
+//      the sound stopped, no play and no mark written, in a tab that was not told either.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 53 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
@@ -3116,8 +3126,9 @@ async function partR(browser) {
   /* A day's words lesson from the day's page, in this build or in one published before: the sound page and the scene
      passed (the round «¿Te acordás?» answered right where the build has it), then `write` words written, or every
      word the lesson asks for when write is null. With all of them written the question is answered and the lesson
-     ends on the day's page; else the lesson is left by its cross. → the words written in this visit, in order */
-  const wordsLesson = async (pg, sid, write) => {
+     ends on the day's page; else the lesson is left by its cross, or with `stay` it is left open on its writing, the
+     last word written. → the words written in this visit, in order */
+  const wordsLesson = async (pg, sid, write, stay) => {
     await tap(pg, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
     if (await shows(pg, 'Siguiente: las palabras')) await tap(pg, 'Siguiente: las palabras', 600);
     if (await shows(pg, '¿te acordás?')) await recallRound(pg, sid);
@@ -3135,7 +3146,7 @@ async function partR(browser) {
       if (write != null && wrote.length >= write) break;
       await tap(pg, (await shows(pg, 'Siguiente: la pregunta')) ? 'Siguiente: la pregunta' : 'Siguiente:', 600);
     }
-    if (write != null) { await tap(pg, { aria: 'Cerrar la lección' }, 600); return wrote; }
+    if (write != null) { if (!stay) await tap(pg, { aria: 'Cerrar la lección' }, 600); return wrote; }
     const kc = await pg.evaluate((id) => { const C = window.gnCourse; const plain = C.plain || ((x) => String(x).replace(/[{}]/g, '')); const it = C.day(id).words.check; return { answer: it.answer, options: it.options.map((o) => plain(o)) }; }, sid);
     await tap(pg, exact(kc.answer + ' ' + kc.options[kc.answer - 1]), 500);
     await tap(pg, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Siguiente")' }, 800);
@@ -4077,6 +4088,248 @@ async function partR(browser) {
     const box = await page.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="alert"]')][0]; if (!el) return null; const r = el.getBoundingClientRect(); const d = el.closest('[role="dialog"]'); const b = d ? d.getBoundingClientRect() : { left: 0, right: 390, top: 0, bottom: 844 }; return { text: el.textContent.trim(), inside: r.left >= b.left && r.right <= b.right && r.bottom <= b.bottom && r.top >= b.top && r.bottom <= 844 }; });
     check(!!box && box.text === LATER_CODE && box.inside && (await stored(page)) === own && (await screenOf(page)) === 'Progress', `a progress code of a build with more course, pasted on Progreso: the sheet says «${LATER_CODE}» inside its box, and the progress here is untouched`, box);
     await shot(page, 'R14-code-of-a-later-build');
+    await ctx.close();
+  });
+
+  /* ---------- two tabs (R15 to R17): what an independent test found with a second tab left on a day's page or in a
+     lesson, where a tab does not take what the other saved (the quiet screens do: parts G and Y, and R4d), and the
+     page of a rule beside the day another tab picked ---------- */
+  const CHIP = (name) => ({ sel: `#gn-stage [role="group"][aria-labelledby="lo-use"] button:has-text("${name}")` });
+  const chipsOn = (pg) => pg.evaluate(() => [...document.querySelectorAll('#gn-stage [role="group"][aria-labelledby="lo-use"] button')].filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.textContent.trim()));
+  const useLine = async (pg) => (/esta semana \d+ · en total \d+/.exec(await text(pg)) || [''])[0];
+  const FIRST = '¿Para qué querés aprender guaraní?';
+  /* a second tab of the app on the same phone. deaf: a tab that is not told when another tab saves, as a tab that a
+     phone froze behind another is not: it finds out when it saves, or when it is shown again */
+  const secondTab = async (context, label, deaf) => {
+    const pg = await newPage(context, label);
+    await pg.addInitScript((deaf) => {
+      Object.defineProperty(navigator, 'standalone', { get: () => true });
+      if (deaf) window.addEventListener('storage', (e) => e.stopImmediatePropagation(), true);
+    }, !!deaf);
+    await go(pg, '');
+    return pg;
+  };
+  /* the page is shown again (it was behind another tab) */
+  const shownAgain = async (pg) => { await pg.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await pg.waitForTimeout(600); };
+  /* a new start by taps, from the goal screen's first question to the week path */
+  const startAgain = async (pg) => {
+    await tap(pg, 'hablar con mi familia', 300);
+    await tap(pg, exact('casa'), 300);
+    await tap(pg, 'Siguiente', 600);
+    await tap(pg, 'Empezar en A1', 600);
+    await tap(pg, 'Tejé el primer hilo', 900);
+    await tap(pg, { sel: '#gn-stage [role="dialog"][aria-modal="true"] a[href="Main.dc.html"]' }, 900);
+  };
+  /* a learner whose first day was sealed today, its mission still open; the day after it is next */
+  const D2 = W.days[1];
+  const sealedNow = () => ({ plan, cur: D1.id, done: { [D1.id]: Object.assign({ ks: 1, kw: 1, say: 1 }, FULL) }, sealed: { id: D1.id, on: iso(0) }, typed: D1.spell.slice(), seen: [iso(0)], profile: { why: ['familia'], work: null, where: ['casa'], understand: null, speak: null } });
+  const toSealedDay = (pg) => tap(pg, { sel: '#gn-stage a[aria-label^="Misión de hoy"]' }, 700);
+  const eraseAll = async (pg) => { await toErase(pg); await tap(pg, 'Sí, borrar todo', 1000); };
+  /* in a words lesson's writing, one word written: on to the next word of the day's list, and that one written too.
+     The tab may be taken out of its lesson at any of these taps (that is what the step looks at): the word it was
+     writing then, or '' when it was out of the lesson before a word came up */
+  const writeNext = async (pg, sid, not) => {
+    const list = await spellList(pg, sid);
+    await tap(pg, 'Siguiente:', 600);
+    if ((await screenOf(pg)) !== 'Words') return '';
+    const on = await text(pg);
+    const w = list.filter((x) => on.includes(x.gn) && not.indexOf(x.gn) < 0).sort((a, b) => b.gn.length - a.gn.length)[0];
+    if (!w) throw new Error('the writing of ' + sid + ' asks for no further word of the day\'s list: ' + on.slice(0, 200));
+    for (let pass = 0; pass < 3 && (await screenOf(pg)) === 'Words'; pass++) {
+      for (const k of w.keys) { if ((await control(pg, padKey(k)).count()) === 0) break; await tap(pg, padKey(k), 160); }
+      await pg.waitForTimeout(1250);
+    }
+    return w.gn;
+  };
+
+  await step('R15 two tabs: a mark taken back in one tab stays taken back when the other saves', async () => {
+    ({ ctx, page } = await learner('two tabs: a mark taken back (tab A)', sealedNow()));
+    const A = page;
+    await toTab(A, 'Progreso');
+    await tap(A, CHIP('calle'), 400);
+    const B = await secondTab(ctx, 'two tabs: a mark taken back (tab B, on the sealed day)');
+    await toSealedDay(B);
+    t = await text(B);
+    const open = (await screenOf(B)) === 'Today' && /MISIÓN DE HOY/.test(t) && await shows(B, exact('Lo usé'));
+    check((await chipsOn(A)).join() === 'calle' && (await useLine(A)) === 'esta semana 1 · en total 1' && open, 'tab A has marked «calle» on Progreso («esta semana 1 · en total 1»), and tab B stands on the day sealed today, its mission open: a screen where a tab keeps the state it opened with', { chips: await chipsOn(A), line: await useLine(A), tabB: t.slice(0, 160) });
+    await tap(A, CHIP('calle'), 500);
+    s = await saved(A);
+    check((await chipsOn(A)).length === 0 && s.used.log.length === 0, 'tab A takes «calle» back: the log is empty', s.used);
+    await tap(B, exact('Lo usé'), 700);
+    s = await saved(B);
+    t = await text(B);
+    check(s.used.log.length === 1 && s.used.log[0].s === D1.id, 'tab B marks the mission: the save holds the mission\'s entry alone (the mark that tab B merely still held, and tab A took back, is not written again)', s.used);
+    check(/Quedó anotado: esta semana 1, en total 1\./.test(t), 'and the day\'s page counts what is saved: «Quedó anotado: esta semana 1, en total 1.»', (/Quedó anotado[^.]*\./.exec(t) || [t.slice(0, 200)])[0]);
+    await toTab(A, 'Camino');
+    await toTab(A, 'Progreso');
+    let on = await chipsOn(A);
+    check(on.indexOf('calle') < 0 && (await useLine(A)) === 'esta semana 1 · en total 1', 'back on Progreso in tab A, «calle» is not lit again and the line counts the mission\'s use alone', { chips: on, line: await useLine(A) });
+    /* the other way round: a place marked in tab A now is counted on tab B's page as soon as it is saved */
+    await tap(A, CHIP('trabajo'), 500);
+    await B.waitForTimeout(600);
+    s = await saved(B);
+    t = await text(B);
+    check(s.used.log.length === 2 && /Quedó anotado: esta semana 2, en total 2\./.test(t), 'a place marked in tab A after that is in the save beside the mission\'s entry, and tab B\'s page, which wrote nothing, counts it too', { used: s.used, said: (/Quedó anotado[^.]*\./.exec(t) || [''])[0] });
+    await ctx.close();
+  });
+
+  /* R16: another progress put in this one's place by another tab ends this tab's at once. Where the second tab stands
+     while the first erases everything: screens on which a tab keeps the state it has */
+  const places = [
+    ['on a sealed day\'s page, its mission open', async (B) => { await toSealedDay(B); return (await screenOf(B)) === 'Today' && await shows(B, exact('Lo usé')); }],
+    ['in a lesson, one word of the next day written', async (B) => { await toDay(B); const w = await wordsLesson(B, D2.id, 1, true); const x = await saved(B); return (await screenOf(B)) === 'Words' && w.length === 1 && x.typed.indexOf(w[0]) >= 0 && !!x.done[D2.id]; }],
+  ];
+  for (const [where, reach] of places) {
+    await step('R16 two tabs: the progress erased in one, the other ' + where, async () => {
+      ({ ctx, page } = await learner('two tabs: erased (tab A; tab B ' + where + ')', Object.assign(sealedNow(), { used: { log: [{ w: 'calle', d: iso(0) }], more: 0 } })));
+      const A = page;
+      const B = await secondTab(ctx, 'two tabs: erased (tab B ' + where + ')');
+      const there = await reach(B);
+      const had = await saved(B);
+      await eraseAll(A);
+      const fresh = await stored(A);
+      await B.waitForTimeout(700);
+      t = await text(B);
+      check(there && (await screenOf(B)) === 'Goal' && t.includes(FIRST) && !(await shows(B, exact('Lo usé'))) && !(await noticeOf(B)), `a tab left ${where}, when the other tab erases everything («Sí, borrar todo»): at once it is on the goal screen, at its first question, with no notice of its own (the way back is the erasing tab's to offer)`, { there, on: await screenOf(B), text: t.slice(0, 120), notice: await noticeOf(B) });
+      check((await stored(B)) === fresh && /"born":\d+/.test(fresh) && !('born' in had), 'and it wrote nothing: the save is the fresh start the other tab wrote, to the letter (it carries the mark of a new progress, `born`, which the save it replaced did not)', { same: (await stored(B)) === fresh, fresh: fresh.slice(0, 80), had: Object.keys(had) });
+      await shot(B, 'R16-the-other-tab-after-an-erase');
+      /* a new start in that tab, by taps */
+      await startAgain(B);
+      s = await saved(B);
+      check((await screenOf(B)) === 'Main' && s.started === true && !!s.plan && Object.keys(s.done).length === 0 && s.typed.length === 0 && s.used.log.length === 0 && !s.sealed && s.mistakes.length === 0, 'a new start by taps in that tab: the save holds the new plan and nothing of the erased learner (no day, no word, no use, no day sealed)', { on: await screenOf(B), done: s.done, typed: s.typed, used: s.used, sealed: s.sealed });
+      await toTab(B, 'Progreso');
+      check((await chipsOn(B)).length === 0 && !(await useLine(B)), 'and Progreso counts no use and lights no chip', { chips: await chipsOn(B), line: await useLine(B) });
+      await A.waitForTimeout(300);
+      check(!(await noticeOf(A)) && !(await kept(A)), 'the tab that erased no longer offers «Deshacer» (it would throw away the start made in the other tab), and nothing of the old progress is kept beside the save', { notice: await noticeOf(A), keys: await storageKeys(A) });
+      await ctx.close();
+    });
+  }
+
+  await step('R16 two tabs: a tab that is not told of an erase', async () => {
+    /* a tab that was not told (a phone froze it behind the other), in a lesson: the other tab erases everything and
+       starts again; then a word is written in the tab that was behind */
+    ({ ctx, page } = await learner('two tabs: erased and begun again (tab A)', sealedNow()));
+    let A = page;
+    let B = await secondTab(ctx, 'two tabs: a tab that was not told, in a lesson', true);
+    await toDay(B);
+    const wrote = await wordsLesson(B, D2.id, 1, true);
+    await eraseAll(A);
+    await startAgain(A);
+    const begun = await stored(A);
+    const still = (await screenOf(B)) === 'Words' && (await stored(B)) === begun;
+    const next = await writeNext(B, D2.id, wrote);
+    await B.waitForTimeout(500);
+    s = await saved(B);
+    check(still && (await screenOf(B)) === 'Main' && (await stored(B)) === begun && s.typed.length === 0 && Object.keys(s.done).length === 0, 'a tab that was not told of the erase nor of the new start stays in its lesson, and the next thing done there (on to the next word, and that word written) is not saved, nor anything else the tab held: it opens again on what is stored, the week path of the new start', { still, word: next, on: await screenOf(B), same: (await stored(B)) === begun, typed: s.typed, done: s.done });
+    await ctx.close();
+    /* …and such a tab finds out when it is shown again, before anything is tapped in it */
+    ({ ctx, page } = await learner('two tabs: erased (tab A; tab B shown again)', sealedNow()));
+    A = page;
+    B = await secondTab(ctx, 'two tabs: a tab that was not told, shown again', true);
+    await toDay(B);
+    await wordsLesson(B, D2.id, 1, true);
+    await eraseAll(A);
+    const fresh2 = await stored(A);
+    const still2 = (await screenOf(B)) === 'Words';
+    await shownAgain(B);
+    check(still2 && (await screenOf(B)) === 'Goal' && (await has(B, FIRST)) && (await stored(B)) === fresh2, 'a tab that was not told, shown again: it finds another progress stored, and is on the goal screen before anything is tapped; nothing written', { still2, on: await screenOf(B), same: (await stored(B)) === fresh2 });
+    await ctx.close();
+  });
+
+  await step('R16 two tabs: a progress code pasted in one, the other on a sealed day\'s page', async () => {
+    /* a progress code pasted in the other tab, then taken back, then pasted again and studied on */
+    ({ ctx, page } = await learner('two tabs: a code pasted (tab A)', sealedNow()));
+    const A = page;
+    const B = await secondTab(ctx, 'two tabs: on the sealed day while a code is pasted');
+    await toSealedDay(B);
+    const code = 'EPUA1:' + Buffer.from(JSON.stringify({ v: FORM, course: W.measure, started: true, level: 'A1', plan: { start: iso(-5), target: null, pace: 'fit', minutes: 30 }, done: twoDays, typed: ['maitei'] })).toString('base64');
+    const paste = async () => { await tap(A, 'Pegar un progreso', 500); await A.locator('#gn-stage textarea').first().fill(code); await tap(A, 'Usar este progreso', 900); };
+    await toTab(A, 'Progreso');
+    const old = await stored(A);
+    await paste();
+    const pasted = await stored(A);
+    await B.waitForTimeout(700);
+    s = await saved(B);
+    check((await screenOf(B)) === 'Main' && (await stored(B)) === pasted && Object.keys(s.done).join() === Object.keys(twoDays).join() && !(await noticeOf(B)) && (await B.locator('#gn-stage a[aria-label^="Misión de hoy"]').count()) === 0, 'a progress code pasted in the other tab: the tab left on a sealed day\'s page is at once on the week path of the pasted progress (no mission of the day that is gone), and wrote nothing', { on: await screenOf(B), same: (await stored(B)) === pasted, done: Object.keys(s.done) });
+    await tap(A, 'Deshacer', 900);
+    await B.waitForTimeout(700);
+    check((await stored(A)) === old && (await stored(B)) === old && (await screenOf(B)) === 'Main' && (await B.locator('#gn-stage a[aria-label^="Misión de hoy"]').count()) === 1, '«Deshacer» in the tab that pasted stores the old progress again to the letter, and the other tab is at once on its week path, the day sealed today and its mission there again', { sameA: (await stored(A)) === old, sameB: (await stored(B)) === old, on: await screenOf(B) });
+    await toTab(A, 'Progreso');
+    await paste();
+    await B.waitForTimeout(700);
+    const offered = /Deshacer/.test(await noticeOf(A));
+    /* (a tab that was left on the day's page goes by the week path) */
+    if ((await screenOf(B)) === 'Today') await tap(B, { sel: '#gn-stage a[href="Main.dc.html"]' }, 700);
+    await toTab(B, 'Progreso');
+    await tap(B, CHIP('calle'), 500);
+    await A.waitForTimeout(500);
+    s = await saved(A);
+    check(offered && !(await noticeOf(A)) && s.used.log.length === 1 && Object.keys(s.done).join() === Object.keys(twoDays).join(), 'pasted again, and a place marked on the pasted progress in the other tab: the tab that pasted no longer offers «Deshacer», which would throw that away', { offered, notice: await noticeOf(A), used: s.used });
+    await ctx.close();
+  });
+
+  await step('R17 two tabs: the page of a rule is saved with its day', async () => {
+    /* two days in turn whose rules have two forms or more: X, whose words and third lesson are done, and Y after it */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'two tabs: the days with a rule of two forms');
+    await go(page, '?gntest&screen=Main' + q({ plan }));
+    const pair = await page.evaluate((ids) => { const C = window.gnCourse; const n = (id) => ((C.day(id).grammar || {}).points || []).length; for (let i = 0; i + 1 < ids.length; i++) if (n(ids[i]) >= 2 && n(ids[i + 1]) >= 2) return [i, i + 1]; return null; }, W.days.map((d) => d.id));
+    await ctx.close();
+    if (!pair) { skip('no two written days in a row have a rule of two forms or more: the page of a rule beside another tab\'s day is not walked'); return; }
+    const X = W.days[pair[0]];
+    const Y = W.days[pair[1]];
+    const done = {};
+    const typed = [];
+    W.days.slice(0, pair[0]).forEach((d) => { done[d.id] = FULL; d.spell.forEach((w) => { if (typed.indexOf(w) < 0) typed.push(w); }); });
+    const tests = {};
+    W.units.filter((u) => u.n < X.unit).forEach((u) => { tests[u.test] = result(u.test); });
+    done[X.id] = { ks: 1, kw: 1, k: 1, r: 1 };
+    X.spell.forEach((w) => { if (typed.indexOf(w) < 0) typed.push(w); });
+    /* a day's grammar lesson whole, from the day's page: the rule's forms, the comparison, the practice, the phrases
+       said, the three questions; back on the day's page */
+    const grammarLesson = async (pg, sid) => {
+      const G = await pg.evaluate((sid) => { const C = window.gnCourse; const g = C.day(sid).grammar; const it = g.compare.check; return { points: g.points.length, compare: { answer: it.answer, options: it.options.map((o) => C.plain(o)) }, drill: g.drill, exam: g.exam, says: C.sayings(sid).length }; }, sid);
+      const drill = await itemsOf(pg, G.drill);
+      const exam = await itemsOf(pg, G.exam);
+      await tap(pg, 'Empezar con la regla', 700);
+      for (let k = 1; k < G.points; k++) await tap(pg, 'Siguiente:', 500);
+      await tap(pg, exact('Comparar'), 700);
+      await tap(pg, exact(G.compare.options[G.compare.answer - 1]), 350);
+      await tap(pg, 'A la práctica', 700);
+      for (const it of drill) { await answerOne(pg, it, true); await tap(pg, 'Respondé', 400); await tap(pg, (await shows(pg, 'Terminar la práctica')) ? 'Terminar la práctica' : 'Siguiente', 550); }
+      if (G.says) await sayRound(pg, sid, []);
+      await tap(pg, exact('Al examen'), 700);
+      for (let i = 0; i < exam.length; i++) { await answerOne(pg, exam[i], true); await tap(pg, i < exam.length - 1 ? 'Siguiente' : exact('Terminar'), 450); }
+      await tap(pg, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Siguiente")' }, 700);
+    };
+    /* the page of the rule that the screen names («Página 2 de 3», the name of its row of dots), or 0 */
+    const pageOf = (pg) => pg.evaluate(() => { const el = [...document.querySelectorAll('#gn-stage [role="img"]')].filter((x) => /^Página \d+ de \d+$/.test(x.getAttribute('aria-label') || ''))[0]; return el ? +/^Página (\d+)/.exec(el.getAttribute('aria-label'))[1] : 0; });
+    const ruleButton = async (pg) => (/(Empezar con la regla|Seguir con la regla)/.exec(await text(pg)) || [''])[0];
+    ({ ctx, page } = await learner('two tabs: a rule left open (tab 1)', { plan: { start: iso(-pair[0]), target: null, pace: 'fit', minutes: 30 }, done, tests, typed, seen: [iso(-1)], voice: false }));
+    const one = page;
+    await toDay(one);
+    await tap(one, 'Empezar con la regla', 700);
+    const two = await secondTab(ctx, 'two tabs: the day sealed, the next one opened (tab 2)');
+    await toDay(two);
+    await grammarLesson(two, X.id);
+    const sealedX = /DÍA COMPLETO/.test(await text(two));
+    await tap(two, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Volver")' }, 700);
+    await toDay(two);
+    s = await saved(two);
+    check((await screenOf(one)) === 'Teach' && (await pageOf(one)) === 1 && sealedX && (await screenOf(two)) === 'Today' && s.cur === Y.id && !s.tp && (await ruleButton(two)) === 'Empezar con la regla', `tab 1 stands on the first form of the rule of ${X.id}; tab 2 has done that day's grammar lesson (the day is sealed) and opened the next day, ${Y.id}: the save picks it, on page 0`, { one: await screenOf(one), sealedX, cur: s.cur, tp: s.tp, button: await ruleButton(two) });
+    await tap(one, 'Siguiente:', 600);
+    s = await saved(one);
+    check((await pageOf(one)) === 2 && !(s.cur === Y.id && s.tp > 0) && s.cur === X.id && s.tp === 1, `tab 1 turns to the rule's second form: the page is saved with the day it belongs to (${X.id}, page 1), not as the page of the day tab 2 picked`, { cur: s.cur, tp: s.tp });
+    /* tab 2 takes what was saved on the week path, and opens its day again */
+    await tap(two, { sel: '#gn-stage a[href="Main.dc.html"]' }, 700);
+    await toDay(two);
+    const b1 = await ruleButton(two);
+    await tap(two, /con la regla/, 700);
+    check(b1 === 'Empezar con la regla' && (await pageOf(two)) === 1, `tab 2, back from the week path on ${Y.id}: «Empezar con la regla», and the rule opens on its first form (nobody opened it)`, { button: b1, page: await pageOf(two) });
+    /* and the app opened again */
+    const three = await secondTab(ctx, 'two tabs: the app opened again');
+    await toDay(three);
+    check((await ruleButton(three)) === 'Empezar con la regla', 'the app opened again: the next day\'s button is «Empezar con la regla»', { button: await ruleButton(three), cur: (await saved(three)).cur, tp: (await saved(three)).tp });
     await ctx.close();
   });
 
@@ -9583,6 +9836,76 @@ async function partK(browser) {
       t = await text(page);
       check((await screenOf(page)) === 'ExamTab' && !(W.mini.id in (s.runs || {})) && JSON.stringify((s.tests || {})[W.mini.id]) === JSON.stringify(res) && /Último resultado: \d+ de \d+/.test(t) && (await linkCount(page, miniAgain())) === 1, 'given up by «Salir sin guardar»: the run goes, and the last result stays on the card, with «Otra vez»', { runs: s.runs, res: (s.tests || {})[W.mini.id] });
     });
+
+    /* ----- item 7: another progress in this one's place, with a test or a part of the level exam under way -----
+       Another tab of the app erases everything («Sí, borrar todo»). The run of the week test and the part of the level
+       exam that this tab has under way are of a progress that is gone: the tab is taken out of them at once, and
+       nothing of them is written onto the fresh start, then or later (a page inside a test or a part saves once more
+       when it is hidden, and a clock that runs out hands in what there is). A tab that is not told (a phone froze it
+       behind the other) finds out at its next save: that save is not written either. An independent test found the
+       two-tab cases on a day's page and in a lesson (part R, R16); these are the same rule where the most would be
+       lost to it. */
+    await step('K7 a test or a part under way when another tab erases everything', async () => {
+      const FIRST = '¿Para qué querés aprender guaraní?';
+      const eraseIn = async (pg) => { await toTab(pg, 'Progreso'); await tap(pg, exact('Acerca de'), 500); await tap(pg, 'Borrar mi progreso', 500); await tap(pg, 'Sí, borrar todo', 1000); };
+      /* what is under way: how the tab gets there (→ what the learner does next in it), and what the save then holds of it */
+      const kinds = [[
+        'a week test on its third question', atTest,
+        async (pg) => {
+          await toTest(pg);
+          const list = await itemsOf(pg, W.test.items);
+          for (let i = 0; i < 2; i++) { await answerOne(pg, list[i], true); await tap(pg, 'Siguiente', 300); }
+          return async () => { await answerOne(pg, list[2], true); await tap(pg, 'Siguiente', 400); };
+        },
+        async (pg) => { const r = (await runsOf(pg))[W.test.id]; return !!r && r.i === 2; },
+        'Exam', 'the next question answered and left with «Siguiente»',
+      ]];
+      if (E && E.P1.length >= 2) kinds.push([
+        'part 1 of the level exam with an answer picked', () => atExam(0),
+        async (pg) => {
+          await toExam(pg, 1);
+          await tap(pg, option(E.P1[0], E.P1[0].answer), 300);
+          return async () => { await tap(pg, exact('Siguiente'), 300); await tap(pg, option(E.P1[1], E.P1[1].answer), 400); };
+        },
+        async (pg) => { const e = ((await saved(pg)).exams || {}).A1; return !!e && e.partial === true && !!e.a && e.a[E.P1[0].id] === E.P1[0].answer; },
+        'LevelExam', 'the next question answered',
+      ]);
+      else pass('the level exam is not written: a part under way when another tab erases is not walked');
+      for (const [what, state, enter, keptIn, screen, next] of kinds) {
+        for (const told of [true, false]) {
+          ({ ctx, page } = await learner(what + ', erased in another tab: the tab that erases', state()));
+          const A = page;
+          const B = await newPage(ctx, what + ', erased in another tab' + (told ? '' : ': a tab that is not told'));
+          /* a tab that is not told when another tab saves: the browser's word of it is kept from the page */
+          if (!told) await B.addInitScript(() => window.addEventListener('storage', (e) => e.stopImmediatePropagation(), true));
+          await fromHome(B, null);
+          await go(B, '');
+          const more = await enter(B);
+          const under = (await keptIn(B)) && (await screenOf(B)) === screen;
+          await eraseIn(A);
+          const fresh = await storedText(A);
+          await B.waitForTimeout(700);
+          if (told) {
+            check(under && (await screenOf(B)) === 'Goal' && (await has(B, FIRST)) && (await storedText(B)) === fresh, `${what} (it is in the save), and the other tab erases everything: this tab is at once on the goal screen, at its first question, and the save is the fresh start the other tab wrote, to the letter`, { under, on: await screenOf(B), same: (await storedText(B)) === fresh });
+          } else {
+            const still = (await screenOf(B)) === screen && (await storedText(B)) === fresh;
+            await more().catch(() => { /* the tab was taken out of its test at one of these taps */ });
+            await B.waitForTimeout(600);
+            check(under && still && (await screenOf(B)) === 'Goal' && (await has(B, FIRST)) && (await storedText(B)) === fresh, `${what}, in a tab that is not told of the erase: it stays where it is, and ${next} there is not saved, nor anything else the tab held; it opens again on what is stored, the goal screen at its first question`, { under, still, on: await screenOf(B), same: (await storedText(B)) === fresh });
+          }
+          /* put aside and brought back, and three hours on (its clock would have run out long before) */
+          await hide(B);
+          await B.waitForTimeout(300);
+          await show(B);
+          await B.waitForTimeout(300);
+          await B.clock.fastForward(3 * HOUR);
+          await B.waitForTimeout(600);
+          s = await saved(B);
+          check((await storedText(B)) === fresh && !Object.keys(s.runs || {}).length && !Object.keys(s.exams || {}).length && !Object.keys(s.tests || {}).length && !(s.mistakes || []).length && (await screenOf(B)) === 'Goal', 'the tab put aside and brought back, and three hours on: nothing of the test or the part is written (no run, no sitting, no result, nothing in the notebook), and the tab is still on the goal screen', { same: (await storedText(B)) === fresh, runs: s.runs, exams: s.exams, tests: s.tests, on: await screenOf(B) });
+          await ctx.close();
+        }
+      }
+    });
   }
 }
 
@@ -10958,6 +11281,56 @@ async function partL(browser) {
         'a question made long for this check (what the first heard question asks, ' + TIMES + ' times over; ' + w.name + '): it does not fit the screen, and its own box scrolls (' + (b0 ? b0.room : '?') + ' px of it are out of view)', { dots: await dotsOf(page), ask: p.ask.length, b0 });
       check(open.open && open.live === w.live && allOpen(open) && !!b1 && b1.at > b0.at + 1 && shows(b1) && open.inView && !!b1.line && b1.line.top >= -1,
         'a tap opens the «Transcripción» and the replies, and the runner brings them into view by itself: the box moves down (from ' + (b0 ? b0.at : '?') + ' to ' + (b1 ? b1.at : '?') + ' px), every reply shows whole above the button at the foot, and the first line of what is said is still in view', { b0, b1, inView: open.inView, live: open.live });
+      await ctx.close();
+    }
+  });
+
+  /* ----- another progress in this one's place, while a clip plays -----
+     Another tab of the app erases everything («Sí, borrar todo») while this one stands on a heard question, its clip
+     sounding. The plays and the marks of that question are of a progress that is gone: the tab is taken out of the
+     test at once, the sound stops, and nothing is written when the play would have ended. A tab that is not told (a
+     phone froze it behind the other) finds out at its next save, which is not written. (Part K, K7, has the same
+     for a run's answers and a part of the level exam; part R, R16, for a day's page and a lesson.) */
+  await step('L18 a heard question when another tab erases everything', async () => {
+    if (!MID) { pass(noClips); return; }
+    const FIRST = '¿Para qué querés aprender guaraní?';
+    for (const told of [true, false]) {
+      ({ ctx, page } = await learner('heard: erased in another tab while a clip plays' + (told ? '' : ' (a tab that is not told)'), withRun(Q1), { sound: { [FILE]: { put: { [it1.id]: MID.key } } } }));
+      const A = page;
+      /* the tab on the heard question; one that is not told has the browser's word of another tab's save kept from it */
+      const B = await newPage(ctx, 'heard: the tab on the question' + (told ? '' : ', not told'));
+      if (!told) await B.addInitScript(() => window.addEventListener('storage', (e) => e.stopImmediatePropagation(), true));
+      await fromHome(B, null);
+      await sounds(B, FILE, { put: { [it1.id]: MID.key } });
+      await go(B, '');
+      await toRun(B);
+      await clipIn(B, it1.id);
+      /* the other tab, one tap from erasing */
+      await tap(A, { sel: '#gn-stage nav a:has-text("Progreso")' }, 600);
+      await tap(A, exact('Acerca de'), 500);
+      await tap(A, 'Borrar mi progreso', 500);
+      const before = await runOf(B);
+      await tap(B, HEAR, 100);
+      const on0 = await sounding(B);
+      await tap(A, 'Sí, borrar todo', 300);
+      const fresh = await storedText(A);
+      await B.waitForTimeout(300);
+      if (told) {
+        const quiet = await silent(B);
+        check(on0 && (await screenOf(B)) === 'Goal' && (await has(B, FIRST)) && quiet && (await storedText(B)) === fresh, 'a heard question, its clip sounding (one this check put there, ' + secs(MID) + ' long), and the other tab erases everything: this tab is at once on the goal screen, at its first question, the sound stops, and the save is the fresh start the other tab wrote, to the letter', { on0, on: await screenOf(B), quiet, same: (await storedText(B)) === fresh });
+      } else {
+        const still = (await screenOf(B)) === 'Exam' && (await storedText(B)) === fresh;
+        /* the play ends, and where that saved nothing the question is answered and left */
+        await B.waitForTimeout(MID.ms + 1200);
+        if ((await screenOf(B)) === 'Exam') { await answerOne(B, it1, true).catch(() => {}); await tap(B, /Siguiente|Terminar/, 500).catch(() => {}); }
+        await B.waitForTimeout(400);
+        check(on0 && still && (await screenOf(B)) === 'Goal' && (await has(B, FIRST)) && (await silent(B)) && (await storedText(B)) === fresh, 'the same in a tab that is not told of the erase: it stays on its question while the clip plays, and what it saves next (the play, at the clip\'s end, or the answer it leaves) is not written; it opens again on what is stored, the goal screen at its first question', { on0, still, on: await screenOf(B), same: (await storedText(B)) === fresh });
+      }
+      /* past the time the play would have ended, and the page put aside and brought back */
+      await B.waitForTimeout(told ? MID.ms + 1200 : 300);
+      await away(B);
+      s = await saved(B);
+      check(!!before && (await storedText(B)) === fresh && !Object.keys(s.runs || {}).length && !Object.keys(s.tests || {}).length && (await screenOf(B)) === 'Goal', 'past the time the play would have ended, and the page put aside and brought back: no play and no mark is written onto the fresh start (no run, no result)', { same: (await storedText(B)) === fresh, runs: s.runs, tests: s.tests });
       await ctx.close();
     }
   });

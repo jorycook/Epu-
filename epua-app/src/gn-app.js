@@ -137,15 +137,26 @@
   /* a save of form 1 (and one that names no form: no build wrote such a save): see checked() for what is read
      differently from it */
   function formOne(s) { return !(s && typeof s.v === 'number' && s.v >= 2); }
+  /* The mark of a progress (`born`, beside v and course in the save): a number that is new each time the whole
+     progress of this copy is replaced by another one (erased for a fresh start, a progress code pasted over it), and
+     that comes back with the old save when the replacing is taken back («Deshacer»). A save that was never replaced
+     has none (0), so a save of form 1 has none. The mark is how a second tab tells «the other tab saved a bit more»
+     from «everything this tab holds is of a progress that is gone» (replaced, below): each tab keeps the mark of the
+     save as it last read or wrote it, and a save with another mark is another progress. A progress code carries no
+     mark: the copy that takes it gives its progress a new one. */
+  var born = 0;
+  function markOf(s) { var n = s ? s.born : 0; return typeof n === 'number' && Math.floor(n) === n && n >= 1 && n <= 1e15 ? n : 0; }
+  /* (the time, so that two marks made in one copy are never the same; one more than the last where the clock stood still) */
+  function newMark() { return Math.min(1e15, Math.max(Date.now(), born + 1)); }
   /* The top-level fields of a save that this build does not know (a later build's, in the same form and with the
      same course) are kept as they are and written back with every save. A name that could reach an object's own
-     workings is never carried; nor are the form number and the measure, which this build writes itself, nor doneMore,
-     which is read from a save of form 1 and never written again (LATER, below). */
+     workings is never carried; nor are the form number, the measure and the mark, which this build writes itself, nor
+     doneMore, which is read from a save of form 1 and never written again (LATER, below). */
   var extras = '';
   function extrasOf(s) {
     var out = '';
     Object.keys(s || {}).forEach(function (k) {
-      if (k === 'v' || k === 'course' || k === 'doneMore' || FIELDS.indexOf(k) >= 0 || k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+      if (k === 'v' || k === 'course' || k === 'born' || k === 'doneMore' || FIELDS.indexOf(k) >= 0 || k === '__proto__' || k === 'constructor' || k === 'prototype') return;
       var text;
       try { text = JSON.stringify(s[k]); } catch (e) { text = undefined; }
       if (text !== undefined) out += ',' + JSON.stringify(k) + ':' + text;
@@ -450,9 +461,11 @@
       var screen = null;
       var opening = false;   /* the first start of this tab, from what is stored */
       if (restored) {
-        /* the app opened again on a progress code (see importProgress): a state this build has checked already */
+        /* the app opened again on a progress code (see importProgress), on a fresh start, or on what another tab put
+           in this tab's progress's place (replaced): a state this build has checked already */
         from = Object.assign({}, restored, { v: SAVE_V });
         restored = null;
+        ended = false;
       } else if (TEST) {
         /* ?gntest&screen=Main&level=A1&plan={…}&done={…}&m=[…] (and cur, tp, set, tests, exams, placement, typed,
            profile, exposure, seen, now, voice=off): any screen in any state, from the address. A screen other than Goal
@@ -471,7 +484,7 @@
         var text = stored();
         from = load(text) || {};
         /* the first start of this tab: what it reads is where its own saving starts from (see remember) */
-        if (!begun) { lastSaved = text; newer = null; later = fromLater(from); extras = extrasOf(from); opening = true; }
+        if (!begun) { lastSaved = text; newer = null; later = fromLater(from); extras = extrasOf(from); born = markOf(from); opening = true; }
       }
       s = checked(from);
       /* a progress erased in an earlier visit, with nothing saved on the fresh start since: it can still be taken back */
@@ -513,8 +526,10 @@
     });
     return out;
   }
-  function textOf(parts) {
-    return '{"v":' + SAVE_V + ',"course":' + COURSE_TEXT + FIELDS.map(function (k) { return parts[k] === undefined ? '' : ',' + JSON.stringify(k) + ':' + parts[k]; }).join('') + extras + '}';
+  /* the save as text: its form, its measure, the mark of the progress where it has one (mark), the fields, and what
+     this build carries without knowing it */
+  function textOf(parts, mark) {
+    return '{"v":' + SAVE_V + ',"course":' + COURSE_TEXT + (mark ? ',"born":' + mark : '') + FIELDS.map(function (k) { return parts[k] === undefined ? '' : ',' + JSON.stringify(k) + ':' + parts[k]; }).join('') + extras + '}';
   }
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function readBack(text) { return checked(load(text) || {}); }
@@ -522,14 +537,20 @@
   /* Two tabs of the app (two Safari tabs, or the app and a tab) share what is saved. Each tab saves after every change,
      so what one tab has not saved yet is only its last change. When another tab has saved in the meantime, that change
      is added to what the other tab saved, never written over it: a session's steps keep the larger value, a mistake or a
-     result the change touched replaces its own entry only, words typed are added. The tab then takes the merged state
-     at its next quiet moment (the week path, the goal, a tab); in a lesson it keeps the lesson's place (level, plan,
-     session) until then. */
+     result the change touched replaces its own entry only, and of the words typed, the days with study and the «lo usé»
+     log only what this tab added since it last read or wrote is added (and a «lo usé» entry it took back is taken
+     out): what it merely still held is not its to add, the other tab may have taken it away. The tab then takes the
+     merged state at its next quiet moment (the week path, the goal, a tab); in a lesson it keeps the lesson's place
+     (level, plan, session) until then, and takes only the «lo usé» log at once, which a sealed day's page counts from.
+     All of that is for two tabs on one progress. When the other tab put another progress in its place (it erased
+     everything, started again after that, pasted a code, or took one of these back: the save then carries another
+     mark, `born`), nothing this tab holds belongs to what is stored any more: see replaced(). */
   var lastSaved = null;   /* the text of the save as this tab last read or wrote it */
   var sent = null;        /* the fields this tab last handed to remember(), as saved (JSON per field) */
   var newer = null;       /* the merged state the tab has not taken yet, or null */
   var wrote = false;      /* the first change rewrites the save in the form the app reads (whatever was there) */
   var begun = false;      /* start() has run once: later calls (a check reading the save back) change nothing here */
+  var ended = false;      /* this tab's progress was replaced by another tab's: nothing of it is saved any more (replaced) */
   var watchers = [];
   function same(a, b) {
     for (var i = 0; i < FIELDS.length; i++) if (a[FIELDS[i]] !== b[FIELDS[i]]) return false;
@@ -616,17 +637,25 @@
         });
         out.mistakes = fresh.concat(list);
       } else if (k === 'typed') {
-        out.typed = C.addTyped(base.typed, mine);
+        /* the words this tab wrote since: added to the other tab's (one it merely still held is not written again) */
+        var hadTyped = Array.isArray(old) ? old : [];
+        out.typed = C.addTyped(base.typed, (Array.isArray(mine) ? mine : []).filter(function (w) { return hadTyped.indexOf(w) < 0; }));
       } else if (k === 'seen') {
-        /* the days with study of both tabs */
-        out.seen = seenOk((Array.isArray(base.seen) ? base.seen : []).concat(Array.isArray(mine) ? mine : []));
+        /* the days with study: the other tab's, and the ones this tab added since */
+        var hadSeen = Array.isArray(old) ? old : [];
+        out.seen = seenOk((Array.isArray(base.seen) ? base.seen : []).concat((Array.isArray(mine) ? mine : []).filter(function (d) { return hadSeen.indexOf(d) < 0; })));
       } else if (k === 'used') {
-        /* «lo usé»: the entries of both tabs, less the ones this tab took back (they were in its log before, and are
-           not now) */
-        var mineLog = (obj(mine) && Array.isArray(mine.log) ? mine.log : []).map(function (e) { return JSON.stringify(e); });
-        var gone = (obj(old) && Array.isArray(old.log) ? old.log : []).map(function (e) { return JSON.stringify(e); }).filter(function (t) { return mineLog.indexOf(t) < 0; });
-        var theirs = (obj(base.used) && Array.isArray(base.used.log) ? base.used.log : []).filter(function (e) { return gone.indexOf(JSON.stringify(e)) < 0; });
-        out.used = usedOk({ log: theirs.concat(obj(mine) && Array.isArray(mine.log) ? mine.log : []), more: Math.max((obj(base.used) && base.used.more) || 0, (obj(mine) && mine.more) || 0) });
+        /* «lo usé»: what this tab did to its log since, done to the other tab's log. The entries it added are added,
+           the ones it took back (they were in its log before, and are not now) are taken out. An entry it merely
+           still held is left as the other tab has it: gone, if the learner took it back there */
+        var entry = function (e) { return JSON.stringify(e); };
+        var mineLog = obj(mine) && Array.isArray(mine.log) ? mine.log : [];
+        var nowLog = mineLog.map(entry);
+        var oldLog = (obj(old) && Array.isArray(old.log) ? old.log : []).map(entry);
+        var gone = oldLog.filter(function (t) { return nowLog.indexOf(t) < 0; });
+        var added = mineLog.filter(function (e) { return oldLog.indexOf(entry(e)) < 0; });
+        var theirs = (obj(base.used) && Array.isArray(base.used.log) ? base.used.log : []).filter(function (e) { return gone.indexOf(entry(e)) < 0; });
+        out.used = usedOk({ log: theirs.concat(added), more: Math.max((obj(base.used) && base.used.more) || 0, (obj(mine) && mine.more) || 0) });
       } else if (k === 'runs') {
         /* the tests left under way: a run this tab changed replaces that run only, and one it took away (the test
            ended here, or was given up) is taken away; the other tab's other runs stay. And a run of the other tab
@@ -637,6 +666,10 @@
         out.runs = runs;
       } else out[k] = mine;
     });
+    /* The page of a rule (`tp`) is the page of the session picked (`cur`): the two travel together. A tab that
+       changed either of them since it last read or wrote writes both. Its page alone, put beside the day the other
+       tab picked meanwhile, would be saved as the page of a rule nobody opened */
+    if (now.cur !== was.cur || now.tp !== was.tp) { out.cur = s.cur; out.tp = s.tp; }
     return out;
   }
   /* What the offline copy stores of the course's sound, in the background, once the learner has a plan (see sw.js).
@@ -696,8 +729,41 @@
       st.persisted().then(function (kept) { return kept || st.persist(); }).catch(function () {});
     } catch (e) {}
   }
+  /* more than a place in the course differs between two states (each as fieldTexts gives it) */
+  function moved(a, b) { return FIELDS.some(function (k) { return !PLACE[k] && a[k] !== b[k]; }); }
+  /* the offer to take a paste or an erase back is withdrawn */
+  function withdraw() { before = null; dropErased(); say('gnnotice'); }
+  /* Another tab put another progress in the place of this tab's (the save carries another mark, `born`: the progress
+     was erased there, started again after that, a code was pasted, or one of these was taken back). Everything this
+     tab holds and shows is of a progress that is gone, on whatever screen it stands, in a lesson, a test or a part of
+     the level exam as well: it saves nothing of it, not the change that brought it here either, and the app opens
+     again on what is stored (the goal screen at its first question after an erase, the week path of the progress a
+     code brought). Its own offer to take a paste back goes with the progress it was about; what an erase left beside
+     the save is the erasing tab's to offer, and stays. */
+  function replaced(text, theirs) {
+    var s = null;
+    try { s = checked(theirs || {}); } catch (e) { s = checked({}); }
+    lastSaved = text;
+    born = markOf(theirs);
+    extras = extrasOf(theirs);
+    newer = null;
+    var parts = fieldTexts(s);
+    sent = parts;
+    held = parts;
+    /* what is stored may be an old save put back by «Deshacer», in whatever form it was: the next change writes it in
+       the app's own */
+    wrote = false;
+    before = null;
+    try { window.__gnGoalDraft = null; } catch (e) {}
+    restored = s;
+    ended = true;
+    say('gnnotice');
+    /* the screen that saved may still be in its tap. While the install page is up there is no screen of a progress
+       to take away: the app opens on what is stored when the learner goes on */
+    setTimeout(function () { if (ended && !fluid) show('Shell'); }, 0);
+  }
   function remember(s) {
-    if (!s) return;
+    if (!s || ended) return;
     keepSound(s);
     keepForGood(s);
     var now = fieldTexts(s);
@@ -706,10 +772,9 @@
     /* A paste can be taken back while nothing was done on the pasted progress. The first change that is more than a
        place in the course (PLACE: the session picked, a lesson's page, whose questions are asked) withdraws the offer:
        «Deshacer» stores the old save again as it was, and would throw away whatever was studied since. */
-    var since = sent || now;
-    if (before && FIELDS.some(function (k) { return !PLACE[k] && now[k] !== since[k]; })) { before = null; dropErased(); say('gnnotice'); }
-    if (TEST || !canSave || later) return;
     var was = sent || now;
+    var studied = !!before && moved(now, was);
+    if (TEST || !canSave || later) { if (studied) withdraw(); return; }
     sent = now;
     var dirty = !same(now, was) || !wrote;
     if (!dirty) return;
@@ -717,12 +782,17 @@
     var out = s;
     var parts = now;
     if (there !== lastSaved) {
-      /* another tab saved since this one last read: a newer build's save is left alone; any other keeps the fields
-         this build does not know */
+      /* another tab saved since this one last read: a newer build's save is left alone; another progress in this
+         one's place ends this tab's (replaced), and this change is not saved; any other keeps the fields this build
+         does not know */
       var theirs = load(there);
-      if (fromLater(theirs)) { later = true; lastSaved = there; newer = checked(theirs); tell(); return; }
+      if (fromLater(theirs)) { later = true; lastSaved = there; newer = checked(theirs); if (studied) withdraw(); tell(); return; }
+      if (markOf(theirs) !== born) { replaced(there, theirs); return; }
       extras = extrasOf(theirs);
+      /* the other tab studied on the progress this tab pasted or started afresh: no way back from it any more */
+      if (before && !studied && moved(fieldTexts(checked(theirs || {})), was)) withdraw();
     }
+    if (studied) withdraw();
     if (newer || there !== lastSaved) {
       /* another tab saved since this one last did: add this change to what it saved */
       var base = newer && there === lastSaved ? newer : readBack(there);
@@ -730,7 +800,7 @@
       parts = fieldTexts(out);
       newer = same(parts, now) ? null : out;
     }
-    var text = textOf(parts);
+    var text = textOf(parts, born);
     wrote = true;
     if (text === there) { lastSaved = there; return; }
     try { localStorage.setItem(KEY, text); lastSaved = text; } catch (e) { canSave = false; }
@@ -741,24 +811,51 @@
     newer = null;
     extras = '';
     later = false;
+    born = 0;
     try { localStorage.removeItem(KEY); } catch (e) {}
   }
-  /* another tab saved: keep what it saved, to take at the next quiet moment */
-  window.addEventListener('storage', function (e) {
-    if (TEST || !canSave || e.key !== KEY || e.newValue == null || e.newValue === lastSaved) return;
-    var theirs = load(e.newValue);
-    lastSaved = e.newValue;
-    if (fromLater(theirs)) later = true;
+  /* What another tab saved, as this tab comes to know of it: the browser says so at once (the storage event), and a
+     tab that was asleep meanwhile (a phone freezes the tabs behind) looks when it is shown again. Another progress
+     in this one's place ends this tab's at once (replaced). Anything else is kept, to take at the next quiet moment;
+     and when it is more than a place in the course, on a progress this tab pasted or started afresh, the offer to
+     take that back is withdrawn: «Deshacer» would throw away what was studied in the other tab. */
+  function heard(text) {
+    var theirs = load(text);
+    var newerBuild = fromLater(theirs);
+    if (!newerBuild && !later && markOf(theirs) !== born) { replaced(text, theirs); return; }
+    lastSaved = text;
+    if (newerBuild) later = true;
     else extras = extrasOf(theirs);
     newer = checked(theirs || {});
+    if (before && !later && sent && moved(fieldTexts(newer), sent)) withdraw();
     tell();
+  }
+  window.addEventListener('storage', function (e) {
+    if (TEST || !canSave || ended || e.key !== KEY || e.newValue == null || e.newValue === lastSaved) return;
+    heard(e.newValue);
   });
+  function look() {
+    if (TEST || !canSave || !begun || ended) return;
+    var text = stored();
+    if (text != null && text !== lastSaved) heard(text);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') look(); });
+  window.addEventListener('pageshow', look);
   function tell() { watchers.slice().forEach(function (f) { try { f(); } catch (e) {} }); }
   /* the screens where the state can change under the learner's eyes without harm */
   var QUIET = { Main: 1, Goal: 1, Notebook: 1, ExamTab: 1, Progress: 1, Levels: 1 };
   /* the newer state for a screen to take now (or null): the fields as the other tab saved them, merged with this one's */
   function catchUp(screen) {
-    if (!newer || !QUIET[screen]) return null;
+    if (!newer) return null;
+    if (!QUIET[screen]) {
+      /* On any other screen the tab keeps what it holds, but for the «lo usé» log: a sealed day's page says a count
+         from it («Quedó anotado: esta semana 2, en total 2.»), and that count is of what is saved, a mark the other
+         tab took back not among it. Taking the log is no change of this tab's own */
+      var log = JSON.stringify(newer.used);
+      if (!sent || log === undefined || log === sent.used) return null;
+      sent = Object.assign({}, sent, { used: log });
+      return { used: newer.used };
+    }
     var next = {};
     FIELDS.forEach(function (k) { next[k] = newer[k]; });
     /* every one of these screens but the goal's is a learner's with a plan: if the other tab left this level without
@@ -804,7 +901,7 @@
   function holding() {
     var text = !TEST && canSave ? stored() : null;
     var from = text ? load(text) : null;
-    if (!from && held) { try { from = JSON.parse(textOf(held)); } catch (e) { from = null; } }
+    if (!from && held) { try { from = JSON.parse(textOf(held, 0)); } catch (e) { from = null; } }
     return checked(from || {});
   }
   /* a state with something to move: a fresh start, or answers that were all taken back, hold nothing */
@@ -820,7 +917,8 @@
     var empty = fieldTexts(checked({}));
     var out = {};
     FIELDS.forEach(function (k) { if (parts[k] !== undefined && parts[k] !== empty[k]) out[k] = parts[k]; });
-    return CODE + toBase64(textOf(out));
+    /* (a code carries no mark of this copy's: where it is pasted it is a new progress) */
+    return CODE + toBase64(textOf(out, 0));
   }
   /* the code in what was pasted: it may come inside a message, broken over lines, or in the address-safe alphabet */
   function readCode(code) {
@@ -852,14 +950,17 @@
     if (!s || !holdsSomething(s)) return false;
     /* what the code replaces: the save as it is stored (or what the screens hold, where nothing is saved) */
     var had = holding();
-    var was = { text: !TEST && canSave ? stored() : null, parts: fieldTexts(had), extras: extras };
+    var was = { text: !TEST && canSave ? stored() : null, parts: fieldTexts(had), extras: extras, born: born };
     extras = extrasOf(from);
     var parts = fieldTexts(s);
+    /* another progress in this copy: a new mark, by which every other tab of the app knows that the one it holds is gone */
+    var mark = newMark();
     if (!TEST && canSave) {
-      var text = textOf(parts);
+      var text = textOf(parts, mark);
       try { localStorage.setItem(KEY, text); } catch (e) { extras = was.extras; return false; }
       lastSaved = text;
     }
+    born = mark;
     before = holdsSomething(had) ? was : null;
     /* (a progress erased before this paste is no longer what «Deshacer» leads back to) */
     dropErased();
@@ -882,7 +983,8 @@
     var mine = extras;
     extras = was.extras;
     var s = null;
-    try { s = checked((was.text ? load(was.text) : null) || JSON.parse(textOf(was.parts))); } catch (e) { s = null; }
+    var old = was.text ? load(was.text) : null;
+    try { s = checked(old || JSON.parse(textOf(was.parts, 0))); } catch (e) { s = null; }
     if (!s) { extras = mine; return false; }
     if (!TEST && canSave) {
       try {
@@ -891,6 +993,9 @@
       } catch (e) { extras = mine; return false; }
       lastSaved = was.text;
     }
+    /* the old progress is back with its own mark (the old save says it; where nothing was stored, the mark this tab
+       held then): to every other tab the one put in its place is gone in its turn */
+    born = old ? markOf(old) : typeof was.born === 'number' ? was.born : 0;
     dropErased();
     var parts = fieldTexts(s);
     newer = null;
@@ -937,16 +1042,19 @@
     if (later) return false;
     var had = holding();
     /* at: when, for the shell (its notice comes up where the button that erased was, and is deaf to a second tap there) */
-    var was = { text: !TEST && canSave ? stored() : null, parts: fieldTexts(had), extras: extras, erased: true, at: Date.now() };
+    var was = { text: !TEST && canSave ? stored() : null, parts: fieldTexts(had), extras: extras, born: born, erased: true, at: Date.now() };
     /* the progress goes; the voice's switch is a setting of the phone's owner, not something studied: it stays */
     var s = checked({ voice: had.voice });
     var parts = fieldTexts(s);
     extras = '';
+    /* the fresh start is another progress: a new mark (see importProgress) */
+    var mark = newMark();
     if (!TEST && canSave) {
-      var text = textOf(parts);
+      var text = textOf(parts, mark);
       try { localStorage.setItem(KEY, text); } catch (e) { extras = was.extras; return false; }
       lastSaved = text;
     }
+    born = mark;
     before = holdsSomething(had) ? was : null;
     if (before) keepErased(was);
     newer = null;

@@ -116,7 +116,15 @@ page is offered once more (a browser may empty what it keeps for a site left alo
 safer home). Progress is kept on the phone only, by each copy of
 the app (the folder's address is part of its name). Two tabs of the app share it: what one tab saves is added to what
 the other saved, never written over it, and each tab takes the other's changes at its next quiet moment (the week path,
-the goal, a tab). A tab that is behind in an exam or a test takes nothing back from the one that is further on. A
+the goal, a tab). What a tab adds is what the learner did in it since it last read or wrote the save, never what it
+merely still held: a «lo usé» mark taken back in one tab stays taken back when the other tab saves, and a sealed
+day's page counts «esta semana N, en total N» from what is saved. The page of a rule is saved together with the day
+it belongs to, so a page turned in one tab is never taken for the page of the day the other tab picked. A tab that is
+behind in an exam or a test takes nothing back from the one that is further on. And when one tab puts another
+progress in the place of the one both held (everything erased, a new start after that, a progress code pasted, or
+one of these taken back with «Deshacer»), the other tab's progress ends at once, on whatever screen it stands, in a
+lesson, a test or a part of the level exam too: it saves nothing of what it held and opens again on what is stored,
+the goal screen at its first question after an erase. A
 browser that keeps nothing gets a notice on the goal screen and the week path.
 
 On an Android phone: open the address in Chrome. The install page is shown there too, with Android's own steps (the
@@ -206,9 +214,13 @@ the same notice offers to take the erasing back («Progreso borrado», «Deshace
 the synthetic voice, a setting, is kept. Unlike a paste's, that offer is still there when the app is opened again:
 an erase would leave nothing behind, so what was erased is kept beside the save (under the save's key with
 `.erased`) until the erasing is taken back, the notice is closed, or something is saved on the new start, and it is
-cleared then. An empty save is
-written, the key is not removed, so another tab of the app takes the fresh start, on the goal screen, instead of
-writing what it holds over it.
+cleared then, also when it is another tab of the app that saves on the new start: «Deshacer» would throw away what
+was done there. An empty save is
+written, the key is not removed, and it carries a new mark (`born`, beside `v` and `course`: a number that is new
+each time the whole progress of a copy is replaced, by an erase or by a pasted code, and that comes back with the old
+save when the replacing is taken back; a save that was never replaced has none, and a progress code carries none).
+Another tab of the app knows by that mark that the progress it holds is gone: it takes the fresh start at once, on
+the goal screen, and writes nothing of what it holds over it.
 
 The save says which form it is in (`v`) and how much course the build that wrote it had (`course`: for each level
 with something written, the number of its written sessions). This build writes form 2. A copy of the app keeps off

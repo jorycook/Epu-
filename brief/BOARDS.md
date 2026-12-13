@@ -477,7 +477,10 @@ the offer nor takes the erasing back. The offer lasts until it is taken, the not
 on the new start, and, unlike a paste's, it is still there when the app is opened again: an erase would leave
 nothing behind, and the fresh goal screen is one step from leaving the app, so what was erased is kept in the
 phone's storage beside the save (`<key>.erased`) for as long as the offer stands, and cleared with it. Another tab
-of the app takes the fresh start at its next quiet moment, on the goal screen, whatever tab's screen it was on. A
+of the app takes the fresh start at once, on the goal screen's first step, whatever screen it was on (a day's page,
+a lesson, a test or a part of the level exam as well): the progress it held is gone, so it saves nothing of it, and
+it shows no notice of its own. Something saved on the new start in that tab ends the offer in the tab that erased,
+as it would there. A
 build that reads a newer build's save erases nothing and says so. One step back from the licences and from the
 question is the sheet's first page (its button, the scrim, the system's back).
 
