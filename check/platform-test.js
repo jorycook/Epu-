@@ -2600,7 +2600,10 @@ async function fontsUsed(page, cdp, facts) {
       const told = most(W.days, (d) => d.mission);
       if (told.mission) {
         await seeState('Today', `sealed three days ago, the mission still open, ${told.id}`, hook('Today', upTo(told, saidOf(told), { sealed: { id: told.id, on: day(-3) }, profile: WHERE })), [], 'MISIÓN DEL DÍA ' + told.day, footFits);
-        await seeState('Today', `the mission used, ${told.id}`, hook('Today', sealedNow(told, { used: { log: [{ w: 'calle', d: day(0), s: told.id }], more: 0 } })), [], 'Lo usaste', footFits);
+        /* marked today, the page offers the way back («Deshacer», beside «Lo usaste»); marked on an earlier day, it does not */
+        await seeState('Today', `the mission used today, with the way back, ${told.id}`, hook('Today', sealedNow(told, { used: { log: [{ w: 'calle', d: day(0), s: told.id }], more: 0 } })), [], 'Deshacer', footFits);
+        await seeState('Today', `the mission used on an earlier day, ${told.id}`, hook('Today', upTo(told, saidOf(told), { sealed: { id: told.id, on: day(-3) }, profile: WHERE, used: { log: [{ w: 'calle', d: day(-2), s: told.id }], more: 0 } })), [], 'Lo usaste', () => ([...document.querySelectorAll('#gn-stage button')].some((b) => b.textContent.trim() === 'Deshacer' && b.getBoundingClientRect().width > 0) ? 'the way back is offered for a mission marked on an earlier day' : ''));
+        await seeState('Today', `the mission taken back, ${told.id}`, hook('Today', sealedNow(told, { used: { log: [{ w: 'calle', d: day(0), s: told.id }], more: 0 } })), [tapOn(whole('Deshacer'), 400)], 'MISIÓN DE HOY', footFits);
         await seeState('Today', `the mission's phrase could not be copied, ${told.id}`, hook('Today', sealedNow(told)), [hand('none'), tapOn(whole('Copiar'), 400)], 'No se pudo copiar sola', footFits);
         await seeState('Today', `the mission's phrase copied, ${told.id}`, hook('Today', sealedNow(told)), [hand('copy'), tapOn(whole('Copiar'), 300)], 'Copiada', footFits);
       }

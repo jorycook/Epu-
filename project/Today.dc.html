@@ -187,12 +187,13 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 </div>
 </sc-if>
 <sc-if value="{{ ms.used }}" hint-placeholder-val="{{ false }}">
-<div role="status" style="padding: 8px 12px; border-radius: 14px; background: #E0F3EF; display: flex; align-items: center; gap: 10px">
+<div style="padding: 8px 12px; border-radius: 14px; background: #E0F3EF; display: flex; align-items: center; gap: 10px">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
+<div role="status" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
 <div style="font-size: 14px; font-weight: 800"><span lang="gn">¡Iporã!</span> Lo usaste: <span lang="gn" style="font-family: 'Andika', 'Nunito', sans-serif; font-weight: 700">{{ ms.gn }}</span></div>
 <div style="font-size: 12px; font-weight: 500; color: #5A6382">{{ ms.count }}</div>
 </div>
+<sc-if value="{{ ms.canUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ms.undo }}" aria-label="Deshacer: todavía no la usé" style="flex-shrink: 0; height: 44px; min-width: 44px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #1B2440; font-size: 13px; font-weight: 800; white-space: nowrap">Deshacer</button></sc-if>
 </div>
 </sc-if>
 <div role="group" aria-labelledby="un-rato-mas" style="display: flex; align-items: center; gap: 6px">
@@ -229,8 +230,8 @@ class Component extends DCLogic {
 constructor(props) {
 super(props);
 /* copied: what «Copiar» did with the mission's phrase ('ok', 'no'); usedHere: «Lo usé» where nothing is saved (the
-   board on its own) */
-this.state = { copied: '', usedHere: false };
+   board on its own); undone: that tap was just taken back («Deshacer»), said once to a screen reader */
+this.state = { copied: '', usedHere: false, undone: false };
 }
 componentDidMount() {
 /* a note left for the drill by «Antes, decilo vos» that never reached it (its screen was not in yet, and the learner
@@ -449,10 +450,14 @@ did.length ? { t: (sealedToday ? 'Hoy: ' : 'En este día: ') + (did.length > 1 ?
 ].filter((l) => l && l.t);
 /* The day's mission (gnCourse.mission): one phrase of the day to use with someone, where the goal screen's «¿Dónde lo
    vas a usar?» said. «Copiar» puts it on the clipboard, «Lo usé» writes it in the log Progreso counts (save({ used }));
-   nobody checks it. */
+   nobody checks it. A tap by mistake is taken back here, the day it was made («Deshacer», beside «Lo usaste»): the
+   mission's own entry of today goes from the log, and nothing else. Progreso's chips take a place back, but a
+   mission whose learner named no place is logged under «otro», which has no chip. On a later day what was marked
+   stays marked, as a chip of an earlier day does. */
 const mission = allDone && sid && C.mission ? C.mission(sid, app.profile || null) : null;
 const usage = app.used || { week: 0, total: 0, sids: [] };
 const usedIt = !!mission && ((usage.sids || []).indexOf(sid) >= 0 || !!this.state.usedHere);
+const usedToday = !!mission && ((usage.sidsToday || []).indexOf(sid) >= 0 || !!this.state.usedHere);
 const inWeek = (usage.week || 0) + (this.state.usedHere ? 1 : 0);
 const inAll = (usage.total || 0) + (this.state.usedHere ? 1 : 0);
 const ms = {
@@ -466,13 +471,13 @@ es: mission ? C.plain(mission.es) : '',
 copyLabel: this.state.copied === 'ok' ? 'Copiada' : 'Copiar',
 /* said once, in a status line of its own: the button's name stays «Copiar la frase» while its label reads «Copiada»
    for a moment (a live label was said twice: «Copiada», and «Copiar» again when it went back) */
-copySaid: this.state.copied === 'ok' ? 'Frase copiada.' : '',
+copySaid: this.state.copied === 'ok' ? 'Frase copiada.' : this.state.undone ? 'Deshecho: la misión sigue abierta.' : '',
 copyFailed: this.state.copied === 'no',
 copy: () => {
 if (!mission) return;
 const done = (how) => {
 if (this.gone) return;
-this.setState({ copied: how });
+this.setState({ copied: how, undone: false });
 clearTimeout(this.copyTimer);
 if (how === 'ok') this.copyTimer = setTimeout(() => { if (!this.gone) this.setState({ copied: '' }); }, 2500);
 };
@@ -483,8 +488,15 @@ else done('no');
 },
 use: () => {
 if (!mission) return;
+if (this.state.undone) this.setState({ undone: false });
 if (this.props.save) this.props.save({ used: { w: mission.w, s: sid } });
 else this.setState({ usedHere: true });
+},
+canUndo: usedIt && usedToday,
+undo: () => {
+if (!mission) return;
+if (this.props.save) this.props.save({ used: { w: mission.w, s: sid, off: true } });
+this.setState({ usedHere: false, undone: true });
 },
 count: 'Quedó anotado: esta semana ' + inWeek + ', en total ' + inAll + '.',
 };

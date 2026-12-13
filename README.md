@@ -402,7 +402,9 @@ from zooming.
   or named by the day's content where the rule's choice reads oddly (the optional `mission` of a day file,
   `brief/CONTENT-BRIEF.md`). The week path carries the mission of a day sealed today. «Lo usé» and
   Progreso's chips («Hoy usé el guaraní») write a dated log that nobody checks; Progreso counts it («esta semana 2 ·
-  en total 5»), and what a learner marked in the week before the log existed is counted in. The week test that makes
+  en total 5»), and what a learner marked in the week before the log existed is counted in. A «Lo usé» tapped by
+  mistake is taken back on the day's page, the day of the tap («Deshacer», beside «Lo usaste»), as a chip is by a
+  second tap; a mission with no place named has no chip, so its page is the only way back. The week test that makes
   a unit whole shows the level's ñandutí with the unit's petal («¡Tejiste el pétalo 1 de 8!») and, one tap away, the
   ñandutí large with the unit's days as what the learner now knows (under the 60 % line, as what the unit held:
   «En esta unidad viste»; with two weak areas or more the unit is told in one line, so that the result still shows

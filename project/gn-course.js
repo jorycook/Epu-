@@ -1085,8 +1085,11 @@
      C.usedLog(used, exposure) reads either: of such a week it knows the week and not the days, so its entries carry
      `week` in place of `d` (no day is made up for them; they count in their week and in the total).
      C.useAdd(used, { w, s?, off? }, now) → the log with today's entry added (off: today's entries of that place taken
-     out again, a tap taken back). C.usage(used, now) → { week: entries of this week (Monday to Sunday), total,
-     today: the places marked today, sids: the sessions whose mission is marked }. */
+     out again, a tap taken back; off with s: today's entry of that mission alone, under whatever place it was
+     logged, which is how the day's page takes a «Lo usé» back: a chip of the same place marked on Progreso that
+     day stays).
+     C.usage(used, now) → { week: entries of this week (Monday to Sunday), total, today: the places marked today,
+     sids: the sessions whose mission is marked, sidsToday: those of them marked today }. */
   var USED_KEEP = 400;
   var USED_W = /^[a-z]{1,16}$/;
   C.weekStart = function (isoDate) { var n = dayNo(isoDate); return n == null ? '' : iso(n - ((n + 3) % 7)); };
@@ -1120,21 +1123,24 @@
     var u = C.usedLog(used);
     var today = C.today(now);
     var e = entry || {};
+    var sid = typeof e.s === 'string' && C.parse(e.s) ? e.s : null;
+    if (e.off && sid) return { log: u.log.filter(function (x) { return !(x.d === today && x.s === sid); }), more: u.more };
     if (typeof e.w !== 'string' || !USED_W.test(e.w)) return u;
     if (e.off) return { log: u.log.filter(function (x) { return !(x.d === today && x.w === e.w); }), more: u.more };
     var one = { w: e.w, d: today };
-    if (typeof e.s === 'string' && C.parse(e.s)) one.s = e.s;
+    if (sid) one.s = sid;
     return C.usedLog({ log: u.log.concat([one]), more: u.more });
   };
   C.usage = function (used, now) {
     var u = C.usedLog(used);
     var today = C.today(now);
     var week = C.weekStart(today);
-    var out = { week: 0, total: u.more + u.log.length, today: [], sids: [] };
+    var out = { week: 0, total: u.more + u.log.length, today: [], sids: [], sidsToday: [] };
     u.log.forEach(function (e) {
       if ((e.d ? C.weekStart(e.d) : e.week) === week) out.week += 1;
       if (e.d === today && out.today.indexOf(e.w) < 0) out.today.push(e.w);
       if (e.s && out.sids.indexOf(e.s) < 0) out.sids.push(e.s);
+      if (e.s && e.d === today && out.sidsToday.indexOf(e.s) < 0) out.sidsToday.push(e.s);
     });
     return out;
   };

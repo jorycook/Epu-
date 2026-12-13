@@ -4413,6 +4413,61 @@ async function partR(browser) {
     await ctx.close();
   });
 
+  await step('R20 a «Lo usé» tapped by mistake is taken back on the day\'s page, that day', async () => {
+    /* the way back, as the page draws it: a button «Deshacer» beside «Lo usaste» */
+    const undoOf = (pg) => pg.evaluate(() => { const b = [...document.querySelectorAll('#gn-stage button')].filter((x) => x.textContent.trim() === 'Deshacer' && x.getBoundingClientRect().width > 0)[0]; if (!b) return null; const r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), inStatus: !!b.closest('[role="status"]') }; });
+    /* a learner who named no place for «¿Dónde lo vas a usar?»: the mission's place is «otro», which has no chip on
+       Progreso, so a tap by mistake could be taken back nowhere */
+    const nowhere = sealedNow();
+    nowhere.profile = { why: ['familia'], work: null, where: [], understand: null, speak: null };
+    ({ ctx, page } = await learner('a mission marked by mistake, its place «otro»', nowhere));
+    await toSealedDay(page);
+    await tap(page, exact('Lo usé'), 600);
+    s = await saved(page);
+    t = await text(page);
+    const way = await undoOf(page);
+    check(s.used.log.length === 1 && s.used.log[0].w === 'otro' && s.used.log[0].s === D1.id && /¡Iporã! Lo usaste/.test(t) && !!way && way.w >= 44 && way.h >= 44 && !way.inStatus, 'the mission of a learner who named no place is logged under «otro», a place with no chip on Progreso; the day\'s page, that day, offers «Deshacer» beside «Lo usaste», 44 px at least, outside the line a screen reader is told', { used: s.used, way });
+    await shot(page, 'R20-used-with-the-way-back');
+    if (way) await tap(page, exact('Deshacer'), 600);
+    s = await saved(page);
+    t = await text(page);
+    check(!!way && s.used.log.length === 0 && s.used.more === 0 && /MISIÓN DE HOY/.test(t) && !/Lo usaste/.test(t) && (await shows(page, exact('Lo usé'))) && !!s.sealed && s.sealed.id === D1.id && Object.keys(s.done).join() === D1.id, '«Deshacer» takes the entry out of the log and nothing else: the mission is open again, with «Lo usé»', { used: s.used, text: t.slice(-260) });
+    await tap(page, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Volver")' }, 600);
+    const row = await page.locator('#gn-stage a[aria-label^="Misión de hoy"]').count();
+    await toTab(page, 'Progreso');
+    check(row === 1 && !(await useLine(page)), 'the week path names the mission again, and Progreso counts no use', { row, line: await useLine(page) });
+    /* marked again, and looked at the next day: what was marked stays marked, and the way back is no longer offered */
+    await toTab(page, 'Camino');
+    await toSealedDay(page);
+    await tap(page, exact('Lo usé'), 600);
+    await setDay(page, 1);
+    await reload(page);
+    await tap(page, { sel: `#gn-stage a[aria-label="Día ${D1.day}, sellado. Abrilo de nuevo"]` }, 700);
+    t = await text(page);
+    s = await saved(page);
+    check((await screenOf(page)) === 'Today' && /DÍA SELLADO/.test(t) && /¡Iporã! Lo usaste/.test(t) && !(await undoOf(page)) && s.used.log.length === 1, 'the next day the sealed day still says «Lo usaste», and «Deshacer» is not offered: the way back is for the day of the tap', { on: await screenOf(page), text: t.slice(-200), way: await undoOf(page) });
+    await setDay(page, 0);
+    await ctx.close();
+    /* where the mission's place has a chip on Progreso, and that place was marked there the same day: taking the
+       mission back leaves the chip's own entry */
+    ({ ctx, page } = await learner('a mission taken back beside a chip of its place', sealedNow()));
+    await toTab(page, 'Progreso');
+    await tap(page, CHIP('familia'), 500);
+    await toTab(page, 'Camino');
+    await toSealedDay(page);
+    await tap(page, exact('Lo usé'), 600);
+    s = await saved(page);
+    const both = s.used.log.length === 2 && s.used.log.every((e) => e.w === 'familia' && e.d === iso(0)) && s.used.log.filter((e) => e.s === D1.id).length === 1;
+    t = await text(page);
+    const said2 = /Quedó anotado: esta semana 2, en total 2\./.test(t);
+    if (await undoOf(page)) await tap(page, exact('Deshacer'), 600);
+    s = await saved(page);
+    await tap(page, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Volver")' }, 600);
+    await toTab(page, 'Progreso');
+    check(both && said2 && s.used.log.length === 1 && s.used.log[0].w === 'familia' && !s.used.log[0].s && (await chipsOn(page)).join() === 'familia' && (await useLine(page)) === 'esta semana 1 · en total 1', 'a place marked on Progreso and the mission of that same place, both today: «Deshacer» on the day\'s page takes the mission\'s entry alone, and the chip stays lit («esta semana 1 · en total 1»)', { both, said2, used: s.used, chips: await chipsOn(page), line: await useLine(page) });
+    await ctx.close();
+  });
+
   return {};
 }
 

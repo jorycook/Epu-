@@ -362,6 +362,13 @@ its own says "Frase copiada." once, and its name stays "Copiar la frase": a live
 refuses, "No se pudo copiar sola: mantené apretada la frase y copiala.") and "Lo usé" (`save({ used: { w, s } })`: an
 entry in the log Progreso counts). Marked, the box gives way to a teal line, "¡Iporã! Lo usaste: …" over "Quedó
 anotado: esta semana 2, en total 5." Nobody checks it; a day's mission stays open on its page until it is marked.
+On the day of the tap the teal line carries a white button at its right, "Deshacer" (44 px, named "Deshacer: todavía
+no la usé" for a screen reader, and outside the line that is told as a status): a tap by mistake is taken back there
+(`save({ used: { s, off: true } })`: that mission's entry of today goes from the log, under whatever place it was
+logged, and nothing else), the box comes back with "Lo usé", and a status line says "Deshecho: la misión sigue
+abierta." once. Progreso's chips take a place back, but a mission whose learner named no place is logged under
+«otro», which has no chip. On a later day what was marked stays marked and the button is not drawn
+(`app.used.sidsToday`).
 On the canvas the sealed day is a moment board of its own, `TodaySealed` (Today with `view="sealed"`): the sample
 learner an hour later, day 4 sealed today, its round said and its words written, one mistake of the day coming back
 tomorrow, and WhatsApp among the places, so the mission names one; there «Lo usé» is kept by the board only. Today
@@ -460,7 +467,8 @@ file, which the offline copy holds), and «Tapykue · Volver». One step back fr
 «Volver», by a tap on the scrim, and by the system's back, which presses the scrim (so the scrim's handler steps
 back a page before it closes the sheet).
 **The «lo usé» log, «Acerca de», and the progress erased.** A chip marks today's entry for its place (`save({ used:
-{ w } })`) and a second tap takes it back (`{ w, off: true }`); the day's mission marked on Today is an entry too.
+{ w } })`) and a second tap takes it back (`{ w, off: true }`); the day's mission marked on Today is an entry too,
+and is taken back on its day's page, the day it was marked (Today's "Deshacer").
 `app.used` counts them (`gnCourse.usage`): "esta semana 2 · en total 5" stands at the right of the heading once there
 is an entry (the week runs Monday to Sunday). The chips are free again each day and the counts stay, which is what
 the week's chips could not do. A save from before the log kept only the week's chips (`exposure`): they are read as
