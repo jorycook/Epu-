@@ -643,7 +643,9 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   the line was opened for want of a clip, by the clip's state at that tap; 'read' when the learner chose to read or
   the clip would not start). A page dropped and opened again therefore gives no play back. On the result page the
   row of a heard question shows "Transcripción" and its lines under the question and plays nothing, and its head
-  says so when the question was read: "18 · Escucha · sin audio". Third designed moment (the view lever's
+  says so when the question was read: "18 · Escucha · sin audio". The saved result keeps the count of those rows:
+  the area of the heard questions carries `read`, how many of them have a read mark, beside its `right` and `of`
+  (`areas.listening.read`), and only when it is more than none. Third designed moment (the view lever's
   "listening"; no moment board shows it on the canvas): the sample learner's week test on its first heard question,
   4:22 on the clock, the stand-in's turn over, the line open under "Este audio todavía no está grabado: leé lo que
   se dice." and a reply picked. Alone on the canvas no clip is ever in.
@@ -790,7 +792,11 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   and result (score 56px, the result's `<h1>`: for a screen reader it says what it is, "Prueba de la semana: 16 de 20",
   the words clipped to 1 px and the drawn "/ 20" hidden from it; the praise stamp by share ≥ 0.8 / ≥ 0.6 / else with Spanish "¡Excelente!" / "¡Muy bien!" /
   "Seguí practicando" and the Guarani accent from the glossary, bars per area with "Punto débil", "6 errores fueron a tu
-  cuaderno", "Ver errores", "A la semana 2"). Designed moment: the result of a1u01t, 16/20 with Escucha weak. The
+  cuaderno", "Ver errores", "A la semana 2"). Designed moment: the result of a1u01t, 16/20 with Escucha weak. A bar
+  whose area carries `read` in the result says so after its score, in muted 12 px on the bar's own line: "Escucha
+  3 / 3 · sin audio" when every question of the area was read, "Escucha 1 / 3 · 2 sin audio" otherwise, and the
+  bar's name for a screen reader says the same ("Escucha: 1 de 3, 2 sin audio, punto débil"). A result with no such
+  number, as every result saved before it, shows the score alone; the designed moment has none. The
   onward button names the next week only when this week is whole and the next session due is in another week; a test
   taken early, or the test of the last written week, reads "Tapykue · Volver" and leads back to its own week.
   When the result leaves the unit whole (`progress.units[n].full`: its six days sealed and this test taken), the pink

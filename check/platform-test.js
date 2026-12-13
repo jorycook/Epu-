@@ -30,7 +30,8 @@
 // read, its clip on its way (this check holds the unit's sound file back: the band and the timer say that the clock
 // waits), and the result page's rows that print what was said. Each holds with the question's clip recorded and
 // without it. So does the test's first page, which says what is heard in one line over its button: alone, over the
-// line about a test left under way, and with the voice turned off.
+// line about a test left under way, and with the voice turned off. And the test's result with questions that were
+// read: the bar of their area says «sin audio» after its score, or «2 sin audio» over «Punto débil», on one line.
 // Two kinds of small target are reported as warnings, not failures: words in running text that are as tall as their
 // line (44) and reached by a tap in the gap beside them (checked), and the keys of a keyboard's ten-key rows. The
 // course's own Spanish strings that quote Guarani (the content format has no markup for it yet) are reported apart
@@ -2874,7 +2875,11 @@ async function fontsUsed(page, cdp, facts) {
           const weeks = mini ? C.sessions().filter((s) => s.ready && s.unit <= mini.after) : [];
           /* the questions of a test that are heard: how many, and the id of the first (its clip's key) */
           const heardOf = (id) => { const t = C.asked(id); return t && typeof C.heard === 'function' ? t.items.filter((it) => C.heard(it)).map((it) => it.id) : []; };
-          return { tests: tests.map((id) => ({ id, run: runOf(id), heard: heardOf(id) })).filter((x) => x.run), mini: mini ? { id: mini.id, run: runOf(mini.id), days: weeks.filter((s) => s.kind !== 'test').map((s) => s.id), tests: weeks.filter((s) => s.kind === 'test').map((s) => s.id) } : null };
+          /* a test's areas with how many questions each has, and the area of its questions that are heard, by its
+             key and by the name the result's bar gives it */
+          const areasOf = (id) => { const t = C.asked(id); const out = {}; (t ? t.items : []).forEach((it) => { const k = C.area(it.area).key; out[k] = (out[k] || 0) + 1; }); return out; };
+          const heardIn = (id) => { const t = C.asked(id); const it = t && typeof C.heard === 'function' ? t.items.filter((x) => C.heard(x))[0] : null; return it ? { key: C.area(it.area).key, es: C.area(it.area).es } : null; };
+          return { tests: tests.map((id) => ({ id, run: runOf(id), heard: heardOf(id), areas: areasOf(id), heardIn: heardIn(id) })).filter((x) => x.run), mini: mini ? { id: mini.id, run: runOf(mini.id), days: weeks.filter((s) => s.kind !== 'test').map((s) => s.id), tests: weeks.filter((s) => s.kind === 'test').map((s) => s.id) } : null };
         }, W.units.map((u) => u.test));
         const lineOf = (run) => `Vas por la pregunta ${run.i + 1} de ${run.ids.length} y te quedan ${Math.floor(run.left / 60)}:${String(run.left % 60).padStart(2, '0')}.`;
         const goingFits = () => {
@@ -2928,6 +2933,25 @@ async function fontsUsed(page, cdp, facts) {
           if (a.left < host.left - 0.5 || a.right > host.right + 0.5) return `the line about what is heard (${a.left.toFixed(0)} to ${a.right.toFixed(0)}) leaves the screen`;
           return a.top < c.bottom - 0.5 || a.bottom > floor + 0.5 ? `the line about what is heard (${a.top.toFixed(0)} to ${a.bottom.toFixed(0)}) does not lie between the areas (which end at ${c.bottom.toFixed(0)}) and what stands over the button (${floor.toFixed(0)})` : '';
         };
+        /* the bar of the result that says how many questions were read: one bar says so, in its name and after its
+           score; the score with those words takes one row, ends inside the bar and starts after the area's name,
+           which takes one row too */
+        const readFits = () => {
+          const bars = [...document.querySelectorAll('#gn-stage [role="img"]')].filter((b) => /sin audio/.test(b.getAttribute('aria-label') || ''));
+          if (bars.length !== 1) return `${bars.length} bar(s) named with «sin audio»`;
+          const line = bars[0].firstElementChild;
+          const [name, score] = line ? [...line.children] : [];
+          if (!name || !score || !/sin audio$/.test(score.textContent.trim())) return `the bar's line does not end with «sin audio»: «${line ? line.textContent.trim() : ''}»`;
+          const words = document.createRange();
+          words.selectNodeContents(name);
+          const a = words.getBoundingClientRect();
+          const b = score.getBoundingClientRect();
+          const c = bars[0].getBoundingClientRect();
+          if (a.height < 1 || a.height >= 30) return `the area's name is ${a.height.toFixed(0)} px high: not one row`;
+          if (b.height >= 30) return `the score with «sin audio» is ${b.height.toFixed(0)} px high: more than one row`;
+          if (line.scrollWidth > line.clientWidth + 1) return `the bar's line is ${line.scrollWidth - line.clientWidth} px wider than the bar`;
+          return a.right > b.left + 0.5 || b.right > c.right + 0.5 || a.left < c.left - 0.5 ? `the name (${a.left.toFixed(0)} to ${a.right.toFixed(0)}) and the score with «sin audio» (${b.left.toFixed(0)} to ${b.right.toFixed(0)}) do not lie side by side inside the bar (${c.left.toFixed(0)} to ${c.right.toFixed(0)})` : '';
+        };
         const t = going.tests[0];
         const u = t && W.units.filter((x) => x.test === t.id)[0];
         if (ok(!!u, 'a week test to leave under way: the course should have a whole unit whose test can be asked', going.tests.map((x) => x.id))) {
@@ -2943,6 +2967,24 @@ async function fontsUsed(page, cdp, facts) {
             const fresh = upTo(byId(u.last), FULL, { cur: u.test });
             await seeState('WeekTest', 'its first page: what is heard, said over the button', hook('WeekTest', fresh), [heardSettled], HEARS, hearFits);
             await seeState('WeekTest', 'its first page, the voice turned off', hook('WeekTest', fresh) + '&voice=off', [], 'Apagaste la voz sintética: ' + (t.heard.length === 1 ? 'la pregunta de escucha se lee.' : 'las ' + t.heard.length + ' preguntas de escucha se leen.'), hearFits);
+            /* ---------- the result remembers how many questions were read ----------
+               The result of that test with its areas as the course has them (every question right but those said
+               here): with every question of the area that is heard read, its bar says «sin audio» after the score;
+               with all but one of them read and one right, «N sin audio», over «Punto débil», which is the most
+               that the bar holds. The words stand on the bar's one line and in its name, and the result still has
+               nothing under a fold */
+            const of = t.areas[t.heardIn.key];
+            const taken = (right, read) => {
+              const st = upTo(byId(u.last), FULL, { cur: u.test });
+              const areas = {};
+              Object.keys(t.areas).forEach((k) => { areas[k] = { right: t.areas[k], of: t.areas[k] }; });
+              areas[t.heardIn.key] = { right, of, read };
+              st.tests[u.test] = Object.assign(result(u.test), { score: Object.keys(areas).reduce((a, k) => a + areas[k].right, 0), of: t.run.ids.length, areas });
+              return hook('WeekTest', st);
+            };
+            const barSays = (right, words) => new RegExp(escRe(t.heardIn.es) + '\\s*' + right + ' / ' + of + ' · ' + words);
+            await seeState('WeekTest', 'the result, every question that is heard read: «sin audio» in its bar', taken(of, of), [], barSays(of, 'sin audio'), `(${resultFits})() || (${readFits})()`);
+            if (of > 1) await seeState('WeekTest', 'the result, some read and the area weak: «N sin audio» in its bar', taken(of > 2 ? 1 : 0, of - 1), [], barSays(of > 2 ? 1 : 0, (of - 1) + ' sin audio'), `(${resultFits})() || (${readFits})()`);
           }
           /* its last question is one that is heard: while that question's sound file is on its way the band says that
              the clock waits, so the band is read once the sound has settled */

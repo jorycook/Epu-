@@ -218,7 +218,11 @@
     });
     return done;
   }
-  /* a week test's result, or a mini exam's (a1m1: kept with the tests): the score, the time it took and the score by area */
+  /* a week test's result, or a mini exam's (a1m1: kept with the tests): the score, the time it took and the score by
+     area. An area whose questions are heard also keeps how many of them were read (`read`, which the runner writes
+     only when it is more than none: the week test's page says «sin audio» of them): a whole number from 0 to the
+     area's `of`. A result from before it has none, which reads as none read; a `read` that does not fit is left out
+     alone, and the area's score stays */
   function testOk(t, id) {
     t = obj(t);
     if (!t || !(sessionOk(id, true) || (typeof id === 'string' && C.mini && (C.mini(id) || {}).ready))) return null;
@@ -229,7 +233,11 @@
       x = obj(x);
       var right = x && whole(x.right, 0, 1000);
       var all = x && whole(x.of, 1, 1000);
-      return C.area(a).key === a && right != null && all != null && right <= all ? { right: right, of: all } : null;
+      if (!(C.area(a).key === a && right != null && all != null && right <= all)) return null;
+      var out = { right: right, of: all };
+      var read = whole(x.read, 0, all);
+      if (read != null) out.read = read;
+      return out;
     });
     return { id: id, score: score, of: of, used: whole(t.used, 0, 86400) || 0, areas: areas, at: when(t.at) || 0 };
   }

@@ -222,14 +222,19 @@
 //      heard, counted from where the clip of each stands (all, some, one), and when none has a clip to play, why
 //      (nothing recorded, the file refused, the voice turned off) and that they are read; with a test left under
 //      way, and on the small phone; a file on its way, after which the line is drawn again by itself; and tests
-//      this part makes with no heard question (no line) and with one.
+//      this part makes with no heard question (no line) and with one. The saved result keeps how many questions
+//      of the area were read (`read`, beside the area's score): all of them, one read by choice, none; what the app
+//      keeps of that number and what it leaves out when it reads the save back. The week test's page says it in
+//      that area's bar, «sin audio» or «2 sin audio», in the bar's line and in its name. And a result with that
+//      number through the builds published before (bd85b6d and f9d98cc): each writes it back without the number
+//      and with everything else, and the bar then says the score alone.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 48 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
 //   part N, ONLY=K part K, ONLY=L part L; I and V take about three minutes each, W two, Y about five, R about two,
-//   N about four, K about seventeen, L about two and a half. With ONLY=K, STEPS=K3,K5 runs the steps of part K whose names
-//   begin that way, and with ONLY=L, STEPS=L2,L5 those of part L.)
+//   N about four, K about seventeen, L about three and a half. With ONLY=K, STEPS=K3,K5 runs the steps of part K
+//   whose names begin that way, and with ONLY=L, STEPS=L2,L5 those of part L.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -9168,6 +9173,7 @@ async function partL(browser) {
     T.items.forEach((it) => { areas[it.area] = (areas[it.area] || 0) + 1; });
     check(rows.every((r) => r.sound === 0) && (await silent(page)) && !(await playsOf(page)).length, 'nothing is played on the result page, and no clip was asked of the player on the way', await playsOf(page));
     check(!!res && Object.keys(res).sort().join() === 'areas,at,id,of,score,used' && res.score === N && res.of === N && Object.keys(res.areas).sort().join() === Object.keys(areas).sort().join() && Object.keys(areas).every((k) => res.areas[k].right === areas[k] && res.areas[k].of === areas[k]) && !(T.id in (s.runs || {})) && !(s.mistakes || []).length, 'the result is saved in the shape it had: its score, its time and the right answers of each area, all ' + N + ' right; the run is gone, and nothing went to the notebook', res);
+    check(!!res && Object.keys(areas).every((k) => Object.keys(res.areas[k]).sort().join() === (k === it1.area ? 'of,read,right' : 'of,right')) && res.areas[it1.area].read === [Q1, Q2, Q3].length, 'one thing more is kept with it: the area of the ' + [Q1, Q2, Q3].length + ' questions that were read holds how many were (`read`), and no other area holds such a number', res && res.areas);
   });
 
   /* ----- item 2: the counted player, with a clip under the question's id ----- */
@@ -9693,6 +9699,163 @@ async function partL(browser) {
       check(says(x, READS(WHY.off, 1)), 'and with the voice turned off: «' + READS(WHY.off, 1) + '»', x);
     }
   });
+
+  /* ----- item 4: the saved result remembers how many questions were read ----- */
+  /* the area of the questions that are heard, as a result keeps it, and how many questions of it the test asks */
+  const AREA = it1.area;
+  const OF = T.items.filter((it) => it.area === AREA).length;
+  /* the week test's page: the bars by area, each with its line («Escucha 3 / 3») and its name for a screen reader */
+  const barsOf = (pg) => pg.evaluate(() => {
+    const flat = (el) => (el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+    const card = [...document.querySelectorAll('#gn-stage div')].filter((d) => d.firstElementChild && flat(d.firstElementChild) === 'Por área')[0];
+    return card ? [...card.querySelectorAll('[role="img"]')].map((row) => { const line = row.firstElementChild; return { name: row.getAttribute('aria-label') || '', line: flat(line), weak: /Punto débil/.test(flat(row)), fits: !!line && line.scrollWidth <= line.clientWidth + 1 && line.getBoundingClientRect().height < 30 }; }) : [];
+  });
+  const barOf = async (pg) => { const bars = await barsOf(pg); return Object.assign({ line: '', name: '', weak: false, fits: false, said: bars.filter((b) => /sin audio/.test(b.line + ' ' + b.name)).length }, bars.filter((b) => b.name.startsWith(it1.areaEs + ':'))[0] || {}); };
+  /* what the bar should say of `read` questions read, in its line and in its name */
+  const quiet = (read) => (read >= OF ? 'sin audio' : read > 0 ? read + ' sin audio' : '');
+  const LINE = (right, read) => it1.areaEs + ' ' + right + ' / ' + OF + (quiet(read) ? ' · ' + quiet(read) : '');
+  const NAMED = (right, read, weak) => it1.areaEs + ': ' + right + ' de ' + OF + (quiet(read) ? ', ' + quiet(read) : '') + (weak ? ', punto débil' : '');
+  const withRead = (id, read, right) => { const r = result(id); r.areas[AREA] = Object.assign({ right: right == null ? OF : right, of: OF }, read === undefined ? {} : { read }); return r; };
+  /* the result page of a week test that is taken, from the week path (the week before, when the path has moved on) */
+  const TAKEN = '#gn-stage a[aria-label^="Día 7, prueba de la semana, hecha"]';
+  const toTaken = async (pg) => {
+    if (!(await pg.locator(TAKEN).count())) await tap(pg, { aria: 'Semana anterior: semana ' + T.unit }, 600);
+    await tap(pg, { sel: TAKEN }, 700);
+  };
+  await step('L11 the result remembers how many questions were read', async () => {
+    const ids = [it1.id, it2.id, it3.id];
+    const walk = async (pg, read2) => {
+      await answerOne(pg, it1, true);
+      await tap(pg, 'Siguiente', 300);
+      if (read2) await tap(pg, READ, 300);
+      await answerOne(pg, it2, true);
+      await tap(pg, 'Siguiente', 300);
+      await answerOne(pg, it3, true);
+      await tap(pg, exact('Terminar'), 700);
+    };
+    const plain = (areas) => Object.keys(areas || {}).filter((k) => k !== AREA).every((k) => Object.keys(areas[k]).sort().join() === 'of,right');
+    /* all three read, for want of a recording */
+    ({ ctx, page } = await learner('result: every heard question read', withRun(Q1), { sound: { [FILE]: { drop: ids } } }));
+    await toRun(page);
+    await settled(page, it1.id);
+    await walk(page, false);
+    let rows = await rowsOf(page);
+    s = await saved(page);
+    let res = (s.tests || {})[T.id];
+    check(!!res && !!res.areas && !!res.areas[AREA] && res.areas[AREA].read === OF && res.areas[AREA].right === OF && res.areas[AREA].of === OF && plain(res.areas) && rows.filter((r) => /sin audio/.test(r.title)).length === OF, 'a week test whose ' + OF + ' questions of «' + it1.areaEs + '» were all read (nothing is recorded for them): the saved result keeps that with the area\'s score (`read`: ' + OF + ', as many as the rows that say «sin audio»), and no other area has such a number', res && res.areas);
+    await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 800);
+    let b = await barOf(page);
+    check((await screenOf(page)) === 'WeekTest' && b.line === LINE(OF, OF) && b.name === NAMED(OF, OF, false) && b.said === 1 && b.fits, 'the week test\'s page says it in that area\'s bar, after the score and on its line («' + LINE(OF, OF) + '»), and in the bar\'s name («' + NAMED(OF, OF, false) + '»); no other bar says it', b);
+    await reload(page);
+    await toTaken(page);
+    b = await barOf(page);
+    s = await saved(page);
+    check((await screenOf(page)) === 'WeekTest' && b.line === LINE(OF, OF) && b.name === NAMED(OF, OF, false) && ((s.tests || {})[T.id] || { areas: {} }).areas[AREA].read === OF, 'the app closed and opened again, and the result opened from the week path: the bar still says it, and the save still holds it', { b, areas: ((s.tests || {})[T.id] || {}).areas });
+    await ctx.close();
+    if (QUICK) {
+      const put = { [it1.id]: QUICK.key, [it2.id]: QUICK.key, [it3.id]: QUICK.key };
+      /* one read by choice, two heard */
+      ({ ctx, page } = await learner('result: one heard question read, two heard', withRun(Q1), { sound: { [FILE]: { put } } }));
+      await toRun(page);
+      await clipIn(page, it1.id);
+      await walk(page, true);
+      rows = await rowsOf(page);
+      s = await saved(page);
+      res = (s.tests || {})[T.id];
+      check(!!res && res.areas[AREA].read === 1 && res.areas[AREA].right === OF && plain(res.areas) && rows.filter((r) => /sin audio/.test(r.title)).length === 1 && / · sin audio$/.test(rows[Q2].title), 'with a clip under each (clips this check put there), the second read by «' + READ + '» and the others heard: the result keeps `read`: 1, the one row that says «sin audio»', { areas: res && res.areas, titles: rows.slice(Q1).map((r) => r.title) });
+      await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 800);
+      b = await barOf(page);
+      check(b.line === LINE(OF, 1) && b.name === NAMED(OF, 1, false) && b.fits, 'and the bar counts it: «' + LINE(OF, 1) + '», named «' + NAMED(OF, 1, false) + '»', b);
+      await ctx.close();
+      /* all three heard */
+      ({ ctx, page } = await learner('result: every heard question heard', withRun(Q1), { sound: { [FILE]: { put } } }));
+      await toRun(page);
+      await clipIn(page, it1.id);
+      await walk(page, false);
+      rows = await rowsOf(page);
+      s = await saved(page);
+      res = (s.tests || {})[T.id];
+      const heardAll3 = !!res && Object.keys(res.areas[AREA]).sort().join() === 'of,right' && plain(res.areas) && !rows.some((r) => /sin audio/.test(r.title));
+      await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 800);
+      b = await barOf(page);
+      check(heardAll3 && b.line === LINE(OF, 0) && b.name === NAMED(OF, 0, false) && b.said === 0, 'all three heard: the result has no such number (the area keeps its score alone, as before), and the bar says nothing more than its score («' + LINE(OF, 0) + '»)', { areas: res && res.areas, b });
+      await ctx.close();
+    } else pass(noClips);
+    /* what the app keeps of a saved `read` when it reads the save back: several results, one value each */
+    const others = W.tests.map((x) => x.id).filter((id) => id !== T.id);
+    const tries = [[OF - 1, true], [0, true], [OF, true], [OF + 1, false], [1.5, false], ['2', false], [-1, false], [true, false], [null, false]];
+    const kept = [];
+    for (let k = 0; k < tries.length && others.length; k += others.length) {
+      const some = tries.slice(k, k + others.length);
+      ({ ctx, page } = await learner('result: a saved `read` of each kind', atTest({ tests: Object.assign(results(T.before), ...some.map((x, j) => ({ [others[j]]: withRead(others[j], x[0]) }))) })));
+      await toIntro(page);
+      s = await saved(page);
+      some.forEach((x, j) => kept.push({ given: x[0], fits: x[1], got: ((s.tests || {})[others[j]] || {}).areas || null }));
+      await ctx.close();
+    }
+    const want = JSON.stringify(withRead('x', undefined).areas);
+    const badKept = kept.filter((x) => !x.got || !x.got[AREA] || JSON.stringify(Object.assign({}, x.got, { [AREA]: { right: x.got[AREA].right, of: x.got[AREA].of } })) !== want || (x.fits ? x.got[AREA].read !== x.given : 'read' in x.got[AREA]));
+    if (others.length) check(kept.length === tries.length && !badKept.length, 'read back by the app and saved again, a result keeps a `read` that is a whole number from 0 to the area\'s questions (' + tries.filter((x) => x[1]).map((x) => JSON.stringify(x[0])).join(', ') + '), and loses one that is not (' + tries.filter((x) => !x[1]).map((x) => JSON.stringify(x[0])).join(', ') + '), alone: the area\'s score and the other areas stay', badKept);
+    else pass('the course has one written week test: a saved `read` of each kind is not read back beside it');
+    /* and what the bar says of each, a result from before `read` among them */
+    ctx = await phone(browser);
+    page = await newPage(ctx, 'result: the bar by what was read');
+    const weakRight = Math.max(0, Math.ceil(OF / 2) - 1);
+    const cases = [[OF, OF, OF], [weakRight, OF - 1, OF - 1], [OF, 0, 0], [OF, undefined, 0], [OF, OF + 1, 0], [OF, '1', 0]].filter((c) => c[1] === undefined || typeof c[1] !== 'number' || c[1] >= 0);
+    const shown = [];
+    for (const [right, read, counts] of cases) {
+      await go(page, '?gntest&screen=WeekTest&level=A1' + q({ cur: T.id, plan: { start: iso(-T.days.length), target: null, pace: 'fit', minutes: 30 }, done: fill(T.days), tests: Object.assign(results(T.before), { [T.id]: withRead(T.id, read, right) }) }));
+      b = await barOf(page);
+      const weak = right / OF < 0.5;
+      shown.push({ right, read: read === undefined ? 'none' : read, ok: b.line === LINE(right, counts) && b.name === NAMED(right, counts, weak) && b.weak === weak && b.fits && b.said === (counts > 0 ? 1 : 0), line: b.line, name: b.name });
+    }
+    check(shown.every((x) => x.ok) && shown[0].line === LINE(OF, OF) && (OF < 2 || shown[1].line === LINE(weakRight, OF - 1)), 'the bar by what the result holds: all read, «' + LINE(OF, OF) + '»; some read and the area weak, «' + LINE(weakRight, OF - 1) + '» with «Punto débil», named «' + NAMED(weakRight, OF - 1, weakRight / OF < 0.5) + '»; none read, a result from before the number, and a number that does not fit: the score alone, as before', shown);
+  });
+
+  /* ----- item 4: a result with `read`, through the builds published before ----- */
+  for (const commit of ['bd85b6d', 'f9d98cc']) {
+    await step('L12 a result with questions read through the build published before (' + commit + ')', async () => {
+      const dir = published(commit);
+      if (!dir) { pass('the build published before (docs/ of ' + commit + ') cannot be read from this repository\'s history here: a result with questions read is not taken through it'); return; }
+      const next = W.tests.filter((x) => x.unit > T.unit)[0];
+      if (!next) { pass('the course has no week test after its first: a build has no page of another test to open and close beside the result'); return; }
+      /* the unit whole, its test taken with every heard question read: the week path is on the week after */
+      const state = atTest({ tests: Object.assign(results(T.before), { [T.id]: withRead(T.id, OF) }) });
+      /* a change of a build's own, in any build: the next week's test opened from the path and closed again */
+      const change = async (pg) => { await toIntro(pg); const said = await text(pg); await tap(pg, { aria: 'Cerrar' }, 700); return said; };
+      ctx = await phone(browser, { serviceWorkers: 'block' });
+      page = await newPage(ctx, 'this build: a result with every heard question read');
+      await fromHome(page, state);
+      await go(page, '');
+      const now = await buildOf(page);
+      await change(page);
+      const mine = ((await saved(page)).tests || {})[T.id] || null;
+      await toTaken(page);
+      const b0 = await barOf(page);
+      await page.close();
+      /* the build published before, on the same save: it reads it, and saves a change of its own */
+      const old = await older(ctx, 'the build published before (' + commit + '): another test\'s page opened and closed', dir);
+      await fromHome(old, null);
+      await go(old, '');
+      const was = await buildOf(old);
+      const intro = await change(old);
+      const whole = (await saved(old)) || {};
+      const through = (whole.tests || {})[T.id] || null;
+      await old.close();
+      const less = mine ? JSON.parse(JSON.stringify(mine)) : null;
+      if (less && less.areas && less.areas[AREA]) delete less.areas[AREA].read;
+      check(!!was && !!now && was !== now && b0.line === LINE(OF, OF) && !!mine && !!mine.areas[AREA] && mine.areas[AREA].read === OF && /Empezar la prueba/.test(intro) && !!through && !!through.areas[AREA] && !('read' in through.areas[AREA]) && JSON.stringify(through) === JSON.stringify(less), 'a result with every question of «' + it1.areaEs + '» read, kept by this build (' + now + ') through a save of its own (its bar says «' + LINE(OF, OF) + '»); then the build published before (' + was + ') opens the same save and saves a change of its own: the result it writes back has lost the number of questions read and nothing else (the score, the time, every area\'s score and the moment are as they were)', { mine: mine && mine.areas, through: through && through.areas, b0 });
+      /* this build again */
+      page = await newPage(ctx, 'this build again: the result that build wrote back');
+      await fromHome(page, null);
+      await go(page, '');
+      await toTaken(page);
+      const b1 = await barOf(page);
+      t = await text(page);
+      s = await saved(page);
+      check(b1.line === LINE(OF, 0) && b1.name === NAMED(OF, 0, false) && b1.said === 0 && t.includes('Respuestas correctas') && JSON.stringify((s.tests || {})[T.id]) === JSON.stringify(through) && JSON.stringify(s.done) === JSON.stringify(whole.done) && JSON.stringify(s.plan) === JSON.stringify(whole.plan), 'back in this build the result reads as one from before the number: its bar says the score alone («' + LINE(OF, 0) + '»), the page is whole, and the save holds what that build wrote, the days and the plan with it', { b1, res: (s.tests || {})[T.id] });
+    });
+  }
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the

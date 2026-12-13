@@ -326,7 +326,7 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   break is a piece of its own (`{ t: '\n', nl: true }`), and a blank or a ruby is never cut. Draw each piece in a
   `<span lang="{{ g.lang }}">`, and give the box the language of the line as a whole.
 - Areas: `C.area(key)` → `{ key, es, tagBg, tagColor }` for `vocab` Palabras, `grammar` Gramática, `reading` Lectura, `listening` Escucha,
-  `mediation` Mediación, `sound` Sonido y letra. Week test results store `areas: { vocab: { right, of }, … }`.
+  `mediation` Mediación, `sound` Sonido y letra. Week test results store `areas: { vocab: { right, of }, … }`. An area whose questions are heard also stores `read`, how many of them were read (the runner writes it only when it is more than none; the shell keeps a whole number from 0 to `of` and leaves anything else out alone; a result without it reads as none read).
 - State: `C.fresh()` → `{ screen: 'Goal', started, level, plans, plan, cur, done, tests, exams, mistakes, tp, set, placement, typed, seen, seenLate, voice }`;
   `save` keys: plain keys are copied (`cur`, `tp`, `set` ('day', 'test', 'mini1', 'mini2'), `level`, `plan`, `placement`, `screen`, `voice`: the synthetic voice's switch, on unless it is `false`); `prog` merges into the current session
   with Math.max; `result` stores a week test (or a mini exam) at `tests[result.id]`; `exam` stores a level exam result, or a sitting put aside, at `exams[level]` (a pass is never replaced

@@ -315,7 +315,13 @@ from zooming.
   engine's opening words and says that they are read: «Apagaste la voz sintética: las 3 preguntas de escucha se
   leen.», and in the same way «No se pudo cargar el audio: …» and «Todavía no está grabado: …». The shell draws the
   page again when a sound file comes in, fails or is late, so the line follows the sound. A test with no question
-  that is heard has no such line.
+  that is heard has no such line. The saved result remembers how many questions of an area were read: the runner
+  writes `read` beside the area's `right` and `of` (`areas.listening.read`), only when it is more than none, and
+  the app keeps it when it reads the save back if it is a whole number from 0 to the area's `of` (anything else
+  is left out alone). The week test's page then says it in that area's bar, after the score, and in the bar's name
+  for a screen reader: «sin audio» when every question of the area was read, «2 sin audio» otherwise. A result
+  saved before this has no such number and reads as none read. A build from before it leaves the number out when
+  it writes the save again, and loses nothing else: the bar then says the score alone.
 - **Saying it yourself.** A day's drill ends with a short round, «Decir»: up to three of the day's own example
   sentences, one at a time, in Spanish; the learner says it aloud in Guarani, taps «Ver cómo se dice» to see it (and
   to hear it, where it has a clip), and marks how it went: «Me salió», «Casi», «No me salió» (that one comes back once).
