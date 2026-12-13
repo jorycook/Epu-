@@ -800,6 +800,12 @@ Made from attested pieces and not found whole. Do they sound right?
   aranduka» none), «Ahecha che irũme távape.», «Amomaitei peteĩ kuñáme.», «Amomaitei mbo'eharakuérape.», «Tania
   ivare'a. Ame'ẽ ichupe chipa.»; and in the test «Mba'e aravópa oho mbo'ehaópe ne membykuéra?» «Siete.» and
   «Mávapepa rehecha?» «Mitãnguérape.»
+- The week test's question 18 (a1u05t.18), which is heard: «Che rajy, mba'éichapa reiko?» («Mi hija, ¿cómo andás?»),
+  a father to his daughter when he comes home at night. It was written «Mba'éichapa reiko, che rajy?»; the address
+  was put first on 13 December because the synthetic voice says *rajy* at the end of a question as «raje»
+  (`sound/VOICE.md`, «13 December: the week tests' heard questions»). The corpus has neither order whole (one line
+  closes on such an address, «…, che ra'y.»). Is the address before the greeting natural? With a person's recording
+  the line can go back to the order it had.
 
 ### Notes that rest on inference
 

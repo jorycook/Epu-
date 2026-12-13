@@ -430,7 +430,7 @@ function deal(items, n, rnd) {
   }
   return out;
 }
-/* the 済 landing, on the curve of gn-stamp: from large and turned, down to its place */
+/* the stamp's landing, on the curve of gn-stamp: from large and turned, down to its place */
 function stampPose(t) {
   const u = Math.min(1, t / STAMP_T);
   if (u < 0.55) { const k = ease(u / 0.55); return { s: 1.8 - 0.88 * k, tilt: -20 + 10 * k, a: k }; }

@@ -10026,8 +10026,8 @@
   {
    "key": "a1u05t.18.l0",
    "voice": "M",
-   "text": "Mba'éichapa reiko, che rajy?",
-   "es": "¿Cómo andás, mi hija?",
+   "text": "Che rajy, mba'éichapa reiko?",
+   "es": "Mi hija, ¿cómo andás?",
    "lang": "gn",
    "where": "U5 · prueba de la semana · pregunta 18 · línea 1 de 1",
    "file": "gn-sound-a1-u05.js",
@@ -10039,8 +10039,8 @@
     "a1u05t.18.l0"
    ],
    "voice": "M",
-   "text": "Mba'éichapa reiko, che rajy?",
-   "es": "¿Cómo andás, mi hija?",
+   "text": "Che rajy, mba'éichapa reiko?",
+   "es": "Mi hija, ¿cómo andás?",
    "where": "U5 · prueba de la semana · pregunta 18",
    "file": "gn-sound-a1-u05.js"
   },

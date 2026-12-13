@@ -128,8 +128,8 @@
  {
   "id": "a1u05t.18", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
   "q": "(El papá de Ana llega a la noche.)\n¿Qué le responde Ana?",
-  "audio": [["M", "Mba'éichapa reiko, che rajy?", "¿Cómo andás, mi hija?"]],
-  "script": ["Papá: Mba'éichapa reiko, che rajy?"],
+  "audio": [["M", "Che rajy, mba'éichapa reiko?", "Mi hija, ¿cómo andás?"]],
+  "script": ["Papá: Che rajy, mba'éichapa reiko?"],
   "options": ["Aiko Itauguápe.", "Aiko porã.", "Aikuaa."],
   "answer": 2,
   "explain": "Mba'éichapa reiko? pregunta cómo andás, y se responde Aiko porã, «ando bien». Aiko Itauguápe, «vivo en Itauguá», responde a Moõpa reiko?, «¿dónde vivís?»: reiko es «andás» y también «vivís». Y Aikuaa es «sé» o «conozco»."
