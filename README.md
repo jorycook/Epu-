@@ -221,7 +221,10 @@ written, the key is not removed, and it carries a new mark (`born`, beside `v` a
 each time the whole progress of a copy is replaced, by an erase or by a pasted code, and that comes back with the old
 save when the replacing is taken back; a save that was never replaced has none, and a progress code carries none).
 Another tab of the app knows by that mark that the progress it holds is gone: it takes the fresh start at once, on
-the goal screen, and writes nothing of what it holds over it.
+the goal screen, and writes nothing of what it holds over it. What counts as a progress, for a code to be taken, for
+the install page to offer to take it along and for an erase to keep a way back, is anything a learner did: an answer
+of the goal screen, a plan, a day's steps, a result, a mistake, a word typed, a «lo usé» mark, and a week test, a
+mini exam or a sitting of the level exam left under way.
 
 The save says which form it is in (`v`) and how much course the build that wrote it had (`course`: for each level
 with something written, the number of its written sessions). This build writes form 2. A copy of the app keeps off
@@ -443,7 +446,9 @@ from zooming.
 - **The plan can be made again.** The date chip on the week path («faltan 40 días», or «a tu ritmo») opens the goal
   screen at its third step, with «Guardar el plan» and «Cancelar»; behind the plan or past its date, Progreso offers
   the same door («Epu'ã ha eñepyrũjey», «Rearmar mi plan»). A plan made again starts today at the session the learner
-  had reached, and lays out only what is left (`plan.from`). The door is one step from the screen that opened it: its
+  had reached, and lays out only what is left (`plan.from`, the sessions behind the learner; read from a save, it is
+never more than the sessions done in a row from the level's first, so a plan cannot date sessions nobody did before
+its start and count them as days behind). The door is one step from the screen that opened it: its
   arrow, «Cancelar» and the system's back lead back there in one press, with nothing saved (the first-run questions
   are not walked through again).
 - **The plan reckons with what is written.** While a level is written in part, the plan is laid out over its

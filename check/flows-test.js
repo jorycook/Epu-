@@ -4345,6 +4345,74 @@ async function partR(browser) {
     await ctx.close();
   });
 
+  /* ---------- small things the two testers suspected by reading (R18 to R21) ---------- */
+  await step('R18 what counts as a progress', async () => {
+    /* A save that holds nothing but «lo usé» marks, and one that holds nothing but a week test left under way: no
+       learner comes to either by taps (both need a plan), but each is something a learner did. The app's own doors
+       are asked, as the screens ask them: whether there is a progress to take along (the install page), its code,
+       that code pasted on a phone with nothing, and an erase with its way back */
+    ({ ctx, page } = await learner('what counts as a progress: the course', { plan }));
+    const test = W.units[0].test;
+    const run = await page.evaluate((id) => { const t = window.gnCourse.asked(id); return { ids: t.ids, a: t.items.map(() => null), i: 0, left: t.seconds - 60, at: Date.now() - 60000 }; }, test);
+    await ctx.close();
+    const cases = [
+      ['«lo usé» marks and nothing else', { started: false, used: { log: [{ w: 'calle', d: iso(-1) }, { w: 'otro', d: iso(-1), s: D1.id }], more: 0 } }, (x) => x.used && x.used.log.length === 2],
+      ['a week test left under way and nothing else', { started: false, runs: { [test]: run } }, (x) => !!(x.runs && x.runs[test] && x.runs[test].ids.length === run.ids.length)],
+    ];
+    for (const [what, state, holds] of cases) {
+      ({ ctx, page } = await learner('what counts as a progress: ' + what, state));
+      const first = await stored(page);
+      const has = await page.evaluate(() => window.gnApp.hasProgress());
+      const code = await page.evaluate(() => window.gnApp.exportProgress());
+      /* a phone with nothing saved takes the code */
+      const other = await learner('what counts as a progress: a phone with nothing, and the code of ' + what, null);
+      const took = await other.page.evaluate((c) => window.gnApp.importProgress(c), code);
+      await other.page.waitForTimeout(500);
+      const there = await saved(other.page);
+      await other.ctx.close();
+      check(has && took === true && !!there && holds(there), `a save that holds ${what} is a progress: the app says there is one to take along, and its code, pasted on a phone with nothing, is taken and brings it`, { has, took, there: there && { used: there.used, runs: Object.keys(there.runs || {}) } });
+      /* erased, it can be taken back */
+      const erased = await page.evaluate(() => window.gnApp.erase());
+      await page.waitForTimeout(500);
+      const offered = await page.evaluate(() => window.gnApp.erased());
+      const keptBeside = await kept(page);
+      const back = await page.evaluate(() => window.gnApp.undoPaste());
+      await page.waitForTimeout(500);
+      check(erased === true && offered && keptBeside && back === true && (await stored(page)) === first, 'and erased, it is kept for the way back, which stores it again to the letter', { erased, offered, keptBeside, back, same: (await stored(page)) === first });
+      await ctx.close();
+    }
+    /* a save that holds nothing at all is still no progress */
+    ({ ctx, page } = await learner('what counts as a progress: nothing', { started: false }));
+    const none = await page.evaluate(() => ({ has: window.gnApp.hasProgress(), took: window.gnApp.importProgress(window.gnApp.exportProgress()) }));
+    check(none.has === false && none.took === false, 'a save that holds nothing is no progress: nothing to take along, and its code is not taken', none);
+    await ctx.close();
+  });
+
+  await step('R19 a plan cannot claim more sessions behind it than were done', async () => {
+    /* A plan made again part way keeps `from`, the sessions its learner had behind them: those keep the days before
+       the plan's start. The app writes no plan with more of them than were done; a save that holds one (made by
+       hand) dated sessions never done before the start, and the screens counted them as days behind */
+    ({ ctx, page } = await learner('a plan with more behind it than was done', { plan: { start: iso(0), target: iso(150), pace: 'fit', minutes: 30, from: 46 }, done: { [D1.id]: FULL }, seen: [iso(0)] }));
+    await toTab(page, 'Progreso');
+    t = await text(page);
+    const behind = (/\d+ días? atrás/.exec(t) || [''])[0];
+    check(!behind && /Vas al día/.test(t), 'a plan begun today that claims 46 sessions behind it, with one day done: Progreso says «Vas al día», and counts no day behind', { behind, chip: (/(Vas al día|A tu ritmo|\d+ días? atrás)[^\n]*/.exec(t) || [''])[0] });
+    await toTab(page, 'Camino');
+    await tap(page, { sel: '#gn-stage a[href="Today.dc.html"]:has-text("Empezar"), #gn-stage a[href="Today.dc.html"]:has-text("Seguir")' }, 600);
+    await tap(page, 'Empezar con la regla', 600);
+    s = await saved(page);
+    check(!!s.plan && s.plan.from === 1 && s.plan.start === iso(0) && s.plan.target === iso(150) && s.cur === W.days[1].id, 'and the next thing saved writes the plan with the one session that is behind it; the day after the one done is the day in use', { plan: s.plan, cur: s.cur });
+    await ctx.close();
+    /* a plan made again whose sessions behind it were done keeps its count (the plan made again by taps: part F) */
+    const doneTwo = { [D1.id]: FULL, [W.days[1].id]: FULL };
+    ({ ctx, page } = await learner('a plan made again after two days', { plan: { start: iso(0), target: iso(150), pace: 'fit', minutes: 30, from: 2 }, done: doneTwo, seen: [iso(-2), iso(-1)] }));
+    await toDay(page);
+    await tap(page, 'Empezar con la regla', 600);
+    s = await saved(page);
+    check(!!s.plan && s.plan.from === 2, 'a plan made again after two days done keeps its two sessions behind it', s.plan);
+    await ctx.close();
+  });
+
   return {};
 }
 

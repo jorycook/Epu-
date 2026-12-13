@@ -451,6 +451,17 @@
     /* the week tests and mini exams left under way, by the test's id: each read back against the course and the
        results (gnCourse.runOk: every value checked); one that does not fit is dropped alone */
     s.runs = each(from.runs, function (r, id) { return C.runOk(r, id, s.tests); });
+    /* A plan made again part way through a level starts at the session its learner had reached: `from` is how many
+       sessions were behind them, and those keep the days before the plan's start. Never more of them than are done
+       in a row from the level's first session: the app writes no plan that says more, and one that does (a save
+       made by hand) dated sessions nobody did before the start, which the screens then counted as days behind */
+    var behind = function (p, lv) {
+      if (!p || p.from == null) return;
+      var n = C.reached(s, lv);
+      if (p.from > n) { if (n > 0) p.from = n; else delete p.from; }
+    };
+    behind(s.plan, s.level);
+    Object.keys(s.plans).forEach(function (lv) { behind(s.plans[lv], lv); });
     return s;
   }
 
@@ -904,13 +915,19 @@
     if (!from && held) { try { from = JSON.parse(textOf(held, 0)); } catch (e) { from = null; } }
     return checked(from || {});
   }
-  /* a state with something to move: a fresh start, or answers that were all taken back, hold nothing */
+  /* a state with something to move: a fresh start, or answers that were all taken back, hold nothing. What a learner
+     would lose by an erase counts, whatever else the state holds: the «lo usé» marks (the log, and the count of the
+     entries it no longer keeps), a week test or a mini exam left under way (`runs`), and a sitting of the level exam
+     with nothing handed in yet (a draft: it is in `exams`). The last day sealed (`sealed`) says nothing without its
+     day in `done`, and is not asked */
   function holdsSomething(s) {
     var some = function (x) { return !!x && Object.keys(x).length > 0; };
     var p = s.profile;
     var x = s.exposure;
+    var u = s.used;
     return !!(s.started || s.plan || some(s.plans) || some(s.done) || some(s.tests) || some(s.exams) || s.mistakes.length || s.placement || s.typed.length ||
-      (p && (p.why.length || p.work || p.where.length || p.understand != null || p.speak != null)) || (x && x.with.length));
+      (p && (p.why.length || p.work || p.where.length || p.understand != null || p.speak != null)) || (x && x.with.length) ||
+      (u && ((Array.isArray(u.log) && u.log.length) || u.more > 0)) || some(s.runs));
   }
   function exportProgress() {
     var parts = fieldTexts(holding());
