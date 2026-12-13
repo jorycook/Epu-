@@ -9876,6 +9876,58 @@ async function partL(browser) {
       check(b1.line === LINE(OF, 0) && b1.name === NAMED(OF, 0, false) && b1.said === 0 && t.includes('Respuestas correctas') && JSON.stringify((s.tests || {})[T.id]) === JSON.stringify(through) && JSON.stringify(s.done) === JSON.stringify(whole.done) && JSON.stringify(s.plan) === JSON.stringify(whole.plan), 'back in this build the result reads as one from before the number: its bar says the score alone («' + LINE(OF, 0) + '»), the page is whole, and the save holds what that build wrote, the days and the plan with it', { b1, res: (s.tests || {})[T.id] });
     });
   }
+
+  /* ---------- what an independent test of this part found: each repair with its check ---------- */
+
+  /* ----- the leave sheet says what the clock does, also while the clock waits for the clip of the question behind it ----- */
+  await step('L13 the leave sheet while the clock waits for a clip', async () => {
+    if (!MID) { pass(noClips); return; }
+    const RUNS = 'El reloj sigue mientras decidís.';
+    const WAITS = 'El reloj espera mientras se carga el audio.';
+    /* the leave sheet: its name, its words, its height, and whether it lies whole on the screen */
+    const sheetOf = (pg) => pg.evaluate(() => {
+      const flat = (x) => (x ? (x.innerText || x.textContent || '').replace(/\s+/g, ' ').trim() : '');
+      const el = document.querySelector('#gn-stage [role="dialog"]');
+      if (!el) return { there: false, name: '', t: '', h: -1, whole: false };
+      const r = el.getBoundingClientRect();
+      return { there: true, name: el.getAttribute('aria-label') || '', t: flat(el), h: Math.round(r.height * 10) / 10, whole: r.top >= -0.5 && r.bottom <= window.innerHeight + 0.5 && r.left >= -0.5 && r.right <= window.innerWidth + 0.5 };
+    });
+    for (const small of [false, true]) {
+      const where = small ? ' (the small phone, 375 x 667)' : '';
+      let letGo = () => {};
+      const wait = new Promise((r) => { letGo = r; });
+      try {
+        ({ ctx, page } = await learner('heard: the leave sheet, the sound file on its way' + where, withRun(Q1), { sound: { [FILE]: { wait, put: { [it1.id]: MID.key } } }, clock: true, held: true, small, expect: /gn-sound-/ }));
+        await toRun(page);
+        await page.waitForTimeout(400);
+        const tm0 = await timerOf(page);
+        const left0 = await leftOf(page);
+        await tap(page, CROSS, 500);
+        const s0 = await sheetOf(page);
+        /* the jumps of this step stay well under the engine's 20 seconds for a file that is too long in coming */
+        await page.clock.runFor(6000);
+        const left1 = await leftOf(page);
+        const tm1 = await timerOf(page);
+        const s1 = await sheetOf(page);
+        check(tm0.label === LOADING && s0.there && s0.name === '¿Salir de la prueba?' && s0.t.includes(WAITS) && !s0.t.includes(RUNS) && s0.whole && left0 > 0 && left1 === left0 && tm1.label === LOADING && s1.t === s0.t,
+          'the cross while the clock waits for the question\'s clip' + where + ': the leave sheet says «' + WAITS + '» and not «' + RUNS + '», and that is true: 6 seconds later, the sheet still open, the clock shows the same time', { tm0, sheet: s0, left0, left1, tm1 });
+        letGo();
+        const came = await clipIn(page, it1.id);
+        await page.waitForTimeout(500);
+        const s2 = await sheetOf(page);
+        const tm2 = await timerOf(page);
+        const left2 = await leftOf(page);
+        await page.clock.runFor(5000);
+        const left3 = await leftOf(page);
+        check(came && s2.there && s2.t.includes(RUNS) && !s2.t.includes(WAITS) && s2.h === s0.h && s2.whole && /^Tiempo que queda: \d+:\d\d$/.test(tm2.label) && left2 - left3 >= 4 && left2 - left3 <= 6,
+          'the file arrives under the open sheet (with a clip this check put under the question\'s id): the sheet\'s sentence turns back by itself to «' + RUNS + '», the sheet no taller or shorter, and from there the clock runs: 5 seconds later it shows 5 seconds fewer', { came, sheet: s2, was: s0.h, tm2, left2, left3 });
+        await tap(page, 'Seguir con la prueba', 500);
+        p = await playerOf(page);
+        check(!(await sheetOf(page)).there && p.line === NOTE.two && allShut(p) && !(await playsOf(page)).length, '«Seguir con la prueba»: the question is at rest behind it («' + NOTE.two + '»), its replies shut, and nothing was played', { line: p.line, shut: p.shut });
+      } finally { letGo(); }
+      try { await ctx.close(); } catch (e) { /* closed already */ }
+    }
+  });
 }
 
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the

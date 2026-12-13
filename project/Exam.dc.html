@@ -228,9 +228,10 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
    therefore the time at the screen. The hold is one small mechanism with a reason (hold, release): the clock
    stands while any reason holds it. The one other reason is 'audio': the question on screen is heard, has not been
    read, and its clip is on its way (tune). The band and the timer then say «Reloj en pausa: cargando el audio», and
-   the wait ends by itself when the engine says the clip is in, has failed or is late. Nothing else holds the clock:
-   not a tap, not reading, not a clip that plays. With the page in front the clock runs out as before, and that
-   ends the run; the sound stops there.
+   the wait ends by itself when the engine says the clip is in, has failed or is late. The leave sheet does not let
+   go of that hold, and says so for as long as it lasts: «El reloj espera mientras se carga el audio.» in the place
+   of «El reloj sigue mientras decidís.» Nothing else holds the clock: not a tap, not reading, not a clip that
+   plays. With the page in front the clock runs out as before, and that ends the run; the sound stops there.
    A week test or a mini exam under way is kept (gnCourse: `runs`, by the test's id): the questions asked, the
    answers so far, the question reached, the seconds left, and of each question that is heard its plays and how it
    came to be read, on each «Siguiente», when the page is hidden, and when a play is counted or a question is read,
@@ -259,6 +260,8 @@ const RESUMED = 'Seguís donde estabas.';
 /* …and, with the timer, while the clock waits for the clip of the question on screen */
 const LOADING = 'Reloj en pausa: cargando el audio';
 /* the player's line once a question whose clip is in is read (the learner chose to, or the clip would not start) */
+/* …and what the leave sheet says of the clock meanwhile, in the place of «El reloj sigue mientras decidís.» */
+const HELD = 'El reloj espera mientras se carga el audio.';
 const READ = 'Leé lo que se dice.';
 /* …and while the turn of a clip that is in and would not start runs on in silence: the placement check's words */
 const MUTE = 'No se pudo reproducir el audio: así se dice.';
@@ -1213,7 +1216,11 @@ if (stop.plays) this.keep(stop);
 quit: {
 open: asks && !!s.leaving,
 title: mini ? '¿Salir del mini examen?' : '¿Salir de la prueba?',
-text: 'Si salís ahora se pierden tus respuestas: ' + (mini ? 'el mini examen' : 'la prueba') + ' empieza de nuevo, desde la primera pregunta. El reloj sigue mientras decidís.',
+/* its last sentence is about the clock, and is true at every moment: the clock runs on while the learner decides,
+   unless it is waiting for the clip of the question behind the sheet (loading: the sheet does not let go of that
+   hold, since the replies are shut and the seconds could not have been used). The sentence changes back by itself
+   when the wait is over */
+text: 'Si salís ahora se pierden tus respuestas: ' + (mini ? 'el mini examen' : 'la prueba') + ' empieza de nuevo, desde la primera pregunta. ' + (loading ? HELD : 'El reloj sigue mientras decidís.'),
 stayText: mini ? 'Seguir con el mini examen' : 'Seguir con la prueba',
 stay: () => this.setState({ leaving: false }),
 leave: giveUp,

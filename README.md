@@ -299,8 +299,10 @@ from zooming.
   cannot listen now, and a clip that will not start says «No se pudo reproducir el audio: así se dice.» and opens
   the line too. While the clip of the question on screen is on its way the clock waits for a second reason: the
   band and the timer say «Reloj en pausa: cargando el audio», the replies stay shut, and nothing starts by itself
-  when the file comes. That wait ends when the engine says that the clip is in, failed or late. Nothing else
-  holds the clock, neither a tap nor reading, and it runs while a clip plays. The sound stops when the clock runs
+  when the file comes. That wait ends when the engine says that the clip is in, failed or late. The leave sheet
+  says what the clock does: «El reloj sigue mientras decidís.», and «El reloj espera mientras se carga el audio.»
+  for as long as the clock waits behind it. Nothing else holds the clock, neither a tap nor reading, and it runs
+  while a clip plays. The sound stops when the clock runs
   out, on the leave sheet, and when the question or the run is left. When it opens, the runner asks for the sound
   of every question it will play, so a mini exam, whose heard questions are other units', has their files long
   before it reaches them. A run keeps each question's plays and whether it was read (`p` and `r`, beside the

@@ -589,8 +589,11 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   on one clock, and its cross asks first, as the level exam's does: a sheet, "¿Salir de la prueba?" ("¿Salir del
   mini examen?"), "Si salís ahora se pierden tus respuestas: la prueba empieza de nuevo, desde la primera pregunta.
   El reloj sigue mientras decidís.", "Eku'ejey · Seguir con la prueba" and "Salir sin guardar"; its scrim goes on
-  with the test. The system's back presses the cross, so it asks too. (On the canvas alone the cross is a link, and
-  the sheet shows in the prototype.) Designed moment: question 2 of 3 with an option pressed, 1:42.
+  with the test. The sheet's last sentence is true at every moment: while the clock waits for the clip of the
+  question behind the sheet (below) it is "El reloj espera mientras se carga el audio." instead, and it turns back
+  by itself when the wait is over, the sheet no taller or shorter. The system's back presses the cross, so it asks
+  too. (On the canvas alone the cross is a link, and the sheet shows in the prototype.) Designed moment: question 2
+  of 3 with an option pressed, 1:42.
   The clock counts only the time at the screen, for all three sets. While the page is hidden the seconds left stand
   still and the deadline is set again from them when the page is back; a tick that comes more than 3 seconds late (a
   page frozen with no word of it) gives the gap back, and the clock set back takes the deadline back with it, as
