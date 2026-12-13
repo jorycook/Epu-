@@ -77,7 +77,7 @@ TRIES = 12          # seeds tried for a clip that fails, the take it has among t
 GAP = 250           # ms between the lines of a put-together clip (tools/make-sound.mjs)
 CLIP = re.compile(r"^c\['((?:[^'\\]|\\.)+)'\] = \{ ms: (\d+), kind: '(\w+)', voice: '([^']*)'(?:, cues: \[([\d, ]*)\])?, b: '([A-Za-z0-9+/=]+)' \};$", re.M)
 ALIAS = re.compile(r"^c\['((?:[^'\\]|\\.)+)'\] = c\['((?:[^'\\]|\\.)+)'\];$", re.M)
-ITEM = re.compile(r'(?:\.r\d+|^pl\.\d+|^[abc][12]x\.\d+)(?:\.slow)?$')          # a listening item: a lesson's, the placement's, the exam's
+ITEM = re.compile(r'(?:\.r\d+|^pl\.\d+|^[abc][12]x\.\d+|^[abc][12]u\d\dt\.\d+)(?:\.slow)?$')          # a listening item: a lesson's, the placement's, the exam's, a week test's question
 RECORD = 'mp3-heard.json'
 
 

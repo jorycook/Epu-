@@ -9,11 +9,16 @@
 // (both are listed and recorded: a pair needs both voices if its words ever change; the recordings no screen plays
 // today come last in the order); Listening, Review, Placement and LevelExam play the item's id (a1u01d1.r1, pl.3, a1x.4), and
 // Listening also <id>.slow when a slower take exists; LevelExam plays c.check, a test tone, before its listening part;
+// the week test and the mini exam (Exam) play a listening question's id (a1u01t.18), as Review does for a missed one:
+// a week-test item that has `audio` lines is listed under its own id, in its unit's file, after the speaking game, so
+// that no row that came before it changes its place in the order; it has no narrator's line (the screen prints the
+// scene and the question);
 // Hablar plays p<n>.0 | 1 for the two words of speaking pair n and s<n> for sign n. One recording serves every place the
 // same text is said by the same voice: a later row with the same text carries "same": the first row's key, and is not
 // recorded again. A dialogue (a listening script, an example with several speakers) is recorded one line at a time
 // (<key>.l<n>, each line its own voice) and put together by make-sound.mjs into the clip the screen asks for
-// (a row with "parts"). The week test, the reader and Escribir ask for no clips.
+// (a row with "parts"). The reader and Escribir ask for no clips, and neither does a week-test question without
+// `audio` lines.
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
@@ -180,6 +185,18 @@ if (LEVEL === 'A1' && X.speaking) {
     add({ key: `p${k}.1`, voice: 'F', text: plain(p[2]), es: plain(p[3]), lang: 'gn', where: `Hablá · par ${k + 1}, palabra b (${p[4] || ''})`.replace(' ()', ''), file: 'gn-sound-sp.js' });
   });
   (X.speaking.phrases || []).forEach((p, i) => add({ key: `s${i}`, voice: 'F', text: plain(p.gn), es: plain(p.es), lang: 'gn', where: `Hablá · cartel ${i + 1}`, file: 'gn-sound-sp.js' }));
+}
+/* the week tests' listening questions: each item that has `audio` lines, under its own id (what the runner and the
+   notebook's review ask the player for, and where the engine looks for it: the unit's file). They stand here, after
+   everything else that is said at normal speed, and not inside the units' loop above, so that the rows listed before
+   them keep their recordings and their order: only the slower takes and the idle words, which come last, move later.
+   The question's number is its place among the unit's twenty */
+for (const u of course.units) {
+  (u.test || []).forEach((id, n) => {
+    const it = typeof id === 'string' ? course.items[id] : id;
+    if (!it || !Array.isArray(it.audio) || !it.audio.length) return;
+    script(it.clip || it.id, it.audio, `U${u.n} · prueba de la semana · pregunta ${n + 1}`, unitFile(u.n), true);
+  });
 }
 /* the slower takes come last in the recording order */
 rows.filter((r) => r.slow && r.order).sort((a, b) => a.order - b.order).forEach((r) => { r.order = ++order; });
