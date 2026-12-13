@@ -19,9 +19,11 @@ mended («17 November», under «What was measured»): the clips are levelled as
 every clip decoded from its MP3, what failed it was said again or silenced, and the lines the recognisers hear wrong
 are laid out for a listener; the counts, sizes and scores of the folder and of the sound files were measured again
 that day and are given where they stand. On 22 November unit 5 was written and its 136 recordings were said and heard
-by the same line («22 November: unit 5», the last part of «What was measured»). «In one screen», the table for a
-listener and «How to make the clips again» give the totals of that day; the sections between them describe units 1
-to 4 as they were measured from 10 to 17 November, and their totals are those of 17 November.
+by the same line («22 November: unit 5», under «What was measured»). On 13 December the fifteen «Escucha» questions
+of the week tests got their clips («13 December: the week tests' heard questions», the last part of «What was
+measured»). «In one screen», the table for a listener and «How to make the clips again» give the totals of that day;
+the sections between them describe units 1 to 4 as they were measured from 10 to 17 November, and their totals are
+those of 17 November.
 
 **Nobody listened to any of this.** Every judgement below was made by machine: two speech recognisers, distances between
 clips, measures on the model's own alignment, and pictures of the waveform and the spectrogram. A machine can tell that
@@ -33,11 +35,11 @@ the machine could not tell, this file says so.
 ## In one screen
 
 - **Verdict: ship with exclusions**, as a stand-in marked «voz sintética», in a free app without ads.
-- **How well.** Of the 568 clips that stay, single words come back from the independent recogniser at 5.8 % CER and
-  from the large one at 4.7 %, lines of two words or more at 9.0 % and 3.2 %, the slow takes that stay at 8.4 % and
-  3.5 % (the best of up to three takes, or the take the ear's test on the MP3 kept; the first take alone of the same
-  clips scores 8.8 % and 7.9 % on words, 12.3 % and 5.3 % on lines). Real Guarani speech scores 11.0 % and 6.5 % on
-  the same recognisers.
+- **How well.** Of the 581 clips that stay, single words come back from the independent recogniser at 5.8 % CER and
+  from the large one at 4.7 %, lines of two words or more at 9.1 % and 3.3 %, the slow takes that stay at 8.4 % and
+  3.5 % (the best of up to three takes, or the take the ear's test on the MP3 kept; on 22 November the first take
+  alone of the 568 clips of that day scored 8.8 % and 7.9 % on words, 12.3 % and 5.3 % on lines). Real Guarani speech
+  scores 11.0 % and 6.5 % on the same recognisers.
 - **Silent, by rule** (`sound/silent.json`): the pairs that differ only by a nasal vowel (pyta / pytã, pytu / pytũ, oke
   / okẽ, tupa / Tupã, téra / térã, porã / póra); mbo'y / mboy; the pairs of «La r, siempre suave»; tetã / tetãme; óga /
   ogakuéra; the words okẽ, ñúme, angirũ, roju, roho, chero'y, chemandu'a and ñemuhára wherever they are a clip; four
@@ -55,20 +57,22 @@ the machine could not tell, this file says so.
   heard three ways by both recognisers; a clip of one or two words that both hear with wrong letters in two hearings
   of three, an example heard as the form its own lesson calls wrong, and a line in which both mishear a word that is
   silent on its own are said again with up to twelve seeds, and silenced if no take passes. The first run said twelve
-  recordings again and silenced the three examples named above; unit 5's clips passed as they were made. None of the
-  251 clips of one or two words is heard wrong now; 29 of the 496 Guarani lines at the normal rate still are (27
-  recordings, none of them a rule's case), and they are laid out for a listener, with what each recogniser wrote
-  («What a native speaker should listen to first», 18).
-- **In all,** 119 of the manifest's 931 rows have no clip for one of these reasons, 17 of them clips that are put
+  recordings again and silenced the three examples named above; unit 5's clips passed as they were made; of the week
+  tests' fifteen lines one was said again by the test and two by hand, for the rule of tests (13 December). None of
+  the 251 clips of one or two words is heard wrong now; 29 of the 511 Guarani lines at the normal rate still are (27
+  recordings, none of them a rule's case and none a week test's), and they are laid out for a listener, with what
+  each recogniser wrote («What a native speaker should listen to first», 18).
+- **In all,** 119 of the manifest's 961 rows have no clip for one of these reasons, 17 of them clips that are put
   together from a line that is silent; 65 of the 119 are keys a screen asks for today. Twelve of the fourteen
   listening lessons play (one of them has its slower version), two of the placement's three listening items, both of
-  the level exam's, 30 of the 31 dialogues of Teach and 201 of its 205 examples in all. 568 clips are in the folder
-  and 71 more in its `left-out/`, for a listener: every recording that stays silent waits there as a clip.
+  the level exam's, all fifteen heard questions of the week tests, 30 of the 31 dialogues of Teach and 201 of its 205
+  examples in all. 581 clips are in the folder and 71 more in its `left-out/`, for a listener: every recording that
+  stays silent waits there as a clip.
 - **A person's verdict goes into `sound/silent.json`**, and one command applies it: a clip that is freed there comes
   back from `left-out/` as it is, the very file that was heard, without the voice being run («How to make the clips
   again»).
-- **In the app:** eight sound files, 4.82 MB as they are and 2.97 MB as a server sends them gzipped: 462 clips, 14.0
-  minutes. 540 of the 605 keys a screen can ask for have a clip. Every clip, and every line of a clip that is put
+- **In the app:** eight sound files, 4.97 MB as they are and 3.06 MB as a server sends them gzipped: 477 clips, 14.4
+  minutes. 555 of the 620 keys a screen can ask for have a clip. Every clip, and every line of a clip that is put
   together, ships within 2 LU of −16 LUFS (−17.8 to −15.8 by the review's measure, −16.0 at the median), and none
   peaks over −1.5 dBTP.
 - **Rendered:** the y; the h; mb, nd, ng, nt as one sound; the ch; the v; the r inside a word; the ñ; the u that always
@@ -84,6 +88,8 @@ the machine could not tell, this file says so.
   Pedro, Marta, Mateo and four more) were given names the voice can say, on 10 November, and Ana and Ramona another
   spelling for the voice («The names of the people»). The 45 takes this touched were said again that day: in the
   Guarani clips that stay a person's name is said 50 times, and both recognisers hear its letters in 46 of them.
+  The week tests' lines of 13 December add five: «Juan» closes four of them, and the independent recogniser writes
+  «huaa'a», «hua», «hu am» and «hu an» for it where the large one writes «juan»; «Ana» closes one, and both write it.
 - **Cannot tell:** nasal harmony, beyond the spelling; whether the ch is «sh» or the Spanish ch.
 - **The voice is one man.** F is the model as it is; M is the same voice two to three semitones lower. F is not a
   woman's voice. In a dialogue a longer line is moved towards its voice's pitch; even so the man's line is the higher
@@ -92,11 +98,11 @@ the machine could not tell, this file says so.
   and 7 of them are like that by the tool's tracker: its dialogues end in answers of one word, which the tool does
   not move («22 November: unit 5»). That makes 14 of 59.
 - **The licence is non-commercial** (CC BY-NC 4.0). These clips may not ship in an app that is sold or carries ads.
-- **The takes are `sound/A1/voz`** (FLAC, lossless, 15.1 MB with what was left out). A fresh run on another machine
+- **The takes are `sound/A1/voz`** (FLAC, lossless, 15.5 MB with what was left out). A fresh run on another machine
   gives other samples, so that folder is kept and added to: after a change of the content, `--verify --changed` says
   only the lines that are new or changed («How to make the clips again»). Run with nothing changed, on 16 November,
-  on 17 November with the ear's test at its end and on 22 November after unit 5, the whole line said nothing, heard
-  nothing and left every file as it was, byte for byte.
+  on 17 November with the ear's test at its end, on 22 November after unit 5 and on 13 December after the week
+  tests' clips, the whole line said nothing, heard nothing and left every file as it was, byte for byte.
 
 ## The models and the licence
 
@@ -1193,6 +1199,114 @@ unit 5 differs by a nasal vowel alone, so the nasal rule names none.
 were taken on units 1 to 4 and were not taken for unit 5's sound steps: the model is the same. Whether its «aiko»
 is one syllable and its «moõ» two, which is what days 1 and 4 teach, no measure here says. Nobody listened.
 
+**13 December: the week tests' heard questions.** Since that day questions 18 to 20 of each week test are heard
+(«Escucha»: one line of one speaker, played at most twice, and three replies to choose from; a learner who cannot
+listen reads the line, and the result says how many were read). Their fifteen lines were given clips with the line of
+«How to make the clips again» as it stands. The machine had been set up anew since 22 November (four shared CPUs,
+three threads; `takes.json` has the libraries): before the run all 568 takes were said again from `takes.json` into
+a scratch folder (`--takes`), and all 568 were the clips of the folder, sample for sample.
+
+*One line changed for the voice, before the run.* Unit 5's question 18 was «Mba'éichapa reiko, che rajy?», a father
+to his daughter, answered «Aiko porã.» Twelve takes of it were said and heard on trial (`--tries 12`), and both
+recognisers wrote «che raje» in all twelve. It is the voice's way with the word where a line ends: of the clips that
+were there, the large recogniser writes «raje» in the card «che rajy» and in «Ha'e che rajy.», and both write «rajy»
+in «Che rajy mbarakaja.», where the line goes on. Given to the voice as *rajý*, the line came back «raje» from the
+large recogniser in three takes of six, and with the greeting wrong for both in the other three («raiko»,
+«mbaréichapa»). With a name in the word's place («…, Ana?») the independent recogniser wrote «áma», «áña» and «áma»
+in three takes. With the address first, «Che rajy, mba'éichapa reiko?», both write every letter at the second take
+and in the three hearings of its MP3. The content has the line so now («Mi hija, ¿cómo andás?»); the question on the
+screen and its three replies are as they were. The corpus has neither order whole, so the line stands on the
+teacher's list (`notes/REVIEW-NEEDED.md`, unit 5, «Composed sentences»), and with a person's recording it can go
+back to the order it had.
+
+*The run.* The list grew from 931 rows to 961: each question is two rows, its line (`a1u01t.18.l0`) and the key the
+screen asks for (`a1u01t.18`), a clip put together from that line. Two of the fifteen lines are a lesson's own
+recording («Mba'épa rejapo, Vicente?», `a1u02d1.r1.l1`; «Mba'éichapa héra ne memby?», `a1u04d1.r1.l6`), so the
+recordings went from 637 to 650 (F 536, M 85, N 29; the 55 slow takes as before). `--verify --changed` said 13 clips
+(F 8, M 5; 18.7 s of audio as they stand now) and kept the 568 it had, in a minute and a half. `make-sound.mjs`
+wrote the five units' files anew and left the exam's, the placement check's and Hablar's byte for byte as they were
+(six and a half minutes). `hear-sound.py` heard the 15 new lines three ways with both recognisers and said one of
+them again, which made unit 5's file once more. The whole line took 17 minutes 29 seconds.
+
+*Under the rule for tests.* A heard question of a test measures the learner, so each of the fifteen was read against
+4(b) of «What must stay without audio», from the three hearings of its MP3. Three were said again.
+
+- «Mba'e aravópa oho mbo'ehaópe ne membykuéra?» (`a1u05t.19`), by the ear's test itself. *mbo'ehaópe* is one of the
+  five words `sound/silent.json` names as flaws of the voice, so the test watches it in every line; here both
+  recognisers wrote «mbo'ehaupe» or «mbo'eha upe» in two hearings or more. The tool tried eleven seeds and kept the
+  eleventh, the first that leaves no doubt in any hearing: «mbo'eha ope» and «mbo'ehao pene memby kuéra», every
+  letter of the line from both.
+- «Oĩpa mandi'o?» (`a1u01t.20`), by hand. Of the MP3 of the take that `--verify` kept, both wrote «mande'o» or
+  «mandei'o» in two hearings of three. The ear's test says a line of a listening item again for a flawed word,
+  never for its letters alone: that is a person's decision. Twelve seeds were made in a scratch folder, each as the
+  line makes a clip, and heard as the app would play it (the first of them gave the same hearings as the take in
+  the folder, letter for letter). Both write every letter in all six hearings with the sixth, the seventh and the
+  eleventh. The sixth is in the folder (`--only a1u01t.20.l0 --redo --seed 39595 --tries 1`: 7919 times the number
+  of the try, counted from 0).
+- «Moõguipa reju, Juan?» (`a1u02t.19`), the same way. Its take, the second seed's, came back «moóguipa rejuhua»
+  and «moõguipaveju juan» from its MP3, wrong for both in two hearings. Of twelve seeds the large recogniser writes
+  every letter in the three hearings with the third, the sixth and the twelfth; the independent one writes the name
+  whole in one hearing of the 36 («hua», «huaa», «hu aa» in the others). The third is in the folder (`--seed
+  15838`).
+
+After the two, the whole line again: nothing to say, 581 takes kept, `gn-sound-a1-u01.js` and `gn-sound-a1-u02.js`
+anew, the other six files as they were, two lines heard (7 minutes 17 seconds with the two takes). What each
+recogniser wrote of the fifteen as they ship, and why each stays, is under 4(b). None of the fifteen is heard wrong
+by the rule of the ear's test (wrong letters for both in two hearings of three or more); in six the independent
+recogniser alone writes wrong letters in two hearings or more, four of them lines that end in «Juan».
+
+*The files, as they are now.*
+
+| File | Size | Clips | Keys that point at a clip of the file | Audio |
+|---|---|---|---|---|
+| `gn-sound-a1-u01.js` | 753,021 bytes (455,839 gzipped) | 81 | 7 | 130.2 s |
+| `gn-sound-a1-u02.js` | 927,081 (571,837) | 85 | 19 | 162.1 s |
+| `gn-sound-a1-u03.js` | 850,617 (521,443) | 85 | 20 | 147.7 s |
+| `gn-sound-a1-u04.js` | 1,030,839 (636,354) | 97 | 14 | 179.9 s |
+| `gn-sound-a1-u05.js` | 1,185,977 (743,130) | 110 | 18 | 207.3 s |
+| `gn-sound-a1-x.js`, the level exam | 93,912 (57,465) | 3 (two items and the test tone) | 0 | 17.0 s |
+| `gn-sound-pl.js`, the placement check | 46,137 (29,835) | 2 | 0 | 8.3 s |
+| `gn-sound-sp.js`, Hablar | 80,647 (47,458) | 14 | 0 | 13.1 s |
+| all eight | 4,968,231 bytes (3,063,361) | 477 | 78 | 865.6 s, 14.4 minutes |
+
+Each unit's file has three clips more, and the last three files are byte for byte those of 22 November. By the
+tool's account, as the clips ship (each decoded from its MP3): the 381 clips of one recording are at −16.0 LUFS at
+the median, from −17.8 to −15.8, and the 169 lines of the 62 clips put together at −16.0, from −17.7 to −15.9; no
+true peak is over −1.5 dBTP. Unit 5's file, the largest, is 0.74 MB as a server sends it (0.72 before): 14.9 s on a
+line of 400 kbit/s, inside the 20 seconds a control waits for a file.
+
+*Which keys have no clip now.* The list has 961 keys. 620 are keys a screen can ask for, and 555 of them have a
+clip: the 540 of 22 November and the fifteen questions. The other 65 are silent, the same 65: the 45 by the rule, 3
+left out by ear and 17 clips that cannot be put together because a line of theirs is out. The remaining 341 keys are
+ones no screen asks for: 236 lines, fifteen of them the questions' own, and the 105 words of sound pairs that do not
+play. In all 119 of the 961 rows have no clip: 69 by the rule, 33 left out by `--verify` and the 17 that cannot be
+put together. 581 clips are in `sound/A1/voz` (13.7 MB) and 71 in its `left-out/` (1.7 MB).
+
+*The whole set, heard.* The 581 clips that stay, by the take that was kept:
+
+| | Independent: CER, with the right letters | Large |
+|---|---|---|
+| 223 single words | 5.8 %, 190 | 4.7 %, 208 |
+| 298 lines of two words or more | 9.1 %, 189 | 3.3 %, 255 |
+| of them the woman's, 248 | 8.7 %, 170 | 3.1 %, 217 |
+| of them the man's, 50 | 10.8 %, 19 | 4.1 %, 38 |
+| 26 Guarani slow takes | 8.4 %, 16 | 3.5 %, 20 |
+| 34 Spanish lines (29 the narrator's) | not judged | 1.4 %, 27 |
+
+The counts of right letters are the tool's own here: a name that a recogniser writes the Spanish way («juan» where
+the voice was given «huan») is right, as it is when a take is chosen. The table of 22 November held the large
+recogniser to the respelling alone, which put seven lines with a name on the wrong side: by today's count its 235
+lines are 242, and the woman's 202 are 209. All thirteen new takes are among the large recogniser's 255, six among
+the independent one's 189. Of the 554 clips at the normal rate, 325 have their first take, 151 the second, 76 the
+third and 2 a later one (the three said again with a seed of their own count as first takes: the folder records the
+seed, not the tries before it). As the app plays them: 550 lines in 477 clips; none of the 251 clips of one or two
+words is heard wrong by the rule, and 29 of the 511 Guarani lines are, the same 29 as on 22 November. The table for
+a listener has them.
+
+*What was not measured.* The pitch of the five lines the man says was not compared with a woman's line: each of
+these clips is one speaker alone. Whether two plays are enough to catch a line of a second and a half, which is what
+the learner gets, no recogniser says. Nobody listened.
+
 ## Each sound the course teaches
 
 The numbers are the verification's unless a line says otherwise: its own measures on the model's alignment, five to
@@ -1440,7 +1554,9 @@ listening lesson, the situation in a sentence above the player and, under the wa
 speaker of the line that is playing («Línea 3 de 5 · Hombre»), and no text until the answer is given; in the notebook,
 since 16 November, the play card names the speaker the same way («Sonando… Línea 2 de 5 · Hombre»); in the placement
 check and the level exam, nothing about the speaker and no text. The app plays 17 items as clips (twelve
-listening lessons, three items of the placement check, two of the level exam; the week tests ask for no clip). In two
+listening lessons, three items of the placement check, two of the level exam; the week tests asked for no clip
+until 13 December, and each of their fifteen heard questions is one line of one speaker, with the people named by the
+question on the screen: (b) has them). In two
 of them a wrong option is true of the other speaker:
 
 - `a1u02d3.r1`, «¿Dónde trabaja el vecino?»: Rosa asks, the neighbour says «Amba'apo kokuépe. Ha nde?», Rosa says «Che
@@ -1484,6 +1600,39 @@ turns on (the item's own explanation names them) there for both.
 
 The exam's two clips go together: `LevelExam` takes the first item's clip as the sign that its listening part has
 sound, so the part must have both or neither.
+
+*The week tests (13 December).* Their fifteen heard questions measure the learner too: the result is kept, and the
+line is not on the screen unless the learner chooses to read it. The same rule holds, read from the three hearings
+of each clip's MP3 (`sound/A1/voz/mp3-heard.json`; a line is heard wrong when both recognisers write wrong letters in
+two hearings of the three or more). Each question asks what is answered to one line, and its explanation names what
+the answer turns on. All fifteen **stay**.
+
+- Written with the right letters by both recognisers in two hearings or more: «Mba'épa reipota?» (`a1u01t.19`),
+  «Oĩpa mandi'o?» (`a1u01t.20`, on its sixth seed), «Mba'épa rejapo, Vicente?» (`a1u02t.18`), «Rejúpa ko pyhare,
+  Ana?» (`a1u02t.20`), «Ha'épa nde ru?» (`a1u03t.20`), «Mávapa pe kuña?» (`a1u04t.18`), «Che rajy, mba'éichapa
+  reiko?» (`a1u05t.18`, the line as it was changed for the voice), «Mba'e aravópa oho mbo'ehaópe ne membykuéra?»
+  (`a1u05t.19`, on its eleventh seed) and «Mávapepa rehecha?» (`a1u05t.20`).
+- The large recogniser writes the right letters in every hearing and the independent one does not in two or three;
+  the words the answer turns on are there for both:
+  - «Jajotopáta, Juan.» (`a1u01t.18`): «jajotopáta huaar», «jajotopáta huarõ», «jajotopáta huan». The answer is
+    another leave-taking, and *jajotopáta* is whole in all six hearings; what is lost is the name, which the question
+    on the screen gives («¿Qué le responde Juan?»).
+  - «Moõguipa reju, Juan?» (`a1u02t.19`, on its third seed): «moo guipa reju hua» twice, «moo guipa reju huaa»
+    once. The answer turns on *-gui* and *reju* («Aju Paraguaýgui.»), both there; the nasal vowel is not written,
+    and a recogniser is no judge of one.
+  - «Ndepochýpa, Juan?» (`a1u03t.18`): «ndepochúpa hu am» twice, «ndepochypa hu am» once. The answer turns on *nde-*
+    («Héẽ, chepochy.»), there in all six; *pochy* is in every reply.
+  - «Ndépa chokokue, Juan?» (`a1u03t.19`): «ndéipa chukokue hu an» twice, «ndéipa chukokue ho an» once. The answer
+    turns on *nde* and *-pa* («Héẽ, che chokokue.»): both are there with an *i* between them, as the independent
+    recogniser's «mbohapyichipa» had in `a1x.4`; *chokokue* is in every reply.
+  - «Mboýpa ovale ko kamby?» (`a1u04t.19`): «mboypa ovaléko kamby» once, «mmboypa ovaléko kamby» twice. The answer
+    turns on *Mboýpa ovale* (the price, «Cinco mil.»): its letters are there, after a doubled m.
+  - «Mba'éichapa héra ne memby?» (`a1u04t.20`): «mba'ichapa héra ne memby» twice, every letter once. The answer turns
+    on *héra* and *ne memby* («Héra Tomás.»), whole in all six.
+
+Three of the fifteen were said again to stand here, and one line was written another way («13 December: the week
+tests' heard questions», under «What was measured»). No test is left with a question that is read for want of a clip,
+so the first page of each says «3 preguntas se escuchan. Si no podés escuchar ahora, las leés.»
 
 *(c) The short lines of dialogues that both recognisers hear with wrong letters, and the lines with Héẽ.* A dialogue
 is one clip in the app. For each such line the questions were whether the exchange is still understood, and whether
@@ -1606,7 +1755,7 @@ line would take, says «Este audio todavía no está grabado.» when it is tappe
 sintética» for the examples that play, as it has done for «Aike mbo'ehaópe.» since 10 November. Each of the three
 takes waits in `left-out/` under its key, and taking the key out of "keys" (or naming it under "keep") brings it back.
 
-**In all** (on 17 November, before unit 5; with it, 119 of 931 rows: «22 November: unit 5»)**:** 110 of the manifest's
+**In all** (on 17 November, before unit 5; with it, 119 of 931 rows: «22 November: unit 5»; 119 of 961 since the week tests' questions are rows too: «13 December»)**:** 110 of the manifest's
 736 rows have no clip: 69 by the rule (24 as the words of a nasal pair, 15 by their
 text, among them *okẽ* in two nasal pairs, and 30 by key, three of them named by the ear's test on what ships), 26
 left out by `--verify` (4 short clips by ear, 22 slow takes) and 15 clips that cannot be put together because a line
@@ -1681,9 +1830,10 @@ placement check, the level exam, the model in Hablar). Where the file could not 
 after a control began to wait, the written stand-in says «No se pudo cargar el audio», and what it has shown stays
 shown if the file arrives after all. Where the learner turned the voice off it says «Apagaste la voz sintética: … La
 activás de nuevo en Progreso.» The limit of 20 seconds is set by the files: the largest unit's, unit 5's since 22
-November, is 0.72 MB as a host sends it, 14.4 s at 400 kbit/s, the slowest line measured (there unit 1's, 0.45 MB, was
-in 9.5 s after it was asked for, and 2.5 s at 1.6 Mbit/s); 20 s leaves room down to about 290 kbit/s (down to 250
-while unit 4's 0.61 MB was the largest). A learner with a plan is sent the file of the
+November, is 0.74 MB as a host sends it since 13 December (0.72 before), 14.9 s at 400 kbit/s, the slowest line
+measured (there unit 1's, 0.45 MB, was in 9.5 s after it was asked for, and 2.5 s at 1.6 Mbit/s); 20 s leaves room
+down to about 300 kbit/s (down to 290 while unit 5's file was 0.72 MB, down to 250 while unit 4's 0.61 MB was the
+largest). A learner with a plan is sent the file of the
 unit in use, of the unit after it and of the speaking game ahead of time (1.03 MB as sent in a first session, where
 all seven files, 2.26 MB, went before), and the rest when its screen opens; Listening's «Más despacio 0.8×», for the
 nine lessons whose clip has no slower take, says «Todavía no hay versión lenta».
@@ -1764,7 +1914,7 @@ back as you heard it.
     its key under "keys" in `sound/silent.json`; if it is a line of a listening lesson, naming it silences the lesson,
     so say which word is wrong and whether the question can still be answered. A line you find right needs nothing.
 
-*La voz de mujer* (in the studio: «Qué voz grabás» → F; 528 lines; 20 of these 39 are heard wrong):
+*La voz de mujer* (in the studio: «Qué voz grabás» → F; 536 lines; 20 of these 39 are heard wrong):
 
 | Line in the studio | Key | Text | Independent recogniser | Large recogniser | Wrong for both in |
 |---|---|---|---|---|---|
@@ -1808,7 +1958,7 @@ back as you heard it.
 | 431 | `a1u05d4.p2.x3.l1` (heard in `a1u05d4.p2.x3`) | Asaje. | «asare» / «asaje» | «asale» | 1 of 3 |
 | 442 | `a1u05d5.p1.x2` | Ame'ẽ chipa mitãme. | «ame'ẽichipa mitáme» | «ame'ẽ chepa mitãme» | 3 of 3 |
 
-*La voz de hombre* (in the studio: «Qué voz grabás» → M; 80 lines; 8 of these 12 are heard wrong):
+*La voz de hombre* (in the studio: «Qué voz grabás» → M; 85 lines; 8 of these 12 are heard wrong):
 
 | Line in the studio | Key | Text | Independent recogniser | Large recogniser | Wrong for both in |
 |---|---|---|---|---|---|
@@ -1858,6 +2008,13 @@ ka'ãrũ», the large one «jajotopáta koka'ãvõ» and «…koka'árõ», wher
     said as an answer, «Siete.» and «Doce.», is the Spanish voice inside a Guarani exchange: does that pass? And the
     four exchanges where the woman's one-word answer is lower than the man's question (*Asajepyte*, *Asaje*, *Doce*,
     *Pyhare*).
+21. **The week tests' heard questions** («13 December: the week tests' heard questions»). Fifteen short lines, each
+    said alone and heard at most twice before the learner answers: `a1u01t.18.l0` to `a1u05t.20.l0` in
+    `sound/A1/voz` (two are lessons' own recordings, `a1u02d1.r1.l1` and `a1u04d1.r1.l6`). Is «Juan» whole at the end
+    of «Jajotopáta, Juan.», «Moõguipa reju, Juan?», «Ndepochýpa, Juan?» and «Ndépa chokokue, Juan?» (one recogniser
+    writes «hua», «hu am», «hu an»)? Is it *Ndépa*, or «ndéipa»? Is the y of *Ndepochýpa* a y, and the *i* of
+    *mandi'o* an i? And «Che rajy, mba'éichapa reiko?»: the address was put first because the voice says *rajy* as
+    «raje» at the end of a question. Does a father say it so?
 
 ## How to make the clips again
 
@@ -1916,6 +2073,26 @@ python3 tools/hear-sound.py sound/A1/voz --list                    # the lines b
   and `git status` is as before. 5 minutes 54 seconds, all but a few of them `make-sound.mjs`. One thing to know: a
   run with `--only` writes `tts-report.json` for the rows it was given, and the next run of the whole line writes it
   whole again, so the file changes once after such a run and not after that.
+- **Tried on 13 December, after the week tests' clips were in.** *Nothing changed*, the line as it stands above, in
+  the repository: no clip said, no line heard, no model loaded, all eight sound files «as they were» and
+  `mp3-heard.json` «as it was»; of the 727 files of `sound/` and `project/` not one differs afterwards, by checksum,
+  and `git status` is as before. 6 minutes 52 seconds, all but a few of them `make-sound.mjs`.
+- **A line of a test, said again by hand.** The ear's test does not say a line of a listening item again for its
+  letters alone («13 December: the week tests' heard questions» has the two cases). To choose a take by what ships,
+  make each candidate in a scratch folder as the line makes a clip, hear it as the app would play it, and put the
+  chosen one in the folder under its seed; then run the whole line once more.
+
+  ```
+  # mini.json: a copy of sound/A1/manifest.json whose "clips" are only the line's row and the key put together from it
+  python3 tools/make-tts.py --manifest mini.json --out /tmp/try3 --seed $((7919*3))          # the fourth seed of each row
+  node tools/make-sound.mjs /tmp/try3 --manifest /tmp/try3/manifest.json --out /tmp/try3/project --kind synthetic
+  python3 tools/hear-sound.py /tmp/try3 --project /tmp/try3/project --check --save        # what both wrote, three ways: /tmp/try3/mp3-heard.json
+  python3 tools/make-tts.py --out sound/A1/voz --verify --only a1u02t.19.l0 --redo --seed $((7919*2)) --tries 1
+  ```
+
+  On 13 December the candidates that had the seeds of the two takes in the folder gave those takes' hearings,
+  letter for letter: a scratch folder tells what the repository's files would say. The twelve seeds of the two lines
+  took 4 minutes 38 seconds.
 - **`tools/hear-sound.py`** needs the folder's list, its `takes.json` and the sound files that were made from it (it
   stops, naming `make-sound.mjs`, when the files lack a clip the list has), and both recognisers whenever a clip's MP3
   is new to its record; with one recogniser it judges nothing. `--check` judges and changes nothing (exit 1 when a
@@ -1937,7 +2114,8 @@ python3 tools/hear-sound.py sound/A1/voz --list                    # the lines b
   once, leaves nothing out by ear, and says so.
 - Time, on four shared CPUs with both recognisers: the 45 clips of 10 November took 5 minutes 36 seconds (three takes
   at most a clip); the 492 clips of the fix round, 46 minutes; the ten words of 16 November, one minute; the 136
-  clips of unit 5 on 22 November, 17 minutes 42 seconds, with two test suites running on the same machine. Without the
+  clips of unit 5 on 22 November, 17 minutes 42 seconds, with two test suites running on the same machine; the 13
+  clips of the week tests on 13 December, a minute and a half. Without the
   recognisers, 13 clips said again from `takes.json` took 1 minute 52 seconds on 16 November, most of it loading the
   two voices. `make-sound.mjs` took 2 minutes 19 seconds for the 440 clips on 10 November and 2 minutes 40 on 16
   November, with other work on the machine; since the levelling of 17 November, 5 to 6 minutes for the 438 (308 to
