@@ -274,13 +274,14 @@
 //      read. And a heard question, its clip sounding, when another tab erases everything: the goal screen at once,
 //      the sound stopped, no play and no mark written, in a tab that was not told either.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 53 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 66 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
-//   part N, ONLY=K part K, ONLY=L part L; I and V take about three minutes each, W two, Y about five, R about two,
-//   N about four, K about seventeen, L about four and a half. With ONLY=K, STEPS=K3,K5 runs the steps of part K
-//   whose names begin that way, and with ONLY=L, STEPS=L2,L5 those of part L; a number is a step's whole number,
-//   so STEPS=L1 is the step L1 alone, without L10 and those after it.)
+//   part N, ONLY=K part K, ONLY=L part L; I and W take about three and a half minutes each, V about two and a half,
+//   Y about six, R about ten, N about four, K about nineteen, L about five and a half: a run ends with a line of the
+//   minutes each of its parts took, which is where these come from. With ONLY=K, STEPS=K3,K5 runs the steps of
+//   part K whose names begin that way, with ONLY=L, STEPS=L2,L5 those of part L and with ONLY=R, STEPS=R9,R11 those
+//   of part R; a number is a step's whole number, so STEPS=L1 is the step L1 alone, without L10 and those after it.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails.
 // Chromium stands in for Safari (WebKit cannot run here): the user agent, the screen and touch are an iPhone's.
 'use strict';
@@ -11733,12 +11734,13 @@ async function partL(browser) {
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
    run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
    run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
-   says that the date changed. The whole run is given 60 minutes (it takes about 53), one or two parts 15. */
+   says that the date changed. The whole run is given 80 minutes (it takes about 66), one or two parts 35 (the two
+   longest, K and R, take about 30 together). */
 const dateOf = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 async function pastMidnight() {
   const now = new Date();
   const left = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
-  const need = (ONLY.length && ONLY.length <= 2 ? 15 : 60) * 6e4;
+  const need = (ONLY.length && ONLY.length <= 2 ? 35 : 80) * 6e4;
   if (left > need || process.env.FLOWS_NOWAIT) return;
   console.log(`midnight is ${Math.ceil(left / 6e4)} minute(s) away and this run counts days: it starts when the date has changed (FLOWS_NOWAIT=1 starts at once)`);
   await new Promise((r) => setTimeout(r, left + 5000));
@@ -11763,15 +11765,21 @@ async function pastMidnight() {
   parts.push(['N', partN]);
   parts.push(['K', partK]);
   parts.push(['L', partL]);
+  const took = [];
   for (const [name, fn] of parts) {
     if (!want(name)) continue;
+    const began = Date.now();
     try {
       const r = await fn(browser);
       if (r && r.ctx) await r.ctx.close();
     } catch (e) {
       ok(false, `part ${name} stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | '));
     }
+    took.push(name + ' ' + (Math.round((Date.now() - began) / 6e3) / 10).toFixed(1));
   }
+  /* how long each part took, in minutes: the usage note above says about how long they take, and this line is what
+     it is kept true with */
+  console.log('  minutes by part: ' + took.join(', '));
   part = 'E every screen';
   const how = SCREENS.map((n) => n + ': ' + (reached[n] ? reached[n].how + ' (' + reached[n].at + ')' : 'NOT REACHED'));
   console.log('  how each screen was reached:\n    ' + how.join('\n    '));
