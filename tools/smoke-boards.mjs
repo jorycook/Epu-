@@ -124,7 +124,11 @@ for (const f of files.sort()) {
 // «Every day keeps its name» is a property of the callout's layout and of the day titles together, so it is reckoned
 // here over every unit of every level as if all of them were written (the syllabus holds every title): each session
 // next in turn, and the week whole with its last session still the one in use (the callout that leads on to the next
-// week), each with and without a review waiting, on a plan of one session a day and on one that asks two. In no
+// week), each with and without a review waiting, on a plan of one session a day and on one that asks two. Each of
+// those again with the mission's row of a day sealed today, which makes the callout taller: the day done last in the
+// week on show (the day before the one that is next), and a day of another week (the last day of the week before:
+// the path gone on after the week's test; the row then has one more line, which names that week). The engine gives
+// a mission only for a written day that has a phrase to send, so for this reckoning every day has one. In no
 // state may a day of the week be left without its name (its label on the path, a row at the callout's foot, or the
 // callout's own title), and the callout stays between the week arrows and the week test's node. A title that breaks
 // this is found here when it is written, not on a learner's phone. (The greeting after days away and the card where
@@ -141,22 +145,32 @@ if (files.includes('Main.dc.html')) {
       const C = window.gnCourse;
       const T = C.today(C.now());
       const full = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
-      const res = { states: 0, units: 0, rows: 0, pairs: 0, bad: [] };
+      const res = { states: 0, units: 0, rows: 0, pairs: 0, missions: 0, beside: 0, three: 0, bad: [] };
+      /* for this reckoning every day has a mission (the engine gives one only for a written day with a phrase to send) */
+      const realMission = C.mission;
+      C.mission = function (sid, profile) { return realMission.call(C, sid, profile) || { sid: sid, gn: 'x', es: 'x', w: 'otro', place: '' }; };
       C.ORDER.forEach(function (lv) {
         C.setLevel(lv);
         const ss = C.sessions();
         const units = C.units().map(function (u) { return u.n; });
         res.units += units.length;
         units.forEach(function (u, at) {
-          for (let d = 1; d <= 8; d++) [0, 3].forEach(function (waits) { [1, 2].forEach(function (per) {
+          for (let d = 1; d <= 8; d++) [0, 3].forEach(function (waits) { [1, 2].forEach(function (per) { ['', 'same', 'other'].forEach(function (mission) {
             /* d 1 to 7: that session is next; 8: the week whole, its test still the session in use */
             if (d === 8 && at === units.length - 1) return;
             const done = {};
             const tests = {};
             ss.forEach(function (s) { if (s.unit < u || (s.unit === u && (d === 8 || (s.kind !== 'test' && s.day < d)))) { if (s.kind === 'test') tests[s.id] = { id: s.id, score: 15, of: 20 }; else done[s.id] = full; } });
             if (waits && !Object.keys(done).length) return;
+            /* the day sealed today: the one before the session that is next (the week's last, where the test is next
+               or the week is whole), or the last day of the week before */
+            if (mission === 'same' && d < 2) return;
+            if (mission === 'other' && !at) return;
+            const sealedId = !mission ? null : C.withLevel(lv, function () { return mission === 'same' ? C.sid(u, Math.min(6, d - 1)) : C.sid(units[at - 1], 6); });
             const plan = per === 2 ? { start: C.addDays(T, -2), target: C.addDays(T, Math.round(ss.length / 2) + 7), pace: 'fit', minutes: 30 } : { start: C.addDays(T, -30), target: null, pace: 'fit', minutes: 30 };
-            const app = C.view({ level: lv, started: true, plan: plan, done: done, tests: tests, exams: {}, mistakes: [], cur: d === 8 ? C.sid(u, 't') : null, typed: [], seen: [C.addDays(T, -1)] });
+            const state = { level: lv, started: true, plan: plan, done: done, tests: tests, exams: {}, mistakes: [], cur: d === 8 ? C.sid(u, 't') : null, typed: [], seen: [C.addDays(T, -1)] };
+            if (mission) Object.assign(state, { seen: [C.addDays(T, -1), T], sealed: { id: sealedId, on: T }, used: { log: [], more: 0 } });
+            const app = C.view(state);
             if (waits) app.review = { n: waits, due: waits, size: 16, done: 0, minutes: C.reviewMinutes(waits) };
             const v = new Component({ app: app, go: function () {}, save: function () {} }).renderVals();
             const card = v.card;
@@ -165,21 +179,27 @@ if (files.includes('Main.dc.html')) {
             const own = card.ownDay != null ? card.ownDay : v.nodes.map(function (n) { return n.title; }).indexOf(C.plain(card.title || '')) + 1;
             const lost = v.nodes.map(function (n, k) { return k < 6 && !n.showLabel && named.indexOf(k + 1) < 0 && own !== k + 1 ? k + 1 : 0; }).filter(Boolean);
             const top = parseFloat(card.top);
-            const where = lv + ' unit ' + u + ', ' + (d === 8 ? 'the week whole' : d === 7 ? 'the test next' : 'day ' + d + ' next') + (waits ? ', a review waiting' : '') + (per === 2 ? ', two sessions a day' : '');
+            const where = lv + ' unit ' + u + ', ' + (d === 8 ? 'the week whole' : d === 7 ? 'the test next' : 'day ' + d + ' next') + (waits ? ', a review waiting' : '') + (per === 2 ? ', two sessions a day' : '') + (mission === 'same' ? ', the mission of the day before' : mission === 'other' ? ', the mission of a day of the week before' : '');
+            /* the doors as they are drawn: each on its own row, or beside the button */
+            const doors = (card.dueRow ? 1 : 0) + (card.missionRow ? 1 : 0) + (card.ctaWide ? 1 : 0) + (card.pairDue ? 2 : 0) + (card.pairMission ? 2 : 0) + (card.trio ? 3 : 0);
             res.states += 1;
-            res.rows += named.length;
-            if (card.duePair) res.pairs += 1;
+            if (mission) { res.missions += 1; if (card.pairMission) res.beside += 1; if (card.trio) res.three += 1; }
+            else { res.rows += named.length; if (card.duePair) res.pairs += 1; }
             if (!card.open) res.bad.push(where + ': no callout that opens a session');
             else if (!!waits !== !!card.hasDue) res.bad.push(where + ': the review that waits has ' + (waits ? 'no row' : 'a row'));
+            else if (!!mission !== !!card.hasMission) res.bad.push(where + ': the mission of a day sealed today has ' + (card.hasMission ? 'a row' : 'no row'));
+            else if ((mission === 'other') !== !!card.hasMissionWeek) res.bad.push(where + ': the row of the mission ' + (card.hasMissionWeek ? 'names a week on the path of its own week' : 'does not name its week, on the path of another'));
             else if (lost.length) res.bad.push(where + ': no name for day ' + lost.join(', '));
+            else if (doors !== 1 + (waits ? 1 : 0) + (mission ? 1 : 0)) res.bad.push(where + ': ' + doors + ' doors are drawn');
             else if (top < 52 || top + card.h > 404) res.bad.push(where + ': the callout runs from ' + top + ' to ' + (top + card.h) + ', outside 52 to 404');
-          }); });
+          }); }); });
         });
       });
+      C.mission = realMission;
       return res;
     })()`, ctx, { filename: 'Main.dc.html' });
     if (out.bad.length) { bad++; console.log(`Main.dc.html [every day named]: ${out.bad.length} of ${out.states} states leave a day without its name, or the callout out of place:\n  ` + out.bad.slice(0, 12).join('\n  ') + (out.bad.length > 12 ? '\n  …' : '')); }
-    else console.log(`Main.dc.html [every day named]: ok (${out.states} states of the ${out.units} units of the six levels, as if all were written: ${out.rows} rows; the review stands beside the button in ${out.pairs})`);
+    else console.log(`Main.dc.html [every day named]: ok (${out.states} states of the ${out.units} units of the six levels, as if all were written. Without a mission, ${out.states - out.missions}: ${out.rows} rows; the review stands beside the button in ${out.pairs}. With the mission's row, ${out.missions}: its door stands beside the button in ${out.beside}, and the review's with it in ${out.three})`);
   } catch (e) {
     bad++;
     console.log(`Main.dc.html [every day named]: THROWS ${e && e.message ? e.message.split('\n')[0] : e}`);

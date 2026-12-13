@@ -49,7 +49,8 @@ unit, of grammar questions that name no page at all. Ids carry the level
 (`a1u01d4.d5`, `a1u01t.12`), so items never clash across levels.
 
 `smoke-boards.mjs` also reckons the week path for every week of the six levels as if all were written (each session
-next in turn, with and without a review waiting, on one session a day and on two), and fails when a day's title
+next in turn, with and without a review waiting, on one session a day and on two, without a mission and with the
+mission's row of a day sealed today, of the week on show and of the week before), and fails when a day's title
 would leave a day of the week without its name: a title written later cannot cost a day its name unseen.
 
 ## The app

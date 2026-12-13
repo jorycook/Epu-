@@ -5795,7 +5795,7 @@ async function partW(browser) {
     return {
       units,
       whole: units.filter((n) => ss.filter((s) => s.unit === n).every((s) => s.ready)),
-      sessions: ss.map((s) => ({ id: s.id, unit: s.unit, day: s.day, kind: s.kind, ready: s.ready, title: C.plain(s.title || '') })),
+      sessions: ss.map((s) => ({ id: s.id, unit: s.unit, day: s.day, kind: s.kind, ready: s.ready, title: C.plain(s.title || ''), mission: !!(s.ready && s.kind !== 'test' && C.mission && C.mission(s.id, null)) })),
       drill: ss.filter((s) => s.ready && s.kind === 'study').slice(0, 1).map((s) => C.day(s.id).grammar.drill.map((x) => x.id))[0] || [],
     };
   });
@@ -5825,6 +5825,7 @@ async function partW(browser) {
     const box = (el) => { const r = el.getBoundingClientRect(); return { top: (r.top - p.top) / k, bottom: (r.bottom - p.top) / k, left: (r.left - p.left) / k, right: (r.right - p.left) / k }; };
     const divs = [...path.querySelectorAll('div')];
     const card = divs.find((el) => el.style.position === 'absolute' && el.style.left === '150px' && el.style.width === '224px');
+    const spill = (a) => { const r = a.getBoundingClientRect(); return Math.max(0, ...[...a.querySelectorAll('span')].filter((sp) => !sp.children.length || [...sp.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())).map((sp) => { const q = sp.getBoundingClientRect(); return Math.max(r.left - q.left, q.right - r.right) / k; })); };
     const test = path.querySelector('a[href="WeekTest.dc.html"]');
     const label = document.querySelector('#gn-stage [data-gn-note="place"] [aria-live]');
     return {
@@ -5835,9 +5836,11 @@ async function partW(browser) {
       kicker: card ? card.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : '',
       labels: divs.filter((el) => el.style.position === 'absolute' && el.style.maxWidth).map((el) => Object.assign(box(el), { text: el.innerText.replace(/\s+/g, ' ').trim(), cut: el.children[1] ? el.children[1].scrollHeight - el.children[1].clientHeight : 0 })),
       rows: card ? [...card.querySelectorAll('[role="listitem"]')].map((el) => ({ text: el.innerText.replace(/\s+/g, ' ').trim(), name: (el.querySelector('[role="img"]') || el).getAttribute('aria-label') || '', cut: el.lastElementChild.scrollHeight - el.lastElementChild.clientHeight })) : [],
-      /* the callout's doors: the review that waits (its row, or its half of a row beside the button) and the button */
-      review: card ? [...card.querySelectorAll('a[href="Review.dc.html"]')].map((a) => Object.assign(box(a), { name: a.getAttribute('aria-label') || '', text: a.innerText.replace(/\s+/g, ' ').trim() })) : [],
-      cta: card ? [...card.querySelectorAll('a[href="Today.dc.html"], a[href="WeekTest.dc.html"]')].map((a) => Object.assign(box(a), { text: a.innerText.replace(/\s+/g, ' ').trim() })) : [],
+      /* the callout's doors: the review that waits (its row, or its place in a row beside the button), the mission of a
+         day sealed today (the same) and the button. `spill`: how far a door's words run past its own edge */
+      review: card ? [...card.querySelectorAll('a[href="Review.dc.html"]')].map((a) => Object.assign(box(a), { name: a.getAttribute('aria-label') || '', text: a.innerText.replace(/\s+/g, ' ').trim(), spill: spill(a) })) : [],
+      mission: card ? [...card.querySelectorAll('a[href="Today.dc.html"][aria-label^="Misión de hoy"]')].map((a) => Object.assign(box(a), { name: a.getAttribute('aria-label') || '', text: a.innerText.replace(/\s+/g, ' ').trim(), spill: spill(a) })) : [],
+      cta: card ? [...card.querySelectorAll('a[href="Today.dc.html"]:not([aria-label^="Misión de hoy"]), a[href="WeekTest.dc.html"]')].map((a) => Object.assign(box(a), { text: a.innerText.replace(/\s+/g, ' ').trim(), spill: spill(a) })) : [],
       testTop: test ? box(test).top : null,
       testOff: test ? test.getAttribute('aria-disabled') : null,
       links: path.querySelectorAll('a[href="Today.dc.html"]').length,
@@ -5990,6 +5993,10 @@ async function partW(browser) {
      one on a plan that asks two sessions a day (the callout at its tallest). The callout covers no label that is
      drawn, stays between the arrows and the week test's node, cuts no name short, keeps its doors (the review that
      waits, the button) at 44 px, and every day of the week is named: on the path, or at the callout's foot.
+     Each state is then looked at again with the mission's row of a day sealed today, which makes the callout
+     taller: the day done last (the one before the session that is next) and, with a week's first day next, the last
+     day of the week before, whose row names its week. There the mission's door is measured like the others, its
+     words and its name are read, and the same must hold: every day named, nothing cut, nothing covered.
      (tools/smoke-boards.mjs reckons the same over every unit of the six levels as if all were written.) */
   const due = K.drill.slice(0, 3).map((src, k) => ({ src, wrong: 'x', at: Date.now() - (k + 1) * DAY, step: 0, due: iso(0) }));
   /* (two a day over the sessions the plan lays out: the written ones, while the level is written in part) */
@@ -5999,24 +6006,47 @@ async function partW(browser) {
   let seen = 0;
   let namedRows = 0;
   let pairs = 0;
-  /* what is wrong with the path in a state, said into `bad`; titles: the names every day of the week must show */
-  const judge = (where, f, titles, waits) => {
-    seen += 1;
-    namedRows += f.rows.length;
+  /* …and with the mission's row: the states seen, the rows named, and how the mission's door stood (on a row of its
+     own, with a line for its week on another week's path; beside the button; beside it with the review's door) */
+  const badM = [];
+  const withRow = { seen: 0, rows: 0, own: 0, week: 0, beside: 0, three: 0 };
+  /* what is wrong with the path in a state, said into `bad` (into `badM` with the mission's row); titles: the names
+     every day of the week must show; mission: the day sealed today whose mission the callout offers, if any */
+  const judge = (where, f, titles, waits, mission) => {
+    const bad0 = bad;
+    {
+    const bad = mission ? badM : bad0;
+    if (mission) { withRow.seen += 1; withRow.rows += f.rows.length; } else { seen += 1; namedRows += f.rows.length; }
     if (!f.card) { bad.push(where + ': no callout'); return; }
     if (waits !== (f.review.length === 1)) bad.push(where + ': the review that waits has ' + f.review.length + ' doors in the callout');
     if (f.review.some((r) => !/^Antes de empezar: \d+ para repasar, /.test(r.name))) bad.push(where + ': the review\'s door does not say what waits: ' + f.review.map((r) => r.name).join(' | '));
     if (f.cta.length !== 1) bad.push(where + ': the callout has ' + f.cta.length + ' buttons to its session');
-    const doors = f.review.concat(f.cta);
+    if (!!mission !== (f.mission.length === 1)) bad.push(where + ': the mission of a day sealed today has ' + f.mission.length + ' doors in the callout');
+    const doors = f.review.concat(f.mission, f.cta);
     const small = doors.filter((x) => x.bottom - x.top < 43.5 || x.right - x.left < 43.5 || x.top < f.card.top || x.bottom > f.card.bottom || x.left < f.card.left || x.right > f.card.right);
     if (small.length) bad.push(where + ': a door of the callout is under 44 px, or outside it: ' + small.map((x) => x.text + ' ' + Math.round(x.right - x.left) + 'x' + Math.round(x.bottom - x.top)).join(' | '));
-    if (f.review.length === 1 && f.cta.length === 1) {
-      const r = f.review[0];
-      const c = f.cta[0];
-      const beside = Math.abs(r.top - c.top) < 1;
-      if (beside) pairs += 1;
-      /* side by side they do not touch; one above the other, the review comes first */
-      if (beside ? r.right > c.left - 3 : r.bottom > c.top - 3) bad.push(where + ': the review\'s door and the button overlap ' + JSON.stringify([r, c]));
+    const spilt = doors.filter((x) => x.spill > 0.5);
+    if (spilt.length) bad.push(where + ': a door\'s words run past its edge: ' + spilt.map((x) => x.text + ' by ' + x.spill.toFixed(1) + ' px').join(' | '));
+    /* side by side two doors do not touch, and the button is the last of its row; one above the other they do not
+       touch either, and the button is the lowest (the mission's row stands above the row of the review's door and
+       the button, where the review's door has gone beside the button and the mission's has not) */
+    doors.forEach((a, i) => doors.slice(i + 1).forEach((b2) => {
+      const beside = Math.abs(a.top - b2.top) < 1;
+      const last = f.cta.indexOf(b2) >= 0;
+      if (beside ? a.right > b2.left - 3 : last ? a.bottom > b2.top - 3 : a.bottom > b2.top - 3 && b2.bottom > a.top - 3) bad.push(where + ': two doors of the callout overlap, or the button is not the last of them ' + JSON.stringify([a, b2]));
+    }));
+    if (!mission && f.review.length === 1 && f.cta.length === 1 && Math.abs(f.review[0].top - f.cta[0].top) < 1) pairs += 1;
+    if (mission && f.mission.length === 1 && f.cta.length === 1) {
+      const m = f.mission[0];
+      const day = 'día ' + mission.day + (mission.other ? ' de la semana ' + mission.unit : '');
+      if (m.name !== 'Misión de hoy: usar con alguien una frase del ' + day + '. Abrir ese día') bad.push(where + ': the mission\'s door is named «' + m.name + '»');
+      const beside = Math.abs(m.top - f.cta[0].top) < 1;
+      const three = beside && f.review.length === 1 && Math.abs(f.review[0].top - f.cta[0].top) < 1;
+      /* its words: on a row of its own, the day, and the week where the week on show is another; beside the button,
+         the day, or the week in the day's place; beside the review's door as well, the day, or no day at all */
+      const words = !beside ? 'Misión de hoy Una frase del ' + day : three ? 'Misión ' + (mission.other ? 'de hoy' : 'Día ' + mission.day) : 'Misión de hoy ' + (mission.other ? 'Semana ' + mission.unit : 'Día ' + mission.day);
+      if (m.text !== words) bad.push(where + ': the mission\'s door reads «' + m.text + '», not «' + words + '»');
+      if (three) withRow.three += 1; else if (beside) withRow.beside += 1; else { withRow.own += 1; if (mission.other) withRow.week += 1; }
     }
     if (f.card.top < f.pill.bottom + 3.5 || f.card.bottom > f.testTop - 3.5) bad.push(where + ': the callout is not between the arrows and the test node ' + JSON.stringify(f.card));
     const under = f.labels.filter((l) => l.bottom > f.card.top + 0.5 && l.top < f.card.bottom - 0.5 && l.right > f.card.left);
@@ -6026,6 +6056,7 @@ async function partW(browser) {
     const lost = titles.map((t, k) => (f.text.includes(t) ? 0 : k + 1)).filter(Boolean);
     if (lost.length) bad.push(where + ': no name for day ' + lost.join(', '));
     if (!f.text.includes('Prueba de la semana')) bad.push(where + ': the week test is not named');
+    }
   };
   const onPath = async (url) => {
     await page.goto(BASE + url);
@@ -6043,14 +6074,25 @@ async function partW(browser) {
         if (waits && (!due.length || (u === K.whole[0] && d === 1))) continue;
         const st = at(u, Math.min(d, 7));
         if (d === 8) st.tests[sidOf(u, 't')] = result(u, 15);
-        f = await onPath(hook('Main', st, (waits ? '&m=' + enc(due) : '') + (two ? '&plan=' + enc(twoADay) : '') + (d === 8 ? '&cur=' + sidOf(u, 't') : '')));
-        judge(`week ${u}, ${d === 8 ? 'whole, its test the session in use' : d === 7 ? 'the test next' : 'day ' + d + ' next'}${waits ? ', a review waiting' : ''}${two ? ', two sessions a day' : ''}`, f, daysOf(u).map((s) => s.title), waits);
+        const url = hook('Main', st, (waits ? '&m=' + enc(due) : '') + (two ? '&plan=' + enc(twoADay) : '') + (d === 8 ? '&cur=' + sidOf(u, 't') : ''));
+        const where = `week ${u}, ${d === 8 ? 'whole, its test the session in use' : d === 7 ? 'the test next' : 'day ' + d + ' next'}${waits ? ', a review waiting' : ''}${two ? ', two sessions a day' : ''}`;
+        f = await onPath(url);
+        judge(where, f, daysOf(u).map((s) => s.title), waits);
         if (u === K.whole[K.whole.length - 1] && d === 7 && waits && !two) await shot(page, 'W04-test-day-review-waiting');
         if (u === K.whole[0] && d === 2 && waits && !two) await shot(page, 'W05-day-2-review-waiting');
+        /* the same state with the mission's row: the day done last, sealed today (with the first day next, the last
+           day of the week before), where the engine gives that day a mission */
+        const sealedDay = K.sessions.filter((x) => x.id === (d >= 2 ? sidOf(u, Math.min(6, d - 1)) : sidOf(K.units[K.units.indexOf(u) - 1], 6)))[0];
+        if (sealedDay && sealedDay.mission) {
+          f = await onPath(url + '&sealed=' + enc({ id: sealedDay.id, on: iso(0) }) + '&seen=' + enc([iso(-1), iso(0)]));
+          judge(where + ', the mission of ' + sealedDay.id, f, daysOf(u).map((s) => s.title), waits, { day: sealedDay.day, unit: sealedDay.unit, other: sealedDay.unit !== u });
+          if (u === K.whole[1] && d === 1 && waits && !two) await shot(page, 'W19-mission-of-the-week-before');
+        }
       }
     }
   }
   check(bad.length === 0 && namedRows > 0, `in each of the ${seen} states of the ${K.whole.length} whole weeks (every session next in turn and the week whole, with and without a review waiting, on one session a day and on two) every day of the week shows its name: on the path, or at the foot of the callout that covers its label (${namedRows} rows in all; the review beside the button in ${pairs})`, bad.slice(0, 8));
+  check(badM.length === 0 && withRow.seen > 0 && withRow.week > 0 && withRow.own + withRow.beside + withRow.three === withRow.seen, `and in each of the ${withRow.seen} of them looked at again with the mission's row of a day sealed today (${withRow.rows} rows): every day still shows its name, the mission's door is 44 px, inside the callout, its words whole, and it says which day it means: on a row of its own in ${withRow.own} (${withRow.week} on the path of another week than its day's, where it names that week: «Una frase del día 6 de la semana 1»), beside the button in ${withRow.beside}, beside it with the review's door in ${withRow.three}`, badM.slice(0, 8));
   /* The callout at its fullest, whatever titles the course has today: the level data is served with the titles of
      the second whole week made long (two lines each in a row), its first day next, a plan of two sessions a day and
      a review waiting. Every day is still named, and what gives way is seen: the review's door stands beside the
@@ -6072,6 +6114,40 @@ async function partW(browser) {
     await shot(page, 'W18-callout-review-beside-button');
     await tap(page, { sel: '#gn-stage a[href="Review.dc.html"]' }, 700);
     check((await screenOf(page)) === 'Review', 'and that door opens the review', await screenOf(page));
+    /* The same week with the mission of a day sealed today. The mission's row gives way last, after the review's
+       and the plan's line: its door then stands beside the button, and with a review waiting the three doors stand
+       in one row, each 44 px, none touching another, the words of each whole. On the path of another week than its
+       day's, the door beside the button names that week, and among three it names no day (there is no room for the
+       week, and a day's number alone would be taken for the week on show's) */
+    const sealedToday = (id) => '&sealed=' + enc({ id, on: iso(0) }) + '&seen=' + enc([iso(-1), iso(0)]);
+    const all = LONG.concat(daysOf(U)[5].title);
+    const last = daysOf(U)[5];
+    const lastBefore = K.sessions.filter((x) => x.id === sidOf(prevU, 6))[0];
+    if (last.mission && lastBefore && lastBefore.mission) {
+      const b0 = badM.length;
+      let t0 = Object.assign({}, withRow);
+      f = await onPath(hook('Main', at(U, 7), sealedToday(last.id)));
+      judge('week ' + U + ' with long titles, the test next, the mission of its day 6', f, all, false, { day: 6, unit: U, other: false });
+      check(badM.length === b0 && withRow.beside === t0.beside + 1 && f.mission[0].text === 'Misión de hoy Día 6' && f.cta[0].text === 'Empezar', 'with a week of long titles and the mission of a day sealed today, the mission\'s row gives way: its door stands beside the button («Misión de hoy · Día 6», «Empezar»), and every day is still named', { bad: badM.slice(b0), mission: f.mission, cta: f.cta, rows: f.rows.length });
+      await shot(page, 'W20-callout-mission-beside-button');
+      t0 = Object.assign({}, withRow);
+      f = await onPath(hook('Main', at(U, 7), '&m=' + enc(due) + sealedToday(last.id)));
+      judge('week ' + U + ' with long titles, the test next, a review waiting, the mission of its day 6', f, all, true, { day: 6, unit: U, other: false });
+      check(badM.length === b0 && withRow.three === t0.three + 1 && /^Antes Repasar \d+$/.test(f.review[0].text) && f.mission[0].text === 'Misión Día 6' && f.cta[0].text === 'Empezar', 'with a review waiting as well, the three doors stand in one row («Antes · Repasar 3», «Misión · Día 6», «Empezar»), each 44 px, and every day is still named', { bad: badM.slice(b0), review: f.review, mission: f.mission, cta: f.cta });
+      await shot(page, 'W21-callout-three-doors');
+      t0 = Object.assign({}, withRow);
+      f = await onPath(hook('Main', at(U, 1), sealedToday(lastBefore.id)));
+      judge('week ' + U + ' with long titles, day 1 next, the mission of the last day of week ' + prevU, f, all, false, { day: 6, unit: prevU, other: true });
+      check(badM.length === b0 && withRow.beside === t0.beside + 1 && f.mission[0].text === 'Misión de hoy Semana ' + prevU, 'on the path of the week after its day\'s, the mission\'s door beside the button names that week («Misión de hoy · Semana ' + prevU + '»)', { bad: badM.slice(b0), mission: f.mission });
+      t0 = Object.assign({}, withRow);
+      f = await onPath(hook('Main', at(U, 1), '&m=' + enc(due) + '&plan=' + enc(twoADay) + sealedToday(lastBefore.id)));
+      judge('week ' + U + ' with long titles, day 1 next, a review waiting, two sessions a day, the mission of the last day of week ' + prevU, f, all, true, { day: 6, unit: prevU, other: true });
+      check(badM.length === b0 && withRow.three === t0.three + 1 && f.mission[0].text === 'Misión de hoy' && f.mission[0].name === 'Misión de hoy: usar con alguien una frase del día 6 de la semana ' + prevU + '. Abrir ese día', 'and among three doors it names no day («Misión · de hoy»): its accessible name says the day and the week', { bad: badM.slice(b0), mission: f.mission });
+      await shot(page, 'W22-callout-three-doors-other-week');
+      await tap(page, { sel: '#gn-stage a[aria-label^="Misión de hoy"]' }, 700);
+      const dayPage = await text(page);
+      check((await screenOf(page)) === 'Today' && dayPage.includes('Semana ' + prevU + ' · Día 6') && /MISIÓN DE HOY/.test(dayPage), 'and that door opens the day it means, with its mission', dayPage.slice(0, 160));
+    } else pass('the long week\'s last day or the last day of the week before has no mission: the doors side by side are not looked at');
     await page.unroute(file);
   }
 

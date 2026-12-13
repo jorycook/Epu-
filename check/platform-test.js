@@ -596,7 +596,7 @@ async function wayStates(page) {
     const d2 = C.sid(P, 2);
     const list = ((C.day(d2).words || {}).words || []).filter((w) => w && w.id && w.es);
     const asks = list.length < 2 ? [] : S.shuffle(list, d2 + '|recall').map((w) => ({ gn: w.gn, es: C.plain(w.es) }));
-    return { P, U, X: units[units.indexOf(U) + 1] || 0, sessions: ss.length, laid: (function () { const w = C.written('A1'); return w.part ? w.sessions : w.of; })(), rules, d1: C.sid(P, 1), d2, asks, before: ss.filter((s) => s.unit < U && s.kind !== 'test').map((s) => s.id), tests: ss.filter((s) => s.unit < U && s.kind === 'test').map((s) => s.id), week: ss.filter((s) => s.unit === U && s.kind !== 'test').map((s) => s.id) };
+    return { P, U, X: units[units.indexOf(U) + 1] || 0, sessions: ss.length, laid: (function () { const w = C.written('A1'); return w.part ? w.sessions : w.of; })(), rules, d1: C.sid(P, 1), d2, asks, before: ss.filter((s) => s.unit < U && s.kind !== 'test').map((s) => s.id), lastBefore: ss.filter((s) => s.unit < U && s.kind !== 'test').pop().day, missions: ss.filter((s) => s.ready && s.kind !== 'test' && C.mission && C.mission(s.id, null)).map((s) => s.id), tests: ss.filter((s) => s.unit < U && s.kind === 'test').map((s) => s.id), week: ss.filter((s) => s.unit === U && s.kind !== 'test').map((s) => s.id) };
   });
   if (!k || k.rules.length < 2) return [];
   const whole = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
@@ -608,6 +608,8 @@ async function wayStates(page) {
   const WAY = { level: 'A1', plan, done: fill(k.before.concat(k.week.slice(0, 2))), tests, m, seen: [day(-1)] };
   const TEST = Object.assign({}, WAY, { done: fill(k.before.concat(k.week)) });
   const at = (scr, o) => '?gntest&screen=' + scr + address(o);
+  /* a day sealed today, its mission not marked as used */
+  const MISSION = (id) => ({ sealed: { id, on: day(0) }, seen: [day(-1), day(0)] });
   const round = (kq, kc, km) => at('Words', { level: 'A1', plan, done: Object.assign(fill([k.d1]), { [k.d2]: km ? { kq, kc, km } : { kq, kc } }), cur: k.d2 });
   /* the week path's callout at its fullest: the level data served with the titles of the learner's week made long
      (two lines each in a row of the callout), its first day next, two sessions a day and a review waiting: the
@@ -621,6 +623,13 @@ async function wayStates(page) {
     { scr: 'Main', label: 'a week behind, by the arrows', url: at('Main', WAY), taps: [{ aria: 'Semana anterior: semana ' + k.P }], says: 'Semana ' + k.P + ' de ', sel: '[aria-label^="Volver a tu semana"]' },
     { scr: 'Main', label: 'the week test next, a review waiting: the days named in the callout', url: at('Main', TEST), taps: [], says: 'para repasar', sel: '[role="list"][aria-label="También en esta semana"] [role="listitem"]' },
     { scr: 'Main', label: 'a week of long titles, two sessions a day, a review waiting: the review beside the button', url: at('Main', Object.assign({}, WAY, { plan: twoADay, done: fill(k.before) })), edit: longTitles, taps: [], says: 'Repasar ' + m.filter((x) => x.due <= day(0)).length, sel: '[role="list"][aria-label="También en esta semana"] [role="listitem"]' },
+    /* the mission of a day sealed today in that callout (the week's last day, the week test next): its row gives way
+       last, so in the week of long titles its door stands beside the button, and with a review waiting the three
+       doors stand in one row; and, in the course as it is, on the path of the week after its day's, where the row
+       names that week on a line of its own */
+    { scr: 'Main', label: 'a week of long titles, the test next, the mission of a day sealed today: its door beside the button', url: at('Main', Object.assign({}, TEST, MISSION(k.week[k.week.length - 1]), { m: [] })), edit: longTitles, needs: k.week[k.week.length - 1], taps: [], says: 'Misión de hoy', sel: 'a[aria-label^="Misión de hoy: usar con alguien una frase del día ' + k.week.length + '."] + a[href="WeekTest.dc.html"]' },
+    { scr: 'Main', label: 'a week of long titles, the test next, a review waiting, the mission of a day sealed today: three doors in one row', url: at('Main', Object.assign({}, TEST, MISSION(k.week[k.week.length - 1]))), edit: longTitles, needs: k.week[k.week.length - 1], taps: [], says: 'Repasar ' + m.filter((x) => x.due <= day(0)).length, sel: 'a[href="Review.dc.html"] + a[aria-label^="Misión de hoy: usar con alguien una frase del día ' + k.week.length + '."] + a[href="WeekTest.dc.html"]' },
+    { scr: 'Main', label: 'the first day of a week next, the mission of the last day of the week before: the row names that week', url: at('Main', Object.assign({}, WAY, MISSION(k.before[k.before.length - 1]), { done: fill(k.before), m: [] })), needs: k.before[k.before.length - 1], taps: [], says: 'de la semana ' + k.P, sel: 'a[aria-label="Misión de hoy: usar con alguien una frase del día ' + k.lastBefore + ' de la semana ' + k.P + '. Abrir ese día"]' },
     { scr: 'Progress', label: 'the map of the level', url: at('Progress', WAY), taps: [{ sel: 'button[aria-haspopup="dialog"][aria-label$="Abrir el mapa del nivel"]' }], says: 'El mapa del nivel A1', sel: '[role="dialog"] [role="group"] a' },
     { scr: 'Notebook', label: 'Mis palabras', url: at('Notebook', WAY), taps: [{ text: 'Mis palabras' }], says: 'SEMANA ' + k.U, sel: 'button[aria-labelledby^="gn-nb-escuchar "]' },
     { scr: 'Notebook', label: 'Mis palabras, the voice off, a word tapped', url: at('Notebook', Object.assign({}, WAY, { voice: 'off' })), taps: [{ text: 'Mis palabras' }, { sel: 'button[aria-labelledby^="gn-nb-escuchar "]' }], says: 'Apagaste la voz sintética', sel: '[role="status"]' },
@@ -640,7 +649,8 @@ async function wayStates(page) {
     /* two words missed (the second and the fourth prompt: their marks are kept with the round's place) */
     out.push({ scr: 'Words', label: 'the words asked back, the round over, two missed and marked', url: round(n, n - 2, 10), taps: [], says: 'Las que faltaron tienen el borde punteado', sel: 'button' });
   }
-  return out;
+  /* (a state with the mission of a day is looked at only while the engine gives that day one) */
+  return out.filter((x) => !x.needs || k.missions.indexOf(x.needs) >= 0);
 }
 /* into one of those states: its address, then its taps (a control by its accessible name, by a selector, or a
    button by its whole text). → what is wrong, or '' */
@@ -2606,13 +2616,39 @@ async function fontsUsed(page, cdp, facts) {
         const top = (card.getBoundingClientRect().top - path.getBoundingClientRect().top) / k;
         return gap < 3.95 || top < -0.5 ? `the callout starts at ${top.toFixed(1)} and ends ${gap.toFixed(1)} px above the week-test node (4 are kept)` : '';
       };
+      /* …and where the callout opens a day or a test, the mission's door is 44 px and every day of the week on show
+         keeps its name beside the taller callout: on the path, at the callout's foot, or as the callout's own title,
+         and no label is drawn under it. (The card where the written path ends names the days it has room for, with
+         the row as without it: its floor alone is measured.) */
+      const namedFits = () => {
+        const C = window.gnCourse;
+        const node = document.querySelector('#gn-stage a[href="WeekTest.dc.html"][aria-label^="Día 7"]');
+        const path = node && node.parentElement;
+        const card = path && [...path.children].find((el) => el.tagName === 'DIV' && el.style.left === '150px' && el.style.width === '224px');
+        if (!node || !card) return 'no callout or no week-test node found';
+        const k = path.getBoundingClientRect().height / path.offsetHeight;
+        const c = card.getBoundingClientRect();
+        const gap = (node.getBoundingClientRect().top - c.bottom) / k;
+        const top = (c.top - path.getBoundingClientRect().top) / k;
+        if (gap < 3.95 || top < -0.5) return `the callout starts at ${top.toFixed(1)} and ends ${gap.toFixed(1)} px above the week-test node (4 are kept)`;
+        const door = card.querySelector('a[aria-label^="Misión de hoy"]');
+        const d = door && door.getBoundingClientRect();
+        if (!door || d.width / k < 43.5 || d.height / k < 43.5 || d.left < c.left || d.right > c.right) return 'the mission\'s door is missing, under 44 px or outside the callout';
+        const week = /Semana (\d+) de \d+/.exec(document.querySelector('#gn-stage').textContent || '');
+        if (!week) return 'the path does not say which week it shows';
+        const text = path.innerText.replace(/\s+/g, ' ');
+        const lost = C.sessions().filter((x) => x.unit === +week[1] && x.kind !== 'test' && !text.includes(C.plain(x.title || ''))).map((x) => x.day);
+        if (lost.length) return 'no name for day ' + lost.join(', ') + ' of week ' + week[1];
+        const under = [...path.children].filter((el) => { const r = el.getBoundingClientRect(); return el.tagName === 'DIV' && !!el.style.maxWidth && r.bottom > c.top + 0.5 && r.top < c.bottom - 0.5 && r.right > c.left; }).length;
+        return under ? under + ' labels are drawn under the callout' : '';
+      };
       {
         const mid = W.days[Math.min(2, W.days.length - 1)];
         const due = [{ src: D1.drill[0].id, wrong: 'x', at: Date.now() - 864e5, step: 0, due: day(0) }];
-        await seeState('Main', `the mission of a day sealed today, ${mid.id}`, hook('Main', onPath(sealedNow(mid))), [], 'Misión de hoy', gapFits);
-        await seeState('Main', `the mission, and a review due, ${mid.id}`, hook('Main', onPath(sealedNow(mid, { m: due }))), [], 'Misión de hoy', gapFits);
+        await seeState('Main', `the mission of a day sealed today, ${mid.id}`, hook('Main', onPath(sealedNow(mid))), [], 'Misión de hoy', namedFits);
+        await seeState('Main', `the mission, and a review due, ${mid.id}`, hook('Main', onPath(sealedNow(mid, { m: due }))), [], 'Misión de hoy', namedFits);
         const lastOf = W.units.length ? byId(W.units[0].last) : null;
-        if (lastOf) await seeState('Main', `the mission, the week test next, ${lastOf.id}`, hook('Main', onPath(sealedNow(lastOf))), [], 'Misión de hoy', gapFits);
+        if (lastOf) await seeState('Main', `the mission, the week test next, ${lastOf.id}`, hook('Main', onPath(sealedNow(lastOf))), [], 'Misión de hoy', namedFits);
         const end = W.days[W.days.length - 1];
         const st = onPath(sealedNow(end));
         W.units.forEach((u) => { st.tests[u.test] = result(u.test); });

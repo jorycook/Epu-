@@ -173,7 +173,11 @@ never ends below y 404 of the path, 4 px above the week-test node:
   for that day; its «Lo usé» is not marked): one more row above the button, indigo tint (`#E8ECFB`), 44 px, "Misión de
   hoy" over "Una frase del día 3", → that day's page, where the phrase, «Copiar» and «Lo usé» are. The card with no
   button carries the row too, under its line. Once «Lo usé» is marked the row is gone, and the next day too (the day's
-  own page keeps its mission). The callout's height counts the row (54 px) and its floor holds.
+  own page keeps its mission). On the path of another week than that day's (the week's test taken the same day and
+  the path gone on to the next week) the row says which week's day it means, as its accessible name does: "Una frase
+  del día 6" over "de la semana 1", a line of its own because the whole phrase is wider than the row, and the row is
+  58 px. The callout's height counts the row (54 px, 68 with that line) and its floor holds; where the row would cost
+  a day its name, its door goes beside the button (what gives way, below).
 - A day of return (`app.days.away` ≥ 2: two days or more without study and nothing done yet today): the kicker gives way
   to the comeback mark (the up arrow in a teal ring) and "Opu'ã · Se levantó", the title is "¡Volviste!", the line
   offers something short ("Empezá con algo corto: 4 para repasar, 2 minutos."; a sitting of more than five minutes is
@@ -253,19 +257,36 @@ takes a step only if it leaves fewer days unnamed:
    review's door on the accent tint, "Antes" over "Repasar 3" (its name is the row's: "Antes de empezar: 3 para
    repasar, unos 2 minutos. Abrir el repaso"), and the button, "Empezar". The callout is 54 px shorter and both
    doors stay;
-3. the plan's line ("Tu plan pide 2 sesiones por día."), which nothing else says.
+3. the plan's line ("Tu plan pide 2 sesiones por día."), which nothing else says;
+4. with the mission of a day sealed today, the mission's row, last: its door stands beside the button, one row of
+   two 44-px controls, on the row's indigo tint, "Misión de hoy" over "Día 6" (its name stays the row's: "Misión de
+   hoy: usar con alguien una frase del día 6. Abrir ese día"), and the button, "Empezar". With the review's door
+   beside the button already, the three stand in one row: "Antes" over "Repasar 3", "Misión" over "Día 6", and
+   "Empezar" at 13 px. The callout is then as tall as without a mission. On the path of another week than the
+   mission's day's, a day's number alone would be taken for that week's: the door beside the button says the week
+   in the day's place ("Misión de hoy" over "Semana 1"), and among three doors, where the week has no room, it
+   names no day ("Misión" over "de hoy"); its accessible name says both.
+After a step that was taken the steps not taken are tried again in this order, and where none uncovers a name
+alone, together (the two doors at once, then all that is left).
 With these no state leaves a day unnamed: each session of a week next in turn, and the week whole with its callout
-leading on, with and without a review waiting, on a plan of one session a day and of two. That is a property of the
-layout and of the titles together, so it is checked wherever a title can change it: `tools/smoke-boards.mjs`
-reckons every unit of the six levels as if all were written (it prints how many states that is, and in how many of
-them step 2 is taken) and fails when a title would cost a day its name; `check/flows-test.js` measures the same in
-the browser on every whole week, and once more with a week of long titles served in the level data's place, where
-the review's door stands beside the button. What this does not reach: the two tall callouts,
+leading on, with and without a review waiting, on a plan of one session a day and of two, without a mission, with
+the mission of the day done last in the week on show and with the mission of the last day of the week before. That
+is a property of the layout and of the titles together, so it is checked wherever a title can change it:
+`tools/smoke-boards.mjs` reckons every unit of the six levels as if all were written and every day had a mission
+(it prints how many states that is, in how many of them step 2 is taken, and in how many the mission's door stands
+beside the button, alone or with the review's) and fails when a title would cost a day its name;
+`check/flows-test.js` measures the same in the browser on every whole week, with and without the mission's row,
+and once more with a week of long titles served in the level data's place, where the review's door, the mission's
+door and the three together stand beside the button. In the course as it is written today the mission's row keeps
+its full width in every state of its own week (the steps before it are enough), and its door goes beside the
+button only on the path of the week after, in a state or two. What this does not reach: the two tall callouts,
 the greeting with its buttons ("¡Volviste!") and the card where the written path ends (its tiles, and the mini
 exam's), have no room for every row and name the days they can, in the order above (in A1's first four weeks:
 after a week or more away with a review waiting, three or four of the six days stay unnamed; after fewer days, one
-or two; where the path ends with a mini exam open, four). Naming them all needs those two cards made shorter, which
-is their own design and was not touched.
+or two; where the path ends with a mini exam open, four). The mission's row on the card where the path ends takes
+its room from the names, as the tiles do: in A1's last written week, on the day its last day is sealed and its
+test taken, four of the six days stay unnamed where two did, and with a mini exam open all six. Naming them all
+needs those two cards made shorter, which is their own design and was not touched.
 
 **Today**: Yaoki's layout. Header "Semana 1 · Día 4" (derive from `app.session`, not the id). Kicker "HOY · TRES LECCIONES"
 ("SIGUIENTE · TRES LECCIONES" for a day opened ahead of its date) and, while the day is still to do or under way, about how

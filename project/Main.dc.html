@@ -102,9 +102,11 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden"><span><sc-for list="{{ card.titleSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></div>
 <sc-if value="{{ card.hasSub }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 500; color: #5A6382; line-height: 1.45">{{ card.sub }}</div></sc-if>
 <sc-if value="{{ card.dueRow }}" hint-placeholder-val="{{ true }}"><a href="Review.dc.html" onClick="{{ toReview }}" aria-label="{{ card.dueAria }}" style="margin-top: 6px; min-height: 44px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #FCE4EE; color: #1B2440; display: flex; align-items: center; gap: 4px"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #B02A63; white-space: nowrap">{{ card.dueHead }}</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.dueLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B02A63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
-<sc-if value="{{ card.hasMission }}" hint-placeholder-val="{{ false }}"><a href="Today.dc.html" onClick="{{ card.toMission }}" aria-label="{{ card.missionAria }}" style="margin-top: 6px; min-height: 44px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #E8ECFB; color: #1B2440; display: flex; align-items: center; gap: 4px"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #2F4FD0; white-space: nowrap">Misión de hoy</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
+<sc-if value="{{ card.missionRow }}" hint-placeholder-val="{{ false }}"><a href="Today.dc.html" onClick="{{ card.toMission }}" aria-label="{{ card.missionAria }}" style="margin-top: 6px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #E8ECFB; color: #1B2440; display: flex; align-items: center; gap: 4px; min-height: {{ card.missionMin }}"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #2F4FD0; white-space: nowrap">Misión de hoy</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionLine }}</span><sc-if value="{{ card.hasMissionWeek }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionWeek }}</span></sc-if></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
 <sc-if value="{{ card.ctaWide }}" hint-placeholder-val="{{ true }}"><a href="{{ card.href }}" onClick="{{ card.go }}" style="margin-top: 6px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap"><span><sc-if value="{{ card.hasCtaGn }}" hint-placeholder-val="{{ true }}"><span lang="gn">{{ card.ctaGn }}</span> · </sc-if>{{ card.cta }}</span></a></sc-if>
-<sc-if value="{{ card.duePair }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; display: flex; gap: 6px"><a href="Review.dc.html" onClick="{{ toReview }}" aria-label="{{ card.dueAria }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 8px; border-radius: 12px; background: #FCE4EE; color: #1B2440; display: flex; flex-direction: column; justify-content: center; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #B02A63; white-space: nowrap">Antes</span><span style="font-size: 13px; font-weight: 800; white-space: nowrap">{{ card.dueShort }}</span></a><a href="{{ card.href }}" onClick="{{ card.go }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ card.cta }}</a></div></sc-if>
+<sc-if value="{{ card.pairDue }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; display: flex; gap: 6px"><a href="Review.dc.html" onClick="{{ toReview }}" aria-label="{{ card.dueAria }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 8px; border-radius: 12px; background: #FCE4EE; color: #1B2440; display: flex; flex-direction: column; justify-content: center; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #B02A63; white-space: nowrap">Antes</span><span style="font-size: 13px; font-weight: 800; white-space: nowrap">{{ card.dueShort }}</span></a><a href="{{ card.href }}" onClick="{{ card.go }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ card.cta }}</a></div></sc-if>
+<sc-if value="{{ card.pairMission }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; display: flex; gap: 6px"><a href="Today.dc.html" onClick="{{ card.toMission }}" aria-label="{{ card.missionAria }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 7px; border-radius: 12px; background: #E8ECFB; color: #1B2440; display: flex; flex-direction: column; justify-content: center; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #2F4FD0; white-space: nowrap">Misión de hoy</span><span style="font-size: 13px; font-weight: 800; white-space: nowrap">{{ card.missionShort }}</span></a><a href="{{ card.href }}" onClick="{{ card.go }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ card.cta }}</a></div></sc-if>
+<sc-if value="{{ card.trio }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; display: flex; gap: 4px"><a href="Review.dc.html" onClick="{{ toReview }}" aria-label="{{ card.dueAria }}" style="flex: 0 0 auto; height: 44px; box-sizing: border-box; padding: 0 5px; border-radius: 12px; background: #FCE4EE; color: #1B2440; display: flex; flex-direction: column; justify-content: center; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #B02A63; white-space: nowrap">Antes</span><span style="font-size: 12px; font-weight: 800; white-space: nowrap">{{ card.dueShort }}</span></a><a href="Today.dc.html" onClick="{{ card.toMission }}" aria-label="{{ card.missionAria }}" style="flex: 0 0 auto; min-width: 44px; height: 44px; box-sizing: border-box; padding: 0 5px; border-radius: 12px; background: #E8ECFB; color: #1B2440; display: flex; flex-direction: column; justify-content: center; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #2F4FD0; white-space: nowrap">Misión</span><span style="font-size: 12px; font-weight: 800; white-space: nowrap">{{ card.missionTiny }}</span></a><a href="{{ card.href }}" onClick="{{ card.go }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ card.cta }}</a></div></sc-if>
 <sc-for list="{{ card.more }}" as="m" hint-placeholder-count="0"><a href="{{ m.href }}" onClick="{{ m.go }}" style="margin-top: 4px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; border: 2px solid #DDE1EC; color: #1B2440; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ m.label }}</a></sc-for>
 <sc-if value="{{ card.hasNames }}" hint-placeholder-val="{{ false }}">
 <div role="list" aria-label="También en esta semana" style="margin-top: 4px; padding-top: 4px; border-top: 1px solid #DDE1EC; display: flex; flex-direction: column; gap: 3px">
@@ -124,7 +126,7 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <sc-if value="{{ card.plain }}" hint-placeholder-val="{{ true }}"><div style="font-size: 11px; font-weight: 800; white-space: nowrap; color: {{ card.kickerInk }}">{{ card.kicker }}</div></sc-if>
 <div lang="{{ card.lang }}" style="font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden"><span><sc-for list="{{ card.titleSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></div>
 <div style="font-size: 12px; font-weight: 500; color: #5A6382; line-height: 1.45">{{ card.note }}</div>
-<sc-if value="{{ card.hasMission }}" hint-placeholder-val="{{ false }}"><a href="Today.dc.html" onClick="{{ card.toMission }}" aria-label="{{ card.missionAria }}" style="margin-top: 6px; min-height: 44px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #E8ECFB; color: #1B2440; display: flex; align-items: center; gap: 4px"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #2F4FD0; white-space: nowrap">Misión de hoy</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
+<sc-if value="{{ card.missionRow }}" hint-placeholder-val="{{ false }}"><a href="Today.dc.html" onClick="{{ card.toMission }}" aria-label="{{ card.missionAria }}" style="margin-top: 6px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #E8ECFB; color: #1B2440; display: flex; align-items: center; gap: 4px; min-height: {{ card.missionMin }}"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #2F4FD0; white-space: nowrap">Misión de hoy</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionLine }}</span><sc-if value="{{ card.hasMissionWeek }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionWeek }}</span></sc-if></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
 <sc-if value="{{ card.hasFirst }}" hint-placeholder-val="{{ false }}"><a href="Levels.dc.html" onClick="{{ card.toFirst }}" style="margin-top: 6px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ card.firstLabel }}</a></sc-if>
 <sc-if value="{{ card.hasMini }}" hint-placeholder-val="{{ false }}"><a href="ExamTab.dc.html" onClick="{{ toExamTab }}" aria-label="{{ card.miniAria }}" style="margin: 6px 0 3px; height: 44px; box-sizing: border-box; padding: 0 6px 0 9px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #F2B43A; color: #1B2440; display: flex; align-items: center; gap: 7px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 13px; font-weight: 800; white-space: nowrap">{{ card.miniTitle }}</span><span style="font-size: 11px; font-weight: 700; white-space: nowrap">{{ card.miniLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
 <sc-if value="{{ card.hasMeanwhile }}" hint-placeholder-val="{{ false }}">
@@ -205,6 +207,10 @@ const ROWS_HEAD = 13;
 /* what the review's row adds to the callout (its 4-px gap, 6 above it, 44 px): what the callout gains when that row
    and the button stand side by side */
 const DUE_H = 54;
+/* what the mission's row adds to it (the same: its 4-px gap, 6 above it, 44 px), and what the row gains with the
+   line that names its week, on the path of another week (one more line of 14 px: a row of 58) */
+const MISSION_H = 54;
+const MISSION_WEEK = 14;
 /* how many lines a text takes in a width, word by word (the engine knows how wide the interface face sets each) */
 const wrapLines = (C, text, px, width) => {
 let lines = 1;
@@ -466,17 +472,31 @@ Object.assign(card, { back: true, plain: false, hasDue: false, title: '¡Volvist
 if (card.hasMeanwhile && returned) Object.assign(card, { back: true, plain: false, title: '¡Volviste!', lang: 'es', h: tall(60 + 20 + SMALL * fits(card.note, 6.4, 192, 3)) + 129 + (card.hasMini ? 57 : 0) });
 /* The mission of a day sealed today (app.sealed: the day sealed last and its date; gnCourse.mission: one phrase of that
    day to use with someone), while it is not marked as used: one more row of the callout, which opens that day's page,
-   where the phrase, «Copiar» and «Lo usé» are. Tomorrow the row is gone: the day's own page keeps its mission. */
+   where the phrase, «Copiar» and «Lo usé» are. Tomorrow the row is gone: the day's own page keeps its mission.
+   On the path of another week than that day's (the week just finished, its test taken, and the path gone on to the
+   next) the row says which week's day it means, as its accessible name does: «Una frase del día 6» alone would read as
+   the day 6 of the week on show. The whole phrase is wider than the row, so the week has a line of its own («de la
+   semana 1»), and the row is that line taller. */
 const sealedId = app.sealed && app.sealed.on === today && C.levelOf(app.sealed.id) === lv ? app.sealed.id : null;
 const sealedAt = sealedId ? (st.plan || []).filter((x) => x.id === sealedId)[0] || null : null;
-const mission = sealedAt && C.mission && ((app.used && app.used.sids) || []).indexOf(sealedId) < 0 ? C.mission(sealedId, app.profile || null) : null;
+const mission = !card.none && sealedAt && C.mission && ((app.used && app.used.sids) || []).indexOf(sealedId) < 0 ? C.mission(sealedId, app.profile || null) : null;
+const otherWeek = !!sealedAt && sealedAt.unit !== unit.n;
+const missionH = mission ? MISSION_H + (otherWeek ? MISSION_WEEK : 0) : 0;
 Object.assign(card, {
 hasMission: !!mission,
 missionLine: sealedAt ? 'Una frase del día ' + sealedAt.day : '',
-missionAria: sealedAt ? 'Misión de hoy: usar con alguien una frase del día ' + sealedAt.day + (sealedAt.unit !== unit.n ? ' de la semana ' + sealedAt.unit : '') + '. Abrir ese día' : '',
+hasMissionWeek: otherWeek,
+missionWeek: otherWeek ? 'de la semana ' + sealedAt.unit : '',
+missionMin: 44 + (otherWeek ? MISSION_WEEK : 0) + 'px',
+/* the door's words where it stands beside the button (see what gives way, below): its day, or its week where the
+   week on show is another, since a day's number alone would be taken for that week's; beside the review's door as
+   well there is room for the day and for no more, and on another week's path the door names no day at all */
+missionShort: !sealedAt ? '' : otherWeek ? 'Semana ' + sealedAt.unit : 'Día ' + sealedAt.day,
+missionTiny: !sealedAt ? '' : otherWeek ? 'de hoy' : 'Día ' + sealedAt.day,
+missionAria: sealedAt ? 'Misión de hoy: usar con alguien una frase del día ' + sealedAt.day + (otherWeek ? ' de la semana ' + sealedAt.unit : '') + '. Abrir ese día' : '',
 toMission: sealedAt ? open(sealedAt) : later,
 });
-if (card.hasMission) card.h += 54;
+card.h += missionH;
 /* the callout's title, in pieces like a label's (a day's title may quote Guarani); a unit's Guarani name is one piece,
    and the box that holds it is lang="gn" already */
 card.titleSegs = card.lang === 'gn' ? [{ t: card.title, gn: true, es: false }] : C.mixed(card.title);
@@ -544,23 +564,46 @@ let best = card.none ? null : seat(card.h);
    2. With a review waiting, the review's row and the button stand side by side, in one row of two 44-px controls
       («Antes · Repasar 3» and «Empezar»): the callout is 54 px shorter and both doors stay.
    3. The plan's line («Tu plan pide 2 sesiones por día.»), which nothing else says.
-   With these, no state of any week of the six levels leaves a day unnamed, whatever its titles are today
-   (tools/smoke-boards.mjs reckons them all, with and without a review waiting, and fails when one would) */
+   4. With the mission of a day sealed today, the mission's row gives way last, in the same way as the review's: its
+      door stands beside the button («Misión de hoy · Día 6» and «Empezar»), or, with the review's door there
+      already, the three stand in one row («Antes · Repasar 3», «Misión · Día 6», «Empezar»), each 44 px or more.
+      The callout is then as tall as without a mission.
+   After a step that was taken the steps not taken are tried again, in this order, and where none uncovers a name
+   alone, together: the two doors at once, then all that is left. With these, no state of any week of the six levels
+   leaves a day unnamed, whatever its titles are today
+   (tools/smoke-boards.mjs reckons them all, with and without a review waiting, without a mission, with the mission of
+   a day of the week on show and with one of another week, and fails when one would) */
 card.duePair = false;
+card.missionPair = false;
 const give = (less, then) => {
 if (!best || !best.lost || !(less > 0)) return;
 const slim = seat(card.h - less);
 if (slim.lost < best.lost) { best = slim; card.h -= less; then(); }
 };
 const noSub = () => { card.sub = ''; card.hasSub = false; card.subH = 0; };
+const dueBeside = () => { card.duePair = true; };
+const missionBeside = () => { card.missionPair = true; };
+const dueLeft = () => (card.hasDue && !card.duePair ? DUE_H : 0);
+const missionLeft = () => (card.hasMission && !card.missionPair ? missionH : 0);
 if (card.open && !card.back) {
+for (let turn = 0; turn < 6 && best && best.lost; turn++) {
+const was = best.lost;
 if (card.subSoft) give(card.subH, noSub);
-give(card.hasDue ? DUE_H : 0, () => { card.duePair = true; });
+give(dueLeft(), dueBeside);
 give(card.subH, noSub);
+give(missionLeft(), missionBeside);
+if (best.lost === was) break;
 }
-/* the review's row as it is drawn: on its own above the button, or beside it */
+if (dueLeft() && missionLeft()) give(dueLeft() + missionLeft(), () => { dueBeside(); missionBeside(); });
+if (dueLeft() + missionLeft() + card.subH > Math.max(dueLeft(), missionLeft(), card.subH)) give(dueLeft() + missionLeft() + card.subH, () => { if (dueLeft()) dueBeside(); if (missionLeft()) missionBeside(); noSub(); });
+}
+/* the doors as they are drawn: the review's row and the mission's on their own above the button, or beside it */
 card.dueRow = card.hasDue && !card.duePair;
-card.ctaWide = !card.duePair;
+card.missionRow = card.hasMission && !card.missionPair;
+card.ctaWide = !card.duePair && !card.missionPair;
+card.pairDue = card.duePair && !card.missionPair;
+card.pairMission = card.missionPair && !card.duePair;
+card.trio = card.duePair && card.missionPair;
 card.dueShort = 'Repasar ' + rv.n;
 const top = best ? best.top : 0;
 card.top = top + 'px';
