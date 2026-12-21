@@ -4602,6 +4602,35 @@ async function partR(browser) {
     await ctx.close();
   });
 
+  await step('R22 this build beside the site published before it', async () => {
+    /* A copy of the app keeps off a save that says a higher form number, or the same form and more course at some
+       level (R11, R14): it shows what it understands and saves nothing. So a build with a lower form number than the
+       site published before it, or with the same form and fewer written sessions at some level, would keep every
+       learner of that site off their own progress. The build refuses to make one (build.mjs; epua-app/check/
+       app-check.js checks that it does). Here the built site under test is held against the site published before it,
+       however it was made: docs/ of the last commit of this repository that has one, run at this build's address.
+       The form number is the one each build's gn-app.js names and, for this build, the one its saves carry (FORM:
+       part A checks that against a save); the measure is counted by each build's own engine. */
+    let commit = '';
+    try { commit = String(require('child_process').execSync('git log -1 --format=%h -- docs', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] })).trim(); } catch (e) { commit = ''; }
+    if (!commit) { skip('the last commit with docs/ cannot be read from this repository\'s history here (no git, or no history): this build was not held against the site published before it'); return; }
+    const dir = builtBefore(commit);
+    if (!dir) return;
+    const formOf = (folder) => { let text = ''; try { text = fs.readFileSync(path.join(folder, 'assets', 'gn-app.js'), 'utf8'); } catch (e) { return 0; } const m = /\bvar SAVE_V = (\d+);/.exec(text); return m ? +m[1] : /"v":\s*1\b/.test(text) ? 1 : 0; };
+    const mineV = formOf(DIR);
+    const theirV = formOf(dir);
+    ctx = await twoBuilds();
+    const pub = await older(ctx, 'the site published before (docs/ of ' + commit + ')', dir);
+    await go(pub, '?gntest&screen=Main' + q({ plan }));
+    const was = await buildOf(pub);
+    const theirs = await pub.evaluate(() => { const C = window.gnCourse; if (typeof C.written !== 'function') return null; const out = {}; C.ORDER.forEach((lv) => { const n = C.written(lv).sessions; if (n > 0) out[lv] = n; }); return out; });
+    const less = theirs ? Object.keys(theirs).filter((lv) => (W.measure[lv] || 0) < theirs[lv]) : [];
+    check(mineV === FORM && theirV >= 1 && (mineV > theirV || (mineV === theirV && !!theirs && !less.length)),
+      `this build (form ${mineV}, course ${JSON.stringify(W.measure)}) keeps no learner of the site published before it (docs/ of ${commit}, ${was}: form ${theirV}${theirs ? ', course ' + JSON.stringify(theirs) : ''}) off their saved progress: its form number is higher, or it is the same and no level has fewer written sessions`,
+      { mineV, FORM, theirV, mine: W.measure, theirs, fewerAt: less });
+    await ctx.close();
+  });
+
   return {};
 }
 

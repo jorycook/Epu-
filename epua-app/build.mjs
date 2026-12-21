@@ -3,8 +3,11 @@
 // usage: node build.mjs        (after npm install, for preact and sharp, and bash fetch-fonts.sh, for the typefaces)
 //
 // What it does:
-//   0. checks the course content (node ../tools/build-course.mjs --check: a content error stops the build), and that the
-//      screens and scripts are the ones the canvas's prototype board, App.dc.html, plays and loads;
+//   0. checks the course content (node ../tools/build-course.mjs --check: a content error stops the build), that the
+//      screens and scripts are the ones the canvas's prototype board, App.dc.html, plays and loads, and that this
+//      build keeps no learner of the site published before it off their saved progress (the form number of a save and
+//      the course's measure, held against docs/ of the repository's last commit: see "the save of the site published
+//      before" below);
 //   1. takes those 21 screens and the spelling pad shown inside Words (Spell), plus the app's own shell and install page
 //      (src/*.dc.html), and turns each into one YK.define(...) call (template text + logic class), in two files:
 //      assets/screens.js holds the shell, the install page and the screens a visit starts on (FIRST), and
@@ -23,7 +26,9 @@
 //   6. replaces ../docs with the build.
 // Settings, all optional: EPUA_OUT (the output folder, relative to epua-app/, default dist), EPUA_DOCS (where the copy
 // for the web goes, default ../docs when EPUA_OUT is not set; empty: no copy), EPUA_APP_VERSION (default 0.1),
-// EPUA_BUILD_DATE (default today), EPUA_PROJECT and EPUA_FONTS (where the screens and the typefaces are).
+// EPUA_BUILD_DATE (default today), EPUA_PROJECT and EPUA_FONTS (where the screens and the typefaces are),
+// EPUA_PUBLISHED (a built site to take for the one published before, in place of docs/ of the last commit: the check of
+// that rule uses it, epua-app/check/app-check.js).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -31,6 +36,7 @@ import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..');
@@ -157,6 +163,62 @@ try {
   const listed = JSON.parse((/__gnSoundFiles = (\[[^\]]*\])/.exec(read(path.join(PROJECT, 'gn-sound-index.js'))) || [, '[]'])[1]);
   if (listed.join() !== UNIT_SOUND.join()) fail(`gn-sound-index.js lists ${listed.join(', ') || 'no sound file'} and ${path.relative(REPO, PROJECT)}/ holds ${UNIT_SOUND.join(', ') || 'none'}: run node tools/make-sound.mjs to bring them in line`);
   if (!fs.existsSync(path.join(STUDIO, 'index.html'))) fail('studio/index.html is missing');
+}
+
+/* The save of the site published before. Every save says the form it is in and how much course the build that wrote it
+   had (gn-app.js: SAVE_V, and for each level its written sessions, as the engine counts them). A copy of the app keeps
+   off a save that says a higher form number, or the same form and more course at some level: it shows what it
+   understands of it and saves nothing, since it would drop what it does not know. So a build with a lower form
+   number than the site published before it, or with the same form and fewer written sessions at some level, would keep
+   every learner of that site off their own progress, at every opening, with nothing a learner can do about it: such a
+   build is not made. Content is withdrawn by raising the form number (the rule is written out in gn-app.js), never
+   by building less under the same one.
+   The site published before is docs/ as the repository's last commit has it (docs/ on disk may hold a build that was
+   never published), or the built site EPUA_PUBLISHED names. Where there is none to read (no git, no docs/ in the
+   last commit) the build says that it compared with nothing. */
+function saveOf(readFile) {
+  const app = readFile('gn-app.js');
+  if (app == null) return null;
+  const form = /\bvar SAVE_V = (\d+);/.exec(app);
+  /* (the builds from before the form had a name wrote "v":1) */
+  const out = { v: form ? +form[1] : 1, course: null, why: '' };
+  try {
+    const win = { console: { log() {}, warn() {}, error() {} }, navigator: { userAgent: 'node' }, addEventListener() {}, removeEventListener() {}, setTimeout: () => 0, clearTimeout() {} };
+    win.document = { addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, querySelector: () => null, querySelectorAll: () => [], getElementsByTagName: () => [], createElement: () => ({ style: {}, setAttribute() {}, appendChild() {} }), head: { appendChild() {} }, body: { appendChild() {} }, documentElement: { appendChild() {} }, visibilityState: 'visible' };
+    win.window = win;
+    win.self = win;
+    const box = vm.createContext(win);
+    for (const f of SCRIPTS.filter((f) => /^gn-course(-[abc][12])?\.js$/.test(f))) {
+      const text = readFile(f);
+      if (text == null) throw new Error(f + ' is missing');
+      vm.runInContext(text, box, { filename: f });
+    }
+    out.course = JSON.parse(vm.runInContext('(function () { var C = window.gnCourse; var out = {}; C.ORDER.forEach(function (lv) { var n = C.written(lv).sessions; if (n > 0) out[lv] = n; }); return JSON.stringify(out); })()', box));
+  } catch (e) { out.why = String(e.message || e).split('\n')[0]; }
+  return out;
+}
+{
+  const mine = saveOf((f) => { try { return read(path.join(f === 'gn-app.js' ? SRC : PROJECT, f)); } catch (e) { return null; } });
+  if (!mine || !mine.course) fail('could not count the written sessions of this build\'s course' + (mine && mine.why ? ' (' + mine.why + ')' : ''));
+  const given = process.env.EPUA_PUBLISHED ? path.resolve(HERE, process.env.EPUA_PUBLISHED) : null;
+  const from = given ? (given.startsWith(REPO + path.sep) ? path.relative(REPO, given) : given) : 'docs/ of the last commit';
+  const theirs = saveOf(given
+    ? (f) => { try { return read(path.join(given, 'assets', f)); } catch (e) { return null; } }
+    : (f) => { try { return execFileSync('git', ['-C', REPO, 'show', 'HEAD:docs/assets/' + f], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 256 * 1024 * 1024 }); } catch (e) { return null; } });
+  const said = `a save of this build says form ${mine.v} and the course ${JSON.stringify(mine.course)}`;
+  if (!theirs) {
+    if (given) fail(`EPUA_PUBLISHED names ${from}, which holds no built site (no assets/gn-app.js)`);
+    console.log(`note: ${said}; no site published before could be read (${from}: no git here, or no docs/ in the last commit), so it was compared with nothing`);
+  } else if (theirs.v > mine.v) {
+    fail(`this build saves in form ${mine.v}, and the site published before (${from}) in form ${theirs.v}: every learner of that site would be kept off their own progress. A build never lowers the form number (SAVE_V in src/gn-app.js)`);
+  } else if (theirs.v === mine.v) {
+    if (!theirs.course) fail(`could not count the written sessions of the site published before (${from}: ${theirs.why}), which saves in the same form (${mine.v}) as this build: the course cannot be held against it`);
+    const less = Object.keys(theirs.course).filter((lv) => (mine.course[lv] || 0) < theirs.course[lv]);
+    if (less.length) fail(`this build has fewer written sessions than the site published before (${from}) under the same form number (${mine.v}): ${less.map((lv) => `${lv} ${mine.course[lv] || 0} for ${theirs.course[lv]}`).join(', ')}. A learner whose save says ${JSON.stringify(theirs.course)} would be kept off their own progress at every opening. Put the content back, or raise the form number (SAVE_V in src/gn-app.js, where the rule is written out, and FORM in check/flows-test.js)`);
+    console.log(`${said}; the site published before (${from}) says form ${theirs.v} and ${JSON.stringify(theirs.course)}: no learner of it is kept off`);
+  } else {
+    console.log(`${said}; the site published before (${from}) saves in form ${theirs.v}: its saves are read whole`);
+  }
 }
 
 fs.rmSync(OUT, { recursive: true, force: true });
