@@ -2004,7 +2004,7 @@
       "before": "Rosa: Araka'épa ",
       "after": " chipa, Ana?\nAna: Ko'ẽrõ pyhareve.",
       "tiles": [
-       "ja",
+       "re",
        "japo",
        "ta"
       ],
@@ -2013,9 +2013,9 @@
        2,
        0
       ],
-      "full": "Rosa: Araka'épa jajapóta chipa, Ana?\nAna: Ko'ẽrõ pyhareve.",
-      "es": "Rosa: ¿Cuándo vamos a hacer chipá, Ana?\nAna: Mañana a la mañana.",
-      "explain": "ja- («vos y yo») va primero, después la raíz japo, «hacer», y al final -ta: jajapóta, «vamos a hacer». Para preguntar cuándo va a pasar algo podés usar Araka'épa y el verbo con -ta. Ana responde con el día y el momento: ko'ẽrõ pyhareve, «mañana a la mañana»."
+      "full": "Rosa: Araka'épa rejapóta chipa, Ana?\nAna: Ko'ẽrõ pyhareve.",
+      "es": "Rosa: ¿Cuándo vas a hacer chipá, Ana?\nAna: Mañana a la mañana.",
+      "explain": "re- («vos») va primero, después la raíz japo, «hacer», y al final -ta: rejapóta, «vas a hacer». La tilde queda en la o: -ta no se lleva el acento. Para preguntar cuándo va a pasar algo podés usar Araka'épa y el verbo con -ta. Ana responde con el día y el momento: ko'ẽrõ pyhareve, «mañana a la mañana»."
      }
     ]
    },
