@@ -1,0 +1,314 @@
+{
+  "title": "Decir qué vas a hacer: akarúta",
+  "mission": "a1u06d1.p1.x1",
+  "grammar": {
+    "points": [
+      {
+        "id": "a1u06d1.p1",
+        "form": "aháta · ajapóta · akarúta",
+        "gloss": "voy a ir · voy a hacer · voy a comer",
+        "connect": [
+          { "pos": "Para decir lo que vas a hacer, pegá -ta al final del verbo", "rule": "aha + ta → ahá{ta} · ajapo + ta → ajapó{ta}" },
+          { "pos": "La -ta no se lleva el acento: el verbo suena fuerte donde sonaba. Por eso aparece la tilde en la vocal de antes", "rule": "akaru → akarú{ta} · aju → ajú{ta}" },
+          { "pos": "Si esa vocal ya lleva ~, no se agrega nada. Lo viste en la unidad 3: Ag̃aite ag̃uahẽta, «enseguida llego»", "rule": "ag̃uahẽ → ag̃uahẽ{ta}" },
+          { "pos": "Con un momento que todavía no llegó, el verbo solo también vale, como en la unidad 5. Con -ta queda dicho que es lo que va a pasar", "rule": "Ko jueves aha távape. · Ko jueves ahá{ta} távape." }
+        ],
+        "examples": [
+          {
+            "gn": "Ko ka'aru ahá{ta} távape.",
+            "es": "Esta tarde voy a ir al pueblo.",
+            "parts": [["ko ka'aru", "esta tarde"], ["aha", "voy"], ["-ta", "futuro"], ["távape", "al pueblo"]]
+          },
+          {
+            "gn": "Ko pyhare akarú{ta} ógape.",
+            "es": "Esta noche voy a comer en casa.",
+            "parts": [["ko pyhare", "esta noche"], ["akaru", "como"], ["-ta", "futuro"], ["ógape", "en casa"]]
+          },
+          {
+            "gn": "Upéi ajapó{ta} chipa.",
+            "es": "Después voy a hacer chipá.",
+            "parts": [["upéi", "después"], ["ajapo", "hago"], ["-ta", "futuro"], ["chipa", "chipá"]]
+          },
+          {
+            "gn": "Ag̃aite ajú{ta}.",
+            "es": "Enseguida vengo.",
+            "parts": [["ag̃aite", "enseguida"], ["aju", "vengo"], ["-ta", "futuro"]]
+          },
+          {
+            "gn": "Rosa: Mba'épa rejapo, Ana?\nAna: Amba'apo. Upéi apytu'ú{ta}.",
+            "es": "Rosa: ¿Qué hacés, Ana?\nAna: Estoy trabajando. Después voy a descansar.",
+            "parts": [["mba'épa", "¿qué?"], ["rejapo", "hacés"], ["amba'apo", "trabajo"], ["upéi", "después"], ["apytu'u", "descanso"], ["-ta", "futuro"]]
+          }
+        ],
+        "watch": {
+          "note": "El futuro del castellano suena fuerte al final: «iré», «comeré». En guaraní -ta no se lleva el acento: no digas «ahatá» ni «akarutá». Y al escribir, no te olvides de la tilde.",
+          "bad": "Ko pyhare akaruta ógape.",
+          "good": "Ko pyhare akarúta ógape."
+        }
+      },
+      {
+        "id": "a1u06d1.p2",
+        "form": "Mba'épa rejapóta? · Rehótapa?",
+        "gloss": "¿qué vas a hacer? · ¿vas a ir?",
+        "connect": [
+          { "pos": "La -ta vale para todas las personas: cambia el prefijo, como en la unidad 2, y ella queda igual", "rule": "rejapó{ta} · oú{ta} · jahá{ta} · rohó{ta}" },
+          { "pos": "Para preguntar, -pa va después de -ta, al final de todo", "rule": "reho + ta + pa → Rehó{tapa}?" },
+          { "pos": "Con Mba'épa la pregunta ya está hecha: el verbo lleva solo -ta", "rule": "{Mba'épa} rejapó{ta}? · {Mba'épa} jajapó{ta}?" },
+          { "pos": "Te preguntan con re- y respondés con a-. La -ta se queda; la -pa, no", "rule": "Rehótapa távape? Ahá{ta}. · Mba'épa rejapóta? Ajapó{ta} chipa." }
+        ],
+        "examples": [
+          {
+            "gn": "Mba'épa rejapó{ta} ko pyhare?",
+            "es": "¿Qué vas a hacer esta noche?",
+            "parts": [["mba'épa", "¿qué?"], ["rejapo", "hacés"], ["-ta", "futuro"], ["ko pyhare", "esta noche"]]
+          },
+          {
+            "gn": "Rehó{tapa} távape ko jueves?",
+            "es": "¿Vas a ir al pueblo este jueves?",
+            "parts": [["reho", "vas"], ["-ta", "futuro"], ["-pa", "pregunta"], ["távape", "al pueblo"], ["ko jueves", "este jueves"]]
+          },
+          {
+            "gn": "Che ru oú{ta} ko ka'aru.",
+            "es": "Mi papá va a venir esta tarde.",
+            "parts": [["che ru", "mi papá"], ["ou", "viene"], ["-ta", "futuro"], ["ko ka'aru", "esta tarde"]]
+          },
+          {
+            "gn": "Upéi jahá{ta} ógape.",
+            "es": "Después vamos a ir a casa (vos y yo).",
+            "parts": [["upéi", "después"], ["jaha", "vamos, vos y yo"], ["-ta", "futuro"], ["ógape", "a casa"]]
+          },
+          {
+            "gn": "Rosa: Mba'épa jajapó{ta} ko jueves?\nAna: Jajapó{ta} chipa.",
+            "es": "Rosa: ¿Qué vamos a hacer este jueves?\nAna: Vamos a hacer chipá.",
+            "parts": [["mba'épa", "¿qué?"], ["jajapo", "hacemos, vos y yo"], ["-ta", "futuro"], ["ko jueves", "este jueves"], ["chipa", "chipá"]]
+          }
+        ],
+        "watch": {
+          "note": "Hasta ahora pegabas -pa al verbo: Rehópa? Con -ta el orden es uno solo: primero -ta, pegada al verbo, y -pa al final.",
+          "bad": "Rehópata távape?",
+          "good": "Rehótapa távape?"
+        }
+      }
+    ],
+    "compare": {
+      "intro": "El mismo verbo sin -ta y con -ta, y una -ta que ya decías: fijate en el final.",
+      "forms": [
+        { "form": "aha", "tag": "voy", "mark": "dot", "gn": "{Aha} távape.", "es": "Voy al pueblo." },
+        { "form": "aháta", "tag": "voy a ir: todavía no fui", "mark": "dot", "gn": "Ahá{ta} távape.", "es": "Voy a ir al pueblo." },
+        { "form": "Jajotopáta", "tag": "nos vemos: la -ta que decís desde la unidad 1", "mark": "dot", "gn": "Jajotopá{ta} ko pyhare.", "es": "Nos vemos esta noche." }
+      ],
+      "check": {
+        "id": "a1u06d1.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p1",
+        "q": "Ana le escribe a Rosa: «_Aháta_ távape.» ¿Qué le dice?",
+        "options": ["Que ya está yendo al pueblo.", "Que va a ir al pueblo: todavía no fue.", "Que se ven las dos en el pueblo."],
+        "answer": 2,
+        "why": [
+          "Para lo que hacés ahora alcanza el verbo solo: Aha távape, «voy al pueblo». Acá el verbo lleva algo más, la -ta.",
+          "Aháta es aha con -ta, que habla de lo que va a pasar: «voy a ir al pueblo». Ana todavía no salió.",
+          "«Nos vemos» es Jajotopáta, con ja-, «vos y yo». Aháta lleva a-, «yo»: Ana habla solo de ella."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u06d1.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "Rosa: ^Mba'épa rejapóta^ ko ka'aru, Ana?\nAna: ^Che^ (   ) távape.",
+        "options": ["ohóta", "jaháta", "aháta", "rohóta"],
+        "answer": 3,
+        "why": [
+          "Ohóta es «va a ir», con o-: sería otra persona. Ana dice che, «yo».",
+          "Jaháta lleva ja-, de ñande, «vos y yo». Con che, «yo», el verbo lleva a-.",
+          "Rosa pregunta con re-, «vos», y Ana responde por ella misma, con a-: aha + -ta, aháta, «voy a ir». La -ta de la pregunta se queda en la respuesta.",
+          "Rohóta lleva ro-, de ore, «nosotros sin vos». Con che, «yo», el verbo lleva a-."
+        ]
+      },
+      {
+        "id": "a1u06d1.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Cuál está bien escrita",
+        "point": "p1",
+        "q": "Ana anota sus planes: cuatro verbos con -ta. ^-ta no se lleva el acento^. Solo uno está _bien escrito_. ¿Cuál?",
+        "options": ["ajapóta", "ahatá", "akaruta", "ajutá"],
+        "answer": 1,
+        "why": [
+          "Ajapo suena fuerte en la o. Con -ta sigue igual, pero esa o ya no es la última vocal: por eso lleva tilde, ajapóta.",
+          "Ahatá suena como el futuro del castellano, «iré», fuerte al final. En guaraní -ta no se lleva el acento: aha sigue fuerte en su última a, y se escribe aháta.",
+          "A akaruta le falta la tilde: así se leería fuerte la a del final. Akaru suena fuerte en la u, y con -ta se escribe akarúta.",
+          "En ajutá la tilde está sobre -ta, que no se lleva el acento. Va en la u de aju: ajúta."
+        ]
+      },
+      {
+        "id": "a1u06d1.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la pregunta",
+        "point": "p2",
+        "q": "Moisés le pregunta a Ana si ^va a ir^ al pueblo este jueves.\nMoisés: (   ) távape ko jueves, Ana?",
+        "options": ["Rehópata", "Ohótapa", "Ahátapa", "Rehótapa"],
+        "answer": 4,
+        "why": [
+          "El orden está cambiado: primero va -ta, pegada al verbo, y después -pa, que cierra la pregunta.",
+          "Ohótapa es «¿va a ir?», con o-: pregunta por otra persona. Moisés le habla a Ana, con re-.",
+          "Ahátapa es «¿voy a ir?», con a-: así Moisés preguntaría por él mismo. Le habla a Ana, con re-.",
+          "Reho, «vas», más -ta y al final -pa: Rehótapa távape ko jueves?, «¿vas a ir al pueblo este jueves?». La tilde queda en la o: ni -ta ni -pa se llevan el acento."
+        ]
+      },
+      {
+        "id": "a1u06d1.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Ana le cuenta a Rosa qué va a hacer ^su mamá^.)\nAna: Ko pyhare che sy (   ) chipa.",
+        "options": ["ajapóta", "ojapóta", "rejapóta", "jajapóta"],
+        "answer": 2,
+        "why": [
+          "Ajapóta es «voy a hacer», con a-, «yo». Acá la que va a hacer chipá es che sy, «mi mamá».",
+          "Che sy, «mi mamá», es otra persona: lleva o-. Ojapo + -ta, ojapóta, «va a hacer». La -ta es la misma para todas las personas.",
+          "Rejapóta es «vas a hacer», con re-, «vos»: la forma de Mba'épa rejapóta? Ana habla de su mamá, no le habla a ella.",
+          "Jajapóta lleva ja-, de ñande, «vos y yo». Con che sy el verbo lleva o-."
+        ]
+      },
+      {
+        "id": "a1u06d1.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Ana le escribe a su mamá.)\nAna: Ko pyhare ",
+        "after": " nde rógape.",
+        "tiles": ["a", "karu", "ta"],
+        "bank": [2, 0, 1],
+        "hint": "Primero la persona, después la raíz y al final -ta, todo pegado.",
+        "full": "(Ana le escribe a su mamá.)\nAna: Ko pyhare {a}karú{ta} nde rógape.",
+        "es": "Ana: Esta noche voy a comer en tu casa.",
+        "explain": "a- («yo») + karu («comer») + -ta = akarúta, «voy a comer». La -ta no se lleva el acento: el verbo sigue fuerte en la u, que ya no es la última vocal, y por eso se escribe ú."
+      },
+      {
+        "id": "a1u06d1.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p2",
+        "join": "word",
+        "before": "(Rosa habla de Juan, que trabaja en la chacra.)\nRosa: Ko jueves Juan ",
+        "after": " kokuépe.",
+        "tiles": ["o", "mba'apo", "ta"],
+        "bank": [1, 2, 0],
+        "hint": "El prefijo de «él» va primero. La -ta es la misma para todas las personas, y va al final.",
+        "full": "(Rosa habla de Juan, que trabaja en la chacra.)\nRosa: Ko jueves Juan {o}mba'apó{ta} kokuépe.",
+        "es": "Rosa: Este jueves Juan va a trabajar en la chacra.",
+        "explain": "o- («él») + mba'apo («trabajar») + -ta = omba'apóta, «va a trabajar». La -ta vale para todas las personas: cambia el prefijo y ella queda igual, al final. El acento sigue en la o de mba'apo, que ahora se escribe ó."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u06d1.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Cuál está bien escrita",
+        "point": "p1",
+        "q": "Rosa anota cuatro planes para hoy. Solo un verbo está _bien escrito_. ¿Cuál?",
+        "options": ["ag̃uahẽta", "ajapota", "akarutá", "ahata"],
+        "answer": 1,
+        "explain": "Ag̃uahẽta está bien: la vocal fuerte de ag̃uahẽ ya lleva ~, y una vocal con ~ nunca lleva tilde, así que con -ta no se agrega nada. En los otros tres verbos la vocal fuerte es oral y ya no es la última: necesita su tilde. Se escriben ajapóta, akarúta y aháta. Sobre -ta no va nunca, porque -ta no se lleva el acento."
+      },
+      {
+        "id": "a1u06d1.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Rosa y Ana van a pasar el jueves juntas. Rosa pregunta qué van a hacer las dos.)\nRosa: Mba'épa (   ) ko jueves, Ana?",
+        "options": ["rejapóta", "rojapóta", "jajapóta", "ojapóta"],
+        "answer": 3,
+        "explain": "Rosa pregunta por las dos, ella y Ana, que la escucha: es ñande, «vos y yo», y lleva ja-. Jajapo + -ta, jajapóta: Mba'épa jajapóta ko jueves?, «¿qué vamos a hacer este jueves?». Rejapóta pregunta solo por Ana; rojapóta, con ro-, la deja afuera; y ojapóta pregunta por otra persona."
+      },
+      {
+        "id": "a1u06d1.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Ana está en el pueblo y le escribe a su mamá.)\nAna: Upéi ",
+        "after": " ógape.",
+        "tiles": ["a", "jevy", "ta"],
+        "bank": [1, 2, 0],
+        "full": "(Ana está en el pueblo y le escribe a su mamá.)\nAna: Upéi ajevýta ógape.",
+        "es": "Ana: Después voy a volver a casa.",
+        "explain": "a- («yo») va primero, después la raíz jevy, «volver», y al final -ta: ajevýta, «voy a volver». La -ta no se lleva el acento: sigue en la y de jevy, que ya no es la última vocal y se escribe ý."
+      }
+    ]
+  },
+  "words": {
+    "es": "La lista de la semana, en la cocina de Ana",
+    "intro": "La cocina de Ana, un jueves a la mañana. Ana anota en un papel lo que va a hacer esta semana: comprar, limpiar, lavar, estudiar, y también jugar con sus hijos. Tocá cada palabra.",
+    "sound": {
+      "focus": "Repaso: la tilde con sufijo: akarúta, aháta",
+      "letters": ["á", "é", "í", "ó", "ú", "ý"],
+      "note": "-ta no se lleva el acento. El verbo sigue sonando fuerte donde sonaba, y por eso ahora se escribe la tilde: akaRU, akaRÚta, como en koty y kotýpe (unidad 2). Si la vocal fuerte ya lleva ~, no se agrega nada: og̃uahẽta.",
+      "pairs": [
+        ["akaru", "como (de comer)", "akarúta", "voy a comer"],
+        ["aha", "voy", "aháta", "voy a ir"],
+        ["og̃uahẽ", "llega", "og̃uahẽta", "va a llegar"]
+      ]
+    },
+    "words": [
+      { "id": "ajogua", "gn": "ajogua", "es": "compro", "parts": [["a-", "yo"], ["jogua", "comprar"]], "note": "Ajogua kesu ha kamby: compro queso y leche. Con -ta, ajoguáta: «voy a comprar»." },
+      { "id": "amopoti", "gn": "amopotĩ", "es": "limpio", "parts": [["a-", "yo"], ["mo-", "hacer"], ["potĩ", "limpio"]], "note": "Mo- es «hacer»: amopotĩ, «hago limpio». La ~ va en la i del final, que es la vocal del acento. Amopotĩ che róga: limpio mi casa." },
+      { "id": "amana", "gn": "amaña", "es": "miro", "parts": [["a-", "yo"], ["maña", "mirar"]], "note": "Es mirar con atención. Para «veo» ya tenés ahecha (unidad 5)." },
+      { "id": "ajohei", "gn": "ajohéi", "es": "lavo", "parts": [["a-", "yo"], ["johéi", "lavar"]], "note": "El acento va en la e, antes de la i del final, y por eso se escribe la tilde: a-jo-HÉI, como upéi." },
+      { "id": "anembosarai", "gn": "añembosarái", "es": "juego", "parts": [["a-", "yo"], ["ñembosarái", "jugar"]], "note": "La más larga de hoy: a-ñe-mbo-sa-RÁI. Mitãnguéra oñembosarái korapýpe: los chicos juegan en el patio." },
+      { "id": "anemoarandu", "gn": "añemoarandu", "es": "estudio", "parts": [["a-", "yo"], ["ñemoarandu", "estudiar"]], "note": "Adentro está arandu, «saber»: el mismo de aranduka, «libro». Añemoarandu ógape: estudio en casa." },
+      { "id": "ahaaro", "gn": "aha'arõ", "es": "espero", "parts": [["a-", "yo"], ["ha'arõ", "esperar"]], "note": "Con puso entre las dos a y con ~ en la o del final. Aha'arõ che sýpe: espero a mi mamá. La persona lleva -pe, como en la unidad 5." },
+      { "id": "tembiapo", "gn": "tembiapo", "es": "trabajo, tarea", "note": "Lo que hay para hacer. Con che la t cambia: che rembiapo, «mi trabajo», como tembireko y che rembireko (unidad 4)." }
+    ],
+    "spell": ["amopoti", "ajohei", "anembosarai", "ahaaro"],
+    "check": {
+      "id": "a1u06d1.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Cómo se escribe",
+      "q": "Ana anota en su lista: _Espero_ che sýpe. ¿Cómo se escribe «espero» en guaraní?",
+      "options": ["ahaarõ", "aha'arõ", "aha'aro", "aja'arõ"],
+      "answer": 2,
+      "explain": "Se escribe aha'arõ: con h, con el puso entre las dos a y con ~ en la o del final, que es la vocal del acento. Ahaarõ pierde el puso; aha'aro pierde la ~; y aja'arõ escribe j donde va h."
+    }
+  },
+  "skill": {
+    "kind": "reading",
+    "es": "Un mensaje de Ana",
+    "ask": "¿Qué va a pasar esta noche?",
+    "seconds": 60,
+    "passage": "Mba'éichapa, Rosa?\nKo ka'aru aháta távape. Ajoguáta kesu ha kamby.\nUpéi amopotĩta che róga: ^ko pyhare oúta che ru^.\nHa nde, mba'épa rejapóta ko pyhare?\nAna",
+    "strategy": "Buscá ko pyhare, «esta noche»: está dos veces. Una vez Ana cuenta algo de su casa; la otra, le hace una pregunta a Rosa.",
+    "item": {
+      "id": "a1u06d1.r1",
+      "kind": "choice",
+      "area": "reading",
+      "label": "Texto corto",
+      "q": "¿Qué va a pasar esta noche?",
+      "options": ["Ana va a ir al pueblo.", "Ana va a comprar queso.", "Va a venir el papá de Ana.", "Va a venir Rosa."],
+      "short": ["Ana va al pueblo", "Ana compra queso", "Viene el papá de Ana", "Viene Rosa"],
+      "answer": 3,
+      "why": [
+        "Al pueblo va a la tarde: Ko ka'aru aháta távape, «esta tarde voy a ir al pueblo». Ko ka'aru no es la noche.",
+        "El queso lo va a comprar en el pueblo, a la tarde: Ajoguáta kesu ha kamby, «voy a comprar queso y leche».",
+        "Ana escribe ko pyhare oúta che ru: «esta noche va a venir mi papá». Oúta es ou, «viene», con -ta.",
+        "A Rosa, Ana solo le pregunta: Ha nde, mba'épa rejapóta ko pyhare?, «y vos, ¿qué vas a hacer esta noche?». No dice que Rosa va a venir."
+      ],
+      "explain": "Ko pyhare, «esta noche», está dos veces. La primera vez Ana cuenta su noche: ko pyhare oúta che ru, «esta noche va a venir mi papá», y por eso antes va a limpiar la casa. La segunda vez le pregunta a Rosa por la suya. El pueblo y las compras son de la tarde: ko ka'aru."
+    }
+  }
+}
