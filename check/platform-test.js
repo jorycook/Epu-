@@ -2220,6 +2220,20 @@ async function fontsUsed(page, cdp, facts) {
       await ready(page, 250);
       ok(/Hay una versión más nueva de la app/.test(await noteNow()), 'a save of a newer build should be said on the week path', await noteNow());
       await look('Shell', 'Shell (a newer build\'s save)');
+      /* …and this build opened again on a save of its own form that says more course than it has: the notice that
+         offers to go on with this version, and the one that offers the way back from that */
+      await seed({ ...SAVED, v: FORM, course: { A1: 9999 } });
+      await page.goto(L.base + '?browser&state=more');
+      await ready(page, 250);
+      ok(/Hay una versión más nueva de la app/.test(await noteNow()), 'a save that says more course than this build has should be said on the week path as a newer build\'s', await noteNow());
+      await page.goto(L.base + '?browser&state=more-again');
+      await ready(page, 250);
+      ok(/Esta versión no guarda tu progreso/.test(await noteNow()) && /Seguir acá/.test(await noteNow()), 'opened again on such a save, the week path should say that this version does not save it and offer to go on', await noteNow());
+      await look('Shell', 'Shell (opened again on a save with more course)');
+      ok(await page.evaluate(() => window.gnApp.takeOver()), 'going on with this version should be done');
+      await page.waitForTimeout(500);
+      ok(/Seguís con esta versión/.test(await noteNow()) && /Deshacer/.test(await noteNow()), 'going on with this version should leave a way back on the week path', await noteNow());
+      await look('Shell', 'Shell (going on with this version)');
       await seed(SAVED);
       await page.goto(L.base + '?browser&state=pasted');
       await ready(page, 250);
