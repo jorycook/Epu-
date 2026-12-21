@@ -60,7 +60,7 @@
   "q": "(Son las diez de la noche. Rosa habla por teléfono con su mamá.)\nRosa: Ko pyhareve _amba'apo_ ógape.\n¿Qué dice Rosa?",
   "options": ["Esta mañana voy a trabajar en casa.", "Esta mañana trabajé en casa.", "Mañana trabajo en casa.", "Esta noche trabajo en casa."],
   "answer": 2,
-  "explain": "Ko pyhareve es «esta mañana», y son las diez de la noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Para lo que va a pasar llevaría -ta: amba'apóta. «Mañana», el día que viene, es ko'ẽrõ, no pyhareve; y «esta noche» es ko pyhare."
+  "explain": "Ko pyhareve es «esta mañana», y son las diez de la noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Con -ta, amba'apóta, miraría para adelante: «voy a trabajar». «Mañana», el día que viene, es ko'ẽrõ, no pyhareve; y «esta noche» es ko pyhare."
  },
  {
   "id": "a1u06t.10", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u06d3.p1",
