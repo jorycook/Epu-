@@ -546,6 +546,68 @@ const items = (page, sid, part) => page.evaluate(([sid, part]) => {
     note(GIVEN ? 'offline: checked (no update check on a given folder)' : 'offline and updates: checked');
   }
 
+  // ---------- the build keeps no learner of the site published before it off their progress ----------
+  // A save says its form and how much course its build had; a copy with a lower form number, or the same form and
+  // less course at some level, shows such a save and saves nothing (check/flows-test.js walks that, step R14). The build
+  // refuses to make such a copy of the site published before it (build.mjs, "the save of the site published before").
+  // Here the site published before is a folder made from the test copy: its form number raised, or one unit more
+  // written in the first level that has a unit to write (that unit is given the days and the test of the unit before
+  // it, under its own ids).
+  if (!GIVEN) {
+    const { spawnSync } = require('child_process');
+    const os = require('os');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'epua-published-'));
+    const tryBuild = (published) => {
+      const r = spawnSync(process.execPath, ['build.mjs'], { cwd: APPDIR, env: { ...process.env, EPUA_OUT: TESTNAME + '-guard', EPUA_DOCS: '', EPUA_BUILD_DATE: 'test build', EPUA_PUBLISHED: published }, encoding: 'utf8' });
+      return { code: r.status, said: String(r.stderr || '').trim().split('\n').pop() || '', built: fs.existsSync(path.join(APPDIR, TESTNAME + '-guard', 'index.html')) };
+    };
+    const site = (name, change) => {
+      const dir = path.join(tmp, name);
+      fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
+      for (const f of fs.readdirSync(path.join(DIR, 'assets')).filter((f) => f === 'gn-app.js' || /^gn-course(-[abc][12])?\.js$/.test(f))) fs.writeFileSync(path.join(dir, 'assets', f), change(f, fs.readFileSync(path.join(DIR, 'assets', f), 'utf8')));
+      return dir;
+    };
+    try {
+      const form = +(/\bvar SAVE_V = (\d+);/.exec(fs.readFileSync(path.join(DIR, 'assets', 'gn-app.js'), 'utf8')) || [0, 0])[1];
+      ok(form >= 2, 'the app should name the form of its save (var SAVE_V = N; in gn-app.js), got ' + form);
+      /* the site as it is: the same form, the same course */
+      const same = tryBuild(site('same', (f, text) => text));
+      ok(same.code === 0 && same.built, 'a build should be made beside a published site with the same form and the same course, exit ' + same.code + ': ' + same.said);
+      fs.rmSync(path.join(APPDIR, TESTNAME + '-guard'), { recursive: true, force: true });
+      /* a higher form number */
+      const higher = tryBuild(site('higher', (f, text) => (f === 'gn-app.js' ? text.replace(/\bvar SAVE_V = \d+;/, 'var SAVE_V = ' + (form + 1) + ';') : text)));
+      ok(higher.code === 1 && !higher.built && higher.said.includes('form ' + form) && higher.said.includes('form ' + (form + 1)), 'no build should be made when the site published before saves in a higher form (' + (form + 1) + ' for ' + form + '), and the build should say both numbers; exit ' + higher.code + ', built ' + higher.built + ': ' + higher.said);
+      /* one unit more written at a level: the level and the two counts are worked out here, from the level's own file */
+      let more = null;
+      const larger = site('larger', (f, text) => {
+        const m = /^gn-course-([abc][12])\.js$/.exec(f);
+        const cut = m && !more ? /(window\.__gnCourses\.[A-C][12] = )([\s\S]*);\s*$/.exec(text) : null;
+        if (!cut) return text;
+        const data = JSON.parse(cut[2]);
+        const written = (u) => (u.days || []).some((x) => x && x.grammar);
+        const at = data.units.findIndex((u, i) => i > 0 && !written(u) && written(data.units[i - 1]));
+        if (at < 0) return text;
+        const src = data.units[at - 1];
+        const from = m[1] + 'u' + String(src.n).padStart(2, '0');
+        const to = m[1] + 'u' + String(data.units[at].n).padStart(2, '0');
+        data.units[at] = Object.assign(JSON.parse(JSON.stringify(src).split(from).join(to)), { n: data.units[at].n, gn: data.units[at].gn, es: data.units[at].es });
+        Object.keys(data.items).forEach((k) => { if (k.indexOf(from) === 0) data.items[k.replace(from, to)] = JSON.parse(JSON.stringify(data.items[k]).split(from).join(to)); });
+        more = { level: m[1].toUpperCase() };
+        return text.slice(0, cut.index) + cut[1] + JSON.stringify(data) + ';\n';
+      });
+      ok(!!more, 'a level with a written unit and one after it to write should exist, to make a published site with more course');
+      if (more) {
+        const less = tryBuild(larger);
+        const counts = new RegExp('\\b' + more.level + ' (\\d+) for (\\d+)\\b').exec(less.said);
+        ok(less.code === 1 && !less.built && !!counts && +counts[1] > 0 && +counts[2] > +counts[1] && less.said.includes('form number (' + form + ')'), 'no build should be made with fewer written sessions at ' + more.level + ' than the site published before, under the same form number, and the build should say the level and both counts; exit ' + less.code + ', built ' + less.built + ': ' + less.said);
+      }
+      note('the build beside the site published before (the same, a higher form, more course): checked');
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+      fs.rmSync(path.join(APPDIR, TESTNAME + '-guard'), { recursive: true, force: true });
+    }
+  }
+
   await browser.close();
   server.close();
   if (late.length) console.log(`note: ${late.length} time(s) a preloaded typeface was not used within a few seconds of a page's load (a slow start: is the machine busy?)`);
