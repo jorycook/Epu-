@@ -2942,6 +2942,682 @@
      ]
     ]
    }
+  },
+  "5": {
+   "title": "Mensaje: planes del fin de semana",
+   "mission": "a1u06d5.p2.x0",
+   "grammar": {
+    "points": [
+     {
+      "id": "a1u06d5.p1",
+      "form": "aháta ajogua · jaháta jaguata",
+      "gloss": "voy a ir a comprar · vamos a ir a caminar",
+      "connect": [
+       {
+        "pos": "Para decir a qué vas, poné el segundo verbo al lado, con su misma persona",
+        "rule": "aháta + ajogua → {a}háta {a}jogua"
+       },
+       {
+        "pos": "No lleva nada en el medio: ni «a» ni -pe",
+        "rule": "Aháta {ajahu}. · Aháta {ajogua} so'o."
+       },
+       {
+        "pos": "Si cambia la persona, cambia en los dos verbos",
+        "rule": "{a}háta {a}jogua · {ja}háta {ja}guata · {o}úta {o}karu"
+       },
+       {
+        "pos": "La -ta va en el primer verbo: el segundo queda como está",
+        "rule": "jahá{ta} jaguata · oú{ta} okaru"
+       }
+      ],
+      "examples": [
+       {
+        "gn": "{A}háta {a}jahu.",
+        "es": "Voy a ir a bañarme.",
+        "parts": [
+         [
+          "aháta",
+          "voy a ir"
+         ],
+         [
+          "ajahu",
+          "me baño"
+         ]
+        ]
+       },
+       {
+        "gn": "Ko'ẽrõ {a}háta {a}jogua so'o.",
+        "es": "Mañana voy a ir a comprar carne.",
+        "parts": [
+         [
+          "ko'ẽrõ",
+          "mañana"
+         ],
+         [
+          "aháta",
+          "voy a ir"
+         ],
+         [
+          "ajogua",
+          "compro"
+         ],
+         [
+          "so'o",
+          "carne"
+         ]
+        ]
+       },
+       {
+        "gn": "Ko'ẽrõ {ja}háta {ja}guata.",
+        "es": "Mañana vamos a ir a caminar (vos y yo).",
+        "parts": [
+         [
+          "jaháta",
+          "vamos a ir, vos y yo"
+         ],
+         [
+          "jaguata",
+          "caminamos, vos y yo"
+         ]
+        ]
+       },
+       {
+        "gn": "Che sy {o}úta {o}karu ko domingo.",
+        "es": "Mi mamá va a venir a comer este domingo.",
+        "parts": [
+         [
+          "che sy",
+          "mi mamá"
+         ],
+         [
+          "oúta",
+          "va a venir"
+         ],
+         [
+          "okaru",
+          "come"
+         ],
+         [
+          "ko domingo",
+          "este domingo"
+         ]
+        ]
+       },
+       {
+        "gn": "Rosa: Mba'épa rejapóta ko sábado?\nAna: {A}háta {a}jogua so'o. Ko domingo jajapóta so'o mbichy.",
+        "es": "Rosa: ¿Qué vas a hacer este sábado?\nAna: Voy a ir a comprar carne. Este domingo vamos a hacer un asado.",
+        "parts": [
+         [
+          "ko sábado",
+          "este sábado"
+         ],
+         [
+          "aháta ajogua",
+          "voy a ir a comprar"
+         ],
+         [
+          "jajapóta",
+          "vamos a hacer, vos y yo"
+         ],
+         [
+          "so'o mbichy",
+          "asado"
+         ]
+        ]
+       }
+      ],
+      "watch": {
+       "note": "En castellano la persona va una sola vez: «voy a comprar». En guaraní cada verbo lleva la suya: jogua solo no dice quién compra. Y aháta ajogua es ir de verdad a algún lado, a comprar. Si no vas a ningún lado, «voy a comprar» es ajoguáta.",
+       "bad": "Aháta jogua so'o.",
+       "good": "Aháta ajogua so'o."
+      }
+     },
+     {
+      "id": "a1u06d5.p2",
+      "form": "Rejútapa? · Jaha jaguata!",
+      "gloss": "¿venís? · ¡vamos a caminar!",
+      "connect": [
+       {
+        "pos": "Para invitar: Jaha y el verbo con ja- o ña-",
+        "rule": "{Jaha} {ja}guata! · {Jaha} {ja}karu távape!"
+       },
+       {
+        "pos": "Para saber si la otra persona viene: Rejútapa?",
+        "rule": "reju + ta + pa → {Rejútapa}?"
+       },
+       {
+        "pos": "Se contesta Jaha!, Ajúta o Ndaikatumo'ãi",
+        "rule": "Rejútapa? {Ajúta}. · Rejútapa? {Ndaikatumo'ãi}."
+       },
+       {
+        "pos": "La invitación va sin -ta. Con -ta ya es un plan",
+        "rule": "{Jaha} jaguata! · Jahá{ta} jaguata."
+       }
+      ],
+      "examples": [
+       {
+        "gn": "{Rejútapa} ko'ẽrõ?",
+        "es": "¿Venís mañana?",
+        "parts": [
+         [
+          "reju",
+          "venís"
+         ],
+         [
+          "-ta",
+          "futuro"
+         ],
+         [
+          "-pa",
+          "pregunta"
+         ],
+         [
+          "ko'ẽrõ",
+          "mañana"
+         ]
+        ]
+       },
+       {
+        "gn": "{Jaha} {ja}guata!",
+        "es": "¡Vamos a caminar!",
+        "parts": [
+         [
+          "jaha",
+          "vamos, vos y yo"
+         ],
+         [
+          "jaguata",
+          "caminamos, vos y yo"
+         ]
+        ]
+       },
+       {
+        "gn": "{Ajúta} pyhareve.",
+        "es": "Voy a venir a la mañana.",
+        "parts": [
+         [
+          "aju",
+          "vengo"
+         ],
+         [
+          "-ta",
+          "futuro"
+         ],
+         [
+          "pyhareve",
+          "a la mañana"
+         ]
+        ]
+       },
+       {
+        "gn": "{Jaha} {ja}karu távape!",
+        "es": "¡Vamos a comer al pueblo!",
+        "parts": [
+         [
+          "jaha",
+          "vamos"
+         ],
+         [
+          "jakaru",
+          "comemos, vos y yo"
+         ],
+         [
+          "távape",
+          "al pueblo"
+         ]
+        ]
+       },
+       {
+        "gn": "Santiago: Ko'ẽrõ jajapóta so'o mbichy. {Rejútapa}?\nRosa: {Ajúta}. Aguyje!",
+        "es": "Santiago: Mañana vamos a hacer un asado. ¿Venís?\nRosa: Voy a venir. ¡Gracias!",
+        "parts": [
+         [
+          "jajapóta",
+          "vamos a hacer"
+         ],
+         [
+          "so'o mbichy",
+          "asado"
+         ],
+         [
+          "rejútapa",
+          "¿venís?"
+         ],
+         [
+          "ajúta",
+          "voy a venir"
+         ],
+         [
+          "aguyje",
+          "gracias"
+         ]
+        ]
+       }
+      ],
+      "watch": {
+       "note": "Jaha lleva ja-, «vos y yo», y el verbo que sigue también: los dos van con la misma persona. Aguata, con a-, es «camino», yo sola: así no invitás a nadie.",
+       "bad": "Jaha aguata!",
+       "good": "Jaha jaguata!"
+      }
+     }
+    ],
+    "compare": {
+     "intro": "Tres frases con jaha: una llama, otra invita a hacer algo y otra cuenta un plan. Fijate cuál lleva -ta.",
+     "forms": [
+      {
+       "form": "Jaha!",
+       "tag": "¡vamos! (unidad 2)",
+       "mark": "dot",
+       "gn": "{Jaha!}",
+       "es": "¡Vamos!"
+      },
+      {
+       "form": "Jaha jaguata!",
+       "tag": "¡vamos a caminar!: una invitación, ahora",
+       "mark": "dot",
+       "gn": "{Jaha} jaguata!",
+       "es": "¡Vamos a caminar!"
+      },
+      {
+       "form": "Jaháta jaguata",
+       "tag": "vamos a ir a caminar: un plan",
+       "mark": "dot",
+       "gn": "Jahá{ta} jaguata.",
+       "es": "Vamos a ir a caminar."
+      }
+     ],
+     "check": {
+      "id": "a1u06d5.c1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la frase",
+      "point": "p2",
+      "q": "Ana pasa por la casa de Rosa y la invita ^ahora^: «¡Vamos a caminar!» ¿Cómo lo dice en guaraní?\nAna: (   )",
+      "options": [
+       "Jaha!",
+       "Jaha jaguata!",
+       "Jaháta jaguata."
+      ],
+      "answer": 2,
+      "why": [
+       "Jaha! es «¡vamos!», y nada más: no dice a qué. Falta el segundo verbo.",
+       "Jaha y, al lado, el verbo con ja-: Jaha jaguata!, «¡vamos a caminar!». Es una invitación, y va sin -ta.",
+       "Jaháta jaguata lleva -ta: cuenta un plan, «vamos a ir a caminar». Ana invita ahora, sin -ta."
+      ]
+     }
+    },
+    "drill": [
+     {
+      "id": "a1u06d5.d1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p1",
+      "q": "(Ana cuenta su jueves: tiene trabajo en Asunción.)\nAna: Ko jueves ^aháta^ (   ) Paraguaýpe.",
+      "options": [
+       "mba'apo",
+       "omba'apo",
+       "ñamba'apo",
+       "amba'apo"
+      ],
+      "answer": 4,
+      "why": [
+       "A mba'apo le falta la persona: en guaraní cada verbo lleva la suya, y el segundo también.",
+       "Omba'apo lleva o-, «él, ella». El primer verbo es aháta, con a-, «yo»: el segundo va con la misma persona.",
+       "Ñamba'apo lleva ña-, «vos y yo». Aháta lleva a-, «yo»: el segundo verbo va con la misma persona.",
+       "Aháta lleva a-, y el segundo verbo también: aháta amba'apo, «voy a ir a trabajar». Ko jueves aháta amba'apo Paraguaýpe: este jueves voy a ir a trabajar a Asunción."
+      ]
+     },
+     {
+      "id": "a1u06d5.d2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p1",
+      "q": "(Rosa arregla la noche con Ana: van a ir ^las dos^.)\nRosa: Ko pyhare (   ) ^jakaru^ távape.",
+      "options": [
+       "jaháta",
+       "aháta",
+       "ohóta",
+       "rohóta"
+      ],
+      "answer": 1,
+      "why": [
+       "Jakaru lleva ja-, «vos y yo», y el primer verbo también: jaha + ta, jaháta. Ko pyhare jaháta jakaru távape: esta noche vamos a ir a comer al pueblo.",
+       "Aháta lleva a-, «yo». El segundo verbo, jakaru, lleva ja-: los dos van con la misma persona.",
+       "Ohóta lleva o-, «él, ella». Jakaru lleva ja-, «vos y yo»: el primer verbo va con la misma persona.",
+       "Rohóta lleva ro-, «nosotros sin vos»: deja afuera a Ana. Con jakaru, que lleva ja-, va jaháta."
+      ]
+     },
+     {
+      "id": "a1u06d5.d3",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la respuesta",
+      "point": "p2",
+      "q": "(Ana invita a Moisés a su casa. Moisés ^puede^: va a ir a la mañana.)\nAna: Rejútapa ko'ẽrõ?\nMoisés: (   ) pyhareve.",
+      "options": [
+       "Rejúta",
+       "Oúta",
+       "Ajúta",
+       "Ndaikatumo'ãi"
+      ],
+      "answer": 3,
+      "why": [
+       "Rejúta lleva re-, «vos»: es la forma de la pregunta de Ana, sin -pa. Moisés responde por él, con a-.",
+       "Oúta lleva o-: sería otra persona, «va a venir». Moisés habla de él mismo.",
+       "Ana pregunta con re-, y Moisés responde con a-: aju + ta, ajúta, «voy a venir». Ajúta pyhareve: voy a venir a la mañana.",
+       "Ndaikatumo'ãi es «no voy a poder». Moisés puede, y dice cuándo va a venir."
+      ]
+     },
+     {
+      "id": "a1u06d5.d4",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p2",
+      "q": "(Rosa está en la cocina con Ana y la invita: van a hacer chipá ^las dos^.)\nRosa: ^Jaha^ (   ) chipa!",
+      "options": [
+       "ajapo",
+       "jajapo",
+       "rejapo",
+       "ojapo"
+      ],
+      "answer": 2,
+      "why": [
+       "Ajapo lleva a-, «yo»: así Rosa haría la chipá sola. Con Jaha, el verbo que sigue lleva ja-.",
+       "Jaha lleva ja-, «vos y yo», y el verbo que sigue también: Jaha jajapo chipa!, «¡vamos a hacer chipá!».",
+       "Rejapo lleva re-, «vos»: así la chipá la haría Ana sola. Con Jaha, el verbo que sigue lleva ja-.",
+       "Ojapo lleva o-: sería otra persona. Con Jaha, el verbo que sigue lleva ja-."
+      ]
+     },
+     {
+      "id": "a1u06d5.d5",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la oración",
+      "point": "p1",
+      "join": "sentence",
+      "before": "(Ana sale a la tarde a hacer las compras.)\nAna: Ko ka'aru",
+      "after": ".",
+      "tiles": [
+       "aháta",
+       "ajogua",
+       "kesu"
+      ],
+      "bank": [
+       2,
+       0,
+       1
+      ],
+      "hint": "Primero el verbo que lleva -ta. Al lado, el segundo verbo, y después lo que se compra.",
+      "full": "(Ana sale a la tarde a hacer las compras.)\nAna: Ko ka'aru {aháta ajogua} kesu.",
+      "es": "Ana: Esta tarde voy a ir a comprar queso.",
+      "explain": "Aháta va primero, con la -ta. Al lado va el segundo verbo, ajogua, con la misma persona, a-, y sin nada en el medio. Kesu, lo que se compra, va después de ajogua: Ko ka'aru aháta ajogua kesu."
+     },
+     {
+      "id": "a1u06d5.d6",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "p2",
+      "join": "word",
+      "before": "(Ana va a hacer chipá el jueves y quiere saber si Rosa viene.)\nAna: Ko jueves ajapóta chipa. ",
+      "after": ", Rosa?",
+      "tiles": [
+       "re",
+       "ju",
+       "ta",
+       "pa"
+      ],
+      "bank": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "hint": "Primero la persona y el verbo. Después -ta, y -pa al final de todo, como en Rehótapa.",
+      "full": "(Ana va a hacer chipá el jueves y quiere saber si Rosa viene.)\nAna: Ko jueves ajapóta chipa. {Re}jú{tapa}, Rosa?",
+      "es": "Ana: Este jueves voy a hacer chipá. ¿Venís, Rosa?",
+      "explain": "re- («vos») + ju («venir») + -ta + -pa = Rejútapa?, «¿venís?», «¿vas a venir?». La -pa va después de -ta, al final de todo, como en Rehótapa (día 1). La tilde queda en la u: ni -ta ni -pa se llevan el acento."
+     }
+    ],
+    "exam": [
+     {
+      "id": "a1u06d5.e1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p1",
+      "q": "(Ana habla de su mamá, que este jueves viene a comer.)\nAna: Ko jueves che sy oúta (   ) che rógape.",
+      "options": [
+       "okaru",
+       "akaru",
+       "karu",
+       "jakaru"
+      ],
+      "answer": 1,
+      "explain": "El primer verbo es oúta, con o-: Ana habla de che sy, «mi mamá». El segundo va al lado con la misma persona: okaru. Ko jueves che sy oúta okaru che rógape: este jueves mi mamá va a venir a comer a mi casa. Akaru, con a-, sería «yo»; jakaru, con ja-, «vos y yo»; y a karu le falta la persona."
+     },
+     {
+      "id": "a1u06d5.e2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la frase",
+      "point": "p2",
+      "q": "Rosa invita a Ana: «¡Vamos a comer a mi casa!» ¿Cómo lo dice en guaraní?\nRosa: (   )",
+      "options": [
+       "Jaha akaru che rógape!",
+       "Aha jakaru che rógape!",
+       "Jaha karu che rógape!",
+       "Jaha jakaru che rógape!"
+      ],
+      "answer": 4,
+      "explain": "Para invitar va Jaha y, al lado, el verbo con la misma persona, ja-: Jaha jakaru che rógape!, «¡vamos a comer a mi casa!». En las otras tres falla uno de los dos verbos: akaru lleva a-, «yo»; aha lleva a- y no invita a nadie; y a karu le falta la persona."
+     },
+     {
+      "id": "a1u06d5.e3",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la oración",
+      "point": "p1",
+      "join": "sentence",
+      "before": "(Rosa y Ana van a ir mañana a la casa de la abuela, a cocinar.)\nRosa: Ko'ẽrõ",
+      "after": ".",
+      "tiles": [
+       "jaháta",
+       "jajapo",
+       "chipa"
+      ],
+      "bank": [
+       1,
+       2,
+       0
+      ],
+      "full": "(Rosa y Ana van a ir mañana a la casa de la abuela, a cocinar.)\nRosa: Ko'ẽrõ jaháta jajapo chipa.",
+      "es": "Rosa: Mañana vamos a ir a hacer chipá.",
+      "explain": "Jaháta va primero, con la -ta, y al lado va jajapo, con la misma persona, ja-, «vos y yo». Chipa, lo que se hace, va después de jajapo: Ko'ẽrõ jaháta jajapo chipa. Entre los dos verbos no va nada."
+     }
+    ]
+   },
+   "words": {
+    "es": "El grupo de la familia arregla el domingo",
+    "intro": "El teléfono de Ana, un viernes a la noche. En el grupo de la familia se arregla el domingo: un asado grande en su casa y, después, una caminata. Tocá cada palabra.",
+    "sound": {
+     "focus": "La g, suave también al empezar: guasu, gueteri",
+     "letters": [
+      "g",
+      "gu"
+     ],
+     "note": "La g guaraní es siempre suave, como la de «agua», también cuando abre la palabra: guasu, gueteri. Y después de la g, la u se oye siempre (unidad 4): gueteri se dice como con diéresis, «güeteri». Los pares de hoy son palabras para contrastar.",
+     "pairs": [
+      [
+       "gueteri",
+       "todavía",
+       "aguata",
+       "camino"
+      ],
+      [
+       "guasu",
+       "grande",
+       "jagua",
+       "perro"
+      ],
+      [
+       "guarani",
+       "guaraní",
+       "Paraguái",
+       "Paraguay"
+      ]
+     ]
+    },
+    "words": [
+     {
+      "id": "guasu",
+      "gn": "guasu",
+      "es": "grande",
+      "note": "Va después de la cosa: óga guasu, «casa grande». La g es suave y la u suena: gua-SU."
+     },
+     {
+      "id": "jeguata",
+      "gn": "jeguata",
+      "es": "paseo, caminata",
+      "parts": [
+       [
+        "je-",
+        "la acción de"
+       ],
+       [
+        "guata",
+        "caminar"
+       ]
+      ],
+      "note": "Es el guata de aguata, «camino», con je- adelante: ya no dice quién camina, nombra el paseo."
+     },
+     {
+      "id": "aguapy",
+      "gn": "aguapy",
+      "es": "me siento",
+      "parts": [
+       [
+        "a-",
+        "yo"
+       ],
+       [
+        "guapy",
+        "sentarse"
+       ]
+      ],
+      "note": "Es sentarse, en una silla o en el suelo. Aike ha aguapy: entro y me siento. Termina en la y, la sexta vocal: a-gua-PY."
+     },
+     {
+      "id": "guive",
+      "gn": "guive",
+      "es": "desde",
+      "note": "Va después de su palabra: pyhareve guive ka'aru peve, «desde la mañana hasta la tarde». La u suena: «güive»."
+     },
+     {
+      "id": "peve",
+      "gn": "peve",
+      "es": "hasta",
+      "note": "Va después de su palabra, como guive: ka'aru peve, «hasta la tarde». Ko'ẽrõ peve: hasta mañana, para despedirte."
+     },
+     {
+      "id": "gueteri",
+      "gn": "gueteri",
+      "es": "todavía",
+      "note": "Va después del verbo: Che sy omba'apo gueteri, «mi mamá todavía trabaja». La u suena: «güeteri»."
+     },
+     {
+      "id": "vyaguasu",
+      "gn": "vy'a guasu",
+      "es": "fiesta",
+      "parts": [
+       [
+        "vy'a",
+        "alegría"
+       ],
+       [
+        "guasu",
+        "grande"
+       ]
+      ],
+      "note": "Una «alegría grande». Vy'a es la alegría de avy'a, «estoy contento» (unidad 3). Son dos palabras."
+     },
+     {
+      "id": "soombichy",
+      "gn": "so'o mbichy",
+      "es": "asado",
+      "parts": [
+       [
+        "so'o",
+        "carne"
+       ],
+       [
+        "mbichy",
+        "asado"
+       ]
+      ],
+      "note": "«Carne asada»: so'o es la carne de la unidad 1. Son dos palabras, y mbichy lleva mb, ch y la y del final."
+     }
+    ],
+    "spell": [
+     "jeguata",
+     "aguapy",
+     "vyaguasu",
+     "soombichy"
+    ],
+    "check": {
+     "id": "a1u06d5.k1",
+     "kind": "choice",
+     "area": "vocab",
+     "label": "Elegí la palabra",
+     "q": "Ana escribe en el grupo: «El asado es _desde_ la mañana hasta la tarde.» ¿Cómo se dice «desde» en guaraní?",
+     "options": [
+      "peve",
+      "gueteri",
+      "guive",
+      "guasu"
+     ],
+     "answer": 3,
+     "explain": "«Desde» es guive, y va después de su palabra: pyhareve guive, «desde la mañana». Peve es «hasta»: ka'aru peve, «hasta la tarde». Gueteri es «todavía», y guasu, «grande»."
+    }
+   },
+   "skill": {
+    "kind": "reading",
+    "es": "Un mensaje de Ana al grupo de la familia",
+    "ask": "¿Cuándo es el asado?",
+    "seconds": 60,
+    "passage": "Ko sábado aháta ajogua so'o.\n^Ko domingo^ jajapóta so'o mbichy che rógape, ^pyhareve guive ka'aru peve^.\nChe ru oúta; che jarýi ndoumo'ãi.\nRejútapa? Upéi jaha jaguata!\nAna",
+    "strategy": "Buscá so'o mbichy, «asado»: la línea empieza con el día. Después seguí hasta el final de esa línea: guive es «desde» y peve, «hasta».",
+    "item": {
+     "id": "a1u06d5.r1",
+     "kind": "choice",
+     "area": "reading",
+     "label": "Buscar el dato",
+     "q": "¿Cuándo es el asado?",
+     "options": [
+      "El sábado a la mañana.",
+      "El sábado, desde la mañana hasta la tarde.",
+      "El domingo a la noche.",
+      "El domingo, desde la mañana hasta la tarde."
+     ],
+     "short": [
+      "Sábado, a la mañana",
+      "Sábado, mañana y tarde",
+      "Domingo, a la noche",
+      "Domingo, mañana y tarde"
+     ],
+     "answer": 4,
+     "why": [
+      "El sábado, ko sábado, Ana va a ir a comprar la carne: aháta ajogua so'o. El asado está en la línea de ko domingo.",
+      "El horario está bien, pero el día no: ko sábado es el día de las compras. Pyhareve guive ka'aru peve está en la línea de ko domingo.",
+      "El día está bien, ko domingo, pero Ana no escribe pyhare, «noche»: el asado va pyhareve guive ka'aru peve, «desde la mañana hasta la tarde».",
+      "Ana escribe Ko domingo jajapóta so'o mbichy che rógape, pyhareve guive ka'aru peve: «este domingo vamos a hacer un asado en mi casa, desde la mañana hasta la tarde»."
+     ],
+     "explain": "Las dos primeras líneas empiezan con un día: ko sábado, las compras; ko domingo, el asado. Después del lugar, che rógape, Ana dice el horario: pyhareve guive, «desde la mañana», ka'aru peve, «hasta la tarde». Al final cuenta quién viene, pregunta Rejútapa?, «¿venís?», e invita a caminar después: Upéi jaha jaguata!"
+    }
+   }
   }
  },
  "test": []
