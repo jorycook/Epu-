@@ -218,10 +218,10 @@
         "area": "grammar",
         "label": "Cuál está bien escrita",
         "point": "p1",
-        "q": "Rosa anota cuatro planes para hoy. Solo un verbo está _bien escrito_. ¿Cuál?",
-        "options": ["ag̃uahẽta", "ajapota", "akarutá", "ahata"],
+        "q": "Rosa anota cuatro verbos con -ta. Solo uno está _bien escrito_. ¿Cuál?",
+        "options": ["og̃uahẽta", "ajapota", "akarutá", "ahata"],
         "answer": 1,
-        "explain": "Ag̃uahẽta está bien: la vocal fuerte de ag̃uahẽ ya lleva ~, y una vocal con ~ nunca lleva tilde, así que con -ta no se agrega nada. En los otros tres verbos la vocal fuerte es oral y ya no es la última: necesita su tilde. Se escriben ajapóta, akarúta y aháta. Sobre -ta no va nunca, porque -ta no se lleva el acento."
+        "explain": "Og̃uahẽta, «va a llegar», está bien: la vocal fuerte de og̃uahẽ ya lleva ~, y una vocal con ~ nunca lleva tilde, así que con -ta no se agrega nada. En los otros tres verbos la vocal fuerte es oral y ya no es la última: necesita su tilde. Se escriben ajapóta, akarúta y aháta. Sobre -ta no va nunca, porque -ta no se lleva el acento."
       },
       {
         "id": "a1u06d1.e2",

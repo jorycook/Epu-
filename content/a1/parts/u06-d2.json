@@ -1,0 +1,327 @@
+{
+  "title": "Decir qué hiciste: ahákuri",
+  "mission": "a1u06d2.p1.x0",
+  "grammar": {
+    "points": [
+      {
+        "id": "a1u06d2.p1",
+        "form": "ahákuri · ohókuri · oúkuri",
+        "gloss": "fui · fue · vino",
+        "connect": [
+          { "pos": "Para dejar dicho que algo ya pasó, pegá kuri al final del verbo. La persona va adelante, como siempre", "rule": "aha + kuri → ahá{kuri} · ohó{kuri} · rohó{kuri}" },
+          { "pos": "Kuri tampoco se lleva el acento: la tilde va en la vocal de antes, igual que con -ta", "rule": "ahá{ta} · ahá{kuri} / oú{ta} · oú{kuri}" },
+          { "pos": "Si esa vocal ya lleva ~, no se agrega nada", "rule": "og̃uahẽ → og̃uahẽ{kuri}" },
+          { "pos": "Para preguntar si algo ya pasó alcanza el verbo solo con -pa, como en la unidad 3. La respuesta puede llevar kuri", "rule": "Og̃uahẽ{pa} nde ru? Og̃uahẽ{kuri}." }
+        ],
+        "examples": [
+          {
+            "gn": "Ko pyhareve ahá{kuri} távape.",
+            "es": "Esta mañana fui al pueblo.",
+            "parts": [["ko pyhareve", "esta mañana"], ["aha", "voy"], ["kuri", "ya pasó"], ["távape", "al pueblo"]]
+          },
+          {
+            "gn": "Che sy oú{kuri} ko pyhareve.",
+            "es": "Mi mamá vino esta mañana.",
+            "parts": [["che sy", "mi mamá"], ["ou", "viene"], ["kuri", "ya pasó"], ["ko pyhareve", "esta mañana"]]
+          },
+          {
+            "gn": "Tania ohó{kuri} mbo'ehaópe.",
+            "es": "Tania fue a la escuela.",
+            "parts": [["oho", "va"], ["kuri", "ya pasó"], ["mbo'ehaópe", "a la escuela"]]
+          },
+          {
+            "gn": "Ore rohó{kuri} Ka'akupépe.",
+            "es": "Nosotros fuimos a Caacupé (sin vos).",
+            "parts": [["ore", "nosotros, sin vos"], ["roho", "vamos"], ["kuri", "ya pasó"], ["Ka'akupépe", "a Caacupé"]]
+          },
+          {
+            "gn": "Ana: Og̃uahẽ{pa} nde ru?\nRosa: Og̃uahẽ{kuri} ko pyhareve.",
+            "es": "Ana: ¿Llegó tu papá?\nRosa: Llegó esta mañana.",
+            "parts": [["og̃uahẽ", "llega, llegó"], ["-pa", "pregunta"], ["nde ru", "tu papá"], ["kuri", "ya pasó"], ["ko pyhareve", "esta mañana"]]
+          }
+        ],
+        "watch": {
+          "note": "Es el descuido del día 1: falta la tilde. Kuri no se lleva el acento, y la vocal de antes se escribe con tilde: oúkuri, ahákuri. También vas a ver kuri escrito aparte, aha kuri: las dos formas se usan.",
+          "bad": "Che sy oukuri.",
+          "good": "Che sy oúkuri."
+        }
+      },
+      {
+        "id": "a1u06d2.p2",
+        "form": "Mba'épa rejapo ko pyhareve? · Aha távape",
+        "gloss": "¿qué hiciste esta mañana? · fui al pueblo",
+        "connect": [
+          { "pos": "Si el momento ya pasó, el verbo solo también cuenta lo que pasó: kuri no es obligatorio", "rule": "Ko pyhareve ahá{kuri} távape. · Ko pyhareve {aha} távape." },
+          { "pos": "Ya lo hacías: og̃uahẽ es «llega» y «llegó» (unidad 3), y arambosa fue «desayuné» en la unidad 5", "rule": "{Og̃uahẽ} che ru. · Ko pyhareve {arambosa} ógape." },
+          { "pos": "El momento manda. Dicho a la noche, ko pyhareve ya pasó, y amba'apo es «trabajé»", "rule": "Ko pyhareve {amba'apo} ógape." },
+          { "pos": "Para preguntarle a alguien qué hizo, usá el verbo solo y decí el momento", "rule": "Mba'épa {rejapo} ko pyhareve? · Moõpa {reho} ko ka'aru?" }
+        ],
+        "examples": [
+          {
+            "gn": "Mba'épa {rejapo} ko pyhareve?",
+            "es": "¿Qué hiciste esta mañana?",
+            "parts": [["mba'épa", "¿qué?"], ["rejapo", "hacés, hiciste"], ["ko pyhareve", "esta mañana"]]
+          },
+          {
+            "gn": "Ko pyhareve {amba'apo} ógape.",
+            "es": "Esta mañana trabajé en casa.",
+            "parts": [["ko pyhareve", "esta mañana"], ["amba'apo", "trabajo, trabajé"], ["ógape", "en casa"]]
+          },
+          {
+            "gn": "Moõpa {reho} ko ka'aru?",
+            "es": "¿Adónde fuiste esta tarde?",
+            "parts": [["moõpa", "¿adónde?"], ["reho", "vas, fuiste"], ["ko ka'aru", "esta tarde"]]
+          },
+          {
+            "gn": "Ko pyhareve {ajuhu} che angirũme távape.",
+            "es": "Esta mañana encontré a mi amiga en el pueblo.",
+            "parts": [["ajuhu", "encuentro, encontré"], ["che angirũ", "mi amiga"], ["-me", "a (una persona)"], ["távape", "en el pueblo"]]
+          },
+          {
+            "gn": "Rosa: Mba'épa rejapo ko pyhareve?\nMoisés: Ahá{kuri} távape. {Ajogua} chipa.",
+            "es": "Rosa: ¿Qué hiciste esta mañana?\nMoisés: Fui al pueblo. Compré chipá.",
+            "parts": [["ahákuri", "fui"], ["távape", "al pueblo"], ["ajogua", "compro, compré"], ["chipa", "chipá"]]
+          }
+        ],
+        "watch": {
+          "note": "A la noche, la mañana ya pasó: no preguntes por ella con -ta, que mira para adelante. Mba'épa rejapóta ko pyhareve? es «¿qué vas a hacer esta mañana?». Y cuando contás varias cosas, kuri en cada verbo pesa: dicho el momento, los verbos van solos.",
+          "bad": "Mba'épa rejapóta ko pyhareve?",
+          "good": "Mba'épa rejapo ko pyhareve?"
+        }
+      }
+    ],
+    "compare": {
+      "intro": "Un verbo y tres maneras de decirlo: fijate cuál mira para atrás y cuál para adelante.",
+      "forms": [
+        { "form": "aha", "tag": "voy; fui, si el momento ya pasó", "mark": "dot", "gn": "Ko pyhareve {aha} távape.", "es": "Esta mañana fui al pueblo." },
+        { "form": "ahákuri", "tag": "fui: ya pasó", "mark": "dot", "gn": "Ahá{kuri} távape.", "es": "Fui al pueblo." },
+        { "form": "aháta", "tag": "voy a ir (día 1)", "mark": "dot", "gn": "Ahá{ta} távape.", "es": "Voy a ir al pueblo." }
+      ],
+      "check": {
+        "id": "a1u06d2.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Es de noche. Ana cuenta quién vino ^esta mañana^.)\nAna: Che sy (   ) ko pyhareve.",
+        "options": ["oúta", "oúkuri", "ajúkuri"],
+        "answer": 2,
+        "why": [
+          "Oúta mira para adelante: «va a venir». Es de noche, y la mañana ya pasó.",
+          "La mañana ya pasó: ou + kuri, oúkuri, «vino». Che sy oúkuri ko pyhareve: mi mamá vino esta mañana.",
+          "Ajúkuri lleva a-, «yo»: sería «vine». Ana habla de che sy, «mi mamá», que lleva o-."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u06d2.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Es de noche. Moisés cuenta lo que hizo ^a la tarde^.)\nMoisés: Ko ka'aru ^che^ (   ) Paraguaýpe.",
+        "options": ["aháta", "ohókuri", "ahákuri", "rohókuri"],
+        "answer": 3,
+        "why": [
+          "Aháta mira para adelante: «voy a ir». Es de noche, y la tarde ya pasó.",
+          "Ohókuri es «fue», con o-: sería otra persona. Moisés dice che, «yo».",
+          "La tarde ya pasó, y Moisés habla de él: aha + kuri, ahákuri, «fui». Ko ka'aru che ahákuri Paraguaýpe: esta tarde fui a Asunción.",
+          "Rohókuri lleva ro-, de ore, «nosotros sin vos». Con che, «yo», el verbo lleva a-."
+        ]
+      },
+      {
+        "id": "a1u06d2.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Cuál está bien escrita",
+        "point": "p1",
+        "q": "Rosa escribe cuatro verbos con kuri. ^Kuri no se lleva el acento^. Solo uno está _bien escrito_. ¿Cuál?",
+        "options": ["ahakuri", "oúkuri", "ohokúri", "rohokurí"],
+        "answer": 2,
+        "why": [
+          "A ahakuri le falta la tilde: así se leería fuerte la i del final. Aha suena fuerte en su última a, y con kuri se escribe ahákuri.",
+          "Ou suena fuerte en la u. Con kuri sigue igual, pero esa u ya no es la última vocal: por eso lleva tilde, oúkuri.",
+          "En ohokúri la tilde está sobre kuri, que no se lleva el acento. Va en la segunda o de oho: ohókuri.",
+          "En guaraní la tilde nunca se escribe en la última vocal, y kuri no se lleva el acento. El verbo sigue fuerte en la segunda o de roho: rohókuri."
+        ]
+      },
+      {
+        "id": "a1u06d2.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Es de noche. Rosa quiere saber qué hizo Moisés ^a la mañana^.)\nRosa: Mba'épa (   ) ko pyhareve, Moisés?",
+        "options": ["rejapóta", "ojapo", "ajapo", "rejapo"],
+        "answer": 4,
+        "why": [
+          "Rejapóta mira para adelante: Mba'épa rejapóta ko pyhareve? es «¿qué vas a hacer esta mañana?». Es de noche, y la mañana ya pasó.",
+          "Ojapo lleva o-: así Rosa preguntaría por otra persona. Le habla a Moisés, con re-.",
+          "Ajapo lleva a-, «yo»: así Rosa preguntaría qué hizo ella misma. Le habla a Moisés, con re-.",
+          "La mañana ya pasó, y para preguntar qué hizo alguien alcanza el verbo solo con el momento: Mba'épa rejapo ko pyhareve?, «¿qué hiciste esta mañana?»."
+        ]
+      },
+      {
+        "id": "a1u06d2.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la respuesta",
+        "point": "p2",
+        "q": "(Es de noche.)\nRosa: ^Moõpa reho^ ko ka'aru, Moisés?\nMoisés: (   ) Paraguaýpe.",
+        "options": ["Aha", "Reho", "Aháta", "Oho"],
+        "answer": 1,
+        "why": [
+          "Rosa pregunta con re-, «vos», y Moisés responde por él, con a-. La tarde ya pasó, y el verbo solo lo cuenta: Aha Paraguaýpe, «fui a Asunción».",
+          "Reho es la forma de la pregunta de Rosa, con re-, «vos». Moisés habla de él mismo, con a-.",
+          "Aháta mira para adelante: «voy a ir». Rosa pregunta por la tarde, que ya pasó.",
+          "Oho lleva o-: sería otra persona. Moisés habla de él mismo, con a-."
+        ]
+      },
+      {
+        "id": "a1u06d2.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Es de noche. Ana cuenta lo que hizo su mamá.)\nAna: Ko pyhareve che sy ",
+        "after": " chipa.",
+        "tiles": ["o", "japo", "kuri"],
+        "bank": [2, 0, 1],
+        "hint": "Primero la persona, después la raíz y al final kuri, todo pegado.",
+        "full": "(Es de noche. Ana cuenta lo que hizo su mamá.)\nAna: Ko pyhareve che sy {o}japó{kuri} chipa.",
+        "es": "Ana: Esta mañana mi mamá hizo chipá.",
+        "explain": "o- («ella») + japo («hacer») + kuri = ojapókuri, «hizo». Kuri no se lleva el acento: el verbo sigue fuerte en la o de japo, que ya no es la última vocal, y por eso se escribe ó."
+      },
+      {
+        "id": "a1u06d2.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la oración",
+        "point": "p2",
+        "join": "sentence",
+        "before": "(Es de noche. Ana pregunta quién vino a la casa de Rosa a la mañana.)\nAna:",
+        "after": "ko pyhareve, Rosa?\nRosa: Che sy oúkuri.",
+        "tiles": ["mávapa", "ou"],
+        "bank": [1, 0],
+        "hint": "Empezá por la palabra que pregunta. Después, el verbo solo: el momento ya dice que pasó.",
+        "full": "(Es de noche. Ana pregunta quién vino a la casa de Rosa a la mañana.)\nAna: {Mávapa ou} ko pyhareve, Rosa?\nRosa: Che sy oúkuri.",
+        "es": "Ana: ¿Quién vino esta mañana, Rosa?\nRosa: Vino mi mamá.",
+        "explain": "Mávapa, «¿quién?», va primero: es la palabra que pregunta. Después el verbo solo, ou, y al final el momento, ko pyhareve. Como la mañana ya pasó, ou se entiende «vino»: Mávapa ou ko pyhareve?, «¿quién vino esta mañana?». Rosa responde con kuri, que también cuenta lo que ya pasó."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u06d2.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la respuesta",
+        "point": "p1",
+        "q": "(Es de noche.)\nAna: Og̃uahẽpa nde ru?\nRosa: Héẽ, (   ) ko pyhareve.",
+        "options": ["og̃uahẽta", "og̃uahẽkuri", "ag̃uahẽkuri", "og̃uahẽpa"],
+        "answer": 2,
+        "explain": "Es de noche, y la mañana ya pasó: og̃uahẽ + kuri, og̃uahẽkuri, «llegó». La ẽ ya lleva ~, así que no se agrega tilde. Og̃uahẽta mira para adelante, «va a llegar»; ag̃uahẽkuri, con a-, sería «llegué»; y og̃uahẽpa es la pregunta de Ana otra vez."
+      },
+      {
+        "id": "a1u06d2.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p2",
+        "q": "(Es de noche. Juan habla de su día.)\nJuan: Ko pyhareve _amba'apo_ kokuépe.\n¿Qué cuenta Juan?",
+        "options": ["Que esta mañana va a trabajar en la chacra.", "Que esta noche trabaja en la chacra.", "Que esta mañana trabajó en la chacra.", "Que su papá trabajó en la chacra."],
+        "answer": 3,
+        "explain": "Ko pyhareve es «esta mañana», y es de noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Para lo que va a pasar llevaría -ta: amba'apóta. Y amba'apo lleva a-, «yo»: Juan habla de él, no de su papá."
+      },
+      {
+        "id": "a1u06d2.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Es de noche. Moisés cuenta su tarde.)\nMoisés: Ko ka'aru ",
+        "after": " che angirũ rógape.",
+        "tiles": ["a", "ha", "kuri"],
+        "bank": [1, 2, 0],
+        "full": "(Es de noche. Moisés cuenta su tarde.)\nMoisés: Ko ka'aru ahákuri che angirũ rógape.",
+        "es": "Moisés: Esta tarde fui a la casa de mi amigo.",
+        "explain": "a- («yo») va primero, después la raíz ha, «ir», y al final kuri: ahákuri, «fui». Kuri no se lleva el acento: sigue en la a de ha, que ya no es la última vocal y se escribe á."
+      }
+    ]
+  },
+  "words": {
+    "es": "Lo que le pasó hoy a Moisés",
+    "intro": "Itauguá, de noche, en la puerta de la casa de Rosa. Moisés le cuenta lo que le pasó hoy: a quién encontró, con quién conversó, qué se cayó y qué se terminó. Tocá cada palabra.",
+    "sound": {
+      "focus": "El final dice cuándo: oúta, oúkuri",
+      "letters": ["ta", "kuri"],
+      "note": "Los dos finales se pegan al verbo y ninguno se lleva el acento: la tilde queda en el mismo lugar, oÚta, oÚkuri. Lo único que cambia es el final: -ta mira para adelante, kuri mira para atrás.",
+      "pairs": [
+        ["oúta", "va a venir", "oúkuri", "vino"],
+        ["ohóta", "va a ir", "ohókuri", "fue"],
+        ["aháta", "voy a ir", "ahákuri", "fui"]
+      ]
+    },
+    "words": [
+      { "id": "ajuhu", "gn": "ajuhu", "es": "encuentro", "parts": [["a-", "yo"], ["juhu", "encontrar"]], "note": "Ajuhu che angirũme: encuentro a mi amiga. La persona lleva -pe o -me, como en la unidad 5." },
+      { "id": "amombeu", "gn": "amombe'u", "es": "cuento, relato", "parts": [["a-", "yo"], ["mombe'u", "contar"]], "note": "Es contar lo que pasó, no contar números. El puso va entre la e y la u: a-mo-mbe-'u." },
+      { "id": "ahasa", "gn": "ahasa", "es": "paso", "parts": [["a-", "yo"], ["hasa", "pasar"]], "note": "Pasar por un lugar. La h suena, como en aha: a-ha-SA." },
+      { "id": "anemongeta", "gn": "añemongeta", "es": "converso", "parts": [["a-", "yo"], ["ñemongeta", "conversar"]], "note": "Conversar, charlar. Ng es una sola letra y abre la sílaba: a-ñe-mo-nge-TA." },
+      { "id": "anepyru", "gn": "añepyrũ", "es": "empiezo", "parts": [["a-", "yo"], ["ñepyrũ", "empezar"]], "note": "Lleva la y, la sexta vocal, y ~ en la u del final: a-ñe-py-RŨ." },
+      { "id": "hoa", "gn": "ho'a", "es": "se cae, se cayó", "note": "De una persona o de una cosa. Empieza con ho-, no con o-: aprendela así, entera. Mitã ho'a: el chico se cayó." },
+      { "id": "opa", "gn": "opa", "es": "se termina, se acaba", "note": "Con -ma, «ya», queda Opáma: «ya se acabó». Lo vas a oír cuando algo se termina." },
+      { "id": "mbaepaoiko", "gn": "Mba'épa oiko?", "es": "¿Qué pasa? ¿Qué pasó?", "parts": [["mba'épa", "¿qué?"], ["oiko", "pasa"]], "note": "Oiko es «vive» (unidad 5) y también «pasa»: es el mismo verbo de aiko. Sirve para ahora y para lo que ya pasó." }
+    ],
+    "spell": ["amombeu", "ahasa", "anemongeta", "anepyru"],
+    "check": {
+      "id": "a1u06d2.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Cómo se escribe",
+      "q": "Moisés cuenta su día: _Empiezo_ a trabajar a las siete. ¿Cómo se escribe «empiezo» en guaraní?",
+      "options": ["añepirũ", "anepyrũ", "añepyrũ", "añepyru"],
+      "answer": 3,
+      "explain": "Se escribe añepyrũ: con ñ, con la y, que es la sexta vocal, y con ~ en la u del final, la vocal del acento. Añepirũ cambia la y por una i; anepyrũ pierde la ñ; y añepyru pierde la ~."
+    }
+  },
+  "skill": {
+    "kind": "listening",
+    "es": "Comprensión de puntos clave",
+    "situation": "De noche, en la puerta de la casa de Rosa. Moisés pasa a saludar, y Rosa le pregunta por su día.",
+    "ask": "¿Adónde fue Moisés esta mañana?",
+    "item": {
+      "id": "a1u06d2.r1",
+      "kind": "choice",
+      "area": "listening",
+      "label": "Qué escuchaste",
+      "q": "¿Adónde fue Moisés esta mañana?",
+      "options": ["A Asunción.", "Al pueblo.", "Se quedó en casa."],
+      "short": ["A Asunción", "Al pueblo", "Se quedó en casa"],
+      "printed": true,
+      "answer": 2,
+      "why": [
+        "A Asunción fue Vicente: Ohókuri Paraguaýpe, «fue a Asunción». Ohókuri lleva o-: habla de otro, no de Moisés.",
+        "Rosa pregunta Mba'épa rejapo ko pyhareve?, «¿qué hiciste esta mañana?», y Moisés responde Ahákuri távape: «fui al pueblo».",
+        "Ógape, «en casa», está en la pregunta de Rosa por Vicente: Oĩpa ógape?, «¿está en casa?». Y Moisés responde Nahániri, «no»."
+      ],
+      "script": [
+        "Narrador: De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?",
+        "Mujer: Mba'épa rejapo ko pyhareve?",
+        "Hombre: Ahákuri távape. Ajuhu che angirũme.",
+        "Mujer: Ha Vicente? Oĩpa ógape?",
+        "Hombre: Nahániri. Ohókuri Paraguaýpe.",
+        "Narrador: ¿Adónde fue Moisés esta mañana?"
+      ]
+    },
+    "audio": [
+      ["N", "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?", "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?"],
+      ["F", "Mba'épa rejapo ko pyhareve?", "¿Qué hiciste esta mañana?"],
+      ["M", "Ahákuri távape. Ajuhu che angirũme.", "Fui al pueblo. Encontré a mi amiga."],
+      ["F", "Ha Vicente? Oĩpa ógape?", "¿Y Vicente? ¿Está en casa?"],
+      ["M", "Nahániri. Ohókuri Paraguaýpe.", "No. Fue a Asunción."],
+      ["N", "¿Adónde fue Moisés esta mañana?", "¿Adónde fue Moisés esta mañana?"]
+    ]
+  }
+}
