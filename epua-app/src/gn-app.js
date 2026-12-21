@@ -137,6 +137,25 @@
   /* a save of form 1 (and one that names no form: no build wrote such a save): see checked() for what is read
      differently from it */
   function formOne(s) { return !(s && typeof s.v === 'number' && s.v >= 2); }
+  /* the form a save names (1 for one that names none) */
+  function formOf(s) { return s && typeof s.v === 'number' && s.v >= 1 ? s.v : 1; }
+  /* A copy opened again on a save that says more course than it has. The notice of a copy that keeps off a later
+     build's save asks the learner to close the app and open it again: the newer build is then the one that opens.
+     Where it is not (the save says more course than any build the learner can get: content was withdrawn without
+     the form number raised, which build.mjs now refuses to build; or the save's measure is none that a build
+     writes), that advice leads nowhere, and with study, erasing and pasting all refused the learner would be locked
+     out for good. So a copy that keeps off a save notes it beside the save (FENCED: this build's name, form and
+     measure), and the note goes when the copy opens on a save it can write. A copy that opens on a later save of its
+     own form and finds its own note was opened again to no avail (stuck): its notice says so and offers to go on
+     with this version (takeOver: the save as this build reads it is stored in its place, and the notice then offers
+     to take that back), and erasing and pasting work there as everywhere, each with its own way back to the save
+     as it was. Until one of these is chosen the copy still writes nothing. A save of a higher form number stays
+     kept off, as ruled: what such a save holds may be read wrongly here. */
+  var FENCED = KEY + '.fenced';
+  var MINE = String(window.__gnBuild || 'development build') + ' ' + SAVE_V + ' ' + COURSE_TEXT;
+  var stuck = false;
+  function noted() { try { return localStorage.getItem(FENCED) === MINE; } catch (e) { return false; } }
+  function note(on) { try { if (on) localStorage.setItem(FENCED, MINE); else if (localStorage.getItem(FENCED) != null) localStorage.removeItem(FENCED); } catch (e) {} }
   /* The mark of a progress (`born`, beside v and course in the save): a number that is new each time the whole
      progress of this copy is replaced by another one (erased for a fresh start, a progress code pasted over it), and
      that comes back with the old save when the replacing is taken back («Deshacer»). A save that was never replaced
@@ -145,6 +164,12 @@
      save as it last read or wrote it, and a save with another mark is another progress. A progress code carries no
      mark: the copy that takes it gives its progress a new one. */
   var born = 0;
+  /* The form of the save as this tab last read or wrote it (0: nothing was stored). The builds published before
+     this one write form 1 and no mark, and their erasing and pasting ask only what the tab remembers of the save
+     (a tab of theirs that was not told that this build saved erases or pastes over a save of form 2). So a save of a
+     lower form found where this tab last read or wrote a higher one is another progress as well, whatever its mark:
+     see gone() and replaced(). */
+  var formAt = 0;
   function markOf(s) { var n = s ? s.born : 0; return typeof n === 'number' && Math.floor(n) === n && n >= 1 && n <= 1e15 ? n : 0; }
   /* (the time, so that two marks made in one copy are never the same; one more than the last where the clock stood still) */
   function newMark() { return Math.min(1e15, Math.max(Date.now(), born + 1)); }
@@ -495,7 +520,12 @@
         var text = stored();
         from = load(text) || {};
         /* the first start of this tab: what it reads is where its own saving starts from (see remember) */
-        if (!begun) { lastSaved = text; newer = null; later = fromLater(from); extras = extrasOf(from); born = markOf(from); opening = true; }
+        if (!begun) {
+          lastSaved = text; newer = null; later = fromLater(from); extras = extrasOf(from); born = markOf(from); formAt = text == null ? 0 : formOf(from); opening = true;
+          /* kept off a later save: noted beside it, and found there by the same build opened again (stuck, above) */
+          stuck = later && from.v === SAVE_V && noted();
+          note(later);
+        }
       }
       s = checked(from);
       /* a progress erased in an earlier visit, with nothing saved on the fresh start since: it can still be taken back */
@@ -555,13 +585,22 @@
      (level, plan, session) until then, and takes only the «lo usé» log at once, which a sealed day's page counts from.
      All of that is for two tabs on one progress. When the other tab put another progress in its place (it erased
      everything, started again after that, pasted a code, or took one of these back: the save then carries another
-     mark, `born`), nothing this tab holds belongs to what is stored any more: see replaced(). */
+     mark, `born`), nothing this tab holds belongs to what is stored any more: see replaced(). And when the other
+     tab is a later build of the app, which saves what this build would lose, this tab saves nothing from then on:
+     see "a copy that saves nothing" there.
+     A tab writes when something of what is saved changed, never because it was opened or looked at: a learner who
+     opens the app in a second tab and only looks (the tabs, a day's page) leaves the save to the letter as it was.
+     So a newer build opened beside a lesson under way does not, by a look, become the build that saved last, which
+     would keep the tab with the lesson off the save. */
   var lastSaved = null;   /* the text of the save as this tab last read or wrote it */
   var sent = null;        /* the fields this tab last handed to remember(), as saved (JSON per field) */
   var newer = null;       /* the merged state the tab has not taken yet, or null */
-  var wrote = false;      /* the first change rewrites the save in the form the app reads (whatever was there) */
   var begun = false;      /* start() has run once: later calls (a check reading the save back) change nothing here */
   var ended = false;      /* this tab's progress was replaced by another tab's: nothing of it is saved any more (replaced) */
+  /* something was tapped, clicked or typed since this tab last opened on what is stored (remember asks: see "a copy
+     that saves nothing") */
+  var acted = false;
+  ['pointerdown', 'keydown', 'click'].forEach(function (type) { document.addEventListener(type, function () { acted = true; }, true); });
   var watchers = [];
   function same(a, b) {
     for (var i = 0; i < FIELDS.length; i++) if (a[FIELDS[i]] !== b[FIELDS[i]]) return false;
@@ -750,20 +789,39 @@
      the level exam as well: it saves nothing of it, not the change that brought it here either, and the app opens
      again on what is stored (the goal screen at its first question after an erase, the week path of the progress a
      code brought). Its own offer to take a paste back goes with the progress it was about; what an erase left beside
-     the save is the erasing tab's to offer, and stays. */
+     the save is the erasing tab's to offer, and stays.
+     A copy that saves nothing. The same end comes to a tab that finds a later build's save where its own was
+     (fromLater: another tab runs a newer build, or one with more course, and saved). This tab keeps off that save from
+     then on (later), so nothing it would do could be kept: it does not go on as if it could. It ends where it
+     stands, in a lesson or a test as well, and opens again on what is stored, as far as this build understands it,
+     where the shell's notice says that a newer version saved it. A day finished in such a tab used to say «¡Día 1
+     completo! Quedó sellado en tu tarjeta.» of a day of which nothing was stored.
+     And a copy that keeps off the save (one that was opened on a later build's save, or a tab ended this way) goes no
+     further than a change it cannot save: its learner may look around (the tabs, a day's page, a rule's pages: a
+     place in the course is kept while the tab is open and never saved), and the first thing that is more than a place
+     (an answer that counts, a word written, a place marked, a plan made) opens the tab again on what is stored, with
+     the notice. No screen of such a copy comes to say that a day is sealed or a result kept. (A change that no tap,
+     click or key came before is none of the learner's, and is let be: the tab is not opened again in a row.)
+     What is stored may also stop being a later build's (the learner took it over in a tab of this build, or put
+     another progress in its place there): the tab that was kept off opens again on it, and saves as before. */
+  /* what is stored is not this tab's progress any more: a later build's save, a save with another mark, or a save
+     of a lower form than this tab last read or wrote there (formAt, above) */
+  function gone(theirs) { return fromLater(theirs) || markOf(theirs) !== born || (!!theirs && formOf(theirs) < formAt); }
   function replaced(text, theirs) {
     var s = null;
     try { s = checked(theirs || {}); } catch (e) { s = checked({}); }
     lastSaved = text;
     born = markOf(theirs);
+    formAt = text == null ? 0 : formOf(theirs);
     extras = extrasOf(theirs);
+    later = fromLater(theirs);
+    /* (a copy that was opened again to no avail stays one while what is stored is that kind of save) */
+    stuck = stuck && later && formOf(theirs) === SAVE_V;
     newer = null;
     var parts = fieldTexts(s);
     sent = parts;
     held = parts;
-    /* what is stored may be an old save put back by «Deshacer», in whatever form it was: the next change writes it in
-       the app's own */
-    wrote = false;
+    acted = false;
     before = null;
     try { window.__gnGoalDraft = null; } catch (e) {}
     restored = s;
@@ -772,6 +830,32 @@
     /* the screen that saved may still be in its tap. While the install page is up there is no screen of a progress
        to take away: the app opens on what is stored when the learner goes on */
     setTimeout(function () { if (ended && !fluid) show('Shell'); }, 0);
+  }
+  /* The shell asks before a screen's change lands in the app's memory (Shell.dc.html: every change the engine's
+     handlers make passes here first), so that a change which cannot be kept is never drawn, not for a moment: an
+     answer that would seal a day in a copy that saves nothing never puts «¡Día 1 completo!» on a screen. false: the
+     change is not taken, and the tab has ended (replaced): it opens again on what is stored. That is so for a copy
+     that saves nothing, at the first change that is more than a place in the course after a tap; and for a tab
+     that finds, where its own save was, a later build's save or another progress (a tab that was not told: the
+     browser froze it, or it is the one tab that did not hear), at its first change of anything saved. */
+  function takes(st, add) {
+    if (ended) return false;
+    if (TEST || !canSave || !begun) return true;
+    var now = fieldTexts(Object.assign({}, st, add));
+    var was = sent || now;
+    if (later) {
+      if (!moved(now, was) || !acted) return true;
+      var kept = stored();
+      replaced(kept, load(kept));
+      return false;
+    }
+    if (same(now, was)) return true;
+    var there = stored();
+    if (there === lastSaved) return true;
+    var theirs = load(there);
+    if (!gone(theirs)) return true;
+    replaced(there, theirs);
+    return false;
   }
   function remember(s) {
     if (!s || ended) return;
@@ -785,20 +869,28 @@
        «Deshacer» stores the old save again as it was, and would throw away whatever was studied since. */
     var was = sent || now;
     var studied = !!before && moved(now, was);
-    if (TEST || !canSave || later) { if (studied) withdraw(); return; }
+    if (TEST || !canSave) { if (studied) withdraw(); return; }
+    if (later) {
+      /* a copy that saves nothing (see replaced): a place in the course is let be, and the first change that is more
+         opens the tab again on what is stored */
+      if (!moved(now, was)) return;
+      if (!acted) { sent = now; return; }
+      var kept = stored();
+      replaced(kept, load(kept));
+      return;
+    }
     sent = now;
-    var dirty = !same(now, was) || !wrote;
-    if (!dirty) return;
+    /* only a change of what is saved is written (a screen opened, a tab looked at: nothing) */
+    if (same(now, was)) return;
     var there = stored();
     var out = s;
     var parts = now;
     if (there !== lastSaved) {
-      /* another tab saved since this one last read: a newer build's save is left alone; another progress in this
-         one's place ends this tab's (replaced), and this change is not saved; any other keeps the fields this build
-         does not know */
+      /* another tab saved since this one last read: a later build's save, or another progress in this one's place,
+         ends this tab's (replaced), and this change is not saved; any other keeps the fields this build does not
+         know */
       var theirs = load(there);
-      if (fromLater(theirs)) { later = true; lastSaved = there; newer = checked(theirs); if (studied) withdraw(); tell(); return; }
-      if (markOf(theirs) !== born) { replaced(there, theirs); return; }
+      if (gone(theirs)) { replaced(there, theirs); return; }
       extras = extrasOf(theirs);
       /* the other tab studied on the progress this tab pasted or started afresh: no way back from it any more */
       if (before && !studied && moved(fieldTexts(checked(theirs || {})), was)) withdraw();
@@ -812,9 +904,8 @@
       newer = same(parts, now) ? null : out;
     }
     var text = textOf(parts, born);
-    wrote = true;
-    if (text === there) { lastSaved = there; return; }
-    try { localStorage.setItem(KEY, text); lastSaved = text; } catch (e) { canSave = false; }
+    if (text === there) { lastSaved = there; formAt = SAVE_V; return; }
+    try { localStorage.setItem(KEY, text); lastSaved = text; formAt = SAVE_V; } catch (e) { canSave = false; }
     if (newer) tell();
   }
   function forget() {
@@ -822,23 +913,26 @@
     newer = null;
     extras = '';
     later = false;
+    stuck = false;
     born = 0;
+    formAt = 0;
     try { localStorage.removeItem(KEY); } catch (e) {}
   }
   /* What another tab saved, as this tab comes to know of it: the browser says so at once (the storage event), and a
      tab that was asleep meanwhile (a phone freezes the tabs behind) looks when it is shown again. Another progress
-     in this one's place ends this tab's at once (replaced). Anything else is kept, to take at the next quiet moment;
-     and when it is more than a place in the course, on a progress this tab pasted or started afresh, the offer to
-     take that back is withdrawn: «Deshacer» would throw away what was studied in the other tab. */
+     in this one's place ends this tab's at once (replaced); so does a later build's save, which this tab keeps off
+     from then on; and a tab that was kept off opens again on whatever is stored now. Anything else is kept, to take
+     at the next quiet moment; and when it is more than a place in the course, on a progress this tab pasted or
+     started afresh, the offer to take that back is withdrawn: «Deshacer» would throw away what was studied in the
+     other tab. */
   function heard(text) {
     var theirs = load(text);
-    var newerBuild = fromLater(theirs);
-    if (!newerBuild && !later && markOf(theirs) !== born) { replaced(text, theirs); return; }
+    if (later || gone(theirs)) { replaced(text, theirs); return; }
     lastSaved = text;
-    if (newerBuild) later = true;
-    else extras = extrasOf(theirs);
+    formAt = formOf(theirs);
+    extras = extrasOf(theirs);
     newer = checked(theirs || {});
-    if (before && !later && sent && moved(fieldTexts(newer), sent)) withdraw();
+    if (before && sent && moved(fieldTexts(newer), sent)) withdraw();
     tell();
   }
   window.addEventListener('storage', function (e) {
@@ -930,6 +1024,18 @@
       (u && ((Array.isArray(u.log) && u.log.length) || u.more > 0)) || some(s.runs));
   }
   function exportProgress() {
+    /* A copy that keeps off a later build's save gives that save whole, as it is stored, under the form and the
+       measure it names (and without its mark, as every code): what this build understands of it is not the whole
+       progress, and a code must not pass for it. The later build takes this code whole; a copy like this one says
+       of it what it says of any later build's code (codeLater). */
+    if (later && !TEST && canSave) {
+      var all = load(stored());
+      if (all && fromLater(all)) {
+        var copy = {};
+        Object.keys(all).forEach(function (k) { if (k !== 'born' && k !== '__proto__') copy[k] = all[k]; });
+        try { return CODE + toBase64(JSON.stringify(copy)); } catch (e) { /* the usual code, then */ }
+      }
+    }
     var parts = fieldTexts(holding());
     var empty = fieldTexts(checked({}));
     var out = {};
@@ -958,8 +1064,8 @@
      never taken, since this build would drop what it does not know of it; the screen that asked says why */
   function codeLater(code) { var from = readCode(code); return !!from && fromLater(from); }
   function importProgress(code) {
-    /* a newer build's save is never written over, by a code either */
-    if (later) return false;
+    /* a newer build's save is never written over, by a code either (but in a copy opened again to no avail: stuck) */
+    if (later && !stuck) return false;
     var from = readCode(code);
     if (from && fromLater(from)) return false;
     var s = null;
@@ -976,8 +1082,11 @@
       var text = textOf(parts, mark);
       try { localStorage.setItem(KEY, text); } catch (e) { extras = was.extras; return false; }
       lastSaved = text;
+      formAt = SAVE_V;
     }
     born = mark;
+    /* (what is stored now is this build's: a copy that kept off the save before does so no longer) */
+    later = false; stuck = false; note(false);
     before = holdsSomething(had) ? was : null;
     /* (a progress erased before this paste is no longer what «Deshacer» leads back to) */
     dropErased();
@@ -985,7 +1094,6 @@
     newer = null;
     sent = parts;
     held = parts;
-    wrote = true;
     try { window.__gnGoalDraft = null; } catch (e) {}
     restored = s;
     /* the screen that asked is still in its tap: the app opens again just after, on the week path once there is a plan */
@@ -1009,6 +1117,12 @@
         else localStorage.setItem(KEY, was.text);
       } catch (e) { extras = mine; return false; }
       lastSaved = was.text;
+      formAt = was.text == null ? 0 : formOf(old);
+      /* a later build's save stored again (it was taken over, erased or pasted over in a copy opened again to no
+         avail): this copy keeps off it again, and its notice offers the same ways on as before */
+      later = fromLater(old);
+      stuck = later && formOf(old) === SAVE_V;
+      note(later);
     }
     /* the old progress is back with its own mark (the old save says it; where nothing was stored, the mark this tab
        held then): to every other tab the one put in its place is gone in its turn */
@@ -1018,8 +1132,7 @@
     newer = null;
     sent = parts;
     held = parts;
-    /* what is stored again is the old save, in whatever form it was: the next change writes it in the app's own */
-    wrote = false;
+    /* (what is stored again is the old save, in whatever form it was: the next change writes it in the app's own) */
     try { window.__gnGoalDraft = null; } catch (e) {}
     restored = s;
     setTimeout(function () { show('Shell'); }, 0);
@@ -1051,12 +1164,14 @@
     if (!kept) return null;
     var had = typeof kept.text === 'string' ? load(kept.text) : null;
     var s = null;
-    try { s = had && !fromLater(had) && !holdsSomething(now) ? checked(had) : null; } catch (e) { s = null; }
+    /* (a save of a higher form is never offered back; one of this form with more course is what a copy opened again
+       to no avail erased, and comes back as it was: undoPaste) */
+    try { s = had && formOf(had) <= SAVE_V && !holdsSomething(now) ? checked(had) : null; } catch (e) { s = null; }
     if (!s || !holdsSomething(s)) { dropErased(); return null; }
     return { text: kept.text, parts: fieldTexts(s), extras: typeof kept.extras === 'string' ? kept.extras : '', erased: true, at: 0 };
   }
   function erase() {
-    if (later) return false;
+    if (later && !stuck) return false;
     var had = holding();
     /* at: when, for the shell (its notice comes up where the button that erased was, and is deaf to a second tap there) */
     var was = { text: !TEST && canSave ? stored() : null, parts: fieldTexts(had), extras: extras, born: born, erased: true, at: Date.now() };
@@ -1070,17 +1185,54 @@
       var text = textOf(parts, mark);
       try { localStorage.setItem(KEY, text); } catch (e) { extras = was.extras; return false; }
       lastSaved = text;
+      formAt = SAVE_V;
     }
     born = mark;
+    later = false; stuck = false; note(false);
     before = holdsSomething(had) ? was : null;
     if (before) keepErased(was);
     newer = null;
     sent = parts;
     held = parts;
-    wrote = true;
     try { window.__gnGoalDraft = null; } catch (e) {}
     restored = s;
     /* the sheet that asked is still in its tap: the app opens again just after, on the goal screen */
+    setTimeout(function () { show('Shell'); }, 0);
+    return true;
+  }
+
+  /* ---------- going on with this version ----------
+     In a copy that was opened again to no avail on a save that says more course than it has (stuck, above): the save
+     as this build reads it is stored in the later one's place, in this build's form and with its measure, under a
+     new mark (to every other tab it is another progress), and the app opens again on it. What this build does not
+     know of the later save is gone from what is stored; the save as it was is kept as after a paste, and the
+     shell's notice offers to take the step back («Deshacer»: undoPaste stores it again, to the letter) until the app
+     is closed or something is studied. */
+  function takeOver() {
+    if (!later || !stuck || TEST || !canSave) return false;
+    var text = stored();
+    var from = load(text);
+    var s = null;
+    try { s = from && fromLater(from) && formOf(from) === SAVE_V ? checked(from) : null; } catch (e) { s = null; }
+    if (!s) return false;
+    var parts = fieldTexts(s);
+    var was = { text: text, parts: parts, extras: extras, born: born, took: true };
+    extras = extrasOf(from);
+    var mark = newMark();
+    var out = textOf(parts, mark);
+    try { localStorage.setItem(KEY, out); } catch (e) { extras = was.extras; return false; }
+    lastSaved = out;
+    formAt = SAVE_V;
+    born = mark;
+    later = false; stuck = false; note(false);
+    before = was;
+    dropErased();
+    newer = null;
+    sent = parts;
+    held = parts;
+    try { window.__gnGoalDraft = null; } catch (e) {}
+    restored = s;
+    /* the notice that asked is still in its tap */
     setTimeout(function () { show('Shell'); }, 0);
     return true;
   }
@@ -1708,8 +1860,18 @@
     /* a sheet is open on the screen: the shell does not draw its notice over it. The document hears gnnotice when
        that changes, and when the offer to take a paste back is withdrawn */
     sheetOpen: function () { return !!openSheet; },
-    /* what is saved was written by a newer build of the app: this one shows what it understands and saves nothing */
-    later: function () { return later; },
+    /* what is saved was written by a newer build of the app: this one shows what it understands and saves nothing,
+       and refuses to erase or to take a code; opening the app again brings the newer build */
+    later: function () { return later && !stuck; },
+    /* …and this copy was opened again and is still the same build (see "a copy opened again on a save that says more
+       course than it has"): it still saves nothing, but erasing and pasting work, and takeOver goes on with this
+       version (true: done, the app opens again on the save as this build reads it; took: that step can still be
+       taken back with undoPaste, and the shell's notice says so in its own words) */
+    stuck: function () { return later && stuck; },
+    takeOver: takeOver,
+    took: function () { return !!(before && before.took); },
+    /* asked by the shell before a change lands in the app's memory: false, the change is not taken (the tab ended) */
+    takes: takes,
     /* an iPhone's browser deletes what a page saved when the page is not opened for a week: true when it is time to
        say so again on the week path; told() once it was said. showInstall opens the install page again, which says
        what to do about it (the steps to the Home Screen, and the code that takes the progress there): its heading takes
