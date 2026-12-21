@@ -87,8 +87,9 @@ out of the frame or cut, no line broken at a puso, no stop or comma starting a l
 site of each is read from the repository's history (`git archive <commit> docs`, written out under
 `check/out/published/`) and served at this build's address, so both read and write one save. Where that history is
 not there (a shallow clone, no git), those checks are not run and do not count as passed: the run says «SKIPPED»
-where it leaves them out and again at its end, where its last line then reads «FLOWS TEST PASS, BUT N GROUP(S) OF
-CHECKS NOT RUN».
+where it leaves them out and again at its end, where its last line then reads «FLOWS TEST INCOMPLETE: every check
+that ran passed, but N GROUP(S) OF CHECKS WERE NOT RUN», and it ends with exit code 3, so a script that waits for
+the suite does not take such a run for a pass either (1 is a failing check, 2 a run that broke).
 
 Two things about the machine that runs the checks are kept out of their verdict. `flows-test.js` counts days (a mistake
 is due tomorrow, the day after a sealed day is the next one's), so a run that midnight would fall into waits for the
@@ -118,7 +119,8 @@ page is offered once more (a browser may empty what it keeps for a site left alo
 safer home). Progress is kept on the phone only, by each copy of
 the app (the folder's address is part of its name). Two tabs of the app share it: what one tab saves is added to what
 the other saved, never written over it, and each tab takes the other's changes at its next quiet moment (the week path,
-the goal, a tab). What a tab adds is what the learner did in it since it last read or wrote the save, never what it
+the goal, a tab). A tab writes when something that is saved changed, never because it was opened or looked at: the
+app opened in a second tab, its tabs and a day's page looked at, leaves the save to the letter as it was. What a tab adds is what the learner did in it since it last read or wrote the save, never what it
 merely still held: a «lo usé» mark taken back in one tab stays taken back when the other tab saves, and a sealed
 day's page counts «esta semana N, en total N» from what is saved. The page of a rule is saved together with the day
 it belongs to, so a page turned in one tab is never taken for the page of the day the other tab picked. A tab that is
@@ -230,19 +232,54 @@ mini exam or a sitting of the level exam left under way.
 The save says which form it is in (`v`) and how much course the build that wrote it had (`course`: for each level
 with something written, the number of its written sessions). This build writes form 2. A copy of the app keeps off
 every save that it could damage: a save with a higher form number, and a save of its own form whose course is
-larger at any level, are read as far as that copy understands them and never written over. Its week path then says
-«Hay una versión más nueva de la app» and asks to open the app again, also in a tab that was open when the other
-build saved, and nothing done there is saved. A progress code from such a build is refused, and the sheet says why
-(«Ese código es de una versión más nueva de la app. Cerrá la app, abrila de nuevo y pegalo otra vez.»); a code
-that cannot be read at all keeps its own words («Ese código no sirve…»). Every build published before this one
-wrote form 1 and keeps off a higher form in the same way, so nothing saved from now on is written over by an older
-copy of the app (an old tab still open, a phone not yet updated). The rule for the builds to come: a build that
-starts to save something which an older build of the same form would lose or misread raises the form number; a
-build that only has more course does nothing, because its larger measure already keeps the smaller copies off. The
-measure counts only between saves of one form, so content that is withdrawn one day (the form number is raised
-then) locks no learner out. Fields at the top of a save that this build does not know are carried as they are.
-Notebook entries, results and steps of a day that it does not know are not carried: the form number and the
-measure see to it that no copy meets them.
+larger at any level (a level the copy has no written session of counts as none), are read as far as that copy
+understands them and never written over. Its week path then says «Hay una versión más nueva de la app» and asks to
+open the app again. A tab that was open when the other build saved ends where it stands, in a lesson or a test as
+well, and opens again on the week path under that notice: at once when the browser tells it, and at its next
+change, or when it is shown again, when the browser did not. A copy that keeps off the save lets its learner look
+around (the tabs, a day's page, the pages of a rule); the first thing that would have to be saved (an answer that
+counts, a word written, a place marked) puts it back on the week path under the notice, and that change is not
+taken into the app's memory at all, so no screen of such a copy ever says that a day is sealed or a result kept.
+«Copiar mi progreso» in such a copy gives the save whole, as it is stored, under the form and the measure it names:
+the later build takes that code whole, and a copy like this one refuses it as it refuses any later build's code. A
+progress code from a later build is refused, and the sheet says why («Ese código es de una versión más nueva de la
+app. Cerrá la app, abrila de nuevo y pegalo otra vez.»); a code that cannot be read at all keeps its own words
+(«Ese código no sirve…»).
+
+Opening the app again brings the newer build, which is all the notice needs to say as long as a newer build exists.
+Two things see to that. First, the build refuses to make a site whose saves the site published before it would
+make it keep off: `build.mjs` reads the form number and the measure of the site in `docs/` of the last commit (or of
+the folder that `EPUA_PUBLISHED` names) and stops when this build's form number is lower, or when the form number is
+the same and some level has fewer written sessions. Content that is withdrawn needs the form number raised (`SAVE_V`
+in `src/gn-app.js`, `FORM` in the checks), and `flows-test.js` checks the same of the built site (step R22). Second,
+a copy that finds itself opened again, as the same build, on a save of its own form that says more course than it
+has, no longer asks for what did not help. (The first time a copy keeps off a save it leaves a note beside it,
+under the save's key with `.fenced`: this build's name, form and measure; the note goes when the copy opens on a
+save it can write.) Its notice then says «Esta versión no guarda tu progreso» and offers «Seguir acá», which stores
+the save as this build reads it in the later one's place, under a new mark: what this build does not know of it is
+left out (the notebook entries of questions it does not have, the count of the words written in a day whose words
+it does not have). The notice then offers «Deshacer», which stores the later save again to the letter, until
+something is studied or the app is closed. Erasing and pasting a code work in such a copy as everywhere, each with
+its own way back to the save as it was. A save with a higher form number stays kept off at every opening: what it
+holds could be read wrongly here.
+
+Every build published before this one wrote form 1 and keeps off a save of a higher form when it studies: it looks
+at the save before it writes a change, in a tab that was open all along too. Its erasing and its pasting do not
+look (they ask what the tab remembers of the save), so a tab of such a build that the browser did not tell can
+still erase everything, or paste a code, over a save of form 2: it writes form 1, with no mark. To this build a save
+of form 1 found where its tab last read or wrote form 2 is another progress, like a save with another mark: the tab
+ends at once and writes nothing on it, and what that build erased is still offered back when the app is opened
+again («Progreso borrado», «Deshacer»). A tab of such a build that is in a lesson when this build saves goes on to
+the end of its day and says that the day is sealed, although it saves nothing more: this build cannot change what
+that tab says. What it can do is write nothing while it is only looked at (above), so a newer build opened beside a
+lesson under way does not by itself take that lesson out of the save.
+
+The rule for the builds to come: a build that starts to save something which an older build of the same form would
+lose or misread raises the form number; a build that only has more course does nothing, because its larger measure
+already keeps the smaller copies off; and a build never has less course than the one published before it under the
+same form number. Fields at the top of a save that this build does not know are carried as they are. Notebook
+entries, results and steps of a day that it does not know are not carried: the form number and the measure see to
+it that no copy meets them, unless its learner chooses to go on with it («Seguir acá»).
 
 A save of form 1 and a progress code of form 1 are read whole, and will be for good (a learner may update months
 from now). Three things in them are read in their own way. First, `doneMore`: the builds of form 1 after the first

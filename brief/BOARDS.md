@@ -513,7 +513,11 @@ of the app takes the fresh start at once, on the goal screen's first step, whate
 a lesson, a test or a part of the level exam as well): the progress it held is gone, so it saves nothing of it, and
 it shows no notice of its own. Something saved on the new start in that tab ends the offer in the tab that erased,
 as it would there. A
-build that reads a newer build's save erases nothing and says so. One step back from the licences and from the
+build that reads a newer build's save erases nothing and says so ("Ahora no se puede borrar: hay una versión más
+nueva de la app. Cerrala y abrila de nuevo."), and its "Copiar mi progreso" gives that save whole, as it is stored,
+under the form and the measure it names. Where the app was opened again and is still the same build, on a save of
+its own form that says more course than it has, the shell's notice offers "Seguir acá" instead, and erasing and
+pasting work there with their usual way back (README, "The save says which form it is in"). One step back from the licences and from the
 question is the sheet's first page (its button, the scrim, the system's back).
 
 ## Row 3 · y 2568 · "Learn, drill, then exam-style"

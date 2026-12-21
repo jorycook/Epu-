@@ -102,6 +102,10 @@ board named in your spec and do what it does.
 - Moment boards: a small board that imports a screen with a `view` prop to show another state (as Yaoki's ExamResult
   imports Exam with `view="result"`). Its head loads the same scripts as the imported board.
 - `save(patch)` merges; progress (`prog`) only moves forward. See the engine below.
+  In the app a change may not be taken: a copy that keeps off a newer build's save, and a tab whose progress another
+  tab replaced, end where they stand and open again on what is stored (the app's shell asks `gnApp.takes` before a
+  change lands in its memory). So a screen says that something was kept, sealed or handed in from what `app` shows
+  after the change, never from the tap alone: the state it draws from is then the saved one.
 
 ## 4. Typefaces (both on Google Fonts, both draw every Guarani letter, checked by rendering)
 
