@@ -1,0 +1,327 @@
+{
+  "title": "Decir que no lo vas a hacer",
+  "mission": "a1u06d4.p2.x0",
+  "grammar": {
+    "points": [
+      {
+        "id": "a1u06d4.p1",
+        "form": "ndahamo'ãi · ndajapomo'ãi",
+        "gloss": "no voy a ir · no voy a hacer",
+        "connect": [
+          { "pos": "Para decir que NO vas a hacer algo no se usa -ta. Es el no de la unidad 2, nd-…-i, con mo'ã adentro, después del verbo", "rule": "nd + aha + mo'ã + i → {nd}aha{mo'ãi}" },
+          { "pos": "Va todo junto y sin tilde nueva: la ã ya es la sílaba fuerte", "rule": "ndajapói → {nd}ajapo{mo'ãi}" },
+          { "pos": "Araka'eve, «nunca», y mba'eve, «nada», van con el verbo en no", "rule": "{Araka'eve} ndahamo'ãi upépe. · Ndajapomo'ãi {mba'eve}." },
+          { "pos": "Para responder que no: Nahániri y el verbo con su no. Lo que sí vas a hacer lleva -ta", "rule": "Nahániri, {ndahamo'ãi}. Amba'apó{ta}." }
+        ],
+        "examples": [
+          {
+            "gn": "Ko'ẽrõ {nd}aha{mo'ãi} távape.",
+            "es": "Mañana no voy a ir al pueblo.",
+            "parts": [["ko'ẽrõ", "mañana"], ["nd-…-i", "no"], ["aha", "voy"], ["mo'ã", "futuro del no"], ["távape", "al pueblo"]]
+          },
+          {
+            "gn": "Ko pyhare {nd}ajapo{mo'ãi} mba'eve.",
+            "es": "Esta noche no voy a hacer nada.",
+            "parts": [["ko pyhare", "esta noche"], ["nd-…-i", "no"], ["ajapo", "hago"], ["mo'ã", "futuro del no"], ["mba'eve", "nada"]]
+          },
+          {
+            "gn": "Araka'eve {nd}aha{mo'ãi} upépe.",
+            "es": "Nunca voy a ir ahí.",
+            "parts": [["araka'eve", "nunca"], ["ndahamo'ãi", "no voy a ir"], ["upépe", "ahí"]]
+          },
+          {
+            "gn": "Ko jueves {nd}aha{mo'ãi} mbo'ehaópe: apytá{ta} ógape.",
+            "es": "Este jueves no voy a ir a la escuela: me voy a quedar en casa.",
+            "parts": [["ndahamo'ãi", "no voy a ir"], ["mbo'ehaópe", "a la escuela"], ["apyta", "me quedo"], ["-ta", "futuro"], ["ógape", "en casa"]]
+          },
+          {
+            "gn": "Moisés: Rehótapa távape ko'ẽrõ?\nAna: Nahániri, {nd}aha{mo'ãi}. Amba'apó{ta}.",
+            "es": "Moisés: ¿Vas a ir al pueblo mañana?\nAna: No, no voy a ir. Voy a trabajar.",
+            "parts": [["rehótapa", "¿vas a ir?"], ["nahániri", "no"], ["ndahamo'ãi", "no voy a ir"], ["amba'apóta", "voy a trabajar"]]
+          }
+        ],
+        "watch": {
+          "note": "En castellano es «no» y, al lado, «voy a ir». En guaraní la -ta no entra en el no: sale, y en su lugar va mo'ã. «Ndahatái» no se dice.",
+          "bad": "Ko'ẽrõ ndahatái távape.",
+          "good": "Ko'ẽrõ ndahamo'ãi távape."
+        }
+      },
+      {
+        "id": "a1u06d4.p2",
+        "form": "ndoumo'ãi · ndohomo'ãi · Ndaikatumo'ãi",
+        "gloss": "no va a venir · no va a ir · no voy a poder",
+        "connect": [
+          { "pos": "Con él o ella cambia solo la persona", "rule": "nd + ou + mo'ã + i → {nd}ou{mo'ãi} · {nd}oho{mo'ãi}" },
+          { "pos": "Si el verbo es nasal, el no empieza con n-, como en la unidad 2", "rule": "nomba'apói → {n}omba'apo{mo'ãi}" },
+          { "pos": "La excusa de todos los días es una sola palabra. Sale de ndaikatúi, «no puedo» (unidad 3)", "rule": "ndaikatúi → {Ndaikatumo'ãi}" },
+          { "pos": "Ndaikatumo'ãi no cambia con la persona: también es «no se va a poder»", "rule": "Ko'ẽrõ {ndaikatumo'ãi}." }
+        ],
+        "examples": [
+          {
+            "gn": "Ko'ẽrõ {ndaikatumo'ãi}.",
+            "es": "Mañana no voy a poder.",
+            "parts": [["ko'ẽrõ", "mañana"], ["ndaikatumo'ãi", "no voy a poder"]]
+          },
+          {
+            "gn": "Che sy {nd}ou{mo'ãi} ko'ẽrõ.",
+            "es": "Mi mamá no va a venir mañana.",
+            "parts": [["che sy", "mi mamá"], ["nd-…-i", "no"], ["ou", "viene"], ["mo'ã", "futuro del no"], ["ko'ẽrõ", "mañana"]]
+          },
+          {
+            "gn": "Tania {nd}oho{mo'ãi} mbo'ehaópe: hasy.",
+            "es": "Tania no va a ir a la escuela: está enferma.",
+            "parts": [["ndohomo'ãi", "no va a ir"], ["mbo'ehaópe", "a la escuela"], ["hasy", "está enferma"]]
+          },
+          {
+            "gn": "Che ru {n}omba'apo{mo'ãi} ko'ẽrõ.",
+            "es": "Mi papá no va a trabajar mañana.",
+            "parts": [["che ru", "mi papá"], ["n-…-i", "no, con verbo nasal"], ["omba'apo", "trabaja"], ["mo'ã", "futuro del no"], ["ko'ẽrõ", "mañana"]]
+          },
+          {
+            "gn": "Moisés: Ha Vicente?\nAna: {Nd}ou{mo'ãi}. Omba'apó{ta}.",
+            "es": "Moisés: ¿Y Vicente?\nAna: No va a venir. Va a trabajar.",
+            "parts": [["ha", "y"], ["ndoumo'ãi", "no va a venir"], ["omba'apóta", "va a trabajar"]]
+          }
+        ],
+        "watch": {
+          "note": "El no necesita sus dos mitades, como en la unidad 2: nd- adelante y -i al final. Mo'ã no ocupa el lugar de la -i: va antes de ella. Sin la -i, la palabra queda a medias.",
+          "bad": "Che sy ndoumo'ã ko'ẽrõ.",
+          "good": "Che sy ndoumo'ãi ko'ẽrõ."
+        }
+      }
+    ],
+    "compare": {
+      "intro": "El mismo verbo de tres maneras: con el no de la unidad 2, con ese no y mo'ã adentro, y con -ta. Fijate qué dice cada una.",
+      "forms": [
+        { "form": "ndahái", "tag": "no voy (unidad 2)", "mark": "dot", "gn": "{Nd}ahá{i} távape.", "es": "No voy al pueblo." },
+        { "form": "ndahamo'ãi", "tag": "no voy a ir", "mark": "dot", "gn": "{Nd}aha{mo'ãi} távape.", "es": "No voy a ir al pueblo." },
+        { "form": "aháta", "tag": "voy a ir (día 1)", "mark": "dot", "gn": "Ahá{ta} távape.", "es": "Voy a ir al pueblo." }
+      ],
+      "check": {
+        "id": "a1u06d4.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "Ana dice: «^No voy a ir^ al pueblo.» ¿Cómo lo dice en guaraní?\nAna: (   ) távape.",
+        "options": ["Ndahái", "Aháta", "Ndahamo'ãi"],
+        "answer": 3,
+        "why": [
+          "Ndahái távape es «no voy al pueblo»: el no de la unidad 2, sin mo'ã. Para «no voy a ir» falta mo'ã.",
+          "Aháta távape es lo contrario: «voy a ir al pueblo». Es aha con -ta, sin el no.",
+          "Nd + aha + mo'ã + i: ndahamo'ãi, «no voy a ir». Ndahamo'ãi távape: no voy a ir al pueblo."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u06d4.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Mañana Ana ^no^ va a ir al pueblo: va a trabajar.)\nAna: Ko'ẽrõ ^che^ (   ) távape. Amba'apóta.",
+        "options": ["ndahatái", "ndahamo'ãi", "aháta", "ndohomo'ãi"],
+        "answer": 2,
+        "why": [
+          "La -ta no entra en el no: «ndahatái» no se dice. Para lo que no vas a hacer va mo'ã adentro del no.",
+          "Nd + aha + mo'ã + i, todo junto: ndahamo'ãi, «no voy a ir». Ko'ẽrõ che ndahamo'ãi távape: mañana no voy a ir al pueblo.",
+          "Aháta es «voy a ir»: dice lo contrario. Ana no va a ir al pueblo.",
+          "Ndohomo'ãi es «no va a ir», con o-: sería otra persona. Ana dice che, «yo»."
+        ]
+      },
+      {
+        "id": "a1u06d4.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Cuál está bien escrita",
+        "point": "p1",
+        "q": "Vicente anota cuatro cosas que no van a pasar. ^Todo junto, con mo'ã adentro del no y sin tilde nueva^. Solo una está _bien escrita_. ¿Cuál?",
+        "options": ["ndoumo'ã", "ndahámo'ãi", "ndohotái", "ndajapomo'ãi"],
+        "answer": 4,
+        "why": [
+          "A ndoumo'ã le falta la -i del final: el no necesita sus dos mitades, nd- adelante y -i atrás. Se escribe ndoumo'ãi.",
+          "Con mo'ã no aparece ninguna tilde nueva: la sílaba fuerte es la ã, que ya lleva ~. Se escribe ndahamo'ãi.",
+          "La -ta no entra en el no. Para lo que no va a pasar va mo'ã: se escribe ndohomo'ãi.",
+          "Nd + ajapo + mo'ã + i, todo junto: ndajapomo'ãi, «no voy a hacer». No lleva tilde: la ã ya es la sílaba fuerte."
+        ]
+      },
+      {
+        "id": "a1u06d4.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Ana habla de ^su papá^, que este jueves ^no^ va a ir a Asunción.)\nAna: Ko jueves che ru (   ) Paraguaýpe.",
+        "options": ["ndohomo'ãi", "ohóta", "ndahamo'ãi", "ndohomo'ã"],
+        "answer": 1,
+        "why": [
+          "Con él cambia solo la persona: nd + oho + mo'ã + i, ndohomo'ãi, «no va a ir». Ko jueves che ru ndohomo'ãi Paraguaýpe: este jueves mi papá no va a ir a Asunción.",
+          "Ohóta es «va a ir»: dice lo contrario. El papá de Ana no va a ir.",
+          "Ndahamo'ãi lleva a-, «yo»: sería «no voy a ir». Ana habla de che ru, «mi papá», que lleva o-.",
+          "A ndohomo'ã le falta la -i del final: el no necesita sus dos mitades, como en la unidad 2."
+        ]
+      },
+      {
+        "id": "a1u06d4.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la respuesta",
+        "point": "p2",
+        "q": "(Este jueves Ana trabaja: ^no va a poder^ ir a Caacupé.)\nMoisés: Rehótapa Ka'akupépe ko jueves, Ana?\nAna: (   ) Amba'apóta.",
+        "options": ["Ndaikatumo'ã.", "Ndohomo'ãi.", "Ndaikatumo'ãi.", "Aháta."],
+        "answer": 3,
+        "why": [
+          "A Ndaikatumo'ã le falta la -i del final: el no necesita sus dos mitades.",
+          "Ndohomo'ãi es «no va a ir», con o-: Ana hablaría de otra persona. Moisés le pregunta por ella.",
+          "La excusa de todos los días es una sola palabra: Ndaikatumo'ãi, «no voy a poder». Después Ana dice por qué: Amba'apóta, «voy a trabajar».",
+          "Aháta es «voy a ir»: dice lo contrario. Ana no va a poder ir."
+        ]
+      },
+      {
+        "id": "a1u06d4.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Rosa está cansada y le escribe a Ana.)\nRosa: Ko pyhare ",
+        "after": " chipa.",
+        "tiles": ["nd", "ajapo", "mo'ã", "i"],
+        "bank": [2, 0, 3, 1],
+        "hint": "El no abraza al verbo: una mitad adelante y la otra al final. Mo'ã va después del verbo.",
+        "full": "(Rosa está cansada y le escribe a Ana.)\nRosa: Ko pyhare {nd}ajapo{mo'ãi} chipa.",
+        "es": "Rosa: Esta noche no voy a hacer chipá.",
+        "explain": "nd- + ajapo («hago») + mo'ã + -i = ndajapomo'ãi, «no voy a hacer». Es el no de la unidad 2 con mo'ã adentro, después del verbo. Va todo junto y sin tilde: la ã ya es la sílaba fuerte."
+      },
+      {
+        "id": "a1u06d4.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p2",
+        "join": "word",
+        "before": "(Hay mal tiempo en Caacupé, y la abuela de Ana se queda en su casa.)\nAna: Che jarýi ",
+        "after": " ko jueves.",
+        "tiles": ["nd", "ou", "mo'ã", "i"],
+        "bank": [3, 1, 0, 2],
+        "hint": "Con ella el verbo lleva o-. El no y mo'ã van en el mismo lugar que con «yo».",
+        "full": "(Hay mal tiempo en Caacupé, y la abuela de Ana se queda en su casa.)\nAna: Che jarýi {nd}ou{mo'ãi} ko jueves.",
+        "es": "Ana: Mi abuela no va a venir este jueves.",
+        "explain": "nd- + ou («viene») + mo'ã + -i = ndoumo'ãi, «no va a venir». Con ella cambia solo la persona: el verbo lleva o-, y el no y mo'ã quedan en su lugar."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u06d4.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la respuesta",
+        "point": "p1",
+        "q": "Moisés: Rehótapa Ypakaraípe ko'ẽrõ, Ana?\nAna: Nahániri, (   ). Apytáta ógape.",
+        "options": ["ndahamo'ã", "ndohomo'ãi", "ndahatái", "ndahamo'ãi"],
+        "answer": 4,
+        "explain": "Ana dice que no: Nahániri, y después el verbo con su no. Para lo que no vas a hacer va mo'ã adentro del no, todo junto: nd + aha + mo'ã + i, ndahamo'ãi, «no voy a ir». A ndahamo'ã le falta la -i del final; ndohomo'ãi, con o-, sería «no va a ir», otra persona; y la -ta nunca entra en el no: «ndahatái» no se dice. Apytáta ógape: me voy a quedar en casa."
+      },
+      {
+        "id": "a1u06d4.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p2",
+        "q": "Ana le escribe a Rosa: Ko jueves che sy _ndoumo'ãi_.\n¿Qué le cuenta Ana?",
+        "options": ["Que su mamá va a venir este jueves.", "Que su mamá no va a venir este jueves.", "Que Ana no va a poder ir este jueves.", "Que su mamá no va a trabajar este jueves."],
+        "answer": 2,
+        "explain": "Ndoumo'ãi es nd + ou + mo'ã + i: «no va a venir». Ou es «viene», con o-: habla de che sy, «mi mamá», y no de Ana. «Va a venir» sería oúta, sin el no. «No voy a poder» es Ndaikatumo'ãi. Y «no va a trabajar» es nomba'apomo'ãi, con otro verbo."
+      },
+      {
+        "id": "a1u06d4.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p2",
+        "join": "word",
+        "before": "(Rosa mira el cielo y habla de Juan, que trabaja en la chacra.)\nRosa: Ko'ẽrõ okýta. Juan ",
+        "after": " kokuépe.",
+        "tiles": ["nd", "oho", "mo'ã", "i"],
+        "bank": [1, 3, 0, 2],
+        "full": "(Rosa mira el cielo y habla de Juan, que trabaja en la chacra.)\nRosa: Ko'ẽrõ okýta. Juan ndohomo'ãi kokuépe.",
+        "es": "Rosa: Mañana va a llover. Juan no va a ir a la chacra.",
+        "explain": "nd- va primero; después el verbo con su persona, oho, «va»; después mo'ã y, al final, la -i que cierra el no: ndohomo'ãi, «no va a ir». Con él cambia solo la persona. Okýta es oky, «llueve», con -ta: «va a llover»."
+      }
+    ]
+  },
+  "words": {
+    "es": "El plan que se cae: mal tiempo en Itauguá",
+    "intro": "Itauguá, un lunes a la mañana. Ana mira el cielo: nubes, viento y nada de sol. Con este tiempo los planes de la semana se caen, y hay que avisar. Tocá cada palabra.",
+    "sound": {
+      "focus": "El puso y la vocal nasal: ndahamo'ãi, ko'ẽ",
+      "letters": ["'", "ã", "ẽ"],
+      "note": "Después del puso puede venir una vocal nasal: cortá la voz y soltá la vocal por la nariz. Mo'ã son dos sílabas, mo y ã: no es «moa» ni «mã». Los pares de hoy son palabras para contrastar.",
+      "pairs": [
+        ["ndahái", "no voy", "ndahamo'ãi", "no voy a ir"],
+        ["ndaikatúi", "no puedo", "ndaikatumo'ãi", "no voy a poder"],
+        ["ko'ápe", "acá", "ko'ẽ", "amanecer"]
+      ]
+    },
+    "words": [
+      { "id": "ndaikatumoai", "gn": "ndaikatumo'ãi", "es": "no voy a poder; no se va a poder", "parts": [["nda-", "no"], ["ikatu", "se puede"], ["mo'ã", "futuro del no"], ["-i", "no"]], "note": "La excusa de todos los días. Es ndaikatúi, «no se puede, no puedo» (unidad 3), con mo'ã adentro. Ya no lleva tilde: la sílaba fuerte es la ã." },
+      { "id": "arakaeve", "gn": "araka'eve", "es": "nunca", "parts": [["araka'e", "cuándo"], ["-ve", "el de mba'eve, «nada»"]], "note": "Va con el verbo en no, como mba'eve (unidad 2): Araka'eve ndahamo'ãi upépe. Adentro está el araka'e de Araka'épa, «¿cuándo?», y acá no lleva tilde." },
+      { "id": "upevare", "gn": "upévare", "es": "por eso", "note": "Une una cosa con lo que sale de ella: Oky: upévare apyta ógape, «llueve: por eso me quedo en casa». Lleva tilde en la e, como upéi y upépe." },
+      { "id": "avei", "gn": "avei", "es": "también", "note": "Va después de lo que se suma: Che avei, «yo también». Con un verbo en no es «tampoco»: Ndaikatúi avei, «tampoco se puede»." },
+      { "id": "arai", "gn": "arai", "es": "nube", "note": "Ndaipóri arai: no hay nubes. Ndaipóri es el «no hay» de la unidad 2." },
+      { "id": "kuarahy", "gn": "kuarahy", "es": "sol", "note": "Osẽ kuarahy: sale el sol. La h suena, y termina en la y, la sexta vocal: kua-ra-HY." },
+      { "id": "yvytu", "gn": "yvytu", "es": "viento", "note": "Ya la oíste en un par de la unidad 1, al lado de yvyty, «cerro». Lleva dos veces la y, la sexta vocal: y-vy-TU." },
+      { "id": "aravai", "gn": "ára vai", "es": "mal tiempo", "parts": [["ára", "día, tiempo"], ["vai", "feo, malo"]], "note": "Ára es «día», como en ko árape, y también el tiempo que hace. Ára vai: ama ha yvytu, «mal tiempo: lluvia y viento»." }
+    ],
+    "spell": ["ndaikatumoai", "arakaeve", "kuarahy"],
+    "check": {
+      "id": "a1u06d4.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Elegí la palabra",
+      "q": "Vicente habla de un lugar que no le gusta: «_Nunca_ voy a ir ahí.» ¿Cómo se dice «nunca» en guaraní?",
+      "options": ["araka'eve", "akóinte", "araka'épa", "avei"],
+      "answer": 1,
+      "explain": "«Nunca» es araka'eve, y va con el verbo en no: Araka'eve ndahamo'ãi upépe. Akóinte es lo contrario, «siempre» (día 3). Araka'épa es la pregunta «¿cuándo?» (unidad 5). Y avei es «también»."
+    }
+  },
+  "skill": {
+    "kind": "listening",
+    "es": "Comprensión de puntos clave",
+    "situation": "Lunes. Vicente iba a visitar a Ana mañana, y la llama por teléfono.",
+    "ask": "¿Quién va a ir a la casa de quién?",
+    "item": {
+      "id": "a1u06d4.r1",
+      "kind": "choice",
+      "area": "listening",
+      "label": "Qué escuchaste",
+      "q": "¿Quién va a ir a la casa de quién?",
+      "options": ["Vicente va a ir a la casa de Ana mañana.", "Vicente va a ir a la casa de Ana este jueves.", "Ana va a ir a la casa de Vicente."],
+      "short": ["Vicente, mañana", "Vicente, el jueves", "Ana"],
+      "printed": true,
+      "answer": 3,
+      "why": [
+        "Vicente dice Ko'ẽrõ ndahamo'ãi nde rógape: «mañana no voy a ir a tu casa». Ndahamo'ãi es aha con el no y con mo'ã.",
+        "Ana pregunta Ha ko jueves?, «¿y este jueves?», y Vicente responde Ko jueves ndaikatumo'ãi avei: «este jueves tampoco voy a poder».",
+        "Ana cierra con Upévare che aháta nde rógape: «por eso yo voy a ir a tu casa». Aháta lleva -ta y no lleva el no: ella sí va a ir."
+      ],
+      "script": [
+        "Narrador: Lunes. Vicente iba a visitar a Ana mañana, y la llama por teléfono. ¿Quién va a ir a la casa de quién?",
+        "Hombre: Ko'ẽrõ ndahamo'ãi nde rógape, Ana. Amba'apóta.",
+        "Mujer: Ha ko jueves?",
+        "Hombre: Ko jueves ndaikatumo'ãi avei.",
+        "Mujer: Upévare che aháta nde rógape.",
+        "Narrador: ¿Quién va a ir a la casa de quién?"
+      ]
+    },
+    "audio": [
+      ["N", "Lunes. Vicente iba a visitar a Ana mañana, y la llama por teléfono. ¿Quién va a ir a la casa de quién?", "Lunes. Vicente iba a visitar a Ana mañana, y la llama por teléfono. ¿Quién va a ir a la casa de quién?"],
+      ["M", "Ko'ẽrõ ndahamo'ãi nde rógape, Ana. Amba'apóta.", "Mañana no voy a ir a tu casa, Ana. Voy a trabajar."],
+      ["F", "Ha ko jueves?", "¿Y este jueves?"],
+      ["M", "Ko jueves ndaikatumo'ãi avei.", "Este jueves tampoco voy a poder."],
+      ["F", "Upévare che aháta nde rógape.", "Por eso yo voy a ir a tu casa."],
+      ["N", "¿Quién va a ir a la casa de quién?", "¿Quién va a ir a la casa de quién?"]
+    ]
+  }
+}
