@@ -5,14 +5,15 @@ and answer keys), against the research notes and real Guarani text (Common Voice
 corpora, Firefox, MediaWiki and LibreOffice localisations, Apertium's dictionary), and a blind solver answered every
 question without the keys: for unit 1 and the extras 101 of 103 agreed (the two others had no passage in the export and
 were confirmed right); for units 2, 3 and 4 all 92 of each unit agreed, and four questions were rewritten after that
-(they are named below); for unit 5 all 92 agreed. What follows could not be settled that way. A native teacher, ideally with the Academia de la
+(they are named below); for unit 5 all 92 agreed; for unit 6 all 92 agreed, and one question was rewritten after that
+(a1u06d3.e3, named in its section). What follows could not be settled that way. A native teacher, ideally with the Academia de la
 Lengua Guaraní's 2016 spelling rules and its dictionary at hand, should rule on it before the lessons ship.
 
 The sections from «Settle first» to «Everything the reviewers listed» are about A1 unit 1 and the extras. Units 2, 3 and
-4 come after them: first what touches more than one of the three, then a section for each unit. The last section,
-«Entre unidades (1 a 4)», is what the cross-unit reading of the four units left open; where it says that a line above
-is out of date, it is the one to follow. Unit 5, written later from a plan that had the four units in front of it, has
-the last section.
+4 come after them: first what touches more than one of the three, then a section for each unit. The section after
+those, «Entre unidades (1 a 4)», is what the cross-unit reading of the four units left open; where it says that a line above
+is out of date, it is the one to follow. Units 5 and 6, each written later from a plan that had the earlier units in
+front of it, have the last sections; between them stands what was asked about units 6 to 8 before they were written.
 
 ## The mascot's name (before anything ships)
 
