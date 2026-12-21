@@ -1,0 +1,155 @@
+[
+ {
+  "id": "a1u06t.1", "kind": "choice", "area": "vocab", "label": "Qué significa",
+  "q": "Ana: Che _ajogua_ kesu ha kamby távape.",
+  "options": ["espero", "compro", "limpio", "lavo"],
+  "answer": 2,
+  "explain": "Ajogua es «compro»: a-, «yo», más jogua, «comprar». Che ajogua kesu ha kamby távape: yo compro queso y leche en el pueblo. «Espero» es aha'arõ; «limpio», amopotĩ; y «lavo», ajohéi. Las cuatro llevan a-."
+ },
+ {
+  "id": "a1u06t.2", "kind": "choice", "area": "vocab", "label": "Cómo se escribe",
+  "q": "Moisés cuenta su tarde: Ko ka'aru _converso_ heta. ¿Cómo se escribe «converso» en guaraní?",
+  "options": ["añemongueta", "anemongeta", "añemongeta", "añemonjeta"],
+  "answer": 3,
+  "explain": "Se escribe añemongeta: a-, «yo», más ñemongeta, «conversar». Ng es una sola letra y abre la sílaba: a-ñe-mo-nge-ta. Añemongueta agrega una u que no va: en guaraní la u siempre suena, y acá no hay ninguna. Anemongeta cambia la ñ por una n, y añemonjeta, la g por una j."
+ },
+ {
+  "id": "a1u06t.3", "kind": "choice", "area": "vocab", "label": "Qué significa",
+  "q": "Vicente: _Kuehe_ aha Ka'akupépe.",
+  "options": ["anoche", "hoy", "mañana", "ayer"],
+  "answer": 4,
+  "explain": "Kuehe es «ayer», el día que ya pasó: Kuehe aha Ka'akupépe, «ayer fui a Caacupé». Con kuehe, el verbo solo cuenta lo que pasó. «Anoche» es ange pyhare; «hoy», ko árape; y «mañana», ko'ẽrõ."
+ },
+ {
+  "id": "a1u06t.4", "kind": "choice", "area": "vocab", "label": "Elegí la palabra",
+  "q": "Ana dice: «Llueve. Por eso me quedo en casa.»\nAna: Oky. (   ) apyta ógape.",
+  "options": ["Upévare", "Upéi", "Upépe", "Avei"],
+  "answer": 1,
+  "explain": "Upévare es «por eso»: une una cosa con lo que sale de ella. Oky. Upévare apyta ógape: llueve, y por eso me quedo en casa. Upéi es «después» y upépe, «ahí»: empiezan igual, pero dicen otra cosa. Y avei es «también»."
+ },
+ {
+  "id": "a1u06t.5", "kind": "choice", "area": "vocab", "label": "Qué significa",
+  "q": "Ana mira el cielo: Osẽ _kuarahy_.",
+  "options": ["viento", "sol", "nube", "lluvia"],
+  "answer": 2,
+  "explain": "Kuarahy es «sol»: Osẽ kuarahy, «sale el sol». «Viento» es yvytu; «nube», arai; y «lluvia», ama."
+ },
+ {
+  "id": "a1u06t.6", "kind": "choice", "area": "vocab", "label": "Elegí la palabra",
+  "q": "Ana dice: «Mi mamá todavía trabaja.»\nAna: Che sy omba'apo (   ).",
+  "options": ["avei", "akóinte", "pyharevete", "gueteri"],
+  "answer": 4,
+  "explain": "Gueteri es «todavía», y va después del verbo: Che sy omba'apo gueteri, «mi mamá todavía trabaja». Avei es «también»; akóinte, «siempre»; y pyharevete, «bien temprano»."
+ },
+ {
+  "id": "a1u06t.7", "kind": "choice", "area": "grammar", "label": "Cuál está bien escrita", "point": "a1u06d1.p1",
+  "q": "Moisés anota cuatro planes con -ta. Solo uno está _bien escrito_. ¿Cuál?",
+  "options": ["apytata", "ajoguatá", "akarúta", "amba'apota"],
+  "answer": 3,
+  "explain": "Akarúta, «voy a comer», está bien: -ta no se lleva el acento, akaru sigue fuerte en la u y, como esa u ya no es la última vocal, lleva tilde. Sin tilde, «akaruta», o con la tilde sobre -ta, «akarutá», estaría mal: son los dos descuidos que tienen los otros tres. Se escriben apytáta, «me voy a quedar»; ajoguáta, «voy a comprar»; y amba'apóta, «voy a trabajar»."
+ },
+ {
+  "id": "a1u06t.8", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u06d2.p1",
+  "q": "(Lunes a la noche. Ana cuenta quién vino hoy a su casa.)\nAna: Che ru (   ) ko ka'aru.",
+  "options": ["ahákuri", "oúta", "ndoumo'ãi", "oúkuri"],
+  "answer": 4,
+  "explain": "Es de noche, y la tarde ya pasó: ou + kuri, oúkuri, «vino». Che ru oúkuri ko ka'aru: mi papá vino esta tarde. Kuri no se lleva el acento, y por eso la u lleva tilde: «oukuri», sin ella, estaría mal escrito. Oúta mira para adelante: «va a venir». Ndoumo'ãi es «no va a venir». Y ahákuri lleva a-, «yo», y es otro verbo: «fui»."
+ },
+ {
+  "id": "a1u06t.9", "kind": "choice", "area": "grammar", "label": "Qué significa", "point": "a1u06d2.p2",
+  "q": "(Son las diez de la noche. Rosa habla por teléfono con su mamá.)\nRosa: Ko pyhareve _amba'apo_ ógape.\n¿Qué dice Rosa?",
+  "options": ["Esta mañana voy a trabajar en casa.", "Esta mañana trabajé en casa.", "Mañana trabajo en casa.", "Esta noche trabajo en casa."],
+  "answer": 2,
+  "explain": "Ko pyhareve es «esta mañana», y son las diez de la noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Para lo que va a pasar llevaría -ta: amba'apóta. «Mañana», el día que viene, es ko'ẽrõ, no pyhareve; y «esta noche» es ko pyhare."
+ },
+ {
+  "id": "a1u06t.10", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u06d3.p1",
+  "q": "Moisés dice: «Mañana voy a ir a Asunción.»\nMoisés: (   ) aháta Paraguaýpe.",
+  "options": ["Ko'ẽrõ", "Kuehe", "Ange pyhare", "Pyhareve"],
+  "answer": 1,
+  "explain": "El «mañana» de Moisés es el día que viene: ko'ẽrõ. Ko'ẽrõ aháta Paraguaýpe: mañana voy a ir a Asunción. Pyhareve es la mañana como parte del día: Pyhareve aháta Paraguaýpe es «a la mañana voy a ir a Asunción», y no dice qué día. Kuehe, «ayer», y ange pyhare, «anoche», ya pasaron: no van con aháta, que mira para adelante."
+ },
+ {
+  "id": "a1u06t.11", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u06d3.p2",
+  "q": "Juan cuenta: «Anoche fui al pueblo.»\nJuan: (   ) aha távape.",
+  "options": ["Ko pyhare", "Pyharevete", "Ange pyhare", "Ko'ẽrõ pyhareve"],
+  "answer": 3,
+  "explain": "La noche que ya pasó tiene nombre propio: ange pyhare. Ange pyhare aha távape: anoche fui al pueblo. Ko pyhare es «esta noche», la de hoy: Ko pyhare aha távape es «esta noche voy al pueblo». Ko'ẽrõ pyhareve es «mañana a la mañana», y pyharevete, «bien temprano»: ninguna de las dos nombra la noche."
+ },
+ {
+  "id": "a1u06t.12", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u06d4.p1",
+  "q": "Tania dice: «Mañana no voy a ir a la escuela.»\nTania: Ko'ẽrõ (   ) mbo'ehaópe.",
+  "options": ["ndahatái", "ndahamo'ã", "aháta", "ndahamo'ãi"],
+  "answer": 4,
+  "explain": "Para decir que no vas a hacer algo, el no de la unidad 2 lleva mo'ã adentro, después del verbo: nd- + aha + mo'ã + -i, ndahamo'ãi, «no voy a ir». La -ta no entra en el no: «ndahatái» no se dice. A «ndahamo'ã» le falta la -i que cierra el no. Y aháta es «voy a ir»: le falta el no."
+ },
+ {
+  "id": "a1u06t.13", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u06d5.p1",
+  "q": "(Rosa cuenta su plan: esta tarde va a ir al pueblo a comprar un libro.)\nRosa: Ko ka'aru aháta (   ) peteĩ aranduka.",
+  "options": ["ajogua", "jogua", "ojogua", "jajogua"],
+  "answer": 1,
+  "explain": "Para decir a qué vas, el segundo verbo va al lado del primero, con su misma persona: aháta, con a-, y ajogua, con a-. Ko ka'aru aháta ajogua peteĩ aranduka: esta tarde voy a ir a comprar un libro. A jogua le falta la persona: en castellano va una sola vez, «voy a comprar», y en guaraní, en los dos verbos. Ojogua, con o-, es de otra persona, y jajogua, con ja-, de «vos y yo»."
+ },
+ {
+  "id": "a1u06t.14", "kind": "build", "area": "grammar", "label": "Armá la palabra", "point": "a1u06d1.p2", "join": "word",
+  "before": "(Rosa quiere saber si Juan va a ir a la chacra mañana.)\nRosa: ", "after": " kokuépe ko'ẽrõ, Juan?",
+  "tiles": ["re", "ho", "ta", "pa"], "bank": [3, 1, 0, 2],
+  "full": "(Rosa quiere saber si Juan va a ir a la chacra mañana.)\nRosa: Rehótapa kokuépe ko'ẽrõ, Juan?",
+  "es": "Rosa: ¿Vas a ir a la chacra mañana, Juan?",
+  "explain": "re, ho, ta, pa. re- («vos») + ho («ir») + -ta + -pa = Rehótapa?, «¿vas a ir?». Para preguntar, -pa va después de -ta, al final de todo: «Rehópata» no se dice. La tilde queda en la o: ni -ta ni -pa se llevan el acento."
+ },
+ {
+  "id": "a1u06t.15", "kind": "choice", "area": "reading", "label": "Texto corto",
+  "q": "¿Qué va a hacer Ana el sábado?",
+  "passage": "Vicente: Og̃uahẽpa Santiago?\nAna: Héẽ, che ru og̃uahẽkuri kuehe. Ko sábado aháta ajogua mandi'o ha kesu.\nVicente: Ha ko domingo?\nAna: Jakarúta che rógape. Che ramói ndoumo'ãi: hasy. Rejútapa?\nVicente: Ajúta. Aguyje.",
+  "options": ["Va a comer en su casa.", "Va a ir a comprar mandioca y queso.", "Va a trabajar.", "Va a ir a la casa de Vicente."],
+  "short": ["Comer en casa", "Ir a comprar", "Trabajar", "Ir a lo de Vicente"],
+  "answer": 2,
+  "explain": "Ana escribe Ko sábado aháta ajogua mandi'o ha kesu: «este sábado voy a ir a comprar mandioca y queso». Los dos verbos van juntos y con la misma persona: aháta ajogua. La comida en su casa, Jakarúta che rógape, es el domingo. De trabajar y de la casa de Vicente, el chat no dice nada."
+ },
+ {
+  "id": "a1u06t.16", "kind": "choice", "area": "reading", "label": "Buscar el dato",
+  "q": "¿Quién no va a venir el domingo?",
+  "passage": "Vicente: Og̃uahẽpa Santiago?\nAna: Héẽ, che ru og̃uahẽkuri kuehe. Ko sábado aháta ajogua mandi'o ha kesu.\nVicente: Ha ko domingo?\nAna: Jakarúta che rógape. Che ramói ndoumo'ãi: hasy. Rejútapa?\nVicente: Ajúta. Aguyje.",
+  "options": ["Santiago.", "Vicente.", "El abuelo de Ana.", "La abuela de Ana."],
+  "short": ["Santiago", "Vicente", "El abuelo", "La abuela"],
+  "answer": 3,
+  "explain": "Ana escribe Che ramói ndoumo'ãi: hasy, «mi abuelo no va a venir: está enfermo». Ndoumo'ãi es ou con el no y mo'ã adentro: «no va a venir». Che ramói es «mi abuelo»; «mi abuela» sería che jarýi. Santiago, el papá de Ana, llegó ayer, y Vicente responde Ajúta: «voy a venir»."
+ },
+ {
+  "id": "a1u06t.17", "kind": "choice", "area": "reading", "label": "Buscar el dato",
+  "q": "¿Cuándo llegó Santiago?",
+  "passage": "Vicente: Og̃uahẽpa Santiago?\nAna: Héẽ, che ru og̃uahẽkuri kuehe. Ko sábado aháta ajogua mandi'o ha kesu.\nVicente: Ha ko domingo?\nAna: Jakarúta che rógape. Che ramói ndoumo'ãi: hasy. Rejútapa?\nVicente: Ajúta. Aguyje.",
+  "options": ["Ayer.", "Esta mañana.", "El sábado.", "Va a llegar el domingo."],
+  "short": ["Ayer", "Esta mañana", "El sábado", "El domingo"],
+  "answer": 1,
+  "explain": "Vicente pregunta Og̃uahẽpa Santiago?, «¿llegó Santiago?», y Ana responde Héẽ, che ru og̃uahẽkuri kuehe: «sí, mi papá llegó ayer». Kuri deja dicho que ya pasó, y kuehe es «ayer». El sábado y el domingo todavía no llegaron: por eso sus verbos llevan -ta, aháta y jakarúta."
+ },
+ {
+  "id": "a1u06t.18", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
+  "q": "(Lunes. Rosa te llama por teléfono.)\n¿Qué le respondés?",
+  "audio": [["F", "Mba'épa rejapóta ko'ẽrõ?", "¿Qué vas a hacer mañana?"]],
+  "script": ["Rosa: Mba'épa rejapóta ko'ẽrõ?"],
+  "options": ["Ahákuri távape.", "Aháta távape.", "Ange pyhare."],
+  "answer": 2,
+  "explain": "Mba'épa rejapóta ko'ẽrõ? pregunta qué vas a hacer mañana: lleva -ta, y la respuesta también. Aháta távape: «voy a ir al pueblo». Ahákuri távape, con kuri, es «fui al pueblo»: eso ya pasó. Y Ange pyhare, «anoche», dice cuándo, no qué; además, también ya pasó."
+ },
+ {
+  "id": "a1u06t.19", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
+  "q": "(De noche, en la puerta de la casa de Ana.)\n¿Qué le respondés?",
+  "audio": [["F", "Moõpa reho ko pyhareve?", "¿Adónde fuiste esta mañana?"]],
+  "script": ["Ana: Moõpa reho ko pyhareve?"],
+  "options": ["Ko pyhareve.", "Aháta távape.", "Ahákuri távape."],
+  "answer": 3,
+  "explain": "Moõpa reho ko pyhareve? pregunta adónde fuiste esta mañana: es de noche, y la mañana ya pasó. Ahákuri távape: «fui al pueblo». Kuri deja dicho que ya pasó. Aháta távape, con -ta, es «voy a ir al pueblo»: mira para adelante. Y Ko pyhareve, «esta mañana», dice cuándo, no adónde."
+ },
+ {
+  "id": "a1u06t.20", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
+  "q": "(Santiago arma un asado para mañana, y mañana vos trabajás.)\n¿Qué le respondés?",
+  "audio": [["M", "Rejútapa ko'ẽrõ?", "¿Venís mañana?"]],
+  "script": ["Santiago: Rejútapa ko'ẽrõ?"],
+  "options": ["Ndaikatumo'ãi. Amba'apóta.", "Kuehe amba'apo.", "Ahákuri távape."],
+  "answer": 1,
+  "explain": "Rejútapa ko'ẽrõ? es «¿venís mañana?». Mañana trabajás, así que no podés: Ndaikatumo'ãi, «no voy a poder», y Amba'apóta, «voy a trabajar». Kuehe amba'apo es «ayer trabajé», y Ahákuri távape, «fui al pueblo»: las dos cuentan lo que ya pasó, y Santiago pregunta por mañana."
+ }
+]

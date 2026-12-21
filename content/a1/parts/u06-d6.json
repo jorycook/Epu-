@@ -42,12 +42,12 @@
         "label": "Elegí la palabra",
         "point": "a1u06d3.p2",
         "q": "Ana dice: «^Esta noche^ voy a descansar en casa.» ¿Cómo empieza en guaraní?\nAna: (   ) apytu'úta ógape.",
-        "options": ["Ange pyhare", "Ko pyhare", "Ko'ẽrõ pyhareve"],
+        "options": ["Ange pyhare", "Ko pyhare", "Ko ka'aru"],
         "answer": 2,
         "why": [
           "Ange pyhare es «anoche», la noche que ya pasó. Apytu'úta lleva -ta y mira para adelante: no van juntos.",
           "La noche de hoy es ko pyhare: ko, «esta», y pyhare, «noche». Ko pyhare apytu'úta ógape: esta noche voy a descansar en casa.",
-          "Ko'ẽrõ pyhareve es «mañana a la mañana»: Ko'ẽrõ pyhareve apytu'úta ógape es «mañana a la mañana voy a descansar en casa». Ana habla de esta noche."
+          "Ko ka'aru es «esta tarde»: Ko ka'aru apytu'úta ógape es «esta tarde voy a descansar en casa». Ana habla de la noche."
         ]
       }
     },
