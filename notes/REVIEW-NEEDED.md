@@ -848,95 +848,165 @@ the first wording; the lessons can go back to it when a person records the cours
 
 ## A1 unit 6, «Ayer y mañana»
 
-Written on 21 December 2026 from the plan of units 6 to 8 (`notes/PLAN-a1-u06-u08.md`): five days, a review day and
-a week test (92 items), by two writers. Two checkers then read it and a fixer decided their 22 issues; the blind
-solve came after this section was written. The plan counts every form of its own against the texts, had every line
-that is said tried in the synthetic voice, and lists for a native teacher what it decided (its section 6: kuri with
-«yo» and with «vos», og̃uahẽpa, «Oĩpa ógape?» of a person, the stress of ko'ẽrõ, «Ko'ẽrõ peve», «Jaha jaguata!», the
-glosses of pyharevete, ka'arupytũ, so'o mbichy, vy'a guasu and Opáma, the form amopotĩta). What follows is what the
-writing added: forms by rule, composed sentences, and choices a teacher should see.
+Written on 21 December 2026 from the plan of units 6 to 8 (`notes/PLAN-a1-u06-u08.md`): five days, a review day and a
+week test (92 items: 73 to choose and 19 to build). Two writers wrote it (days 1 to 3; days 4 and 5, the review day
+and the test), two checkers read it, and a fixer decided their 22 issues. A solver who never saw the answers then
+agreed with the key on all 92 items: sure of 91, «fairly» sure of one (a1u06d6.e2), with a note on 15. One item was
+changed after that, on the last reading (a1u06d3.e3), and has not been solved blind since; both are under «Forms made
+by rule». That checks the items against the lessons, not the lessons against speech. The plan counted every form of
+its own in the texts at hand (the press, Common Voice, Jojajovai, the SPL corpus and Apertium's dictionary) and had
+each of its lines that is said tried in the synthetic voice. What it left for a native teacher (its section 6) is here
+with the place where each thing now stands, beside what the writing added: forms by rule, composed sentences, and
+choices a teacher should see. Unit 6 has not been read against units 1 to 5 by an auditor.
 
 ### Settle first
 
-1. **-ta beside a moment that is still to come.** The unit tells a plan with -ta («Ko'ẽrõ aháta Paraguaýpe.») and
-   says that the bare verb is right too («Ko jueves aha távape.», unit 5's sentence): the rows say «suele llevar -ta»,
-   the explanations say what -ta does and not that it is needed, and no item offers the bare verb as a wrong answer
-   beside the -ta form. The plain «no» is a wrong answer once, where no moment is named and the Spanish says «no voy a
-   ir» (a1u06d4.c1: Ndahái against Ndahamo'ãi). By the plan's count 74 of 120 short lines with ko'ẽrõ have a verb in
-   -ta. Is that how a teacher would tell it?
-2. **Two right ways for what is over.** The bare verb with a moment that has passed («Ko pyhareve amba'apo ógape.»,
-   «Kuehe aha távape.») and the verb with kuri («Ahákuri távape.») are both taught as right, and no item sets one
-   against the other. What is asked is kuri against -ta, said at night about the morning.
-3. **Araka'épa with -ta.** Day 3 says «podés usar Araka'épa y el verbo con -ta» for asking when something will
-   happen (the plan's row gave it as the way to ask; unit 5 day 4 asked «Araka'épa og̃uahẽ nde ru?» with the bare
-   verb, and both stand). In the texts 7 of the 12 lines with Araka'épa have -ta.
-4. **távape in Spanish.** Unit 6 says «al pueblo» throughout; unit 5 said «al centro» for the same sentences, and
-   the list of unit 2 has «en el pueblo, en la ciudad». The parts of the unit's first example (a1u06d1.p1.x0) now
-   give «al pueblo, al centro», as unit 5's parts do. One word for all units is still to choose.
-5. **«Hoy» and «ahora».** The card of ko árape says «No es ko'ág̃a, que es «ahora» (unidad 3).» (the plan's ruling
+1. **-ta beside a moment that is still to come.** The unit tells a plan with -ta («Ko'ẽrõ aháta Paraguaýpe.»,
+   a1u06d3.p1.x1) and says that the bare verb is right too («Ko jueves aha távape.», unit 5's sentence, in a row of
+   a1u06d1.p1): the rows say «suele llevar -ta», the explanations say what -ta does and not that it is needed, and no
+   item offers the bare verb as a wrong answer beside the -ta form. The plain «no» is a wrong answer once, where no
+   moment is named and the Spanish says «no voy a ir» (a1u06d4.c1: Ndahái against Ndahamo'ãi). By the plan's count 74
+   of 120 short lines with ko'ẽrõ have a verb in -ta. Is that how a teacher would tell it?
+2. **-pa after -ta.** Day 1 says «Con -ta el orden es uno solo: primero -ta, pegada al verbo, y -pa al final» (the
+   mistake of a1u06d1.p2, «Rehópata távape?»). a1u06d1.d3 offers Rehópata as wrong, and two builds of four pieces ask
+   the order: a1u06d5.d6 (re, ju, ta, pa) and a1u06t.14 (re, ho, ta, pa), whose explanation says that Rehópata «no se
+   dice». The texts have a verb with -ta and then -pa in some ten lines (rehótapa 1, rejútapa 1, ohótapa 1) and no
+   Rehópata. But Guarani has another -pa, «todo, del todo» (ohopa, 9 lines), and that one goes before -ta
+   (amboja'opáta, 1 line; Jajotopáta, in day 1's comparison, has the pa of its root). With re- the texts have no word
+   in -páta. Is «Rehópata» simply wrong to the ear, or would it be heard as something else?
+3. **Two right ways for what is over, and the hour of the scene.** The bare verb with a moment that has passed («Ko
+   pyhareve amba'apo ógape.», «Kuehe aha távape.») and the verb with kuri («Ahákuri távape.») are both taught as
+   right, and no item sets one against the other. What is asked is kuri, or the bare verb, against -ta, about a
+   morning or an afternoon of the same day, and what makes that moment past is a stage direction that says it is night
+   («Es de noche», «Lunes a la noche», «Son las diez de la noche»): it opens nine items of day 2 (a1u06d2.c1, .d1, .d3
+   to .d6, .e1 to .e3), a1u06t.8, a1u06t.9 and the heard a1u06t.19. The solver noted that the answer hangs on it. Does
+   a speaker say ko pyhareve at night for the morning that is over, and read «Ko pyhareve amba'apo kokuépe.»
+   (a1u06d2.e2) as «trabajé» with no more help than the hour?
+4. **kuri with «yo» and with «vos», and asking about what is over.** ahákuri, the form of the day's title, has four
+   lines (a1u06d2.p1.x0; the key of a1u06d2.d1, a1u06d2.e3 and a1u06t.19); ajapókuri and akarúkuri have none and are
+   not used. With «vos» the texts have five lines with kuri by the plan's count and none of rejapókuri, rehókuri or
+   rejúkuri, so the unit asks with the bare verb alone («Mba'épa rejapo ko pyhareve?», a1u06d2.p2.x0 and the listening
+   of day 2; «Moõpa reho ko pyhareve?», a1u06t.19), and a row of a1u06d2.p2 says so: «Para preguntarle a alguien qué
+   hizo, usá el verbo solo y decí el momento». Is «Mba'épa rejapókuri?» said as readily? And is «Og̃uahẽpa nde ru?»
+   the way to ask whether someone has arrived (a1u06d2.p1.x4, a1u06d2.e1, and «Og̃uahẽpa Santiago?» in the chat of
+   a1u06t.15 to 17)? og̃uahẽpa has no line.
+5. **kuri joined or apart.** The unit joins it (ahákuri) and tells the learner once, in the note of the mistake of
+   a1u06d2.p1: «También vas a ver kuri escrito aparte, aha kuri: las dos formas se usan.» No item refuses the spelling
+   apart. In the texts kuri is joined to the word before it in 1,155 lines and stands apart in 197, most of them from
+   the press and the SPL; «aha kuri» itself has no line. Is that a fair thing to tell, and which would a teacher
+   write?
+6. **Araka'épa with -ta.** Day 3 says «podés usar Araka'épa y el verbo con -ta» for asking when something will happen
+   (a row of a1u06d3.p2, its examples x0 and x4, a1u06d3.d4 and the build a1u06d3.e3). The plan's row gave it as the
+   way to ask; unit 5 day 4 asked «Araka'épa og̃uahẽ nde ru?» with the bare verb, and both stand. In the texts 7 of
+   the 12 lines with Araka'épa have -ta. Is the bare verb as good for a plan?
+7. **távape in Spanish.** Unit 6 says «al pueblo» throughout; unit 5 said «al centro» for the same sentences, and the
+   list of unit 2 has «en el pueblo, en la ciudad». The parts of the unit's first example (a1u06d1.p1.x0) now give «al
+   pueblo, al centro», as unit 5's parts do. One word for all units is still to choose.
+8. **ko'ẽrõ and pyhareve.** The mistake of a1u06d3.p1 is «Pyhareve aháta Paraguaýpe.» for «mañana voy a ir a
+   Asunción», and the lesson says that it is good Guarani for «a la mañana voy a ir a Asunción». Pyhareve is a wrong
+   answer for «mañana» in a1u06d3.c1 and a1u06t.10, and the review day's comparison sets the two side by side. Said in
+   the afternoon, would a speaker hear in «Pyhareve aháta» the morning that comes, that is, tomorrow? Then it is less
+   wrong than the items make it.
+9. **«Hoy» and «ahora».** The card of ko árape says «No es ko'ág̃a, que es «ahora» (unidad 3).» (the plan's ruling
    1.4). Of the 161 lines with ko'ág̃a that have a Spanish side, 22 have «hoy» and 34 «ahora». Ko'ág̃a was a wrong
-   option for «hoy» in a1u06d6.d2 and is none now: «Ko'ág̃a che ru oĩ Paraguaýpe» holds whenever «hoy mi papá está
-   en Asunción» does. Is the card's «No es ko'ág̃a» too strong?
-6. **ange.** Taught only inside ange pyhare, «anoche», as one piece. The dictionary gives ange alone as «hoy,
-   ahora, recién, hace poco»; «ange pyhareve» and «ange ka'aru» have no line and are never shown, right or wrong.
-7. **Two verbs side by side** (day 5). «Aháta ajogua so'o.»: each verb with its person, nothing between them, -ta on
-   the first only. The texts have some twenty lines with -ta on a verb of going and a second verb of the same person
-   («Aháta ajahu.», «Ohóta opirakutu.», «Ag̃ave rohóta ropurahéi chupe.»), and none with -ta on both. Where the
-   thing bought may go is not taught: the two builds (a1u06d5.d5, a1u06d5.e3) keep it in the fixed text, because
-   the texts also put an object before its verb.
-8. **araka'eve, mba'eve and avei with a negated verb** (day 4). The row says that araka'eve and mba'eve go with the
-   negated verb («Araka'eve ndahamo'ãi upépe.»; cv has «araka'eve ndahamo'ãi nendive»), and the note of avei that
-   with a negated verb it is «tampoco» («Ndaikatúi avei», 1 line). And a row in the writer's wording:
-   «Ndaikatumo'ãi no cambia con la persona: también es «no se va a poder»».
+   option for «hoy» in a1u06d6.d2 and is none now: «Ko'ág̃a che ru oĩ Paraguaýpe» holds whenever «hoy mi papá está en
+   Asunción» does. Is the card's «No es ko'ág̃a» too strong?
+10. **ange, and the night that is over.** ange is taught only inside ange pyhare, «anoche», as one piece (the card of
+    day 3, a1u06d3.p2.x1, a1u06d3.d3, a1u06d3.e2, a1u06d6.c1, a1u06d6.e1, a1u06t.11). The dictionary gives ange alone
+    as «hoy, ahora, recién, hace poco»; «ange pyhareve» and «ange ka'aru» have no line and are never shown, right or
+    wrong. ange pyhare has 35 lines and kuehe pyhare 4: is the second the same thing? No item or note has it.
+11. **A day and a moment.** The rows of a1u06d3.p2 give «Primero el día y después el momento» with ko'ẽrõ pyhareve (9
+    lines), kuehe ka'aru (12) and kuehe pyhareve (3). A learner will go on to «ko'ẽrõ ka'aru» (no line) and «ko'ẽrõ
+    pyhare» (1 line), which the unit does not show. Are they said?
+12. **The «no» of what will not happen** (day 4). The unit says «Para decir que NO vas a hacer algo no se usa -ta» and
+    that ndahatái «no se dice» (the plan's ruling 1.3), and offers ndahatái, ndohotái and ndojapotái as wrong
+    (a1u06d4.d1, a1u06d4.d2, a1u06d4.e1, a1u06d6.d3, a1u06t.12). The texts have mo'ã inside the «no» in 144 lines and
+    -ta inside it in none; 49 lines, all from one newspaper, write mo'ãi apart, which no item refuses. Is ndahatái
+    wrong to the ear? No «vos» form is shown, because nderehomo'ãi has no line: is that the form? And a row of
+    a1u06d4.p2, in the writer's wording, says «Ndaikatumo'ãi no cambia con la persona: también es «no se va a poder»».
+13. **araka'eve, mba'eve and avei with a negated verb** (day 4). The row says that araka'eve and mba'eve go with the
+    negated verb («Araka'eve ndahamo'ãi upépe.», a1u06d4.p1.x2 and a1u06d4.k1; cv has «araka'eve ndahamo'ãi nendive»),
+    and the note of avei that with a negated verb it is «tampoco» («Ndaikatúi avei», 1 line; the listening of day 4
+    says «Ko jueves ndaikatumo'ãi avei.»). Is that how it is said?
+14. **Two verbs side by side** (day 5). «Aháta ajogua so'o.»: each verb with its person, nothing between them, -ta on
+    the first only. The texts have some twenty lines with -ta on a verb of going and a second verb of the same person
+    («Aháta ajahu.», «Ohóta opirakutu.», «Ag̃ave rohóta ropurahéi chupe.»), and none with -ta on both. Where the thing
+    bought may go is not taught: the two builds (a1u06d5.d5, a1u06d5.e3) keep it in the fixed text, because the texts
+    also put an object before its verb. The invitation «Jaha jaguata!» has no line (a1u06d5.p2.x1, the day's
+    comparison, a1u06d5.c1 and the reading of day 5): the texts have jaha with a second verb in ja- in 5 lines («jaha
+    jahecha nde jarýipe») and in ña- in 4 («jaha ñasena»). Does it sound right for a walk?
+15. **«Rejútapa?» and its answers** (day 5). To «Rejútapa ko'ẽrõ?» the unit answers «Ajúta.», «Jaha!» or
+    «Ndaikatumo'ãi.» (a row of a1u06d5.p2, a1u06d5.d3, a1u06t.20 and the chat of a1u06t.15 to 17). Is «Aháta.» right
+    too when the one who answers will go to the other's house? No item offers it. And in the review day's chat
+    (a1u06d6.r1) Ana says «Ko'ẽrõ aháta ajogua távape. Rejútapa?» for «¿venís conmigo?»: is it said so, without
+    chendive? rejútapa has one line («Rejútapa orendive.») and ajúta three.
+16. **aha'arõ or aha'ãrõ.** The course writes aha'arõ: the card of days 1 and 6, a word to spell on both, a1u06d1.k1,
+    which asks its spelling, and the build a1u06d6.e3 (aha'arõta). The texts write the root ha'ãrõ in 242 lines, 206
+    of them from one newspaper, and ha'arõ in 63; aha'ãrõ has 7 lines and aha'arõ 3; Apertium's dictionary has ha'arõ
+    alone. No item offers aha'ãrõ as wrong. Which does a teacher write, and should the card name the other?
 
 ### Forms made by rule
 
-- **amopotĩta** (the reading of day 1, the plan's line; no question asks it) and **Og̃uahẽpa** (an example and an
-  exam item of day 2, and «Og̃uahẽpa Santiago?» in the week test's chat): no line, both on the plan's list.
-- Regular forms with no line that stand only as wrong answers, wrong by the scene or by the person, with their
-  meaning told: Ahátapa («¿voy a ir?»: a1u06d1.d3, a1u06d6.d1), Rehóta (a1u06d6.d1), Rejúta (a1u06d5.d3),
-  ag̃uahẽkuri (a1u06d2.e1), jajahu (a1u06d6.d4). Wrong by the person and in the texts: ajúkuri 1 (a1u06d2.c1),
-  ohótapa 1 (a1u06d1.d3), jajogua 1 (a1u06t.13).
+- **amopotĩta** («Upéi amopotĩta che róga», the reading of day 1, a1u06d1.r1: the plan's line, and no question asks
+  it) and **Og̃uahẽpa** («Settle first», 4): no line. Is either odd to the ear?
+- Regular forms with no line that stand only as wrong answers, wrong by the scene or by the person, with their meaning
+  told: Ahátapa («¿voy a ir?»: a1u06d1.d3, a1u06d6.d1), Rehóta (a1u06d6.d1), Rejúta (a1u06d5.d3), ag̃uahẽkuri
+  (a1u06d2.e1), jajahu (a1u06d6.d4), arambosa (a1u06d6.e2). Wrong by the person and in the texts: ajúkuri 1
+  (a1u06d2.c1), ohótapa 1 (a1u06d1.d3), jajogua 1 (a1u06t.13).
 - **Wrong answers that the texts have once or thrice.** The slips the plan teaches as mistakes are in a few lines:
   ajapota 1 (cv) and ahata 1 (hackaton), both wrong options of a1u06d1.e1; ko'ẽro 3 (spl, blogs, cv) and koẽrõ 1
-  (abc), wrong options of a1u06d3.k1. ko'erõ (5 lines, one newspaper) is not offered. Are they slips to a
-  teacher's eye too?
+  (abc), wrong options of a1u06d3.k1. ko'erõ (5 lines, one newspaper) is not offered. añepyru, wrong in a1u06d2.k1 for
+  want of its ~, has no line, but its stem is written without the ~ in 5 lines of other words (oñepyru, ñepyrurã)
+  against 1,169 with it. Are they slips to a teacher's eye too?
 - Misspellings made up as wrong options, 0 lines each: ahatá, akaruta, ajutá, akarutá, Rehópata, ahaarõ, aha'aro,
   aja'arõ (day 1); ahakuri, ohokúri, rohokurí, añepirũ, anepyrũ, añepyru (day 2); ko'ero (day 3); ndahatái, ndohotái,
-  ndahamo'ã, ndohomo'ã, ndoumo'ã, Ndaikatumo'ã, ndahámo'ãi (day 4); «Jaha akaru…», «Aha jakaru…», «Jaha karu…» and
-  the bare roots mba'apo and karu (day 5); jarambosa, jahu, ndojapotái, kaarupytũ, ka'arupytu, ka'arupitũ (review
-  day); apytata, ajoguatá, amba'apota, añemongueta, anemongeta, añemonjeta and the bare root jogua (week test).
-- **tajajapo.** The three tiles of a1u06d3.e3 (ja, japo, ta) also spell the wish form of jajapo when ta is put
-  first. The texts have a wish form in taja- in 12 lines (seven of them after tove) and none after a question word;
-  it does not say «vamos a hacer», so the item takes jajapóta alone. Would a speaker ever ask «Araka'épa tajajapo
-  chipa?»?
-- Thin keys, all regular: akarúta, ajevýta, apytu'úta, amba'apóta, aha'arõta, Rehótapa, Rejútapa and ndajapomo'ãi
-  have one line each, rohókuri two, ahákuri four. ñarambosa (1 line) is the key of a1u06d6.e2: day 5's row says
-  «Jaha y el verbo con ja- o ña-», and its examples all have ja-.
+  ndahamo'ã, ndohomo'ã, ndoumo'ã, Ndaikatumo'ã, ndahámo'ãi (day 4); «Jaha akaru…», «Aha jakaru…», «Jaha karu…» and the
+  bare roots mba'apo and karu (day 5); jarambosa, jahu, ndojapotái, kaarupytũ, ka'arupytu, ka'arupitũ (review day);
+  apytata, ajoguatá, amba'apota, añemongueta, anemongeta, añemonjeta and the bare root jogua (week test).
+- **rejapóta where jajapóta stood** (a1u06d3.e3). The build asked jajapóta with the pieces ja, japo and ta, and with
+  ta put first those also spell tajajapo, a wish form. The texts have a wish form in taja- in 12 lines (seven of them
+  after tove), none after a question word, and it does not say «vamos a hacer»; still a second order could be argued,
+  so the item was changed after the blind solve. It now asks rejapóta (9 lines) with re, japo and ta, in «Araka'épa
+  rejapóta chipa, Ana?» (cv has «Araka'épa rejevýta.»): the wish form of «vos» begins tere- (tereho, 15 lines), and
+  tare- opens no Guarani word of the texts. Would a speaker ever ask «Araka'épa tajajapo chipa?», and is there a word
+  in tare- that the texts miss?
+- Thin keys, all regular: akarúta, ajevýta, apytu'úta, amba'apóta, aha'arõta, Rehótapa, Rejútapa and ndajapomo'ãi have
+  one line each, rohókuri two, ahákuri four. ñarambosa (1 line) is the key of a1u06d6.e2 («Jaha ñarambosa távape!»),
+  the one item the solver was only «fairly» sure of: day 5's row says «Jaha y el verbo con ja- o ña-», and its
+  examples all have ja-. The reason is in earlier lessons: unit 2 day 2 says that ja- becomes ña- before a nasal root,
+  with mb among its signs, and unit 5 day 2 teaches ñarambosa by name and asks it with jarambosa as a wrong answer
+  (a1u05d2.e1). jarambosa has no line. Is «Jaha jarambosa» ever heard?
 
 ### Composed sentences
 
 Made from attested pieces and not found whole. Do they sound right?
 
+- The plan's own lines, which are what the learner repeats aloud. Of the fifty examples only «Aháta ajahu.»
+  (a1u06d5.p1.x0) stands whole in the texts, beside «Jajotopáta ko pyhare.» of day 1's comparison and short turns
+  («Ko'ẽrõ pyhareve.», «Ndaikatumo'ãi.», «Rejútapa?», «Ajúta.»). Every other example (a1u06d1.p1.x0 to a1u06d5.p2.x4),
+  the lines of the two listenings (a1u06d2.r1, a1u06d4.r1), the four readings and the three heard questions of the
+  week test (a1u06t.18 to 20) were composed by the plan from forms it counted. A teacher's ear on these comes first.
+  The plan itself doubts «Oĩpa ógape?» asked of a person (the listening of day 2: «Ha Vicente? Oĩpa ógape?»; no line
+  has oĩpa with ógape).
 - Day 1: «Ko jueves aháta távape.», «Che aháta távape.», «Ko pyhare che sy ojapóta chipa.», «Ko pyhare akarúta nde
   rógape.», «Ko jueves Juan omba'apóta kokuépe.», «Mba'épa jajapóta ko jueves, Ana?», «Upéi ajevýta ógape.»; in the
   notes of the words «Amopotĩ che róga», «Mitãnguéra oñembosarái korapýpe», «Añemoarandu ógape», «Aha'arõ che sýpe»
   and «Ajogua kesu ha kamby» (cv has «ajogua kamby ha mbujape»).
-- Day 2: «Og̃uahẽ che ru.», «Ko ka'aru che ahákuri Paraguaýpe.», «Ko pyhareve che sy ojapókuri chipa.», «Mávapa ou
-  ko pyhareve, Rosa?» «Che sy oúkuri.» (no line has «mávapa ou»), «Moõpa reho ko ka'aru, Moisés?» «Aha
-  Paraguaýpe.», «Héẽ, og̃uahẽkuri ko pyhareve.», «Ko pyhareve amba'apo kokuépe.», «Ko ka'aru ahákuri che angirũ
-  rógape.» (cv has «Aha peteĩ che angirũ rógape.»); in the notes «Mitã ho'a» and «Ajuhu che angirũme».
+- Day 2: «Og̃uahẽ che ru.», «Ko ka'aru che ahákuri Paraguaýpe.», «Ko pyhareve che sy ojapókuri chipa.», «Mávapa ou ko
+  pyhareve, Rosa?» «Che sy oúkuri.» (no line has «mávapa ou»), «Moõpa reho ko ka'aru, Moisés?» «Aha Paraguaýpe.»,
+  «Héẽ, og̃uahẽkuri ko pyhareve.», «Ko pyhareve amba'apo kokuépe.», «Ko ka'aru ahákuri che angirũ rógape.» (cv has
+  «Aha peteĩ che angirũ rógape.»); in the notes «Mitã ho'a» and «Ajuhu che angirũme».
 - Day 3: «Ko'ẽrõ aháta Ka'akupépe.», «Ko'ẽrõ che ru ohóta Paraguaýpe.», «Kuehe che ajapo chipa.», «Ange pyhare aha
   Paraguaýpe.», «Araka'épa oúta nde ru?», «Ko'ẽrõ apytu'úta ógape.», «Kuehe ka'aru aha távape.», «Che ru oúta
-  ko'ẽrõ.», «Ange pyhare che sy oúkuri.», «Araka'épa jajapóta chipa, Ana?»; in the notes «Pyharevete apu'ã» and
+  ko'ẽrõ.», «Ange pyhare che sy oúkuri.», «Araka'épa rejapóta chipa, Ana?»; in the notes «Pyharevete apu'ã» and
   «Akóinte apu'ã pyharevete». Two mixes are offered as wrong in a1u06d3.e1, as the plan names them: «Che ru oúta
   kuehe.» and «Che ru oúkuri ko'ẽrõ.» Would a speaker take the first as «iba a venir ayer»?
-- Day 4: «Ko'ẽrõ che ndahamo'ãi távape. Amba'apóta.», «Ko jueves che ru ndohomo'ãi Paraguaýpe.», «Rehótapa
-  Ka'akupépe ko jueves, Ana?» «Ndaikatumo'ãi. Amba'apóta.», «Ko pyhare ndajapomo'ãi chipa.», «Che jarýi ndoumo'ãi ko
-  jueves.», «Rehótapa Ypakaraípe ko'ẽrõ, Ana?» «Nahániri, ndahamo'ãi. Apytáta ógape.», «Ko jueves che sy
-  ndoumo'ãi.», «Ko'ẽrõ okýta. Juan ndohomo'ãi kokuépe.» (okýta has one line), «Ndajapomo'ãi mba'eve.»; in the notes
-  «Oky: upévare apyta ógape», «Ndaipóri arai» and «Ára vai: ama ha yvytu», which stays close to a newspaper's «Ara
-  vai, ama ha yvytu hatã rire».
+- Day 4: «Ko'ẽrõ che ndahamo'ãi távape. Amba'apóta.», «Ko jueves che ru ndohomo'ãi Paraguaýpe.», «Rehótapa Ka'akupépe
+  ko jueves, Ana?» «Ndaikatumo'ãi. Amba'apóta.», «Ko pyhare ndajapomo'ãi chipa.», «Che jarýi ndoumo'ãi ko jueves.»,
+  «Rehótapa Ypakaraípe ko'ẽrõ, Ana?» «Nahániri, ndahamo'ãi. Apytáta ógape.», «Ko jueves che sy ndoumo'ãi.», «Ko'ẽrõ
+  okýta. Juan ndohomo'ãi kokuépe.» (okýta has one line), «Ndajapomo'ãi mba'eve.»; in the notes «Oky: upévare apyta
+  ógape», «Ndaipóri arai» and «Ára vai: ama ha yvytu», which stays close to a newspaper's «Ara vai, ama ha yvytu hatã
+  rire».
 - Day 5: «Ko jueves aháta amba'apo Paraguaýpe.», «Ko pyhare jaháta jakaru távape.», «Jaha jajapo chipa!», «Ko ka'aru
   aháta ajogua kesu.», «Ko jueves ajapóta chipa. Rejútapa, Rosa?», «Ko jueves che sy oúta okaru che rógape.», «Jaha
   jakaru che rógape!», «Ko'ẽrõ jaháta jajapo chipa.»; in the notes «Aike ha aguapy» and «Che sy omba'apo gueteri».
@@ -945,17 +1015,17 @@ Made from attested pieces and not found whole. Do they sound right?
   «jaháta jakaru» and «oúta okaru».
 - Review day: «Ko pyhare apytu'úta ógape.», «Rehótapa mbo'ehaópe ko'ẽrõ, Rosa?» «Aháta.», «Ko árape che ru oĩ
   Paraguaýpe.» (and, told in a reason as «anoche mi papá estuvo en Asunción», «Ange pyhare che ru oĩ Paraguaýpe»),
-  «Ko'ẽrõ che sy ndojapomo'ãi chipa.», «Ko ka'aru mitãnguéra ohóta ojahu ysyrýpe.», «Kuehe ore rohókuri
-  Ypakaraípe.», «Ko pyhare ndahamo'ãi nde rógape, Rosa.», «Ange pyhare aha távape, akaru ha ajevy ógape.», «Jaha
-  ñarambosa távape!», «Ko ka'aru aha'arõta che sýpe távape.»; the comparison's «Ko jueves aháta Paraguaýpe.» and «Ko
-  jueves ndahamo'ãi Paraguaýpe.», «Ko'ẽrõ amba'apóta ógape.» and «Pyhareve amba'apóta ógape.», «Ange pyhare akaru
-  távape.» and «Ko pyhare akarúta távape.»; the reading's «Ko'ẽrõ aháta ajogua távape.»
+  «Ko'ẽrõ che sy ndojapomo'ãi chipa.», «Ko ka'aru mitãnguéra ohóta ojahu ysyrýpe.», «Kuehe ore rohókuri Ypakaraípe.»,
+  «Ko pyhare ndahamo'ãi nde rógape, Rosa.», «Ange pyhare aha távape, akaru ha ajevy ógape.», «Jaha ñarambosa távape!»,
+  «Ko ka'aru aha'arõta che sýpe távape.»; the comparison's «Ko jueves aháta Paraguaýpe.» and «Ko jueves ndahamo'ãi
+  Paraguaýpe.», «Ko'ẽrõ amba'apóta ógape.» and «Pyhareve amba'apóta ógape.», «Ange pyhare akaru távape.» and «Ko
+  pyhare akarúta távape.»; the reading's «Ko'ẽrõ aháta ajogua távape.»
 - Week test: «Che ajogua távape.» (1), «Kuehe aha Ka'akupépe.» (3), «Che ru oúkuri ko ka'aru.» (8), «Ko pyhareve
   amba'apo mbo'ehaópe.» (9; cv has «che amba'apo mbo'ehaópe»), «Ko'ẽrõ aháta Ypakaraípe.» (10), «Ange pyhare aha che
   jarýi rógape.» (11; cv has «Aha che jarýi rógape.»), «Ko'ẽrõ ndahamo'ãi mbo'ehaópe.» (12), «Ko ka'aru aháta ajogua
-  peteĩ aranduka.» (13), «Rehótapa kokuépe ko'ẽrõ, Juan?» (14), and the chat of 15 to 17: «Og̃uahẽpa Santiago?»,
-  «Héẽ, che ru og̃uahẽkuri kuehe.», «Ko sábado aháta ajogua mandi'o ha kesu.», «Ha ko domingo?», «Jakarúta che
-  rógape.», «Che ramói ndoumo'ãi: hasy.»
+  peteĩ aranduka.» (13), «Rehótapa kokuépe ko'ẽrõ, Juan?» (14), and the chat of 15 to 17: «Og̃uahẽpa Santiago?», «Héẽ,
+  che ru og̃uahẽkuri kuehe.», «Ko sábado aháta ajogua mandi'o ha kesu.», «Ha ko domingo?», «Jakarúta che rógape.»,
+  «Che ramói ndoumo'ãi: hasy.»
 
 ### Notes that rest on inference
 
@@ -964,36 +1034,54 @@ Made from attested pieces and not found whole. Do they sound right?
   mba'eve» (araka'eve); je- as «la acción de» (jeguata); mo'ã as «futuro del no». The note of añemoarandu says
   «Adentro está arandu, «saber»: el mismo de aranduka». The parts of ndaikatumo'ãi are nda- + ikatu + mo'ã + -i, as
   unit 3 gave ndaikatúi (the plan's table says nd-).
+- Glosses that the plan asks a teacher to confirm, and where they stand: pyharevete, «bien temprano, de madrugada»
+  (the card of day 3; 11 lines); ka'arupytũ, «a la tardecita, al anochecer» (the card of days 3 and 6, a1u06d6.k1; 12
+  lines); so'o mbichy, «asado» (the card of day 5, a1u06d5.p1.x4, a1u06d5.p2.x4 and the readings of days 5 and 6; 5
+  lines, all from one newspaper); vy'a guasu, «fiesta» (the card of day 5, in no sentence; 34 lines, 29 from one
+  newspaper); opa, «se termina, se acaba», with Opáma, «ya se acabó» (the card of day 2; opáma has 7 lines).
+- «Ko'ẽrõ peve: hasta mañana, para despedirte.» (the note of peve, day 5). The texts have ko'ẽrõ peve in 5 lines, each
+  for something that lasts until tomorrow. Is it said as a farewell?
 - The note of amaña sets it against ahecha: «Es mirar con atención.» The dictionary gives maña as «mirar, vigilar».
 - Stress and syllables written by the course's rules, not from a source: a-jo-HÉI, a-ñe-mbo-sa-RÁI, a-mo-mbe-'u,
-  a-ha-SA, a-ñe-mo-nge-TA, a-ñe-py-RŨ, a-KÓI-nte, kua-ra-HY, y-vy-TU, gua-SU, a-gua-PY; kuehe strong on its last e;
-  ko'ẽrõ with the stress on ẽ (the plan's claim, on its list; no item asks it). And «güeteri», «güive» for the u
-  that sounds after g.
+  a-ha-SA, a-ñe-mo-nge-TA, a-ñe-py-RŨ, a-KÓI-nte, kua-ra-HY, y-vy-TU, gua-SU, a-gua-PY; kuehe strong on its last e
+  (its card); ko'ẽrõ with the stress on ẽ (the sound step of day 3: «-rõ no se lleva el acento: el golpe sigue en ẽ,
+  como en ko'ẽ»; the plan's claim, from spelling and not from a speaker heard; no item asks it). And «güeteri»,
+  «güive» for the u that sounds after g.
 - A reason of a1u06d2.d2 says «En guaraní la tilde nunca se escribe en la última vocal».
 - The row on ko árape (day 3) says «El verbo va solo, con -ta o con kuri, según lo que cuentes»: the plan's fence
   turned into a statement. No example shows ko árape with -ta or with kuri, and no item asks the verb after it.
 - ho'a is given whole: «Empieza con ho-, no con o-: aprendela así, entera.»
+- Two notes of mistakes, both from the plan. a1u06d2.p2 says «cuando contás varias cosas, kuri en cada verbo pesa:
+  dicho el momento, los verbos van solos», and its last example answers «Ahákuri távape. Ajogua chipa.» a1u06d5.p1
+  says «aháta ajogua es ir de verdad a algún lado, a comprar. Si no vas a ningún lado, «voy a comprar» es ajoguáta».
+  Does a speaker hear both so?
 
 ### Pedagogy and keys
 
+- Word builds. The pieces carry no accent (a, karu, ta); after the answer the screen shows the whole word with its
+  accent (akarúta) and says why. The solver noted it on each of the ten builds whose word takes an accent (a1u06d1.d5,
+  .d6, .e3, a1u06d2.d5, .e3, a1u06d3.d5, .e3, a1u06d5.d6, a1u06d6.d5, a1u06t.14). It has been the course's way since
+  unit 1. So in no build does the learner place the accent, which is the week's first sound point; what asks for it is
+  the items that show four words and ask which one is well written (a1u06d1.d2, a1u06d1.e1, a1u06d2.d2, a1u06d4.d2,
+  a1u06t.7).
 - The listening of day 2 asked where Moisés went, as the plan advised; its first exchange is the day's own dialogue
   and the answer was the day's mission. It now asks where Vicente went, which only the fourth line tells («Nahániri.
   Ohókuri Paraguaýpe.»), so the narrator's two lines are new.
 - The reading of day 3: the line that answers, «Ko'ẽrõ pyhareve aháta távape.», is the day's example a1u06d3.p2.x3
-  word for word (the plan's passage), and the words check of the same day says in Spanish that Juan goes to the
-  pueblo «mañana». The four options now hold a day and a moment each, so the passage is needed to tell «mañana a la
-  mañana» from «mañana a la noche».
+  word for word (the plan's passage), and the words check of the same day says in Spanish that Juan goes to the pueblo
+  «mañana». The four options now hold a day and a moment each, so the passage is needed to tell «mañana a la mañana»
+  from «mañana a la noche».
 - The week test. Items 4, 5 and 6 use the example of the word's own card. Items 9, 10 and 11 were the lessons' own
   sentences, as the plan words them; each now has another place (mbo'ehaópe, Ypakaraípe, che jarýi rógape, said by
   Ana, whose grandmother it is), with the plan's key and wrong options. Item 8 asks another sentence than the plan's,
-  which is a1u06d2.c1; item 12 shares three of its four options with a1u06d4.d1 and with a1u06d4.e1; the heard line
-  of item 20 is day 5's mission, and its right answer is the longest of the three (the plan's). The eight grammar
+  which is a1u06d2.c1; item 12 shares three of its four options with a1u06d4.d1 and with a1u06d4.e1; the heard line of
+  item 20 is day 5's mission, and its right answer is the longest of the three (the plan's). The eight grammar
   questions leave out day 4 point 2 and day 5 point 2, which the review day asks.
-- Builds of two tiles, which are a coin toss: a1u06d2.d6 (mávapa, ou), a1u06d3.d6 (kuehe, ka'aru), a1u06d5.d5
-  (aháta, ajogua), a1u06d5.e3 (jaháta, jajapo). In the two of day 5 the time word and the thing bought or made stay
-  in the fixed text.
+- Builds of two tiles, which are a coin toss: a1u06d2.d6 (mávapa, ou), a1u06d3.d6 (kuehe, ka'aru), a1u06d5.d5 (aháta,
+  ajogua), a1u06d5.e3 (jaháta, jajapo). In the two of day 5 the time word and the thing bought or made stay in the
+  fixed text.
 - a1u06d6.d2 and a1u06t.10 share three options (Ko'ẽrõ, Kuehe, Ange pyhare), with another key and another sentence.
-- Day 5's message was written «al grupo de la familia» (the plan's scene), but it asks «Rejútapa?», of one person,
-  and invites with «jaha jaguata». It is now a message to Moisés, whom a1u06d5.d3 has Ana invite to her house; in the
-  week test she invites Vicente for the same Sunday. Rosa is in that asado in two examples of day 5 and out of it in
-  the review day's chat («rojapo»): each text is read alone.
+- Day 5's message was written «al grupo de la familia» (the plan's scene), but it asks «Rejútapa?», of one person, and
+  invites with «jaha jaguata». It is now a message to Moisés, whom a1u06d5.d3 has Ana invite to her house; in the week
+  test she invites Vicente for the same Sunday. Rosa is in that asado in two examples of day 5 and out of it in the
+  review day's chat («rojapo»): each text is read alone.
