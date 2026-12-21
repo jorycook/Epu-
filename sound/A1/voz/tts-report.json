@@ -17,7 +17,7 @@
   },
   "ivan gn sentences": {
    "clips": 321,
-   "cer": 0.091,
+   "cer": 0.0908,
    "heard_exactly": 84
   },
   "mms gn words": {
@@ -26874,41 +26874,6 @@
    "letters_wrong": ""
   },
   {
-   "key": "a1u05d4.p1.x3",
-   "voice": "F",
-   "lang": "gn",
-   "slow": false,
-   "text": "Moõpa oĩ che aranduka? Upépe.",
-   "said": "moõpa oĩ che aranduka upépe",
-   "sentences": 2,
-   "seconds": 2.75,
-   "peak": 0.931,
-   "seed": 1043729257,
-   "take": 1,
-   "semitones": 0.0,
-   "hz": 165,
-   "cut": "pause",
-   "rate": 1.0,
-   "tried": [
-    {
-     "seed": 1043729257,
-     "cut": "pause",
-     "rate": 1.0,
-     "semitones": 0.0,
-     "seconds": 2.75,
-     "heard_ivan": "Moõpa oĩ che aranduka upépe.",
-     "heard_mms": "moõpa oĩ che aranduka upépe",
-     "cer_ivan": 0.0,
-     "cer_mms": 0.0
-    }
-   ],
-   "heard_ivan": "Moõpa oĩ che aranduka upépe.",
-   "cer_ivan": 0.0,
-   "heard_mms": "moõpa oĩ che aranduka upépe",
-   "cer_mms": 0.0,
-   "letters_wrong": ""
-  },
-  {
    "key": "a1u05d4.p1.x4",
    "voice": "F",
    "lang": "gn",
@@ -26962,120 +26927,6 @@
    "heard_ivan": "Cheróga opyta itauguápe.",
    "cer_ivan": 0.042,
    "heard_mms": "che róga opyta itauguápe",
-   "cer_mms": 0.0,
-   "letters_wrong": ""
-  },
-  {
-   "key": "a1u05d4.p2.x0.l0",
-   "voice": "M",
-   "lang": "gn",
-   "slow": false,
-   "text": "Araka'épa reho mbo'ehaópe?",
-   "said": "araka'épa reho mbo'ehaópe",
-   "sentences": 1,
-   "seconds": 1.73,
-   "peak": 0.97,
-   "seed": 1779871567,
-   "take": 1,
-   "semitones": -3.0,
-   "hz": 127,
-   "cut": "pause",
-   "rate": 1.0,
-   "tried": [
-    {
-     "seed": 1779871567,
-     "cut": "pause",
-     "rate": 1.0,
-     "semitones": -3.0,
-     "seconds": 1.73,
-     "heard_ivan": "Araka'epa reiho mboeha upe.",
-     "heard_mms": "araka'épa reho mbo'ehaópe",
-     "cer_ivan": 0.2,
-     "cer_mms": 0.0
-    },
-    {
-     "seed": 1779879486,
-     "cut": "pause",
-     "rate": 1.0,
-     "semitones": -3.0,
-     "seconds": 1.65,
-     "heard_ivan": "Araka'eparehu mboeha upe.",
-     "heard_mms": "araka'épa reho mbo'ehaúpe",
-     "cer_ivan": 0.24,
-     "cer_mms": 0.04
-    },
-    {
-     "seed": 1779887405,
-     "cut": "pause",
-     "rate": 1.0,
-     "semitones": -3.0,
-     "seconds": 1.66,
-     "heard_ivan": "Araka'épareiho ombueha upe.",
-     "heard_mms": "araka'épa reho mbu'ehaúpe",
-     "cer_ivan": 0.28,
-     "cer_mms": 0.08
-    }
-   ],
-   "heard_ivan": "Araka'epa reiho mboeha upe.",
-   "cer_ivan": 0.2,
-   "heard_mms": "araka'épa reho mbo'ehaópe",
-   "cer_mms": 0.0,
-   "letters_wrong": "ivan"
-  },
-  {
-   "key": "a1u05d4.p2.x0.l1",
-   "voice": "F",
-   "lang": "gn",
-   "slow": false,
-   "text": "Pyhareve, ára ha ára.",
-   "said": "pyhareve ára ha ára",
-   "sentences": 1,
-   "seconds": 1.58,
-   "peak": 0.875,
-   "seed": 487702216,
-   "take": 3,
-   "semitones": 0.69,
-   "hz": 150,
-   "cut": "pause",
-   "rate": 1.0,
-   "tried": [
-    {
-     "seed": 487694297,
-     "cut": "pause",
-     "rate": 1.0,
-     "semitones": 0.69,
-     "seconds": 1.55,
-     "heard_ivan": "Pyhareve ára ha ára,.",
-     "heard_mms": "pyha rere ára ha ára",
-     "cer_ivan": 0.0,
-     "cer_mms": 0.105
-    },
-    {
-     "seed": 487694297,
-     "cut": "closure",
-     "rate": 1.0,
-     "semitones": 2.0,
-     "seconds": 1.47,
-     "heard_ivan": "Pyhareve áraha ára.",
-     "heard_mms": "pyharéve ára ha ára",
-     "cer_ivan": 0.053,
-     "cer_mms": 0.053
-    },
-    {
-     "seed": 487702216,
-     "cut": "pause",
-     "rate": 1.0,
-     "semitones": 0.69,
-     "seconds": 1.58,
-     "heard_ivan": "Pyhareve ára ha ára.",
-     "heard_mms": "pyhareve ára ha ára",
-     "cer_ivan": 0.0,
-     "cer_mms": 0.0
-    }
-   ],
-   "heard_ivan": "Pyhareve ára ha ára.",
-   "cer_ivan": 0.0,
-   "heard_mms": "pyhareve ára ha ára",
    "cer_mms": 0.0,
    "letters_wrong": ""
   },
@@ -30804,6 +30655,121 @@
    "heard_mms": "moõguipa reju juan",
    "cer_mms": 0.056,
    "letters_wrong": "ivan"
+  },
+  {
+   "key": "a1u05d4.p1.x3",
+   "voice": "F",
+   "lang": "gn",
+   "slow": false,
+   "text": "Moõpa oĩ che aranduka?",
+   "said": "moõpa oĩ che aranduka",
+   "sentences": 1,
+   "seconds": 1.74,
+   "peak": 0.931,
+   "seed": 1043729257,
+   "take": 1,
+   "semitones": 0.0,
+   "hz": 177,
+   "cut": "pause",
+   "rate": 1.0,
+   "tried": [
+    {
+     "seed": 1043729257,
+     "cut": "pause",
+     "rate": 1.0,
+     "semitones": 0.0,
+     "seconds": 1.74,
+     "heard_ivan": "Moõpa oĩ che aranduka.",
+     "heard_mms": "moõpa oĩ che aranduka",
+     "cer_ivan": 0.0,
+     "cer_mms": 0.0
+    }
+   ],
+   "heard_ivan": "Moõpa oĩ che aranduka.",
+   "cer_ivan": 0.0,
+   "heard_mms": "moõpa oĩ che aranduka",
+   "cer_mms": 0.0,
+   "letters_wrong": ""
+  },
+  {
+   "key": "a1u05d4.p2.x0",
+   "voice": "F",
+   "lang": "gn",
+   "slow": false,
+   "text": "Araka'épa reho mbo'ehaópe?",
+   "said": "araka'épa reho mbo'ehaópe",
+   "sentences": 1,
+   "seconds": 1.73,
+   "peak": 0.925,
+   "seed": 898299197,
+   "take": 1,
+   "semitones": 0.0,
+   "hz": 160,
+   "cut": "pause",
+   "rate": 1.0,
+   "tried": [
+    {
+     "seed": 898299197,
+     "cut": "pause",
+     "rate": 1.0,
+     "semitones": 0.0,
+     "seconds": 1.73,
+     "heard_ivan": "Araka'épa reho mboeha ope.",
+     "heard_mms": "araka'épa reho mbo'ehaópe",
+     "cer_ivan": 0.12,
+     "cer_mms": 0.0
+    },
+    {
+     "seed": 898307116,
+     "cut": "pause",
+     "rate": 1.0,
+     "semitones": 0.0,
+     "seconds": 1.68,
+     "heard_ivan": "Araka'epa reho mboheha ope.",
+     "heard_mms": "araka'épa reho mbo'ehaópe",
+     "cer_ivan": 0.16,
+     "cer_mms": 0.0
+    },
+    {
+     "seed": 898315035,
+     "cut": "pause",
+     "rate": 1.0,
+     "semitones": 0.0,
+     "seconds": 1.74,
+     "heard_ivan": "Araka'epa re ho mboeha ope.",
+     "heard_mms": "araka'épa reho mbo'ehaópe",
+     "cer_ivan": 0.2,
+     "cer_mms": 0.0
+    }
+   ],
+   "heard_ivan": "Araka'épa reho mboeha ope.",
+   "cer_ivan": 0.12,
+   "heard_mms": "araka'épa reho mbo'ehaópe",
+   "cer_mms": 0.0,
+   "letters_wrong": "ivan"
+  },
+  {
+   "key": "a1u05d4.r1.l4",
+   "voice": "F",
+   "lang": "gn",
+   "slow": false,
+   "text": "Pyhareve, ára ha ára.",
+   "said": "pyhareve ára ha ára",
+   "sentences": 1,
+   "seconds": 1.58,
+   "peak": 0.875,
+   "seed": 487702216,
+   "take": 3,
+   "semitones": 0.69,
+   "hz": 150,
+   "cut": "pause",
+   "rate": 1.0,
+   "recorded_as": "a1u05d4.p2.x0.l1",
+   "heard_ivan": "Pyhareve ára ha ára.",
+   "cer_ivan": 0.0,
+   "heard_mms": "pyhareve ára ha ára",
+   "cer_mms": 0.0,
+   "letters_wrong": ""
   }
  ]
 }

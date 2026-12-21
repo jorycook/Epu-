@@ -17540,21 +17540,21 @@
    "voice": "F",
    "lang": "gn",
    "kind": "example",
-   "text": "Moõpa oĩ che aranduka? Upépe.",
-   "said": "moõpa oĩ che aranduka upépe",
-   "sha": "97dd45c823e66c7d8a4b3c41d5f8631ed9c8a86c",
+   "text": "Moõpa oĩ che aranduka?",
+   "said": "moõpa oĩ che aranduka",
+   "sha": "cd6ecc943faa5c5fcb6dd5a9d8306555c76c823d",
    "from": 0,
-   "to": 2984,
+   "to": 1965,
    "heard": {
     "ivan": [
-     "Moõpa oĩ che aranduka upépe.",
-     "Moõpa oĩ che aranduka upépe.",
-     "Moõpa oĩ che aranduka upépe."
+     "Moõpa oĩ che aranduka.",
+     "Moõpa oĩ che aranduka.",
+     "Moõpa oĩ che aranduka."
     ],
     "mms": [
-     "moõpa oĩ che aranduka upépe",
-     "moõpa oĩ che aranduka upépe",
-     "moõpa oĩ che aranduka upépe"
+     "moõpa oĩche aranduka",
+     "moõpa oĩche aranduka",
+     "moõpa oĩche aranduka"
     ]
    },
    "wrong": [
@@ -17599,31 +17599,31 @@
    ]
   },
   {
-   "id": "a1u05d4.p2.x0#1",
+   "id": "a1u05d4.p2.x0",
    "key": "a1u05d4.p2.x0",
-   "line": 1,
-   "row": "a1u05d4.p2.x0.l0",
-   "recording": "a1u05d4.p2.x0.l0",
+   "line": null,
+   "row": "a1u05d4.p2.x0",
+   "recording": "a1u05d4.p2.x0",
    "keys": [
     "a1u05d4.p2.x0"
    ],
-   "voice": "M",
+   "voice": "F",
    "lang": "gn",
-   "kind": "dialogue",
+   "kind": "example",
    "text": "Araka'épa reho mbo'ehaópe?",
    "said": "araka'épa reho mbo'ehaópe",
-   "sha": "2c36d4f6e4914ec18c983dcc5c27039c87e794fb",
+   "sha": "60fa258123c8b8b185e4c012c8740ec6927a04af",
    "from": 0,
-   "to": 1964,
+   "to": 1960,
    "heard": {
     "ivan": [
-     "Araka'épare ho mboeha upe.",
-     "Araka'épa reiho mboeha upe.",
-     "Áraka'epa reho mboeha upe."
+     "Araka'épa reho mboeha ope.",
+     "Araka'épa reho mboeha ope.",
+     "Araka'épareho mboeha ope."
     ],
     "mms": [
      "araka'épa reho mbo'ehaópe",
-     "araka'épa reho mbo'ehaúpe",
+     "araka'épa reho mbo'ehaópe",
      "araka'épa reho mbo'ehaópe"
     ]
    },
@@ -17632,47 +17632,11 @@
      "ivan"
     ],
     [
-     "ivan",
-     "mms"
+     "ivan"
     ],
     [
      "ivan"
     ]
-   ]
-  },
-  {
-   "id": "a1u05d4.p2.x0#2",
-   "key": "a1u05d4.p2.x0",
-   "line": 2,
-   "row": "a1u05d4.p2.x0.l1",
-   "recording": "a1u05d4.p2.x0.l1",
-   "keys": [
-    "a1u05d4.p2.x0"
-   ],
-   "voice": "F",
-   "lang": "gn",
-   "kind": "dialogue",
-   "text": "Pyhareve, ára ha ára.",
-   "said": "pyhareve ára ha ára",
-   "sha": "2c36d4f6e4914ec18c983dcc5c27039c87e794fb",
-   "from": 2214,
-   "to": 4029,
-   "heard": {
-    "ivan": [
-     "Pyhareve ára ha ára.",
-     "Pyhareve ára ha ára.",
-     "Pyhareve ára ha ára."
-    ],
-    "mms": [
-     "pyhareve ára ha ára",
-     "pyhareve ára ha ára",
-     "pyhareve ára ha ára"
-    ]
-   },
-   "wrong": [
-    [],
-    [],
-    []
    ]
   },
   {
@@ -18371,7 +18335,7 @@
    "key": "a1u05d4.r1",
    "line": 5,
    "row": "a1u05d4.r1.l4",
-   "recording": "a1u05d4.p2.x0.l1",
+   "recording": "a1u05d4.r1.l4",
    "keys": [
     "a1u05d4.r1"
    ],

@@ -675,7 +675,7 @@ node check/sound-test.js                           # the whole path in Chromium,
   same every time): the other word's row carries `"unused": true`. It stays in the list, and is recorded, because a pair
   needs both voices if its words, and with them the word that plays, ever change; the recordings no screen plays today
   come last in the recording order, after the slower takes, and say so in their place of use («hoy no suena»).
-  A1 units 1 to 5 and the extras come to 650 recordings for 961 keys; 105 of the keys are unused, and 29 of the
+  A1 units 1 to 5 and the extras come to 650 recordings for 959 keys; 105 of the keys are unused, and 29 of the
   recordings serve only those. The list keeps the day it was made while nothing in it changes, so making it again
   from the same course gives the same file.
 - **The studio.** `docs/estudio/` (source `epua-app/studio/index.html`) is a page in Spanish for a native speaker: it loads
@@ -726,8 +726,8 @@ node check/sound-test.js                           # the whole path in Chromium,
   pace (the placement check, a week test's question that is heard, the level exam, the model in Hablar, which counts
   as help) the learner starts it.
   *failed* (the file could not be fetched, or is not in 20 s after a control began to wait: the largest unit's file,
-  unit 5's, 0.74 MB as sent, takes 14.9 s at 400 kbit/s, the slowest line measured, where unit 1's took 9.5 s; 20 s
-  covers down to about 300 kbit/s): the stand-in, with «No se pudo cargar el audio». A stand-in that has shown something (a transcript, a
+  unit 5's, 0.73 MB as sent, takes 14.7 s at 400 kbit/s, the slowest line measured, where unit 1's took 9.5 s; 20 s
+  covers down to about 290 kbit/s): the stand-in, with «No se pudo cargar el audio». A stand-in that has shown something (a transcript, a
   pair's word, a card of Hablar) stays for that item while the screen is open: nothing flips back under the learner
   when the file arrives late. *off* (the learner turned the voice off): the stand-in, with «Apagaste la voz sintética:
   … La activás de nuevo en Progreso.», in Hablar's menu too. The words are the engine's (`gnCourse.soundNote`,
@@ -769,7 +769,7 @@ node check/sound-test.js                           # the whole path in Chromium,
   twelve recordings again and silenced three examples of Teach, and unit 5's clips passed it as they were made (22
   November); of the week tests' fifteen lines it said one again, and two more were said again by hand, each with a
   seed chosen by what both recognisers wrote of its MP3 (13 December). None of the 251 clips of one or two words is
-  heard wrong, and the 29 of the 511 Guarani lines that
+  heard wrong, and the 29 of the 510 Guarani lines that
   still are stand in `sound/VOICE.md`, laid out for a native listener to go through with the studio page (`python3 tools/hear-sound.py sound/A1/voz --list` prints them).
   Run with nothing changed, the whole line says nothing, hears nothing, loads no model and leaves every file of
   `sound/` and `project/` byte for byte as it was (17 November: 576 files, 6 minutes 10 seconds, all but two seconds

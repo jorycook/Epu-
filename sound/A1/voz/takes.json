@@ -7482,15 +7482,15 @@
    "voice": "F",
    "lang": "gn",
    "slow": false,
-   "text": "Moõpa oĩ che aranduka? Upépe.",
-   "said": "moõpa oĩ che aranduka upépe",
-   "seconds": 2.75,
+   "text": "Moõpa oĩ che aranduka?",
+   "said": "moõpa oĩ che aranduka",
+   "seconds": 1.74,
    "seed": 1043729257,
    "take": 1,
    "cut": "pause",
    "rate": 1.0,
    "semitones": 0.0,
-   "hz": 165
+   "hz": 177
   },
   {
    "key": "a1u05d4.p1.x4",
@@ -7508,34 +7508,19 @@
    "hz": 147
   },
   {
-   "key": "a1u05d4.p2.x0.l0",
-   "voice": "M",
+   "key": "a1u05d4.p2.x0",
+   "voice": "F",
    "lang": "gn",
    "slow": false,
    "text": "Araka'épa reho mbo'ehaópe?",
    "said": "araka'épa reho mbo'ehaópe",
    "seconds": 1.73,
-   "seed": 1779871567,
+   "seed": 898299197,
    "take": 1,
    "cut": "pause",
    "rate": 1.0,
-   "semitones": -3.0,
-   "hz": 127
-  },
-  {
-   "key": "a1u05d4.p2.x0.l1",
-   "voice": "F",
-   "lang": "gn",
-   "slow": false,
-   "text": "Pyhareve, ára ha ára.",
-   "said": "pyhareve ára ha ára",
-   "seconds": 1.58,
-   "seed": 487702216,
-   "take": 3,
-   "cut": "pause",
-   "rate": 1.0,
-   "semitones": 0.69,
-   "hz": 150
+   "semitones": 0.0,
+   "hz": 160
   },
   {
    "key": "a1u05d4.p2.x1.l0",
@@ -7672,6 +7657,22 @@
    "rate": 1.0,
    "semitones": -2.0,
    "hz": 124
+  },
+  {
+   "key": "a1u05d4.r1.l4",
+   "voice": "F",
+   "lang": "gn",
+   "slow": false,
+   "text": "Pyhareve, ára ha ára.",
+   "said": "pyhareve ára ha ára",
+   "seconds": 1.58,
+   "seed": 487702216,
+   "take": 3,
+   "cut": "pause",
+   "rate": 1.0,
+   "semitones": 0.69,
+   "hz": 150,
+   "recorded_as": "a1u05d4.p2.x0.l1"
   },
   {
    "key": "a1u05d4.r1.l4.slow",
