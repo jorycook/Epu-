@@ -17,7 +17,7 @@
           {
             "gn": "Ko ka'aru ahá{ta} távape.",
             "es": "Esta tarde voy a ir al pueblo.",
-            "parts": [["ko ka'aru", "esta tarde"], ["aha", "voy"], ["-ta", "futuro"], ["távape", "al pueblo"]]
+            "parts": [["ko ka'aru", "esta tarde"], ["aha", "voy"], ["-ta", "futuro"], ["távape", "al pueblo, al centro"]]
           },
           {
             "gn": "Ko pyhare akarú{ta} ógape.",
@@ -54,7 +54,7 @@
           { "pos": "La -ta vale para todas las personas: cambia el prefijo, como en la unidad 2, y ella queda igual", "rule": "rejapó{ta} · oú{ta} · jahá{ta} · rohó{ta}" },
           { "pos": "Para preguntar, -pa va después de -ta, al final de todo", "rule": "reho + ta + pa → Rehó{tapa}?" },
           { "pos": "Con Mba'épa la pregunta ya está hecha: el verbo lleva solo -ta", "rule": "{Mba'épa} rejapó{ta}? · {Mba'épa} jajapó{ta}?" },
-          { "pos": "Te preguntan con re- y respondés con a-. La -ta se queda; la -pa, no", "rule": "Rehótapa távape? Ahá{ta}. · Mba'épa rejapóta? Ajapó{ta} chipa." }
+          { "pos": "Te preguntan con re- y respondés con a-, con la misma -ta. La -pa no pasa a la respuesta", "rule": "Rehótapa távape? Ahá{ta}. · Mba'épa rejapóta? Ajapó{ta} chipa." }
         ],
         "examples": [
           {
@@ -126,7 +126,7 @@
         "why": [
           "Ohóta es «va a ir», con o-: sería otra persona. Ana dice che, «yo».",
           "Jaháta lleva ja-, de ñande, «vos y yo». Con che, «yo», el verbo lleva a-.",
-          "Rosa pregunta con re-, «vos», y Ana responde por ella misma, con a-: aha + -ta, aháta, «voy a ir». La -ta de la pregunta se queda en la respuesta.",
+          "Rosa pregunta con re-, «vos», y Ana responde por ella misma, con a-: aha + -ta, aháta, «voy a ir». Lleva la misma -ta de la pregunta.",
           "Rohóta lleva ro-, de ore, «nosotros sin vos». Con che, «yo», el verbo lleva a-."
         ]
       },
@@ -269,7 +269,7 @@
       { "id": "amopoti", "gn": "amopotĩ", "es": "limpio", "parts": [["a-", "yo"], ["mo-", "hacer"], ["potĩ", "limpio"]], "note": "Mo- es «hacer»: amopotĩ, «hago limpio». La ~ va en la i del final, que es la vocal del acento. Amopotĩ che róga: limpio mi casa." },
       { "id": "amana", "gn": "amaña", "es": "miro", "parts": [["a-", "yo"], ["maña", "mirar"]], "note": "Es mirar con atención. Para «veo» ya tenés ahecha (unidad 5)." },
       { "id": "ajohei", "gn": "ajohéi", "es": "lavo", "parts": [["a-", "yo"], ["johéi", "lavar"]], "note": "El acento va en la e, antes de la i del final, y por eso se escribe la tilde: a-jo-HÉI, como upéi." },
-      { "id": "anembosarai", "gn": "añembosarái", "es": "juego", "parts": [["a-", "yo"], ["ñembosarái", "jugar"]], "note": "La más larga de hoy: a-ñe-mbo-sa-RÁI. Mitãnguéra oñembosarái korapýpe: los chicos juegan en el patio." },
+      { "id": "anembosarai", "gn": "añembosarái", "es": "juego", "parts": [["a-", "yo"], ["ñembosarái", "jugar"]], "note": "Una de las dos más largas de hoy: a-ñe-mbo-sa-RÁI. Mitãnguéra oñembosarái korapýpe: los chicos juegan en el patio." },
       { "id": "anemoarandu", "gn": "añemoarandu", "es": "estudio", "parts": [["a-", "yo"], ["ñemoarandu", "estudiar"]], "note": "Adentro está arandu, «saber»: el mismo de aranduka, «libro». Añemoarandu ógape: estudio en casa." },
       { "id": "ahaaro", "gn": "aha'arõ", "es": "espero", "parts": [["a-", "yo"], ["ha'arõ", "esperar"]], "note": "Con puso entre las dos a y con ~ en la o del final. Aha'arõ che sýpe: espero a mi mamá. La persona lleva -pe, como en la unidad 5." },
       { "id": "tembiapo", "gn": "tembiapo", "es": "trabajo, tarea", "note": "Lo que hay para hacer. Con che la t cambia: che rembiapo, «mi trabajo», como tembireko y che rembireko (unidad 4)." }

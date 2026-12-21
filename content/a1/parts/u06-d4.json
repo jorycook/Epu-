@@ -10,8 +10,8 @@
         "connect": [
           { "pos": "Para decir que NO vas a hacer algo no se usa -ta. Es el no de la unidad 2, nd-…-i, con mo'ã adentro, después del verbo", "rule": "nd + aha + mo'ã + i → {nd}aha{mo'ãi}" },
           { "pos": "Va todo junto y sin tilde nueva: la ã ya es la sílaba fuerte", "rule": "ndajapói → {nd}ajapo{mo'ãi}" },
-          { "pos": "Araka'eve, «nunca», y mba'eve, «nada», van con el verbo en no", "rule": "{Araka'eve} ndahamo'ãi upépe. · Ndajapomo'ãi {mba'eve}." },
-          { "pos": "Para responder que no: Nahániri y el verbo con su no. Lo que sí vas a hacer lleva -ta", "rule": "Nahániri, {ndahamo'ãi}. Amba'apó{ta}." }
+          { "pos": "Araka'eve, «nunca», y mba'eve, «nada», van con el verbo negado", "rule": "{Araka'eve} ndahamo'ãi upépe. · Ndajapomo'ãi {mba'eve}." },
+          { "pos": "Para responder que no: Nahániri y el verbo con su no. Con -ta decís lo que sí vas a hacer", "rule": "Nahániri, {ndahamo'ãi}. Amba'apó{ta}." }
         ],
         "examples": [
           {
@@ -91,7 +91,7 @@
       }
     ],
     "compare": {
-      "intro": "El mismo verbo de tres maneras: con el no de la unidad 2, con ese no y mo'ã adentro, y con -ta. Fijate qué dice cada una.",
+      "intro": "El mismo verbo de tres maneras, con el no de la unidad 2, con ese no y mo'ã adentro, y con -ta: fijate qué dice cada una.",
       "forms": [
         { "form": "ndahái", "tag": "no voy (unidad 2)", "mark": "dot", "gn": "{Nd}ahá{i} távape.", "es": "No voy al pueblo." },
         { "form": "ndahamo'ãi", "tag": "no voy a ir", "mark": "dot", "gn": "{Nd}aha{mo'ãi} távape.", "es": "No voy a ir al pueblo." },
@@ -266,9 +266,9 @@
     },
     "words": [
       { "id": "ndaikatumoai", "gn": "ndaikatumo'ãi", "es": "no voy a poder; no se va a poder", "parts": [["nda-", "no"], ["ikatu", "se puede"], ["mo'ã", "futuro del no"], ["-i", "no"]], "note": "La excusa de todos los días. Es ndaikatúi, «no se puede, no puedo» (unidad 3), con mo'ã adentro. Ya no lleva tilde: la sílaba fuerte es la ã." },
-      { "id": "arakaeve", "gn": "araka'eve", "es": "nunca", "parts": [["araka'e", "cuándo"], ["-ve", "el de mba'eve, «nada»"]], "note": "Va con el verbo en no, como mba'eve (unidad 2): Araka'eve ndahamo'ãi upépe. Adentro está el araka'e de Araka'épa, «¿cuándo?», y acá no lleva tilde." },
+      { "id": "arakaeve", "gn": "araka'eve", "es": "nunca", "parts": [["araka'e", "cuándo"], ["-ve", "el de mba'eve, «nada»"]], "note": "Va con un verbo negado, como mba'eve (unidad 2): Araka'eve ndahamo'ãi upépe. Adentro está el araka'e de Araka'épa, «¿cuándo?», y acá no lleva tilde." },
       { "id": "upevare", "gn": "upévare", "es": "por eso", "note": "Une una cosa con lo que sale de ella: Oky: upévare apyta ógape, «llueve: por eso me quedo en casa». Lleva tilde en la e, como upéi y upépe." },
-      { "id": "avei", "gn": "avei", "es": "también", "note": "Va después de lo que se suma: Che avei, «yo también». Con un verbo en no es «tampoco»: Ndaikatúi avei, «tampoco se puede»." },
+      { "id": "avei", "gn": "avei", "es": "también", "note": "Va después de lo que se suma: Che avei, «yo también». Con un verbo negado es «tampoco»: Ndaikatúi avei, «tampoco se puede»." },
       { "id": "arai", "gn": "arai", "es": "nube", "note": "Ndaipóri arai: no hay nubes. Ndaipóri es el «no hay» de la unidad 2." },
       { "id": "kuarahy", "gn": "kuarahy", "es": "sol", "note": "Osẽ kuarahy: sale el sol. La h suena, y termina en la y, la sexta vocal: kua-ra-HY." },
       { "id": "yvytu", "gn": "yvytu", "es": "viento", "note": "Ya la oíste en un par de la unidad 1, al lado de yvyty, «cerro». Lleva dos veces la y, la sexta vocal: y-vy-TU." },
@@ -283,7 +283,7 @@
       "q": "Vicente habla de un lugar que no le gusta: «_Nunca_ voy a ir ahí.» ¿Cómo se dice «nunca» en guaraní?",
       "options": ["araka'eve", "akóinte", "araka'épa", "avei"],
       "answer": 1,
-      "explain": "«Nunca» es araka'eve, y va con el verbo en no: Araka'eve ndahamo'ãi upépe. Akóinte es lo contrario, «siempre» (día 3). Araka'épa es la pregunta «¿cuándo?» (unidad 5). Y avei es «también»."
+      "explain": "«Nunca» es araka'eve, y va con el verbo negado: Araka'eve ndahamo'ãi upépe. Akóinte es lo contrario, «siempre» (día 3). Araka'épa es la pregunta «¿cuándo?» (unidad 5). Y avei es «también»."
     }
   },
   "skill": {

@@ -84,14 +84,14 @@
           }
         ],
         "watch": {
-          "note": "Jaha lleva ja-, «vos y yo», y el verbo que sigue también: los dos van con la misma persona. Aguata, con a-, es «camino», yo sola: así no invitás a nadie.",
+          "note": "Jaha lleva ja-, «vos y yo», y el verbo que sigue también: los dos van con la misma persona. Aguata, con a-, es «camino», solo yo: así no invitás a nadie.",
           "bad": "Jaha aguata!",
           "good": "Jaha jaguata!"
         }
       }
     ],
     "compare": {
-      "intro": "Tres frases con jaha: una llama, otra invita a hacer algo y otra cuenta un plan. Fijate cuál lleva -ta.",
+      "intro": "Tres frases con jaha, una que llama, otra que invita a hacer algo y otra que cuenta un plan: fijate cuál lleva -ta.",
       "forms": [
         { "form": "Jaha!", "tag": "¡vamos! (unidad 2)", "mark": "dot", "gn": "{Jaha!}", "es": "¡Vamos!" },
         { "form": "Jaha jaguata!", "tag": "¡vamos a caminar!: una invitación, ahora", "mark": "dot", "gn": "{Jaha} jaguata!", "es": "¡Vamos a caminar!" },
@@ -172,9 +172,9 @@
         "options": ["ajapo", "jajapo", "rejapo", "ojapo"],
         "answer": 2,
         "why": [
-          "Ajapo lleva a-, «yo»: así Rosa haría la chipá sola. Con Jaha, el verbo que sigue lleva ja-.",
+          "Ajapo lleva a-, «yo»: así Rosa haría el chipá sola. Con Jaha, el verbo que sigue lleva ja-.",
           "Jaha lleva ja-, «vos y yo», y el verbo que sigue también: Jaha jajapo chipa!, «¡vamos a hacer chipá!».",
-          "Rejapo lleva re-, «vos»: así la chipá la haría Ana sola. Con Jaha, el verbo que sigue lleva ja-.",
+          "Rejapo lleva re-, «vos»: así el chipá lo haría Ana sola. Con Jaha, el verbo que sigue lleva ja-.",
           "Ojapo lleva o-: sería otra persona. Con Jaha, el verbo que sigue lleva ja-."
         ]
       },
@@ -186,10 +186,10 @@
         "point": "p1",
         "join": "sentence",
         "before": "(Ana sale a la tarde a hacer las compras.)\nAna: Ko ka'aru",
-        "after": ".",
-        "tiles": ["aháta", "ajogua", "kesu"],
-        "bank": [2, 0, 1],
-        "hint": "Primero el verbo que lleva -ta. Al lado, el segundo verbo, y después lo que se compra.",
+        "after": "kesu.",
+        "tiles": ["aháta", "ajogua"],
+        "bank": [1, 0],
+        "hint": "Primero el verbo que lleva -ta. Al lado, el segundo verbo, con la misma persona.",
         "full": "(Ana sale a la tarde a hacer las compras.)\nAna: Ko ka'aru {aháta ajogua} kesu.",
         "es": "Ana: Esta tarde voy a ir a comprar queso.",
         "explain": "Aháta va primero, con la -ta. Al lado va el segundo verbo, ajogua, con la misma persona, a-, y sin nada en el medio. Kesu, lo que se compra, va después de ajogua: Ko ka'aru aháta ajogua kesu."
@@ -242,9 +242,9 @@
         "point": "p1",
         "join": "sentence",
         "before": "(Rosa y Ana van a ir mañana a la casa de la abuela, a cocinar.)\nRosa: Ko'ẽrõ",
-        "after": ".",
-        "tiles": ["jaháta", "jajapo", "chipa"],
-        "bank": [1, 2, 0],
+        "after": "chipa.",
+        "tiles": ["jaháta", "jajapo"],
+        "bank": [1, 0],
         "full": "(Rosa y Ana van a ir mañana a la casa de la abuela, a cocinar.)\nRosa: Ko'ẽrõ jaháta jajapo chipa.",
         "es": "Rosa: Mañana vamos a ir a hacer chipá.",
         "explain": "Jaháta va primero, con la -ta, y al lado va jajapo, con la misma persona, ja-, «vos y yo». Chipa, lo que se hace, va después de jajapo: Ko'ẽrõ jaháta jajapo chipa. Entre los dos verbos no va nada."
@@ -252,8 +252,8 @@
     ]
   },
   "words": {
-    "es": "El grupo de la familia arregla el domingo",
-    "intro": "El teléfono de Ana, un viernes a la noche. En el grupo de la familia se arregla el domingo: un asado grande en su casa y, después, una caminata. Tocá cada palabra.",
+    "es": "Ana arregla el domingo por mensaje",
+    "intro": "El teléfono de Ana, un viernes a la noche. Ana le escribe a Moisés para invitarlo el domingo: un asado grande en su casa y, después, una caminata. Tocá cada palabra.",
     "sound": {
       "focus": "La g, suave también al empezar: guasu, gueteri",
       "letters": ["g", "gu"],
@@ -280,7 +280,7 @@
       "kind": "choice",
       "area": "vocab",
       "label": "Elegí la palabra",
-      "q": "Ana escribe en el grupo: «El asado es _desde_ la mañana hasta la tarde.» ¿Cómo se dice «desde» en guaraní?",
+      "q": "Ana le escribe a Moisés: «El asado es _desde_ la mañana hasta la tarde.» ¿Cómo se dice «desde» en guaraní?",
       "options": ["peve", "gueteri", "guive", "guasu"],
       "answer": 3,
       "explain": "«Desde» es guive, y va después de su palabra: pyhareve guive, «desde la mañana». Peve es «hasta»: ka'aru peve, «hasta la tarde». Gueteri es «todavía», y guasu, «grande»."
@@ -288,7 +288,7 @@
   },
   "skill": {
     "kind": "reading",
-    "es": "Un mensaje de Ana al grupo de la familia",
+    "es": "Un mensaje de Ana a Moisés",
     "ask": "¿Cuándo es el asado?",
     "seconds": 60,
     "passage": "Ko sábado aháta ajogua so'o.\n^Ko domingo^ jajapóta so'o mbichy che rógape, ^pyhareve guive ka'aru peve^.\nChe ru oúta; che jarýi ndoumo'ãi.\nRejútapa? Upéi jaha jaguata!\nAna",

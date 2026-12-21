@@ -54,7 +54,7 @@
           { "pos": "Primero el día y después el momento, sin nada en el medio, como en ko jueves ka'aru (unidad 5)", "rule": "ko'ẽrõ + pyhareve → {ko'ẽrõ pyhareve} · kuehe + ka'aru → {kuehe ka'aru}" },
           { "pos": "Con ko, el momento es de hoy; con kuehe, de ayer; con ko'ẽrõ, de mañana", "rule": "{ko} pyhareve · {kuehe} pyhareve · {ko'ẽrõ} pyhareve" },
           { "pos": "«Anoche» tiene nombre propio: ange pyhare", "rule": "{Ange pyhare} aha távape." },
-          { "pos": "Para preguntar cuándo va a pasar algo: Araka'épa y el verbo con -ta. La respuesta dice el día, el momento o los dos", "rule": "{Araka'épa} jahá{ta} Ka'akupépe? {Ko'ẽrõ pyhareve}." }
+          { "pos": "Para preguntar cuándo va a pasar algo podés usar Araka'épa y el verbo con -ta. La respuesta dice el día, el momento o los dos", "rule": "{Araka'épa} jahá{ta} Ka'akupépe? {Ko'ẽrõ pyhareve}." }
         ],
         "examples": [
           {
@@ -91,7 +91,7 @@
       }
     ],
     "compare": {
-      "intro": "El castellano dice «mañana» para dos cosas. El guaraní tiene una palabra para cada una, y otra para «ayer».",
+      "intro": "El castellano dice «mañana» para dos cosas; el guaraní tiene una palabra para cada una, y otra para «ayer».",
       "forms": [
         { "form": "kuehe", "tag": "ayer", "mark": "dot", "gn": "{Kuehe} aha távape.", "es": "Ayer fui al pueblo." },
         { "form": "ko'ẽrõ", "tag": "mañana: el día que viene", "mark": "dot", "gn": "{Ko'ẽrõ} aháta Paraguaýpe.", "es": "Mañana voy a ir a Asunción." },
@@ -221,7 +221,7 @@
         "q": "Rosa avisa: «Mañana va a venir mi papá.» ¿Cómo lo dice en guaraní?\nRosa: (   )",
         "options": ["Che ru oúta kuehe.", "Che ru oúkuri ko'ẽrõ.", "Che ru oúta ko'ẽrõ.", "Che ru oúkuri kuehe."],
         "answer": 3,
-        "explain": "«Mañana», el día que viene, es ko'ẽrõ, y lo que va a pasar lleva -ta: Che ru oúta ko'ẽrõ. La palabra de tiempo puede cerrar la frase. Kuehe es «ayer»: Che ru oúkuri kuehe es «mi papá vino ayer». Las otras dos mezclan los tiempos: kuehe con -ta, que mira para adelante, y ko'ẽrõ con kuri, que mira para atrás."
+        "explain": "«Mañana», el día que viene, es ko'ẽrõ, y oúta, con -ta, es «va a venir»: Che ru oúta ko'ẽrõ. La palabra de tiempo puede cerrar la frase. Kuehe es «ayer»: Che ru oúkuri kuehe es «mi papá vino ayer». Las otras dos mezclan los tiempos: kuehe con -ta, que mira para adelante, y ko'ẽrõ con kuri, que mira para atrás."
       },
       {
         "id": "a1u06d3.e2",
@@ -232,7 +232,7 @@
         "q": "Rosa le escribe a Ana: _Ange pyhare_ che sy oúkuri.\n¿Qué le cuenta Rosa?",
         "options": ["Que su mamá va a venir esta noche.", "Que su mamá vino anoche.", "Que su mamá vino ayer a la tarde.", "Que su mamá va a venir mañana a la mañana."],
         "answer": 2,
-        "explain": "Ange pyhare es «anoche», la noche que ya pasó, y oúkuri es «vino». «Esta noche» es ko pyhare; «ayer a la tarde», kuehe ka'aru; y «mañana a la mañana», ko'ẽrõ pyhareve. Para lo que va a pasar, además, el verbo llevaría -ta: oúta."
+        "explain": "Ange pyhare es «anoche», la noche que ya pasó, y oúkuri es «vino». «Esta noche» es ko pyhare; «ayer a la tarde», kuehe ka'aru; y «mañana a la mañana», ko'ẽrõ pyhareve. Con -ta, además, el verbo miraría para adelante: oúta, «va a venir»."
       },
       {
         "id": "a1u06d3.e3",
@@ -247,7 +247,7 @@
         "bank": [1, 2, 0],
         "full": "Rosa: Araka'épa jajapóta chipa, Ana?\nAna: Ko'ẽrõ pyhareve.",
         "es": "Rosa: ¿Cuándo vamos a hacer chipá, Ana?\nAna: Mañana a la mañana.",
-        "explain": "ja- («vos y yo») va primero, después la raíz japo, «hacer», y al final -ta: jajapóta, «vamos a hacer». Para preguntar cuándo va a pasar algo va Araka'épa y el verbo con -ta. Ana responde con el día y el momento: ko'ẽrõ pyhareve, «mañana a la mañana»."
+        "explain": "ja- («vos y yo») va primero, después la raíz japo, «hacer», y al final -ta: jajapóta, «vamos a hacer». Para preguntar cuándo va a pasar algo podés usar Araka'épa y el verbo con -ta. Ana responde con el día y el momento: ko'ẽrõ pyhareve, «mañana a la mañana»."
       }
     ]
   },
@@ -299,14 +299,14 @@
       "area": "reading",
       "label": "Buscar el dato",
       "q": "¿Cuándo va a ir Juan al pueblo?",
-      "options": ["Ayer.", "Hoy.", "Esta mañana.", "Mañana a la mañana."],
-      "short": ["Ayer", "Hoy", "Esta mañana", "Mañana a la mañana"],
-      "answer": 4,
+      "options": ["Ayer a la mañana.", "Esta mañana.", "Mañana a la mañana.", "Mañana a la noche."],
+      "short": ["Ayer a la mañana", "Esta mañana", "Mañana a la mañana", "Mañana a la noche"],
+      "answer": 3,
       "why": [
         "Ayer, kuehe, Juan trabajó en la chacra: Kuehe amba'apo kokuépe. Al pueblo todavía no fue: aháta lleva -ta.",
-        "Para hoy, ko árape, Juan escribe otra cosa: oky, «llueve», y apyta ógape, «me quedo en casa».",
         "Pyhareve es «a la mañana», pero delante tiene ko'ẽrõ, «mañana», y no ko, «esta». Ko'ẽrõ pyhareve es la mañana de mañana.",
-        "Juan escribe Ko'ẽrõ pyhareve aháta távape: «mañana a la mañana voy a ir al pueblo». Primero el día, ko'ẽrõ, y después el momento, pyhareve."
+        "Juan escribe Ko'ẽrõ pyhareve aháta távape: «mañana a la mañana voy a ir al pueblo». Primero el día, ko'ẽrõ, y después el momento, pyhareve.",
+        "El día está bien, ko'ẽrõ, pero el momento es otro: Juan escribe pyhareve, «a la mañana», no pyhare, «a la noche»."
       ],
       "explain": "Cada día tiene su línea: kuehe, «ayer», la chacra; ko árape, «hoy», la lluvia y la casa; ko'ẽrõ pyhareve, «mañana a la mañana», el pueblo y el queso. Távape está en la línea de ko'ẽrõ pyhareve, y el verbo lleva -ta, aháta: Juan todavía no fue. Al final le pregunta a su hija qué va a hacer ella mañana."
     }

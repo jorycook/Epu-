@@ -232,7 +232,7 @@
         "q": "(Es de noche. Juan habla de su día.)\nJuan: Ko pyhareve _amba'apo_ kokuépe.\n¿Qué cuenta Juan?",
         "options": ["Que esta mañana va a trabajar en la chacra.", "Que esta noche trabaja en la chacra.", "Que esta mañana trabajó en la chacra.", "Que su papá trabajó en la chacra."],
         "answer": 3,
-        "explain": "Ko pyhareve es «esta mañana», y es de noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Para lo que va a pasar llevaría -ta: amba'apóta. Y amba'apo lleva a-, «yo»: Juan habla de él, no de su papá."
+        "explain": "Ko pyhareve es «esta mañana», y es de noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Con -ta, amba'apóta, miraría para adelante: «voy a trabajar». Y amba'apo lleva a-, «yo»: Juan habla de él, no de su papá."
       },
       {
         "id": "a1u06d2.e3",
@@ -289,39 +289,39 @@
   "skill": {
     "kind": "listening",
     "es": "Comprensión de puntos clave",
-    "situation": "De noche, en la puerta de la casa de Rosa. Moisés pasa a saludar, y Rosa le pregunta por su día.",
-    "ask": "¿Adónde fue Moisés esta mañana?",
+    "situation": "De noche, en la puerta de la casa de Rosa. Moisés pasa a saludar, y Rosa le pregunta por su día y por Vicente.",
+    "ask": "¿Adónde fue Vicente?",
     "item": {
       "id": "a1u06d2.r1",
       "kind": "choice",
       "area": "listening",
       "label": "Qué escuchaste",
-      "q": "¿Adónde fue Moisés esta mañana?",
-      "options": ["A Asunción.", "Al pueblo.", "Se quedó en casa."],
-      "short": ["A Asunción", "Al pueblo", "Se quedó en casa"],
+      "q": "¿Adónde fue Vicente?",
+      "options": ["A Asunción.", "Al pueblo.", "Está en casa."],
+      "short": ["A Asunción", "Al pueblo", "Está en casa"],
       "printed": true,
-      "answer": 2,
+      "answer": 1,
       "why": [
-        "A Asunción fue Vicente: Ohókuri Paraguaýpe, «fue a Asunción». Ohókuri lleva o-: habla de otro, no de Moisés.",
-        "Rosa pregunta Mba'épa rejapo ko pyhareve?, «¿qué hiciste esta mañana?», y Moisés responde Ahákuri távape: «fui al pueblo».",
-        "Ógape, «en casa», está en la pregunta de Rosa por Vicente: Oĩpa ógape?, «¿está en casa?». Y Moisés responde Nahániri, «no»."
+        "Rosa pregunta Ha Vicente?, «¿y Vicente?», y Moisés responde Ohókuri Paraguaýpe: «fue a Asunción». Ohókuri lleva o-: habla de otro.",
+        "Al pueblo fue Moisés: Ahákuri távape, «fui al pueblo». Ahákuri lleva a-: Moisés habla de él mismo.",
+        "Rosa pregunta Oĩpa ógape?, «¿está en casa?», y Moisés responde Nahániri: «no»."
       ],
       "script": [
-        "Narrador: De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?",
+        "Narrador: De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día y por Vicente. ¿Adónde fue Vicente?",
         "Mujer: Mba'épa rejapo ko pyhareve?",
         "Hombre: Ahákuri távape. Ajuhu che angirũme.",
         "Mujer: Ha Vicente? Oĩpa ógape?",
         "Hombre: Nahániri. Ohókuri Paraguaýpe.",
-        "Narrador: ¿Adónde fue Moisés esta mañana?"
+        "Narrador: ¿Adónde fue Vicente?"
       ]
     },
     "audio": [
-      ["N", "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?", "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?"],
+      ["N", "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día y por Vicente. ¿Adónde fue Vicente?", "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día y por Vicente. ¿Adónde fue Vicente?"],
       ["F", "Mba'épa rejapo ko pyhareve?", "¿Qué hiciste esta mañana?"],
       ["M", "Ahákuri távape. Ajuhu che angirũme.", "Fui al pueblo. Encontré a mi amiga."],
       ["F", "Ha Vicente? Oĩpa ógape?", "¿Y Vicente? ¿Está en casa?"],
       ["M", "Nahániri. Ohókuri Paraguaýpe.", "No. Fue a Asunción."],
-      ["N", "¿Adónde fue Moisés esta mañana?", "¿Adónde fue Moisés esta mañana?"]
+      ["N", "¿Adónde fue Vicente?", "¿Adónde fue Vicente?"]
     ]
   }
 }

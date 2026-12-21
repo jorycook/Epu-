@@ -49,7 +49,7 @@
          ],
          [
           "távape",
-          "al pueblo"
+          "al pueblo, al centro"
          ]
         ]
        },
@@ -170,7 +170,7 @@
         "rule": "{Mba'épa} rejapó{ta}? · {Mba'épa} jajapó{ta}?"
        },
        {
-        "pos": "Te preguntan con re- y respondés con a-. La -ta se queda; la -pa, no",
+        "pos": "Te preguntan con re- y respondés con a-, con la misma -ta. La -pa no pasa a la respuesta",
         "rule": "Rehótapa távape? Ahá{ta}. · Mba'épa rejapóta? Ajapó{ta} chipa."
        }
       ],
@@ -364,7 +364,7 @@
       "why": [
        "Ohóta es «va a ir», con o-: sería otra persona. Ana dice che, «yo».",
        "Jaháta lleva ja-, de ñande, «vos y yo». Con che, «yo», el verbo lleva a-.",
-       "Rosa pregunta con re-, «vos», y Ana responde por ella misma, con a-: aha + -ta, aháta, «voy a ir». La -ta de la pregunta se queda en la respuesta.",
+       "Rosa pregunta con re-, «vos», y Ana responde por ella misma, con a-: aha + -ta, aháta, «voy a ir». Lleva la misma -ta de la pregunta.",
        "Rohóta lleva ro-, de ore, «nosotros sin vos». Con che, «yo», el verbo lleva a-."
       ]
      },
@@ -656,7 +656,7 @@
         "jugar"
        ]
       ],
-      "note": "La más larga de hoy: a-ñe-mbo-sa-RÁI. Mitãnguéra oñembosarái korapýpe: los chicos juegan en el patio."
+      "note": "Una de las dos más largas de hoy: a-ñe-mbo-sa-RÁI. Mitãnguéra oñembosarái korapýpe: los chicos juegan en el patio."
      },
      {
       "id": "anemoarandu",
@@ -1237,7 +1237,7 @@
        "Que su papá trabajó en la chacra."
       ],
       "answer": 3,
-      "explain": "Ko pyhareve es «esta mañana», y es de noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Para lo que va a pasar llevaría -ta: amba'apóta. Y amba'apo lleva a-, «yo»: Juan habla de él, no de su papá."
+      "explain": "Ko pyhareve es «esta mañana», y es de noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Con -ta, amba'apóta, miraría para adelante: «voy a trabajar». Y amba'apo lleva a-, «yo»: Juan habla de él, no de su papá."
      },
      {
       "id": "a1u06d2.e3",
@@ -1430,45 +1430,45 @@
    "skill": {
     "kind": "listening",
     "es": "Comprensión de puntos clave",
-    "situation": "De noche, en la puerta de la casa de Rosa. Moisés pasa a saludar, y Rosa le pregunta por su día.",
-    "ask": "¿Adónde fue Moisés esta mañana?",
+    "situation": "De noche, en la puerta de la casa de Rosa. Moisés pasa a saludar, y Rosa le pregunta por su día y por Vicente.",
+    "ask": "¿Adónde fue Vicente?",
     "item": {
      "id": "a1u06d2.r1",
      "kind": "choice",
      "area": "listening",
      "label": "Qué escuchaste",
-     "q": "¿Adónde fue Moisés esta mañana?",
+     "q": "¿Adónde fue Vicente?",
      "options": [
       "A Asunción.",
       "Al pueblo.",
-      "Se quedó en casa."
+      "Está en casa."
      ],
      "short": [
       "A Asunción",
       "Al pueblo",
-      "Se quedó en casa"
+      "Está en casa"
      ],
      "printed": true,
-     "answer": 2,
+     "answer": 1,
      "why": [
-      "A Asunción fue Vicente: Ohókuri Paraguaýpe, «fue a Asunción». Ohókuri lleva o-: habla de otro, no de Moisés.",
-      "Rosa pregunta Mba'épa rejapo ko pyhareve?, «¿qué hiciste esta mañana?», y Moisés responde Ahákuri távape: «fui al pueblo».",
-      "Ógape, «en casa», está en la pregunta de Rosa por Vicente: Oĩpa ógape?, «¿está en casa?». Y Moisés responde Nahániri, «no»."
+      "Rosa pregunta Ha Vicente?, «¿y Vicente?», y Moisés responde Ohókuri Paraguaýpe: «fue a Asunción». Ohókuri lleva o-: habla de otro.",
+      "Al pueblo fue Moisés: Ahákuri távape, «fui al pueblo». Ahákuri lleva a-: Moisés habla de él mismo.",
+      "Rosa pregunta Oĩpa ógape?, «¿está en casa?», y Moisés responde Nahániri: «no»."
      ],
      "script": [
-      "Narrador: De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?",
+      "Narrador: De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día y por Vicente. ¿Adónde fue Vicente?",
       "Mujer: Mba'épa rejapo ko pyhareve?",
       "Hombre: Ahákuri távape. Ajuhu che angirũme.",
       "Mujer: Ha Vicente? Oĩpa ógape?",
       "Hombre: Nahániri. Ohókuri Paraguaýpe.",
-      "Narrador: ¿Adónde fue Moisés esta mañana?"
+      "Narrador: ¿Adónde fue Vicente?"
      ]
     },
     "audio": [
      [
       "N",
-      "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?",
-      "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día. ¿Adónde fue Moisés esta mañana?"
+      "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día y por Vicente. ¿Adónde fue Vicente?",
+      "De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día y por Vicente. ¿Adónde fue Vicente?"
      ],
      [
       "F",
@@ -1492,8 +1492,8 @@
      ],
      [
       "N",
-      "¿Adónde fue Moisés esta mañana?",
-      "¿Adónde fue Moisés esta mañana?"
+      "¿Adónde fue Vicente?",
+      "¿Adónde fue Vicente?"
      ]
     ]
    }
@@ -1661,7 +1661,7 @@
         "rule": "{Ange pyhare} aha távape."
        },
        {
-        "pos": "Para preguntar cuándo va a pasar algo: Araka'épa y el verbo con -ta. La respuesta dice el día, el momento o los dos",
+        "pos": "Para preguntar cuándo va a pasar algo podés usar Araka'épa y el verbo con -ta. La respuesta dice el día, el momento o los dos",
         "rule": "{Araka'épa} jahá{ta} Ka'akupépe? {Ko'ẽrõ pyhareve}."
        }
       ],
@@ -1785,7 +1785,7 @@
      }
     ],
     "compare": {
-     "intro": "El castellano dice «mañana» para dos cosas. El guaraní tiene una palabra para cada una, y otra para «ayer».",
+     "intro": "El castellano dice «mañana» para dos cosas; el guaraní tiene una palabra para cada una, y otra para «ayer».",
      "forms": [
       {
        "form": "kuehe",
@@ -1976,7 +1976,7 @@
        "Che ru oúkuri kuehe."
       ],
       "answer": 3,
-      "explain": "«Mañana», el día que viene, es ko'ẽrõ, y lo que va a pasar lleva -ta: Che ru oúta ko'ẽrõ. La palabra de tiempo puede cerrar la frase. Kuehe es «ayer»: Che ru oúkuri kuehe es «mi papá vino ayer». Las otras dos mezclan los tiempos: kuehe con -ta, que mira para adelante, y ko'ẽrõ con kuri, que mira para atrás."
+      "explain": "«Mañana», el día que viene, es ko'ẽrõ, y oúta, con -ta, es «va a venir»: Che ru oúta ko'ẽrõ. La palabra de tiempo puede cerrar la frase. Kuehe es «ayer»: Che ru oúkuri kuehe es «mi papá vino ayer». Las otras dos mezclan los tiempos: kuehe con -ta, que mira para adelante, y ko'ẽrõ con kuri, que mira para atrás."
      },
      {
       "id": "a1u06d3.e2",
@@ -1992,7 +1992,7 @@
        "Que su mamá va a venir mañana a la mañana."
       ],
       "answer": 2,
-      "explain": "Ange pyhare es «anoche», la noche que ya pasó, y oúkuri es «vino». «Esta noche» es ko pyhare; «ayer a la tarde», kuehe ka'aru; y «mañana a la mañana», ko'ẽrõ pyhareve. Para lo que va a pasar, además, el verbo llevaría -ta: oúta."
+      "explain": "Ange pyhare es «anoche», la noche que ya pasó, y oúkuri es «vino». «Esta noche» es ko pyhare; «ayer a la tarde», kuehe ka'aru; y «mañana a la mañana», ko'ẽrõ pyhareve. Con -ta, además, el verbo miraría para adelante: oúta, «va a venir»."
      },
      {
       "id": "a1u06d3.e3",
@@ -2015,7 +2015,7 @@
       ],
       "full": "Rosa: Araka'épa jajapóta chipa, Ana?\nAna: Ko'ẽrõ pyhareve.",
       "es": "Rosa: ¿Cuándo vamos a hacer chipá, Ana?\nAna: Mañana a la mañana.",
-      "explain": "ja- («vos y yo») va primero, después la raíz japo, «hacer», y al final -ta: jajapóta, «vamos a hacer». Para preguntar cuándo va a pasar algo va Araka'épa y el verbo con -ta. Ana responde con el día y el momento: ko'ẽrõ pyhareve, «mañana a la mañana»."
+      "explain": "ja- («vos y yo») va primero, después la raíz japo, «hacer», y al final -ta: jajapóta, «vamos a hacer». Para preguntar cuándo va a pasar algo podés usar Araka'épa y el verbo con -ta. Ana responde con el día y el momento: ko'ẽrõ pyhareve, «mañana a la mañana»."
      }
     ]
    },
@@ -2180,23 +2180,23 @@
      "label": "Buscar el dato",
      "q": "¿Cuándo va a ir Juan al pueblo?",
      "options": [
-      "Ayer.",
-      "Hoy.",
+      "Ayer a la mañana.",
       "Esta mañana.",
-      "Mañana a la mañana."
+      "Mañana a la mañana.",
+      "Mañana a la noche."
      ],
      "short": [
-      "Ayer",
-      "Hoy",
+      "Ayer a la mañana",
       "Esta mañana",
-      "Mañana a la mañana"
+      "Mañana a la mañana",
+      "Mañana a la noche"
      ],
-     "answer": 4,
+     "answer": 3,
      "why": [
       "Ayer, kuehe, Juan trabajó en la chacra: Kuehe amba'apo kokuépe. Al pueblo todavía no fue: aháta lleva -ta.",
-      "Para hoy, ko árape, Juan escribe otra cosa: oky, «llueve», y apyta ógape, «me quedo en casa».",
       "Pyhareve es «a la mañana», pero delante tiene ko'ẽrõ, «mañana», y no ko, «esta». Ko'ẽrõ pyhareve es la mañana de mañana.",
-      "Juan escribe Ko'ẽrõ pyhareve aháta távape: «mañana a la mañana voy a ir al pueblo». Primero el día, ko'ẽrõ, y después el momento, pyhareve."
+      "Juan escribe Ko'ẽrõ pyhareve aháta távape: «mañana a la mañana voy a ir al pueblo». Primero el día, ko'ẽrõ, y después el momento, pyhareve.",
+      "El día está bien, ko'ẽrõ, pero el momento es otro: Juan escribe pyhareve, «a la mañana», no pyhare, «a la noche»."
      ],
      "explain": "Cada día tiene su línea: kuehe, «ayer», la chacra; ko árape, «hoy», la lluvia y la casa; ko'ẽrõ pyhareve, «mañana a la mañana», el pueblo y el queso. Távape está en la línea de ko'ẽrõ pyhareve, y el verbo lleva -ta, aháta: Juan todavía no fue. Al final le pregunta a su hija qué va a hacer ella mañana."
     }
@@ -2221,11 +2221,11 @@
         "rule": "ndajapói → {nd}ajapo{mo'ãi}"
        },
        {
-        "pos": "Araka'eve, «nunca», y mba'eve, «nada», van con el verbo en no",
+        "pos": "Araka'eve, «nunca», y mba'eve, «nada», van con el verbo negado",
         "rule": "{Araka'eve} ndahamo'ãi upépe. · Ndajapomo'ãi {mba'eve}."
        },
        {
-        "pos": "Para responder que no: Nahániri y el verbo con su no. Lo que sí vas a hacer lleva -ta",
+        "pos": "Para responder que no: Nahániri y el verbo con su no. Con -ta decís lo que sí vas a hacer",
         "rule": "Nahániri, {ndahamo'ãi}. Amba'apó{ta}."
        }
       ],
@@ -2489,7 +2489,7 @@
      }
     ],
     "compare": {
-     "intro": "El mismo verbo de tres maneras: con el no de la unidad 2, con ese no y mo'ã adentro, y con -ta. Fijate qué dice cada una.",
+     "intro": "El mismo verbo de tres maneras, con el no de la unidad 2, con ese no y mo'ã adentro, y con -ta: fijate qué dice cada una.",
      "forms": [
       {
        "form": "ndahái",
@@ -2802,7 +2802,7 @@
         "el de mba'eve, «nada»"
        ]
       ],
-      "note": "Va con el verbo en no, como mba'eve (unidad 2): Araka'eve ndahamo'ãi upépe. Adentro está el araka'e de Araka'épa, «¿cuándo?», y acá no lleva tilde."
+      "note": "Va con un verbo negado, como mba'eve (unidad 2): Araka'eve ndahamo'ãi upépe. Adentro está el araka'e de Araka'épa, «¿cuándo?», y acá no lleva tilde."
      },
      {
       "id": "upevare",
@@ -2814,7 +2814,7 @@
       "id": "avei",
       "gn": "avei",
       "es": "también",
-      "note": "Va después de lo que se suma: Che avei, «yo también». Con un verbo en no es «tampoco»: Ndaikatúi avei, «tampoco se puede»."
+      "note": "Va después de lo que se suma: Che avei, «yo también». Con un verbo negado es «tampoco»: Ndaikatúi avei, «tampoco se puede»."
      },
      {
       "id": "arai",
@@ -2869,7 +2869,7 @@
       "avei"
      ],
      "answer": 1,
-     "explain": "«Nunca» es araka'eve, y va con el verbo en no: Araka'eve ndahamo'ãi upépe. Akóinte es lo contrario, «siempre» (día 3). Araka'épa es la pregunta «¿cuándo?» (unidad 5). Y avei es «también»."
+     "explain": "«Nunca» es araka'eve, y va con el verbo negado: Araka'eve ndahamo'ãi upépe. Akóinte es lo contrario, «siempre» (día 3). Araka'épa es la pregunta «¿cuándo?» (unidad 5). Y avei es «también»."
     }
    },
    "skill": {
@@ -3195,14 +3195,14 @@
        }
       ],
       "watch": {
-       "note": "Jaha lleva ja-, «vos y yo», y el verbo que sigue también: los dos van con la misma persona. Aguata, con a-, es «camino», yo sola: así no invitás a nadie.",
+       "note": "Jaha lleva ja-, «vos y yo», y el verbo que sigue también: los dos van con la misma persona. Aguata, con a-, es «camino», solo yo: así no invitás a nadie.",
        "bad": "Jaha aguata!",
        "good": "Jaha jaguata!"
       }
      }
     ],
     "compare": {
-     "intro": "Tres frases con jaha: una llama, otra invita a hacer algo y otra cuenta un plan. Fijate cuál lleva -ta.",
+     "intro": "Tres frases con jaha, una que llama, otra que invita a hacer algo y otra que cuenta un plan: fijate cuál lleva -ta.",
      "forms": [
       {
        "form": "Jaha!",
@@ -3325,9 +3325,9 @@
       ],
       "answer": 2,
       "why": [
-       "Ajapo lleva a-, «yo»: así Rosa haría la chipá sola. Con Jaha, el verbo que sigue lleva ja-.",
+       "Ajapo lleva a-, «yo»: así Rosa haría el chipá sola. Con Jaha, el verbo que sigue lleva ja-.",
        "Jaha lleva ja-, «vos y yo», y el verbo que sigue también: Jaha jajapo chipa!, «¡vamos a hacer chipá!».",
-       "Rejapo lleva re-, «vos»: así la chipá la haría Ana sola. Con Jaha, el verbo que sigue lleva ja-.",
+       "Rejapo lleva re-, «vos»: así el chipá lo haría Ana sola. Con Jaha, el verbo que sigue lleva ja-.",
        "Ojapo lleva o-: sería otra persona. Con Jaha, el verbo que sigue lleva ja-."
       ]
      },
@@ -3339,18 +3339,16 @@
       "point": "p1",
       "join": "sentence",
       "before": "(Ana sale a la tarde a hacer las compras.)\nAna: Ko ka'aru",
-      "after": ".",
+      "after": "kesu.",
       "tiles": [
        "aháta",
-       "ajogua",
-       "kesu"
+       "ajogua"
       ],
       "bank": [
-       2,
-       0,
-       1
+       1,
+       0
       ],
-      "hint": "Primero el verbo que lleva -ta. Al lado, el segundo verbo, y después lo que se compra.",
+      "hint": "Primero el verbo que lleva -ta. Al lado, el segundo verbo, con la misma persona.",
       "full": "(Ana sale a la tarde a hacer las compras.)\nAna: Ko ka'aru {aháta ajogua} kesu.",
       "es": "Ana: Esta tarde voy a ir a comprar queso.",
       "explain": "Aháta va primero, con la -ta. Al lado va el segundo verbo, ajogua, con la misma persona, a-, y sin nada en el medio. Kesu, lo que se compra, va después de ajogua: Ko ka'aru aháta ajogua kesu."
@@ -3423,15 +3421,13 @@
       "point": "p1",
       "join": "sentence",
       "before": "(Rosa y Ana van a ir mañana a la casa de la abuela, a cocinar.)\nRosa: Ko'ẽrõ",
-      "after": ".",
+      "after": "chipa.",
       "tiles": [
        "jaháta",
-       "jajapo",
-       "chipa"
+       "jajapo"
       ],
       "bank": [
        1,
-       2,
        0
       ],
       "full": "(Rosa y Ana van a ir mañana a la casa de la abuela, a cocinar.)\nRosa: Ko'ẽrõ jaháta jajapo chipa.",
@@ -3441,8 +3437,8 @@
     ]
    },
    "words": {
-    "es": "El grupo de la familia arregla el domingo",
-    "intro": "El teléfono de Ana, un viernes a la noche. En el grupo de la familia se arregla el domingo: un asado grande en su casa y, después, una caminata. Tocá cada palabra.",
+    "es": "Ana arregla el domingo por mensaje",
+    "intro": "El teléfono de Ana, un viernes a la noche. Ana le escribe a Moisés para invitarlo el domingo: un asado grande en su casa y, después, una caminata. Tocá cada palabra.",
     "sound": {
      "focus": "La g, suave también al empezar: guasu, gueteri",
      "letters": [
@@ -3572,7 +3568,7 @@
      "kind": "choice",
      "area": "vocab",
      "label": "Elegí la palabra",
-     "q": "Ana escribe en el grupo: «El asado es _desde_ la mañana hasta la tarde.» ¿Cómo se dice «desde» en guaraní?",
+     "q": "Ana le escribe a Moisés: «El asado es _desde_ la mañana hasta la tarde.» ¿Cómo se dice «desde» en guaraní?",
      "options": [
       "peve",
       "gueteri",
@@ -3585,7 +3581,7 @@
    },
    "skill": {
     "kind": "reading",
-    "es": "Un mensaje de Ana al grupo de la familia",
+    "es": "Un mensaje de Ana a Moisés",
     "ask": "¿Cuándo es el asado?",
     "seconds": 60,
     "passage": "Ko sábado aháta ajogua so'o.\n^Ko domingo^ jajapóta so'o mbichy che rógape, ^pyhareve guive ka'aru peve^.\nChe ru oúta; che jarýi ndoumo'ãi.\nRejútapa? Upéi jaha jaguata!\nAna",
@@ -3693,7 +3689,7 @@
       "answer": 4,
       "why": [
        "Rehóta lleva re-, «vos»: es «vas a ir», y así Rosa hablaría de Moisés. Ella responde por ella misma, con a-.",
-       "Ahátapa lleva -pa: sería otra pregunta, «¿voy a ir?». Al responder, la -ta se queda y la -pa, no.",
+       "Ahátapa lleva -pa: sería otra pregunta, «¿voy a ir?». La -pa no pasa a la respuesta.",
        "Ohóta lleva o-: es «va a ir», de otra persona. Rosa habla de ella misma.",
        "Te preguntan con re- y respondés con a-: Aháta, «voy a ir». Es el verbo de la pregunta, con su -ta y sin la -pa."
       ]
@@ -3707,14 +3703,14 @@
       "q": "Ana dice: «^Hoy^ mi papá está en Asunción.» ¿Cómo empieza en guaraní?\nAna: (   ) che ru oĩ Paraguaýpe.",
       "options": [
        "Ko árape",
-       "Ko'ág̃a",
+       "Ange pyhare",
        "Ko'ẽrõ",
        "Kuehe"
       ],
       "answer": 1,
       "why": [
        "«Hoy» es ko árape, «en este día», en dos palabras. Ko árape che ru oĩ Paraguaýpe: hoy mi papá está en Asunción.",
-       "Ko'ág̃a es «ahora» (unidad 3): nombra el momento, no el día. Ana dice «hoy».",
+       "Ange pyhare es «anoche», la noche que ya pasó: Ange pyhare che ru oĩ Paraguaýpe es «anoche mi papá estuvo en Asunción». Ana habla de hoy.",
        "Ko'ẽrõ es «mañana», el día que viene. Ana habla de hoy.",
        "Kuehe es «ayer», el día que ya pasó: Kuehe che ru oĩ Paraguaýpe es «ayer mi papá estuvo en Asunción»."
       ]
@@ -3884,7 +3880,7 @@
       "ã",
       "g"
      ],
-     "note": "Lo de la semana, en cinco pares. Ni -ta ni kuri se llevan el acento: por eso aha se vuelve aháta, y la tilde no se mueve de oúta a oúkuri. Ko'ẽrõ lleva dos ~, y el golpe sigue en ẽ, como en ko'ẽ. Los dos últimos pares son palabras para contrastar: en ndahamo'ãi, después del puso viene una vocal nasal, y en guasu y jagua la g es suave.",
+     "note": "Lo de la semana, en cinco pares: ni -ta ni kuri se llevan el acento, y por eso aha se vuelve aháta y la tilde no se mueve de oúta a oúkuri. Ko'ẽrõ lleva dos ~, y el golpe sigue en ẽ, como en ko'ẽ. Los dos últimos pares son palabras para contrastar: en ndahamo'ãi, después del puso viene una vocal nasal, y en guasu y jagua la g es suave.",
      "pairs": [
       [
        "aha",
@@ -4111,7 +4107,7 @@
    "kind": "choice",
    "area": "vocab",
    "label": "Qué significa",
-   "q": "Ana: Che _ajogua_ kesu ha kamby távape.",
+   "q": "Ana: Che _ajogua_ távape.",
    "options": [
     "espero",
     "compro",
@@ -4119,7 +4115,7 @@
     "lavo"
    ],
    "answer": 2,
-   "explain": "Ajogua es «compro»: a-, «yo», más jogua, «comprar». Che ajogua kesu ha kamby távape: yo compro queso y leche en el pueblo. «Espero» es aha'arõ; «limpio», amopotĩ; y «lavo», ajohéi. Las cuatro llevan a-."
+   "explain": "Ajogua es «compro»: a-, «yo», más jogua, «comprar». Che ajogua távape: yo compro en el pueblo. «Espero» es aha'arõ; «limpio», amopotĩ; y «lavo», ajohéi. Las cuatro llevan a-."
   },
   {
    "id": "a1u06t.2",
@@ -4234,12 +4230,12 @@
    "area": "grammar",
    "label": "Qué significa",
    "point": "a1u06d2.p2",
-   "q": "(Son las diez de la noche. Rosa habla por teléfono con su mamá.)\nRosa: Ko pyhareve _amba'apo_ ógape.\n¿Qué dice Rosa?",
+   "q": "(Son las diez de la noche. Rosa habla por teléfono con su mamá.)\nRosa: Ko pyhareve _amba'apo_ mbo'ehaópe.\n¿Qué dice Rosa?",
    "options": [
-    "Esta mañana voy a trabajar en casa.",
-    "Esta mañana trabajé en casa.",
-    "Mañana trabajo en casa.",
-    "Esta noche trabajo en casa."
+    "Esta mañana voy a trabajar en la escuela.",
+    "Esta mañana trabajé en la escuela.",
+    "Mañana trabajo en la escuela.",
+    "Esta noche trabajo en la escuela."
    ],
    "answer": 2,
    "explain": "Ko pyhareve es «esta mañana», y son las diez de la noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Con -ta, amba'apóta, miraría para adelante: «voy a trabajar». «Mañana», el día que viene, es ko'ẽrõ, no pyhareve; y «esta noche» es ko pyhare."
@@ -4250,7 +4246,7 @@
    "area": "grammar",
    "label": "Elegí la palabra",
    "point": "a1u06d3.p1",
-   "q": "Moisés dice: «Mañana voy a ir a Asunción.»\nMoisés: (   ) aháta Paraguaýpe.",
+   "q": "Moisés dice: «Mañana voy a ir a Ypacaraí.»\nMoisés: (   ) aháta Ypakaraípe.",
    "options": [
     "Ko'ẽrõ",
     "Kuehe",
@@ -4258,7 +4254,7 @@
     "Pyhareve"
    ],
    "answer": 1,
-   "explain": "El «mañana» de Moisés es el día que viene: ko'ẽrõ. Ko'ẽrõ aháta Paraguaýpe: mañana voy a ir a Asunción. Pyhareve es la mañana como parte del día: Pyhareve aháta Paraguaýpe es «a la mañana voy a ir a Asunción», y no dice qué día. Kuehe, «ayer», y ange pyhare, «anoche», ya pasaron: no van con aháta, que mira para adelante."
+   "explain": "El «mañana» de Moisés es el día que viene: ko'ẽrõ. Ko'ẽrõ aháta Ypakaraípe: mañana voy a ir a Ypacaraí. Pyhareve es la mañana como parte del día: Pyhareve aháta Ypakaraípe es «a la mañana voy a ir a Ypacaraí», y no dice qué día. Kuehe, «ayer», y ange pyhare, «anoche», ya pasaron: no van con aháta, que mira para adelante."
   },
   {
    "id": "a1u06t.11",
@@ -4266,7 +4262,7 @@
    "area": "grammar",
    "label": "Elegí la palabra",
    "point": "a1u06d3.p2",
-   "q": "Juan cuenta: «Anoche fui al pueblo.»\nJuan: (   ) aha távape.",
+   "q": "Ana cuenta: «Anoche fui a la casa de mi abuela.»\nAna: (   ) aha che jarýi rógape.",
    "options": [
     "Ko pyhare",
     "Pyharevete",
@@ -4274,7 +4270,7 @@
     "Ko'ẽrõ pyhareve"
    ],
    "answer": 3,
-   "explain": "La noche que ya pasó tiene nombre propio: ange pyhare. Ange pyhare aha távape: anoche fui al pueblo. Ko pyhare es «esta noche», la de hoy: Ko pyhare aha távape es «esta noche voy al pueblo». Ko'ẽrõ pyhareve es «mañana a la mañana», y pyharevete, «bien temprano»: ninguna de las dos nombra la noche."
+   "explain": "La noche que ya pasó tiene nombre propio: ange pyhare. Ange pyhare aha che jarýi rógape: anoche fui a la casa de mi abuela. Ko pyhare es «esta noche», la de hoy: Ko pyhare aha che jarýi rógape es «esta noche voy a la casa de mi abuela». Ko'ẽrõ pyhareve es «mañana a la mañana», y pyharevete, «bien temprano»: ninguna de las dos nombra la noche."
   },
   {
    "id": "a1u06t.12",

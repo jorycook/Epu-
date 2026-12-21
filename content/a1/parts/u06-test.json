@@ -1,10 +1,10 @@
 [
  {
   "id": "a1u06t.1", "kind": "choice", "area": "vocab", "label": "Qué significa",
-  "q": "Ana: Che _ajogua_ kesu ha kamby távape.",
+  "q": "Ana: Che _ajogua_ távape.",
   "options": ["espero", "compro", "limpio", "lavo"],
   "answer": 2,
-  "explain": "Ajogua es «compro»: a-, «yo», más jogua, «comprar». Che ajogua kesu ha kamby távape: yo compro queso y leche en el pueblo. «Espero» es aha'arõ; «limpio», amopotĩ; y «lavo», ajohéi. Las cuatro llevan a-."
+  "explain": "Ajogua es «compro»: a-, «yo», más jogua, «comprar». Che ajogua távape: yo compro en el pueblo. «Espero» es aha'arõ; «limpio», amopotĩ; y «lavo», ajohéi. Las cuatro llevan a-."
  },
  {
   "id": "a1u06t.2", "kind": "choice", "area": "vocab", "label": "Cómo se escribe",
@@ -57,24 +57,24 @@
  },
  {
   "id": "a1u06t.9", "kind": "choice", "area": "grammar", "label": "Qué significa", "point": "a1u06d2.p2",
-  "q": "(Son las diez de la noche. Rosa habla por teléfono con su mamá.)\nRosa: Ko pyhareve _amba'apo_ ógape.\n¿Qué dice Rosa?",
-  "options": ["Esta mañana voy a trabajar en casa.", "Esta mañana trabajé en casa.", "Mañana trabajo en casa.", "Esta noche trabajo en casa."],
+  "q": "(Son las diez de la noche. Rosa habla por teléfono con su mamá.)\nRosa: Ko pyhareve _amba'apo_ mbo'ehaópe.\n¿Qué dice Rosa?",
+  "options": ["Esta mañana voy a trabajar en la escuela.", "Esta mañana trabajé en la escuela.", "Mañana trabajo en la escuela.", "Esta noche trabajo en la escuela."],
   "answer": 2,
   "explain": "Ko pyhareve es «esta mañana», y son las diez de la noche: ese momento ya pasó. Entonces el verbo solo, amba'apo, cuenta lo que pasó: «trabajé». Con -ta, amba'apóta, miraría para adelante: «voy a trabajar». «Mañana», el día que viene, es ko'ẽrõ, no pyhareve; y «esta noche» es ko pyhare."
  },
  {
   "id": "a1u06t.10", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u06d3.p1",
-  "q": "Moisés dice: «Mañana voy a ir a Asunción.»\nMoisés: (   ) aháta Paraguaýpe.",
+  "q": "Moisés dice: «Mañana voy a ir a Ypacaraí.»\nMoisés: (   ) aháta Ypakaraípe.",
   "options": ["Ko'ẽrõ", "Kuehe", "Ange pyhare", "Pyhareve"],
   "answer": 1,
-  "explain": "El «mañana» de Moisés es el día que viene: ko'ẽrõ. Ko'ẽrõ aháta Paraguaýpe: mañana voy a ir a Asunción. Pyhareve es la mañana como parte del día: Pyhareve aháta Paraguaýpe es «a la mañana voy a ir a Asunción», y no dice qué día. Kuehe, «ayer», y ange pyhare, «anoche», ya pasaron: no van con aháta, que mira para adelante."
+  "explain": "El «mañana» de Moisés es el día que viene: ko'ẽrõ. Ko'ẽrõ aháta Ypakaraípe: mañana voy a ir a Ypacaraí. Pyhareve es la mañana como parte del día: Pyhareve aháta Ypakaraípe es «a la mañana voy a ir a Ypacaraí», y no dice qué día. Kuehe, «ayer», y ange pyhare, «anoche», ya pasaron: no van con aháta, que mira para adelante."
  },
  {
   "id": "a1u06t.11", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u06d3.p2",
-  "q": "Juan cuenta: «Anoche fui al pueblo.»\nJuan: (   ) aha távape.",
+  "q": "Ana cuenta: «Anoche fui a la casa de mi abuela.»\nAna: (   ) aha che jarýi rógape.",
   "options": ["Ko pyhare", "Pyharevete", "Ange pyhare", "Ko'ẽrõ pyhareve"],
   "answer": 3,
-  "explain": "La noche que ya pasó tiene nombre propio: ange pyhare. Ange pyhare aha távape: anoche fui al pueblo. Ko pyhare es «esta noche», la de hoy: Ko pyhare aha távape es «esta noche voy al pueblo». Ko'ẽrõ pyhareve es «mañana a la mañana», y pyharevete, «bien temprano»: ninguna de las dos nombra la noche."
+  "explain": "La noche que ya pasó tiene nombre propio: ange pyhare. Ange pyhare aha che jarýi rógape: anoche fui a la casa de mi abuela. Ko pyhare es «esta noche», la de hoy: Ko pyhare aha che jarýi rógape es «esta noche voy a la casa de mi abuela». Ko'ẽrõ pyhareve es «mañana a la mañana», y pyharevete, «bien temprano»: ninguna de las dos nombra la noche."
  },
  {
   "id": "a1u06t.12", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u06d4.p1",

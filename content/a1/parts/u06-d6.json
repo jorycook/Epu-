@@ -63,7 +63,7 @@
         "answer": 4,
         "why": [
           "Rehóta lleva re-, «vos»: es «vas a ir», y así Rosa hablaría de Moisés. Ella responde por ella misma, con a-.",
-          "Ahátapa lleva -pa: sería otra pregunta, «¿voy a ir?». Al responder, la -ta se queda y la -pa, no.",
+          "Ahátapa lleva -pa: sería otra pregunta, «¿voy a ir?». La -pa no pasa a la respuesta.",
           "Ohóta lleva o-: es «va a ir», de otra persona. Rosa habla de ella misma.",
           "Te preguntan con re- y respondés con a-: Aháta, «voy a ir». Es el verbo de la pregunta, con su -ta y sin la -pa."
         ]
@@ -75,11 +75,11 @@
         "label": "Elegí la palabra",
         "point": "a1u06d3.p1",
         "q": "Ana dice: «^Hoy^ mi papá está en Asunción.» ¿Cómo empieza en guaraní?\nAna: (   ) che ru oĩ Paraguaýpe.",
-        "options": ["Ko árape", "Ko'ág̃a", "Ko'ẽrõ", "Kuehe"],
+        "options": ["Ko árape", "Ange pyhare", "Ko'ẽrõ", "Kuehe"],
         "answer": 1,
         "why": [
           "«Hoy» es ko árape, «en este día», en dos palabras. Ko árape che ru oĩ Paraguaýpe: hoy mi papá está en Asunción.",
-          "Ko'ág̃a es «ahora» (unidad 3): nombra el momento, no el día. Ana dice «hoy».",
+          "Ange pyhare es «anoche», la noche que ya pasó: Ange pyhare che ru oĩ Paraguaýpe es «anoche mi papá estuvo en Asunción». Ana habla de hoy.",
           "Ko'ẽrõ es «mañana», el día que viene. Ana habla de hoy.",
           "Kuehe es «ayer», el día que ya pasó: Kuehe che ru oĩ Paraguaýpe es «ayer mi papá estuvo en Asunción»."
         ]
@@ -195,7 +195,7 @@
     "sound": {
       "focus": "Repaso: la tilde con -ta y kuri, las dos ~, el puso con nasal y la g",
       "letters": ["á", "ú", "ẽ", "õ", "'", "ã", "g"],
-      "note": "Lo de la semana, en cinco pares. Ni -ta ni kuri se llevan el acento: por eso aha se vuelve aháta, y la tilde no se mueve de oúta a oúkuri. Ko'ẽrõ lleva dos ~, y el golpe sigue en ẽ, como en ko'ẽ. Los dos últimos pares son palabras para contrastar: en ndahamo'ãi, después del puso viene una vocal nasal, y en guasu y jagua la g es suave.",
+      "note": "Lo de la semana, en cinco pares: ni -ta ni kuri se llevan el acento, y por eso aha se vuelve aháta y la tilde no se mueve de oúta a oúkuri. Ko'ẽrõ lleva dos ~, y el golpe sigue en ẽ, como en ko'ẽ. Los dos últimos pares son palabras para contrastar: en ndahamo'ãi, después del puso viene una vocal nasal, y en guasu y jagua la g es suave.",
       "pairs": [
         ["aha", "voy", "aháta", "voy a ir"],
         ["oúta", "va a venir", "oúkuri", "vino"],
