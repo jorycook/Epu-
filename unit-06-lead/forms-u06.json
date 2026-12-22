@@ -1,0 +1,461 @@
+{
+ "a1u06d1.p1.x0": {
+  "says": "Ko ka'aru aháta távape.",
+  "not": [
+   "Ko ka'aru aha távape.",
+   "Ko ka'aru ohóta távape.",
+   "Ko ka'aru jaháta távape.",
+   "Ko ka'aru rohóta távape."
+  ],
+  "point": "-ta after the verb and the stress before it, not on -ta (the lesson's «ahatá»); a- for che",
+  "acute": [
+   "aháta"
+  ]
+ },
+ "a1u06d1.p1.x1": {
+  "says": "Ko pyhare akarúta ógape.",
+  "not": [
+   "Ko pyhare akaru ógape.",
+   "Ko pyhare okarúta ógape.",
+   "Ko pyhare jakarúta ógape.",
+   "Ko pyhare rokarúta ógape."
+  ],
+  "point": "-ta after the verb and the stress before it, not on -ta (the lesson's «akaruta», «akarutá»); a- for che",
+  "acute": [
+   "akarúta"
+  ]
+ },
+ "a1u06d1.p1.x2": {
+  "says": "Upéi ajapóta chipa.",
+  "not": [
+   "Upéi ajapo chipa.",
+   "Upéi ojapóta chipa.",
+   "Upéi jajapóta chipa.",
+   "Upéi rojapóta chipa."
+  ],
+  "point": "-ta after the verb and the stress before it, not on -ta (the lesson's «ajapota»); a- for che",
+  "acute": [
+   "ajapóta"
+  ]
+ },
+ "a1u06d1.p1.x3": {
+  "says": "Ag̃aite ajúta.",
+  "not": [
+   "Ag̃aite aju.",
+   "Ag̃aite oúta.",
+   "Ag̃aite jajúta.",
+   "Ag̃aite rojúta."
+  ],
+  "point": "-ta after the verb and the stress before it, not on -ta (the lesson's «ajutá»); a- for che",
+  "acute": [
+   "ajúta"
+  ]
+ },
+ "a1u06d1.p1.x4.l1": {
+  "says": "Amba'apo. Upéi apytu'úta.",
+  "not": [
+   "Amba'apo. Upéi apytu'u.",
+   "Amba'apo. Upéi opytu'úta.",
+   "Amba'apo. Upéi japytu'úta.",
+   "Amba'apo. Upéi ropytu'úta."
+  ],
+  "point": "-ta on the second verb, the one that comes later, and the stress before it; a- for che",
+  "acute": [
+   "apytu'úta"
+  ]
+ },
+ "a1u06d1.p2.x0": {
+  "says": "Mba'épa rejapóta ko pyhare?",
+  "not": [
+   "Mba'épa rejapo ko pyhare?",
+   "Mba'épa ojapóta ko pyhare?",
+   "Mba'épa ajapóta ko pyhare?"
+  ],
+  "point": "re- for nde with -ta, in the question with Mba'épa",
+  "acute": [
+   "rejapóta"
+  ]
+ },
+ "a1u06d1.p2.x1": {
+  "says": "Rehótapa távape ko jueves?",
+  "not": [
+   "Rehópata távape ko jueves?",
+   "Rehópa távape ko jueves?",
+   "Ohótapa távape ko jueves?",
+   "Ahátapa távape ko jueves?"
+  ],
+  "point": "-ta before -pa, not -pa before -ta (the lesson's «Rehópata»); re- for nde",
+  "acute": [
+   "rehótapa"
+  ]
+ },
+ "a1u06d1.p2.x2": {
+  "says": "Che ru oúta ko ka'aru.",
+  "not": [
+   "Che ru ou ko ka'aru.",
+   "Che ru ajúta ko ka'aru.",
+   "Che ru rejúta ko ka'aru.",
+   "Che ru jajúta ko ka'aru."
+  ],
+  "point": "o- for che ru, with the same -ta",
+  "acute": [
+   "oúta"
+  ]
+ },
+ "a1u06d1.p2.x3": {
+  "says": "Upéi jaháta ógape.",
+  "not": [
+   "Upéi jaha ógape.",
+   "Upéi rehóta ógape.",
+   "Upéi rohóta ógape.",
+   "Upéi ohóta ógape."
+  ],
+  "point": "ja- for ñande, with the same -ta",
+  "acute": [
+   "jaháta"
+  ]
+ },
+ "a1u06d1.p2.x4.l0": {
+  "says": "Mba'épa jajapóta ko jueves?",
+  "not": [
+   "Mba'épa jajapo ko jueves?",
+   "Mba'épa rejapóta ko jueves?",
+   "Mba'épa rojapóta ko jueves?",
+   "Mba'épa ojapóta ko jueves?"
+  ],
+  "point": "ja- for ñande with -ta, in the question",
+  "acute": [
+   "jajapóta"
+  ]
+ },
+ "a1u06d1.p2.x4.l1": {
+  "says": "Jajapóta chipa.",
+  "not": [
+   "Jajapo chipa.",
+   "Rejapóta chipa.",
+   "Rojapóta chipa.",
+   "Ojapóta chipa."
+  ],
+  "point": "ja- for ñande with -ta, in the answer",
+  "acute": [
+   "jajapóta"
+  ]
+ },
+ "a1u06d2.p1.x0": {
+  "says": "Ko pyhareve ahákuri távape.",
+  "not": [
+   "Ko pyhareve aháta távape.",
+   "Ko pyhareve ohókuri távape.",
+   "Ko pyhareve rohókuri távape."
+  ],
+  "point": "kuri after the verb, not -ta, and the stress before kuri (the lesson's «ahakuri»); a- for che",
+  "acute": [
+   "ahákuri"
+  ]
+ },
+ "a1u06d2.p1.x1": {
+  "says": "Che sy oúkuri ko pyhareve.",
+  "not": [
+   "Che sy oúta ko pyhareve.",
+   "Che sy ajúkuri ko pyhareve."
+  ],
+  "point": "kuri after the verb, not -ta, and the stress before kuri (the lesson's «oukuri»); o- for che sy",
+  "acute": [
+   "oúkuri"
+  ]
+ },
+ "a1u06d2.p1.x2": {
+  "says": "Tania ohókuri mbo'ehaópe.",
+  "not": [
+   "Tania ohóta mbo'ehaópe.",
+   "Tania ahákuri mbo'ehaópe."
+  ],
+  "point": "kuri after the verb, not -ta, and the stress before kuri (the lesson's «ohokúri»); o- for Tania",
+  "acute": [
+   "ohókuri"
+  ]
+ },
+ "a1u06d2.p1.x3": {
+  "says": "Ore rohókuri Ka'akupépe.",
+  "not": [
+   "Ore rohóta Ka'akupépe.",
+   "Ore ohókuri Ka'akupépe.",
+   "Ore ahákuri Ka'akupépe."
+  ],
+  "point": "kuri after the verb, not -ta, and the stress before kuri (the lesson's «rohokurí»); ro- for ore",
+  "acute": [
+   "rohókuri"
+  ]
+ },
+ "a1u06d2.p1.x4.l1": {
+  "says": "Og̃uahẽkuri ko pyhareve.",
+  "not": [
+   "Og̃uahẽta ko pyhareve.",
+   "Ag̃uahẽkuri ko pyhareve.",
+   "Og̃uahẽpa ko pyhareve."
+  ],
+  "point": "kuri after the verb in the answer, not -ta nor -pa; o- for him"
+ },
+ "a1u06d2.p2.x0": {
+  "says": "Mba'épa rejapo ko pyhareve?",
+  "not": [
+   "Mba'épa rejapóta ko pyhareve?",
+   "Mba'épa ojapo ko pyhareve?",
+   "Mba'épa ajapo ko pyhareve?"
+  ],
+  "point": "the verb alone, without -ta (the lesson's «rejapóta»); re- for nde"
+ },
+ "a1u06d2.p2.x1": {
+  "says": "Ko pyhareve amba'apo ógape.",
+  "not": [
+   "Ko pyhareve amba'apóta ógape.",
+   "Ko pyhareve remba'apo ógape.",
+   "Ko pyhareve omba'apo ógape."
+  ],
+  "point": "the verb alone, without -ta; a- for che"
+ },
+ "a1u06d2.p2.x2": {
+  "says": "Moõpa reho ko ka'aru?",
+  "not": [
+   "Moõpa rehóta ko ka'aru?",
+   "Moõpa oho ko ka'aru?",
+   "Moõpa aha ko ka'aru?"
+  ],
+  "point": "the verb alone, without -ta; re- for nde"
+ },
+ "a1u06d2.p2.x3": {
+  "says": "Ko pyhareve ajuhu che angirũme távape.",
+  "not": [
+   "Ko pyhareve ajuhúta che angirũme távape.",
+   "Ko pyhareve rejuhu che angirũme távape.",
+   "Ko pyhareve ojuhu che angirũme távape."
+  ],
+  "point": "the verb alone, without -ta; a- for che"
+ },
+ "a1u06d2.p2.x4.l0": {
+  "says": "Mba'épa rejapo ko pyhareve?",
+  "not": [
+   "Mba'épa rejapóta ko pyhareve?",
+   "Mba'épa ojapo ko pyhareve?",
+   "Mba'épa ajapo ko pyhareve?"
+  ],
+  "point": "the verb alone, without -ta (the lesson's «rejapóta»); re- for nde"
+ },
+ "a1u06d2.p2.x4.l1": {
+  "says": "Ahákuri távape. Ajogua chipa.",
+  "not": [
+   "Aháta távape. Ajogua chipa.",
+   "Ahákuri távape. Ajoguáta chipa.",
+   "Ahákuri távape. Ojogua chipa.",
+   "Ahákuri távape. Rejogua chipa."
+  ],
+  "point": "no -ta on either verb, and the second verb alone; a- for che on both"
+ },
+ "a1u06d3.p2.x0": {
+  "says": "Araka'épa oúta nde sy?",
+  "not": [
+   "Araka'épa ou nde sy?"
+  ],
+  "point": "-ta after the verb, in the question with Araka'épa"
+ },
+ "a1u06d3.p2.x4.l0": {
+  "says": "Araka'épa jaháta Ka'akupépe?",
+  "not": [
+   "Araka'épa jaha Ka'akupépe?"
+  ],
+  "point": "-ta after the verb, in the question with Araka'épa"
+ },
+ "a1u06d4.p1.x0": {
+  "says": "Ko'ẽrõ ndahamo'ãi távape.",
+  "not": [
+   "Ko'ẽrõ ndahatái távape.",
+   "Ko'ẽrõ ndahái távape.",
+   "Ko'ẽrõ aháta távape.",
+   "Ko'ẽrõ ndohomo'ãi távape.",
+   "Ko'ẽrõ ndahamo'ã távape."
+  ],
+  "point": "mo'ã inside nd-…-i, not -ta (the lesson's «ndahatái»), and the final -i; a- for che"
+ },
+ "a1u06d4.p1.x1": {
+  "says": "Ko pyhare ndajapomo'ãi mba'eve.",
+  "not": [
+   "Ko pyhare ndajapotái mba'eve.",
+   "Ko pyhare ndajapói mba'eve.",
+   "Ko pyhare ajapóta mba'eve.",
+   "Ko pyhare ndojapomo'ãi mba'eve.",
+   "Ko pyhare ndajapomo'ã mba'eve."
+  ],
+  "point": "mo'ã inside nd-…-i, not -ta (the lesson's «ndahatái»), and the final -i; a- for che"
+ },
+ "a1u06d4.p1.x2": {
+  "says": "Araka'eve ndahamo'ãi upépe.",
+  "not": [
+   "Araka'eve ndahatái upépe.",
+   "Araka'eve ndahái upépe.",
+   "Araka'eve aháta upépe.",
+   "Araka'eve ndohomo'ãi upépe.",
+   "Araka'eve ndahamo'ã upépe."
+  ],
+  "point": "mo'ã inside nd-…-i, not -ta (the lesson's «ndahatái»), and the final -i; a- for che"
+ },
+ "a1u06d4.p1.x3": {
+  "says": "Ko jueves ndahamo'ãi mbo'ehaópe: apytáta ógape.",
+  "not": [
+   "Ko jueves ndahatái mbo'ehaópe: apytáta ógape.",
+   "Ko jueves ndahái mbo'ehaópe: apytáta ógape.",
+   "Ko jueves aháta mbo'ehaópe: apytáta ógape.",
+   "Ko jueves ndohomo'ãi mbo'ehaópe: apytáta ógape.",
+   "Ko jueves ndahamo'ã mbo'ehaópe: apytáta ógape."
+  ],
+  "point": "mo'ã inside nd-…-i, not -ta (the lesson's «ndahatái»), and the final -i; a- for che"
+ },
+ "a1u06d4.p1.x4.l1": {
+  "says": "Nahániri, ndahamo'ãi. Amba'apóta.",
+  "not": [
+   "Nahániri, ndahatái. Amba'apóta.",
+   "Nahániri, ndahái. Amba'apóta.",
+   "Nahániri, aháta. Amba'apóta.",
+   "Nahániri, ndohomo'ãi. Amba'apóta.",
+   "Nahániri, ndahamo'ã. Amba'apóta."
+  ],
+  "point": "mo'ã inside nd-…-i, not -ta (the lesson's «ndahatái»), and the final -i; a- for che"
+ },
+ "a1u06d4.p2.x0": {
+  "says": "Ko'ẽrõ ndaikatumo'ãi.",
+  "not": [
+   "Ko'ẽrõ ndaikatumo'ã.",
+   "Ko'ẽrõ ndaikatúi."
+  ],
+  "point": "ndaikatumo'ãi whole, with its final -i; not ndaikatúi, the plain no"
+ },
+ "a1u06d4.p2.x1": {
+  "says": "Che sy ndoumo'ãi ko'ẽrõ.",
+  "not": [
+   "Che sy ndoumo'ã ko'ẽrõ.",
+   "Che sy oúta ko'ẽrõ.",
+   "Che sy ndajumo'ãi ko'ẽrõ.",
+   "Che sy ndoúi ko'ẽrõ."
+  ],
+  "point": "nd-…-mo'ãi with its final -i (the lesson's «ndoumo'ã»); o- for che sy"
+ },
+ "a1u06d4.p2.x2": {
+  "says": "Tania ndohomo'ãi mbo'ehaópe: hasy.",
+  "not": [
+   "Tania ndohomo'ã mbo'ehaópe: hasy.",
+   "Tania ohóta mbo'ehaópe: hasy.",
+   "Tania ndahamo'ãi mbo'ehaópe: hasy.",
+   "Tania ndohói mbo'ehaópe: hasy."
+  ],
+  "point": "nd-…-mo'ãi with its final -i; o- for Tania"
+ },
+ "a1u06d4.p2.x3": {
+  "says": "Che ru nomba'apomo'ãi ko'ẽrõ.",
+  "not": [
+   "Che ru ndomba'apomo'ãi ko'ẽrõ.",
+   "Che ru nomba'apomo'ã ko'ẽrõ.",
+   "Che ru omba'apóta ko'ẽrõ.",
+   "Che ru namba'apomo'ãi ko'ẽrõ.",
+   "Che ru nomba'apói ko'ẽrõ."
+  ],
+  "point": "n- before a nasal root, not nd-; mo'ã and the final -i; o- for che ru"
+ },
+ "a1u06d4.p2.x4.l1": {
+  "says": "Ndoumo'ãi. Omba'apóta.",
+  "not": [
+   "Ndoumo'ã. Omba'apóta.",
+   "Oúta. Omba'apóta.",
+   "Ndajumo'ãi. Omba'apóta.",
+   "Ndoúi. Omba'apóta."
+  ],
+  "point": "nd-…-mo'ãi with its final -i; o- for Vicente"
+ },
+ "a1u06d5.p1.x0": {
+  "says": "Aháta ajahu.",
+  "not": [
+   "Aháta jahu.",
+   "Aháta ojahu.",
+   "Aháta jajahu."
+  ],
+  "point": "the second verb with its own a- (the lesson's «jogua»), the same person as the first"
+ },
+ "a1u06d5.p1.x1": {
+  "says": "Ko'ẽrõ aháta ajogua so'o.",
+  "not": [
+   "Ko'ẽrõ aháta jogua so'o.",
+   "Ko'ẽrõ aháta ojogua so'o.",
+   "Ko'ẽrõ aháta jajogua so'o."
+  ],
+  "point": "the second verb with its own a- (the lesson's «Aháta jogua so'o»), the same person as the first"
+ },
+ "a1u06d5.p1.x2": {
+  "says": "Ko'ẽrõ jaháta jaguata.",
+  "not": [
+   "Ko'ẽrõ aháta jaguata.",
+   "Ko'ẽrõ ohóta jaguata.",
+   "Ko'ẽrõ rohóta jaguata.",
+   "Ko'ẽrõ jaháta guata."
+  ],
+  "point": "ja- on both verbs"
+ },
+ "a1u06d5.p2.x0": {
+  "says": "Rejútapa ko'ẽrõ?",
+  "not": [
+   "Rejúpata ko'ẽrõ?",
+   "Rejúpa ko'ẽrõ?",
+   "Rejúta ko'ẽrõ?"
+  ],
+  "point": "re- + ju + -ta + -pa, in that order and whole"
+ },
+ "a1u06d5.p2.x1": {
+  "says": "Jaha jaguata!",
+  "not": [
+   "Jaha aguata!",
+   "Jaha reguata!",
+   "Jaha oguata!",
+   "Jaha guata!",
+   "Aha jaguata!",
+   "Jaháta jaguata.",
+   "Jaha!"
+  ],
+  "point": "ja- on the verb after Jaha (the lesson's «Jaha aguata»), and no -ta on Jaha"
+ },
+ "a1u06d5.p2.x2": {
+  "says": "Ajúta pyhareve.",
+  "not": [
+   "Rejúta pyhareve.",
+   "Oúta pyhareve.",
+   "Aju pyhareve."
+  ],
+  "point": "a- with -ta in the answer, not re- nor o-"
+ },
+ "a1u06d5.p2.x3": {
+  "says": "Jaha jakaru távape!",
+  "not": [
+   "Jaha akaru távape!",
+   "Jaha rekaru távape!",
+   "Jaha okaru távape!",
+   "Jaha karu távape!",
+   "Aha jakaru távape!",
+   "Jaháta jakaru távape!"
+  ],
+  "point": "ja- on both verbs, and no -ta on Jaha"
+ },
+ "a1u06d5.p2.x4.l0": {
+  "says": "Ko'ẽrõ jajapóta so'o mbichy. Rejútapa?",
+  "not": [
+   "Ko'ẽrõ jajapóta so'o mbichy. Rejúpata?",
+   "Ko'ẽrõ jajapóta so'o mbichy. Rejúpa?",
+   "Ko'ẽrõ jajapóta so'o mbichy. Rejúta?"
+  ],
+  "point": "re- + ju + -ta + -pa, in that order and whole"
+ },
+ "a1u06d5.p2.x4.l1": {
+  "says": "Ajúta. Aguyje!",
+  "not": [
+   "Rejúta. Aguyje!",
+   "Oúta. Aguyje!",
+   "Aju. Aguyje!"
+  ],
+  "point": "a- with -ta in the answer, not re- nor o-"
+ }
+}

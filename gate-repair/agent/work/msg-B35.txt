@@ -1,0 +1,10 @@
+The mission's row on the week path says which week its day belongs to, and no day loses its name to it
+
+On the path of another week than the one its day belongs to, the row of the day's mission now reads «Una frase del día 6» and, under it, «de la semana 1», as its name for a screen reader already did. Until now it read «Una frase del día 6» beside that week's own day 6.
+
+With the mission's row the card of the next step is taller, and in weeks with long titles a day of the week on show could be left without its name. The card now makes room in the same order as before (the small print, the review beside the button, the plan's line) and, last, puts the mission's door beside the button («Misión de hoy» over «Día 6», or over «Semana 1» on another week's path); with a review waiting the three doors stand in one row. Every state that fitted before looks as it did.
+
+The reckoning of the boards (tools/smoke-boards.mjs) now also counts every state with the mission's row of a day sealed today, of the week on show and of the week before: 4,508 states at the six levels. The flows test (part W) looks at the 114 states of the written course again with the row and at a week of long titles with the door beside the button, with three doors and on another week's path; the platform test measures the same states at both phone sizes and checks that every day is named in them. A copy of the app that forgets the row's height, and one that drops the week from the row, now fail part W.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

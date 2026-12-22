@@ -1,0 +1,432 @@
+{
+ "level": "A1",
+ "made": "2026-12-07",
+ "about": "voice trial",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 42,
+ "clips": [
+  {
+   "key": "try.kilo.f",
+   "voice": "F",
+   "text": "Kílo.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "try.kilo.m",
+   "voice": "M",
+   "text": "Kílo.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "try.ovale.f",
+   "voice": "F",
+   "text": "Ovale.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "try.ovale.m",
+   "voice": "M",
+   "text": "Ovale.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "try.limo.f",
+   "voice": "F",
+   "text": "Limõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "try.limo.m",
+   "voice": "M",
+   "text": "Limõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "try.kilo2.f",
+   "voice": "F",
+   "text": "Mokõi kílo so'o.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "try.kilo2.m",
+   "voice": "M",
+   "text": "Mokõi kílo so'o.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "try.kilo3.f",
+   "voice": "F",
+   "text": "Peteĩ kílo mandi'o.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "try.kilo3.m",
+   "voice": "M",
+   "text": "Peteĩ kílo mandi'o.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "try.ovale2.f",
+   "voice": "F",
+   "text": "Mboýpa ovale ko limõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "try.ovale2.m",
+   "voice": "M",
+   "text": "Mboýpa ovale ko limõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "try.limo2.f",
+   "voice": "F",
+   "text": "Aipota mbohapy limõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "try.limo2.m",
+   "voice": "M",
+   "text": "Aipota mbohapy limõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "try.ovale3.f",
+   "voice": "F",
+   "text": "Mboýpa ovale peteĩ kílo so'o?",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "try.ovale3.m",
+   "voice": "M",
+   "text": "Mboýpa ovale peteĩ kílo so'o?",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 16
+  },
+  {
+   "key": "try.reju.f",
+   "voice": "F",
+   "text": "Reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 17
+  },
+  {
+   "key": "try.reju.m",
+   "voice": "M",
+   "text": "Reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 18
+  },
+  {
+   "key": "try.eju.f",
+   "voice": "F",
+   "text": "Eju.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 19
+  },
+  {
+   "key": "try.eju.m",
+   "voice": "M",
+   "text": "Eju.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 20
+  },
+  {
+   "key": "try.reju2.f",
+   "voice": "F",
+   "text": "Nde reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 21
+  },
+  {
+   "key": "try.reju2.m",
+   "voice": "M",
+   "text": "Nde reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 22
+  },
+  {
+   "key": "try.eju2.f",
+   "voice": "F",
+   "text": "Eju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 23
+  },
+  {
+   "key": "try.eju2.m",
+   "voice": "M",
+   "text": "Eju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 24
+  },
+  {
+   "key": "try.reju3.f",
+   "voice": "F",
+   "text": "Reju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 25
+  },
+  {
+   "key": "try.reju3.m",
+   "voice": "M",
+   "text": "Reju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 26
+  },
+  {
+   "key": "try.ejuke.f",
+   "voice": "F",
+   "text": "Ejúke!",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 27
+  },
+  {
+   "key": "try.ejuke.m",
+   "voice": "M",
+   "text": "Ejúke!",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 28
+  },
+  {
+   "key": "try.ejupy.f",
+   "voice": "F",
+   "text": "Ejúpy!",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 29
+  },
+  {
+   "key": "try.ejupy.m",
+   "voice": "M",
+   "text": "Ejúpy!",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 30
+  },
+  {
+   "key": "try.ejumi.f",
+   "voice": "F",
+   "text": "Ejumi.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 31
+  },
+  {
+   "key": "try.ejumi.m",
+   "voice": "M",
+   "text": "Ejumi.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 32
+  },
+  {
+   "key": "try.eguerumi.f",
+   "voice": "F",
+   "text": "Eguerumi chéve y.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 33
+  },
+  {
+   "key": "try.eguerumi.m",
+   "voice": "M",
+   "text": "Eguerumi chéve y.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 34
+  },
+  {
+   "key": "try.aharakuri.f",
+   "voice": "F",
+   "text": "Ahákuri távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 35
+  },
+  {
+   "key": "try.aharakuri.m",
+   "voice": "M",
+   "text": "Ahákuri távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 36
+  },
+  {
+   "key": "try.ahata.f",
+   "voice": "F",
+   "text": "Aháta távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 37
+  },
+  {
+   "key": "try.ahata.m",
+   "voice": "M",
+   "text": "Aháta távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 38
+  },
+  {
+   "key": "try.ndahamoai.f",
+   "voice": "F",
+   "text": "Ndahamo'ãi.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 39
+  },
+  {
+   "key": "try.ndahamoai.m",
+   "voice": "M",
+   "text": "Ndahamo'ãi.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 40
+  },
+  {
+   "key": "try.ndaikatumoai.f",
+   "voice": "F",
+   "text": "Ndaikatumo'ãi.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 41
+  },
+  {
+   "key": "try.ndaikatumoai.m",
+   "voice": "M",
+   "text": "Ndaikatumo'ãi.",
+   "es": "",
+   "lang": "gn",
+   "where": "prueba de voz para las unidades 6 a 8",
+   "file": "gn-sound-try.js",
+   "order": 42
+  }
+ ]
+}

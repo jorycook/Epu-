@@ -1,0 +1,161 @@
+serving /tmp/claude-0/s/063964463969/scratchpad/gate-repair/mut/mission-no-height at http://localhost:8963/
+  ok   the week path has an arrow to the week before and one to the week after, each a target of 44 px
+  ok   the callout starts under the arrows, and the card names the learner's week and no more
+  ok   the next arrow shows week 3, ahead: the card says so, and every day of it shows its name
+  ok   a week ahead is all locked: no day opens, its week test neither, and no callout covers a name
+  ok   while another week is on show a third button, «Hoy», stands between the arrows, and no label runs under them
+  ok   «Hoy» leads back to the learner's week, its callout and its button
+  ok   the previous arrow shows week 1, whole: every day with its name, every stamp a way back into its day
+  ok   at the level's first week the previous arrow is shut, and says so
+  ok   a stamp of the week behind opens its day again, sealed
+  ok   back on the path the week of that day is still on show, as a week moved to with the arrows: «Hoy» stands between them and names the learner's own week
+  ok   one arrow on, the learner's own week shows its day's callout and its button, and no «Hoy»: the look back at a sealed day moved nothing
+  ok   the Camino tab, tapped on the path while another week is on show, leads back to the learner's week
+  ok   on the way every one of the level's 8 weeks was on show with «Hoy» between the arrows, where the first day's label is at its narrowest: no day's title is cut short, and none runs under the arrows
+  ok   «Hoy» is missing from the arrows only on the week that holds the learner's next day
+  ok   the arrows end at week 8, the level's last, every day of it with its name
+  ok   a week that is not written yet says so on each day, and opens nothing
+  ok   Progreso gives the learner's unit: «Unidad 2 de 8»
+  ok   and the map marks that unit as the learner's
+  ok   the map opens the sealed day again, and nothing saved moves: the session picked stays as it was (none), no step changes, the look itself is not saved
+  ok   its lessons are that day's own: the words lesson that opens is the sealed day's
+  ok   and closes back to the sealed day
+  ok   back on the path that week is on show as a week moved to with the arrows, with «Hoy» to the learner's own
+  ok   the app closed and opened again: the path opens on the learner's own week 2, with the callout of the day that is next
+  ok   Progreso and the map still give the learner's unit
+  ok   a stamp of the first week, reached by the arrows, opens its day and moves nothing either
+  ok   the system's back leads to the path on that week, and «Hoy» names the learner's week
+  ok   «Hoy» leads to the week of the day that is next
+  ok   and the day that is next, once opened, is the session picked: that is saved
+  ok   with such a save «Hoy» is in the arrows from the start and names the week of the day that is next
+  ok   it leads there, and Progreso gives that unit as the learner's
+  ok   in each of the 115 states of the 5 whole weeks (every session next in turn and the week whole, with and without a review waiting, on one session a day and on two) every day of the week shows its name: on the path, or at the foot of the callout that covers its label (351 rows in all; the review beside the button in 1)
+  FAIL [W2 every day of the week shows its name] and in each of the 114 of them looked at again with the mission's row of a day sealed today (348 rows): every day still shows its name, the mission's door is 44 px, inside the callout, its words whole, and it says which day it means: on a row of its own in 114 (12 on the path of another week than its day's, where it names that week: «Una frase del día 6 de la semana 1»), beside the button in 0, beside it with the review's door in 0
+        ["week 1, day 2 next, the mission of a1u01d1: a label is drawn under the callout: Día 4 Preguntar con -pa","week 1, day 2 next, a review waiting, the mission of a1u01d1: a label is drawn under the callout: Día 5 Aguyje: la cortesía","week 1, day 2 next, a review waiting, two sessions a day, the mission of a1u01d1: a label is drawn under the callout: Día 5 Aguyje: la cortesía | Día 6 Repaso de la semana","week 1, day 3 next, a review waiting, the mission of a1u01d2: a label is drawn under the callout: Día 5 Aguyje: la cortesía | Día 6 Repaso de la semana","week 1, day 3 next, a review waiting, two sessions a day, the mission of a1u01d2: a label is drawn under the callout: Día 5 Aguyje: la cor
+  ok   with a week of long titles, two sessions a day and a review waiting, every other day is still named, each whole, and the callout stays between the arrows and the test node
+  ok   what gives way there is seen: the review's door stands beside the button («Antes · Repasar 3», «Empezar»), in one row of two 44-px controls
+  ok   and that door opens the review
+  FAIL [W2 every day of the week shows its name] with a week of long titles and the mission of a day sealed today, the mission's row gives way: its door stands beside the button («Misión de hoy · Día 6», «Empezar»), and every day is still named
+        {"bad":["week 2 with long titles, the test next, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":98.99999390879023,\"bottom\":457.39062737553337,\"left\":149.9999907708943,\"right\":373.9999769887631}"],"mission":[{"top":183.3906137164569,"bottom":227.39061100925255,"left":165.99998978645635,"right":357.99997797320106,"name":"Misión de hoy: usar con alguien una frase del día 6. Abrir ese día","text":"Misión de hoy Una frase del día 6","spill":0}],"cta":[{"top":237.39061039397885,"bottom":281.39063820435075,"left":165.99998978645635,"right":357.99997797320106,"text":"Ñepyrũ · Empezar","spill":0}],"rows":5}
+  FAIL [W2 every day of the week shows its name] with a review waiting as well, the three doors stand in one row («Antes · Repasar 3», «Misión · Día 6», «Empezar»), each 44 px, and every day is still named
+        {"bad":["week 2 with long titles, the test next, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":98.99999390879023,\"bottom\":457.39062737553337,\"left\":149.9999907708943,\"right\":373.9999769887631}","week 2 with long titles, the test next, a review waiting, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":99,\"bottom\":457.390625,\"left\":150,\"right\":374}"],"review":[{"top":237.390625,"bottom":281.390625,"left":166,"right":265,"name":"Antes de empezar: 3 para repasar, unos 2 minutos. Abrir el repaso","text":"Antes Repasar 3","spill":0}],"mission":[{"top":183.390625,"bottom":227.390625,"left":166,"right"
+  FAIL [W2 every day of the week shows its name] on the path of the week after its day's, the mission's door beside the button names that week («Misión de hoy · Semana 1»)
+        {"bad":["week 2 with long titles, the test next, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":98.99999390879023,\"bottom\":457.39062737553337,\"left\":149.9999907708943,\"right\":373.9999769887631}","week 2 with long titles, the test next, a review waiting, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":99,\"bottom\":457.390625,\"left\":150,\"right\":374}","week 2 with long titles, day 1 next, the mission of the last day of week 1: a label is drawn under the callout: Día 5 Decir a quién le das cada cosa | Día 6 Repaso de la semana"],"mission":[{"top":134.99999169380487,"bottom":192.99998812521733,"left"
+  FAIL [W2 every day of the week shows its name] and among three doors it names no day («Misión · de hoy»): its accessible name says the day and the week
+        {"bad":["week 2 with long titles, the test next, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":98.99999390879023,\"bottom\":457.39062737553337,\"left\":149.9999907708943,\"right\":373.9999769887631}","week 2 with long titles, the test next, a review waiting, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":99,\"bottom\":457.390625,\"left\":150,\"right\":374}","week 2 with long titles, day 1 next, the mission of the last day of week 1: a label is drawn under the callout: Día 5 Decir a quién le das cada cosa | Día 6 Repaso de la semana","week 2 with long titles, day 1 next, a review waiting, two sessions a d
+  ok   and that door opens the day it means, with its mission
+  ok   Progreso's ñandutí is a button, marked «Mapa», that says what it is and what it opens
+  ok   the button opens the level's map: a sheet with its 8 units and 56 sessions
+  ok   each unit says how many of its days are sealed and its week test's score (or that it is not taken, or not written)
+  ok   a unit's seven sessions are marks: those sealed and the one that is next are links of 44 px, the rest open nothing
+  ok   the map fits the screen, its button to close in view, and opens with the learner's unit in view
+  ok   the learner's unit reads «2 de 6 días sellados · Prueba sin hacer», and a sealed day's mark is named «Semana 1, día 3: Presentarse: che réra, sellado. Abrilo de nuevo»
+  ok   no name in the map holds Guarani inside an aria-label: a title or a unit's name that is Guarani is named through text that carries lang="gn"
+  ok   the open map takes the focus, as every sheet does
+  ok   the system's back closes the map and stays on Progreso
+  ok   «Oĩma · Listo» closes it too
+  ok   a sealed day of the map opens that day again, sealed
+  ok   with one day of the unit sealed its line reads «1 de 6 días sellado · Prueba sin hacer»
+  ok   on a 375 by 667 phone the map fits too, the learner's unit in view
+  ok   the course gives this part what it needs: three drill questions with a rule page, a words question without one, words and forms in both weeks
+  ok   the notebook opens on «Errores», its three segments under the title
+  ok   a mistake whose question came from a rule page offers «Ver la regla» (a target of 44 px); the words question offers none
+  ok   the link is named by its own text, «Ver la regla: <form>», the form in lang="gn" for a screen reader (no aria-label holds it)
+  ok   «Mis palabras» opens on the last week with a sealed day (week 2) and lists the 16 words of its sealed days, each with its speaker
+  ok   each word stands with its meaning
+  ok   each speaker is named by what stands on the screen, «Escuchar» and its word, the word in lang="gn" (not by an aria-label, which cannot say that the word is Guarani)
+  ok   the arrow leads to week 1: its 42 words, none listed twice (the review day repeats none)
+  ok   the list of week 2 was read to its foot (781 px down); the list of week 1 opens at its top
+  ok   a day whose words have a synthetic clip carries the tag «voz sintética» in its head, before anything is tapped, and no note stands under any word
+  ok   a word with a clip plays it: its speaker lights up, sound comes out, and nothing is said about a missing recording
+  ok   and its speaker is back at rest when the clip ends
+  ok   a word the voice does not say lights its speaker in silence and says under itself, and only there, that its audio is not recorded yet
+  ok   «Reglas» keeps the week and lists the 10 forms of its sealed days, each a link
+  ok   «Mis palabras» was read to its foot (2720 px down); «Reglas» opens at its top
+  ok   the link opens the teach screen on that form, as a rule looked up: it says «LA REGLA», names its week and day, and its ways out lead back to the notebook
+  ok   the rule looked up is one step under the notebook for the system's back
+  ok   the system's back leads from the rule to the notebook, on «Reglas» and the week it was on
+  ok   «Ver la regla» under a mistake opens the page its question came from
+  ok   a day of two forms offers the other one under the page, and from there the first again
+  ok   «Volver al cuaderno» leads back to the notebook, on «Errores» where the link was
+  ok   for 21 questions placed by hand (of review days, of week tests, of days whose two forms are easily mixed), the engine gives the page each one drills
+  ok   a mistake at a1u01t.9 offers «Ver la regla: Che réra … / Mba'éichapa nde réra?», and it opens that page (Semana 1 · Día 3)
+  ok   a mistake at a1u01d4.c1 offers «Ver la regla: Mba'épa», and it opens that page (Semana 1 · Día 4)
+  ok   a question that names no page: of a study day, the engine answers «that day's pages» (its first page, marked as the day's); of a week test, nothing
+  ok   its link in the notebook reads «Ver las reglas del día» and names no form
+  ok   and opens the day's first page, which offers the day's other form
+  ok   Mis palabras, the week's sound still on its way: the day says «cargando el audio…» where the tag goes, and nothing says the audio is not recorded
+  ok   a tapped word waits: nothing lights up, no stand-in runs, and the line under it says «Cargando el audio…»
+  ok   when the file arrives the word that waited plays by itself, the tag stands where «cargando…» was, and no note is left
+  ok   the file could not be fetched: the word lights up in silence and says the audio could not be loaded, not that it is not recorded
+  ok   with the voice turned off the word lights up in silence and says so, and where to turn it on again; no tag, nothing loading
+  ok   from the saved progress the rule opens the same way
+  ok   a rule looked up changes nothing that is saved: the session in use and its page stay, no step is marked, the day is not counted as a day with study, and the pointer itself is not saved
+  ok   and the day in use is still the learner's own
+  ok   before the answer the review offers no rule: the question is asked first
+  ok   once answered, the verdict offers the rule the question came from, its form marked as Guarani (a target of 44 px)
+  ok   the link opens that page, whose ways out lead back to the review
+  ok   back from the rule the review is where it was: the same question, answered, its verdict on show
+  ok   and so does the system's back from the rule
+  ok   and the review goes on with the question after it
+  ok   a words question has no rule page: its verdict offers none
+  ok   both questions due were asked
+  ok   the review's cross still leads to the screen it was opened from (the notebook), after the rule was looked up
+  ok   the scene says how many of its words have been looked at
+  ok   for a screen reader the round says its prompt in a line of its own («Palabra 1 de N: «…»»), and the prompt comes before the board of words in the page, though it is drawn under it
+  ok   each new prompt is said in that line as it comes (a right answer goes on by itself: nothing else would say it)
+  ok   three prompts in, the round's place is saved with the day (three answered, two right, the second marked as missed), the scene step not yet done, and today is a day with study
+  ok   closed and opened again, the lesson opens in the round, on the prompt it was left at, with its count
+  ok   the round ends with the count of the whole of it, and both words missed are marked, the one from before the lesson was closed too («Las que faltaron…»: it used to say «La que faltó» and mark one)
+  ok   and the count is said for a screen reader in the round's line
+  ok   opened again after the round, the lesson is on its scene with the count and the two marks, and does not ask the round a second time
+  ok   a lesson whose scene was done opens at the writing, as before
+  ok   back on its scene by the step bar, such a lesson offers the writing and no round
+  ok   asked «mi hijo», the word of the scene that means it too (che memby, beside che ra'y) is taken as right: its chip gets the tick, the line names the word tapped, and the round counts it
+  ok   a save whose places in the round do not fit (999 prompts answered, a count that is no number) opens the lesson on its scene, the round taken as over with none right, and goes on to the writing
+  ok   the review day asks for its 4 words again
+  ok   two of them written: the review keeps how many it has written again (kn 2) with the day's progress
+  ok   after a reload the review day goes on with the 2 left (Cheñyrõmi first, «3 / 4»): it used to ask for all 4 again
+  ok   the last of them written: the writing step is saved, and no word is kept twice
+  ok   the engine's rule on 6 questions whose answers are named here by hand: «A <town>.» and a name alone, under a Spanish question, are Spanish; a Guarani word misspelt on purpose stays Guarani
+  ok   the engine's rule (gnCourse.langOf, gnCourse.tongues) on the first week test: a question that asks in Spanish about a Guarani word has Spanish options, the word itself Guarani inside the Spanish line; over all the written tests there are options of both languages
+  ok   the exam-style runner marks them so: each option carries its own lang, and so does each piece of the question
+  ok   and on the result page the row of that question marks «Tu respuesta» Spanish (and «La correcta», where the row has one), the word asked about Guarani inside its Spanish sentence
+  ok   the review marks the four «A <town>.» answers of a Spanish question as Spanish (each option carried lang="gn")
+  how each screen was reached:
+    Goal: NOT REACHED
+    Placement: NOT REACHED
+    Main: hook (W1 the week arrows: the week path, week 2)
+    Today: tap (W1 the week arrows: a sealed day of the week behind)
+    Levels: NOT REACHED
+    Progress: hook (W3 the level's map: Progreso)
+    Teach: tap (W4 the notebook's three segments: a rule looked up from the notebook)
+    Compare: NOT REACHED
+    Drill: NOT REACHED
+    Exam: hook (W8 Spanish and Guarani, each marked as what it is: the result page of the week test)
+    Words: tap (W6 the words asked back, and a lesson left in the round: a words lesson whose saved places do not fit)
+    Reading: NOT REACHED
+    Listening: NOT REACHED
+    WeekTest: NOT REACHED
+    Notebook: hook (W4 the notebook's three segments: the notebook)
+    Review: tap (W5 the rule behind a mistake, from the review: the review)
+    ExamTab: NOT REACHED
+    LevelExam: NOT REACHED
+    Leer: NOT REACHED
+    Escribir: NOT REACHED
+    Hablar: NOT REACHED
+  ok   no console error, console warning, page error or failed request on any page
+
+114 checks passed, 5 failed
+FAILURES:
+- [W2 every day of the week shows its name] and in each of the 114 of them looked at again with the mission's row of a day sealed today (348 rows): every day still shows its name, the mission's door is 44 px, inside the callout, its words whole, and it says which day it means: on a row of its own in 114 (12 on the path of another week than its day's, where it names that week: «Una frase del día 6 de la semana 1»), beside the button in 0, beside it with the review's door in 0
+    ["week 1, day 2 next, the mission of a1u01d1: a label is drawn under the callout: Día 4 Preguntar con -pa","week 1, day 2 next, a review waiting, the mission of a1u01d1: a label is drawn under the callout: Día 5 Aguyje: la cortesía","week 1, day 2 next, a review waiting, two sessions a day, the mission of a1u01d1: a label is drawn under the callout: Día 5 Aguyje: la cortesía | Día 6 Repaso de la semana","week 1, day 3 next, a review waiting, the mission of a1u01d2: a label is drawn under the callout: Día 5 Aguyje: la cortesía | Día 6 Repaso de la semana","week 1, day 3 next, a review waiting, two sessions a day, the mission of a1u01d2: a label is drawn under the callout: Día 5 Aguyje: la cor
+- [W2 every day of the week shows its name] with a week of long titles and the mission of a day sealed today, the mission's row gives way: its door stands beside the button («Misión de hoy · Día 6», «Empezar»), and every day is still named
+    {"bad":["week 2 with long titles, the test next, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":98.99999390879023,\"bottom\":457.39062737553337,\"left\":149.9999907708943,\"right\":373.9999769887631}"],"mission":[{"top":183.3906137164569,"bottom":227.39061100925255,"left":165.99998978645635,"right":357.99997797320106,"name":"Misión de hoy: usar con alguien una frase del día 6. Abrir ese día","text":"Misión de hoy Una frase del día 6","spill":0}],"cta":[{"top":237.39061039397885,"bottom":281.39063820435075,"left":165.99998978645635,"right":357.99997797320106,"text":"Ñepyrũ · Empezar","spill":0}],"rows":5}
+- [W2 every day of the week shows its name] with a review waiting as well, the three doors stand in one row («Antes · Repasar 3», «Misión · Día 6», «Empezar»), each 44 px, and every day is still named
+    {"bad":["week 2 with long titles, the test next, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":98.99999390879023,\"bottom\":457.39062737553337,\"left\":149.9999907708943,\"right\":373.9999769887631}","week 2 with long titles, the test next, a review waiting, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":99,\"bottom\":457.390625,\"left\":150,\"right\":374}"],"review":[{"top":237.390625,"bottom":281.390625,"left":166,"right":265,"name":"Antes de empezar: 3 para repasar, unos 2 minutos. Abrir el repaso","text":"Antes Repasar 3","spill":0}],"mission":[{"top":183.390625,"bottom":227.390625,"left":166,"right"
+- [W2 every day of the week shows its name] on the path of the week after its day's, the mission's door beside the button names that week («Misión de hoy · Semana 1»)
+    {"bad":["week 2 with long titles, the test next, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":98.99999390879023,\"bottom\":457.39062737553337,\"left\":149.9999907708943,\"right\":373.9999769887631}","week 2 with long titles, the test next, a review waiting, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":99,\"bottom\":457.390625,\"left\":150,\"right\":374}","week 2 with long titles, day 1 next, the mission of the last day of week 1: a label is drawn under the callout: Día 5 Decir a quién le das cada cosa | Día 6 Repaso de la semana"],"mission":[{"top":134.99999169380487,"bottom":192.99998812521733,"left"
+- [W2 every day of the week shows its name] and among three doors it names no day («Misión · de hoy»): its accessible name says the day and the week
+    {"bad":["week 2 with long titles, the test next, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":98.99999390879023,\"bottom\":457.39062737553337,\"left\":149.9999907708943,\"right\":373.9999769887631}","week 2 with long titles, the test next, a review waiting, the mission of its day 6: the callout is not between the arrows and the test node {\"top\":99,\"bottom\":457.390625,\"left\":150,\"right\":374}","week 2 with long titles, day 1 next, the mission of the last day of week 1: a label is drawn under the callout: Día 5 Decir a quién le das cada cosa | Día 6 Repaso de la semana","week 2 with long titles, day 1 next, a review waiting, two sessions a d
+FLOWS TEST: 5 problem(s)

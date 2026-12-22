@@ -1,0 +1,23 @@
+Unit 5, day 4 asks for three phrases to say, like every other day
+
+The «Decir» round of the day of «Moõpa…?» and «Araka'épa…?» asked a
+learner to say one phrase, and none with araka'épa: every other example
+of the day was a question with its answer after it, which the round
+does not ask for. Two examples are now the question alone («Moõpa oĩ
+che aranduka?», «Araka'épa reho mbo'ehaópe?»), so the round has three
+phrases and one of them is the day's second form. The answers they
+carried are still taught on the same pages, in the rule's rows and in
+the other examples, and the day's listening keeps them.
+
+The course's build now stops on a written study day whose round has
+fewer than three phrases, and lists each form that has no phrase to
+say (two today, each in a day whose other form fills the round). The
+flows test reads the same from the built course (R10).
+
+The list of what is spoken (sound/A1) follows the content: the two
+examples are each one line of one voice, and the listening's fifth
+line, which shared the take of the answer that left, has a row of its
+own. No recording was made or changed.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

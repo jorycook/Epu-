@@ -1,0 +1,25 @@
+Unit 5, day 4: the two examples that are questions now have their clips
+
+The two examples of day 4 that were cut to their question, so that the
+day's «Decir» round has three phrases, are said again: «Moõpa oĩ che
+aranduka?» and «Araka'épa reho mbo'ehaópe?», each kept at its first take.
+The second was an exchange put together from a man's line and a woman's;
+it is one recording now, in the woman's voice. The answer «Pyhareve, ára
+ha ára.» is still line 5 of the day's listening lesson, with the very take
+it had. The man's take of the question has no row any more and leaves the
+folder.
+
+Only unit 5's sound file changes (0.73 MB as a server sends it; it was
+0.74). The other seven are byte for byte what they were. As the app plays
+them, neither new clip is heard wrong by the rule, and the same 29 of the
+510 Guarani lines are.
+
+The voice notes have a part for the run («13 December, late»), the figures
+that moved and the listener's table without the man's row. The README and
+one comment of the engine give the new size and time of unit 5's file.
+
+docs/ is not rebuilt here: the published site stays on the build of
+17cee10 until the independent re-check of the new save form has passed.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

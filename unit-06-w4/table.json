@@ -1,0 +1,1669 @@
+{
+ "rows": [
+  {
+   "id": "a1u06d1.c1",
+   "lesson": "a1u06d1.p1",
+   "A": "a1u06d1.p1",
+   "B": "a1u06d1.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d1.d1",
+   "lesson": "a1u06d1.p1",
+   "A": "a1u06d1.p2",
+   "B": "a1u06d1.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d1.p1",
+   "alsoB": "a1u06d1.p1",
+   "J": "a1u06d1.p2",
+   "fits": "one"
+  },
+  {
+   "id": "a1u06d1.d2",
+   "lesson": "a1u06d1.p1",
+   "A": "a1u06d1.p1",
+   "B": "a1u06d1.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d1.d3",
+   "lesson": "a1u06d1.p2",
+   "A": "a1u06d1.p2",
+   "B": "a1u06d1.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d1.d4",
+   "lesson": "a1u06d1.p2",
+   "A": "a1u06d1.p2",
+   "B": "a1u06d1.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d1.d5",
+   "lesson": "a1u06d1.p1",
+   "A": "a1u06d1.p1",
+   "B": "a1u06d1.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d1.d6",
+   "lesson": "a1u06d1.p2",
+   "A": "a1u06d1.p2",
+   "B": "a1u06d1.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d1.p1",
+   "alsoB": "a1u06d1.p1"
+  },
+  {
+   "id": "a1u06d1.e1",
+   "lesson": "a1u06d1.p1",
+   "A": "a1u06d1.p1",
+   "B": "a1u06d1.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d1.e2",
+   "lesson": "a1u06d1.p2",
+   "A": "a1u06d1.p2",
+   "B": "a1u06d1.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d1.e3",
+   "lesson": "a1u06d1.p1",
+   "A": "a1u06d1.p1",
+   "B": "a1u06d1.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.c1",
+   "lesson": "a1u06d2.p1",
+   "A": "a1u06d2.p1",
+   "B": "a1u06d2.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.d1",
+   "lesson": "a1u06d2.p1",
+   "A": "a1u06d2.p1",
+   "B": "a1u06d2.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.d2",
+   "lesson": "a1u06d2.p1",
+   "A": "a1u06d2.p1",
+   "B": "a1u06d2.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.d3",
+   "lesson": "a1u06d2.p2",
+   "A": "a1u06d2.p2",
+   "B": "a1u06d2.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.d4",
+   "lesson": "a1u06d2.p2",
+   "A": "a1u06d2.p2",
+   "B": "a1u06d2.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.d5",
+   "lesson": "a1u06d2.p1",
+   "A": "a1u06d2.p1",
+   "B": "a1u06d2.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.d6",
+   "lesson": "a1u06d2.p2",
+   "A": "a1u06d2.p2",
+   "B": "a1u06d2.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d2.p1",
+   "alsoB": "a1u06d2.p1"
+  },
+  {
+   "id": "a1u06d2.e1",
+   "lesson": "a1u06d2.p1",
+   "A": "a1u06d2.p1",
+   "B": "a1u06d2.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.e2",
+   "lesson": "a1u06d2.p2",
+   "A": "a1u06d2.p2",
+   "B": "a1u06d2.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d2.e3",
+   "lesson": "a1u06d2.p1",
+   "A": "a1u06d2.p1",
+   "B": "a1u06d2.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d3.c1",
+   "lesson": "a1u06d3.p1",
+   "A": "a1u06d3.p1",
+   "B": "a1u06d3.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d3.d1",
+   "lesson": "a1u06d3.p1",
+   "A": "a1u06d3.p1",
+   "B": "a1u06d3.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d1.p2",
+   "alsoB": "a1u06d1.p2"
+  },
+  {
+   "id": "a1u06d3.d2",
+   "lesson": "a1u06d3.p1",
+   "A": "a1u06d3.p1",
+   "B": "a1u06d3.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d2.p2",
+   "alsoB": "a1u06d2.p2"
+  },
+  {
+   "id": "a1u06d3.d3",
+   "lesson": "a1u06d3.p2",
+   "A": "a1u06d3.p2",
+   "B": "a1u06d3.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d3.d4",
+   "lesson": "a1u06d3.p2",
+   "A": "a1u06d3.p2",
+   "B": "a1u06d3.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": "a1u06d3.p1"
+  },
+  {
+   "id": "a1u06d3.d5",
+   "lesson": "a1u06d3.p1",
+   "A": "a1u06d1.p1",
+   "B": "a1u06d1.p1",
+   "sA": "no",
+   "sB": "no",
+   "alsoA": "a1u06d3.p1",
+   "alsoB": "a1u06d3.p1",
+   "J": "a1u06d1.p1",
+   "fits": "one"
+  },
+  {
+   "id": "a1u06d3.d6",
+   "lesson": "a1u06d3.p2",
+   "A": "a1u06d3.p2",
+   "B": "a1u06d3.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d3.e1",
+   "lesson": "a1u06d3.p1",
+   "A": "a1u06d3.p1",
+   "B": "a1u06d3.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d3.e2",
+   "lesson": "a1u06d3.p2",
+   "A": "a1u06d3.p2",
+   "B": "a1u06d3.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": "a1u06d2.p1"
+  },
+  {
+   "id": "a1u06d3.e3",
+   "lesson": "a1u06d3.p2",
+   "A": "a1u06d1.p2",
+   "B": "a1u06d1.p2",
+   "sA": "no",
+   "sB": "no",
+   "alsoA": "a1u06d3.p2",
+   "alsoB": "a1u06d3.p2",
+   "J": "a1u06d1.p2",
+   "fits": "one"
+  },
+  {
+   "id": "a1u06d4.c1",
+   "lesson": "a1u06d4.p1",
+   "A": "a1u06d4.p1",
+   "B": "a1u06d4.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d4.d1",
+   "lesson": "a1u06d4.p1",
+   "A": "a1u06d4.p1",
+   "B": "a1u06d4.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d4.d2",
+   "lesson": "a1u06d4.p1",
+   "A": "a1u06d4.p1",
+   "B": "a1u06d4.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d4.p2",
+   "alsoB": "a1u06d4.p2"
+  },
+  {
+   "id": "a1u06d4.d3",
+   "lesson": "a1u06d4.p2",
+   "A": "a1u06d4.p2",
+   "B": "a1u06d4.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d4.d4",
+   "lesson": "a1u06d4.p2",
+   "A": "a1u06d4.p2",
+   "B": "a1u06d4.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d4.d5",
+   "lesson": "a1u06d4.p1",
+   "A": "a1u06d4.p1",
+   "B": "a1u06d4.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d4.d6",
+   "lesson": "a1u06d4.p2",
+   "A": "a1u06d4.p2",
+   "B": "a1u06d4.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d4.e1",
+   "lesson": "a1u06d4.p1",
+   "A": "a1u06d4.p1",
+   "B": "a1u06d4.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d4.p2",
+   "alsoB": "a1u06d4.p2"
+  },
+  {
+   "id": "a1u06d4.e2",
+   "lesson": "a1u06d4.p2",
+   "A": "a1u06d4.p2",
+   "B": "a1u06d4.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d4.e3",
+   "lesson": "a1u06d4.p2",
+   "A": "a1u06d4.p2",
+   "B": "a1u06d4.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d5.c1",
+   "lesson": "a1u06d5.p2",
+   "A": "a1u06d5.p2",
+   "B": "a1u06d5.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": "a1u06d5.p1"
+  },
+  {
+   "id": "a1u06d5.d1",
+   "lesson": "a1u06d5.p1",
+   "A": "a1u06d5.p1",
+   "B": "a1u06d5.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d5.d2",
+   "lesson": "a1u06d5.p1",
+   "A": "a1u06d5.p1",
+   "B": "a1u06d5.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d5.d3",
+   "lesson": "a1u06d5.p2",
+   "A": "a1u06d5.p2",
+   "B": "a1u06d5.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d1.p2",
+   "alsoB": "a1u06d1.p2"
+  },
+  {
+   "id": "a1u06d5.d4",
+   "lesson": "a1u06d5.p2",
+   "A": "a1u06d5.p2",
+   "B": "a1u06d5.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d5.d5",
+   "lesson": "a1u06d5.p1",
+   "A": "a1u06d5.p1",
+   "B": "a1u06d5.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d5.d6",
+   "lesson": "a1u06d5.p2",
+   "A": "a1u06d5.p2",
+   "B": "a1u06d5.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d1.p2",
+   "alsoB": "a1u06d1.p2"
+  },
+  {
+   "id": "a1u06d5.e1",
+   "lesson": "a1u06d5.p1",
+   "A": "a1u06d5.p1",
+   "B": "a1u06d5.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d5.e2",
+   "lesson": "a1u06d5.p2",
+   "A": "a1u06d5.p2",
+   "B": "a1u06d5.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d5.e3",
+   "lesson": "a1u06d5.p1",
+   "A": "a1u06d5.p1",
+   "B": "a1u06d5.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d6.c1",
+   "lesson": "a1u06d3.p2",
+   "A": "a1u06d3.p2",
+   "B": "a1u06d3.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d6.d1",
+   "lesson": "a1u06d1.p2",
+   "A": "a1u06d1.p2",
+   "B": "a1u06d1.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d6.d2",
+   "lesson": "a1u06d3.p1",
+   "A": "a1u06d3.p1",
+   "B": "a1u06d3.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": "a1u06d3.p2"
+  },
+  {
+   "id": "a1u06d6.d3",
+   "lesson": "a1u06d4.p2",
+   "A": "a1u06d4.p2",
+   "B": "a1u06d4.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d4.p1",
+   "alsoB": "a1u06d4.p1"
+  },
+  {
+   "id": "a1u06d6.d4",
+   "lesson": "a1u06d5.p1",
+   "A": "a1u06d5.p1",
+   "B": "a1u06d5.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d6.d5",
+   "lesson": "a1u06d2.p1",
+   "A": "a1u06d2.p1",
+   "B": "a1u06d2.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d3.p1",
+   "alsoB": "a1u06d3.p1"
+  },
+  {
+   "id": "a1u06d6.d6",
+   "lesson": "a1u06d4.p1",
+   "A": "a1u06d4.p1",
+   "B": "a1u06d4.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d6.e1",
+   "lesson": "a1u06d2.p2",
+   "A": "a1u06d2.p2",
+   "B": "a1u06d2.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d3.p2",
+   "alsoB": "a1u06d3.p2"
+  },
+  {
+   "id": "a1u06d6.e2",
+   "lesson": "a1u06d5.p2",
+   "A": "a1u06d5.p2",
+   "B": "a1u06d5.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06d6.e3",
+   "lesson": "a1u06d1.p1",
+   "A": "a1u06d1.p1",
+   "B": "a1u06d1.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06t.7",
+   "lesson": "a1u06d1.p1",
+   "A": "a1u06d1.p1",
+   "B": "a1u06d1.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06t.8",
+   "lesson": "a1u06d2.p1",
+   "A": "a1u06d2.p1",
+   "B": "a1u06d2.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06t.9",
+   "lesson": "a1u06d2.p2",
+   "A": "a1u06d2.p2",
+   "B": "a1u06d2.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d3.p1",
+   "alsoB": "a1u06d3.p1"
+  },
+  {
+   "id": "a1u06t.10",
+   "lesson": "a1u06d3.p1",
+   "A": "a1u06d3.p1",
+   "B": "a1u06d3.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": "a1u06d3.p2"
+  },
+  {
+   "id": "a1u06t.11",
+   "lesson": "a1u06d3.p2",
+   "A": "a1u06d3.p2",
+   "B": "a1u06d3.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06t.12",
+   "lesson": "a1u06d4.p1",
+   "A": "a1u06d4.p1",
+   "B": "a1u06d4.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "a1u06d4.p2",
+   "alsoB": "a1u06d4.p2"
+  },
+  {
+   "id": "a1u06t.13",
+   "lesson": "a1u06d5.p1",
+   "A": "a1u06d5.p1",
+   "B": "a1u06d5.p1",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  },
+  {
+   "id": "a1u06t.14",
+   "lesson": "a1u06d1.p2",
+   "A": "a1u06d1.p2",
+   "B": "a1u06d1.p2",
+   "sA": "yes",
+   "sB": "yes",
+   "alsoA": "",
+   "alsoB": ""
+  }
+ ],
+ "a": {
+  "a1u06d1.c1": {
+   "id": "a1u06d1.c1",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The answer turns on what -ta adds to aha (Aháta = voy a ir, still to happen, against bare Aha = voy), the first rule of the first-person -ta page."
+  },
+  "a1u06d1.d1": {
+   "id": "a1u06d1.d1",
+   "page": "a1u06d1.p2",
+   "also": "a1u06d1.p1",
+   "sure": "yes",
+   "why": "All four options carry -ta correctly and differ only in the person prefix, so what decides is page 2's rule that you are asked with re- (Mba'épa rejapóta?) and answer with a-, with the same -ta."
+  },
+  "a1u06d1.d2": {
+   "id": "a1u06d1.d2",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Pure spelling of first-person -ta verbs: the tilde goes on the vowel before -ta (ajapóta), never on -ta and never left out."
+  },
+  "a1u06d1.d3": {
+   "id": "a1u06d1.d3",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Rehótapa against Rehópata (first -ta, then -pa) and against Ohótapa/Ahátapa (person) is exactly this page's question form and its warning."
+  },
+  "a1u06d1.d4": {
+   "id": "a1u06d1.d4",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The options differ only in the prefix on a -ta verb and che sy needs o- (ojapóta): -ta is the same for every person, only the prefix changes."
+  },
+  "a1u06d1.d5": {
+   "id": "a1u06d1.d5",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Building first-person akarúta from a + karu + ta: -ta is stuck to the end of the verb, the page's first rule and one of its three headline forms."
+  },
+  "a1u06d1.d6": {
+   "id": "a1u06d1.d6",
+   "page": "a1u06d1.p2",
+   "also": "a1u06d1.p1",
+   "sure": "yes",
+   "why": "Building omba'apóta with o-: hint and correction both state page 2's rule that -ta is the same for every person and only the prefix in front changes."
+  },
+  "a1u06d1.e1": {
+   "id": "a1u06d1.e1",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Spelling with -ta: og̃uahẽta is right because a vowel that already carries ~ takes no tilde, while the other three lack the tilde or put it on -ta."
+  },
+  "a1u06d1.e2": {
+   "id": "a1u06d1.e2",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "A Mba'épa question whose -ta verb varies only in person (jajapóta for vos y yo); Mba'épa jajapóta ko jueves? is the page's own example."
+  },
+  "a1u06d1.e3": {
+   "id": "a1u06d1.e3",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Building first-person ajevýta from a + jevy + ta: -ta goes last and does not take the accent."
+  },
+  "a1u06d2.c1": {
+   "id": "a1u06d2.c1",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The morning is over, so the verb takes kuri (oúkuri) and not -ta; Che sy oúkuri ko pyhareve is the page's own example."
+  },
+  "a1u06d2.d1": {
+   "id": "a1u06d2.d1",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Choosing ahákuri over aháta (kuri for what already happened) and over ohókuri/rohókuri (the person in front as always): the three kuri forms of the page's first rule."
+  },
+  "a1u06d2.d2": {
+   "id": "a1u06d2.d2",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Spelling of verbs with kuri: kuri does not take the accent, so the tilde sits on the vowel before it (oúkuri)."
+  },
+  "a1u06d2.d3": {
+   "id": "a1u06d2.d3",
+   "page": "a1u06d2.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Asking what someone did takes the bare verb plus the moment (Mba'épa rejapo ko pyhareve?), and the decoy rejapóta is the mistake the page's warning names."
+  },
+  "a1u06d2.d4": {
+   "id": "a1u06d2.d4",
+   "page": "a1u06d2.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The reply to Moõpa reho ko ka'aru? is bare Aha: the afternoon has passed and the verb alone tells it, against Aháta."
+  },
+  "a1u06d2.d5": {
+   "id": "a1u06d2.d5",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Building ojapókuri from o + japo + kuri: person first, kuri stuck at the end."
+  },
+  "a1u06d2.d6": {
+   "id": "a1u06d2.d6",
+   "page": "a1u06d2.p2",
+   "also": "a1u06d2.p1",
+   "sure": "yes",
+   "why": "The question to build is question word + bare verb + past moment (Mávapa ou ko pyhareve?), the pattern of Mba'épa rejapo ko pyhareve?; only the reply with kuri belongs to page 1."
+  },
+  "a1u06d2.e1": {
+   "id": "a1u06d2.e1",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "It is the page's own dialogue: asked with verb + -pa (Og̃uahẽpa nde ru?) and answered with kuri (og̃uahẽkuri), no tilde on the nasal vowel."
+  },
+  "a1u06d2.e2": {
+   "id": "a1u06d2.e2",
+   "page": "a1u06d2.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Reading bare amba'apo as trabajé because, said at night, ko pyhareve has already passed: el momento manda."
+  },
+  "a1u06d2.e3": {
+   "id": "a1u06d2.e3",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Building ahákuri from a + ha + kuri: kuri goes last and the tilde lands on the vowel before it."
+  },
+  "a1u06d3.c1": {
+   "id": "a1u06d3.c1",
+   "page": "a1u06d3.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Spanish mañana as the coming day is ko'ẽrõ, not pyhareve (the page's warning), and not kuehe."
+  },
+  "a1u06d3.d1": {
+   "id": "a1u06d3.d1",
+   "page": "a1u06d3.p1",
+   "also": "a1u06d1.p2",
+   "sure": "yes",
+   "why": "The highlighted Ko'ẽrõ decides between ohóta and ohókuri, the two options with the right person: with ko'ẽrõ the verb usually takes -ta."
+  },
+  "a1u06d3.d2": {
+   "id": "a1u06d3.d2",
+   "page": "a1u06d3.p1",
+   "also": "a1u06d2.p2",
+   "sure": "yes",
+   "why": "The highlighted Kuehe decides between bare ajapo and ajapóta, the two options with the right person: with kuehe the verb goes alone."
+  },
+  "a1u06d3.d3": {
+   "id": "a1u06d3.d3",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Anoche is ange pyhare, not ko pyhare (the page's warning), with kuehe ka'aru and ko pyhareve as day-plus-moment decoys."
+  },
+  "a1u06d3.d4": {
+   "id": "a1u06d3.d4",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The reply to Araka'épa is a day plus a moment, ko'ẽrõ pyhareve, told apart from ko pyhareve and kuehe pyhareve by the word before the moment."
+  },
+  "a1u06d3.d5": {
+   "id": "a1u06d3.d5",
+   "page": "a1u06d1.p1",
+   "also": "a1u06d3.p1",
+   "sure": "no",
+   "why": "The tiles a, pytu'u, ta can only be put in a wrong order, so the rule needed is where -ta goes in a first-person verb (day 1, page 1, which shows apytu'úta); the frame Ko'ẽrõ + verb with -ta illustrates day 3's page 1 but decides nothing."
+  },
+  "a1u06d3.d6": {
+   "id": "a1u06d3.d6",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Ordering kuehe and ka'aru: first the day and then the moment, with nothing in between."
+  },
+  "a1u06d3.e1": {
+   "id": "a1u06d3.e1",
+   "page": "a1u06d3.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Matching day word and verb: ko'ẽrõ goes with -ta (oúta), kuehe with kuri, and the time word may close the sentence."
+  },
+  "a1u06d3.e2": {
+   "id": "a1u06d3.e2",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Reading ange pyhare as anoche against esta noche (ko pyhare), ayer a la tarde and mañana a la mañana: the page's three forms and its warning."
+  },
+  "a1u06d3.e3": {
+   "id": "a1u06d3.e3",
+   "page": "a1u06d1.p2",
+   "also": "a1u06d3.p2",
+   "sure": "no",
+   "why": "The tiles re, japo, ta can only be put in a wrong order, so the rule needed is the build of a second-person -ta verb (rejapóta, the form of day 1's page 2); the dialogue Araka'épa ...? Ko'ẽrõ pyhareve is day 3's page 2 but decides nothing."
+  },
+  "a1u06d4.c1": {
+   "id": "a1u06d4.c1",
+   "page": "a1u06d4.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "No voy a ir is ndahamo'ãi, the unit-2 no with mo'ã inside, against Ndahái (no mo'ã) and Aháta (no negation)."
+  },
+  "a1u06d4.d1": {
+   "id": "a1u06d4.d1",
+   "page": "a1u06d4.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "First-person ndahamo'ãi against ndahatái, the mistake the page's warning names: -ta does not enter the no."
+  },
+  "a1u06d4.d2": {
+   "id": "a1u06d4.d2",
+   "page": "a1u06d4.p1",
+   "also": "a1u06d4.p2",
+   "sure": "yes",
+   "why": "The stem quotes page 1's rules (all together, mo'ã inside the no, no new tilde), the right form ndajapomo'ãi is its headline and two decoys break those rules; only ndoumo'ã (missing -i) is page 2's warning."
+  },
+  "a1u06d4.d3": {
+   "id": "a1u06d4.d3",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "With che ru only the person changes (ndohomo'ãi, not ndahamo'ãi), and the decoy ndohomo'ã lacks the final -i that the page's warning insists on."
+  },
+  "a1u06d4.d4": {
+   "id": "a1u06d4.d4",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "No voy a poder is the single word Ndaikatumo'ãi, with its final -i."
+  },
+  "a1u06d4.d5": {
+   "id": "a1u06d4.d5",
+   "page": "a1u06d4.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Building first-person ndajapomo'ãi: nd- in front, mo'ã after the verb, -i at the end, all together."
+  },
+  "a1u06d4.d6": {
+   "id": "a1u06d4.d6",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Building ndoumo'ãi, the page's own formula nd + ou + mo'ã + i: with ella only the person changes."
+  },
+  "a1u06d4.e1": {
+   "id": "a1u06d4.e1",
+   "page": "a1u06d4.p1",
+   "also": "a1u06d4.p2",
+   "sure": "yes",
+   "why": "The page's reply pattern: Nahániri plus the first-person negated verb ndahamo'ãi, then a -ta verb for what she will do, with ndahatái as its named mistake."
+  },
+  "a1u06d4.e2": {
+   "id": "a1u06d4.e2",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Reading third-person ndoumo'ãi as no va a venir, against Ndaikatumo'ãi and nomba'apomo'ãi, all three forms of this page."
+  },
+  "a1u06d4.e3": {
+   "id": "a1u06d4.e3",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Building third-person ndohomo'ãi (nd + oho + mo'ã + i), one of the page's headline forms."
+  },
+  "a1u06d5.c1": {
+   "id": "a1u06d5.c1",
+   "page": "a1u06d5.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "An invitation is Jaha + a ja- verb without -ta (Jaha jaguata!); with -ta (Jaháta jaguata) it is already a plan."
+  },
+  "a1u06d5.d1": {
+   "id": "a1u06d5.d1",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "After aháta the second verb goes alongside with the same person: amba'apo, not bare mba'apo nor o- or ña-."
+  },
+  "a1u06d5.d2": {
+   "id": "a1u06d5.d2",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The two verbs of a plan share the person: with jakaru the first verb, the one that carries -ta, must be jaháta."
+  },
+  "a1u06d5.d3": {
+   "id": "a1u06d5.d3",
+   "page": "a1u06d5.p2",
+   "also": "a1u06d1.p2",
+   "sure": "yes",
+   "why": "Rejútapa? is answered Ajúta or Ndaikatumo'ãi, the page's own exchange; Moisés can come, so Ajúta."
+  },
+  "a1u06d5.d4": {
+   "id": "a1u06d5.d4",
+   "page": "a1u06d5.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "After Jaha the verb takes ja- too (Jaha jajapo chipa!); ajapo is the page's Jaha aguata mistake."
+  },
+  "a1u06d5.d5": {
+   "id": "a1u06d5.d5",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Ordering aháta and ajogua: the verb with -ta goes first and the second verb next to it, with nothing between."
+  },
+  "a1u06d5.d6": {
+   "id": "a1u06d5.d6",
+   "page": "a1u06d5.p2",
+   "also": "a1u06d1.p2",
+   "sure": "yes",
+   "why": "Building Rejútapa to find out whether the other person is coming is this page's formula reju + ta + pa; the order -ta then -pa was first taught on day 1's page 2."
+  },
+  "a1u06d5.e1": {
+   "id": "a1u06d5.e1",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "After oúta the second verb takes the same o- (okaru), the page's own example oúta okaru."
+  },
+  "a1u06d5.e2": {
+   "id": "a1u06d5.e2",
+   "page": "a1u06d5.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The invitation is Jaha + a ja- verb (Jaha jakaru che rógape!); each wrong option breaks the person on one of the two verbs."
+  },
+  "a1u06d5.e3": {
+   "id": "a1u06d5.e3",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Ordering jaháta and jajapo: -ta on the first verb, the second alongside with the same person."
+  },
+  "a1u06d6.c1": {
+   "id": "a1u06d6.c1",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Esta noche is ko pyhare (with ko the moment is today's), not ange pyhare = anoche: the contrast of the page's warning, taken the other way round."
+  },
+  "a1u06d6.d1": {
+   "id": "a1u06d6.d1",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Asked Rehótapa...?, she answers Aháta: re- becomes a-, the -ta stays and the -pa does not pass to the answer."
+  },
+  "a1u06d6.d2": {
+   "id": "a1u06d6.d2",
+   "page": "a1u06d3.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Hoy is ko árape, chosen against ko'ẽrõ and kuehe: the page's three day words."
+  },
+  "a1u06d6.d3": {
+   "id": "a1u06d6.d3",
+   "page": "a1u06d4.p2",
+   "also": "a1u06d4.p1",
+   "sure": "yes",
+   "why": "The negative future of a third person (che sy): only the person changes, ndojapomo'ãi against first-person ndajapomo'ãi; the decoy ndojapotái is page 1's rule that -ta does not enter the no."
+  },
+  "a1u06d6.d4": {
+   "id": "a1u06d6.d4",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "After ohóta the second verb carries the same o- (ojahu), not bare jahu nor another person."
+  },
+  "a1u06d6.d5": {
+   "id": "a1u06d6.d5",
+   "page": "a1u06d2.p1",
+   "also": "a1u06d3.p1",
+   "sure": "yes",
+   "why": "Building rohókuri from ro + ho + kuri: person first and kuri at the end, a form the page itself shows."
+  },
+  "a1u06d6.d6": {
+   "id": "a1u06d6.d6",
+   "page": "a1u06d4.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Building first-person ndahamo'ãi: nd- and -i around the verb, with mo'ã inside in place of -ta."
+  },
+  "a1u06d6.e1": {
+   "id": "a1u06d6.e1",
+   "page": "a1u06d2.p2",
+   "also": "a1u06d3.p2",
+   "sure": "yes",
+   "why": "Once the past moment is said (ange pyhare) the verbs go alone: akaru beside aha and ajevy, against akarúta: el momento manda."
+  },
+  "a1u06d6.e2": {
+   "id": "a1u06d6.e2",
+   "page": "a1u06d5.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "An invitation with Jaha needs the verb in ja- or ña- (ñarambosa), not a- or o-; that it is ña- and not ja- rests on the unit-5 nasal rule, which the page only mentions."
+  },
+  "a1u06d6.e3": {
+   "id": "a1u06d6.e3",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Building first-person aha'arõta: -ta at the end and no tilde added, because the õ already carries ~."
+  },
+  "a1u06t.7": {
+   "id": "a1u06t.7",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Spelling of first-person -ta verbs: only akarúta has the tilde on the vowel before -ta."
+  },
+  "a1u06t.8": {
+   "id": "a1u06t.8",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "At night the afternoon is over, so che ru takes oúkuri: kuri for what already happened, against oúta and ndoumo'ãi."
+  },
+  "a1u06t.9": {
+   "id": "a1u06t.9",
+   "page": "a1u06d2.p2",
+   "also": "a1u06d3.p1",
+   "sure": "yes",
+   "why": "At ten at night ko pyhareve has passed, so bare amba'apo reads trabajé: el momento manda."
+  },
+  "a1u06t.10": {
+   "id": "a1u06t.10",
+   "page": "a1u06d3.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "Mañana as the coming day is ko'ẽrõ, not pyhareve: the page's warning."
+  },
+  "a1u06t.11": {
+   "id": "a1u06t.11",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Anoche is ange pyhare, not ko pyhare: the page's warning."
+  },
+  "a1u06t.12": {
+   "id": "a1u06t.12",
+   "page": "a1u06d4.p1",
+   "also": "a1u06d4.p2",
+   "sure": "yes",
+   "why": "First-person no voy a ir is ndahamo'ãi, against ndahatái (the page's named mistake) and ndahamo'ã (missing -i)."
+  },
+  "a1u06t.13": {
+   "id": "a1u06t.13",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "After aháta the second verb carries its own a- (ajogua), not bare jogua: the page's warning."
+  },
+  "a1u06t.14": {
+   "id": "a1u06t.14",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Building Rehótapa: -ta stuck to the verb and -pa at the very end, the page's formula and warning (not Rehópata)."
+  }
+ },
+ "b": {
+  "a1u06d1.c1": {
+   "id": "a1u06d1.c1",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "It asks what Aháta means against the bare-verb reading ('ya está yendo'): -ta says what is going to happen, which is this page's first rule."
+  },
+  "a1u06d1.d1": {
+   "id": "a1u06d1.d1",
+   "page": "a1u06d1.p2",
+   "also": "a1u06d1.p1",
+   "sure": "yes",
+   "why": "All four options carry -ta and differ only in the person, and the lesson corrects with this page's rule 'te preguntan con re- y respondés con a-, con la misma -ta' (the stem highlights Mba'épa rejapóta, this page's headline form)."
+  },
+  "a1u06d1.d2": {
+   "id": "a1u06d1.d2",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "A spelling item on -ta verbs whose stem quotes '-ta no se lleva el acento': the wrong options are the two slips of this page's warning (no tilde, tilde on -ta)."
+  },
+  "a1u06d1.d3": {
+   "id": "a1u06d1.d3",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The gap is the question 'vos' + -ta + -pa: Rehópata is the exact mistake of this page's warning and the other two wrong options only change the person."
+  },
+  "a1u06d1.d4": {
+   "id": "a1u06d1.d4",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "All options carry -ta and differ only in the prefix: che sy takes o-, which is this page's rule that -ta is the same for every person."
+  },
+  "a1u06d1.d5": {
+   "id": "a1u06d1.d5",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles a/karu/ta build akarúta, a headline form of this page: -ta goes last and the tilde lands on the u."
+  },
+  "a1u06d1.d6": {
+   "id": "a1u06d1.d6",
+   "page": "a1u06d1.p2",
+   "also": "a1u06d1.p1",
+   "sure": "yes",
+   "why": "The tiles o/mba'apo/ta build a third-person -ta form, and both hint and explanation quote this page's rule that the prefix changes while -ta stays the same at the end."
+  },
+  "a1u06d1.e1": {
+   "id": "a1u06d1.e1",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "A spelling item on -ta verbs: tilde missing or placed on -ta, and no tilde over a vowel that already has ~ (og̃uahẽta), which are this page's second and third rules."
+  },
+  "a1u06d1.e2": {
+   "id": "a1u06d1.e2",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Mba'épa plus a -ta verb for 'vos y yo': jajapóta against the re-, ro- and o- forms, the person series of this page, which prints Mba'épa jajapóta? itself."
+  },
+  "a1u06d1.e3": {
+   "id": "a1u06d1.e3",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles a/jevy/ta build a first-person -ta verb: -ta last and the tilde on the vowel before it, this page's first two rules."
+  },
+  "a1u06d2.c1": {
+   "id": "a1u06d2.c1",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The morning has already passed, so ou takes kuri: oúkuri against oúta, with this page's own example Che sy oúkuri ko pyhareve."
+  },
+  "a1u06d2.d1": {
+   "id": "a1u06d2.d1",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The afternoon is over and the subject is che: ahákuri against aháta and against the o- and ro- kuri forms, all forms printed on this page."
+  },
+  "a1u06d2.d2": {
+   "id": "a1u06d2.d2",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "A spelling item on kuri verbs whose stem quotes 'kuri no se lleva el acento': the missing tilde and the tilde on kuri are this page's accent rule and warning."
+  },
+  "a1u06d2.d3": {
+   "id": "a1u06d2.d3",
+   "page": "a1u06d2.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "At night the question is about the morning: rejapo against rejapóta is exactly the pair of this page's warning."
+  },
+  "a1u06d2.d4": {
+   "id": "a1u06d2.d4",
+   "page": "a1u06d2.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The reply to Moõpa reho ko ka'aru?, a question printed on this page, is the bare verb Aha telling the past, against Aháta that looks forward."
+  },
+  "a1u06d2.d5": {
+   "id": "a1u06d2.d5",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles o/japo/kuri build a kuri verb: person first, kuri last, tilde on the vowel before, which is this page's formation."
+  },
+  "a1u06d2.d6": {
+   "id": "a1u06d2.d6",
+   "page": "a1u06d2.p2",
+   "also": "a1u06d2.p1",
+   "sure": "yes",
+   "why": "The sentence to build is a question about a past moment made with the bare verb (question word, verb alone, then the moment), the pattern of this page's last rule, and the hint says the moment already tells that it happened."
+  },
+  "a1u06d2.e1": {
+   "id": "a1u06d2.e1",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The reply to Og̃uahẽpa nde ru? is og̃uahẽkuri, with no tilde added over ~, which is this page's own dialogue and its third and fourth rules."
+  },
+  "a1u06d2.e2": {
+   "id": "a1u06d2.e2",
+   "page": "a1u06d2.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "At night ko pyhareve has passed, so the bare amba'apo means 'trabajé' and not 'voy a trabajar': this page's 'el momento manda' rule with almost the same sentence."
+  },
+  "a1u06d2.e3": {
+   "id": "a1u06d2.e3",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles a/ha/kuri build ahákuri, this page's first headline form: kuri last and the tilde on the vowel before it."
+  },
+  "a1u06d3.c1": {
+   "id": "a1u06d3.c1",
+   "page": "a1u06d3.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "'Mañana' as the coming day: Ko'ẽrõ against Pyhareve is exactly this page's warning."
+  },
+  "a1u06d3.d1": {
+   "id": "a1u06d3.d1",
+   "page": "a1u06d3.p1",
+   "also": "a1u06d1.p2",
+   "sure": "yes",
+   "why": "Ko'ẽrõ is highlighted and the right option is explained by 'con ko'ẽrõ el verbo suele llevar -ta' (ohóta, not ohókuri), this page's third rule."
+  },
+  "a1u06d3.d2": {
+   "id": "a1u06d3.d2",
+   "page": "a1u06d3.p1",
+   "also": "a1u06d2.p2",
+   "sure": "yes",
+   "why": "Kuehe is highlighted and the right option is explained by 'con kuehe el verbo solo ya cuenta lo que pasó' (ajapo, not ajapóta), this page's second rule."
+  },
+  "a1u06d3.d3": {
+   "id": "a1u06d3.d3",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "'Anoche' against Ko pyhare is exactly this page's warning, and the other wrong options are its own day-plus-moment phrases."
+  },
+  "a1u06d3.d4": {
+   "id": "a1u06d3.d4",
+   "page": "a1u06d3.p2",
+   "also": "a1u06d3.p1",
+   "sure": "yes",
+   "why": "The answer to Araka'épa oúta…? is day plus moment: ko'ẽrõ pyhareve against ko pyhareve and kuehe pyhareve, this page's ko/kuehe/ko'ẽrõ rule and its Araka'épa dialogue."
+  },
+  "a1u06d3.d5": {
+   "id": "a1u06d3.d5",
+   "page": "a1u06d1.p1",
+   "also": "a1u06d3.p1",
+   "sure": "no",
+   "why": "Only the order of the tiles a/pytu'u/ta can go wrong, and what fixes it (-ta at the end of the verb, tilde on the vowel before; apytu'úta is an example there) is this day-1 page's rule, while the hint and explanation also tie the item to 'con ko'ẽrõ el verbo suele llevar -ta' of a1u06d3.p1, which fits about as well."
+  },
+  "a1u06d3.d6": {
+   "id": "a1u06d3.d6",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The two tiles kuehe/ka'aru must go day first and then the moment with nothing between, this page's first rule."
+  },
+  "a1u06d3.e1": {
+   "id": "a1u06d3.e1",
+   "page": "a1u06d3.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The four options pair oúta or oúkuri with kuehe or ko'ẽrõ: ko'ẽrõ goes with -ta, kuehe with kuri, and the time word may close the sentence, all rules of this page."
+  },
+  "a1u06d3.e2": {
+   "id": "a1u06d3.e2",
+   "page": "a1u06d3.p2",
+   "also": "a1u06d2.p1",
+   "sure": "yes",
+   "why": "The highlighted Ange pyhare is 'anoche', and the wrong readings are 'esta noche', 'ayer a la tarde' and 'mañana a la mañana', the other time phrases of this page."
+  },
+  "a1u06d3.e3": {
+   "id": "a1u06d3.e3",
+   "page": "a1u06d1.p2",
+   "also": "a1u06d3.p2",
+   "sure": "no",
+   "why": "Only the order of the tiles re/japo/ta can go wrong, and that formation (re- with -ta in a question that already has its question word, as in Mba'épa rejapóta?) is this day-1 page's, while the Araka'épa frame and the answer Ko'ẽrõ pyhareve are a1u06d3.p2's, which fits about as well (a1u06d1.p1 also covers '-ta last, tilde before')."
+  },
+  "a1u06d4.c1": {
+   "id": "a1u06d4.c1",
+   "page": "a1u06d4.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "'No voy a ir' against plain Ndahái and against Aháta: the no of unit 2 with mo'ã inside, this page's first rule and headline form."
+  },
+  "a1u06d4.d1": {
+   "id": "a1u06d4.d1",
+   "page": "a1u06d4.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "First-person 'no voy a ir': ndahatái is the mistake of this page's warning and the right answer its headline form."
+  },
+  "a1u06d4.d2": {
+   "id": "a1u06d4.d2",
+   "page": "a1u06d4.p1",
+   "also": "a1u06d4.p2",
+   "sure": "yes",
+   "why": "The stem quotes this page's rule (all together, mo'ã inside the no, no new tilde), the right option is its headline form, and two of the three wrong spellings (new tilde, -ta inside the no) are corrected here."
+  },
+  "a1u06d4.d3": {
+   "id": "a1u06d4.d3",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Che ru needs the o- form ndohomo'ãi, a headline form here, against first-person ndahamo'ãi and against ndohomo'ã, the missing -i of this page's warning."
+  },
+  "a1u06d4.d4": {
+   "id": "a1u06d4.d4",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "'No voy a poder' is Ndaikatumo'ãi, a headline form of this page, and Ndaikatumo'ã without -i is the mistake of its warning."
+  },
+  "a1u06d4.d5": {
+   "id": "a1u06d4.d5",
+   "page": "a1u06d4.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles nd/ajapo/mo'ã/i build ndajapomo'ãi, a headline form of this page, by its formula nd + verb + mo'ã + i."
+  },
+  "a1u06d4.d6": {
+   "id": "a1u06d4.d6",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles nd/ou/mo'ã/i build ndoumo'ãi, this page's first headline form: with 'ella' only the person changes."
+  },
+  "a1u06d4.e1": {
+   "id": "a1u06d4.e1",
+   "page": "a1u06d4.p1",
+   "also": "a1u06d4.p2",
+   "sure": "yes",
+   "why": "Ana answers no about herself (Nahániri, the verb with its no, then a -ta sentence), which is this page's last rule and its dialogue, and ndahatái is its warning; the missing -i and the o- form belong to the other day-4 page."
+  },
+  "a1u06d4.e2": {
+   "id": "a1u06d4.e2",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "It asks the meaning of ndoumo'ãi, this page's headline form, against 'no va a poder' (Ndaikatumo'ãi) and 'no va a trabajar' (nomba'apomo'ãi), both forms of the same page."
+  },
+  "a1u06d4.e3": {
+   "id": "a1u06d4.e3",
+   "page": "a1u06d4.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles nd/oho/mo'ã/i build ndohomo'ãi, a headline form of this page: the same pattern with only the person changed."
+  },
+  "a1u06d5.c1": {
+   "id": "a1u06d5.c1",
+   "page": "a1u06d5.p2",
+   "also": "a1u06d5.p1",
+   "sure": "yes",
+   "why": "Inviting now against telling a plan: Jaha jaguata! without -ta versus Jaháta jaguata, which is this page's last rule ('la invitación va sin -ta')."
+  },
+  "a1u06d5.d1": {
+   "id": "a1u06d5.d1",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "After aháta the second verb needs the same a-: mba'apo without a person is the mistake of this page's warning and the o- and ña- forms break its same-person rule."
+  },
+  "a1u06d5.d2": {
+   "id": "a1u06d5.d2",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "All options carry -ta and differ in person: the first verb must match the ja- of jakaru, this page's rule that the person changes in both verbs (jaháta jaguata)."
+  },
+  "a1u06d5.d3": {
+   "id": "a1u06d5.d3",
+   "page": "a1u06d5.p2",
+   "also": "a1u06d1.p2",
+   "sure": "yes",
+   "why": "Moisés answers Rejútapa? and can come: Ajúta against Ndaikatumo'ãi and against the re- and o- forms, the answers listed on this page, whose example is Ajúta pyhareve."
+  },
+  "a1u06d5.d4": {
+   "id": "a1u06d5.d4",
+   "page": "a1u06d5.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "After Jaha the verb must also carry ja-: ajapo is the 'Jaha aguata' mistake of this page's warning."
+  },
+  "a1u06d5.d5": {
+   "id": "a1u06d5.d5",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The two tiles aháta/ajogua go with the -ta verb first and the second verb beside it with the same person, this page's headline pair."
+  },
+  "a1u06d5.d6": {
+   "id": "a1u06d5.d6",
+   "page": "a1u06d5.p2",
+   "also": "a1u06d1.p2",
+   "sure": "yes",
+   "why": "The tiles re/ju/ta/pa build Rejútapa, this page's headline form, whose formula reju + ta + pa is printed here; the general rule for the order of -ta and -pa is day 1's."
+  },
+  "a1u06d5.e1": {
+   "id": "a1u06d5.e1",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "After oúta the second verb takes the same o- (oúta okaru is printed on this page), and karu without a person is the mistake of its warning."
+  },
+  "a1u06d5.e2": {
+   "id": "a1u06d5.e2",
+   "page": "a1u06d5.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "An invitation needs Jaha plus a verb with ja-: 'Jaha akaru' is the mistake of this page's warning and the other two wrong phrases break the same pairing."
+  },
+  "a1u06d5.e3": {
+   "id": "a1u06d5.e3",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The two tiles go with the -ta verb first and the second verb beside it with the same ja- and nothing between, as in this page's jaháta jaguata."
+  },
+  "a1u06d6.c1": {
+   "id": "a1u06d6.c1",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "'Esta noche' against Ange pyhare ('anoche') is the contrast of this page's warning: ko pyhare is the night of today."
+  },
+  "a1u06d6.d1": {
+   "id": "a1u06d6.d1",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "Rosa answers Rehótapa? about herself: a- with the same -ta and without -pa, which is this page's fourth rule and its example Rehótapa távape? Aháta."
+  },
+  "a1u06d6.d2": {
+   "id": "a1u06d6.d2",
+   "page": "a1u06d3.p1",
+   "also": "a1u06d3.p2",
+   "sure": "yes",
+   "why": "'Hoy' is ko árape, a headline form of this page, against kuehe and ko'ẽrõ from the same page."
+  },
+  "a1u06d6.d3": {
+   "id": "a1u06d6.d3",
+   "page": "a1u06d4.p2",
+   "also": "a1u06d4.p1",
+   "sure": "yes",
+   "why": "The subject is che sy, so the form asked for is the third-person negative future this page teaches ('con ella cambia solo la persona') against first-person ndajapomo'ãi; ndojapotái is the mistake of the other day-4 page's warning."
+  },
+  "a1u06d6.d4": {
+   "id": "a1u06d6.d4",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "After ohóta the second verb must carry the same o-: jahu without a person is the mistake of this page's warning and ajahu/jajahu break its same-person rule."
+  },
+  "a1u06d6.d5": {
+   "id": "a1u06d6.d5",
+   "page": "a1u06d2.p1",
+   "also": "a1u06d3.p1",
+   "sure": "yes",
+   "why": "The tiles ro/ho/kuri build rohókuri, a form printed on this page: person first, kuri last, tilde on the vowel before."
+  },
+  "a1u06d6.d6": {
+   "id": "a1u06d6.d6",
+   "page": "a1u06d4.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles nd/aha/mo'ã/i build ndahamo'ãi, this page's headline form, by its own formula nd + aha + mo'ã + i."
+  },
+  "a1u06d6.e1": {
+   "id": "a1u06d6.e1",
+   "page": "a1u06d2.p2",
+   "also": "a1u06d3.p2",
+   "sure": "yes",
+   "why": "With the moment said and already past the verbs go bare: akaru against akarúta is this page's rule and its warning ('dicho el momento, los verbos van solos')."
+  },
+  "a1u06d6.e2": {
+   "id": "a1u06d6.e2",
+   "page": "a1u06d5.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "An invitation with Jaha: arambosa is the 'Jaha aguata' mistake of this page's warning and orambosa breaks its same-person rule, though the choice of ña- over ja- rests on unit 5 and is taught on none of the ten pages."
+  },
+  "a1u06d6.e3": {
+   "id": "a1u06d6.e3",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The tiles a/ha'arõ/ta build a first-person -ta verb: -ta goes last and a vowel that already has ~ takes no tilde, both stated on this page."
+  },
+  "a1u06t.7": {
+   "id": "a1u06t.7",
+   "page": "a1u06d1.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "A spelling item on -ta verbs: the three wrong forms show the two slips of this page's warning (no tilde, tilde on -ta) and the right one is its headline form akarúta."
+  },
+  "a1u06t.8": {
+   "id": "a1u06t.8",
+   "page": "a1u06d2.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "The afternoon is over, so the gap wants ou + kuri: oúkuri, a headline form of this page, against oúta and ndoumo'ãi that look forward."
+  },
+  "a1u06t.9": {
+   "id": "a1u06t.9",
+   "page": "a1u06d2.p2",
+   "also": "a1u06d3.p1",
+   "sure": "yes",
+   "why": "At ten at night ko pyhareve has passed, so the bare amba'apo reads 'trabajé' and not 'voy a trabajar': this page's 'el momento manda' rule with almost the same sentence."
+  },
+  "a1u06t.10": {
+   "id": "a1u06t.10",
+   "page": "a1u06d3.p1",
+   "also": "a1u06d3.p2",
+   "sure": "yes",
+   "why": "'Mañana' as the coming day: Ko'ẽrõ against Pyhareve is exactly this page's warning, with Kuehe as its opposite."
+  },
+  "a1u06t.11": {
+   "id": "a1u06t.11",
+   "page": "a1u06d3.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "'Anoche' against Ko pyhare ('esta noche') is exactly this page's warning, and ange pyhare is its headline form."
+  },
+  "a1u06t.12": {
+   "id": "a1u06t.12",
+   "page": "a1u06d4.p1",
+   "also": "a1u06d4.p2",
+   "sure": "yes",
+   "why": "First-person 'no voy a ir': the right answer is this page's headline form and ndahatái the mistake of its warning, while only ndahamo'ã (missing -i) belongs to the other day-4 page."
+  },
+  "a1u06t.13": {
+   "id": "a1u06t.13",
+   "page": "a1u06d5.p1",
+   "also": "",
+   "sure": "yes",
+   "why": "After aháta the gap wants the second verb with the same a-: jogua without a person is the mistake of this page's warning and ojogua/jajogua break its same-person rule."
+  },
+  "a1u06t.14": {
+   "id": "a1u06t.14",
+   "page": "a1u06d1.p2",
+   "also": "",
+   "sure": "yes",
+   "why": "With the tiles re/ho/ta/pa the trap is the order of -ta and -pa (Rehópata), which is this page's rule and warning, and Rehótapa is its headline form."
+  }
+ },
+ "v": {
+  "a1u06d1.d1": {
+   "id": "a1u06d1.d1",
+   "page": "a1u06d1.p2",
+   "fits": "one",
+   "against": "The word that goes in the gap, aháta, is p1's own headline form, and the correction rebuilds it with p1's formula («aha + -ta, aháta, «voy a ir»»), so p1 does at least show the learner the answer.",
+   "why": "All four options (ohóta, jaháta, aháta, rohóta) already carry -ta and its tilde, so p1's rule cannot separate them: only the prefix does, and the correction is p2's fourth rule almost word for word, «Rosa pregunta con re-, «vos», y Ana responde por ella misma, con a-… Lleva la misma -ta de la pregunta». The distractors jaháta and rohóta are the very forms p2 lists under «cambia el prefijo»."
+  },
+  "a1u06d3.d5": {
+   "id": "a1u06d3.d5",
+   "page": "a1u06d1.p1",
+   "fits": "one",
+   "against": "The frame opens with Ko'ẽrõ, the hint begins «Ko'ẽrõ todavía no llegó» and the explanation repeats d3.p1's third rule word for word («con ko'ẽrõ el verbo suele llevar -ta»), whose model «Ko'ẽrõ aháta Paraguaýpe» has the shape of the answer.",
+   "why": "Ko'ẽrõ and the -ta tile are both given, so the learner cannot get that link wrong: the only possible mistake is the order of «a», «pytu'u», «ta», which the hint settles with «Primero la persona, después la raíz y al final -ta». That, and the ú the explanation ends on, is d1.p1's «pegá -ta al final del verbo» with its accent rule, and apytu'úta is one of that page's own examples; d3.p1 shows a -ta verb but never says how it is put together."
+  },
+  "a1u06d3.e3": {
+   "id": "a1u06d3.e3",
+   "page": "a1u06d1.p2",
+   "fits": "one",
+   "against": "The whole frame, «Araka'épa … chipa, Ana? / Ko'ẽrõ pyhareve.», is d3.p2's fourth rule and its dialogue, the explanation quotes that rule («podés usar Araka'épa y el verbo con -ta»), and Araka'épa is taught on no other page.",
+   "why": "Araka'épa and the answer «Ko'ẽrõ pyhareve» are given; the learner only orders «re», «japo», «ta», and the explanation corrects that first: «re- («vos») va primero, después la raíz japo… y al final -ta: rejapóta». Rejapóta after a question word, with no -pa, is d1.p2's headline form («Mba'épa rejapóta?») and its rule that the prefix changes while -ta stays; d3.p2 only says to use «el verbo con -ta», which a learner can know and still misorder the tiles."
+  }
+ }
+}

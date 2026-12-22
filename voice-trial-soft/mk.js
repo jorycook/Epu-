@@ -1,0 +1,10 @@
+const fs = require('fs');
+const out = process.argv[2];
+const rows = [];
+const add = (t, v, w) => rows.push({ key: 'soft' + String(rows.length + 1).padStart(2, '0') + '.' + v.toLowerCase(), voice: v, text: t, es: '', lang: 'gn', where: w, file: 'gn-sound-try.js', order: rows.length + 1 });
+['vosa', 'guata', 'achegety', 'viru', 'vaka', 'gueteri', 'guasu', 'guampa', 'g̃uarã', "vy'a guasu"].forEach(t => add(t, 'F', 'units 6-8'));
+['roju', 'roho', 'ru', "ro'y", 'reju', 'ryguasu', 'ñu', 'ñúme', 'ñemuhára', 'mante', "mbo'y", 'mboy', 'nde réra', 'ndaipotái', "hi'ag̃ui", "chero'y", "chemandu'a", 'che irũ', "ha'eño", 'he', 'hũ', 'sópa', 'sevói'].forEach(t => add(t, 'F', 'units 1-5'));
+['Reju.', 'Guãpa.', 'Roho.'].forEach(t => add(t, 'M', 'man'));
+fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(out + '/manifest.json', JSON.stringify({ level: 'A1', made: '2026-12-13', about: 'soft run-in trial', voices: {}, files: ['gn-sound-try.js'], count: rows.length, clips: rows }, null, 1));
+console.log(rows.length, 'rows');

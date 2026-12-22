@@ -1,0 +1,202 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "mini trial",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 19,
+ "clips": [
+  {
+   "key": "mini01.f",
+   "voice": "F",
+   "text": "narã",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "mini02.f",
+   "voice": "F",
+   "text": "jety",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "mini03.f",
+   "voice": "F",
+   "text": "andai",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "mini04.f",
+   "voice": "F",
+   "text": "ajaka",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "mini05.f",
+   "voice": "F",
+   "text": "ache gety",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "mini06.f",
+   "voice": "F",
+   "text": "guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "mini07.f",
+   "voice": "F",
+   "text": "guarani",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "mini08.f",
+   "voice": "F",
+   "text": "jagua",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "mini09.f",
+   "voice": "F",
+   "text": "Paraguái",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "mini10.f",
+   "voice": "F",
+   "text": "ogueru",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "mini11.f",
+   "voice": "F",
+   "text": "kavaju",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "mini12.f",
+   "voice": "F",
+   "text": "ovecha",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "mini13.f",
+   "voice": "F",
+   "text": "votõ",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "mini14.f",
+   "voice": "F",
+   "text": "Aipota mokõi narã.",
+   "es": "",
+   "lang": "gn",
+   "where": "sentence",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "mini15.f",
+   "voice": "F",
+   "text": "Mboýpa ovale pe ajaka?",
+   "es": "",
+   "lang": "gn",
+   "where": "sentence",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "mini16.f",
+   "voice": "F",
+   "text": "Aipota peteĩ jety.",
+   "es": "",
+   "lang": "gn",
+   "where": "sentence",
+   "file": "gn-sound-try.js",
+   "order": 16
+  },
+  {
+   "key": "mini17.f",
+   "voice": "F",
+   "text": "Mboýpa ovale ko narã?",
+   "es": "",
+   "lang": "gn",
+   "where": "sentence",
+   "file": "gn-sound-try.js",
+   "order": 17
+  },
+  {
+   "key": "mini18.f",
+   "voice": "F",
+   "text": "Guarani achegety.",
+   "es": "",
+   "lang": "gn",
+   "where": "sentence",
+   "file": "gn-sound-try.js",
+   "order": 18
+  },
+  {
+   "key": "mini19.f",
+   "voice": "F",
+   "text": "Ko achegety oguereko mbohapypa mbohapy tai.",
+   "es": "",
+   "lang": "gn",
+   "where": "sentence",
+   "file": "gn-sound-try.js",
+   "order": 19
+  }
+ ]
+}

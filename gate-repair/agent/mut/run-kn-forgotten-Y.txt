@@ -1,0 +1,12 @@
+serving /tmp/claude-0/s/063964463969/scratchpad/gate-repair/mut/kn-forgotten at http://localhost:8963/
+  ok   the day's grammar card has a fourth step, «Decir», still to do (a1u01d1 has 3 phrases to say)
+  ok   a right answer is met by Kaguare and by the reason of the right option alone, with «Ver por qué las otras no»
+  ok   one tap opens the reasons of the other options (3 of them), and the button to go on stays in view
+  ok   the last question's button says what comes next: «Siguiente: decilo vos»
+  ok   the questions done, the practice counts (g 2) before a phrase is said; the round is not done yet
+  ok   the round says that nobody listens: the app does not recognise speech
+  ok   the phrase's card carries the tag «voz sintética», outside every live region, before anything is played
+  ok   the phrase's speaker plays its clip and lights up while it sounds
+  ok   a phrase marked «No me salió» comes back once, at the end of the round («Una vez más»)
+  ok   the last phrase marked, the round is saved as done (say 1) and its last page lists what was said
+  ok   back on the day the step «Decir» is done and the exam is next

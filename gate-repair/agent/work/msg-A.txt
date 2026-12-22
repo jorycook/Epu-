@@ -1,0 +1,25 @@
+Saved progress is safe between versions of the app
+
+The save is now in form 2 and says how much of the course the app that
+wrote it had. A copy of the app that is older, or that has less of the
+course, no longer writes over what a newer copy saved: its week path says
+«Hay una versión más nueva de la app» and nothing done there is saved,
+also in a tab that was already open, and it does not take the newer
+copy's progress code. A code from a newer version is refused with words
+that say why. Everything a learner saved with any version published so
+far is read whole.
+
+A sealed day says «N escritas» only where the save proves the number. A
+day whose writing was shared with an older version leaves the written
+words out instead of saying too few.
+
+A place marked with «lo usé» in an older copy is counted once, also when
+the log already existed. After the update a rule opens on its first form,
+never on a page that was another day's.
+
+The checks about older versions now run the six published builds
+themselves, read from the repository's history, and say so loudly when
+they could not be run.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

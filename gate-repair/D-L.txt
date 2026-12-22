@@ -1,0 +1,31 @@
+GROUP L, «the week tests' Escucha questions are heard» (squash 9ff45c7; then the clips and their notes, 16a0d90,
+5f8ef66 and 6307622; the site, @SITE@; flows part L, steps L0 to L17).
+- NO new top-level field, and the form number is still 1. Three things are new INSIDE what was already saved. All
+  three must be in form 2 from its first build and be read whole from a v 1 save:
+  `runs[<test id>].p` (the plays of each question, 0 to gnCourse.RUN_PLAYS), `runs[<test id>].r` (a mark for each
+  question: '', 'none', 'failed', 'off' or 'read') and `tests[<id>].areas.<area>.read` (how many of the area's
+  heard questions were read). The engine's run table (RUN, runOk) and testOk check them; a run without `p` and
+  `r` reads as no plays and no marks, with one rule: a heard question that is answered or behind, with no play
+  and no mark, reads as 'read'.
+- What the published builds do with them today: bd85b6d writes a run back without `p` and `r` (answers and place
+  kept), f9d98cc leaves the run untouched, and both drop `read` from a result they save. Part L proves that with
+  the real builds (steps L8, L9, L11, L12; helper `published(commit)`). Once the form number is 2 those builds
+  keep off the save, so THESE CHECKS MUST BE REWRITTEN as K's are (above): an older build on a v 2 save shows the
+  notice and writes nothing; a v 1 save with a run that has `p` and `r` and a result that has `read`, written by
+  the newest form-1 build, is read whole by the new build. The newest form-1 build is L's: docs/ of the commit
+  your worktree starts from.
+- replay() was not touched by L. Two tabs on one test: each counts its own plays, and the last writer's count is
+  kept (left so on purpose: do not tie the tabs' plays together). B1(b) must also end a tab that is on a
+  question that is heard: its plays and marks are of the progress that is gone.
+- The runner's clock has a second reason to wait: while the clip of the question on screen is on its way, also
+  under the leave sheet (which then says «El reloj espera mientras se carga el audio.»). And the engine asks once
+  more for a sound file that failed, from the next screen whose controls ask about it (C.soundState,
+  C.needSoundFile).
+- Every heard question has its clip now, and unit 5's test has one line written another way for the voice
+  (a1u05t.18, «Che rajy, mba'éichapa reiko?»). Ruling B2 (the two examples of a1u05d4 trimmed to their question)
+  is still to do, and still without running the voice: the list will say that two rows changed, and those two only.
+
+THE NUMBERS OF TODAY, where your instructions or a finding give others: check/flows-test.js whole has @FLOWS@
+(part K, the exams, about 17 minutes of it; part L about 5); check/platform-test.js takes @PLATFORM@;
+tools/deep-holes.mjs counts 426 unresolved holes. In STEPS a number is a step's whole number (STEPS=K1 runs K1
+alone, STEPS=L every step of part L).

@@ -1,0 +1,120 @@
+export const meta = {
+  name: 'update-from-live-builds',
+  description: 'Test the update from the seven builds that really went live (4 to 17 Nov) to the build about to be published: saved progress read whole, the offline copy replaced, an old tab left open; then an independent re-run of every finding and a look for what was not tried',
+  phases: [
+    { title: 'Test', detail: 'one tester: a learner made in each old build by taps, then the new build at the same address through the real service worker' },
+    { title: 'Verify', detail: 'one verifier: each finding run again and refuted or confirmed, and what the tester did not try' },
+  ],
+}
+
+const A = args || {}
+const REPO = A.repo
+const SCRATCH = A.scratch
+const DIST = A.dist
+const PORTS = A.ports || '8951 to 8959'
+const WORK = SCRATCH + '/live'
+const CPU = A.cpu == null ? '3' : String(A.cpu)
+
+const BUILDS = [
+  'f8b610e  sw VERSION 0023d94a7e  live 4 Nov to 8 Nov',
+  '322ec06  sw VERSION 6921b49bee  live 8 Nov to 10 Nov',
+  'a55427c  sw VERSION 3d02b1e85c  live 10 Nov, 04:29 to 12:32 UTC',
+  'b15a8cb  sw VERSION cd02b5f64f  live 10 Nov, 12:32 to 14:52 UTC',
+  'd0aaaa3  sw VERSION dded30a2dc  live 10 Nov to 17 Nov (the longest: seven days)',
+  '2d31297  sw VERSION 1d792818a7  live 17 Nov, 17:24 to 19:50 UTC',
+  '4f8da7e  sw VERSION 4825426a30  live 17 Nov 19:50 to 18 Nov 18:39 UTC (the last one)',
+].join('\n')
+
+const FACTS = [
+  'THE APP. Epu\'ã teaches Guarani to Spanish speakers on a phone: a web app served as static files (the built site is docs/ of the repository ' + REPO + ', branch epua-design; its source is epua-app/ and project/). It keeps a learner\'s progress in localStorage under the key «epua.v1:» followed by the folder\'s path (at a server\'s root: «epua.v1:/»), and stores an offline copy of itself through a service worker (sw.js: one cache named «epua:<path>:<VERSION>»; on localhost the page registers the worker only when the address carries «?sw»; with «?gntest» in the address the app saves nothing, so never use that for this work). «window.__gnBuild» names the build a page runs; the screen shown is the element «#gn-stage > .sc-host» (attribute data-sc-name, and the same on a nested .sc-host). README.md and epua-app/README.md say how saved progress works today: a save has a form number (v), today\'s build writes form 2 with the measure of its course and a mark, reads form 1 whole, writes only when something saved changes (never by merely opening), and keeps off a save it cannot understand.',
+  '',
+  'WHAT WAS FOUND. GitHub\'s list of deployments shows that the site (GitHub Pages) was deployed from this branch at every push from 4 Nov to 17 Nov, and that on 18 Nov its source was switched to another branch that holds no site. Nothing built after 17 Nov has reached a phone. The repository\'s checks, though, take six LATER builds for «the builds published before» (FORM1 in check/flows-test.js: 8a9117c, 872e705, f9d98cc, bbaeee0, bd85b6d, 17cee10) and have never run the builds a phone can really hold. Those are seven (commit, the VERSION in its docs/sw.js, when it was live):',
+  BUILDS,
+  'docs/ of each commit is that build («git -C ' + REPO + ' archive <commit> docs | tar -x -C <folder>»). Each commit also holds the checks of its day (epua-app/check/app-check.js and check/flows-test.js as they were: «git show <commit>:epua-app/check/app-check.js»), which show how THAT build is opened and tapped: the first-run screens, the names of its buttons, the shape of its saved state. The builds up to d0aaaa3 have a small shell (gn-app.js of 38 KB) that reads any save field by field and has no notion of a save from a later build; 2d31297 and 4f8da7e have the larger shell that keeps off a save whose form number is higher than its own.',
+  '',
+  'THE BUILD ABOUT TO BE PUBLISHED is the folder ' + DIST + ' (form 2). Read it, serve it, never change it. When the owner switches the site back, a phone that used the app between 4 and 18 Nov meets this build at the same address: with the old build\'s offline copy still stored and its service worker in control (a Home Screen app, or a Safari tab), or with nothing stored but the saved progress.',
+].join('\n')
+
+const RULES = [
+  'RULES.',
+  '- Change nothing in ' + REPO + ' (no file, no commit, no branch) and nothing in ' + DIST + '. Everything you write goes under ' + WORK + ' (make it; keep scripts in ' + WORK + '/scripts, the old builds in ' + WORK + '/builds/<commit>, outputs in ' + WORK + '/out). Keep a running file of notes, ' + WORK + '/NOTES.md, updated after every step that taught you something, so that the work can be taken up by someone else if you are cut off.',
+  '- Playwright is installed («require(\'playwright\')» works from any folder; chromium.launch() needs no options; do not install anything). Chromium stands in for a phone: use a 390 x 844 viewport and an iPhone user agent where the app looks at it. What only a real iPhone does (Safari\'s seven-day limit on stored data, the separate storage of a Home Screen app, its own service worker timing) cannot be tested here: say so, do not guess.',
+  '- Serve the builds yourself: one small node server on one port of ' + PORTS + ', whose folder you can switch from an old build to the new one between two page loads, so that both are «the same address» to the browser. Serve the way GitHub Pages does: unknown paths answer 404 with the folder\'s 404.html when there is one, and every file carries «Cache-Control: max-age=600»; run the update once more with «no-cache» only to tell a caching fault from another. One browser context per learner, kept open across the switch (its stored data and service worker are the phone).',
+  '- A learner is made by taps in the OLD build, the way a person would: the first-run screens, then real study (at least one whole day sealed, answers right and wrong so the notebook has entries, a second day begun, a week test taken where that build lets you reach it quickly; use that commit\'s own checks to learn the taps). Never write a save by hand for this: the point is what those builds really wrote. A richer learner than taps can make in reasonable time (several weeks done) may be made in addition by putting a state on the phone and letting the OLD build read it and save it again after a real change, but say which results rest on which kind of learner.',
+  '- THIS MACHINE IS SHARED (4 CPUs): a timed suite of someone else runs beside you on the other processors. Start every command that runs node, a server or a browser with «taskset -c ' + CPU + ' » (so: «taskset -c ' + CPU + ' node script.js»; the browsers a script launches inherit it), one browser at a time, close what you open, generous timeouts (a wait that fails once is tried again before it counts, since one processor is slow), and never run the repository\'s long suites (check/flows-test.js, check/platform-test.js, epua-app/check/app-check.js).',
+  '- WAITING COSTS. Never sleep longer than 270 seconds in one command and never run a foreground command that takes five minutes or more: after five minutes of silence everything you have read is read in again at full price. Scripts for one build should run in a minute or two; run them one build at a time.',
+  '- A test never quotes the name of a person of the course\'s lessons; it reads names, titles and counts from the course (window.gnCourse on the page).',
+  '- Report what you saw, not what you expect: every claim in your result names the script and the output file that show it. A finding is something a learner loses, is told wrongly, or cannot get past; it comes with a script under ' + WORK + '/scripts that exits 1 while the fault is there and would exit 0 once it is gone, and with the build(s) it happens from. What is merely different from today\'s build but harms no one is listed apart.',
+].join('\n')
+
+const ASK = [
+  'WHAT TO ESTABLISH, for each of the seven builds (all seven; where two builds behave alike, show it rather than assume it):',
+  ' 1. Opening. On the old learner\'s phone the new build opens on the week path (never an error page, a blank screen, a logic error box, a console error or a page error), with the offline copy stored or without.',
+  ' 2. Nothing lost. Hold what the OLD build showed and stored for that learner (the week path, the days done and their steps, the day sealed, test results, the notebook\'s entries and their due dates, the plan and its dates, the goal\'s answers, the level, the days with study, the voice setting, whatever else that build kept) against what the NEW build shows on its screens and, after the learner\'s first change, stores. List every field or key of the old save that the new build drops, renames or reads differently, and for each say what the learner sees of it (a number that changed, a day no longer marked, a plan gone) or that nothing is seen. The new build writes nothing by being opened: show that the stored text is to the letter what the old build left until the first change, and that the first change writes form 2 whole.',
+  ' 3. The offline copy. With the old build\'s service worker in control, the folder switched to the new build: after how many openings (reloads, or the app closed and opened) and how many seconds does the page run the new build; is the old cache removed and exactly one cache left; does the app then open offline, and a lesson with it; is there any moment when an old page runs with new files or a new page with old ones (look at what each page loaded and from where); what does a learner see meanwhile (a notice, a restart in the middle of something). Do this with the warm HTTP cache of the old visit and max-age=600 as Pages serves it.',
+  ' 4. An old tab left open. The old build still open in one tab, the new build opened in a second tab at the same address and used (a change saved). Then the old tab is used again (a tap that saves). What does each tab do and say, what is stored at the end, and what did the learner lose? The builds up to d0aaaa3 cannot know of a later save, so the question there is what the NEW build does when its save is written over by them, and whether the learner is told the truth. And the reverse order: the new build opened first and used, then a page of the old build opened anew (as the old service worker would serve it once more).',
+  ' 5. The progress code. Each old build could copy the progress as a code (window.gnApp.exportProgress() and its screen): does the new build take a code made by each old build, whole; and what does each old build do with a code made by the new build.',
+  ' 6. From the Home Screen: the same opening with navigator.standalone true (an addInitScript before the first page), where the old build shows its app and not the install page.',
+  'Then anything else about this update that you find could go wrong while doing the above. Time-box yourself by the clock (read «date -u» when you start and after each build): the seven builds come first, breadth before depth, heads 1 to 3 on all seven before heads 4 to 6 on any; after about two hours of work finish the build you are on, and say what is still not tried.',
+].join('\n')
+
+const FOUND = {
+  type: 'object',
+  properties: {
+    summary: { type: 'string' },
+    per_build: { type: 'array', items: { type: 'object', properties: {
+      commit: { type: 'string' }, learner: { type: 'string' }, opens: { type: 'string' }, kept: { type: 'string' }, dropped_or_changed: { type: 'string' },
+      offline_copy: { type: 'string' }, old_tab: { type: 'string' }, code: { type: 'string' }, home_screen: { type: 'string' },
+    }, required: ['commit', 'learner', 'opens', 'kept', 'dropped_or_changed', 'offline_copy', 'old_tab', 'code', 'home_screen'] } },
+    findings: { type: 'array', items: { type: 'object', properties: {
+      id: { type: 'string' }, severity: { type: 'string', enum: ['high', 'medium', 'low'] }, builds: { type: 'string' }, what_the_learner_meets: { type: 'string' },
+      cause: { type: 'string' }, script: { type: 'string' }, output: { type: 'string' }, could_the_new_build_help: { type: 'string' },
+    }, required: ['id', 'severity', 'builds', 'what_the_learner_meets', 'cause', 'script', 'output', 'could_the_new_build_help'] } },
+    differences_without_harm: { type: 'array', items: { type: 'string' } },
+    not_tested: { type: 'array', items: { type: 'string' } },
+    notes_file: { type: 'string' },
+  },
+  required: ['summary', 'per_build', 'findings', 'differences_without_harm', 'not_tested', 'notes_file'],
+}
+
+const VERDICTS = {
+  type: 'object',
+  properties: {
+    summary: { type: 'string' },
+    verdicts: { type: 'array', items: { type: 'object', properties: {
+      id: { type: 'string' }, verdict: { type: 'string', enum: ['confirmed', 'refuted', 'confirmed in part', 'could not run'] }, what_i_ran: { type: 'string' }, what_i_saw: { type: 'string' }, severity_as_i_see_it: { type: 'string' },
+    }, required: ['id', 'verdict', 'what_i_ran', 'what_i_saw', 'severity_as_i_see_it'] } },
+    claims_checked: { type: 'array', items: { type: 'object', properties: { claim: { type: 'string' }, holds: { type: 'boolean' }, how: { type: 'string' } }, required: ['claim', 'holds', 'how'] } },
+    new_findings: { type: 'array', items: { type: 'object', properties: {
+      id: { type: 'string' }, severity: { type: 'string', enum: ['high', 'medium', 'low'] }, builds: { type: 'string' }, what_the_learner_meets: { type: 'string' }, cause: { type: 'string' }, script: { type: 'string' }, output: { type: 'string' },
+    }, required: ['id', 'severity', 'builds', 'what_the_learner_meets', 'cause', 'script', 'output'] } },
+    not_tried_by_anyone: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['summary', 'verdicts', 'claims_checked', 'new_findings', 'not_tried_by_anyone'],
+}
+
+phase('Test')
+const found = await agent([
+  'You are testing one thing: what happens on a phone that used an OLD build of an app when it meets the NEW build at the same address. You change no code; you find out and report, with scripts that show it.',
+  '', FACTS, '', RULES, '', ASK, '',
+  'RETURN, for each build, what you established under each of the six heads (with the kind of learner it rests on), then the findings (each with its script and output), what differs without harm, what you could not test, and the path of your notes file.',
+].join('\n'), { label: 'test: the seven live builds', phase: 'Test', schema: FOUND })
+
+if (!found) return { found: null, verified: null }
+log('Tester: ' + found.findings.length + ' finding(s) from the seven builds; ' + found.not_tested.length + ' thing(s) not tested')
+
+phase('Verify')
+const verified = await agent([
+  'Another tester has just examined what happens on a phone that used an OLD build of an app when it meets the NEW build at the same address. You did not see their work being done and you owe them nothing: your job is to find out which of their claims are true. Assume each finding is wrong until your own run shows it, and assume each «all is well» is untested until you have seen its evidence or made your own.',
+  '', FACTS, '', RULES.replace(WORK + '/NOTES.md', WORK + '/VERIFY-NOTES.md').split(WORK + '/scripts').join(WORK + '/verify').replace('outputs in ' + WORK + '/out', 'outputs in ' + WORK + '/verify/out').replace('the old builds in ' + WORK + '/builds/<commit>', 'the old builds, already unpacked, are in ' + WORK + '/builds/<commit>'), '',
+  'THE TESTER\'S RESULT (their scripts are under ' + WORK + '/scripts, the old builds they unpacked under ' + WORK + '/builds, their outputs under ' + WORK + '/out, their notes in ' + WORK + '/NOTES.md; read their scripts before trusting an output):',
+  JSON.stringify(found),
+  '',
+  'WHAT TO DO.',
+  ' 1. Every finding: read its script (does it test what the finding says, on a learner made by the old build itself, or does it fail for a reason of its own: a wait too short, a tap that missed, a state written by hand?), run it, and give a verdict with what you ran and saw. Where you confirm, say how grave it is for a learner in your own judgment.',
+  ' 2. The claims that all is well: pick the ones a learner depends on most (the new build opens on every old save; nothing of the progress is lost; the offline copy is replaced and the app opens offline after; the new build never writes by being opened) and check each on at least three of the seven builds with a script of your own that does not reuse the tester\'s helpers, on a learner you make yourself by taps in the old build. Say for each claim whether it holds and how you know.',
+  ' 3. What was not tried: read the tester\'s list of what they could not test and their per-build notes, think about what else can go wrong in this update (a phone that was in the middle of a lesson, a test or the level exam when it last closed the old build; a save made by one old build and then used by a later old build before the new one; a learner at a level above A1 if those builds allowed one; storage full or refused; two old tabs; the page opened at a deep address or with a query; the offline copy half stored), choose the three most likely to hurt a learner, and try them. A fault you find comes with a script that exits 1 while it is there. Time-box yourself by the clock («date -u»): about ninety minutes in all, the findings first.',
+  'RETURN a verdict for each finding, the claims you checked, your own findings, and what nobody has tried.',
+].join('\n'), { label: 'verify: every finding and the claims of «all is well»', phase: 'Verify', schema: VERDICTS })
+
+return { found, verified }

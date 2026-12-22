@@ -1,0 +1,74 @@
+[F] sa'i                   P1 1 «ssa'i»/«sa'i» | P2 1 «ssa'i»/«sa'i» | O1 0 «ssa'i»/«za'i» | O2 2 «sa'i»/«sa'i»
+[F] sa'y                   P1 1 «ssa'y»/«sa'y» | P2 1 «ssa'y»/«sa'y» | O1 2 «sa'y»/«sa'y» | O2 2 «sa'y»/«sa'y»
+[F] so'o                   P1 0 «sso'o»/«soo» | P2 1 «suko»/«so'o» | O1 2 «so'o»/«so'o» | O2 2 «so'o»/«so'o»
+[F] sevo'i                 P1 1 «ssevo'i»/«se vo'i» | P2 1 «csemvo'i»/«sevo'i» | O1 2 «sevo'i»/«se vo'i» | O2 1 «ssevo'i»/«sevo'i»
+[F] sevói                  P1 0 «ssevoi»/«che vói» | P2 1 «ssevoi»/«se vói» | O1 2 «sevoi»/«sevoi» | O2 1 «sevoi»/«se boi»
+[M] Remba'apo.             P1 1 «réimba'apo»/«remba'apo» | P2 0 «reimba'apo»/«rembápo» | O1 1 «reimba'apo»/«remba'apo» | O2 1 «peimba'apo»/«remba'apo»
+[F] roju                   P1 0 «royu»/«rosnu» | P2 0 «losu»/«losu» | O1 0 «moju»/«produ» | O2 0 «moju»/«produ»
+[F] roho                   P1 0 «yoho»/«loho» | P2 0 «covo»/«loo» | O1 1 «moho»/«roho» | O2 0 «moho»/«rojo»
+[F] ru                     P1 0 «ndu»/«lu» | P2 1 «ndou»/«ru» | O1 1 «yru»/«ru» | O2 1 «yu»/«ru»
+[F] vúrro                  P1 0 «mburo»/«un múro» | P2 0 «ymburnoo»/«umbuno» | O1 0 «muro»/«vuro» | O2 0 «vuro»/«buro»
+[M] Roju mbo'ehaógui.      P1 1 «loju mbo'eha ogui»/«roju mbo'ehaógui» | P2 1 «voju mbo'eha ogui»/«roju mbo'ẽhaogui» | O1 2 «roju mbo'ehaogui»/«roju mbo'ehaógui» | O2 1 «roju mbo'eha ogui»/«oroju mbo'ehaógui»
+[F] ro'y                   P1 0 «loky»/«loy» | P2 0 «yo'y»/«loy» | O1 1 «yo'y»/«ro'y» | O2 1 «mo'y»/«ro'y»
+[F] Reikuaápa Ypakarai?    P1 1 «eikuaapa ypacárai»/«reikuaápa ypakárai» | P2 1 «ndaikouaapa ypa cárai»/«reikuaápa ypakárai» | O1 2 «reikuaápa ypa karai»/«reikuaápa ypakarai» | O2 2 «reikuaápa ypa karai»/«reikuaápa ypa karãi»
+[F] ramói                  P1 0 «ndamoi»/«damói» | P2 1 «ndamoi»/«ramói» | O1 1 «tamoi»/«ramoi» | O2 1 «tamoi»/«ramoi»
+[F] Guyrakuéra opurahéi.   P1 0 «mbuirakuéra opurahéi»/«nguera kuéra opurahéi» | P2 1 «guyrakuéra opurahéi»/«nguira kuéra opurahéi» | O1 2 «guyrakuéra opurahéi»/«guyra kuéra opurahéi» | O2 1 «guyrakuéra opurahéi»/«guera kuéra opurahéi»
+[F] guyrakuéra             P1 1 «vuyrakuéra»/«guýra kuéra» | P2 2 «guyrakuéra»/«guyra kuéra» | O1 2 «guyrakuéra»/«guyra kuéra» | O2 1 «guyrakuéra»/«pyra kuéra»
+[F] ryguasu                P1 0 «ndayguasu»/«ly guasu» | P2 0 «ndaygvuasu»/«ly guasu» | O1 1 «yyguasu»/«ryguasu» | O2 2 «ryguasu»/«ryguasu»
+[F] vaka                   P1 2 «vaka»/«vaka» | P2 0 «yvaka»/«uvaka» | O1 2 «vaka»/«vaka» | O2 0 «yata»/«fata»
+[M] Reikuaápa Ka'akupe?    P1 1 «eikoaa pa ka'akupe»/«reikuaápa ka'akupe» | P2 1 «naikuaapa ka'akupe»/«reikuaápaka'akupe» | O1 1 «reikuáapa ka'akupe»/«reikuaa pakákupe» | O2 1 «reikua hapa ka'akupe»/«reikuaapaka'akupe»
+[F] Rejútapa ko'ẽrõ?       P1 1 «reju tapa ko'ẽro»/«rejutapa ko'ẽvõ» | P2 0 «reju tapa ko'ẽva»/«rejú tapa ko'ẽvo» | O1 1 «teju tapa ko'ẽrõ»/«rejútapa ko'ẽrõ» | O2 0 «eju tapa ko'ẽvõ»/«ejútapa ko'ẽvo»
+[F] guasu                  P1 0 «gguasu»/«uasu» | P2 2 «guasu»/«guasu» | O1 2 «guasu»/«guasu» | O2 2 «guasu»/«guasu»
+[F] guive                  P1 1 «gguive»/«guive» | P2 1 «muive»/«guive» | O1 2 «guive»/«guive» | O2 2 «guive»/«guive»
+[F] gueteri                P1 0 «mueteri»/«mbueteri» | P2 1 «mueteri»/«gueteri» | O1 2 «gueteri»/«gueteri» | O2 2 «gueteri»/«gueteri»
+[F] vy'a guasu             P1 1 «vy'aguasu»/«mvy'a guasu» | P2 0 «mby'aguasu»/«mby'a guasu» | O1 1 «vy'aguasu»/«yvye'a guasu» | O2 1 «vy'aguasu»/«yvy'a guasu»
+[F] so'o mbichy            P1 1 «so'ombichue»/«so'ombichy» | P2 2 «so'ombichy»/«so'ombichy» | O1 1 «so'ombichy»/«sooomichy» | O2 1 «so'ombichy»/«soomichy»
+[M] Rejútapa ko'ẽrõ?       P1 0 «reju tapako'ẽvõ»/«rejútapa ko'ẽo» | P2 0 «reju tapako'ẽvo»/«rejútapa ko'ẽo» | O1 1 «peju tapa ko'ẽrõ»/«rejútapa ko'ẽrõ» | O2 0 «peju tapa koẽvõ»/«rejútapa ko'ẽvo»
+[F] viru                   P1 1 «miru»/«viru» | P2 1 «miru»/«viru» | O1 1 «yiru»/«viru» | O2 1 «miru»/«viru»
+[F] vosa                   P1 0 «mosaa»/«mosa» | P2 0 «mosa»/«mosá» | O1 1 «vosa»/«bosa» | O2 0 «yosa»/«osa»
+[F] ryguasu rupi'a         P1 0 «ndeyguasu rupi'aa»/«ndy guasu rupi'a» | P2 0 «ndayguasu rupi'a»/«ndy guasu rupi'ã» | O1 1 «pyvuasu rupi'a»/«ryguasu rupi'a» | O2 0 «pyvasu rupiha»/«ryguasu rupiha»
+[F] sapatu                 P1 2 «sapatu»/«sapatu» | P2 1 «ssapatu»/«sapatu» | O1 2 «sapatu»/«sapatu» | O2 2 «sapatu»/«sapatu»
+[F] sa'yju                 P1 2 «sa'yju»/«sa'yju» | P2 0 «ssa'yju»/«sa yju» | O1 1 «sa'yju»/«sa'ydu» | O2 1 «sa'yju»/«sa'ydu»
+[F] Rejútapa chendive?     P1 1 «ndeju tapa chendive»/«rejútapa che ndive» | P2 1 «neju tapa chendivee»/«rejútapa che ndive» | O1 1 «eeju tapa chendive»/«rejútapa che ndive» | O2 2 «reju tapa chendive»/«rejútapa che ndive»
+[M] Rejútapa chendive?     P1 0 «ndeju tapa chendive»/«lejutapasendive» | P2 0 «neju tapa shendive»/«de jutapaséndibe» | O1 1 «teju tapa chendive»/«rejútapa che ndive» | O2 1 «reju tapa chendive»/«brejuta pachendive»
+[F] sópa                   P1 2 «sopa»/«sopa» | P2 1 «ssopa»/«sopa» | O1 2 «sopa»/«sopa» | O2 2 «sopa»/«sopa»
+[F] guampa                 P1 0 «yguampa»/«juanpa» | P2 1 «yguaampa»/«guámpa» | O1 1 «guampa»/«guanpa» | O2 1 «guampa»/«juanpa»
+[F] sapy'ami               P1 1 «ssapy'ami»/«sapy'ami» | P2 2 «sapy'ami»/«sapy'ami» | O1 2 «sapy'ami»/«sapy'ami» | O2 2 «sapy'ami»/«sapy'ami»
+[F] guata                  P1 0 «yvuasa»/«uasa» | P2 0 «yguasa»/«uguasa» | O1 1 «guata»/«uata» | O2 2 «guata»/«guata»
+[F] guarani                P1 2 «guarani»/«guarani» | P2 1 «gua arani»/«guarani» | O1 1 «guarandi»/«guarani» | O2 2 «guarani»/«guarani»
+[F] g̃uarã                 P1 2 «guarã»/«guarã» | P2 0 «mouarã»/«muarã» | O1 2 «guarã»/«guarã» | O2 1 «guarã»/«um ara»
+[F] Guãpa.                 P1 0 «mouapa»/«omuapa» | P2 0 «muapa»/«muãpa» | O1 2 «guapa»/«guãpa» | O2 1 «gguapa»/«guapa»
+[M] Guãpa.                 P1 0 «moapa»/«moápa» | P2 0 «mouapa»/«muapa» | O1 0 «mouapa»/«uapa» | O2 2 «guapa»/«guapa»
+
+('g', 1, 'O1') rows 10, none 1, both 6
+('g', 1, 'O2') rows 10, none 0, both 6
+('g', 1, 'P1') rows 10, none 6, both 2
+('g', 1, 'P2') rows 10, none 4, both 2
+('g', 2, 'O1') rows 1, none 0, both 1
+('g', 2, 'O2') rows 1, none 0, both 0
+('g', 2, 'P1') rows 1, none 1, both 0
+('g', 2, 'P2') rows 1, none 0, both 0
+('r', 1, 'O1') rows 7, none 1, both 0
+('r', 1, 'O2') rows 7, none 2, both 1
+('r', 1, 'P1') rows 7, none 6, both 0
+('r', 1, 'P2') rows 7, none 5, both 0
+('r', 2, 'O1') rows 8, none 0, both 2
+('r', 2, 'O2') rows 8, none 3, both 2
+('r', 2, 'P1') rows 8, none 3, both 0
+('r', 2, 'P2') rows 8, none 4, both 0
+('s', 1, 'O1') rows 9, none 1, both 7
+('s', 1, 'O2') rows 9, none 0, both 6
+('s', 1, 'P1') rows 9, none 2, both 3
+('s', 1, 'P2') rows 9, none 1, both 1
+('s', 2, 'O1') rows 1, none 0, both 0
+('s', 2, 'O2') rows 1, none 0, both 0
+('s', 2, 'P1') rows 1, none 0, both 0
+('s', 2, 'P2') rows 1, none 0, both 1
+('v', 1, 'O1') rows 4, none 1, both 1
+('v', 1, 'O2') rows 4, none 3, both 0
+('v', 1, 'P1') rows 4, none 2, both 1
+('v', 1, 'P2') rows 4, none 3, both 0
+('v', 2, 'O1') rows 1, none 0, both 0
+('v', 2, 'O2') rows 1, none 0, both 0
+('v', 2, 'P1') rows 1, none 0, both 0
+('v', 2, 'P2') rows 1, none 1, both 0

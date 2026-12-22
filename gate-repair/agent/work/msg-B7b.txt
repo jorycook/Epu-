@@ -1,0 +1,10 @@
+A «Lo usé» tapped by mistake can be taken back on the day's page, the day of the tap
+
+Once the mission of a day was marked «Lo usé», the only way back was the chip of its place on Progreso. A learner who named no place for «¿Dónde lo vas a usar?» has the mission logged under «otro», which has no chip, so a tap by mistake stayed counted for good.
+
+On the day of the tap the line «¡Iporã! Lo usaste: …» now carries a button, «Deshacer». It takes that mission's entry of today out of the log and nothing else: the mission is open again with «Lo usé», the week path names it again, Progreso no longer counts it, and a place marked on Progreso the same day stays marked. On a later day what was marked stays marked and the button is not offered, as a chip of an earlier day cannot be unmarked.
+
+The flows test walks it (part R, step R20; it fails on the build before this change), and the platform test looks at the day's page with a mission used today, used on an earlier day, and taken back.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

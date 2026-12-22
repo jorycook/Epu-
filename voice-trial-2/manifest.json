@@ -1,0 +1,4982 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "voice trial of the revised plan for units 6 to 8",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 497,
+ "clips": [
+  {
+   "key": "t001.f",
+   "voice": "F",
+   "text": "Ko ka'aru aháta távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "t002.f",
+   "voice": "F",
+   "text": "Ko pyhare akarúta ógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "t003.f",
+   "voice": "F",
+   "text": "Upéi ajapóta chipa.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "t004.f",
+   "voice": "F",
+   "text": "Ag̃aite ajúta.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "t005.f",
+   "voice": "F",
+   "text": "Mba'épa rejapo, Ana?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "t006.m",
+   "voice": "M",
+   "text": "Mba'épa rejapo, Ana?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "t007.f",
+   "voice": "F",
+   "text": "Amba'apo. Upéi apytu'úta.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "t008.m",
+   "voice": "M",
+   "text": "Amba'apo. Upéi apytu'úta.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "t009.f",
+   "voice": "F",
+   "text": "Mba'épa rejapóta ko pyhare?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "t010.f",
+   "voice": "F",
+   "text": "Rehótapa távape ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "t011.f",
+   "voice": "F",
+   "text": "Che ru oúta ko ka'aru.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "t012.f",
+   "voice": "F",
+   "text": "Upéi jaháta ógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "t013.f",
+   "voice": "F",
+   "text": "Mba'épa jajapóta ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "t014.m",
+   "voice": "M",
+   "text": "Mba'épa jajapóta ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "t015.f",
+   "voice": "F",
+   "text": "Jajapóta chipa.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "t016.m",
+   "voice": "M",
+   "text": "Jajapóta chipa.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 16
+  },
+  {
+   "key": "t017.f",
+   "voice": "F",
+   "text": "ajogua",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 17
+  },
+  {
+   "key": "t018.f",
+   "voice": "F",
+   "text": "amopotĩ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 18
+  },
+  {
+   "key": "t019.f",
+   "voice": "F",
+   "text": "amaña",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 19
+  },
+  {
+   "key": "t020.f",
+   "voice": "F",
+   "text": "ajohéi",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 20
+  },
+  {
+   "key": "t021.f",
+   "voice": "F",
+   "text": "añembosarái",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 21
+  },
+  {
+   "key": "t022.f",
+   "voice": "F",
+   "text": "añemoarandu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 22
+  },
+  {
+   "key": "t023.f",
+   "voice": "F",
+   "text": "aha'arõ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 23
+  },
+  {
+   "key": "t024.f",
+   "voice": "F",
+   "text": "tembiapo",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 24
+  },
+  {
+   "key": "t025.m",
+   "voice": "M",
+   "text": "Ko pyhare akarúta ógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 25
+  },
+  {
+   "key": "t026.m",
+   "voice": "M",
+   "text": "Ko ka'aru aháta távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 26
+  },
+  {
+   "key": "t027.m",
+   "voice": "M",
+   "text": "Mba'épa rejapóta ko pyhare?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 1",
+   "file": "gn-sound-try.js",
+   "order": 27
+  },
+  {
+   "key": "t028.f",
+   "voice": "F",
+   "text": "Ko pyhareve ahákuri távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 28
+  },
+  {
+   "key": "t029.f",
+   "voice": "F",
+   "text": "Che sy oúkuri ko pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 29
+  },
+  {
+   "key": "t030.f",
+   "voice": "F",
+   "text": "Tania ohókuri mbo'ehaópe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 30
+  },
+  {
+   "key": "t031.f",
+   "voice": "F",
+   "text": "Ore rohókuri Ka'akupépe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 31
+  },
+  {
+   "key": "t032.f",
+   "voice": "F",
+   "text": "Og̃uahẽpa nde ru?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 32
+  },
+  {
+   "key": "t033.m",
+   "voice": "M",
+   "text": "Og̃uahẽpa nde ru?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 33
+  },
+  {
+   "key": "t034.f",
+   "voice": "F",
+   "text": "Og̃uahẽkuri ko pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 34
+  },
+  {
+   "key": "t035.m",
+   "voice": "M",
+   "text": "Og̃uahẽkuri ko pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 35
+  },
+  {
+   "key": "t036.f",
+   "voice": "F",
+   "text": "Og̃uahẽpa…?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 36
+  },
+  {
+   "key": "t037.m",
+   "voice": "M",
+   "text": "Og̃uahẽpa…?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 37
+  },
+  {
+   "key": "t038.f",
+   "voice": "F",
+   "text": "Og̃uahẽkuri?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 38
+  },
+  {
+   "key": "t039.m",
+   "voice": "M",
+   "text": "Og̃uahẽkuri?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 39
+  },
+  {
+   "key": "t040.f",
+   "voice": "F",
+   "text": "Og̃uahẽkuripa?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 40
+  },
+  {
+   "key": "t041.m",
+   "voice": "M",
+   "text": "Og̃uahẽkuripa?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 41
+  },
+  {
+   "key": "t042.f",
+   "voice": "F",
+   "text": "Mba'épa rejapo ko pyhareve?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 42
+  },
+  {
+   "key": "t043.f",
+   "voice": "F",
+   "text": "Ko pyhareve amba'apo ógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 43
+  },
+  {
+   "key": "t044.f",
+   "voice": "F",
+   "text": "Moõpa reho ko ka'aru?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 44
+  },
+  {
+   "key": "t045.f",
+   "voice": "F",
+   "text": "Ko pyhareve ajuhu che angirũme távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 45
+  },
+  {
+   "key": "t046.m",
+   "voice": "M",
+   "text": "Mba'épa rejapo ko pyhareve?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 46
+  },
+  {
+   "key": "t047.f",
+   "voice": "F",
+   "text": "Ahákuri távape. Ajogua chipa.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 47
+  },
+  {
+   "key": "t048.m",
+   "voice": "M",
+   "text": "Ahákuri távape. Ajogua chipa.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 48
+  },
+  {
+   "key": "t049.f",
+   "voice": "F",
+   "text": "ajuhu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 49
+  },
+  {
+   "key": "t050.f",
+   "voice": "F",
+   "text": "amombe'u",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 50
+  },
+  {
+   "key": "t051.f",
+   "voice": "F",
+   "text": "ahasa",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 51
+  },
+  {
+   "key": "t052.f",
+   "voice": "F",
+   "text": "añemongeta",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 52
+  },
+  {
+   "key": "t053.f",
+   "voice": "F",
+   "text": "añepyrũ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 53
+  },
+  {
+   "key": "t054.f",
+   "voice": "F",
+   "text": "ho'a",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 54
+  },
+  {
+   "key": "t055.f",
+   "voice": "F",
+   "text": "opa",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 55
+  },
+  {
+   "key": "t056.f",
+   "voice": "F",
+   "text": "Mba'épa oiko?",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 56
+  },
+  {
+   "key": "t057.f",
+   "voice": "F",
+   "text": "Ahákuri távape. Ajuhu che angirũme.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 57
+  },
+  {
+   "key": "t058.m",
+   "voice": "M",
+   "text": "Ahákuri távape. Ajuhu che angirũme.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 58
+  },
+  {
+   "key": "t059.f",
+   "voice": "F",
+   "text": "Ha Vicente? Oĩpa ógape?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 59
+  },
+  {
+   "key": "t060.m",
+   "voice": "M",
+   "text": "Ha Vicente? Oĩpa ógape?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 60
+  },
+  {
+   "key": "t061.f",
+   "voice": "F",
+   "text": "Nahániri. Ohókuri Paraguaýpe.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 61
+  },
+  {
+   "key": "t062.m",
+   "voice": "M",
+   "text": "Nahániri. Ohókuri Paraguaýpe.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 62
+  },
+  {
+   "key": "t063.f",
+   "voice": "F",
+   "text": "Ahákuri távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 63
+  },
+  {
+   "key": "t064.m",
+   "voice": "M",
+   "text": "Ahákuri távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 64
+  },
+  {
+   "key": "t065.m",
+   "voice": "M",
+   "text": "Ko pyhareve ahákuri távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 65
+  },
+  {
+   "key": "t066.m",
+   "voice": "M",
+   "text": "Che sy oúkuri ko pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 2",
+   "file": "gn-sound-try.js",
+   "order": 66
+  },
+  {
+   "key": "t067.f",
+   "voice": "F",
+   "text": "Kuehe aha távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 67
+  },
+  {
+   "key": "t068.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ aháta Paraguaýpe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 68
+  },
+  {
+   "key": "t069.f",
+   "voice": "F",
+   "text": "Ko árape amba'apo ógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 69
+  },
+  {
+   "key": "t070.f",
+   "voice": "F",
+   "text": "Che sy oúkuri kuehe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 70
+  },
+  {
+   "key": "t071.f",
+   "voice": "F",
+   "text": "Rehótapa Paraguaýpe ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 71
+  },
+  {
+   "key": "t072.m",
+   "voice": "M",
+   "text": "Rehótapa Paraguaýpe ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 72
+  },
+  {
+   "key": "t073.f",
+   "voice": "F",
+   "text": "Nahániri, ko'ẽrõ aháta Ka'akupépe.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 73
+  },
+  {
+   "key": "t074.m",
+   "voice": "M",
+   "text": "Nahániri, ko'ẽrõ aháta Ka'akupépe.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 74
+  },
+  {
+   "key": "t075.f",
+   "voice": "F",
+   "text": "Araka'épa oúta nde sy?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 75
+  },
+  {
+   "key": "t076.f",
+   "voice": "F",
+   "text": "Ange pyhare aha távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 76
+  },
+  {
+   "key": "t077.f",
+   "voice": "F",
+   "text": "Kuehe ka'aru amba'apo kokuépe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 77
+  },
+  {
+   "key": "t078.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ pyhareve aháta távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 78
+  },
+  {
+   "key": "t079.f",
+   "voice": "F",
+   "text": "Araka'épa jaháta Ka'akupépe?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 79
+  },
+  {
+   "key": "t080.m",
+   "voice": "M",
+   "text": "Araka'épa jaháta Ka'akupépe?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 80
+  },
+  {
+   "key": "t081.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 81
+  },
+  {
+   "key": "t082.m",
+   "voice": "M",
+   "text": "Ko'ẽrõ pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 82
+  },
+  {
+   "key": "t083.f",
+   "voice": "F",
+   "text": "kuehe",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 83
+  },
+  {
+   "key": "t084.f",
+   "voice": "F",
+   "text": "ko árape",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 84
+  },
+  {
+   "key": "t085.f",
+   "voice": "F",
+   "text": "ko'ẽrõ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 85
+  },
+  {
+   "key": "t086.f",
+   "voice": "F",
+   "text": "ange pyhare",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 86
+  },
+  {
+   "key": "t087.f",
+   "voice": "F",
+   "text": "ko'ẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 87
+  },
+  {
+   "key": "t088.f",
+   "voice": "F",
+   "text": "pyharevete",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 88
+  },
+  {
+   "key": "t089.f",
+   "voice": "F",
+   "text": "ka'arupytũ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 89
+  },
+  {
+   "key": "t090.f",
+   "voice": "F",
+   "text": "akóinte",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 90
+  },
+  {
+   "key": "t091.m",
+   "voice": "M",
+   "text": "Ko'ẽrõ aháta Paraguaýpe.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 91
+  },
+  {
+   "key": "t092.m",
+   "voice": "M",
+   "text": "Kuehe aha távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 92
+  },
+  {
+   "key": "t093.m",
+   "voice": "M",
+   "text": "Araka'épa oúta nde sy?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 3",
+   "file": "gn-sound-try.js",
+   "order": 93
+  },
+  {
+   "key": "t094.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ ndahamo'ãi távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 94
+  },
+  {
+   "key": "t095.f",
+   "voice": "F",
+   "text": "Ko pyhare ndajapomo'ãi mba'eve.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 95
+  },
+  {
+   "key": "t096.f",
+   "voice": "F",
+   "text": "Araka'eve ndahamo'ãi upépe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 96
+  },
+  {
+   "key": "t097.f",
+   "voice": "F",
+   "text": "Ko jueves ndahamo'ãi mbo'ehaópe: apytáta ógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 97
+  },
+  {
+   "key": "t098.f",
+   "voice": "F",
+   "text": "Rehótapa távape ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 98
+  },
+  {
+   "key": "t099.m",
+   "voice": "M",
+   "text": "Rehótapa távape ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 99
+  },
+  {
+   "key": "t100.f",
+   "voice": "F",
+   "text": "Nahániri, ndahamo'ãi. Amba'apóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 100
+  },
+  {
+   "key": "t101.m",
+   "voice": "M",
+   "text": "Nahániri, ndahamo'ãi. Amba'apóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 101
+  },
+  {
+   "key": "t102.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ ndaikatumo'ãi.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 102
+  },
+  {
+   "key": "t103.f",
+   "voice": "F",
+   "text": "Che sy ndoumo'ãi ko'ẽrõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 103
+  },
+  {
+   "key": "t104.f",
+   "voice": "F",
+   "text": "Tania ndohomo'ãi mbo'ehaópe: hasy.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 104
+  },
+  {
+   "key": "t105.f",
+   "voice": "F",
+   "text": "Che ru nomba'apomo'ãi ko'ẽrõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 105
+  },
+  {
+   "key": "t106.f",
+   "voice": "F",
+   "text": "Ha Vicente?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 106
+  },
+  {
+   "key": "t107.m",
+   "voice": "M",
+   "text": "Ha Vicente?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 107
+  },
+  {
+   "key": "t108.f",
+   "voice": "F",
+   "text": "Ndoumo'ãi. Omba'apóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 108
+  },
+  {
+   "key": "t109.m",
+   "voice": "M",
+   "text": "Ndoumo'ãi. Omba'apóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 109
+  },
+  {
+   "key": "t110.f",
+   "voice": "F",
+   "text": "ndaikatumo'ãi",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 110
+  },
+  {
+   "key": "t111.f",
+   "voice": "F",
+   "text": "araka'eve",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 111
+  },
+  {
+   "key": "t112.f",
+   "voice": "F",
+   "text": "upévare",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 112
+  },
+  {
+   "key": "t113.f",
+   "voice": "F",
+   "text": "avei",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 113
+  },
+  {
+   "key": "t114.f",
+   "voice": "F",
+   "text": "arai",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 114
+  },
+  {
+   "key": "t115.f",
+   "voice": "F",
+   "text": "kuarahy",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 115
+  },
+  {
+   "key": "t116.f",
+   "voice": "F",
+   "text": "ára vai",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 116
+  },
+  {
+   "key": "t117.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ ndahamo'ãi nde rógape, Ana. Amba'apóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 117
+  },
+  {
+   "key": "t118.m",
+   "voice": "M",
+   "text": "Ko'ẽrõ ndahamo'ãi nde rógape, Ana. Amba'apóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 118
+  },
+  {
+   "key": "t119.f",
+   "voice": "F",
+   "text": "Ha ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 119
+  },
+  {
+   "key": "t120.m",
+   "voice": "M",
+   "text": "Ha ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 120
+  },
+  {
+   "key": "t121.f",
+   "voice": "F",
+   "text": "Ko jueves ndaikatumo'ãi avei.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 121
+  },
+  {
+   "key": "t122.m",
+   "voice": "M",
+   "text": "Ko jueves ndaikatumo'ãi avei.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 122
+  },
+  {
+   "key": "t123.f",
+   "voice": "F",
+   "text": "Upévare che aháta nde rógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 123
+  },
+  {
+   "key": "t124.m",
+   "voice": "M",
+   "text": "Upévare che aháta nde rógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 124
+  },
+  {
+   "key": "t125.m",
+   "voice": "M",
+   "text": "Ko'ẽrõ ndaikatumo'ãi.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 125
+  },
+  {
+   "key": "t126.m",
+   "voice": "M",
+   "text": "Ko'ẽrõ ndahamo'ãi távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 126
+  },
+  {
+   "key": "t127.m",
+   "voice": "M",
+   "text": "Ko pyhare ndajapomo'ãi mba'eve.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 4",
+   "file": "gn-sound-try.js",
+   "order": 127
+  },
+  {
+   "key": "t128.f",
+   "voice": "F",
+   "text": "Aháta ajahu.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 128
+  },
+  {
+   "key": "t129.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ aháta ajogua so'o.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 129
+  },
+  {
+   "key": "t130.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ jaháta jaguata.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 130
+  },
+  {
+   "key": "t131.f",
+   "voice": "F",
+   "text": "Rejútapa ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 131
+  },
+  {
+   "key": "t132.f",
+   "voice": "F",
+   "text": "Jaha jaguata!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 132
+  },
+  {
+   "key": "t133.f",
+   "voice": "F",
+   "text": "Ajúta pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 133
+  },
+  {
+   "key": "t134.f",
+   "voice": "F",
+   "text": "Jaha jakaru távape!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 134
+  },
+  {
+   "key": "t135.f",
+   "voice": "F",
+   "text": "Ko'ẽrõ jajapóta so'o mbichy. Rejútapa?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 135
+  },
+  {
+   "key": "t136.m",
+   "voice": "M",
+   "text": "Ko'ẽrõ jajapóta so'o mbichy. Rejútapa?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 136
+  },
+  {
+   "key": "t137.f",
+   "voice": "F",
+   "text": "Ajúta. Aguyje!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 137
+  },
+  {
+   "key": "t138.m",
+   "voice": "M",
+   "text": "Ajúta. Aguyje!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 138
+  },
+  {
+   "key": "t139.f",
+   "voice": "F",
+   "text": "guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 139
+  },
+  {
+   "key": "t140.f",
+   "voice": "F",
+   "text": "jeguata",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 140
+  },
+  {
+   "key": "t141.f",
+   "voice": "F",
+   "text": "aguapy",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 141
+  },
+  {
+   "key": "t142.f",
+   "voice": "F",
+   "text": "guive",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 142
+  },
+  {
+   "key": "t143.f",
+   "voice": "F",
+   "text": "peve",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 143
+  },
+  {
+   "key": "t144.f",
+   "voice": "F",
+   "text": "gueteri",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 144
+  },
+  {
+   "key": "t145.f",
+   "voice": "F",
+   "text": "vy'a guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 145
+  },
+  {
+   "key": "t146.f",
+   "voice": "F",
+   "text": "so'o mbichy",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 146
+  },
+  {
+   "key": "t147.m",
+   "voice": "M",
+   "text": "Rejútapa ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 147
+  },
+  {
+   "key": "t148.m",
+   "voice": "M",
+   "text": "Aháta ajahu.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 148
+  },
+  {
+   "key": "t149.m",
+   "voice": "M",
+   "text": "Ko'ẽrõ aháta ajogua so'o.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 149
+  },
+  {
+   "key": "t150.m",
+   "voice": "M",
+   "text": "Rejúpa ko pyhare?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 6, day 5",
+   "file": "gn-sound-try.js",
+   "order": 150
+  },
+  {
+   "key": "t151.f",
+   "voice": "F",
+   "text": "Mba'épa rejapóta ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 6, week test",
+   "file": "gn-sound-try.js",
+   "order": 151
+  },
+  {
+   "key": "t152.m",
+   "voice": "M",
+   "text": "Mba'épa rejapóta ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 6, week test",
+   "file": "gn-sound-try.js",
+   "order": 152
+  },
+  {
+   "key": "t153.f",
+   "voice": "F",
+   "text": "Moõpa reho ko pyhareve?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 6, week test",
+   "file": "gn-sound-try.js",
+   "order": 153
+  },
+  {
+   "key": "t154.m",
+   "voice": "M",
+   "text": "Moõpa reho ko pyhareve?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 6, week test",
+   "file": "gn-sound-try.js",
+   "order": 154
+  },
+  {
+   "key": "t155.f",
+   "voice": "F",
+   "text": "Oĩpa mbujape?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 155
+  },
+  {
+   "key": "t156.f",
+   "voice": "F",
+   "text": "Oĩ heta yva.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 156
+  },
+  {
+   "key": "t157.f",
+   "voice": "F",
+   "text": "Che sy oĩ távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 157
+  },
+  {
+   "key": "t158.f",
+   "voice": "F",
+   "text": "Oĩ gueteri chipa.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 158
+  },
+  {
+   "key": "t159.f",
+   "voice": "F",
+   "text": "Oĩpa sevói?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 159
+  },
+  {
+   "key": "t160.m",
+   "voice": "M",
+   "text": "Oĩpa sevói?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 160
+  },
+  {
+   "key": "t161.f",
+   "voice": "F",
+   "text": "Oĩ. Oĩ avei juky.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 161
+  },
+  {
+   "key": "t162.m",
+   "voice": "M",
+   "text": "Oĩ. Oĩ avei juky.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 162
+  },
+  {
+   "key": "t163.f",
+   "voice": "F",
+   "text": "Ndaipóri mbujape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 163
+  },
+  {
+   "key": "t164.f",
+   "voice": "F",
+   "text": "Ndaipóri juky ógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 164
+  },
+  {
+   "key": "t165.f",
+   "voice": "F",
+   "text": "Ko'ápe ndaipóri avati.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 165
+  },
+  {
+   "key": "t166.f",
+   "voice": "F",
+   "text": "Ndaipóri mba'eve.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 166
+  },
+  {
+   "key": "t167.m",
+   "voice": "M",
+   "text": "Oĩpa chipa?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 167
+  },
+  {
+   "key": "t168.f",
+   "voice": "F",
+   "text": "Opáma. Oĩ mbujape.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 168
+  },
+  {
+   "key": "t169.m",
+   "voice": "M",
+   "text": "Opáma. Oĩ mbujape.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 169
+  },
+  {
+   "key": "t170.f",
+   "voice": "F",
+   "text": "asuka",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 170
+  },
+  {
+   "key": "t171.f",
+   "voice": "F",
+   "text": "kumanda",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 171
+  },
+  {
+   "key": "t172.f",
+   "voice": "F",
+   "text": "juky",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 172
+  },
+  {
+   "key": "t173.f",
+   "voice": "F",
+   "text": "mbujape",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 173
+  },
+  {
+   "key": "t174.f",
+   "voice": "F",
+   "text": "avati",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 174
+  },
+  {
+   "key": "t175.f",
+   "voice": "F",
+   "text": "yva",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 175
+  },
+  {
+   "key": "t176.f",
+   "voice": "F",
+   "text": "ka'avo",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 176
+  },
+  {
+   "key": "t177.m",
+   "voice": "M",
+   "text": "Oĩpa mbujape?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 177
+  },
+  {
+   "key": "t178.m",
+   "voice": "M",
+   "text": "Ndaipóri mbujape.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 178
+  },
+  {
+   "key": "t179.m",
+   "voice": "M",
+   "text": "Oĩ heta yva.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 1",
+   "file": "gn-sound-try.js",
+   "order": 179
+  },
+  {
+   "key": "t180.f",
+   "voice": "F",
+   "text": "Mboýpa ovale pe vosa?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 180
+  },
+  {
+   "key": "t181.f",
+   "voice": "F",
+   "text": "Aipota mbohapy pakova.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 181
+  },
+  {
+   "key": "t182.m",
+   "voice": "M",
+   "text": "Mba'épa reipota?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 182
+  },
+  {
+   "key": "t183.f",
+   "voice": "F",
+   "text": "Aipota mokõi kesu. Mboýpa ovale?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 183
+  },
+  {
+   "key": "t184.m",
+   "voice": "M",
+   "text": "Aipota mokõi kesu. Mboýpa ovale?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 184
+  },
+  {
+   "key": "t185.f",
+   "voice": "F",
+   "text": "Ko kesu hepy.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 185
+  },
+  {
+   "key": "t186.f",
+   "voice": "F",
+   "text": "Hepyeterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 186
+  },
+  {
+   "key": "t187.f",
+   "voice": "F",
+   "text": "Ndahepýi.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 187
+  },
+  {
+   "key": "t188.f",
+   "voice": "F",
+   "text": "Ndarekói viru.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 188
+  },
+  {
+   "key": "t189.f",
+   "voice": "F",
+   "text": "Ndahepýi. Aipota mokõi.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 189
+  },
+  {
+   "key": "t190.m",
+   "voice": "M",
+   "text": "Ndahepýi. Aipota mokõi.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 190
+  },
+  {
+   "key": "t191.f",
+   "voice": "F",
+   "text": "kílo",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 191
+  },
+  {
+   "key": "t192.f",
+   "voice": "F",
+   "text": "viru",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 192
+  },
+  {
+   "key": "t193.f",
+   "voice": "F",
+   "text": "hepy",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 193
+  },
+  {
+   "key": "t194.f",
+   "voice": "F",
+   "text": "vosa",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 194
+  },
+  {
+   "key": "t195.f",
+   "voice": "F",
+   "text": "kure",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 195
+  },
+  {
+   "key": "t196.f",
+   "voice": "F",
+   "text": "ryguasu rupi'a",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 196
+  },
+  {
+   "key": "t197.f",
+   "voice": "F",
+   "text": "pakova",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 197
+  },
+  {
+   "key": "t198.f",
+   "voice": "F",
+   "text": "Mboýpa ovale pe pira?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 198
+  },
+  {
+   "key": "t199.m",
+   "voice": "M",
+   "text": "Mboýpa ovale pe pira?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 199
+  },
+  {
+   "key": "t200.f",
+   "voice": "F",
+   "text": "Ko pira hepyeterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 200
+  },
+  {
+   "key": "t201.m",
+   "voice": "M",
+   "text": "Ko pira hepyeterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 201
+  },
+  {
+   "key": "t202.f",
+   "voice": "F",
+   "text": "Ndahepýi! Ko pira ituicha.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 202
+  },
+  {
+   "key": "t203.m",
+   "voice": "M",
+   "text": "Ndahepýi! Ko pira ituicha.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 203
+  },
+  {
+   "key": "t204.m",
+   "voice": "M",
+   "text": "Mboýpa ovale ko kesu?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 204
+  },
+  {
+   "key": "t205.m",
+   "voice": "M",
+   "text": "Ko kesu hepy.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 205
+  },
+  {
+   "key": "t206.m",
+   "voice": "M",
+   "text": "Mboýpa ovale pe vosa?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 2",
+   "file": "gn-sound-try.js",
+   "order": 206
+  },
+  {
+   "key": "t207.f",
+   "voice": "F",
+   "text": "Ahase távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 207
+  },
+  {
+   "key": "t208.f",
+   "voice": "F",
+   "text": "Ajoguase peteĩ kamisa.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 208
+  },
+  {
+   "key": "t209.f",
+   "voice": "F",
+   "text": "Ajerokyse!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 209
+  },
+  {
+   "key": "t210.f",
+   "voice": "F",
+   "text": "Ahechase pe ao po'i.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 210
+  },
+  {
+   "key": "t211.f",
+   "voice": "F",
+   "text": "Mba'épa rejapose ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 211
+  },
+  {
+   "key": "t212.m",
+   "voice": "M",
+   "text": "Mba'épa rejapose ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 212
+  },
+  {
+   "key": "t213.m",
+   "voice": "M",
+   "text": "Ahase távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 213
+  },
+  {
+   "key": "t214.f",
+   "voice": "F",
+   "text": "Mba'épa rejapose ko pyhare?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 214
+  },
+  {
+   "key": "t215.f",
+   "voice": "F",
+   "text": "Ndahaséi távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 215
+  },
+  {
+   "key": "t216.f",
+   "voice": "F",
+   "text": "Tomás ndohoséi mbo'ehaópe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 216
+  },
+  {
+   "key": "t217.f",
+   "voice": "F",
+   "text": "Ndahaséi amba'apo.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 217
+  },
+  {
+   "key": "t218.f",
+   "voice": "F",
+   "text": "Jaha távape!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 218
+  },
+  {
+   "key": "t219.m",
+   "voice": "M",
+   "text": "Jaha távape!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 219
+  },
+  {
+   "key": "t220.f",
+   "voice": "F",
+   "text": "Ndahaséi. Chekane'õ.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 220
+  },
+  {
+   "key": "t221.m",
+   "voice": "M",
+   "text": "Ndahaséi. Chekane'õ.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 221
+  },
+  {
+   "key": "t222.f",
+   "voice": "F",
+   "text": "ao",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 222
+  },
+  {
+   "key": "t223.f",
+   "voice": "F",
+   "text": "sapatu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 223
+  },
+  {
+   "key": "t224.f",
+   "voice": "F",
+   "text": "kamisa",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 224
+  },
+  {
+   "key": "t225.f",
+   "voice": "F",
+   "text": "ao po'i",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 225
+  },
+  {
+   "key": "t226.f",
+   "voice": "F",
+   "text": "morotĩ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 226
+  },
+  {
+   "key": "t227.f",
+   "voice": "F",
+   "text": "hũ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 227
+  },
+  {
+   "key": "t228.f",
+   "voice": "F",
+   "text": "hovy",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 228
+  },
+  {
+   "key": "t229.f",
+   "voice": "F",
+   "text": "sa'yju",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 229
+  },
+  {
+   "key": "t230.m",
+   "voice": "M",
+   "text": "Ajoguase peteĩ kamisa.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 230
+  },
+  {
+   "key": "t231.m",
+   "voice": "M",
+   "text": "Mba'épa rejapose ko pyhare?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 3",
+   "file": "gn-sound-try.js",
+   "order": 231
+  },
+  {
+   "key": "t232.f",
+   "voice": "F",
+   "text": "Aiko che sy ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 232
+  },
+  {
+   "key": "t233.f",
+   "voice": "F",
+   "text": "Aha távape che memby ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 233
+  },
+  {
+   "key": "t234.f",
+   "voice": "F",
+   "text": "Akaru che rogaygua ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 234
+  },
+  {
+   "key": "t235.f",
+   "voice": "F",
+   "text": "Amba'apo Rosa ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 235
+  },
+  {
+   "key": "t236.f",
+   "voice": "F",
+   "text": "Ajúta che memby ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 236
+  },
+  {
+   "key": "t237.m",
+   "voice": "M",
+   "text": "Ajúta che memby ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 237
+  },
+  {
+   "key": "t238.f",
+   "voice": "F",
+   "text": "Rejútapa chendive?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 238
+  },
+  {
+   "key": "t239.f",
+   "voice": "F",
+   "text": "Aháta nendive.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 239
+  },
+  {
+   "key": "t240.f",
+   "voice": "F",
+   "text": "Tania oĩ hendive.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 240
+  },
+  {
+   "key": "t241.f",
+   "voice": "F",
+   "text": "Máva ndivepa ha'e oiko?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 241
+  },
+  {
+   "key": "t242.f",
+   "voice": "F",
+   "text": "Máva ndivepa reiko?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 242
+  },
+  {
+   "key": "t243.m",
+   "voice": "M",
+   "text": "Máva ndivepa reiko?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 243
+  },
+  {
+   "key": "t244.f",
+   "voice": "F",
+   "text": "Aiko che angirũ ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 244
+  },
+  {
+   "key": "t245.m",
+   "voice": "M",
+   "text": "Aiko che angirũ ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 245
+  },
+  {
+   "key": "t246.f",
+   "voice": "F",
+   "text": "chendive",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 246
+  },
+  {
+   "key": "t247.f",
+   "voice": "F",
+   "text": "nendive",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 247
+  },
+  {
+   "key": "t248.f",
+   "voice": "F",
+   "text": "hendive",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 248
+  },
+  {
+   "key": "t249.f",
+   "voice": "F",
+   "text": "Máva ndivepa?",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 249
+  },
+  {
+   "key": "t250.f",
+   "voice": "F",
+   "text": "oñondive",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 250
+  },
+  {
+   "key": "t251.f",
+   "voice": "F",
+   "text": "ha'eño",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 251
+  },
+  {
+   "key": "t252.f",
+   "voice": "F",
+   "text": "che ména",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 252
+  },
+  {
+   "key": "t253.f",
+   "voice": "F",
+   "text": "che rogaygua",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 253
+  },
+  {
+   "key": "t254.f",
+   "voice": "F",
+   "text": "Rejútapa ko'ẽrõ? Máva ndivepa?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 254
+  },
+  {
+   "key": "t255.m",
+   "voice": "M",
+   "text": "Rejútapa ko'ẽrõ? Máva ndivepa?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 255
+  },
+  {
+   "key": "t256.f",
+   "voice": "F",
+   "text": "Ha Rosa?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 256
+  },
+  {
+   "key": "t257.m",
+   "voice": "M",
+   "text": "Ha Rosa?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 257
+  },
+  {
+   "key": "t258.f",
+   "voice": "F",
+   "text": "Oúta Teresa ndive. Jakarúta oñondive.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 258
+  },
+  {
+   "key": "t259.m",
+   "voice": "M",
+   "text": "Oúta Teresa ndive. Jakarúta oñondive.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 259
+  },
+  {
+   "key": "t260.m",
+   "voice": "M",
+   "text": "Aiko che sy ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 260
+  },
+  {
+   "key": "t261.f",
+   "voice": "F",
+   "text": "Aiko che año.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 261
+  },
+  {
+   "key": "t262.m",
+   "voice": "M",
+   "text": "Aiko che año.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 262
+  },
+  {
+   "key": "t263.m",
+   "voice": "M",
+   "text": "Rejútapa chendive?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 263
+  },
+  {
+   "key": "t264.m",
+   "voice": "M",
+   "text": "Aha távape che memby ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 4",
+   "file": "gn-sound-try.js",
+   "order": 264
+  },
+  {
+   "key": "t265.f",
+   "voice": "F",
+   "text": "Ha'u chipa pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 265
+  },
+  {
+   "key": "t266.f",
+   "voice": "F",
+   "text": "Mba'épa re'u?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 266
+  },
+  {
+   "key": "t267.f",
+   "voice": "F",
+   "text": "Ha'use mbeju.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 267
+  },
+  {
+   "key": "t268.f",
+   "voice": "F",
+   "text": "Tania ho'u sópa.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 268
+  },
+  {
+   "key": "t269.f",
+   "voice": "F",
+   "text": "Re'usépa chipa guasu?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 269
+  },
+  {
+   "key": "t270.m",
+   "voice": "M",
+   "text": "Re'usépa chipa guasu?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 270
+  },
+  {
+   "key": "t271.f",
+   "voice": "F",
+   "text": "Ha'use. Heterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 271
+  },
+  {
+   "key": "t272.m",
+   "voice": "M",
+   "text": "Ha'use. Heterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 272
+  },
+  {
+   "key": "t273.f",
+   "voice": "F",
+   "text": "Jaterere!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 273
+  },
+  {
+   "key": "t274.f",
+   "voice": "F",
+   "text": "Ja'u mbeju!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 274
+  },
+  {
+   "key": "t275.f",
+   "voice": "F",
+   "text": "Ore ro'u chipa guasu.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 275
+  },
+  {
+   "key": "t276.f",
+   "voice": "F",
+   "text": "Jaha ja'u terere.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 276
+  },
+  {
+   "key": "t277.m",
+   "voice": "M",
+   "text": "Jaterere!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 277
+  },
+  {
+   "key": "t278.f",
+   "voice": "F",
+   "text": "Jaha. Oĩpa y ho'ysã?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 278
+  },
+  {
+   "key": "t279.m",
+   "voice": "M",
+   "text": "Jaha. Oĩpa y ho'ysã?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 279
+  },
+  {
+   "key": "t280.f",
+   "voice": "F",
+   "text": "tembi'u",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 280
+  },
+  {
+   "key": "t281.f",
+   "voice": "F",
+   "text": "mbeju",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 281
+  },
+  {
+   "key": "t282.f",
+   "voice": "F",
+   "text": "chipa guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 282
+  },
+  {
+   "key": "t283.f",
+   "voice": "F",
+   "text": "sópa",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 283
+  },
+  {
+   "key": "t284.f",
+   "voice": "F",
+   "text": "guampa",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 284
+  },
+  {
+   "key": "t285.f",
+   "voice": "F",
+   "text": "pohã ñana",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 285
+  },
+  {
+   "key": "t286.f",
+   "voice": "F",
+   "text": "he",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 286
+  },
+  {
+   "key": "t287.f",
+   "voice": "F",
+   "text": "ho'ysã",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 287
+  },
+  {
+   "key": "t288.m",
+   "voice": "M",
+   "text": "Ha'u chipa pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 288
+  },
+  {
+   "key": "t289.m",
+   "voice": "M",
+   "text": "Mba'épa re'u?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 7, day 5",
+   "file": "gn-sound-try.js",
+   "order": 289
+  },
+  {
+   "key": "t290.f",
+   "voice": "F",
+   "text": "Ndaipóri mbujape. Mba'épa reipota?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 7, week test",
+   "file": "gn-sound-try.js",
+   "order": 290
+  },
+  {
+   "key": "t291.m",
+   "voice": "M",
+   "text": "Ndaipóri mbujape. Mba'épa reipota?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 7, week test",
+   "file": "gn-sound-try.js",
+   "order": 291
+  },
+  {
+   "key": "t292.f",
+   "voice": "F",
+   "text": "Máva ndivepa oiko Tania?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 7, week test",
+   "file": "gn-sound-try.js",
+   "order": 292
+  },
+  {
+   "key": "t293.m",
+   "voice": "M",
+   "text": "Máva ndivepa oiko Tania?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 7, week test",
+   "file": "gn-sound-try.js",
+   "order": 293
+  },
+  {
+   "key": "t294.f",
+   "voice": "F",
+   "text": "Mba'épa re'use?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 7, week test",
+   "file": "gn-sound-try.js",
+   "order": 294
+  },
+  {
+   "key": "t295.m",
+   "voice": "M",
+   "text": "Mba'épa re'use?",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 7, week test",
+   "file": "gn-sound-try.js",
+   "order": 295
+  },
+  {
+   "key": "t296.f",
+   "voice": "F",
+   "text": "Eju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 296
+  },
+  {
+   "key": "t297.f",
+   "voice": "F",
+   "text": "Eike, eguapy.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 297
+  },
+  {
+   "key": "t298.f",
+   "voice": "F",
+   "text": "Eme'ẽ chéve pe aranduka.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 298
+  },
+  {
+   "key": "t299.f",
+   "voice": "F",
+   "text": "Eho ógape.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 299
+  },
+  {
+   "key": "t300.f",
+   "voice": "F",
+   "text": "Eike, Karina. Eguapy ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 300
+  },
+  {
+   "key": "t301.m",
+   "voice": "M",
+   "text": "Eike, Karina. Eguapy ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 301
+  },
+  {
+   "key": "t302.f",
+   "voice": "F",
+   "text": "Aguyje.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 302
+  },
+  {
+   "key": "t303.m",
+   "voice": "M",
+   "text": "Aguyje.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 303
+  },
+  {
+   "key": "t304.f",
+   "voice": "F",
+   "text": "Peju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 304
+  },
+  {
+   "key": "t305.f",
+   "voice": "F",
+   "text": "Peike ha peguapy.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 305
+  },
+  {
+   "key": "t306.f",
+   "voice": "F",
+   "text": "Pehendu!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 306
+  },
+  {
+   "key": "t307.f",
+   "voice": "F",
+   "text": "Mitãnguéra, peho korapýpe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 307
+  },
+  {
+   "key": "t308.f",
+   "voice": "F",
+   "text": "Peju, jakaru!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 308
+  },
+  {
+   "key": "t309.m",
+   "voice": "M",
+   "text": "Peju, jakaru!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 309
+  },
+  {
+   "key": "t310.f",
+   "voice": "F",
+   "text": "Ag̃aite, che ru.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 310
+  },
+  {
+   "key": "t311.m",
+   "voice": "M",
+   "text": "Ag̃aite, che ru.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 311
+  },
+  {
+   "key": "t312.f",
+   "voice": "F",
+   "text": "ehai",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 312
+  },
+  {
+   "key": "t313.f",
+   "voice": "F",
+   "text": "emoñe'ẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 313
+  },
+  {
+   "key": "t314.f",
+   "voice": "F",
+   "text": "ere",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 314
+  },
+  {
+   "key": "t315.f",
+   "voice": "F",
+   "text": "embohovái",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 315
+  },
+  {
+   "key": "t316.f",
+   "voice": "F",
+   "text": "eiporavo",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 316
+  },
+  {
+   "key": "t317.f",
+   "voice": "F",
+   "text": "eheka",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 317
+  },
+  {
+   "key": "t318.f",
+   "voice": "F",
+   "text": "eipe'a",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 318
+  },
+  {
+   "key": "t319.f",
+   "voice": "F",
+   "text": "emboty",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 319
+  },
+  {
+   "key": "t320.m",
+   "voice": "M",
+   "text": "Eike, eguapy.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 320
+  },
+  {
+   "key": "t321.m",
+   "voice": "M",
+   "text": "Eju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 321
+  },
+  {
+   "key": "t322.m",
+   "voice": "M",
+   "text": "Peju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 1",
+   "file": "gn-sound-try.js",
+   "order": 322
+  },
+  {
+   "key": "t323.f",
+   "voice": "F",
+   "text": "Eñangarekóke!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 323
+  },
+  {
+   "key": "t324.f",
+   "voice": "F",
+   "text": "Ejúke ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 324
+  },
+  {
+   "key": "t325.f",
+   "voice": "F",
+   "text": "Epu'ãke!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 325
+  },
+  {
+   "key": "t326.f",
+   "voice": "F",
+   "text": "Evy'áke!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 326
+  },
+  {
+   "key": "t327.f",
+   "voice": "F",
+   "text": "Ehóke mbo'ehaópe, che memby!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 327
+  },
+  {
+   "key": "t328.m",
+   "voice": "M",
+   "text": "Ehóke mbo'ehaópe, che memby!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 328
+  },
+  {
+   "key": "t329.f",
+   "voice": "F",
+   "text": "Néi, aha.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 329
+  },
+  {
+   "key": "t330.m",
+   "voice": "M",
+   "text": "Néi, aha.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 330
+  },
+  {
+   "key": "t331.f",
+   "voice": "F",
+   "text": "Ejúpy jaterere.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 331
+  },
+  {
+   "key": "t332.f",
+   "voice": "F",
+   "text": "Jahápy!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 332
+  },
+  {
+   "key": "t333.f",
+   "voice": "F",
+   "text": "Jahápy ja'u terere.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 333
+  },
+  {
+   "key": "t334.f",
+   "voice": "F",
+   "text": "Peñembojápy jakaru.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 334
+  },
+  {
+   "key": "t335.f",
+   "voice": "F",
+   "text": "Jahápy, Ana!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 335
+  },
+  {
+   "key": "t336.m",
+   "voice": "M",
+   "text": "Jahápy, Ana!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 336
+  },
+  {
+   "key": "t337.f",
+   "voice": "F",
+   "text": "Néi, jaha.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 337
+  },
+  {
+   "key": "t338.m",
+   "voice": "M",
+   "text": "Néi, jaha.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 338
+  },
+  {
+   "key": "t339.f",
+   "voice": "F",
+   "text": "pya'e",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 339
+  },
+  {
+   "key": "t340.f",
+   "voice": "F",
+   "text": "mbeguekatu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 340
+  },
+  {
+   "key": "t341.f",
+   "voice": "F",
+   "text": "néi",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 341
+  },
+  {
+   "key": "t342.f",
+   "voice": "F",
+   "text": "okápe",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 342
+  },
+  {
+   "key": "t343.f",
+   "voice": "F",
+   "text": "eñangareko",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 343
+  },
+  {
+   "key": "t344.f",
+   "voice": "F",
+   "text": "ekirirĩ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 344
+  },
+  {
+   "key": "t345.f",
+   "voice": "F",
+   "text": "eñemboja",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 345
+  },
+  {
+   "key": "t346.f",
+   "voice": "F",
+   "text": "eñeha'ã",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 346
+  },
+  {
+   "key": "t347.f",
+   "voice": "F",
+   "text": "Epu'ãke, Genaro! Pya'e!",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 347
+  },
+  {
+   "key": "t348.m",
+   "voice": "M",
+   "text": "Epu'ãke, Genaro! Pya'e!",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 348
+  },
+  {
+   "key": "t349.f",
+   "voice": "F",
+   "text": "Néi. Ag̃aite.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 349
+  },
+  {
+   "key": "t350.m",
+   "voice": "M",
+   "text": "Néi. Ag̃aite.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 350
+  },
+  {
+   "key": "t351.f",
+   "voice": "F",
+   "text": "Ejúpy, jakaru. Upéi jahápy!",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 351
+  },
+  {
+   "key": "t352.m",
+   "voice": "M",
+   "text": "Ejúpy, jakaru. Upéi jahápy!",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 352
+  },
+  {
+   "key": "t353.m",
+   "voice": "M",
+   "text": "Eñangarekóke!",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 353
+  },
+  {
+   "key": "t354.m",
+   "voice": "M",
+   "text": "Ejúpy jaterere.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 354
+  },
+  {
+   "key": "t355.m",
+   "voice": "M",
+   "text": "Ejúke ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 355
+  },
+  {
+   "key": "t356.f",
+   "voice": "F",
+   "text": "Epu'ãke, Genaro!",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 356
+  },
+  {
+   "key": "t357.m",
+   "voice": "M",
+   "text": "Epu'ãke, Genaro!",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 357
+  },
+  {
+   "key": "t358.m",
+   "voice": "M",
+   "text": "Epu'ãke!",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 2",
+   "file": "gn-sound-try.js",
+   "order": 358
+  },
+  {
+   "key": "t359.f",
+   "voice": "F",
+   "text": "Ani rejepy'apy.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 359
+  },
+  {
+   "key": "t360.f",
+   "voice": "F",
+   "text": "Ani reju ko'ẽrõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 360
+  },
+  {
+   "key": "t361.f",
+   "voice": "F",
+   "text": "Ani repoko!",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 361
+  },
+  {
+   "key": "t362.f",
+   "voice": "F",
+   "text": "Ani re'u ko kesu.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 362
+  },
+  {
+   "key": "t363.f",
+   "voice": "F",
+   "text": "Aháta távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 363
+  },
+  {
+   "key": "t364.m",
+   "voice": "M",
+   "text": "Aháta távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 364
+  },
+  {
+   "key": "t365.f",
+   "voice": "F",
+   "text": "Ani resẽ ko'ág̃a. Okýta.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 365
+  },
+  {
+   "key": "t366.m",
+   "voice": "M",
+   "text": "Ani resẽ ko'ág̃a. Okýta.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 366
+  },
+  {
+   "key": "t367.f",
+   "voice": "F",
+   "text": "Ani nderesarái.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 367
+  },
+  {
+   "key": "t368.f",
+   "voice": "F",
+   "text": "Ani pepoko.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 368
+  },
+  {
+   "key": "t369.f",
+   "voice": "F",
+   "text": "Ani ndepochy.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 369
+  },
+  {
+   "key": "t370.f",
+   "voice": "F",
+   "text": "Aníke repyta okápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 370
+  },
+  {
+   "key": "t371.f",
+   "voice": "F",
+   "text": "Moõpa oĩ che aranduka?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 371
+  },
+  {
+   "key": "t372.m",
+   "voice": "M",
+   "text": "Moõpa oĩ che aranduka?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 372
+  },
+  {
+   "key": "t373.f",
+   "voice": "F",
+   "text": "Ani rejepy'apy. Oĩ ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 373
+  },
+  {
+   "key": "t374.m",
+   "voice": "M",
+   "text": "Ani rejepy'apy. Oĩ ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 374
+  },
+  {
+   "key": "t375.f",
+   "voice": "F",
+   "text": "ajepy'apy",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 375
+  },
+  {
+   "key": "t376.f",
+   "voice": "F",
+   "text": "cheresarái",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 376
+  },
+  {
+   "key": "t377.f",
+   "voice": "F",
+   "text": "opoko",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 377
+  },
+  {
+   "key": "t378.f",
+   "voice": "F",
+   "text": "osapukái",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 378
+  },
+  {
+   "key": "t379.f",
+   "voice": "F",
+   "text": "omombo",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 379
+  },
+  {
+   "key": "t380.f",
+   "voice": "F",
+   "text": "yty",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 380
+  },
+  {
+   "key": "t381.f",
+   "voice": "F",
+   "text": "aheja",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 381
+  },
+  {
+   "key": "t382.f",
+   "voice": "F",
+   "text": "japu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 382
+  },
+  {
+   "key": "t383.m",
+   "voice": "M",
+   "text": "Ani rejepy'apy.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 383
+  },
+  {
+   "key": "t384.m",
+   "voice": "M",
+   "text": "Ani nderesarái.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 384
+  },
+  {
+   "key": "t385.m",
+   "voice": "M",
+   "text": "Ani reju ko'ẽrõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 3",
+   "file": "gn-sound-try.js",
+   "order": 385
+  },
+  {
+   "key": "t386.f",
+   "voice": "F",
+   "text": "Eguapýna.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 386
+  },
+  {
+   "key": "t387.f",
+   "voice": "F",
+   "text": "Eguerúna y.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 387
+  },
+  {
+   "key": "t388.f",
+   "voice": "F",
+   "text": "Eha'arõna.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 388
+  },
+  {
+   "key": "t389.f",
+   "voice": "F",
+   "text": "Ehasána, eguapy.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 389
+  },
+  {
+   "key": "t390.f",
+   "voice": "F",
+   "text": "Eguapýna, che ramói.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 390
+  },
+  {
+   "key": "t391.m",
+   "voice": "M",
+   "text": "Eguapýna, che ramói.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 391
+  },
+  {
+   "key": "t392.f",
+   "voice": "F",
+   "text": "Eremi chéve.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 392
+  },
+  {
+   "key": "t393.f",
+   "voice": "F",
+   "text": "Ejapomína terere.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 393
+  },
+  {
+   "key": "t394.f",
+   "voice": "F",
+   "text": "Eguerumína chéve che vosa.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 394
+  },
+  {
+   "key": "t395.f",
+   "voice": "F",
+   "text": "Eha'arõmína sapy'ami.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 395
+  },
+  {
+   "key": "t396.f",
+   "voice": "F",
+   "text": "Ikatúpa chepytyvõmi?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 396
+  },
+  {
+   "key": "t397.f",
+   "voice": "F",
+   "text": "egueru",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 397
+  },
+  {
+   "key": "t398.f",
+   "voice": "F",
+   "text": "egueraha",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 398
+  },
+  {
+   "key": "t399.f",
+   "voice": "F",
+   "text": "emoĩ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 399
+  },
+  {
+   "key": "t400.f",
+   "voice": "F",
+   "text": "ehechauka",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 400
+  },
+  {
+   "key": "t401.f",
+   "voice": "F",
+   "text": "ejerure",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 401
+  },
+  {
+   "key": "t402.f",
+   "voice": "F",
+   "text": "sapy'ami",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 402
+  },
+  {
+   "key": "t403.f",
+   "voice": "F",
+   "text": "mesa",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 403
+  },
+  {
+   "key": "t404.f",
+   "voice": "F",
+   "text": "jey",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 404
+  },
+  {
+   "key": "t405.f",
+   "voice": "F",
+   "text": "Aguyje. Eguerúna y.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 405
+  },
+  {
+   "key": "t406.m",
+   "voice": "M",
+   "text": "Aguyje. Eguerúna y.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 406
+  },
+  {
+   "key": "t407.f",
+   "voice": "F",
+   "text": "Ag̃aite. Eremi chéve: mba'épa re'use?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 407
+  },
+  {
+   "key": "t408.m",
+   "voice": "M",
+   "text": "Ag̃aite. Eremi chéve: mba'épa re'use?",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 408
+  },
+  {
+   "key": "t409.f",
+   "voice": "F",
+   "text": "Ha'use sópa. Eguerumína chéve juky.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 409
+  },
+  {
+   "key": "t410.m",
+   "voice": "M",
+   "text": "Ha'use sópa. Eguerumína chéve juky.",
+   "es": "",
+   "lang": "gn",
+   "where": "listening · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 410
+  },
+  {
+   "key": "t411.m",
+   "voice": "M",
+   "text": "Eguerúna y.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 411
+  },
+  {
+   "key": "t412.m",
+   "voice": "M",
+   "text": "Eguapýna.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 412
+  },
+  {
+   "key": "t413.m",
+   "voice": "M",
+   "text": "Eremi chéve.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 4",
+   "file": "gn-sound-try.js",
+   "order": 413
+  },
+  {
+   "key": "t414.f",
+   "voice": "F",
+   "text": "Mba'éichapa oje'e \"mamá\" guaraníme?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 414
+  },
+  {
+   "key": "t415.f",
+   "voice": "F",
+   "text": "Oje'e sy.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 415
+  },
+  {
+   "key": "t416.f",
+   "voice": "F",
+   "text": "Upéicha oje'e.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 416
+  },
+  {
+   "key": "t417.f",
+   "voice": "F",
+   "text": "Mba'éichapa ojehai?",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 417
+  },
+  {
+   "key": "t418.f",
+   "voice": "F",
+   "text": "Mba'éichapa oje'e \"maní\" guaraníme?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 418
+  },
+  {
+   "key": "t419.m",
+   "voice": "M",
+   "text": "Mba'éichapa oje'e \"maní\" guaraníme?",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 419
+  },
+  {
+   "key": "t420.f",
+   "voice": "F",
+   "text": "Oje'e manduvi. Upéicha ojehai.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 420
+  },
+  {
+   "key": "t421.m",
+   "voice": "M",
+   "text": "Oje'e manduvi. Upéicha ojehai.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 421
+  },
+  {
+   "key": "t422.f",
+   "voice": "F",
+   "text": "Ehai nde réra ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 422
+  },
+  {
+   "key": "t423.f",
+   "voice": "F",
+   "text": "Ehaína nde réra.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 423
+  },
+  {
+   "key": "t424.f",
+   "voice": "F",
+   "text": "Ehaimína chéve.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 424
+  },
+  {
+   "key": "t425.f",
+   "voice": "F",
+   "text": "Ahaíta ndéve ko'ẽrõ.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 425
+  },
+  {
+   "key": "t426.f",
+   "voice": "F",
+   "text": "Ahai peteĩ marandu che sýpe.",
+   "es": "",
+   "lang": "gn",
+   "where": "example · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 426
+  },
+  {
+   "key": "t427.f",
+   "voice": "F",
+   "text": "achegety",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 427
+  },
+  {
+   "key": "t428.f",
+   "voice": "F",
+   "text": "tai",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 428
+  },
+  {
+   "key": "t429.f",
+   "voice": "F",
+   "text": "kuatia",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 429
+  },
+  {
+   "key": "t430.f",
+   "voice": "F",
+   "text": "kuatiañe'ẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 430
+  },
+  {
+   "key": "t431.f",
+   "voice": "F",
+   "text": "haiha",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 431
+  },
+  {
+   "key": "t432.f",
+   "voice": "F",
+   "text": "marandu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 432
+  },
+  {
+   "key": "t433.f",
+   "voice": "F",
+   "text": "ojehai",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 433
+  },
+  {
+   "key": "t434.f",
+   "voice": "F",
+   "text": "Che rohayhu",
+   "es": "",
+   "lang": "gn",
+   "where": "word · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 434
+  },
+  {
+   "key": "t435.m",
+   "voice": "M",
+   "text": "Mba'éichapa oje'e \"mamá\" guaraníme?",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 435
+  },
+  {
+   "key": "t436.m",
+   "voice": "M",
+   "text": "Ehai nde réra ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 436
+  },
+  {
+   "key": "t437.m",
+   "voice": "M",
+   "text": "Oje'e sy.",
+   "es": "",
+   "lang": "gn",
+   "where": "round · Unit 8, day 5",
+   "file": "gn-sound-try.js",
+   "order": 437
+  },
+  {
+   "key": "t438.f",
+   "voice": "F",
+   "text": "Eju ko'ápe. Eguapýna.",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 8, week test",
+   "file": "gn-sound-try.js",
+   "order": 438
+  },
+  {
+   "key": "t439.m",
+   "voice": "M",
+   "text": "Eju ko'ápe. Eguapýna.",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 8, week test",
+   "file": "gn-sound-try.js",
+   "order": 439
+  },
+  {
+   "key": "t440.f",
+   "voice": "F",
+   "text": "Eguerumína chéve juky.",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 8, week test",
+   "file": "gn-sound-try.js",
+   "order": 440
+  },
+  {
+   "key": "t441.m",
+   "voice": "M",
+   "text": "Eguerumína chéve juky.",
+   "es": "",
+   "lang": "gn",
+   "where": "test · Unit 8, week test",
+   "file": "gn-sound-try.js",
+   "order": 441
+  },
+  {
+   "key": "t442.f",
+   "voice": "F",
+   "text": "akarúta",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.1",
+   "file": "gn-sound-try.js",
+   "order": 442
+  },
+  {
+   "key": "t443.f",
+   "voice": "F",
+   "text": "aháta",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.1",
+   "file": "gn-sound-try.js",
+   "order": 443
+  },
+  {
+   "key": "t444.f",
+   "voice": "F",
+   "text": "og̃uahẽta",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.1",
+   "file": "gn-sound-try.js",
+   "order": 444
+  },
+  {
+   "key": "t445.f",
+   "voice": "F",
+   "text": "oúta",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.2",
+   "file": "gn-sound-try.js",
+   "order": 445
+  },
+  {
+   "key": "t446.f",
+   "voice": "F",
+   "text": "oúkuri",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.2",
+   "file": "gn-sound-try.js",
+   "order": 446
+  },
+  {
+   "key": "t447.f",
+   "voice": "F",
+   "text": "ohóta",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.2",
+   "file": "gn-sound-try.js",
+   "order": 447
+  },
+  {
+   "key": "t448.f",
+   "voice": "F",
+   "text": "ohókuri",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.2",
+   "file": "gn-sound-try.js",
+   "order": 448
+  },
+  {
+   "key": "t449.f",
+   "voice": "F",
+   "text": "ahákuri",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.2",
+   "file": "gn-sound-try.js",
+   "order": 449
+  },
+  {
+   "key": "t450.f",
+   "voice": "F",
+   "text": "peteĩteĩ",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.3",
+   "file": "gn-sound-try.js",
+   "order": 450
+  },
+  {
+   "key": "t451.f",
+   "voice": "F",
+   "text": "ñe'ẽkõi",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.3",
+   "file": "gn-sound-try.js",
+   "order": 451
+  },
+  {
+   "key": "t452.f",
+   "voice": "F",
+   "text": "ndahamo'ãi",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.4",
+   "file": "gn-sound-try.js",
+   "order": 452
+  },
+  {
+   "key": "t453.f",
+   "voice": "F",
+   "text": "guata",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.5",
+   "file": "gn-sound-try.js",
+   "order": 453
+  },
+  {
+   "key": "t454.f",
+   "voice": "F",
+   "text": "aguata",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.5",
+   "file": "gn-sound-try.js",
+   "order": 454
+  },
+  {
+   "key": "t455.f",
+   "voice": "F",
+   "text": "guarani",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 6.5",
+   "file": "gn-sound-try.js",
+   "order": 455
+  },
+  {
+   "key": "t456.f",
+   "voice": "F",
+   "text": "kurusu",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.1",
+   "file": "gn-sound-try.js",
+   "order": 456
+  },
+  {
+   "key": "t457.f",
+   "voice": "F",
+   "text": "ovale",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.2",
+   "file": "gn-sound-try.js",
+   "order": 457
+  },
+  {
+   "key": "t458.f",
+   "voice": "F",
+   "text": "ahase",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.3",
+   "file": "gn-sound-try.js",
+   "order": 458
+  },
+  {
+   "key": "t459.f",
+   "voice": "F",
+   "text": "ndahaséi",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.3",
+   "file": "gn-sound-try.js",
+   "order": 459
+  },
+  {
+   "key": "t460.f",
+   "voice": "F",
+   "text": "ajapóta",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.3",
+   "file": "gn-sound-try.js",
+   "order": 460
+  },
+  {
+   "key": "t461.f",
+   "voice": "F",
+   "text": "ajapose",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.3",
+   "file": "gn-sound-try.js",
+   "order": 461
+  },
+  {
+   "key": "t462.f",
+   "voice": "F",
+   "text": "che sy ndive",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.4",
+   "file": "gn-sound-try.js",
+   "order": 462
+  },
+  {
+   "key": "t463.f",
+   "voice": "F",
+   "text": "nde ru ndive",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.4",
+   "file": "gn-sound-try.js",
+   "order": 463
+  },
+  {
+   "key": "t464.f",
+   "voice": "F",
+   "text": "Tania ndive",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.4",
+   "file": "gn-sound-try.js",
+   "order": 464
+  },
+  {
+   "key": "t465.f",
+   "voice": "F",
+   "text": "Aipota y.",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 7.5",
+   "file": "gn-sound-try.js",
+   "order": 465
+  },
+  {
+   "key": "t466.f",
+   "voice": "F",
+   "text": "Nde reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.1",
+   "file": "gn-sound-try.js",
+   "order": 466
+  },
+  {
+   "key": "t467.f",
+   "voice": "F",
+   "text": "Nde reho.",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.1",
+   "file": "gn-sound-try.js",
+   "order": 467
+  },
+  {
+   "key": "t468.f",
+   "voice": "F",
+   "text": "Nde rejapo.",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.1",
+   "file": "gn-sound-try.js",
+   "order": 468
+  },
+  {
+   "key": "t469.f",
+   "voice": "F",
+   "text": "Ejapo chipa.",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.1",
+   "file": "gn-sound-try.js",
+   "order": 469
+  },
+  {
+   "key": "t470.f",
+   "voice": "F",
+   "text": "ejúke",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.2",
+   "file": "gn-sound-try.js",
+   "order": 470
+  },
+  {
+   "key": "t471.f",
+   "voice": "F",
+   "text": "ejúpy",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.2",
+   "file": "gn-sound-try.js",
+   "order": 471
+  },
+  {
+   "key": "t472.f",
+   "voice": "F",
+   "text": "jaha",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.2",
+   "file": "gn-sound-try.js",
+   "order": 472
+  },
+  {
+   "key": "t473.f",
+   "voice": "F",
+   "text": "jahápy",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.2",
+   "file": "gn-sound-try.js",
+   "order": 473
+  },
+  {
+   "key": "t474.f",
+   "voice": "F",
+   "text": "eñangarekóke",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.2",
+   "file": "gn-sound-try.js",
+   "order": 474
+  },
+  {
+   "key": "t475.f",
+   "voice": "F",
+   "text": "Ani",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.3",
+   "file": "gn-sound-try.js",
+   "order": 475
+  },
+  {
+   "key": "t476.f",
+   "voice": "F",
+   "text": "Che",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.3",
+   "file": "gn-sound-try.js",
+   "order": 476
+  },
+  {
+   "key": "t477.f",
+   "voice": "F",
+   "text": "Nde",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.3",
+   "file": "gn-sound-try.js",
+   "order": 477
+  },
+  {
+   "key": "t478.f",
+   "voice": "F",
+   "text": "eguerúna",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.4",
+   "file": "gn-sound-try.js",
+   "order": 478
+  },
+  {
+   "key": "t479.f",
+   "voice": "F",
+   "text": "eguerumína",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.4",
+   "file": "gn-sound-try.js",
+   "order": 479
+  },
+  {
+   "key": "t480.f",
+   "voice": "F",
+   "text": "ehechami",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.4",
+   "file": "gn-sound-try.js",
+   "order": 480
+  },
+  {
+   "key": "t481.f",
+   "voice": "F",
+   "text": "ehechamína",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.4",
+   "file": "gn-sound-try.js",
+   "order": 481
+  },
+  {
+   "key": "t482.f",
+   "voice": "F",
+   "text": "eremi",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.4",
+   "file": "gn-sound-try.js",
+   "order": 482
+  },
+  {
+   "key": "t483.f",
+   "voice": "F",
+   "text": "eremína",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.4",
+   "file": "gn-sound-try.js",
+   "order": 483
+  },
+  {
+   "key": "t484.f",
+   "voice": "F",
+   "text": "g̃uarã",
+   "es": "",
+   "lang": "gn",
+   "where": "pair · day 8.5",
+   "file": "gn-sound-try.js",
+   "order": 484
+  },
+  {
+   "key": "t485.f",
+   "voice": "F",
+   "text": "Guãpa.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · guampa",
+   "file": "gn-sound-try.js",
+   "order": 485
+  },
+  {
+   "key": "t486.m",
+   "voice": "M",
+   "text": "Guãpa.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · guampa",
+   "file": "gn-sound-try.js",
+   "order": 486
+  },
+  {
+   "key": "t487.f",
+   "voice": "F",
+   "text": "Aipota peteĩ guampa.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · guampa",
+   "file": "gn-sound-try.js",
+   "order": 487
+  },
+  {
+   "key": "t488.m",
+   "voice": "M",
+   "text": "Aipota peteĩ guampa.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · guampa",
+   "file": "gn-sound-try.js",
+   "order": 488
+  },
+  {
+   "key": "t489.f",
+   "voice": "F",
+   "text": "Aipota peteĩ guãpa.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · guampa",
+   "file": "gn-sound-try.js",
+   "order": 489
+  },
+  {
+   "key": "t490.m",
+   "voice": "M",
+   "text": "Aipota peteĩ guãpa.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · guampa",
+   "file": "gn-sound-try.js",
+   "order": 490
+  },
+  {
+   "key": "t491.f",
+   "voice": "F",
+   "text": "Arro.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · arro",
+   "file": "gn-sound-try.js",
+   "order": 491
+  },
+  {
+   "key": "t492.m",
+   "voice": "M",
+   "text": "Arro.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · arro",
+   "file": "gn-sound-try.js",
+   "order": 492
+  },
+  {
+   "key": "t493.f",
+   "voice": "F",
+   "text": "Aipota arro.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · arro",
+   "file": "gn-sound-try.js",
+   "order": 493
+  },
+  {
+   "key": "t494.m",
+   "voice": "M",
+   "text": "Aipota arro.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · arro",
+   "file": "gn-sound-try.js",
+   "order": 494
+  },
+  {
+   "key": "t495.f",
+   "voice": "F",
+   "text": "Hepy.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · h",
+   "file": "gn-sound-try.js",
+   "order": 495
+  },
+  {
+   "key": "t496.f",
+   "voice": "F",
+   "text": "Heta.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · h",
+   "file": "gn-sound-try.js",
+   "order": 496
+  },
+  {
+   "key": "t497.f",
+   "voice": "F",
+   "text": "Tatakua.",
+   "es": "",
+   "lang": "gn",
+   "where": "extra · tatakua",
+   "file": "gn-sound-try.js",
+   "order": 497
+  }
+ ]
+}

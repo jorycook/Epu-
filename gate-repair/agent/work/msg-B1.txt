@@ -1,0 +1,29 @@
+Two open tabs of the app no longer undo each other
+
+A learner who has the app open in two tabs keeps what they did in each.
+A «lo usé» mark taken back in one tab stays taken back when the other
+tab saves: a tab now adds to the save only what the learner did in it
+since it last read or wrote, for the marks of use, the words written
+and the days with study alike, and every count on a screen is reckoned
+from what was saved.
+
+When everything is erased in one tab, or a progress code is pasted
+there, any other tab stops at once, on whatever screen it was (a day's
+page, a lesson, a week test, a part of the level exam, a question being
+heard), saves nothing of the progress it held and opens again on what
+is stored: the goal's first question after an erase. A tab that was not
+told finds out when it next saves or is shown again. The save carries a
+mark of the progress it belongs to (born), which an erase and a paste
+renew. «Deshacer» in the tab that erased or pasted is withdrawn once
+the other tab has saved something on the new start.
+
+The page of a rule is saved together with its day, so a second tab on
+another day no longer leaves one day's rule opening on the page of
+another's.
+
+The flows test has new steps for all of this (R15, R16 and R17 for the
+tabs, K7 for a test or an exam part under way, L18 for a heard
+question), each seen failing on the build before the repair.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

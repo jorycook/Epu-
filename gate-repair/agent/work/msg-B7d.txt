@@ -1,0 +1,16 @@
+Progreso's «Practicar» no longer lands on «En preparación» when the week test is next
+
+When an area is under the line and the session in use is a week test still
+to take, the step on Progreso now says «Sigue la prueba de la semana: la
+vuelve a medir.» and its button, «A la prueba», opens the test's own page.
+Before, «Practicar» opened the practice of that session, and a week test has
+none, so the learner read that the practice of the day was not written yet.
+A pick left on a test that already has its result leads to the practice of
+the next day instead.
+
+The flows test walks it (part R, the step for an area under the line with a
+week test in use), the platform test looks at the state on both phones, and
+the boards' notes tell the rule.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0192U6tsYBxVkFu19qNut2up

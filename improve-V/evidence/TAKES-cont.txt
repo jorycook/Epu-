@@ -1,0 +1,45 @@
+[F] vosa                 P 000000 OUT | MIN 000100 | A0 000100 | A10 000000 OUT | A20 000000 OUT
+[F] viru                 P 000001 | MIN 111111 | A0 000101 | A10 000000 OUT | A20 000000 OUT
+[F] vaka                 P 102 | MIN 12 | A0 111010 | A10 000000 OUT | A20 000000 OUT
+[F] vy'a guasu           P 000000 OUT | MIN 212 | A0 010101 | A10 000000 OUT | A20 000000 OUT
+[F] vúrro                P 000000 OUT | MIN 000000 OUT | A0 000000 OUT | A10 000000 OUT | A20 000000 OUT
+[F] voi                  P 100111 | MIN 1002 | A0 000110 | A10 000000 OUT | A20 000000 OUT
+[F] vera                 P 100000 | MIN 000000 OUT | A0 000000 OUT | A10 000000 OUT | A20 000000 OUT
+[F] sa'i                 P 111111 | MIN 112 | A0 2 | A10 2 | A20 110001
+[F] so'o                 P 001001 | MIN 2 | A0 2 | A10 111111 | A20 001111
+[F] sevói                P 112111 | MIN 211111 | A0 100010 | A10 000100 | A20 000000 OUT
+[F] sópa                 P 111121 | MIN 222221 | A0 221221 | A10 101000 | A20 000000 OUT
+[F] sa'yju               P 1102 | MIN 111111 | A0 111111 | A10 111111 | A20 110001
+[F] sy                   P 111111 | MIN 111111 | A0 101101 | A10 111100 | A20 100000
+[F] ñu                   P 111111 | MIN 000000 OUT | A0 000000 OUT | A10 000000 OUT | A20 000000 OUT
+[F] ñúme                 P 000000 OUT | MIN 110101 | A0 000001 | A10 000000 OUT | A20 000000 OUT
+[F] ñemuhára             P 000000 OUT | MIN 2 | A0 2 | A10 2 | A20 011001
+[F] ñe'ẽ                 P 02 | MIN 12 | A0 2 | A10 12 | A20 02
+[F] ñandu                P 02 | MIN 0002 | A0 2 | A10 000110 | A20 000000 OUT
+[F] he                   P 122222 | MIN 2 | A0 2 | A10 222222 | A20 212
+[F] hũ                   P 001010 | MIN 222222 | A0 222222 | A10 222222 | A20 222212
+[F] hi'ag̃ui             P 000110 | MIN 101111 | A0 101111 | A10 101101 | A20 101101
+[F] ha'eño               P 011000 | MIN 000000 OUT | A0 000000 OUT | A10 000000 OUT | A20 000000 OUT
+[F] haku                 P 222222 | MIN 12 | A0 0112 | A10 0012 | A20 000000 OUT
+[F] he'ẽ                 P 22 | MIN 02 | A0 2 | A10 12 | A20 000110
+[F] chero'y              P 000000 OUT | MIN 010111 | A0 010111 | A10 000000 OUT | A20 000010
+[F] chipa                P 22 | MIN 000000 OUT | A0 010100 | A10 000000 OUT | A20 000000 OUT
+[F] chemandu'a           P 222002 | MIN 000000 OUT | A0 000000 OUT | A10 000000 OUT | A20 000000 OUT
+[F] mante                P 2 | MIN 2 | A0 2 | A10 02 | A20 000000 OUT
+[F] mesa                 P 111211 | MIN 111112 | A0 12 | A10 0012 | A20 000010
+[F] mbo'y                P 002 | MIN 110100 | A0 011111 | A10 000000 OUT | A20 000000 OUT
+[F] mboy                 P 01112 | MIN 000001 | A0 001000 | A10 000000 OUT | A20 001000
+[F] nde réra             P 122221 | MIN 202111 | A0 212112 | A10 110001 | A20 000000 OUT
+[F] ndaipóri             P 2 | MIN 2 | A0 2 | A10 100000 | A20 000000 OUT
+[M] Vosa.                P 000000 OUT | MIN 000000 OUT | A0 000000 OUT | A10 000000 OUT | A20 000000 OUT
+[M] Viru.                P 010101 | MIN 2 | A0 111010 | A10 010010 | A20 000000 OUT
+
+ch  P rows 3 kept 2 both 2 none 8/14 | MIN rows 3 kept 1 both 0 none 14/18 | A0 rows 3 kept 2 both 0 none 12/18 | A10 rows 3 kept 0 both 0 none 18/18 | A20 rows 3 kept 1 both 0 none 17/18
+h   P rows 6 kept 6 both 3 none 12/32 | MIN rows 6 kept 5 both 4 none 8/23 | A0 rows 6 kept 5 both 4 none 8/24 | A10 rows 6 kept 5 both 4 none 10/30 | A20 rows 6 kept 4 both 2 none 18/33
+m   P rows 2 kept 2 both 2 none 0/7 | MIN rows 2 kept 2 both 2 none 0/7 | A0 rows 2 kept 2 both 2 none 0/3 | A10 rows 2 kept 2 both 2 none 3/6 | A20 rows 2 kept 1 both 0 none 11/12
+mb  P rows 2 kept 2 both 2 none 3/8 | MIN rows 2 kept 2 both 0 none 8/12 | A0 rows 2 kept 2 both 0 none 6/12 | A10 rows 2 kept 0 both 0 none 12/12 | A20 rows 2 kept 1 both 0 none 11/12
+nd  P rows 2 kept 2 both 2 none 0/7 | MIN rows 2 kept 2 both 2 none 1/7 | A0 rows 2 kept 2 both 2 none 0/7 | A10 rows 2 kept 2 both 0 none 8/12 | A20 rows 2 kept 0 both 0 none 12/12
+s   P rows 6 kept 6 both 3 none 5/34 | MIN rows 6 kept 6 both 4 none 0/28 | A0 rows 6 kept 6 both 3 none 6/26 | A10 rows 6 kept 6 both 1 none 11/31 | A20 rows 6 kept 4 both 0 none 25/36
+v   P rows 9 kept 5 both 1 none 40/51 | MIN rows 9 kept 6 both 4 none 25/40 | A0 rows 9 kept 6 both 0 none 38/54 | A10 rows 9 kept 1 both 0 none 52/54 | A20 rows 9 kept 0 both 0 none 54/54
+ñ   P rows 5 kept 3 both 2 none 14/22 | MIN rows 5 kept 4 both 3 none 11/19 | A0 rows 5 kept 4 both 3 none 11/15 | A10 rows 5 kept 3 both 2 none 16/21 | A20 rows 5 kept 2 both 1 none 22/26
+all P rows 35 kept 28 both 17 none 82/175 | MIN rows 35 kept 28 both 19 none 67/154 | A0 rows 35 kept 29 both 14 none 81/159 | A10 rows 35 kept 19 both 9 none 130/184 | A20 rows 35 kept 13 both 3 none 170/203

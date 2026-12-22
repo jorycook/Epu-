@@ -1,0 +1,33 @@
+[F] roju                 OLD 000000 OUT «rodu»/«rolu» «nogu»/«roduu» «royru»/«ronnu» «rogyu»/«rovvu» «noyu»/«ronvu» «royu»/«ronu»
+      D 100101 «roju»/«proju» «yoju»/«proju» «moju»/«prondu» «roju»/«rdu» «aondu»/«rondu» «roju»/«prdu»
+[F] roho                 OLD 000000 OUT «yrogo»/«loo» «noho»/«loho» «mroho»/«loho» «nogoo»/«loro» «cogo»/«loro» «yoho»/«loho»
+      D 010000 «koho»/«rojo» «moho»/«roho» «moho»/«rojo» «yoho»/«loho» «loho»/«loho» «moho»/«sroho»
+[F] ru                   OLD 101000 «yru»/«ru» «ndou»/«lu» «yru»/«ru» «ndu»/«lu» «ndou»/«du» «pytou»/«jeto»
+      D 100100 «ydu»/«ru» «yu»/«lu» «du»/«du» «ydu»/«ru» «ydu»/«lu» «yu»/«lu»
+[F] ro'y                 OLD 000000 OUT «yo'y»/«lo'y» «ndohy»/«lohy» «nohy»/«lohy» «yo'yy»/«lo'y» «nohy»/«lohy» «yo'y»/«loy»
+      D 010111 «yo'y»/«loy» «yo'y»/«ro'y» «mo'y»/«pro'y» «yo'y»/«ro'y» «mo'y»/«ro'y» «mo'y»/«ro'y»
+[F] reju                 OLD 001011 «neiju»/«regu» «yju»/«eju» «ndairu»/«reju» «ndeju»/«reyu» «neiju»/«reju» «reju»/«redu»
+      D 000100 «neju»/«jreju» «yeju»/«jreju» «yeju»/«jreju» «teu»/«reju» «neju»/«jreju» «neju»/«céreju»
+[F] ryguasu              OLD 101010 «ndeyguasu»/«ry guasu» «ndeyguasu»/«ndy guasu» «ndeyguasu»/«ry guasu» «ndeyguasu»/«ndy guasu» «ndayguasu»/«ry guasu» «ndyyguasu»/«ly guasu»
+      D 101111 «yyguasu»/«ryguasu» «pyguasu»/«yryguasu» «yyguasu»/«ryguasu» «yyguasu»/«ryguasu» «pyguasu»/«ryguasu» «yyguasu»/«ryguasu»
+[F] réra                 OLD 001011 «ndéra»/«véra» «yera»/«léra» «yéra»/«réra» «yéra»/«léra» «yléra»/«réra» «yéra»/«réra»
+      D 010000 «yera»/«fléra» «yera»/«réra» «yera»/«véra» «yera»/«liéra» «cera»/«léra» «yera»/«béra»
+[F] róga                 OLD 110011 «ndogaa»/«roga» «ndogaa»/«roga» «ndova»/«rova» «ndoga»/«loa» «ndogaa»/«roga» «ndoga»/«roga»
+      D 112121 «roga»/«prouga» «roga»/«proga» «roga»/«roga» «roga»/«rouga» «roga»/«roga» «rouga»/«roga»
+[F] rehe                 OLD 000000 OUT «ndehe»/«dehé» «ndehe»/«léhé» «ndehe»/«dehe» «ndehe»/«vehé» «ndeihe»/«léhe» «ehe»/«ehé»
+      D 01112 «eehe»/«lehe» «eehe»/«rehe» «aehe»/«rehe» «aehe»/«réhe» «rehe»/«rehe»
+[F] rupi                 OLD 000000 OUT «ndupi»/«dupi» «ndupi»/«dupi» «ndupi»/«dupi» «ndupi»/«dupi» «ndupi»/«lupi» «ndupi»/«dupi»
+      D 000000 OUT «uupi»/«lupi» «iupi»/«supi» «yupi»/«lupi» «uupi»/«lupi» «kupi»/«lupi» «kupi»/«lupi»
+[F] ryguasu rupi'a       OLD 010000 «ndayguasu rupiha»/«ry guasu rupia» «ndyguasu rupi'a»/«ry guasu rupi'ã» «ndyguasu rupi 'aa»/«ndy guasu rupi áa» «ndoiguasu rupi'a»/«ndy guasu rupi'ã» «ndyyguasu rupi'a»/«ndy guasu rupi'a» «ndayguasú rupi'aa»/«ndy guasu rupi'a»
+      D 111111 «pyyguasu rupi'a»/«ryguasu rupi'a» «pygvuasú rupi'a»/«ryguasu rupi'a» «pyyguasu rupi'a»/«ryguasu rupi'a» «pyguasu rupi'a»/«ryguasu rupi'a» «pyguasú rupi'a»/«ryguasu rupi'a» «pyvasu rupi'a»/«ryguasu rupi'a»
+[F] rohayhu              OLD 000110 «ndohayhu»/«lohaju» «ndohayhu»/«lohayhu» «yohayhu»/«lohayhu» «lohayhu»/«roháyhu» «lohayhu»/«rohayhu» «le ohayhu»/«ve o hayhu»
+      D 02 «mohayhu»/«prohayhu» «rohayhu»/«rohayhu»
+[M] Reju.                OLD 000100 «rei'u»/«re'u» «reiju»/«redu» «neiju»/«regu» «reju»/«redu» «rei'u»/«réidu» «veitu»/«redu»
+      D 010000 «neiru»/«réiu» «teiju»/«reju» «neru»/«leru» «neju»/«léno» «teju»/«peju» «teñu»/«peñop»
+[M] Roho.                OLD 000000 OUT «rohoo»/«loho» «ndo»/«lo» «yovo»/«loo» «mohoo»/«loho» «novo»/«rohoo» «rovoo»/«rooo»
+      D 000010 «muhu»/«lucu» «muhu»/«ruhu» «muhu»/«rojo» «moku»/«loro» «muhu»/«roho» «muhu»/«lucu»
+[M] Ru.                  OLD 000000 OUT «ndu»/«lu» «you»/«rup» «ndou»/«lu» «you»/«rug» «ndu»/«lup» «yu»/«lu»
+      D 000000 OUT «yru»/«du» «yru»/«tu» «yu»/«du» «yu»/«mo» «yru»/«lu» «ndu»/«du»
+
+r   OLD rows 15 kept 8 both 0 none 71/90 | D rows 15 kept 13 both 3 none 49/85
+all OLD rows 15 kept 8 both 0 none 71/90 | D rows 15 kept 13 both 3 none 49/85

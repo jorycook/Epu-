@@ -1,0 +1,14 @@
+pause  kept 21 of 36 · takes 191 · takes with one exact 27 · both exact 6 · left out: vosa, guata, achegety, vy'a guasu, roju, roho, ro'y, ñúme, ñemuhára, chero'y, ha'eño, hũ, Reju., Guãpa., Roho.
+soft   kept 28 of 36 · takes 173 · takes with one exact 40 · both exact 12 · left out: achegety, roju, roho, reju, ñu, ha'eño, Reju., Roho.
+softF  kept 33 of 36 · takes 170 · takes with one exact 61 · both exact 11 · left out: achegety, chemandu'a, ha'eño
+rOLD   kept 8 of 15 · takes 90 · takes with one exact 10 · both exact 0 · left out: roju, roho, ro'y, rehe, rupi, Roho., Ru.
+rD     kept 13 of 15 · takes 85 · takes with one exact 29 · both exact 2 · left out: rupi, Ru.
+rE     kept 13 of 15 · takes 87 · takes with one exact 30 · both exact 1 · left out: roju, Roho.
+rF     kept 13 of 15 · takes 88 · takes with one exact 33 · both exact 1 · left out: Reju., Roho.
+rG     kept 7 of 15 · takes 90 · takes with one exact 16 · both exact 0 · left out: roju, roho, reju, réra, róga, rupi, Reju., Roho.
+rB     kept 6 of 15 · takes 90 · takes with one exact 21 · both exact 0 · left out: roju, roho, ro'y, reju, réra, róga, rohayhu, Reju., Roho.
+rC     kept 1 of 15 · takes 90 · takes with one exact 4 · both exact 0 · left out: roju, roho, ru, ro'y, reju, ryguasu, réra, róga, rehe, rupi, ryguasu rupi'a, rohayhu, Reju., Roho.
+bOLD    F one word: 125 rows, median 142 Hz, 0.64 s · two words: 85 rows, 143 Hz, 1 s
+bOLD    M one word: 3 rows, median 130 Hz, 0.76 s · two words: 24 rows, 133 Hz, 1.12 s
+bNEWF   F one word: 125 rows, median 110 Hz, 0.56 s · two words: 85 rows, 131 Hz, 0.97 s
+bNEWF   M one word: 3 rows, median 104 Hz, 0.67 s · two words: 24 rows, 126 Hz, 1.09 s

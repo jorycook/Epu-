@@ -1,0 +1,302 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "deep seed search",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 29,
+ "clips": [
+  {
+   "key": "deep01.f",
+   "voice": "F",
+   "text": "viru",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "deep02.f",
+   "voice": "F",
+   "text": "vosa",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "deep03.f",
+   "voice": "F",
+   "text": "gueteri",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "deep04.f",
+   "voice": "F",
+   "text": "vy'a guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "deep05.f",
+   "voice": "F",
+   "text": "ha'eño",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "deep06.f",
+   "voice": "F",
+   "text": "guampa",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "deep07.f",
+   "voice": "F",
+   "text": "achegety",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "deep08.f",
+   "voice": "F",
+   "text": "vaka",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "deep09.f",
+   "voice": "F",
+   "text": "kílo",
+   "es": "",
+   "lang": "gn",
+   "where": "word",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "deep10.f",
+   "voice": "F",
+   "text": "aháta",
+   "es": "",
+   "lang": "gn",
+   "where": "pair",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "deep11.f",
+   "voice": "F",
+   "text": "guata",
+   "es": "",
+   "lang": "gn",
+   "where": "pair",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "deep12.f",
+   "voice": "F",
+   "text": "kurusu",
+   "es": "",
+   "lang": "gn",
+   "where": "pair",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "deep13.f",
+   "voice": "F",
+   "text": "Tania ndive",
+   "es": "",
+   "lang": "gn",
+   "where": "pair",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "deep14.f",
+   "voice": "F",
+   "text": "Nde reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "pair",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "deep15.f",
+   "voice": "F",
+   "text": "eguerúna",
+   "es": "",
+   "lang": "gn",
+   "where": "pair",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "deep16.f",
+   "voice": "F",
+   "text": "g̃uarã",
+   "es": "",
+   "lang": "gn",
+   "where": "pair",
+   "file": "gn-sound-try.js",
+   "order": 16
+  },
+  {
+   "key": "deep17.f",
+   "voice": "F",
+   "text": "Ag̃aite ajúta.",
+   "es": "",
+   "lang": "gn",
+   "where": "example",
+   "file": "gn-sound-try.js",
+   "order": 17
+  },
+  {
+   "key": "deep18.f",
+   "voice": "F",
+   "text": "Ha'use mbeju.",
+   "es": "",
+   "lang": "gn",
+   "where": "example",
+   "file": "gn-sound-try.js",
+   "order": 18
+  },
+  {
+   "key": "deep19.f",
+   "voice": "F",
+   "text": "Epu'ãke!",
+   "es": "",
+   "lang": "gn",
+   "where": "example",
+   "file": "gn-sound-try.js",
+   "order": 19
+  },
+  {
+   "key": "deep20.f",
+   "voice": "F",
+   "text": "Eguerúna y.",
+   "es": "",
+   "lang": "gn",
+   "where": "example",
+   "file": "gn-sound-try.js",
+   "order": 20
+  },
+  {
+   "key": "deep21.f",
+   "voice": "F",
+   "text": "Jahápy, Ana!",
+   "es": "",
+   "lang": "gn",
+   "where": "example",
+   "file": "gn-sound-try.js",
+   "order": 21
+  },
+  {
+   "key": "deep22.m",
+   "voice": "M",
+   "text": "Eguerúna y.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue",
+   "file": "gn-sound-try.js",
+   "order": 22
+  },
+  {
+   "key": "deep23.m",
+   "voice": "M",
+   "text": "Jahápy, Ana!",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue",
+   "file": "gn-sound-try.js",
+   "order": 23
+  },
+  {
+   "key": "deep24.m",
+   "voice": "M",
+   "text": "Aguyje.",
+   "es": "",
+   "lang": "gn",
+   "where": "dialogue",
+   "file": "gn-sound-try.js",
+   "order": 24
+  },
+  {
+   "key": "deep25.f",
+   "voice": "F",
+   "text": "pe vosa",
+   "es": "",
+   "lang": "gn",
+   "where": "frame",
+   "file": "gn-sound-try.js",
+   "order": 25
+  },
+  {
+   "key": "deep26.f",
+   "voice": "F",
+   "text": "ko vosa",
+   "es": "",
+   "lang": "gn",
+   "where": "frame",
+   "file": "gn-sound-try.js",
+   "order": 26
+  },
+  {
+   "key": "deep27.f",
+   "voice": "F",
+   "text": "che viru",
+   "es": "",
+   "lang": "gn",
+   "where": "frame",
+   "file": "gn-sound-try.js",
+   "order": 27
+  },
+  {
+   "key": "deep28.f",
+   "voice": "F",
+   "text": "ko guampa",
+   "es": "",
+   "lang": "gn",
+   "where": "frame",
+   "file": "gn-sound-try.js",
+   "order": 28
+  },
+  {
+   "key": "deep29.f",
+   "voice": "F",
+   "text": "Eguerúna y, Ana.",
+   "es": "",
+   "lang": "gn",
+   "where": "frame",
+   "file": "gn-sound-try.js",
+   "order": 29
+  }
+ ]
+}
