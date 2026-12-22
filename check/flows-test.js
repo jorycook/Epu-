@@ -12389,13 +12389,13 @@ async function partL(browser) {
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
    run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
    run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
-   says that the date changed. The whole run is given 80 minutes (it takes about 66), one or two parts 35 (the two
-   longest, K and R, take about 30 together). */
+   says that the date changed. The whole run is given 100 minutes, one or two parts 50 (the usage note at the top
+   says what the run and its two longest parts, K and R, take). */
 const dateOf = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 async function pastMidnight() {
   const now = new Date();
   const left = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
-  const need = (ONLY.length && ONLY.length <= 2 ? 35 : 80) * 6e4;
+  const need = (ONLY.length && ONLY.length <= 2 ? 50 : 100) * 6e4;
   if (left > need || process.env.FLOWS_NOWAIT) return;
   console.log(`midnight is ${Math.ceil(left / 6e4)} minute(s) away and this run counts days: it starts when the date has changed (FLOWS_NOWAIT=1 starts at once)`);
   await new Promise((r) => setTimeout(r, left + 5000));
