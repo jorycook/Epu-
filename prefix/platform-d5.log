@@ -1,0 +1,53 @@
+platform checks: /home/user/epu-/epua-app/dist-land (Epu'ã 0.1 · 2026-12-22 · a84788), sw version a8478825b9, 35 files listed
+served at http://localhost:39447/Epu-/ (test hooks) and https://127.0.0.2:39495/Epu-/ (production path); screenshots in /tmp/claude-0/s/063964463969/scratchpad/prefix/out/platform-d5
+
+== screens: 390x844 roots, nothing out of the frame, taps of 44x44, fonts used, lang
+  ..   a second learner for the screens: in week 6 (a1u06d5 open, a mistake at a1u06d1.d1)
+  ..   15 more states looked at: a learner back after days and behind the plan (with a weak area, and past the date), and one at the end of the written path (with a long review)
+  ..   17 more states looked at: the week path by its arrows and its callout's names, the level's map, the notebook's «Mis palabras» and «Reglas», a rule looked up, the words asked back
+  ..   132 states of «saying it yourself, and the good moments» and of «exams and the clock» looked at on both phones in 381 s (36 written days, 6 whole units; 0 cut-offs at 375x667)
+  ..   crawl: 86 more states in 249 s
+  WARN Progress walk: "WhatsApp" › "Hablar" › "Repetí y comparáDecí el " › "Ñepyrũ · Empezar" (now Hablar): decoration runs past the frame (clipped by it) | div "" l=64 r=201 t=-68 b=-54 (in a game window) ; div "Mba'éichapa nderéra?" l=10 r=278 t=-49 b=54 (in a game window) ; div "Mba'éichapa nde" l=30 r=258 t=-30 b=2 (in a game window) ; span "Mba'éichapa nde" l=30 r=258 t=-37 b=9 (in a game window)
+  WARN Progress walk: "WhatsApp" › "Hablar" › "Repetí y comparáDecí el " › "Ñepyrũ · Empezar" › "Decir la frase en voz al" (now Hablar): decoration runs past the frame (clipped by it) | div "" l=64 r=201 t=-68 b=-54 (in a game window) ; div "Mba'éichapa nderéra?" l=10 r=278 t=-49 b=54 (in a game window) ; div "Mba'éichapa nde" l=30 r=258 t=-30 b=2 (in a game window) ; span "Mba'éichapa nde" l=30 r=258 t=-37 b=9 (in a game window)
+  WARN Escribir walk: "a" › "u": decoration runs past the frame (clipped by it) | div "ñande" l=378 r=450 t=214 b=265 (in a game window) ; span "ñande" l=388 r=441 t=225 b=254 (in a game window) ; span "ñande" l=388 r=441 t=225 b=254 (in a game window) ; "ñande" hidden by 68.5 px in a div of 354x256 (overflow hidden/hidden) (in a game window)
+  WARN Escribir walk: "a" › "u" › "d" › "r" › "a" › "u nasal" › "Mayúscula": decoration runs past the frame (clipped by it) | div "ñande" l=356 r=428 t=214 b=265 (in a game window) ; span "ñande" l=366 r=419 t=225 b=254 (in a game window) ; span "ñande" l=366 r=419 t=225 b=254 (in a game window) ; "ñande" cut by 46.6 px in a div of 354x256 (overflow hidden/hidden) (in a game window)
+  WARN Escribir walk: "a" › "u" › "d" › "r" › "a" › "u nasal" › "Mayúscula" › "z": decoration runs past the frame (clipped by it) | div "ñande" l=351 r=423 t=214 b=265 (in a game window) ; span "ñande" l=361 r=413 t=225 b=254 (in a game window) ; span "ñande" l=361 r=413 t=225 b=254 (in a game window) ; "ñande" cut by 41.4 px in a div of 354x256 (overflow hidden/hidden) (in a game window)
+  ..   walk: 59 more states in 105 s
+  ..   inspected 373 states of 21 screens; fonts used: Nunito-ExtraBold 66207, Nunito-Bold 40109, Nunito-Medium 80815, EpuaText-Bold 9509, EpuaText-Regular 14066
+  ok   Reading: a tap in the gap beside "ha" (18.2 px wide) opens its meaning
+  ok   Reading (in week 6): a tap in the gap beside "Ko" (19.1 px wide) opens its meaning
+  ok   Leer: a finger held in the gap beside "ha" (22.4 px wide) holds that phrase
+  WARN 22 words in running text are 44 px tall but narrower than 44 (inline targets; the gap beside them reaches them) | Reading | button "Ore" 26.9x44 ; Reading | button "che" 25.7x44 ; Reading | button "ha" 18.2x44 ; Reading | button "Ha" 20.5x44 ; Reading | button "nde" 27.1x44 ; Reading | button "Ko" 19.1x44 ; Reading | button "aháta" 42.7x44 ; Reading | button "so'o" 30.1x44
+  WARN 27 keys of the keyboard's ten-key rows are narrower than 44 (as the system keyboard's are) | Escribir | button "q" 34.6x50 ; Escribir | button "w" 34.6x50 ; Escribir | button "e" 34.6x50 ; Escribir | button "r" 34.6x50 ; Escribir | button "t" 34.6x50 ; Escribir | button "y, vocal guaraní" 34.6x50
+  WARN 41 of the course's Spanish strings quote Guarani with no lang="gn" (the content format has no markup for Guarani inside Spanish yet)
+       Teach | "Mba'éichapa lleva tilde en la é, porque el acento va ahí. Si"   [Teach (fresh)]
+       Compare | "Pide un dato · -pa en moõ"   [Compare (part way)]
+       Words | "a, e, i, o, u suenan como en castellano, y la y es la sexta "   [Words (fresh)]
+       Words | "El puso (') es una letra del alfabeto: un corte breve de la "   [Words (part way)]
+       Reading | "Buscá so'o mbichy, «asado»: la línea empieza con el día. Des"   [Reading (in week 6)]
+       Review | "Rosa pregunta cómo anda Juan, y él responde Iporã, «bien»."   [Review (the rule offered under a verdict)]
+       Drill | "Rosa pregunta cómo anda Juan, y él responde Iporã, «bien»."   [Drill (a right answer, the first day)]
+       Drill | "reiko es «andás», hablando de vos, como en Mba'éichapa reiko"   [Drill (a right answer, the other reasons open, the first day)]
+       Drill | "Mba'éichapa es la pregunta de Rosa. Juan tiene que responder"   [Drill (a right answer, the other reasons open, the first day)]
+       Drill | "Rosa le habla a Juan, de vos a vos, y de un estado: nde- + p"   [Drill (a right answer, the longest question, a1u03d6.d3)]
+       Drill | "Re- es el «vos» de las acciones, como en rekaru, «comés». Po"   [Drill (a right answer, the other reasons open, the longest question, a1u03d6.d3)]
+       Drill | "I- es «él, ella»: Ipochýpa pregunta si otra persona está eno"   [Drill (a right answer, the other reasons open, the longest question, a1u03d6.d3)]
+       Drill | "Ne- reemplaza a nde- solo antes de una palabra nasal, como n"   [Drill (a right answer, the other reasons open, the longest question, a1u03d6.d3)]
+       Exam | "Lo subrayado es la respuesta de Juan. Iporã es «bien», y ha "   [Exam (the result, «Avisar» with the line to copy by hand)]
+       Exam | "Jajotopáta es «nos vemos»: la -ta habla de lo que va a pasar"   [Exam (the result, «Avisar» with the line to copy by hand)]
+       Exam | "Maitei es un saludo cordial: «hola», «saludos». Perdón es Ch"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "Mba'éichapa nde ka'aru? es el saludo de la tarde: «buenas ta"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "Gracias es Aguyje, con y, la sexta vocal. Aguije la cambia p"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "Perdón es Cheñyrõmi: lleva ñ, la vocal y y la o nasal õ. Che"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "En la foto está la mamá de Ana: che sy, «mi mamá». Che ru es"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+  WARN 38 aria-labels hold Guarani inside a Spanish label (a screen reader reads them with the Spanish voice; an attribute cannot carry lang) | Today | aria-label "Gramática: Mba'éichapa? · Iporã / Jajotopáta. Abrir la regla" ; Today | aria-label "Gramática: -pa / Mba'épa. Abrir la regla" ; Compare | aria-label "Mba'éichapa, Rosa?" ; Compare | aria-label "Iporã, ha nde?" ; Compare | aria-label "Héẽ, añe'ẽ." ; Compare | aria-label "Mbo'ehaópe." ; Words | aria-label "ka'a, yerba" ; Words | aria-label "ka'i, mono"
+  WARN 4 states reached inside a screen do not start on an <h1>
+       LevelExam | its first heading is an h2   [LevelExam → part 1 put aside, the pause sheet over the paper]
+       LevelExam | no heading   [LevelExam → part 1 opened again, the line about the time that was left]
+       Placement | no heading   [Placement → "Saltear esta parte"]
+       Hablar | no heading   [Hablar → "Ñepyrũ · Empezar"]
+
+== origin: every request stays on the app's own address
+  ok   21676 requests, 3990 for fonts, all on http://localhost:39447, https://127.0.0.2:39495
+
+PLATFORM TEST PASS (10 warning(s))

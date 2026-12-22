@@ -967,5 +967,24 @@ adversarial verifier (workflow) on the repaired build → fixes → affected sui
   (12 replacements of /epu-/) run from the scratch worktree /tmp/claude-0/s/063964463969/scratchpad/wt-prefix on epua-app/dist-land: the whole test,
   then far days 1 3 4 5 6; lines in /tmp/claude-0/s/063964463969/scratchpad/prefix/all.log. IF 6 x «exit 0»: apply the same replacement to
   /home/user/epu-/check/platform-test.js, commit «The platform test serves the folder as GitHub Pages spells it»,
-  push, then . If not: read /tmp/claude-0/s/063964463969/scratchpad/prefix/platform*.log first.
+  push, then remove the scratch worktree (git worktree remove --force <SPR>/wt-prefix). If not: read /tmp/claude-0/s/063964463969/scratchpad/prefix/platform*.log first.
 - The follow-up of 27 Dec 02:30 UTC (trig_01KcUeMCHW9xoXMETEDipZq1) was reworded (site live, live-test).
+
+## 22:07 UTC 22 Dec — THE PLATFORM TEST SERVES /Epu-/ (test-only change landed); epua-design = d135f5d
+- Background task bety9hbdc ended at 22:03 UTC: 6 x «exit 0» (the whole test 16 min 25 s, then far days 1 3 4 5 6),
+  six times «PLATFORM TEST PASS». Compared with the landing run in small letters (land/suites/platform*.log):
+  the same ok lines (13 for the whole test, 4 for each far day), no FAIL, the same KINDS of warning; only the
+  number of walk warnings moves by one or two (Escribir walk 4 -> 3 on days 3 and 5, no Hablar walk on day 4):
+  those depend on the word a game draws, as in every run before. The fixed counts (aria-labels, strings without
+  lang, keys, inline words) are equal day by day.
+- Applied to /home/user/epu-/check/platform-test.js as a patch of the tested file (cmp: the same file), one
+  sentence in the README (the test serves the build under the site's own folder name), committed and pushed:
+  d135f5d «The platform test serves the folder as GitHub Pages spells it». docs/ NOT touched.
+- Pages deployed d135f5d (deployment 8773258772, success 22:05:56Z); `node check/live-test.js` again: 20 checks
+  passed, 0 failed. No tracked file outside docs/ spells the site's folder in small letters any more, and nothing in
+  docs/ or in epua-app/src names the folder at all (every address is relative).
+- The scratch worktree wt-prefix is removed (its changed file was equal to the committed one). Worktrees now:
+  /home/user/epu- (epua-design), /home/user/epu-iV (imp-V 2800bed), /home/user/epu-u6 (units-6-8 7852e24).
+- prefix/ keeps run.sh, all.log, the six logs and the patch (in the kit); prefix/out (125 MB of screenshots) is NOT
+  in the kit and need not be kept.
+- NOTHING IS RUNNING. No agent workflow until the reset of 27 Dec 02:00 UTC; the follow-up of 02:30 UTC stands.

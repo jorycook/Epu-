@@ -1,0 +1,139 @@
+platform checks: /home/user/epu-/epua-app/dist-land (Epu'ã 0.1 · 2026-12-22 · a84788), sw version a8478825b9, 35 files listed
+served at http://localhost:33725/Epu-/ (test hooks) and https://127.0.0.2:32953/Epu-/ (production path); screenshots in /tmp/claude-0/s/063964463969/scratchpad/prefix/out/platform
+
+== static: the page, the manifest, the icons, the offline list, the typefaces, the licences
+  ok   manifest: 4 icons, start https://jorycook.github.io/Epu-/
+  ..   screens.js 5 screens, 325 kB; screens-more.js 19 screens, 1422 kB
+  ..   answer fields in the screens: Goal input/date, Goal textarea, Install textarea, Progress textarea, Progress textarea, Progress textarea, Exam input/text lang=gn, Review input/text lang=gn, LevelExam textarea lang=gn, LevelExam textarea
+  ..   Nunito lacks ← ↑ → ↓ (where the screens show them, the fallback check in "screens" names them)
+  ok   font files: nunito-500.woff2 166 characters, nunito-700.woff2 166 characters, nunito-800.woff2 166 characters, epuatext-400.woff2 171 characters, epuatext-700.woff2 171 characters
+  ok   licenses.txt: the synthetic voice (facebook/mms-tts-grn, facebook/mms-tts-spa) is credited, under CC BY-NC 4.0, non-commercial
+  ok   licenses.txt: 9658 characters
+
+== fit: the design on each phone, no scroll, no cut-off, no stretch beyond Yaoki's rules
+  ..   375x667 shrink stretch 0.00% top 42 design px left out scale 0.8317, 25.3 px each side, 0 cut-offs
+  ..   375x812 stretch stretch 0.06%, 0 cut-offs
+  ..   390x844 stretch stretch 0.00%, 0 cut-offs
+  ..   393x852 stretch stretch 0.18%, 0 cut-offs
+  ..   402x874 stretch stretch 0.46%, 0 cut-offs
+  ..   414x896 stretch stretch 0.01%, 0 cut-offs
+  ..   428x926 stretch stretch -0.03%, 0 cut-offs
+  ..   430x932 stretch stretch 0.16%, 0 cut-offs
+  ..   440x956 stretch stretch 0.40%, 0 cut-offs
+  ok   fit: 17 more states (the week arrows, the callout's names, the level's map, the notebook's segments, a rule looked up, the words asked back) on 375x667 and 390x844
+  ..   375x647 (iPhone SE from the Home Screen): shrink, stretch 0.00%, all 21 screens
+  ..   375x762 (iPhone 13 mini from the Home Screen): strip, stretch -1.19%
+  ..   390x797 (iPhone 14 from the Home Screen): strip, stretch -0.62%
+  ..   393x793 (iPhone 15/16 from the Home Screen): strip, stretch -1.88%, all 21 screens
+  ..   402x812 (iPhone 16 Pro from the Home Screen): strip, stretch -1.78%
+  ..   414x848 (iPhone 11 from the Home Screen): strip, stretch -0.39%
+  ..   428x879 (iPhone 14 Plus from the Home Screen): strip, stretch -0.13%
+  ..   430x873 (iPhone 15 Pro Max from the Home Screen): strip, stretch -1.27%
+  ..   440x894 (iPhone 16 Pro Max from the Home Screen): strip, stretch -1.20%
+  ..   360x776 (Galaxy A15 from the Home Screen): stretch, stretch -0.40%, all 21 screens
+  ..   360x728 (Galaxy A15, three-button bar): strip, stretch -1.66%
+  ..   412x867 (Pixel 8 from the Home Screen): strip, stretch 0.00%
+  ok   fit: 9 phones x 21 screens, 9 status-bar strips, 3 Android phones, 4 sideways
+
+== install: the Add to Home Screen page on each phone in Safari
+  ..   375x667 iPhone SE: install page fits, the button in view
+  ..   375x812 iPhone 13 mini: install page fits, the button in view
+  ..   390x844 iPhone 14: install page fits, the button in view
+  ..   393x852 iPhone 15/16: install page fits, the button in view
+  ..   402x874 iPhone 16 Pro: install page fits, the button in view
+  ..   414x896 iPhone 11: install page fits, the button in view
+  ..   428x926 iPhone 14 Plus: install page fits, the button in view
+  ..   430x932 iPhone 15 Pro Max: install page fits, the button in view
+  ..   440x956 iPhone 16 Pro Max: install page fits, the button in view
+  ..   375x553 iPhone SE in Safari: install page fits, the button in view
+  ..   390x664 iPhone 14 in Safari: install page fits, the button in view
+  ..   402x692 iPhone 16 Pro in Safari: install page fits, the button in view
+  ..   440x774 iPhone 16 Pro Max in Safari: install page fits, the button in view
+  ..   360x648 Galaxy A15 in Chrome: install page fits, fits, fits
+  ..   412x784 Pixel 8 in Chrome: install page fits, fits, fits
+  ..   360x560 a small Android phone in Chrome: install page fits, fits, fits
+  ..   360x648 Samsung Internet with progress: install page fits
+  ..   360x648 an Android phone, inside another app: install page fits, fits
+  ..   390x664 an iPhone, inside another app: install page fits, fits
+
+== standalone: opened from the Home Screen, the app starts at once
+  ..   first visit: the first screen is shown at 639 ms with the faces it uses in (Nunito 500 loaded, Nunito 700 loaded, Nunito 800 loaded, EpuaText 400 loaded, EpuaText 700 loaded)
+  ..   opened from the stored copy 5 times: EpuaText 700 was in each time the screen was shown (92 ms EpuaText 700 loaded ; 58 ms EpuaText 700 loaded ; 45 ms EpuaText 700 loaded ; 44 ms EpuaText 700 loaded ; 47 ms EpuaText 700 loaded)
+  ok   standalone: 9 ways of opening
+
+== offline: the worker installs, stores every file, and the app works with no connection
+  ..   a first visit: 35 requests to the web host for 3105 kB of files as they are on disk; none asked for twice
+  ..   stored 35 files under epua:/Epu-/:a8478825b9; worker scope http://localhost:33725/Epu-/, updateViaCache imports
+  ..   with a plan: 3 of 9 sound files stored (gn-sound-a1-u01.js, gn-sound-a1-u02.js, gn-sound-sp.js), 1719 kB as they are on disk, each asked for once; not fetched: gn-sound-a1-u03.js, gn-sound-a1-u04.js, gn-sound-a1-u05.js, gn-sound-a1-u06.js, gn-sound-a1-x.js, gn-sound-pl.js
+  ..   offline cold start: the browser tried (and failed) to reach /Epu-/assets/gn-sound-a1-x.js, /Epu-/assets/gn-sound-a1-x.js?h=9f1593717a, /Epu-/sw.js (its update check; the app did not need it)
+  ..   cold start offline: Cuaderno→Notebook, Examen→ExamTab, Progreso→Progress, Camino→Main, Today, Drill
+
+== update: a new build replaces the stored copy
+  ..   new build A up 3.2 s after reopening: Epu'ã 0.1-platform-A · test · a1a1a1
+  ..   slow build B stored and in charge 11.0 s after reopening; the app shows "Epu'ã 0.1-platform-A · test · a1a1a1"
+
+== manifest: as Chromium reads it, installability, the icons' pixels
+  ..   the face reaches 42.5 % of the width from the centre in icon-512.png (the ear) and 25.6 % in its maskable twin; the safe circle is 40 %
+  ok   manifest and icons read by Chromium
+
+== fonts: served by the app, every Guarani letter in the app's own faces
+  ..   tilde of g̃/G̃ (middle as share of the advance; gap above the letter; bottom vs the precomposed vowel's): Nunito 500 g̃ mid 0.5/0.497 gap 9/9 bottom 71/71, G̃ mid 0.535/0.498 gap 7/8 bottom 51/51 | Nunito 700 g̃ mid 0.488/0.503 gap 9/9 bottom 71/71, G̃ mid 0.537/0.491 gap 6/7 bottom 52/52 | Nunito 800 g̃ mid 0.496/0.494 gap 9/9 bottom 71/71, G̃ mid 0.546/0.498 gap 5/5 bottom 53/53 | EpuaText 400 g̃ mid 0.528/0.516 gap 8/8 bottom 71/71, G̃ mid 0.519/0.484 gap 7/9 bottom 50/50 | EpuaText 700 g̃ mid 0.544/0.522 gap 7/7 bottom 72/72, G̃ mid 0.55/0.496 gap 6/8 bottom 51/51
+  ..   typed text: Goal textarea → Nunito-Medium, Install textarea → Nunito-Medium, Progress textarea → Nunito-Medium, Progress textarea → Nunito-Medium, Progress textarea → Nunito-Medium, Exam input → EpuaText-Bold, Review input → EpuaText-Bold, LevelExam textarea → EpuaText-Regular, LevelExam textarea → Nunito-Medium; a plain field → LiberationSans (system)
+  ok   fonts: 37 letters x 5 faces drawn in the app's own faces
+
+== screens: 390x844 roots, nothing out of the frame, taps of 44x44, fonts used, lang
+  ..   a second learner for the screens: in week 6 (a1u06d2 open, a mistake at a1u06d1.d1)
+  ..   15 more states looked at: a learner back after days and behind the plan (with a weak area, and past the date), and one at the end of the written path (with a long review)
+  ..   17 more states looked at: the week path by its arrows and its callout's names, the level's map, the notebook's «Mis palabras» and «Reglas», a rule looked up, the words asked back
+  ..   132 states of «saying it yourself, and the good moments» and of «exams and the clock» looked at on both phones in 371 s (36 written days, 6 whole units; 0 cut-offs at 375x667)
+  ..   crawl: 78 more states in 244 s
+  WARN Progress walk: "WhatsApp" › "Hablar" › "Repetí y comparáDecí el " › "Ñepyrũ · Empezar" (now Hablar): decoration runs past the frame (clipped by it) | div "" l=337 r=392 t=169 b=224 (in a game window) ; svg "" l=337 r=392 t=169 b=224 (in a game window) ; div "" l=64 r=201 t=-68 b=-54 (in a game window) ; div "Mba'éichapa nderéra?" l=10 r=278 t=-49 b=54 (in a game window)
+  WARN Progress walk: "WhatsApp" › "Hablar" › "Repetí y comparáDecí el " › "Ñepyrũ · Empezar" › "Decir la frase en voz al" (now Hablar): decoration runs past the frame (clipped by it) | div "" l=337 r=392 t=169 b=224 (in a game window) ; svg "" l=337 r=392 t=169 b=224 (in a game window) ; div "" l=64 r=201 t=-68 b=-54 (in a game window) ; div "Mba'éichapa nderéra?" l=10 r=278 t=-49 b=54 (in a game window)
+  WARN Escribir walk: "a" › "u": decoration runs past the frame (clipped by it) | div "pytũ" l=379 r=443 t=214 b=265 (in a game window) ; span "pytũ" l=389 r=433 t=223 b=256 (in a game window) ; span "pytũ" l=389 r=433 t=223 b=256 (in a game window) ; "pytũ" hidden by 61.2 px in a div of 354x256 (overflow hidden/hidden) (in a game window)
+  WARN Escribir walk: "a" › "u" › "d" › "r" › "a" › "u nasal" › "Mayúscula": decoration runs past the frame (clipped by it) | div "pytũ" l=357 r=421 t=214 b=265 (in a game window) ; span "pytũ" l=367 r=411 t=223 b=256 (in a game window) ; span "pytũ" l=367 r=411 t=223 b=256 (in a game window) ; "pytũ" cut by 39.1 px in a div of 354x256 (overflow hidden/hidden) (in a game window)
+  WARN Escribir walk: "a" › "u" › "d" › "r" › "a" › "u nasal" › "Mayúscula" › "z": decoration runs past the frame (clipped by it) | div "pytũ" l=352 r=416 t=214 b=265 (in a game window) ; span "pytũ" l=362 r=406 t=223 b=256 (in a game window) ; span "pytũ" l=362 r=406 t=223 b=256 (in a game window) ; "pytũ" cut by 34.1 px in a div of 354x256 (overflow hidden/hidden) (in a game window)
+  WARN Hablar walk: "Escuchá y elegíSuena una" › "Escuchá y elegíSuena una" › "Escuchá y elegíSuena una" › "Ñepyrũ · Empezar" › "térão (una cosa o la otr": decoration runs past the frame (clipped by it) | button "yvytycerro" l=41 r=184 t=-107 b=-10 (in a game window) ; svg "" l=102 r=132 t=-123 b=-104 (in a game window) ; span "yvyty" l=62 r=162 t=-90 b=-44 (in a game window) ; span "yvyty" l=62 r=162 t=-98 b=-36 (in a game window)
+  WARN Hablar walk: "Escuchá y elegíSuena una" › "Escuchá y elegíSuena una" › "Escuchá y elegíSuena una" › "Ñepyrũ · Empezar" › "térão (una cosa o la otr": a box hides text that cannot be scrolled to | "yvyty" hidden by 79.4 px in a section of 390x844 (overflow hidden/hidden) ; "cerro" hidden by 39.7 px in a section of 390x844 (overflow hidden/hidden) ; "yvytu" hidden by 79.4 px in a section of 390x844 (overflow hidden/hidden) ; "viento" hidden by 39.7 px in a section of 390x844 (overflow hidden/hidden)
+  ..   walk: 57 more states in 105 s
+  ..   inspected 363 states of 21 screens; fonts used: Nunito-ExtraBold 63706, Nunito-Bold 38724, Nunito-Medium 76259, EpuaText-Bold 8526, EpuaText-Regular 13240
+  ok   Reading: a tap in the gap beside "ha" (18.2 px wide) opens its meaning
+  ok   Reading (in week 6): a tap in the gap beside "ko" (17 px wide) opens its meaning
+  ok   Leer: a finger held in the gap beside "ha" (22.4 px wide) holds that phrase
+  WARN 19 words in running text are 44 px tall but narrower than 44 (inline targets; the gap beside them reaches them) | Reading | button "Ore" 26.9x44 ; Reading | button "che" 25.7x44 ; Reading | button "ha" 18.2x44 ; Reading | button "Ha" 20.5x44 ; Reading | button "nde" 27.1x44 ; Reading | button "Ko" 19.1x44 ; Reading | button "aháta" 42.7x44 ; Reading | button "kesu" 33.4x44
+  WARN 27 keys of the keyboard's ten-key rows are narrower than 44 (as the system keyboard's are) | Escribir | button "q" 34.6x50 ; Escribir | button "w" 34.6x50 ; Escribir | button "e" 34.6x50 ; Escribir | button "r" 34.6x50 ; Escribir | button "t" 34.6x50 ; Escribir | button "y, vocal guaraní" 34.6x50
+  WARN 42 of the course's Spanish strings quote Guarani with no lang="gn" (the content format has no markup for Guarani inside Spanish yet)
+       Teach | "Mba'éichapa lleva tilde en la é, porque el acento va ahí. Si"   [Teach (fresh)]
+       Compare | "Pide un dato · -pa en moõ"   [Compare (part way)]
+       Words | "a, e, i, o, u suenan como en castellano, y la y es la sexta "   [Words (fresh)]
+       Words | "El puso (') es una letra del alfabeto: un corte breve de la "   [Words (part way)]
+       Review | "Rosa pregunta cómo anda Juan, y él responde Iporã, «bien»."   [Review (the rule offered under a verdict)]
+       Drill | "Rosa pregunta cómo anda Juan, y él responde Iporã, «bien»."   [Drill (a right answer, the first day)]
+       Drill | "reiko es «andás», hablando de vos, como en Mba'éichapa reiko"   [Drill (a right answer, the other reasons open, the first day)]
+       Drill | "Mba'éichapa es la pregunta de Rosa. Juan tiene que responder"   [Drill (a right answer, the other reasons open, the first day)]
+       Drill | "Rosa le habla a Juan, de vos a vos, y de un estado: nde- + p"   [Drill (a right answer, the longest question, a1u03d6.d3)]
+       Drill | "Re- es el «vos» de las acciones, como en rekaru, «comés». Po"   [Drill (a right answer, the other reasons open, the longest question, a1u03d6.d3)]
+       Drill | "I- es «él, ella»: Ipochýpa pregunta si otra persona está eno"   [Drill (a right answer, the other reasons open, the longest question, a1u03d6.d3)]
+       Drill | "Ne- reemplaza a nde- solo antes de una palabra nasal, como n"   [Drill (a right answer, the other reasons open, the longest question, a1u03d6.d3)]
+       Exam | "Lo subrayado es la respuesta de Juan. Iporã es «bien», y ha "   [Exam (the result, «Avisar» with the line to copy by hand)]
+       Exam | "Jajotopáta es «nos vemos»: la -ta habla de lo que va a pasar"   [Exam (the result, «Avisar» with the line to copy by hand)]
+       Exam | "Maitei es un saludo cordial: «hola», «saludos». Perdón es Ch"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "Mba'éichapa nde ka'aru? es el saludo de la tarde: «buenas ta"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "Gracias es Aguyje, con y, la sexta vocal. Aguije la cambia p"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "Perdón es Cheñyrõmi: lleva ñ, la vocal y y la o nasal õ. Che"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "En la foto está la mamá de Ana: che sy, «mi mamá». Che ru es"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+       Exam | "Moõpa es «¿dónde?», y reiko, «vivís»: «¿dónde vivís?». ¿Cómo"   [Exam (the result of a week test, with what was said in the rows of the questions that were read)]
+  WARN 39 aria-labels hold Guarani inside a Spanish label (a screen reader reads them with the Spanish voice; an attribute cannot carry lang) | Today | aria-label "Gramática: Mba'éichapa? · Iporã / Jajotopáta. Abrir la regla" ; Today | aria-label "Gramática: -pa / Mba'épa. Abrir la regla" ; Today | aria-label "Gramática: ahákuri · ohókuri · oúkuri / Mba'épa rejapo ko py" ; Compare | aria-label "Mba'éichapa, Rosa?" ; Compare | aria-label "Iporã, ha nde?" ; Compare | aria-label "Héẽ, añe'ẽ." ; Compare | aria-label "Mbo'ehaópe." ; Words | aria-label "ka'a, yerba"
+  WARN 4 states reached inside a screen do not start on an <h1>
+       LevelExam | its first heading is an h2   [LevelExam → part 1 put aside, the pause sheet over the paper]
+       LevelExam | no heading   [LevelExam → part 1 opened again, the line about the time that was left]
+       Placement | no heading   [Placement → "Saltear esta parte"]
+       Hablar | no heading   [Hablar → "Ñepyrũ · Empezar"]
+
+== origin: every request stays on the app's own address
+  ok   33655 requests, 6135 for fonts, all on http://localhost:33725, https://127.0.0.2:32953, https://127.0.0.2:39411, https://127.0.0.2:44885, http://localhost:41755
+
+PLATFORM TEST PASS (12 warning(s))
+
+real	16m24.748s
+user	2m1.930s
+sys	0m36.573s
