@@ -41,13 +41,13 @@
 // from the screens' own text, which must tag its Guarani.
 //
 // usage: node check/platform-test.js [site folder]       (default: docs/, which is only read, never changed)
-//   It serves the folder itself, as GitHub Pages serves https://jorycook.github.io/epu-/ (under /epu-/, with
+//   It serves the folder itself, as GitHub Pages serves https://jorycook.github.io/Epu-/ (under /Epu-/, with
 //   GitHub's headers: max-age=600, ETag, 304s), three ways:
-//     L  http://localhost:<port>/epu-/   the app's test hooks work here (?gntest&screen=…, ?sw)
-//     P  https://127.0.0.2:<port>/epu-/  the production path: not "local" for gn-app.js, so no test hooks, and the
+//     L  http://localhost:<port>/Epu-/   the app's test hooks work here (?gntest&screen=…, ?sw)
+//     P  https://127.0.0.2:<port>/Epu-/  the production path: not "local" for gn-app.js, so no test hooks, and the
 //                                         offline worker registers by itself, as on GitHub Pages (self-signed
 //                                         certificate, made with openssl at start)
-//     U  https://127.0.0.2:<port>/epu-/  a copy of the folder in a temporary directory, for the update checks
+//     U  https://127.0.0.2:<port>/Epu-/  a copy of the folder in a temporary directory, for the update checks
 //   Chromium stands in for Safari (WebKit cannot run here).
 // env: PLATFORM_OUT  where screenshots go (default check/out/platform), taken at deviceScaleFactor 1
 //      ONLY          a comma list of sections: static,fit,install,standalone,offline,update,manifest,fonts,screens
@@ -73,7 +73,7 @@ const ONLY = (process.env.ONLY || '').split(',').map((s) => s.trim()).filter(Boo
 const CRAWL = process.env.CRAWL === undefined ? 8 : +process.env.CRAWL;
 const WALK = process.env.WALK === undefined ? 10 : +process.env.WALK;
 const FAR_DAY = Math.min(6, Math.max(1, Math.round(+process.env.FAR_DAY) || 2));
-const PREFIX = '/epu-/';
+const PREFIX = '/Epu-/';
 /* saved progress is kept per folder the app is served from */
 const KEY = 'epua.v1:' + PREFIX;
 const SCREENS = ['Goal', 'Placement', 'Main', 'Today', 'Levels', 'Progress', 'Teach', 'Compare', 'Drill', 'Exam', 'Words', 'Reading', 'Listening', 'WeekTest', 'Notebook', 'Review', 'ExamTab', 'LevelExam', 'Leer', 'Escribir', 'Hablar'];
@@ -858,17 +858,17 @@ async function fontsUsed(page, cdp, facts) {
     ok(metas.capable && metas.title && metas.title[1] === "Epu'ã" && metas.bar && metas.touch && metas.man, 'index.html should carry the Home Screen tags (capable, title, status bar, apple-touch-icon, manifest)', JSON.stringify({ capable: metas.capable, title: metas.title && metas.title[1], bar: metas.bar && metas.bar[1], touch: metas.touch && metas.touch[1], manifest: metas.man && metas.man[1] }));
     const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
     const absolute = refs.filter((u) => /^(\/|[a-z]+:)/i.test(u));
-    ok(absolute.length === 0, 'every address in index.html should be relative (the app lives under /epu-/ on GitHub Pages)', absolute.join(', '));
+    ok(absolute.length === 0, 'every address in index.html should be relative (the app lives under /Epu-/ on GitHub Pages)', absolute.join(', '));
     const missing = refs.filter((u) => !/^(\/|[a-z]+:)/i.test(u)).filter((u) => !fs.existsSync(path.join(SITE, u.split('?')[0])));
     ok(missing.length === 0, 'every file index.html loads should exist', missing.join(', '));
 
     try { manifest = JSON.parse(fs.readFileSync(path.join(SITE, 'manifest.webmanifest'), 'utf8')); } catch (e) { ok(false, 'manifest.webmanifest should be valid JSON', e.message); }
     if (manifest) {
-      const mURL = 'https://jorycook.github.io/epu-/manifest.webmanifest';
+      const mURL = 'https://jorycook.github.io/Epu-/manifest.webmanifest';
       const start = new URL(manifest.start_url || '.', mURL).href;
       const scope = new URL(manifest.scope || '.', mURL).href;
       ok(manifest.name && manifest.short_name && manifest.short_name.length <= 12, 'the manifest should have a name and a short name of 12 characters at most', JSON.stringify([manifest.name, manifest.short_name]));
-      ok(start === 'https://jorycook.github.io/epu-/' && scope === 'https://jorycook.github.io/epu-/', 'start_url and scope should both be the app folder', JSON.stringify([start, scope]));
+      ok(start === 'https://jorycook.github.io/Epu-/' && scope === 'https://jorycook.github.io/Epu-/', 'start_url and scope should both be the app folder', JSON.stringify([start, scope]));
       ok(['standalone', 'fullscreen'].includes(manifest.display), 'display should be standalone', manifest.display);
       ok(manifest.lang === 'es', 'the manifest lang should be es', manifest.lang);
       ok(/^#[0-9A-Fa-f]{6}$/.test(manifest.theme_color || '') && /^#[0-9A-Fa-f]{6}$/.test(manifest.background_color || '') && metas.theme && manifest.theme_color.toUpperCase() === metas.theme[1].toUpperCase(), 'theme_color and background_color should be colours, theme_color the page\'s theme-color', JSON.stringify([manifest.theme_color, manifest.background_color, metas.theme && metas.theme[1]]));
@@ -876,7 +876,7 @@ async function fontsUsed(page, cdp, facts) {
       const sizes = [];
       const masked = [];
       for (const ic of icons) {
-        const file = path.join(SITE, decodeURIComponent(new URL(ic.src, 'https://x/epu-/manifest.webmanifest').pathname.slice('/epu-/'.length)));
+        const file = path.join(SITE, decodeURIComponent(new URL(ic.src, 'https://x/Epu-/manifest.webmanifest').pathname.slice('/Epu-/'.length)));
         const info = fs.existsSync(file) ? pngInfo(file) : null;
         ok(info && info.png, `manifest icon ${ic.src} should exist and be a PNG`, info ? JSON.stringify(info) : 'missing');
         if (!info || !info.png) continue;

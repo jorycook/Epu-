@@ -112,8 +112,9 @@ The licences are in `docs/licenses.txt`.
 `docs/` is the built site. Every address in it is relative, so any https folder works. To put it on the web: Settings →
 Pages → Deploy from a branch, the branch that holds `docs/`, folder `/docs`; the app is then at
 https://jorycook.github.io/Epu-/ (the folder is the repository's name as GitHub spells it, and its capital letter is
-part of the address: the same address in small letters is not found). The empty `.nojekyll` file tells GitHub to serve
-the files as they are. A new build has
+part of the address: the same address in small letters is not found). `platform-test.js` serves the build under that
+same folder name, so the key of the saved progress and the name of the cache it checks are the ones a phone has on the
+public site. The empty `.nojekyll` file tells GitHub to serve the files as they are. A new build has
 a new version; a phone that has the app fetches it by itself and switches to it on the week path or the goal screen,
 never in a lesson. The page and the app's script carry one mark, a hash of the page as built (`data-gn-doc` on
 `<html>`, `DOC` in `gn-app.js`): a page loaded again at the instant the newer service worker takes charge is the
