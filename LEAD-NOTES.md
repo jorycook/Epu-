@@ -952,3 +952,20 @@ adversarial verifier (workflow) on the repaired build → fixes → affected sui
   all seven builds exit 0; tester's scripts as on dist-f1 (s3 "ab" 3 lines and s2 4 lines are the scripts' own, see
   f1v/NOTES.md); reader's repro: no fault x4. Follow-up scheduled for 2026-12-27T02:30Z
   (trig_01KcUeMCHW9xoXMETEDipZq1; the user was told and can cancel). Kit = child commits of the branch tip, no force.
+
+## 20:41 UTC 22 Dec — THE PUBLIC SITE IS LIVE AGAIN (the owner set Pages back); epua-design = 24cb383
+- The user switched Pages at ~20:27 UTC: deployment of f5affd5 = success; then 24cb383 = success (20:40).
+- THE ADDRESS IS https://jorycook.github.io/Epu-/ — CAPITAL E. The same address in small letters answers 404
+  (GitHub Pages spells the folder as the repository). The README said /epu-/ (wrong) until 24cb383.
+- From now on A PUSHED docs/ IS PUBLIC within a minute or two. docs/ only after all 13 suites passed (as before).
+- Host jorycook.github.io is allowed in the «Guarani» environment (the user approved the card, 20:29 UTC).
+- New in the repo: check/live-test.js (every file served == docs/, byte for byte; first visit by taps on an
+  iPhone's screen to the first lesson; a clip played; offline again; README names no dead address). 20 checks pass
+  on the live site. Run after each push that changes docs/, once Pages has deployed. Not one of the 13 suites.
+  The live save's key is epua.v1:/Epu-/ and the cache epua:/Epu-/:<version>.
+- UNDER WAY (background task bety9hbdc, started 20:40 UTC, ~1 h): check/platform-test.js with PREFIX '/Epu-/'
+  (12 replacements of /epu-/) run from the scratch worktree /tmp/claude-0/s/063964463969/scratchpad/wt-prefix on epua-app/dist-land: the whole test,
+  then far days 1 3 4 5 6; lines in /tmp/claude-0/s/063964463969/scratchpad/prefix/all.log. IF 6 x «exit 0»: apply the same replacement to
+  /home/user/epu-/check/platform-test.js, commit «The platform test serves the folder as GitHub Pages spells it»,
+  push, then . If not: read /tmp/claude-0/s/063964463969/scratchpad/prefix/platform*.log first.
+- The follow-up of 27 Dec 02:30 UTC (trig_01KcUeMCHW9xoXMETEDipZq1) was reworded (site live, live-test).
