@@ -92,7 +92,7 @@ that ran passed, but N GROUP(S) OF CHECKS WERE NOT RUN», and it ends with exit 
 the suite does not take such a run for a pass either (1 is a failing check, 2 a run that broke). Two lists name
 those builds: `FORM1`, six builds of form 1 that were committed after the site stopped being deployed (none was
 served to a phone; they stand for what a build of form 1 may write), and `SERVED`, the seven that were served
-(steps R27 and R28 run the first and the last of the five that write over a newer save).
+(step R27 runs the first and the last of the five that write over a newer save, step R28 the first one's page).
 
 Two things about the machine that runs the checks are kept out of their verdict. `flows-test.js` counts days (a mistake
 is due tomorrow, the day after a sealed day is the next one's), so a run that midnight would fall into waits for the
@@ -292,7 +292,7 @@ that the day is sealed, although it saves nothing more: this build cannot change
 is write nothing while it is only looked at (above), so a newer build opened beside a lesson under way does not by
 itself take that lesson out of the save.
 
-The five builds that were served from 4 to 14 November 2026 know of no form but their own. A page of one of them
+The five builds that were served from 4 to 17 November 2026 know of no form but their own. A page of one of them
 that is still open when this build saves (a tab left in a lesson or on one of the tabs' screens; on the week path
 such a page becomes the new build) writes the save again in form 1, with the fields it knows and nothing else: once
 by itself, when it first hears of a save, and again at every change of its own. Form 1 as those builds write it
@@ -301,18 +301,38 @@ day, a mini exam's result, or a notebook entry on a question their course does n
 lost without a word, and the tab of this build was put back on the week path. So this build stores its save twice:
 under the save's key and, to the letter, under that key with `.copy`, a name those builds do not know. The copy is
 written with every save of this form and goes when the save does. A save of a lower form that goes on from the copy
-(it lacks no step of a day and no week test that the copy has, which is so of whatever such a page writes, since it
-adds its change to what is stored at that moment) is read made whole from the copy wherever this build reads a
-save: the app opened, another tab's save heard, a change added to what is stored, a progress code made. What the
-older page did is kept (a step, a result, a mistake, a word, a place marked, another level chosen), what it could
-not hold is put back, and the tab of this build goes on where it stands, in a lesson or a test as well. Nothing is
-written for that: the next change this build saves stores the whole again in form 2. The week path says «Una
-versión vieja guardó tu progreso. Acá no se perdió nada. Si la tenés abierta en otra pestaña, cerrala.» A save of a
-lower form that does not go on from the copy (a code pasted in such a page, of a progress with less done than the
-copy has) is another progress, as above. Step R27 of `flows-test.js` runs this with the first and the last of the
-five builds. Three things are left as they are. A copy in which no step of a day and no week test is done is gone
-on from by any started save, so a code pasted in such a page over a progress with nothing done yet takes that
-progress's voice switch, days with study and places marked. What the older page itself shows cannot be changed: it
+is read made whole from the copy wherever this build reads a save: the app opened, another tab's save heard, a
+change added to what is stored, a progress code made. What the older page did is kept (a step, a result, a mistake,
+a word, a place marked, another level chosen), what it could not hold is put back, and the tab of this build goes
+on where it stands, in a lesson or a test as well. Nothing is written for that: the next change this build saves
+stores the whole again in form 2. The week path says «Una versión vieja guardó tu progreso. Acá no se perdió nada.
+Si la tenés abierta en otra pestaña, cerrala.»
+
+What goes on from the copy. Such a page adds its change to what is stored at that moment, takes no step of a day
+and no week test back, and begins no plan again (but on its goal screen, in the one visit in which the plan was
+made). So its save has, for every level the copy has a plan for, a plan begun the same day, and every step of a
+day and every week test the copy has; and over a progress not begun yet (a fresh start, after «Borrar mi progreso»
+too) it writes that same fresh start, so the offer «Progreso borrado · Deshacer» stays on the screen. A save of a
+lower form that is not so is another progress, as above: a code pasted in such a page, the one way those builds
+have of putting another progress there. The copy is then a copy of nothing that is stored, and this build takes it
+away where it finds that out (the one thing it writes for what it reads), so that the pasted progress is never made
+whole from the one it replaced, however far it is studied on in that page. A save of a lower form with a later
+build's copy beside it (such a page wrote over a later build's save) is that build's to make whole: a tab of this
+build keeps off it as it keeps off a later build's own save, and leaves the copy alone. The notice of an old
+version goes with the progress it was about: an erase or a pasted code in this build ends it, «Deshacer» brings it
+back, and a fresh start is never told it. Step R27 of `flows-test.js` runs all of this with the first and the last
+of the five builds, and shows with the last build that was served (one of the two that keep off) that a place marked
+in its page is not saved and that this build's save and its copy stay as they are, to the letter.
+
+Left as it is. A code pasted in such a page that was begun the same day as the progress it replaces and has every
+step and week test of it (the learner's other copy of the app, further on) passes for the same progress: the
+voice's switch, the days with study, the places marked and the later steps stay, and the two notebooks and lists of
+words are joined. A place marked in such a page and again in this build the same day is counted twice (the older
+page says which week, not which day). A save of such a page that crosses one of this build's within a millisecond
+or two (two tabs tapped at once) lacks what that save added; when that was a first step of a day or a week test's
+result, it is taken for another progress, as it was before. With no copy (the browser had no room for it)
+everything is as it was before. A step taken in such a page on a progress that was just erased here closes the way
+back to the erased one, as any study on a fresh start does. What the older page itself shows cannot be changed: it
 goes on with its own course's days and its own count of what is due. And every build of form 1 answers a progress
 code of this build with «Ese código no sirve…», which is not true of the code: it is a newer build's, and the app
 opened once while online takes it.
