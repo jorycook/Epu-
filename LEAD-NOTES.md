@@ -948,3 +948,7 @@ adversarial verifier (workflow) on the repaired build → fixes → affected sui
 - Regression kit for the save code: f1/ (my two-tab scripts, run-all.sh, regress.sh, final.sh), f1v/ (the tester's
   scripts: `cd f1v && EPUA_NEW=<dist> EPUA_OUT=$PWD/out2 EPUA_PHONES=$PWD/phones PORT=8951 node t/<script> <args>`;
   phones are made from live/builds by t/make-phone.js), f1r/ (the reader's model sim.js, fuzz*.js, repro.js).
+- 18:43 UTC: the batch on the landed build (DIST=dist-land bash f1/final.sh -> f1/final-land.out): two-tab scripts on
+  all seven builds exit 0; tester's scripts as on dist-f1 (s3 "ab" 3 lines and s2 4 lines are the scripts' own, see
+  f1v/NOTES.md); reader's repro: no fault x4. Follow-up scheduled for 2026-12-27T02:30Z
+  (trig_01KcUeMCHW9xoXMETEDipZq1; the user was told and can cancel). Kit = child commits of the branch tip, no force.
