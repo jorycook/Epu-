@@ -14,7 +14,7 @@ const SAMPLE = { level: 'A1', started: true, plan: { start: C.addDays(T, -3), ta
 // grammar teach page read, and one mistake of day 3 is due for review: the Cuaderno tab says 1 on the four tab bars.
 ```
 
-**The voice's tag, on every board that plays a clip.** The clips of A1 units 1 to 5 are a synthetic voice's
+**The voice's tag, on every board that plays a clip.** The clips of A1 units 1 to 6 are a synthetic voice's
 (`sound/VOICE.md`). A board on its own loads no sound file and shows its silent stand-ins; in the prototype and the app,
 wherever a control's clip is a voice model's, the tag «voz sintética» stands next to it from the start: a grey chip
 (`#5A6382` on `#EEF0F6`, 11 px/800, radius 8), never in a live region, hidden by its `sc-if` on the canvas. The
