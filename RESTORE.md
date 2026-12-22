@@ -18,5 +18,10 @@ the scratch folder of the session that wrote them: change `SPR` to the new one.
    test, repair), gate-4 (an independent re-check of merged work, then repair), plan-units (the plan of A1 units 6
    to 8, with a critic), write-unit-3 (one unit: two writers, two checkers, a fixer, a blind solver, a resolver).
 
+7. The save code's regression kit (`f1/`, `f1v/`, `f1r/`): two-tab scripts that run a page of each build that was
+   served in November 2026 beside a new build (`f1/run-all.sh`, `f1/regress.sh`; the old builds are `docs/` of the
+   commits named in `check/flows-test.js`, SERVED), the independent tester's scripts and notes (`f1v/`), and the
+   reader's model of the save code with its random walks (`f1r/sim.js`, `fuzz*.js`, `repro.js`).
+
 Backup branches (`epua-wip/…`) can be pushed and moved from a session but not deleted: delete them on GitHub when
 the work they held is in `epua-design`.

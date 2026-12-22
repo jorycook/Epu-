@@ -890,3 +890,61 @@ adversarial verifier (workflow) on the repaired build → fixes → affected sui
   then docs/: cd epua-app && EPUA_BUILD_DATE=<date> node build.mjs; diff -rq docs epua-app/dist-land; commit
   «The site rebuilt with …»; push. Canvas untouched (project/ unchanged since Version 28).
 - Do not run anything CPU-heavy while the tester runs (it times service workers).
+
+## ≈16:25 UTC 22 Dec — TWO CHECKERS DONE; THEIR GAPS CLOSED (uncommitted until the suites pass)
+- Workflow wteozwq17 (run wf_59142a4e-63e) finished: results in f1v/result-3.json (tester, 8 findings) and result-4.json
+  (reader, 6). Main claims hold (nothing written on reading; the tab stays in lesson/test; whole restored on all runs).
+- Fixed in epua-app/src/gn-app.js (NOT in c56a51a):
+  1. goesOn: + every plan the copy has is begun the same day in the save (planAt/levelOf); a progress not begun goes
+     on only from a save equal in OLD_FIELDS (the 15 fields those builds know) -> the «Progreso borrado · Deshacer»
+     offer stays when an untouched old page echoes the erase. (FIELDS has 21 names here, voice among them: comparing
+     all of them broke the case "voice off + erase"; R27 caught it.)
+  2. stale(theirs): a lower-form save that does not go on from this build's own copy -> the copy is removed
+     (replaced(), start() at first opening). Old pages listen for KEY only (checked in f8b610e/d0aaaa3/4f8da7e).
+  3. underLater(theirs): lower form + a later build's copy beside -> gone() true, replaced() keeps `later` (kept off).
+     start() does NOT (a fresh load on such a pair only happens after a rollback). THE NEXT BUILD (units 7+) MUST
+     WRITE ITS SAVE UNDER KEY AND `.copy` AS THIS ONE DOES, so that tabs of this build keep off.
+  4. older: only of a whole that holds something; reset by erase/importProgress/takeOver, restored by undoPaste
+     (was.older).
+  5. raise: planAt(m, levelOf(t)) (a level written as 'A1' against a copy with level null).
+- Tests: R27 extended (erase+undo in the tab with the notice; stale copy + catch-up; fuller paste of another day;
+  erase with an untouched old page; a rich save with all that form 1 cannot hold; a later build's copy; the build of
+  17 Nov beside a copy), R28 + a page with another mark. On the committed build (dist-land c56a51a) the new checks
+  fail as they should (6 failures). On dist-f1: R26+R27+R28 = 53 passed, 0 failed (before the 4f8da7e block).
+- The checkers' own scripts on dist-f1: tester s3b x (3 ok), y (3 ok), s3 c (2 ok, both builds), s3b b (8), d (2),
+  s5 (8 ok, was 7/1), s1 x3 (23 ok each), s2 (13 ok, 4 known: same-day place twice / simultaneous taps / script's own);
+  reader repro.js: FAULT x4 on dist-land, "no fault" x4 on dist-f1.
+- LEFT AS IT IS (README says so): a same-day-start fuller code pasted in an old page; a place marked in both the same
+  day counted twice; a crossed write within 1-2 ms (SEEN ONCE by the tester's s8 "late" on dist-f1: tap 41, the new
+  tab completed g 2->3, the old page wrote 2 ms later without it -> another progress, loss as before the repair;
+  needs taps in two tabs at once); no copy when storage is full; a step in an old page after an erase closes the way
+  back. POSSIBLE LATER REFINEMENT for the crossed write: keep the copy before the last too (KEY+'.prev'); a save that
+  goes on from prev, which the copy also goes on from, is raised with the copy. Not done: unreachable with one
+  finger, and one more key in the save path.
+- Units at 15:41 UTC: 535.7 of ~580. Solo since.
+- 16:37 UTC: dist-land rebuilt (version a8478825b9, source = working tree: gn-app.js + flows-test.js + README.md
+  changed, uncommitted) and all 13 suites started (land/suites/all.log; the c56a51a run's all.log kept in
+  land/suites-c56/). AFTER 13x «exit 0»: commit source («What two independent checks found in the old-page
+  repair …»), `cd epua-app && EPUA_BUILD_DATE=2026-12-22 node build.mjs`, `diff -rq docs epua-app/dist-land`,
+  commit «The site rebuilt with …», push. NOTHING ELSE ON THE MACHINE UNTIL THEN.
+
+## 18:28 UTC 22 Dec — THE CHECKERS' GAPS CLOSED AND LANDED: epua-design = f5affd5 (pushed)
+- 467dbb9 «What two independent checks found in the old-page repair is closed» (gn-app.js, flows-test.js, README)
+  + f5affd5 «The site rebuilt with the repair for pages of older versions left open» (docs/ = version a8478825b9,
+  file for file the tested dist-land). All 13 suites exit 0 (16:37–18:26 UTC; flows 1492 checks, 78 min 24 s;
+  platform 12 known warnings). Task #10 completed.
+- Canvas NOT touched (project/ unchanged; Version 28 of the artifact stays).
+- Pages: latest deployment still 2026-11-18 from `main` (4c41744) -> the public site is down until the owner sets
+  Settings -> Pages -> Branch epua-design, folder /docs. Asked several times, unanswered. NOT mine to change.
+- Units at 18:27 UTC: out 4,724,877 / cw 20,978,804 / cr 604,204,374 -> ~551 of ~580-585. NO MORE AGENT WORKFLOWS
+  UNTIL THE RESET (27 Dec 02:00 UTC).
+- Kit: epua-wip/probe still holds ~170 MB of browser profiles (kit/live/verify-scripts/*/…; my slip of 14:52);
+  the cleanup (rm + force-push) was DENIED by the permission check -> do not do it another way; the user was told.
+  Later kit pushes are plain child commits of the branch tip (no force): `git commit-tree $tree -p <tip>`.
+- NEXT (after the reset): units 7 and 8 (wf/write-unit-5.js; steps unit-06/w4/STEPS.md; ~177 units each), then
+  group P (improve-P/WORKLIST.md, F3 «días atrás» in it), group V (voice-v.js; imp-V 2800bed to bring up to
+  epua-design), gate C last. THE NEXT BUILD WITH MORE COURSE must store its copy under KEY + '.copy' as this one
+  (this build keeps off a lower-form save with a later copy beside it) and be run against this build in R26-R28.
+- Regression kit for the save code: f1/ (my two-tab scripts, run-all.sh, regress.sh, final.sh), f1v/ (the tester's
+  scripts: `cd f1v && EPUA_NEW=<dist> EPUA_OUT=$PWD/out2 EPUA_PHONES=$PWD/phones PORT=8951 node t/<script> <args>`;
+  phones are made from live/builds by t/make-phone.js), f1r/ (the reader's model sim.js, fuzz*.js, repro.js).
