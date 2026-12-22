@@ -1487,7 +1487,9 @@ YK.define("Shell", "<div ref=\"{{ rootRef }}\" style=\"width: 390px; height: 844
      newer build of the app (and, where the app was opened again and is still this build, the same with a way on:
      «Seguir acá», gnApp.takeOver, and then a way back from that); a progress code has just replaced the progress
      (with a way back, until something is studied on it), or the progress was erased (the same way back, in its own
-     words; it is still offered when the app is opened again on the fresh start); and, on the week path in Safari on
+     words; it is still offered when the app is opened again on the fresh start); a page of an older build of the
+     app, still open somewhere, saved over this build's save, which was read whole all the same (gnApp.older: the
+     learner is asked to close that page); and, on the week path in Safari on
      an iPhone, the browser deletes what a page saved when it is
      not opened for a week («Qué hacer» opens the install page again: the steps to the Home Screen and the code that
      takes the progress there). The notice covers no control: on the week path it lies over the week's card, the box
@@ -1618,7 +1620,8 @@ const took = !!kit.took();
 const deaf = () => erased && !!kit.erasedAt && Date.now() - kit.erasedAt() < DEAF;
 const shut = close('pasted', () => kit.keepPaste());
 note = { show: true, title: took ? 'Seguís con esta versión' : erased ? 'Progreso borrado' : 'Progreso reemplazado', text: took ? 'Si no era lo que querías, todavía podés volver atrás.' : erased ? 'Si fue sin querer, todavía podés recuperarlo.' : 'Si no era el que querías, todavía podés volver al de antes.', hasAction: true, action: 'Deshacer', act: () => { if (!deaf()) kit.undoPaste(); }, close: () => { if (!deaf()) shut(); } };
-} else if (here && s.screen === 'Main' && !closed.week && kit.clearsSoon()) note = { show: true, title: kit.browser + ' puede borrar tu progreso', text: 'Lo hace si pasás una semana sin abrir la página.', hasAction: true, action: 'Qué hacer', act: () => kit.showInstall(), close: close('week', () => kit.told()) };
+} else if (quiet && !closed.older && kit.older && kit.older()) note = { show: true, title: 'Una versión vieja guardó tu progreso', text: 'Acá no se perdió nada. Si la tenés abierta en otra pestaña, cerrala.', close: close('older') };
+else if (here && s.screen === 'Main' && !closed.week && kit.clearsSoon()) note = { show: true, title: kit.browser + ' puede borrar tu progreso', text: 'Lo hace si pasás una semana sin abrir la página.', hasAction: true, action: 'Qué hacer', act: () => kit.showInstall(), close: close('week', () => kit.told()) };
 /* where the notice lies, so that it covers no control: over the box the screen marks for it (findSpot: the week path's
    week card; the path under it is full to its last node, and the tab bar is under that), else in the gap above the
    bottom buttons (the goal screen). Never over an open sheet: the sheet's own choices would lie under it */

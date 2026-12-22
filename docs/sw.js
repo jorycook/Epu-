@@ -5,7 +5,7 @@
  * which replaces the stored copy. Each file is stored under a hash of its own content: the first install takes what
  * the browser has just downloaded for the page instead of downloading it again, and a new build downloads only the
  * files that changed (see fresh below). The sound files are stored when first used (see LAZY below). */
-const VERSION = 'e94f449159';
+const VERSION = 'a8478825b9';
 /* the store is named after the folder this copy of the app lives in: a second copy under the same web
    address (a trial version, say) keeps its own store and never touches this one */
 const HOME = new URL('./', self.location.href).pathname;
@@ -50,16 +50,16 @@ const FILES = [
 ];
 /* the first ten hex digits of the SHA-256 of each file's content, as the build made it (./ is the page, index.html) */
 const HASH = {
- "./": "7675dc12cf",
+ "./": "07da23b152",
  "./assets/app.css": "7c9a25ed0e",
- "./assets/build.js": "c2dfc5b013",
+ "./assets/build.js": "51e216760a",
  "./assets/fonts.css": "44dc9ffc0f",
  "./assets/fonts/epuatext-400.woff2": "3926394b28",
  "./assets/fonts/epuatext-700.woff2": "14eec5dfbf",
  "./assets/fonts/nunito-500.woff2": "90e2d48816",
  "./assets/fonts/nunito-700.woff2": "622a9100d8",
  "./assets/fonts/nunito-800.woff2": "06145bc4f1",
- "./assets/gn-app.js": "5d362d50c5",
+ "./assets/gn-app.js": "da9abde9e7",
  "./assets/gn-course-a1.js": "d833b57a38",
  "./assets/gn-course-a2.js": "7f2fb81af8",
  "./assets/gn-course-b1.js": "a17ba303f3",
@@ -74,7 +74,7 @@ const HASH = {
  "./assets/preact.min.js": "25aa00978f",
  "./assets/screens-more.js": "56249bb1b3",
  "./assets/screens.css": "2e4b958ae7",
- "./assets/screens.js": "094c956f84",
+ "./assets/screens.js": "7081b4a761",
  "./assets/yk-runtime.js": "af6c627d76",
  "./icons/apple-touch-icon.png": "94b30db31a",
  "./icons/favicon-32.png": "bba21c3c2d",
@@ -82,7 +82,7 @@ const HASH = {
  "./icons/icon-192.png": "43959e0c90",
  "./icons/icon-512-maskable.png": "194a19732e",
  "./icons/icon-512.png": "f2438193ee",
- "./index.html": "7675dc12cf",
+ "./index.html": "07da23b152",
  "./licenses.txt": "a9a65b299c",
  "./manifest.webmanifest": "5848ca0211"
 };
