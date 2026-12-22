@@ -5192,8 +5192,9 @@ async function partR(browser) {
   });
 
   await step('R26 a tab of a build published before that was not told, and what it erases or pastes over', async () => {
-    /* The builds published before this one keep off a save of form 2 when they study: each looks at the save before
-       it writes a change. Their erasing and their pasting do not look: they ask what the tab remembers of the save.
+    /* The later builds of form 1 (FORM1, and the two that were served on 17 November 2026) keep off a save of form 2
+       when they study: each looks at the save before it writes a change. (The five served before them do not: R27.)
+       Their erasing and their pasting do not look: they ask what the tab remembers of the save.
        A tab of such a build that was not told that this build saved (a phone froze it behind) therefore erases, or
        pastes a code, over the save of form 2, and writes form 1 with no mark. To this build a save of form 1 where
        its tab last read or wrote form 2 is another progress: the tab ends at once and writes nothing on it (it used
@@ -5256,6 +5257,161 @@ async function partR(browser) {
         const n = await noticeOf(again);
         await tap(again, noticeDo('Deshacer'), 900);
         check(/Progreso borrado/.test(n) && (await stored(again)) === text2 && (await screenOf(again)) === 'Main', 'the app opened again offers «Progreso borrado · Deshacer» (the fresh start was not studied on), and «Deshacer» stores the save of form ' + FORM + ' again to the letter, the lesson done in this build with it', { notice: n, same: (await stored(again)) === text2, on: await screenOf(again) });
+      }
+      await ctx.close();
+    }
+  });
+
+  await step('R27 a page of a build that was live in November 2026, left open, saves over this build\'s save', async () => {
+    /* The five builds that were live from 4 to 14 November 2026 know of no form but their own: a page of one of them
+       that is still open writes form 1 over whatever is stored, with the fields it knows and nothing else, once by
+       itself when it first hears of a save and again at every change of its own. What form 1 cannot hold used to be
+       lost, and the tab of this build ended where it stood. This build keeps its save a second time where those
+       builds do not write, and reads a save of form 1 that goes on from that copy made whole from it. Run with the
+       first and the last of the five, as the repository's history has them. */
+    const voiceOff = async (pg) => {
+      await tap(pg, { sel: '#gn-stage button[aria-haspopup="dialog"]:has-text("Voz sintética")' }, 600);
+      await tap(pg, { sel: '#gn-stage [role="dialog"] [role="switch"]' }, 500);
+    };
+    const switchOn = (pg) => pg.evaluate(() => { const e = document.querySelector('#gn-stage [role="dialog"] [role="switch"]'); return e ? e.getAttribute('aria-checked') : null; });
+    const oldChip = (name) => ({ sel: '#gn-stage button[aria-pressed]:has-text("' + name + '")' });
+    const places = (s) => ((s && s.used && s.used.log) || []).map((e) => e.w).sort().join(' ');
+    const heldBy = (pg) => pg.evaluate(() => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(window.gnApp.exportProgress().replace(/^EPUA1:/, '')), (c) => c.charCodeAt(0)))));
+    const SAYS = 'Una versión vieja guardó tu progreso';
+    for (const commit of SERVED_BLIND) {
+      const dir = builtBefore(commit);
+      if (!dir) continue;
+      ctx = await twoBuilds();
+      /* this build, by taps: a start (form 2 from its first answer) */
+      const mine = await newPage(ctx, 'this build, beside a page of the build of ' + commit);
+      await fromHome(mine, null);
+      await go(mine, '');
+      await startAgain(mine);
+      const text1 = await stored(mine);
+      /* a page of the old build opens on that save: it reads what it knows of it and writes nothing by being opened */
+      const old = await older(ctx, 'the build of ' + commit + ': a page left open', dir);
+      await fromHome(old, null);
+      await go(old, '');
+      const oldBuild = await old.evaluate(() => window.__gnBuild);
+      const codeOld = await old.evaluate(() => window.gnApp.exportProgress());
+      check(JSON.parse(text1).v === FORM && oldBuild !== (await mine.evaluate(() => window.__gnBuild)) && (await screenOf(old)) === 'Main' && (await stored(old)) === text1,
+        `the build of ${commit} («${oldBuild}») opens on this build's save, on the week path, and writes nothing by being opened`, { old: oldBuild, on: await screenOf(old), same: (await stored(old)) === text1 });
+      /* this build turns the voice off: the old page, which nobody touches, writes its form 1 over that save */
+      await toTab(mine, 'Progreso');
+      await voiceOff(mine);
+      await mine.waitForTimeout(900);
+      const echo = JSON.parse(await stored(mine));
+      const sw = await switchOn(mine);
+      check(echo.v === 1 && !('voice' in echo) && !('seen' in echo) && sw === 'false' && (await screenOf(mine)) === 'Progress',
+        `the voice turned off in this build: the old page writes form 1 over the save by itself (no «voice» in it), and this build's tab stays on its sheet with the switch off (it used to be put back on the week path with the voice on)`, { form: echo.v, voice: echo.voice, switch: sw, on: await screenOf(mine) });
+      await tap(mine, { sel: '#gn-stage [role="dialog"] button:has-text("Listo")' }, 500);
+      await tap(mine, CHIP('calle'), 700);
+      const two = JSON.parse(await stored(mine));
+      check(two.v === FORM && two.voice === false && (two.seen || []).length <= 1 && places(two) === 'calle',
+        'its next change (a place marked) stores the whole again in form ' + FORM + ': the voice off, the place in the log', { form: two.v, voice: two.voice, log: places(two) });
+      /* the old page marks a place: form 1 again, with the fields it knows */
+      await toTab(old, 'Progreso');
+      await tap(old, oldChip('trabajo'), 800);
+      const text3 = await stored(old);
+      const three = JSON.parse(text3);
+      await mine.waitForTimeout(700);
+      check(three.v === 1 && !('used' in three) && !('voice' in three) && ((three.exposure || {}).with || []).includes('trabajo') && (await screenOf(mine)) === 'Progress' && (await stored(mine)) === text3,
+        'a place marked in the old page: form 1 is stored (its week\'s chips, no log, no switch); this build\'s tab stays where it is and writes nothing', { form: three.v, exposure: three.exposure, on: await screenOf(mine), same: (await stored(mine)) === text3 });
+      await toTab(mine, 'Camino');
+      const n1 = await noticeOf(mine);
+      await toTab(mine, 'Progreso');
+      await tap(mine, CHIP('familia'), 700);
+      const four = JSON.parse(await stored(mine));
+      check(n1.includes(SAYS) && four.v === FORM && four.voice === false && places(four) === 'calle familia trabajo' && ((four.exposure || {}).with || []).includes('trabajo'),
+        `on the week path it says «${SAYS}», and its next change stores the whole: the voice off, its own two places and the one marked in the old page`, { notice: n1, form: four.v, voice: four.voice, log: places(four), exposure: four.exposure });
+      /* the old page once more, then no tab of this build alive: the app opened again reads the whole and writes nothing */
+      await tap(old, oldChip('WhatsApp'), 800);
+      const text5 = await stored(old);
+      await mine.close();
+      const again = await newPage(ctx, 'this build, opened again after the old page saved last');
+      await fromHome(again, null);
+      await go(again, '');
+      const held = await heldBy(again);
+      const n2 = await noticeOf(again);
+      check(JSON.parse(text5).v === 1 && (await stored(again)) === text5 && (await screenOf(again)) === 'Main' && n2.includes(SAYS) && held.v === FORM && held.voice === false && places(held) === 'calle familia trabajo whatsapp',
+        'the old page saved last and every tab of this build was closed: the app opened again writes nothing, says the same, and holds the whole (its progress code: form ' + FORM + ', the voice off, the four places)', { stored: JSON.parse(text5).v, same: (await stored(again)) === text5, notice: n2, held: { v: held.v, voice: held.voice, log: places(held) } });
+      /* a day's rule studied there: the whole is stored again, with the lesson */
+      await toDay(again);
+      await grammarLesson(again, D1.id);
+      await tap(again, { sel: '#gn-stage a[href="Words.dc.html"]' }, 700);
+      const six = JSON.parse(await stored(again));
+      check(six.v === FORM && six.voice === false && six.done[D1.id].g === 3 && places(six) === 'calle familia trabajo whatsapp',
+        'a rule studied there: form ' + FORM + ' is stored with the lesson and all that was kept', { form: six.v, voice: six.voice, done: six.done[D1.id], log: places(six) });
+      /* another level chosen in such a page. Its level menu opens the levels a learner was placed at, so this one,
+         who began at A1, cannot be taken there by taps: the save is written from the old page as that build's
+         engine writes it then (its fields and steps only; the level's plan put by, no plan and no session in use) */
+      await old.evaluate((k) => {
+        const from = JSON.parse(localStorage.getItem(k));
+        const out = { v: 1 };
+        ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure'].forEach((f) => { if (from[f] !== undefined) out[f] = from[f]; });
+        Object.keys(out.done || {}).forEach((id) => { const d = {}; ['g', 'ks', 'kw', 'k', 'r'].forEach((p) => { if (out.done[id][p]) d[p] = out.done[id][p]; }); out.done[id] = d; });
+        const plan = Object.assign({}, out.plan);
+        delete plan.from;
+        out.plans = Object.assign({}, out.plans, { [out.level]: plan });
+        Object.assign(out, { level: 'A2', plan: null, cur: null, tp: 0 });
+        localStorage.setItem(k, JSON.stringify(out));
+      }, KEY);
+      await again.waitForTimeout(700);
+      const lv = JSON.parse(await stored(again));
+      const heldLv = await heldBy(again);
+      check(lv.v === 1 && lv.level === 'A2' && lv.plan === null && (await screenOf(again)) === 'Words' && heldLv.v === FORM && heldLv.level === 'A2' && heldLv.voice === false && heldLv.done[D1.id].g === 3 && places(heldLv) === 'calle familia trabajo whatsapp' && !!(heldLv.plans || {}).A1 && heldLv.plans.A1.start === six.plan.start,
+        'another level chosen in such a page (form 1 stored with level A2 and no plan yet): this build\'s tab stays in its lesson and holds the whole at that level (the voice off, the lesson, the four places, level A1\'s plan put by)', { form: lv.v, level: lv.level, on: await screenOf(again), held: { v: heldLv.v, level: heldLv.level, voice: heldLv.voice, done: heldLv.done, log: places(heldLv), plans: heldLv.plans } });
+      /* a code pasted in the old page (the progress as it was before that lesson) is another progress, as before */
+      const took = await old.evaluate((c) => window.gnApp.importProgress(c), codeOld);
+      await again.waitForTimeout(900);
+      const text7 = await stored(again);
+      const seven = JSON.parse(text7);
+      const after = await heldBy(again);
+      check(took === true && seven.v === 1 && !(seven.done && seven.done[D1.id]) && (await screenOf(again)) === 'Main' && !(after.done && after.done[D1.id]) && !(await noticeOf(again)).includes(SAYS),
+        'a progress code pasted in the old page (the progress from before that lesson) does not go on from the copy: it is another progress. This build\'s tab, in a lesson, is at once on the week path of the pasted progress, holds no lesson of the old one and says nothing of an old version', { took, form: seven.v, on: await screenOf(again), done: after.done, notice: await noticeOf(again) });
+      await ctx.close();
+    }
+  });
+
+  await step('R28 the page of another build with this build\'s scripts', async () => {
+    /* A page loaded again at the instant a newer service worker takes charge is the page of the build before with the
+       scripts of this one. The page of the build that was live from 4 November 2026 loads no sound index, and this
+       build's script, run in it, called every clip «todavía no está grabado» until the app was opened again. The
+       script now has a page that is not its build's loaded once more (gn-app.js: DOC); once only, when what answers
+       keeps giving the other page. Without a service worker here: the first answer, or every answer, to the page's
+       address is the old page, and everything else is this build's. */
+    const dir = builtBefore(SERVED[0]);
+    if (!dir) return;
+    const oldPage = fs.readFileSync(path.join(dir, 'index.html'));
+    const mark = (String(fs.readFileSync(path.join(DIR, 'index.html'))).match(/data-gn-doc="([0-9a-f]+)"/) || [])[1] || null;
+    check(!!mark && !/data-gn-doc/.test(String(oldPage)) && !/gn-sound-index\.js/.test(String(oldPage)) && fs.readFileSync(path.join(DIR, 'assets', 'gn-app.js'), 'utf8').includes('var DOC = "' + mark + '"'),
+      'this build\'s page and its script carry one mark, and the page of the build of ' + SERVED[0] + ' carries none (and loads no sound index)', { mark });
+    for (const always of [false, true]) {
+      ctx = await twoBuilds();
+      const pg = await newPage(ctx, always ? 'the old page at every load, this build\'s scripts' : 'the old page at the first load, this build\'s scripts');
+      /* (a page loaded again while it loads leaves requests unanswered: the browser says so, and that is arranged here) */
+      pg.__expect = /net::ERR_ABORTED/;
+      let loads = 0;
+      await pg.route((url) => url.href.startsWith(BASE), (route) => {
+        if (route.request().resourceType() !== 'document') return route.continue();
+        loads += 1;
+        if (always || loads === 1) return route.fulfill({ status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, body: oldPage });
+        return route.continue();
+      });
+      await pg.goto(BASE, { waitUntil: 'commit' }).catch(() => {});
+      for (let k = 0; k < 60; k++) {
+        await pg.waitForTimeout(250);
+        if (await pg.evaluate(() => document.documentElement.classList.contains('gn-ready') && !!document.querySelector('#gn-stage > .sc-host')).catch(() => false)) break;
+      }
+      await ready(pg);
+      await pg.waitForTimeout(2500);
+      const got = await pg.evaluate((k) => ({ mark: document.documentElement.getAttribute('data-gn-doc'), index: Array.isArray(window.__gnSoundFiles), asked: sessionStorage.getItem(k + '.doc'), up: !!document.querySelector('#gn-stage > .sc-host'), stored: Object.keys(localStorage).filter((x) => !/\.browser$/.test(x)) }), KEY);
+      if (!always) {
+        check(loads === 2 && got.mark === mark && got.index && got.up && got.stored.length === 0,
+          'the first answer was the old page: the script had the page loaded once more, and the app runs in its own page, with the sound index, nothing written', { loads, ...got });
+      } else {
+        check(loads === 2 && got.mark === null && got.up && got.asked === mark,
+          'every answer is the old page: the page was loaded once more and no more, and the app starts in it as it used to', { loads, ...got });
       }
       await ctx.close();
     }
@@ -8913,6 +9069,13 @@ const published = (commit) => {
 const FORM1 = ['8a9117c', '872e705', 'f9d98cc', 'bbaeee0', 'bd85b6d', '17cee10'];
 const FORM1_OLDEST = FORM1.slice(0, 2);
 const FORM1_NEWEST = FORM1[FORM1.length - 1];
+/* None of those six was served to a phone: the site was last deployed on 17 November 2026, before the first of them
+   was committed (README, "The public site"). The builds that were served, oldest first (docs/ of each commit): the
+   five that were live from 4 to 14 November know of no form but their own, and a page of one of them writes form 1
+   over whatever is stored (R27 runs the first and the last of the five); the two of 17 November keep off a save of
+   a higher form when they study, as the six above do. */
+const SERVED = ['f8b610e', '322ec06', 'a55427c', 'b15a8cb', 'd0aaaa3', '2d31297', '4f8da7e'];
+const SERVED_BLIND = [SERVED[0], SERVED[4]];
 /* a published build's folder, or null: said aloud then, and at the end of the run (the checks that run that build are
    not run, and do not count as passed) */
 const builtBefore = (commit) => {

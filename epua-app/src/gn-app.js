@@ -25,6 +25,23 @@
   /* saved data is kept per copy of the app: two copies under one web address must not share or delete each other's */
   var HOME = location.pathname.replace(/[^/]*$/, '');
   var KEY = 'epua.v1:' + HOME;
+  /* The page and this script are one build's. A browser can change builds between the two: a page loaded again at the
+     instant a newer service worker takes charge is the page of the build before, and its scripts are this build's
+     (seen with the builds of November 2026, about one reload in two inside that instant). Such a page may lack a
+     script this build asks for (the page of 4 November 2026 loads no sound index: every clip «todavía no está
+     grabado»), and nothing put it right before the app was opened again. So a page that does not carry this build's
+     mark (build.mjs writes into both a hash of the page as built) is loaded once more, by the worker now in charge,
+     before anything is read or drawn. Once only for a mark: a server that mixes two builds for longer does not have
+     the page loaded for ever, and the app then starts as it used to. */
+  var DOC = '%DOC%';
+  var mixed = false;
+  try {
+    if (root.getAttribute('data-gn-doc') !== DOC && sessionStorage.getItem(KEY + '.doc') !== DOC) {
+      sessionStorage.setItem(KEY + '.doc', DOC);
+      mixed = true;
+    }
+  } catch (e) { mixed = false; }
+  if (mixed) { location.reload(); return; }
   var C = window.gnCourse;
   /* the screens the shell can show, as the canvas's prototype board routes them (the build fills them in) */
   var SCREENS = '%SCREENS%'.split(',');
@@ -122,7 +139,11 @@
      The measure counts only between saves of the same form, so content withdrawn one day (the form number is raised
      then) locks nobody out.
      Form 1 is what the builds published up to 13 December 2026 wrote. This build reads a save and a progress code
-     of form 1 whole and writes form 2; none of those builds writes over a save of form 2 or takes its code. */
+     of form 1 whole and writes form 2; none of those builds takes its code. The builds that were live from 15
+     November 2026 on keep off a save of form 2 when they study. The five that were live before that (4 to 14
+     November) know of no form but their own: a page of theirs left open writes form 1 over whatever is stored,
+     without what it does not know. What this build does about that: see "a save an older build wrote over this
+     build's" (COPY). */
   var SAVE_V = 2;
   var later = false;
   var COURSE = {};
@@ -164,11 +185,12 @@
      save as it last read or wrote it, and a save with another mark is another progress. A progress code carries no
      mark: the copy that takes it gives its progress a new one. */
   var born = 0;
-  /* The form of the save as this tab last read or wrote it (0: nothing was stored). The builds published before
-     this one write form 1 and no mark, and their erasing and pasting ask only what the tab remembers of the save
-     (a tab of theirs that was not told that this build saved erases or pastes over a save of form 2). So a save of a
-     lower form found where this tab last read or wrote a higher one is another progress as well, whatever its mark:
-     see gone() and replaced(). */
+  /* The form of the save as this tab last read or wrote it (0: nothing was stored; this build's form too when a
+     save of a lower form was made whole from the copy: wholeAgain). The builds published before this one write
+     form 1 and no mark, and their erasing and pasting ask only what the tab remembers of the save (a tab of theirs
+     that was not told that this build saved erases or pastes over a save of form 2). So a save of a lower form
+     found where this tab last read or wrote a higher one is another progress as well, whatever its mark, unless it
+     goes on from the copy: see gone() and replaced(). */
   var formAt = 0;
   function markOf(s) { var n = s ? s.born : 0; return typeof n === 'number' && Math.floor(n) === n && n >= 1 && n <= 1e15 ? n : 0; }
   /* (the time, so that two marks made in one copy are never the same; one more than the last where the clock stood still) */
@@ -519,15 +541,18 @@
       } else {
         var text = stored();
         from = load(text) || {};
+        /* a save an older build wrote over this build's: made whole from the copy (wholeAgain) */
+        var made = wholeAgain(load(text));
+        if (made) older = true;
         /* the first start of this tab: what it reads is where its own saving starts from (see remember) */
         if (!begun) {
-          lastSaved = text; newer = null; later = fromLater(from); extras = extrasOf(from); born = markOf(from); formAt = text == null ? 0 : formOf(from); opening = true;
+          lastSaved = text; newer = null; later = fromLater(from); extras = made ? made.extras : extrasOf(from); born = made ? made.born : markOf(from); formAt = text == null ? 0 : made ? SAVE_V : formOf(from); opening = true;
           /* kept off a later save: noted beside it, and found there by the same build opened again (stuck, above) */
           stuck = later && from.v === SAVE_V && noted();
           note(later);
         }
       }
-      s = checked(from);
+      s = made ? made.s : checked(from);
       /* a progress erased in an earlier visit, with nothing saved on the fresh start since: it can still be taken back */
       if (opening && !later) before = erasedBefore(s);
       /* the app opens on the week path once the goal is set, else on the goal screen: never in the middle of a lesson */
@@ -568,9 +593,9 @@
     return out;
   }
   /* the save as text: its form, its measure, the mark of the progress where it has one (mark), the fields, and what
-     this build carries without knowing it */
-  function textOf(parts, mark) {
-    return '{"v":' + SAVE_V + ',"course":' + COURSE_TEXT + (mark ? ',"born":' + mark : '') + FIELDS.map(function (k) { return parts[k] === undefined ? '' : ',' + JSON.stringify(k) + ':' + parts[k]; }).join('') + extras + '}';
+     this build carries without knowing it (more: what another save carried, where the text is made of that one) */
+  function textOf(parts, mark, more) {
+    return '{"v":' + SAVE_V + ',"course":' + COURSE_TEXT + (mark ? ',"born":' + mark : '') + FIELDS.map(function (k) { return parts[k] === undefined ? '' : ',' + JSON.stringify(k) + ':' + parts[k]; }).join('') + (more === undefined ? extras : more) + '}';
   }
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function readBack(text) { return checked(load(text) || {}); }
@@ -804,16 +829,141 @@
      click or key came before is none of the learner's, and is let be: the tab is not opened again in a row.)
      What is stored may also stop being a later build's (the learner took it over in a tab of this build, or put
      another progress in its place there): the tab that was kept off opens again on it, and saves as before. */
+  /* ---------- a save an older build wrote over this build's ----------
+     The five builds that were live from 4 to 14 November 2026 know of no form but their own. A page of one of them
+     that is still open (a tab left in a lesson or on a tab's screen; such a page becomes the new build only when it
+     is back on the week path) takes what this build saved and writes it again in form 1, with the fields it knows
+     and nothing else: once by itself, the first time it hears of a save, and again at every change of its own. What
+     form 1 cannot hold was lost then, without a word: the voice's switch, the days with study, the «lo usé» log, a
+     test left under way, the later steps of a day, a mini exam's result, the notebook's entries on questions that
+     build's course does not have. And the tab of this build, finding form 1 where it had written form 2, took that
+     for another progress and ended where it stood (replaced).
+     So this build stores its save twice: under KEY, and once more under COPY, a name those builds do not know. The
+     copy is the save as a build of this form last wrote it, to the letter (put), and goes when the save does. A
+     save of a lower form that goes on from the copy (goesOn: no step of a day and no week test that the copy has
+     is missing from it, which is so of whatever such a page writes, since it adds its change to what is stored at
+     that moment: remember() in those builds) is the same progress, written by a build that could not hold all of
+     it: wherever this build reads a save (the app opened, another tab's save heard, a change added to what another
+     tab saved, a progress code made), it reads such a save made whole from the copy (wholeAgain, raise). What the
+     older page did is kept (a step, a result, a mistake, a word, a place marked, another level or plan chosen
+     there), what it could not hold is put back, and the tab goes on where it stands; the shell says once that an
+     old version saved the progress and should be closed (older). Nothing is written for it: the next change this
+     build saves is the whole again, in this form, and the copy with it. A save of a lower form that does not go on
+     from the copy (a code pasted in such a page that has less done than the copy) is another progress, as before.
+     Left as it is: a copy with no step of a day and no week test in it is gone on from by any started save, so a
+     code pasted in such a page over a progress with nothing done yet takes that progress's voice switch, days
+     with study and places marked. */
+  var COPY = KEY + '.copy';
+  /* a save of a lower form was made whole from the copy in this tab's life (the shell's notice) */
+  var older = false;
+  /* Store the save (null: take it away) and the copy with it. mine: the text is a save in this build's form (one
+     put back as it was, by «Deshacer», may be of form 1: no copy of that). It throws as setItem does when the save
+     itself cannot be stored, and the copy is then left as it was; a copy that cannot be stored is taken away, so
+     that an old one never passes for the last save */
+  function put(text, mine) {
+    if (text == null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, text);
+    try {
+      if (text != null && mine) localStorage.setItem(COPY, text); else localStorage.removeItem(COPY);
+    } catch (e) { try { localStorage.removeItem(COPY); } catch (e2) {} }
+  }
+  function copied() { try { return load(localStorage.getItem(COPY)); } catch (e) { return null; } }
+  /* What is stored, to keep for a way back to it («Deshacer» after a paste or an erase): the text as it is; but a
+     save an older build wrote over this build's, as this build would store it, whole. The way back then leads to
+     the whole progress, and the copy comes back with it */
+  function keptNow() {
+    var text = stored();
+    var made = text == null ? null : wholeAgain(load(text));
+    return made ? textOf(fieldTexts(made.s), made.born, made.extras) : text;
+  }
+  /* the steps of a day that every build knows */
+  var FIRST_STEPS = ['g', 'ks', 'kw', 'k', 'r'];
+  /* t goes on from m (two states, checked): see above */
+  function goesOn(t, m) {
+    if (!(t.started && m.started)) return false;
+    return Object.keys(m.done).every(function (id) {
+      var had = m.done[id];
+      var has = t.done[id] || {};
+      return FIRST_STEPS.every(function (p) { return (has[p] || 0) >= (had[p] || 0); });
+    }) && Object.keys(m.tests).every(function (id) { return !sessionOk(id, true) || Object.prototype.hasOwnProperty.call(t.tests, id); });
+  }
+  /* t made whole from m. theirs: the save t was read from, as stored: a field it names is its writer's to say (the
+     builds of form 1 published after those five save the log, the days with study, the tests under way), and one
+     it does not name at all is the copy's */
+  function raise(t, m, theirs) {
+    var named = function (k) { return Object.prototype.hasOwnProperty.call(theirs, k); };
+    var s = {};
+    FIELDS.forEach(function (k) { s[k] = t[k]; });
+    ['seen', 'seenLate', 'voice', 'sealed', 'runs'].forEach(function (k) { if (!named(k)) s[k] = m[k]; });
+    /* the log, and each place of the week's chips that it does not hold for that week, counted once (usedOk) */
+    if (!named('used')) s.used = usedOk(m.used, t.exposure, true);
+    /* the page of a rule and the questions asked belong to the session picked: the copy's, while that is the same
+       (a build of form 1 is not believed its page, and knows no mini exam) */
+    if (t.cur === m.cur) { s.tp = m.tp; s.set = m.set; }
+    /* a day's steps: each the larger of the two (a step is never undone), so the later steps are the copy's */
+    s.done = Object.assign({}, t.done);
+    Object.keys(m.done).forEach(function (id) {
+      var both = Object.assign({}, s.done[id]);
+      Object.keys(m.done[id]).forEach(function (p) { both[p] = Math.max(both[p] || 0, m.done[id][p] || 0); });
+      s.done[id] = both;
+    });
+    /* a result that is not in the save (a mini exam's: those builds keep none), and one that is the same result
+       (its time says so): as the copy has it, with how many of the heard questions were read */
+    s.tests = Object.assign({}, t.tests);
+    Object.keys(m.tests).forEach(function (id) { if (!s.tests[id] || s.tests[id].at === m.tests[id].at) s.tests[id] = m.tests[id]; });
+    /* the level exam the same way; one that is not in the save comes back unless it was a sitting with no part
+       handed in yet, which the older page may have given up */
+    s.exams = Object.assign({}, t.exams);
+    Object.keys(m.exams).forEach(function (lv) {
+      var mine = m.exams[lv];
+      var there = s.exams[lv];
+      if (there ? there.at === mine.at : !(mine.partial && !(Array.isArray(mine.done) && mine.done.length))) s.exams[lv] = mine;
+    });
+    /* a plan made again part way through a level keeps how many sessions were behind it (the plan of a level is
+       the one in use, or the one put by when another level was chosen: in that older page too) */
+    var planOf = function (st, lv) { return st.level === lv ? st.plan : st.plans[lv]; };
+    var behind = function (p, was) { return p && was && was.from != null && p.from == null && p.start === was.start && p.target === was.target ? Object.assign({}, p, { from: was.from }) : p; };
+    s.plan = behind(t.plan, planOf(m, t.level));
+    s.plans = each(t.plans, function (p, lv) { return behind(p, planOf(m, lv)); });
+    /* the notebook: the copy's entries in their order, each as the save has it where it has it (the older page may
+       have answered it since), and in front of them the mistakes made in the older page */
+    var inCopy = {};
+    var inSave = {};
+    m.mistakes.forEach(function (x) { inCopy[x.src] = true; });
+    t.mistakes.forEach(function (x) { inSave[x.src] = x; });
+    s.mistakes = t.mistakes.filter(function (x) { return !inCopy[x.src]; }).concat(m.mistakes.map(function (x) { return inSave[x.src] || x; }));
+    s.typed = C.addTyped(t.typed, m.typed);
+    /* (read once more as a save of this form: a test under way whose result is in by now is dropped, and so on) */
+    return checked(Object.assign(s, { v: SAVE_V }));
+  }
+  /* theirs (a save as stored), made whole from the copy: { s: the state, born and extras: the copy's mark and what
+     it carries of a later build }, or null when it is no save of a lower form that goes on from the copy */
+  function wholeAgain(theirs) {
+    if (TEST || !canSave || !theirs || formOf(theirs) >= SAVE_V) return null;
+    var kept = copied();
+    if (!kept || formOf(kept) !== SAVE_V || fromLater(kept)) return null;
+    try {
+      var t = checked(theirs);
+      var m = checked(kept);
+      return goesOn(t, m) ? { s: raise(t, m, theirs), born: markOf(kept), extras: extrasOf(kept) } : null;
+    } catch (e) { return null; }
+  }
   /* what is stored is not this tab's progress any more: a later build's save, a save with another mark, or a save
-     of a lower form than this tab last read or wrote there (formAt, above) */
-  function gone(theirs) { return fromLater(theirs) || markOf(theirs) !== born || (!!theirs && formOf(theirs) < formAt); }
-  function replaced(text, theirs) {
+     of a lower form than this tab last read or wrote there (formAt, above). made: the save made whole from the copy
+     (wholeAgain), which is then a save of this form with the copy's mark */
+  function gone(theirs, made) {
+    if (fromLater(theirs)) return true;
+    if (made) return made.born !== born;
+    return markOf(theirs) !== born || (!!theirs && formOf(theirs) < formAt);
+  }
+  function replaced(text, theirs, made) {
     var s = null;
-    try { s = checked(theirs || {}); } catch (e) { s = checked({}); }
+    try { s = made ? made.s : checked(theirs || {}); } catch (e) { s = checked({}); }
     lastSaved = text;
-    born = markOf(theirs);
-    formAt = text == null ? 0 : formOf(theirs);
-    extras = extrasOf(theirs);
+    born = made ? made.born : markOf(theirs);
+    formAt = text == null ? 0 : made ? SAVE_V : formOf(theirs);
+    extras = made ? made.extras : extrasOf(theirs);
+    /* (another progress is none that an old version saved over: the notice of that goes with the progress it was about) */
+    older = !!made;
     later = fromLater(theirs);
     /* (a copy that was opened again to no avail stays one while what is stored is that kind of save) */
     stuck = stuck && later && formOf(theirs) === SAVE_V;
@@ -845,17 +995,22 @@
     var was = sent || now;
     if (later) {
       if (!moved(now, was) || !acted) return true;
-      var kept = stored();
-      replaced(kept, load(kept));
+      reopen(stored());
       return false;
     }
     if (same(now, was)) return true;
     var there = stored();
     if (there === lastSaved) return true;
     var theirs = load(there);
-    if (!gone(theirs)) return true;
-    replaced(there, theirs);
+    var made = wholeAgain(theirs);
+    if (!gone(theirs, made)) return true;
+    replaced(there, theirs, made);
     return false;
+  }
+  /* this tab ends, and the app opens again on what is stored (text) */
+  function reopen(text) {
+    var theirs = load(text);
+    replaced(text, theirs, wholeAgain(theirs));
   }
   function remember(s) {
     if (!s || ended) return;
@@ -875,8 +1030,7 @@
          opens the tab again on what is stored */
       if (!moved(now, was)) return;
       if (!acted) { sent = now; return; }
-      var kept = stored();
-      replaced(kept, load(kept));
+      reopen(stored());
       return;
     }
     sent = now;
@@ -885,29 +1039,34 @@
     var there = stored();
     var out = s;
     var parts = now;
+    var made = null;
     if (there !== lastSaved) {
       /* another tab saved since this one last read: a later build's save, or another progress in this one's place,
          ends this tab's (replaced), and this change is not saved; any other keeps the fields this build does not
-         know */
+         know. (made: an older build's page wrote over this build's save, which is read whole from the copy) */
       var theirs = load(there);
-      if (gone(theirs)) { replaced(there, theirs); return; }
-      extras = extrasOf(theirs);
+      made = wholeAgain(theirs);
+      if (gone(theirs, made)) { replaced(there, theirs, made); return; }
+      extras = made ? made.extras : extrasOf(theirs);
+      if (made) said();
       /* the other tab studied on the progress this tab pasted or started afresh: no way back from it any more */
-      if (before && !studied && moved(fieldTexts(checked(theirs || {})), was)) withdraw();
+      if (before && !studied && moved(fieldTexts(made ? made.s : checked(theirs || {})), was)) withdraw();
     }
     if (studied) withdraw();
     if (newer || there !== lastSaved) {
       /* another tab saved since this one last did: add this change to what it saved */
-      var base = newer && there === lastSaved ? newer : readBack(there);
+      var base = newer && there === lastSaved ? newer : made ? made.s : readBack(there);
       out = replay(base, s, now, was);
       parts = fieldTexts(out);
       newer = same(parts, now) ? null : out;
     }
     var text = textOf(parts, born);
     if (text === there) { lastSaved = there; formAt = SAVE_V; return; }
-    try { localStorage.setItem(KEY, text); lastSaved = text; formAt = SAVE_V; } catch (e) { canSave = false; }
+    try { put(text, true); lastSaved = text; formAt = SAVE_V; } catch (e) { canSave = false; }
     if (newer) tell();
   }
+  /* an older build's page saved over this build's save, and this tab made it whole: the shell's notice says so, once */
+  function said() { if (!older) { older = true; say('gnnotice'); } }
   function forget() {
     lastSaved = null;
     newer = null;
@@ -916,7 +1075,7 @@
     stuck = false;
     born = 0;
     formAt = 0;
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    try { put(null); } catch (e) {}
   }
   /* What another tab saved, as this tab comes to know of it: the browser says so at once (the storage event), and a
      tab that was asleep meanwhile (a phone freezes the tabs behind) looks when it is shown again. Another progress
@@ -927,17 +1086,25 @@
      other tab. */
   function heard(text) {
     var theirs = load(text);
-    if (later || gone(theirs)) { replaced(text, theirs); return; }
+    /* (made: an older build's page wrote over this build's save, which is read whole from the copy) */
+    var made = wholeAgain(theirs);
+    if (later || gone(theirs, made)) { replaced(text, theirs, made); return; }
     lastSaved = text;
-    formAt = formOf(theirs);
-    extras = extrasOf(theirs);
-    newer = checked(theirs || {});
+    formAt = made ? SAVE_V : formOf(theirs);
+    extras = made ? made.extras : extrasOf(theirs);
+    newer = made ? made.s : checked(theirs || {});
+    if (made) said();
     if (before && sent && moved(fieldTexts(newer), sent)) withdraw();
     tell();
   }
+  /* (what is stored now is what counts: the save the browser tells of may be written over already, by this tab too.
+     An older build's page writes its form 1 a few milliseconds after it hears of a save, and a tab that saved again
+     in between used to be told of a text that was no longer there) */
   window.addEventListener('storage', function (e) {
-    if (TEST || !canSave || ended || e.key !== KEY || e.newValue == null || e.newValue === lastSaved) return;
-    heard(e.newValue);
+    if (TEST || !canSave || ended || e.key !== KEY || e.newValue == null) return;
+    var text = stored();
+    if (text == null || text === lastSaved) return;
+    heard(text);
   });
   function look() {
     if (TEST || !canSave || !begun || ended) return;
@@ -1007,7 +1174,9 @@
     var text = !TEST && canSave ? stored() : null;
     var from = text ? load(text) : null;
     if (!from && held) { try { from = JSON.parse(textOf(held, 0)); } catch (e) { from = null; } }
-    return checked(from || {});
+    /* (a save an older build wrote over this build's is held whole: wholeAgain) */
+    var made = from ? wholeAgain(from) : null;
+    return made ? made.s : checked(from || {});
   }
   /* a state with something to move: a fresh start, or answers that were all taken back, hold nothing. What a learner
      would lose by an erase counts, whatever else the state holds: the «lo usé» marks (the log, and the count of the
@@ -1073,14 +1242,14 @@
     if (!s || !holdsSomething(s)) return false;
     /* what the code replaces: the save as it is stored (or what the screens hold, where nothing is saved) */
     var had = holding();
-    var was = { text: !TEST && canSave ? stored() : null, parts: fieldTexts(had), extras: extras, born: born };
+    var was = { text: !TEST && canSave ? keptNow() : null, parts: fieldTexts(had), extras: extras, born: born };
     extras = extrasOf(from);
     var parts = fieldTexts(s);
     /* another progress in this copy: a new mark, by which every other tab of the app knows that the one it holds is gone */
     var mark = newMark();
     if (!TEST && canSave) {
       var text = textOf(parts, mark);
-      try { localStorage.setItem(KEY, text); } catch (e) { extras = was.extras; return false; }
+      try { put(text, true); } catch (e) { extras = was.extras; return false; }
       lastSaved = text;
       formAt = SAVE_V;
     }
@@ -1113,8 +1282,7 @@
     if (!s) { extras = mine; return false; }
     if (!TEST && canSave) {
       try {
-        if (was.text == null) localStorage.removeItem(KEY);
-        else localStorage.setItem(KEY, was.text);
+        put(was.text, !!old && formOf(old) === SAVE_V);
       } catch (e) { extras = mine; return false; }
       lastSaved = was.text;
       formAt = was.text == null ? 0 : formOf(old);
@@ -1174,7 +1342,7 @@
     if (later && !stuck) return false;
     var had = holding();
     /* at: when, for the shell (its notice comes up where the button that erased was, and is deaf to a second tap there) */
-    var was = { text: !TEST && canSave ? stored() : null, parts: fieldTexts(had), extras: extras, born: born, erased: true, at: Date.now() };
+    var was = { text: !TEST && canSave ? keptNow() : null, parts: fieldTexts(had), extras: extras, born: born, erased: true, at: Date.now() };
     /* the progress goes; the voice's switch is a setting of the phone's owner, not something studied: it stays */
     var s = checked({ voice: had.voice });
     var parts = fieldTexts(s);
@@ -1183,7 +1351,7 @@
     var mark = newMark();
     if (!TEST && canSave) {
       var text = textOf(parts, mark);
-      try { localStorage.setItem(KEY, text); } catch (e) { extras = was.extras; return false; }
+      try { put(text, true); } catch (e) { extras = was.extras; return false; }
       lastSaved = text;
       formAt = SAVE_V;
     }
@@ -1220,7 +1388,7 @@
     extras = extrasOf(from);
     var mark = newMark();
     var out = textOf(parts, mark);
-    try { localStorage.setItem(KEY, out); } catch (e) { extras = was.extras; return false; }
+    try { put(out, true); } catch (e) { extras = was.extras; return false; }
     lastSaved = out;
     formAt = SAVE_V;
     born = mark;
@@ -1849,6 +2017,9 @@
        on the pasted progress: remember withdraws the offer then): undoPaste stores the progress it replaced again and
        opens the app on it */
     pasted: function () { return !!before; },
+    /* an older build's page saved over this build's save, and this tab read it whole from the copy (see "a save an
+       older build wrote over this build's"): the shell says so once, on the week path, until it is closed */
+    older: function () { return older && !later && !TEST; },
     undoPaste: undoPaste,
     /* the progress erased for a fresh start (true: done, the app opens again on the goal screen), and whether what
        can still be taken back (pasted, undoPaste) is an erasing and not a paste: the shell's notice says which */

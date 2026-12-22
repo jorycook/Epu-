@@ -318,14 +318,20 @@ const preactVersion = JSON.parse(read(path.join(preactDir, 'package.json'))).ver
 copy(path.join(preactDir, 'dist/preact.min.js'), 'assets/preact.min.js');
 copy(path.join(SRC, 'yk-runtime.js'), 'assets/yk-runtime.js');
 write('assets/app.css', ownFace(read(path.join(SRC, 'app.css'))));
-write('assets/gn-app.js', ownFace(fill(read(path.join(SRC, 'gn-app.js')))));
+/* the page and the app's script carry one mark, a hash of the page as built: the script asks whether the page it runs
+   in is its own build's (gn-app.js: DOC). A page that is the same in two builds has the same mark in both. */
+const PAGE = fill(read(path.join(SRC, 'index.html')));
+const DOC = crypto.createHash('sha256').update(PAGE).digest('hex').slice(0, 10);
+if ((PAGE.match(/%DOC%/g) || []).length !== 1) fail('src/index.html: the page carries its mark once, as data-gn-doc="%DOC%" on <html>');
+if ((read(path.join(SRC, 'gn-app.js')).match(/'%DOC%'/g) || []).length !== 1) fail("src/gn-app.js: the script names the page's mark once, as '%DOC%'");
+write('assets/gn-app.js', ownFace(fill(read(path.join(SRC, 'gn-app.js')))).replace("'%DOC%'", () => JSON.stringify(DOC)));
 for (const f of [SOUND, ...SCRIPTS, ...UNIT_SOUND]) copy(path.join(PROJECT, f), 'assets/' + f);
 /* the studio, and the clip list of every level that has one (sound/<level>/manifest.json), with an index of them */
 for (const f of fs.readdirSync(STUDIO)) copy(path.join(STUDIO, f), 'estudio/' + f);
 const soundLevels = fs.existsSync(SOUND_LISTS) ? fs.readdirSync(SOUND_LISTS).filter((d) => fs.existsSync(path.join(SOUND_LISTS, d, 'manifest.json'))).sort() : [];
 for (const lv of soundLevels) copy(path.join(SOUND_LISTS, lv, 'manifest.json'), `estudio/${lv}/manifest.json`);
 write('estudio/lista.json', JSON.stringify(soundLevels.map((lv) => { const m = JSON.parse(read(path.join(SOUND_LISTS, lv, 'manifest.json'))); return { level: lv, file: `${lv}/manifest.json`, clips: (m.count || {}).toRecord || 0, made: m.made || '' }; })) + '\n');
-write('index.html', fill(read(path.join(SRC, 'index.html'))));
+write('index.html', PAGE.replace('%DOC%', () => DOC));
 write('manifest.webmanifest', fill(read(path.join(SRC, 'manifest.webmanifest'))));
 /* the typefaces' copyright lines, as their licence files give them, and the licence (one text: the files differ only in line ends) */
 const oflOf = (dir) => {
