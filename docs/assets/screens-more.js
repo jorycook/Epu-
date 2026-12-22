@@ -794,7 +794,24 @@ const testAhead = (st.plan || []).some((x) => x.kind === 'test' && x.ready && !s
 /* the title is told in two halves, «Gramática: 12 de 24,» and «bajo la línea», each held together by spaces that do
    not break: where it does not fit on one line it breaks after the comma, never inside the count */
 const whole = (t) => t.split(' ').join('\u00A0');
-step = { kickerInk: '#C7361E', title: whole(weakest.name + ': ' + weakest.right + ' de ' + weakest.of + ',') + ' ' + whole('bajo la línea'), sub: testAhead ? 'La próxima prueba de la semana la vuelve a medir. Mientras, practicá.' : 'Practicá con las lecciones de esta área.', hasSub: true, hasCta: true, cta: 'Practicar', ctaBg: '#C7361E', href: p.href, go: nav(p.to) };
+/* «Practicar» opens the lesson of the session in use (gnCourse.current: the one picked, else the plan's next step).
+   A week test has no lessons: with one in use, the lesson screen said «En preparación». While that test is still to
+   take it is the very thing that measures the area again, so the step leads to the test's own page and its button
+   says so («A la prueba», as the day's page says «Al examen»). A pick left on a test that has its result leads to
+   the test that is next, when the next step is one; else the practice is the next day's, picked as the week path's
+   button picks it, or, with nothing left to do, the last written day's, looked at again */
+const using = app.session || null;
+const atTest = !!using && using.kind === 'test';
+const toTest = !atTest ? null : !state.tests[using.id] ? using : next && next.kind === 'test' ? next : null;
+const lastDay = (st.plan || []).filter((x) => x.ready && x.kind !== 'test').slice(-1)[0] || null;
+const toDay = atTest && !toTest ? next || lastDay : null;
+const practise = (e) => {
+if (toDay && this.props.save) this.props.save(C.complete(state, toDay) ? { peek: toDay.id, set: 'day' } : { cur: toDay.id, set: 'day' });
+nav(p.to)(e);
+};
+step = toTest
+? { kickerInk: '#C7361E', title: whole(weakest.name + ': ' + weakest.right + ' de ' + weakest.of + ',') + ' ' + whole('bajo la línea'), sub: 'Sigue la prueba de la semana: la vuelve a medir.', hasSub: true, hasCta: true, cta: 'A la prueba', ctaBg: '#C7361E', href: 'WeekTest.dc.html', go: open(toTest) }
+: { kickerInk: '#C7361E', title: whole(weakest.name + ': ' + weakest.right + ' de ' + weakest.of + ',') + ' ' + whole('bajo la línea'), sub: testAhead ? 'La próxima prueba de la semana la vuelve a medir. Mientras, practicá.' : 'Practicá con las lecciones de esta área.', hasSub: true, hasCta: true, cta: 'Practicar', ctaBg: '#C7361E', href: p.href, go: practise };
 } else if (next) {
 const what = next.kind === 'test' ? 'Prueba de la semana' : 'Día ' + next.day + ' · ' + C.plain(next.title || '');
 step = { kickerInk: '#2F4FD0', title: areas.length ? 'Todas las áreas pasan la línea' : what, sub: areas.length ? 'Sigue: ' + what : next.kind === 'test' ? 'Formato de examen, con reloj' : 'Tres lecciones', hasSub: true, hasCta: true, cta: 'Empezar', ctaBg: '#2F4FD0', href: next.kind === 'test' ? 'WeekTest.dc.html' : 'Today.dc.html', go: open(next) };
@@ -848,9 +865,10 @@ device: (kit && kit.device) || 'teléfono',
 code: this.state.code,
 text: pasted,
 bad: !!this.state.bad,
-/* why nothing changed: the code does not read; or this copy holds the save of a newer build of the app, which is
-   never written over (gnApp.later), and the code itself may be good */
-badText: kit && kit.later && kit.later() ? 'Ahora no se puede: hay una versión más nueva de la app. Cerrala, abrila de nuevo y pegá el código otra vez.' : 'Ese código no sirve: no cambió nada. Copialo de nuevo, entero, y pegalo acá.',
+/* why nothing changed: this copy holds the save of a newer build of the app, which is never written over
+   (gnApp.later), and the code itself may be good; or the code itself is a newer build's (this copy would drop what it
+   does not know of it: gnApp.codeLater); or the code does not read */
+badText: kit && kit.later && kit.later() ? 'Ahora no se puede: hay una versión más nueva de la app. Cerrala, abrila de nuevo y pegá el código otra vez.' : this.state.bad === 'later' ? 'Ese código es de una versión más nueva de la app. Cerrá la app, abrila de nuevo y pegalo otra vez.' : 'Ese código no sirve: no cambió nada. Copialo de nuevo, entero, y pegalo acá.',
 empty: !pasted.trim(),
 ck: pasted.trim()
 ? { border: '2px solid #1B2440', bg: '#2F4FD0', color: '#FFFFFF', shadow: '0 4px 0 #1B2440' }
@@ -871,7 +889,7 @@ selectAll: (e) => { try { e.target.select(); e.target.setSelectionRange(0, e.tar
 openPaste: () => this.setState({ move: 'paste', paste: '', bad: false }),
 type: (e) => this.setState({ paste: e && e.target ? e.target.value : '', bad: false }),
 /* a code that reads is saved and the app opens again on it; one that does not changes nothing */
-use: () => { if (kit && pasted.trim() && !kit.importProgress(pasted)) this.setState({ bad: true }); },
+use: () => { if (kit && pasted.trim() && !kit.importProgress(pasted)) this.setState({ bad: kit.codeLater && kit.codeLater(pasted) ? 'later' : true }); },
 close: () => this.setState({ move: '', bad: false }),
 };
 /* Voz sintética: the one place that explains the voice of the clips (sound/VOICE.md, in a learner's words), with the

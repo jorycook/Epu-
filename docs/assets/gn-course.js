@@ -1085,8 +1085,11 @@
      C.usedLog(used, exposure) reads either: of such a week it knows the week and not the days, so its entries carry
      `week` in place of `d` (no day is made up for them; they count in their week and in the total).
      C.useAdd(used, { w, s?, off? }, now) → the log with today's entry added (off: today's entries of that place taken
-     out again, a tap taken back). C.usage(used, now) → { week: entries of this week (Monday to Sunday), total,
-     today: the places marked today, sids: the sessions whose mission is marked }. */
+     out again, a tap taken back; off with s: today's entry of that mission alone, under whatever place it was
+     logged, which is how the day's page takes a «Lo usé» back: a chip of the same place marked on Progreso that
+     day stays).
+     C.usage(used, now) → { week: entries of this week (Monday to Sunday), total, today: the places marked today,
+     sids: the sessions whose mission is marked, sidsToday: those of them marked today }. */
   var USED_KEEP = 400;
   var USED_W = /^[a-z]{1,16}$/;
   C.weekStart = function (isoDate) { var n = dayNo(isoDate); return n == null ? '' : iso(n - ((n + 3) % 7)); };
@@ -1120,21 +1123,24 @@
     var u = C.usedLog(used);
     var today = C.today(now);
     var e = entry || {};
+    var sid = typeof e.s === 'string' && C.parse(e.s) ? e.s : null;
+    if (e.off && sid) return { log: u.log.filter(function (x) { return !(x.d === today && x.s === sid); }), more: u.more };
     if (typeof e.w !== 'string' || !USED_W.test(e.w)) return u;
     if (e.off) return { log: u.log.filter(function (x) { return !(x.d === today && x.w === e.w); }), more: u.more };
     var one = { w: e.w, d: today };
-    if (typeof e.s === 'string' && C.parse(e.s)) one.s = e.s;
+    if (sid) one.s = sid;
     return C.usedLog({ log: u.log.concat([one]), more: u.more });
   };
   C.usage = function (used, now) {
     var u = C.usedLog(used);
     var today = C.today(now);
     var week = C.weekStart(today);
-    var out = { week: 0, total: u.more + u.log.length, today: [], sids: [] };
+    var out = { week: 0, total: u.more + u.log.length, today: [], sids: [], sidsToday: [] };
     u.log.forEach(function (e) {
       if ((e.d ? C.weekStart(e.d) : e.week) === week) out.week += 1;
       if (e.d === today && out.today.indexOf(e.w) < 0) out.today.push(e.w);
       if (e.s && out.sids.indexOf(e.s) < 0) out.sids.push(e.s);
+      if (e.s && e.d === today && out.sidsToday.indexOf(e.s) < 0) out.sidsToday.push(e.s);
     });
     return out;
   };
@@ -1201,8 +1207,8 @@
   var soundAsked = {};    /* file → 'coming', 'in', or the number of the screen it failed on */
   var soundSince = {};    /* file → when a control first waited for it, in ms (C.soundState) */
   /* how long a control waits for a file that is on its way before it falls back to its stand-in. The largest unit's
-     file (unit 5's) is 0.74 MB as a host sends it: 14.9 s on a line of 400 kbit/s, the slowest one measured (README,
-     «Sound»). 20 s covers a line down to about 300 kbit/s; past that the written stand-in serves the learner better
+     file (unit 6's) is 0.77 MB as a host sends it: 15.4 s on a line of 400 kbit/s, the slowest one measured (README,
+     «Sound»). 20 s covers a line down to about 310 kbit/s; past that the written stand-in serves the learner better
      than a longer wait
      (a file that cannot be fetched at all says so at once, without this wait) */
   var SOUND_LATE = 20000;
@@ -1631,6 +1637,13 @@
             var next = Object.assign({}, had);
             /* steps only ever move forward: going back over a lesson never undoes it */
             Object.keys(patch.prog).forEach(function (k) { next[k] = Math.max(had[k] || 0, patch.prog[k]); });
+            /* The words lesson leaves its scene for the first time (ks), so its writing begins here: from now on every
+               word that writing writes is counted with the day (kn), and the day is marked for it (kb). The day's
+               page says «3 escritas» of a count that is short of the day's list only where this mark stands: the
+               words missing from it were then typed somewhere else before, and the lesson did not ask for them. A
+               day whose writing began without the mark (with a build from before it, which may have written words
+               without counting them) says the number only when it is the whole list. */
+            if (patch.prog.ks >= 1 && !(had.ks || had.kw || had.k)) next.kb = 1;
             done[sid] = next;
             out.done = done;
             /* the step that seals the day (its three lessons are done now, and were not before): which day, and on
