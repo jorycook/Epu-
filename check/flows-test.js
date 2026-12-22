@@ -297,12 +297,12 @@
 //      read. And a heard question, its clip sounding, when another tab erases everything: the goal screen at once,
 //      the sound stopped, no play and no mark written, in a tab that was not told either.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
-// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 66 minutes)
+// usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 75 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
-//   part N, ONLY=K part K, ONLY=L part L; I and W take about three and a half minutes each, V about two and a half,
-//   Y about six, R about ten, N about four, K about nineteen, L about five and a half: a run ends with a line of the
-//   minutes each of its parts took, which is where these come from. With ONLY=K, STEPS=K3,K5 runs the steps of
+//   part N, ONLY=K part K, ONLY=L part L; I takes about three and a half minutes, W about four, V about two and a
+//   half, Y about six, R about seventeen, N about four and a half, K about twenty, L about six: a run ends with a
+//   line of the minutes each of its parts took, which is where these come from. With ONLY=K, STEPS=K3,K5 runs the steps of
 //   part K whose names begin that way, with ONLY=L, STEPS=L2,L5 those of part L and with ONLY=R, STEPS=R9,R11 those
 //   of part R; a number is a step's whole number, so STEPS=L1 is the step L1 alone, without L10 and those after it.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails; 3 when every check that ran
@@ -330,6 +330,9 @@ const KEY = 'epua.v1:/';
    says otherwise: `v: 1` in its state is a save of a build published before (such a save is read whole, with three
    things read from it differently: part R) */
 const FORM = 2;
+/* a place of Progreso's «lo usé» group: marking it is the smallest change a learner can save (it is no study, and
+   touches no day, result or plan), for the checks that read what the app writes after it read a save */
+const USED_CHIP = { sel: '#gn-stage [role="group"][aria-labelledby="lo-use"] button:has-text("calle")' };
 const FIELDS = ['started', 'level', 'plans', 'plan', 'cur', 'done', 'tests', 'exams', 'mistakes', 'tp', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'seenLate', 'voice'];
 /* used: the «lo usé» log; sealed: the day sealed last and its date (part Y) */
 FIELDS.push('used', 'sealed');
@@ -2174,14 +2177,15 @@ async function partI(browser) {
     await toTab(page, 'Progreso');
     check(await has(page, '4 días con estudio · volviste una vez') && !(await has(page, 'desde el')), 'Progreso counts the days with study and the returns (and, for a learner whose days were all kept, says no «desde»)', (await text(page)).slice(0, 200));
     await toTab(page, 'Camino');
-    check(JSON.stringify((await saved(page)).seen) === JSON.stringify(before.seen) && (await saved(page)).seenLate === false, 'looking around is not study: no day is added for it (and a learner whose days were kept from the start is not marked seenLate)', (await saved(page)).seen);
+    const looked = await saved(page);
+    check(JSON.stringify(looked.seen) === JSON.stringify(before.seen) && looked.seenLate !== true && JSON.stringify(looked) === JSON.stringify(before), 'looking around is not study: no day is added for it, and nothing at all is written (the save is as it was)', looked.seen);
     await tap(page, { sel: '#gn-stage a[href="Review.dc.html"]:has-text("Repasar")' }, 700);
     h = await look(page, 'the greeting → Review', { expect: 'Review' });
     const one = (await itemsOf(page, ['a1u01d3.d1']))[0];
     await answerOne(page, one, true, true);
     await page.waitForTimeout(300);
     let s = await saved(page);
-    check(s.seen.join() === state.seen.concat([iso(0)]).join(), 'saved: the first answer makes today a day with study', s.seen);
+    check(s.seen.join() === state.seen.concat([iso(0)]).join() && s.seenLate === false, 'saved: the first answer makes today a day with study (and a learner whose days were kept from the start is not marked seenLate)', [s.seen, s.seenLate]);
     await tap(page, { aria: 'Salir del repaso' }, 600);
     await toTab(page, 'Camino');
     h = await look(page, 'Main on the day of return', { expect: 'Main', shot: 'I13-main-returned' });
@@ -9007,10 +9011,13 @@ async function partK(browser) {
     const el = own[0];
     return { h: band ? Math.round(band.getBoundingClientRect().height * 10) / 10 : -1, said: own.length, inBand: !!(el && band && band.contains(el)), polite: !!(el && el.closest('[role="status"], [aria-live="polite"]')) && !(el && el.closest('[role="alert"], [aria-live="assertive"]')), text: band ? band.innerText.replace(/\s+/g, ' ').trim() : '' };
   }, WAITED);
-  const kept = (s) => JSON.stringify([s.tests, s.mistakes, s.done, s.exams]);
+  /* what a learner holds of results, as saved. (A save put on the phone by this file may lack a field that the app
+     writes empty at its first change, and the app writes when something saved changed, not when a screen opens: a
+     field that is not there and the same field empty are the same here) */
+  const kept = (s) => JSON.stringify([s.tests || {}, s.mistakes || [], s.done || {}, s.exams || {}]);
   /* the same, for a part of the level exam put aside: the part under way is kept as it stands when the page is hidden
      (item 5), so `exams` moves while nothing is handed in. What is handed in is `done` and `parts` */
-  const handed = (s) => { const e = (s.exams || {}).A1 || {}; return JSON.stringify([s.tests, s.mistakes, s.done, e.done || [], e.parts || {}]); };
+  const handed = (s) => { const e = (s.exams || {}).A1 || {}; return JSON.stringify([s.tests || {}, s.mistakes || [], s.done || {}, e.done || [], e.parts || {}]); };
   let ctx;
   let page;
   let s;
@@ -10548,6 +10555,9 @@ async function partK(browser) {
         await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(value)]);
         await reload(page);
         await toTab(page, 'Examen');
+        /* (looking writes nothing: a place marked on Progreso is the change that has the app write what it read) */
+        await toTab(page, 'Progreso');
+        await tap(page, USED_CHIP, 450);
         await toTab(page, 'Camino');
         const now = await saved(page);
         if (kept(now) !== kept(value) || JSON.stringify(now.plan) !== JSON.stringify(value.plan) || JSON.stringify(now.seen) !== JSON.stringify(value.seen)) rest = false;
@@ -10584,11 +10594,11 @@ async function partK(browser) {
         put.forEach(([label, key]) => { tried.push(label); if (key in got) survived.push(label + ' (' + key + ')'); });
         if (JSON.stringify(got[W.test.id]) !== JSON.stringify(fits)) intact = false;
       }
-      check(tried.length === WRONG.length - skipped.length + NOTEST.length + extra && !survived.length && !todo.length, tried.length + ' runs that do not fit are dropped when the save is read back, each alone (' + tried.join('; ') + ')', { survived, skipped, left: todo.map((x) => x[0]) });
+      check(tried.length === WRONG.length - skipped.length + NOTEST.length + extra && !survived.length && !todo.length, tried.length + ' runs that do not fit are dropped when the save is read, each alone: the save the app writes at its first change (a place marked) holds none of them (' + tried.join('; ') + ')', { survived, skipped, left: todo.map((x) => x[0]) });
       check(intact && rest, 'beside them the run that fits is kept as it was, and so is the rest of the save: the plan, the days, the results, the notebook', { intact, rest });
       /* and `runs` itself something else than runs */
       const odd = await seed('x');
-      check(!!odd.runs && typeof odd.runs === 'object' && !Array.isArray(odd.runs) && !Object.keys(odd.runs).length && rest, 'a word in the place of `runs` itself: the save is read without it, and the rest is kept', { runs: odd.runs, rest });
+      check(!!odd.runs && typeof odd.runs === 'object' && !Array.isArray(odd.runs) && !Object.keys(odd.runs).length && rest, 'a word in the place of `runs` itself: the save is read without it (what the app writes at its first change has no run), and the rest is kept', { runs: odd.runs, rest });
       /* the run that fits is offered */
       await seed({ [W.test.id]: fits });
       await toIntro(page);
@@ -10770,11 +10780,13 @@ async function partK(browser) {
         await go(page, '');
         const path0 = await text(page);
         await toTab(page, 'Examen');
+        await toTab(page, 'Progreso');
+        await tap(page, USED_CHIP, 450);
         await toTab(page, 'Camino');
         s = await saved(page);
         await tap(page, { sel: '#gn-stage a[href="WeekTest.dc.html"]' }, 700).catch(() => {});
         t = await text(page);
-        check(s.v === FORM && !(W.test.id in (s.runs || {})) && JSON.stringify((s.tests || {})[W.test.id]) === JSON.stringify(res) && !path0.includes('Seguir con la prueba') && !t.includes('Seguir con la prueba') && !t.includes('Empezar la prueba'), 'read by this build the run is stale (its test was finished meanwhile): it is dropped when the save is read, the result stays as the other build saved it, and no page offers to go on with the test', { v: s.v, runs: s.runs, res: (s.tests || {})[W.test.id], page: t.slice(0, 200) });
+        check(s.v === FORM && !(W.test.id in (s.runs || {})) && JSON.stringify((s.tests || {})[W.test.id]) === JSON.stringify(res) && !path0.includes('Seguir con la prueba') && !t.includes('Seguir con la prueba') && !t.includes('Empezar la prueba'), 'read by this build the run is stale (its test was finished meanwhile): it is dropped when the save is read (the save this build writes at its first change, a place marked, is without it), the result stays as the other build saved it, and no page offers to go on with the test', { v: s.v, runs: s.runs, res: (s.tests || {})[W.test.id], page: t.slice(0, 200) });
       });
     }
 
