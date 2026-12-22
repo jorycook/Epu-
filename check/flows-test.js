@@ -91,7 +91,8 @@
 //      another progress: its tabs end at once, and what was erased is still offered back).
 //      How these steps reach their states. Most steps up to R22 start from a save put on the phone as text
 //      (fromHome, learner) and go on by taps, and the codes of R11 and R14 are read through
-//      gnApp.exportProgress(): what they prove is how this build reads and goes on from such a save. R23 to R26
+//      gnApp.exportProgress(): what they prove is how this build reads and goes on from such a save (R25 checks
+//      that «Copiar mi progreso» hands a learner the very text that call gives). R23 to R26
 //      reach theirs by taps (a start on the goal screen, whole lessons, Progreso's buttons, the notice's own
 //      buttons, «Copiar mi progreso» into a clipboard), in this build, in a build with one unit more and in the
 //      newest published build. The one progress taps cannot reach in a run (every written day done and the next
@@ -5154,6 +5155,7 @@ async function partR(browser) {
     /* pasted where the build with one unit more runs, on another phone: taken whole */
     const other = await twoBuilds();
     const big3 = await withCourse(other, 'a build with one unit more, on another phone: that code', more);
+    await withClipboard(big3);
     await fromHome(big3, null);
     await go(big3, '');
     await tap(big3, 'Pegá tu progreso', 500);
@@ -5162,6 +5164,18 @@ async function partR(browser) {
     s = await saved(big3);
     const lost = s ? SAME.concat(['used']).filter((k) => canon(s0[k]) !== canon(s[k])) : SAME;
     check(!!s && (await screenOf(big3)) === 'Main' && !lost.length && !!s.done[X.dayMore] && (s.done[X.dayMore].kn || 0) === X.knMore && s.mistakes.some((m) => m.src === X.itemMore), 'pasted on another phone where the build with one unit more runs, that code is the whole progress: every field as it was saved, the day of that unit with its count of written words and the notebook entry among them', { on: await screenOf(big3), lost, dayMore: s && s.done[X.dayMore] });
+    /* and the code of an ordinary copy, which the steps above read through gnApp.exportProgress(): the button
+       «Copiar mi progreso» hands a learner that very text; each field it carries is as the save stores it (a code
+       leaves out what is empty), under the save's form and measure, and it carries no mark */
+    await toTab(big3, 'Progreso');
+    await tap(big3, exact('Copiar mi progreso'), 600);
+    const byButton = (await copiedOn(big3))[0] || '';
+    const byEngine = await big3.evaluate(() => window.gnApp.exportProgress());
+    let own = null;
+    try { own = JSON.parse(Buffer.from(byButton.replace(/^EPUA1:/, ''), 'base64').toString('utf8')); } catch (e) { own = null; }
+    const there = JSON.parse(await stored(big3));
+    const apart = own ? Object.keys(own).filter((k) => JSON.stringify(there[k]) !== JSON.stringify(own[k])) : ['no code'];
+    check(/^EPUA1:/.test(byButton) && byButton === byEngine && !!own && !('born' in own) && ('born' in there) && !apart.length && own.v === there.v && !!own.done[X.dayMore] && Object.keys(own).length >= 8, 'in an ordinary copy (that phone, after the paste) «Copiar mi progreso» puts on the clipboard the very text gnApp.exportProgress() gives, which is how the steps before this one read a code: under the save\'s form and measure, each field it carries as the save stores it, and without the save\'s mark', { same: byButton === byEngine, apart, fields: own && Object.keys(own), born: [own && own.born, there.born] });
     await other.close();
     /* and to this build it is a later build's code, refused with the words of one */
     ({ ctx, page } = await learner('this build, on another phone: that code', null));
