@@ -476,9 +476,13 @@ from zooming.
   review day and of a week test names its page (`point`, in the day files), read question by question against the
   pages, and nothing is guessed from a question's words. That reading is all that stands behind a `point`: the
   course's build checks that the page named exists, not that it is the right one, and the flows test compares the
-  built course with a list of questions placed by hand, three at least of every written unit (41 today, 20 of them
-  of unit 5, two of whose points a second reading moved to the day's other page: «Ikatúpa aike?» and the answer to
-  «Mávapepa…?»). A question of a unit that does not name its pages yet is
+  built course with a list of questions placed by hand, three at least of every written unit (109 today: 20 of
+  unit 5, two of whose points a second reading moved to the day's other page, «Ikatúpa aike?» and the answer to
+  «Mávapepa…?»; and all 68 of unit 6, placed by two readers who saw the ten pages and the questions and not the
+  page the lesson named, nor each other's reading. They agreed with the lesson on 65 and moved three: a question
+  whose four options differ in the person only went from the page of «aháta» to the page of the persons, and two
+  build questions of day 3, in which only the order of the pieces of a verb with -ta can go wrong, went to the pages
+  of day 1 that say how such a verb is put together). A question of a unit that does not name its pages yet is
   offered «Ver las reglas del día», the day's first page with no form claimed, and one of a review day or a week
   test, nothing. The page leads back to where the learner was, and looking a rule up studies nothing and moves
   nothing. The rest of it is read from the lessons that are already on the phone.
@@ -673,6 +677,9 @@ checker had read on 7 and 13 December and a trial of the voice had gone through:
 and 5, the review day and the week test), two independent checkers who each read all seven files, a fixer who
 decided their 22 issues, a blind solver whose 92 answers all matched the keys, and a resolver, who then changed one
 question (`a1u06d3.e3`: its three tiles also spelt a second real word; no blind solver has seen it as it is now).
+On 22 December two more readers, each alone, placed its 68 grammar questions on its ten pages without seeing the
+page each lesson named; a third judged the three on which they and the lessons differed, and those three now name
+the readers' page (see «A place to look things up»).
 No second reviewer and no cross-unit audit has read units 5 and 6 yet. The lessons are original. They still need a native teacher's review before they ship: the doubts the
 reviewers could not settle are listed in `notes/REVIEW-NEEDED.md`, unit by unit.
 

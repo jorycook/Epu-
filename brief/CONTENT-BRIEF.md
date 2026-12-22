@@ -95,10 +95,17 @@ every unit; a line that names unit 1 gives an example.
   review, opens that page and no other. On a study day it is `"p1"` or `"p2"`, the day's own point: the form the
   right answer shows, or, where a question needs both, the one its explanation spends most words on. On the review
   day and in a week test, which have no points of their own, it is the whole id of a point of the unit's study days
-  (`"a1u02d4.p1"`); a question may also name a point of an earlier unit when that page is the one that answers it
-  (a build item that only joins a place and -pe names the page on -pe and the accent). `"none"` says that no single
-  page answers the question. Read the two pages before you choose: the form is not always in the words of the
-  question (a question answered «Mbo'ehaópe» drills the page on Moõpa, not the one on -pa). The build checks that
+  (`"a1u02d4.p1"`); a question of a study day may also name, by its whole id, a point of an earlier day or unit when
+  that page is the one that answers it (a build item that only joins a place and -pe names the page on -pe and the
+  accent; one that only joins a-, a root and -ta, on a day about «ko'ẽrõ», names the page that says how a verb with
+  -ta is put together). `"none"` says that no single page answers the question. Read the two pages before you
+  choose, question by question, and never by a question's place in the drill: the form is not always in the words
+  of the question (a question answered «Mbo'ehaópe» drills the page on Moõpa, not the one on -pa), and where the
+  options differ in one thing only, the page is the one that teaches that thing (four forms with -ta that differ in
+  the person drill the page on the persons, whatever form the right answer shows). Before a unit is published two
+  readers place every one of its questions without seeing the `point` written here, and what they agree on goes
+  into the list of check/flows-test.js (part W4), which fails for a written unit that has no question in it: in
+  unit 6 they moved three of 68. The build checks that
   the point exists and warns, unit by unit, of grammar questions that name none: for those the screens open the
   day's pages without claiming a form, or, on a review day and in a week test, offer nothing. Words questions,
   readings and listenings take no `point`.

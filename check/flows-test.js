@@ -7281,8 +7281,8 @@ async function partW(browser) {
   /* The page behind a question, against a list written here by hand, question by question, from the lessons (not
      from what the engine answers): questions of review days and of week tests, which belong to no day, and questions
      of days whose two forms are easily mixed (-pa and Mba'épa, nd-…-i and n-…-i, the numbers in Guarani and in
-     Spanish). The engine used to guess the page from the words of a question, and opened another for every one of
-     these. A question → the id of the point (the teach page) it drills */
+     Spanish); and, from unit 6 on, every question of the unit. The engine used to guess the page from the words of a
+     question, and opened another for every one of these. A question → the id of the point (the teach page) it drills */
   const PAGES = {
     'a1u01t.9': 'a1u01d3.p1', 'a1u01d6.d5': 'a1u01d4.p1', 'a1u01d6.d6': 'a1u01d1.p1', 'a1u02d6.d4': 'a1u02d4.p2', 'a1u02t.11': 'a1u02d4.p1', 'a1u02t.12': 'a1u02d5.p1',
     'a1u03d6.d6': 'a1u03d4.p1', 'a1u03t.9': 'a1u03d3.p2', 'a1u03t.12': 'a1u03d4.p1',
@@ -7295,6 +7295,22 @@ async function partW(browser) {
     'a1u05d6.c1': 'a1u05d4.p2', 'a1u05d6.d1': 'a1u05d1.p2', 'a1u05d6.d3': 'a1u05d3.p1', 'a1u05d6.d5': 'a1u05d1.p2', 'a1u05d6.e2': 'a1u05d5.p2', 'a1u05d6.e3': 'a1u05d2.p1',
     'a1u05t.7': 'a1u05d1.p2', 'a1u05t.8': 'a1u05d1.p1', 'a1u05t.10': 'a1u05d2.p2', 'a1u05t.12': 'a1u05d4.p1', 'a1u05t.14': 'a1u05d5.p2',
     'a1u05d1.c1': 'a1u05d1.p2', 'a1u05d1.d4': 'a1u05d1.p2', 'a1u05d1.e1': 'a1u05d1.p1', 'a1u05d2.d3': 'a1u05d2.p2', 'a1u05d3.d4': 'a1u05d3.p2', 'a1u05d4.d2': 'a1u05d4.p1', 'a1u05d4.d4': 'a1u05d4.p2', 'a1u05d5.d3': 'a1u05d5.p2', 'a1u05d5.d4': 'a1u05d5.p2',
+    /* unit 6: every question that names a page, all 68, as two readers placed them one by one on 22 December 2026,
+       each with the ten pages and the questions before them and nothing else: not the page the lesson named, not
+       the other's reading. They and the lesson agreed on 65. For the other three both readers named another page,
+       as did a third who was given the candidates without being told whose they were, and the lesson now names
+       that page. a1u06d1.d1: four -ta forms that differ in the person only, so the page of the persons and not the
+       page of «aháta». a1u06d3.d5 and a1u06d3.e3: build questions of the day of «ko'ẽrõ» and «Araka'épa» in which
+       only the order of a + pytu'u + ta, and of re + japo + ta, can go wrong, so the pages of day 1 that say how a
+       verb with -ta is put together (as the build question of unit 4 that only joins a place and -pe names the
+       page on -pe). The review day and the week test first, then the days */
+    'a1u06d6.c1': 'a1u06d3.p2', 'a1u06d6.d1': 'a1u06d1.p2', 'a1u06d6.d2': 'a1u06d3.p1', 'a1u06d6.d3': 'a1u06d4.p2', 'a1u06d6.d4': 'a1u06d5.p1', 'a1u06d6.d5': 'a1u06d2.p1', 'a1u06d6.d6': 'a1u06d4.p1', 'a1u06d6.e1': 'a1u06d2.p2', 'a1u06d6.e2': 'a1u06d5.p2', 'a1u06d6.e3': 'a1u06d1.p1',
+    'a1u06t.7': 'a1u06d1.p1', 'a1u06t.8': 'a1u06d2.p1', 'a1u06t.9': 'a1u06d2.p2', 'a1u06t.10': 'a1u06d3.p1', 'a1u06t.11': 'a1u06d3.p2', 'a1u06t.12': 'a1u06d4.p1', 'a1u06t.13': 'a1u06d5.p1', 'a1u06t.14': 'a1u06d1.p2',
+    'a1u06d1.c1': 'a1u06d1.p1', 'a1u06d1.d1': 'a1u06d1.p2', 'a1u06d1.d2': 'a1u06d1.p1', 'a1u06d1.d3': 'a1u06d1.p2', 'a1u06d1.d4': 'a1u06d1.p2', 'a1u06d1.d5': 'a1u06d1.p1', 'a1u06d1.d6': 'a1u06d1.p2', 'a1u06d1.e1': 'a1u06d1.p1', 'a1u06d1.e2': 'a1u06d1.p2', 'a1u06d1.e3': 'a1u06d1.p1',
+    'a1u06d2.c1': 'a1u06d2.p1', 'a1u06d2.d1': 'a1u06d2.p1', 'a1u06d2.d2': 'a1u06d2.p1', 'a1u06d2.d3': 'a1u06d2.p2', 'a1u06d2.d4': 'a1u06d2.p2', 'a1u06d2.d5': 'a1u06d2.p1', 'a1u06d2.d6': 'a1u06d2.p2', 'a1u06d2.e1': 'a1u06d2.p1', 'a1u06d2.e2': 'a1u06d2.p2', 'a1u06d2.e3': 'a1u06d2.p1',
+    'a1u06d3.c1': 'a1u06d3.p1', 'a1u06d3.d1': 'a1u06d3.p1', 'a1u06d3.d2': 'a1u06d3.p1', 'a1u06d3.d3': 'a1u06d3.p2', 'a1u06d3.d4': 'a1u06d3.p2', 'a1u06d3.d5': 'a1u06d1.p1', 'a1u06d3.d6': 'a1u06d3.p2', 'a1u06d3.e1': 'a1u06d3.p1', 'a1u06d3.e2': 'a1u06d3.p2', 'a1u06d3.e3': 'a1u06d1.p2',
+    'a1u06d4.c1': 'a1u06d4.p1', 'a1u06d4.d1': 'a1u06d4.p1', 'a1u06d4.d2': 'a1u06d4.p1', 'a1u06d4.d3': 'a1u06d4.p2', 'a1u06d4.d4': 'a1u06d4.p2', 'a1u06d4.d5': 'a1u06d4.p1', 'a1u06d4.d6': 'a1u06d4.p2', 'a1u06d4.e1': 'a1u06d4.p1', 'a1u06d4.e2': 'a1u06d4.p2', 'a1u06d4.e3': 'a1u06d4.p2',
+    'a1u06d5.c1': 'a1u06d5.p2', 'a1u06d5.d1': 'a1u06d5.p1', 'a1u06d5.d2': 'a1u06d5.p1', 'a1u06d5.d3': 'a1u06d5.p2', 'a1u06d5.d4': 'a1u06d5.p2', 'a1u06d5.d5': 'a1u06d5.p1', 'a1u06d5.d6': 'a1u06d5.p2', 'a1u06d5.e1': 'a1u06d5.p1', 'a1u06d5.e2': 'a1u06d5.p2', 'a1u06d5.e3': 'a1u06d5.p1',
   };
   const pagesNow = await page.evaluate((ids) => { const C = window.gnCourse; return ids.map((id) => { const it = C.item(id); const r = it ? C.ruleOf(id) : null; const pt = r ? (C.day(r.sid).grammar.points[r.tp] || {}) : {}; return { id, has: !!it, got: r ? (r.day ? 'the day of ' : '') + (pt.id || '?') : 'none', form: r ? r.form : '', page: C.plain(pt.form || '') }; }); }, Object.keys(PAGES));
   const pagesOff = pagesNow.filter((x) => x.has && (x.got !== PAGES[x.id] || x.form !== x.page));

@@ -40,10 +40,14 @@ const serve = () => new Promise((done) => {
     const f = path.join(DIR, p);
     if (!f.startsWith(DIR) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('not found'); return; }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    if (p === '/sw.js') res.on('finish', () => { looks += 1; });
     fs.createReadStream(f).pipe(res);
   });
   server.listen(PORT, '127.0.0.1', () => done(server));
 });
+/* how many times the browser has asked the server for sw.js and been answered: each is one look for a newer build */
+let looks = 0;
+const until = async (fn, ms) => { const t = Date.now(); while (!fn() && Date.now() - t < ms) await new Promise((r) => setTimeout(r, 40)); return fn(); };
 
 async function ready(page) {
   await page.waitForSelector('#gn-stage > .sc-host', { timeout: 10000 });
@@ -521,9 +525,16 @@ const items = (page, sid, part) => page.evaluate(([sid, part]) => {
     if (!GIVEN) {
       // a new build: stored, and switched to at a quiet moment only (the week path), never in a lesson
       build({ EPUA_APP_VERSION: '0.1-test-update', EPUA_BUILD_DATE: 'update test' });
+      /* the new build is stored and its worker takes charge of the page (some 2 s here; the wait is for that, not for
+         a number of seconds, so a busy machine does not look at the page before the new build is in charge); then a
+         moment in which an app that restarted mid-lesson would show it */
+      await page.evaluate(() => { window.__gnInCharge = 0; navigator.serviceWorker.addEventListener('controllerchange', () => { window.__gnInCharge += 1; }); });
       await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update()));
-      await page.waitForTimeout(2500);
+      await page.waitForFunction(() => window.__gnInCharge > 0, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      ok((await page.evaluate(() => window.__gnInCharge)) > 0, 'the new build should be stored and its worker in charge of the open page within 15 s');
       ok((await page.evaluate(() => window.__gnBuild)) === v1 && (await screenName(page)) === 'Teach', 'a new build should not restart the app in the middle of a lesson');
+      const looksBefore = looks;
       await click(page, '[aria-label="Cerrar la lección"]', 600);
       await click(page, '[aria-label="Volver al camino de la semana"]', 600);
       await page.waitForFunction((old) => window.__gnBuild && window.__gnBuild !== old, v1, { timeout: 15000 }).catch(() => {});
@@ -534,6 +545,20 @@ const items = (page, sid, part) => page.evaluate(([sid, part]) => {
       const caches2 = await page.evaluate(() => caches.keys());
       ok(caches2.length === 1 && caches2[0] !== stored.keys[0], 'the old stored copy should be removed, got ' + JSON.stringify(caches2));
       // a newer build found just as the app opens, before anything is tapped, is switched to at once
+      /* Chromium looks for a newer build a moment after each opening (1.7 s here): the page that has just restarted
+         still has that look to come, and the next build is made only once the server has answered it. Made at once,
+         the build holds this script, and the server in it, for four seconds; the look waits and is answered the
+         instant the build ends, with the newer worker, at the very moment this check reloads the page. The newer
+         build is then stored while the reloaded page is still loading. Under Playwright, which attaches a debugger to
+         every worker, Chromium then stops the old worker to hand over, a request of the loading page starts it
+         again, and the newer worker is left waiting until the page goes (a reload then hangs): the app keeps the
+         build it has, and this step failed about one time in eight, with this build and with the one before it
+         (22 December 2026: of 32 rounds made that way four failed so, and two more in their wake; none of 22 made
+         this way). It is the debugger's doing: in a Chromium started by hand, with a session on the page alone, the
+         newer worker took charge 0.15 s after the page opened in 29 rounds of 29 made the racy way, six of them with
+         the page asking its old worker for a file every 4 ms while it loaded. */
+      if (!(await until(() => looks > looksBefore, 10000))) note('  (the restarted page did not look for a newer build in 10 s: the next build is made without waiting for that look)');
+      await page.waitForTimeout(500);
       build({ EPUA_APP_VERSION: '0.1-test-update-2', EPUA_BUILD_DATE: 'update test' });
       await page.reload();
       await page.waitForFunction((old) => window.__gnBuild && window.__gnBuild !== old, v2, { timeout: 15000 }).catch(() => {});

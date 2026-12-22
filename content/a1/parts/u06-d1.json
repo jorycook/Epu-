@@ -119,7 +119,7 @@
         "kind": "choice",
         "area": "grammar",
         "label": "Elegí la forma",
-        "point": "p1",
+        "point": "p2",
         "q": "Rosa: ^Mba'épa rejapóta^ ko ka'aru, Ana?\nAna: ^Che^ (   ) távape.",
         "options": ["ohóta", "jaháta", "aháta", "rohóta"],
         "answer": 3,
