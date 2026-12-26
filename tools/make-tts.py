@@ -76,7 +76,7 @@ and compared with the models' own when they load):
 
 How a clip is said. Both models garble a short utterance said on its own (ka'a comes back as «haha», «uno» as «gono»),
 so every sentence is said after a carrier, «ha upéi he'i» ("and then he said"), in one utterance, and the carrier is
-cut off. Two cuts (Voice.say):
+cut off. Three cuts (Voice.say):
   - after a pause: «ha upéi he'i — …»; the cut is in the pause the model makes for the dash, found with the model's own
     alignment (a hook on its duration predictor), and the clip starts 10 ms inside the place of its first letter,
     because the model hums before it. This is the cut of every sentence but the ones below.
@@ -91,6 +91,18 @@ cut off. Two cuts (Voice.say):
     A word run in is the end of the carrier's phrase and can trail off: in tetãme and ko'ág̃a the last syllable dies
     away over 400 ms, whatever the seed, and the one loud syllable left the clip 5 LU under the others. --cut pause
     (with --only) keeps the other cut for such a word; both recognisers heard those two the same either way.
+  - at the onset: «ha upéi he'i ko …» without dash or pause, for a line of one or two words that opens with v, g, r or
+    s. These have no closure to cut in, and after a pause the model opens them badly (vosa came back «mosa», roho
+    «loho», guata «guasa», sa'i «ssa'i»). Between the carrier and the line stands a filler word that ends in the
+    line's own first vowel (a «upéva», e «pe», o «ko», u «aju», y «oguapy»; none for i, where the carrier ends), and
+    the cut is at the quietest 5 ms near the place the model's alignment gives the line's first letter, with a fade-in
+    of 5 to 15 ms; nothing of the vowel before is kept (it is heard as a vowel: «iroho»). Tried first for these lines,
+    seed by seed, and after a pause second. Measured with this tool on 42 such lines, three tries: 2 left out against
+    8, and 24 with a take both recognisers hear right against 13; the 196 other short lines of the sample come out the
+    same take for take. The price is the run-in cut's: the word is lower and shorter (median 101 Hz and 0.47 s against
+    130 Hz and 0.58 s). --cut onset (with --only) says a short line that opens with ñ, m, n, h or ch with it too; it is
+    no default for those letters (measured: no better for ch, h, nd, n and ñ, worse for m and mb). sound/VOICE.md,
+    «How a clip is said», has the tables.
 A line of two words or fewer is said with the model's noise scale at 0.33 instead of 0.667 (measured: 145 single words
 go from 19.7 % to 17.8 % CER on the independent recogniser); the duration noise stays at 0.8. A slow take (a row with
 "slow", a key ending in .slow) is the normal take of the same line said again, with its seed, its cut and its pitch, at

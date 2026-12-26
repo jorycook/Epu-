@@ -405,8 +405,9 @@ took the voiced closure off the j (*jagua* came back «iagua»). With the cut as
 a vowel before a run-in word in about one take in eight (18 and 20 of 140 takes of 28 words, five seeds each; the two
 agree on 1), and in 2 and 1 of the 54 short run-in takes that were kept: if a trace of the carrier's last vowel is
 there, it is faint. A line of three words or more keeps the cut after a pause for its first take, as measured before,
-and has the run-in cut for its second. Words that open with r, v, ñ, a nasal or a vowel have no closure to cut in: they
-keep the pause, and their flaws (below).
+and has the run-in cut for its second. Words that open with r, v, g or s have no closure to cut in: a line of one or
+two words that opens with one of them has a cut of its own since December 2026 (*the onset cut*, below). Words that
+open with ñ, a nasal, h, ch or a vowel keep the pause, and their flaws (below).
 
 **What the run-in cut costs.** The word comes at the end of the carrier's phrase, not after a fresh start, and that is
 audible: on 16 words, two seeds each, the median pitch of the word is 99 Hz run in against 136 Hz after a pause, and the
@@ -428,6 +429,61 @@ levelling, is what brings them to the loudness of the other clips («The sound f
 ship, where they were at −21.4 and −21.5). The next run-in clips by that measure are «Jajotopáta ko ka'aru.» (17.9
 dB), *Jaha!* (17.2) and *ko'ã* (16.9), which ship at −17.3, −17.7 and −17.8 LUFS, within 2 LU of the target; whether a
 run-in word sounds like a word said alone is on the listener's list.
+
+**The onset cut (December 2026).** A word that opens with r, v, g or s has no closure to cut in, and after a pause the
+model opens it badly: the recognisers wrote *vosa* «mosa», *viru* «miru», *gueteri* «mueteri», *guata* «guasa» and
+«yguasa», *guampa* «yguampa», *ryguasu* «ndayguasu», *ro'y* «loy», *roho* «yoho» and «loho», *sa'i* «ssa'i». A line of
+one or two words that opens with one of these four letters is therefore tried a third way first, seed by seed, and
+after a pause second. The line is said right after the carrier, with no dash, and between the carrier and the line
+stands a filler word that ends in the line's own first vowel: a «upéva», e «pe», o «ko», u «aju», y «oguapy», and none
+for i, because «ha upéi he'i» ends in i itself (a nasal or accented vowel counts as its plain vowel). *roho* is said as
+«ha upéi he'i ko roho», *reju* as «ha upéi he'i pe reju». The cut is at the quietest 5 ms near the place the model's
+own alignment gives the line's first letter: looked for from 30 ms before that place (40 for g, 20 for s), but not
+earlier than the middle of the vowel before it, to 20 ms after it (30 for r, 40 for g, 15 for s). From the cut the sound
+fades in over 15 ms (v), 10 ms (s) or 5 ms (g, r). Nothing of the vowel before the word is kept. What was tried and
+dropped: no filler (one take of each of 237 short lines: no recogniser writes the line's letters in 69, against 54
+after a pause); keeping 8, 15 or 30 ms of the vowel before a tap (both recognisers then write it: «iroho», «oroho»);
+cutting at the model's own place for the letter, or 10 and 20 ms before it, instead of the quietest point (35 lines
+that open with v, s, ñ, h, ch, m, mb, nd, six seeds: 29, 19 and 13 kept, against 28 with the quietest point, and no v
+line with a take both hear right). In the 361 onset cuts of the runs below the first carrier always gave room for the
+cut; if the second, which ends in e, is ever needed for a line whose first vowel is i, the first carrier's last word,
+«he'i», is put before the line, so that the vowel before a line is always the line's own.
+
+What it gives was measured with the tool itself, before and after the change and with the same seeds, on every line
+of one or two words in the clip list and in the plan for units 6 to 8 that opens with a consonant other than p, t, k
+and j (238 rows). Rows left out by `--verify both`, and rows that keep a take both recognisers hear right:
+
+| Opens with | Rows | Left out: before → after (`--tries 3`) | A take both hear right | Left out (`--tries 2`) | A take both hear right |
+|---|---|---|---|---|---|
+| r | 15 | 4 → 1 | 1 → 4 | 7 → 1 | 0 → 2 |
+| g | 11 | 2 → 0 | 6 → 10 | 3 → 1 | 4 → 8 |
+| s | 11 | 0 → 0 | 5 → 9 | 0 → 0 | 5 → 8 |
+| v | 5 | 2 → 1 | 1 → 1 | 2 → 1 | 1 → 1 |
+| r, g, s, v together | 42 | 8 → 2 | 13 → 24 | 12 → 3 | 10 → 19 |
+| n, ñ, nd, h, m, mb, ch | 196 | 16 → 16 | 141 → 141 | 22 → 22 | 133 → 133 |
+
+The 196 other rows come out the same, take for take; no row that was kept is lost; *roho*, *ro'y*, *ryguasu*, *vosa*,
+*guata* and *guãpa* are kept where they were left out. Of the 36 hardest words of the plan, six seeds each, the cut
+after a pause keeps 21 and the onset cut 33 (the three it leaves out fail inside the word: *achegety*, *chemandu'a*,
+*ha'eño*); of 15 lines that open with r it keeps 13, the cut after a pause 8. **The v is the weakest of the four:**
+*vosa* is kept at the fifth take of six, the one take in which a recogniser writes its letters («vosa» / «bosa»; in the
+others «yosa» or «yvosa» against «obosa», «osa», «goza», «cuosa»), where the cut after a pause gives it an m in every
+one of 18 takes. The onset cut is the better of two poor ways to say a v.
+
+What it costs is what the run-in cut costs: the word is the end of the carrier's phrase. The kept one-word clips of
+the 42 rows have a median pitch of 101 Hz and a median length of 0.47 s, against 130 Hz and 0.58 s after a pause. A
+recogniser writes one more letter before the word in 2 of the kept clips, against 5 (the «ssa'i» of the cut after a
+pause is gone). Whether such a word sounds like a word said alone is on the listener's list, as for the run-in cut.
+
+What it does not repair: a fault inside the word (*achegety* «achehety», *ha'eño*); rr, which is one tap either way;
+the l; a word that opens with a vowel; a line of three words or more (16 such lines that open with v, g, r or s, three
+seeds: no gain, so they keep the cut after a pause). And it is no default for the other consonants without a closure.
+Takes in which both recognisers write the line's letters, after a pause → at the onset, two seeds of the same 238
+rows: ch 55 → 45 of 82, h 35 → 34 of 72, m 43 → 33 of 62, mb 40 → 21 of 62, nd 27 → 25 of 58, n 15 → 14 of 30, ñ 15 →
+10 of 26 (against r 0 → 5 of 30, g 4 → 13 of 22, s 5 → 13 of 20, v 1 → 1 of 10). `--cut onset` with `--only` says one
+particular short line that opens with ñ, m, n, h or ch with it: in the trial of 35 lines that gained *ñemuhára*,
+*ñúme* and *chero'y*, and lost *ñu*, *chipa* and *chemandu'a*. No clip made with the onset cut ships yet: the figures
+of this file about the clips are unchanged. The trial's lists and how to run them again: `sound/trials/onset/`.
 
 For sentences the carrier neither helps nor hurts (20 sentences, two seeds: 12.8 % alone and 11.4 % with it on the
 independent recogniser; 4.8 % and 5.8 % on the large one).
@@ -1518,11 +1574,11 @@ clips of real speech beside it where it matters. The fix round's own figures are
 | g̃ | **partly** | no such letter in the model; given as a nasal vowel after g, the independent recogniser writes g̃ for it |
 | j | **partly** | voiced between vowels and, run in, at the start of a word; before u it is a stop (*aju* «adu»); *jasy* starts like an h |
 | h | **yes** | 75 ms of breath; heard as h in 92 % and 96 % of 252 places |
-| The soft r | **yes** inside a word, **no** opening a word said alone | a tap inside (95 % and 97 % of 328 places); a hum before the vowel at the start (*ru* heard with r in 1 hearing of 18) |
+| The soft r | **yes** inside a word, **no** opening a word said alone | a tap inside (95 % and 97 % of 328 places); a hum before the vowel at the start (*ru* heard with r in 1 hearing of 18); the onset cut is for this («How a clip is said»), and no clip made with it ships yet |
 | rr (loans) | **no** | one long tap, never a trill: two closures in 0 takes of 15, where the Spanish voice has two or more in 25 of 25 |
 | mb, nd, ng, nt as one sound | **yes** | a nasal hum and a stop in one syllable, no vowel before it |
 | ch | **yes**, as «sh» or ch | noise lower than s; whether it is «sh» or the Spanish ch a machine cannot tell, and the lesson accepts both |
-| v | **yes**, with a reserve | voiced and soft, not a b; lip or teeth cannot be told; a hum before it when it opens a word |
+| v | **yes**, with a reserve | voiced and soft, not a b; lip or teeth cannot be told; a hum before it when it opens a word (heard as m: *vosa* «mosa»), which the onset cut takes off in some takes only |
 | k | **partly** | a closure and a burst when run in; before e it is weak (*okẽ*, *aike*) |
 | ñ | **yes**, one word aside | heard in 91 % and 96 % of 46 places; *ñúme* comes back «ndume», «nume» |
 | The u that always sounds (ku, gu before a vowel) | **yes** | four pairs told apart both ways |
@@ -1596,7 +1652,8 @@ out as one short «he» or «hé» in 9 of its 14 rows.
 alone it is a hum of about 50 ms before the vowel, not a tap** (the picture of *ru*; no fall of the level in *roju*,
 *roho* and 3 takes of 5 of *réra*): *ru* is heard with r in 1 hearing of 18 (nd, d or l otherwise), *roho* in 0 of 16,
 *réra* in 3 of 16; over the manifest the r that opens a clip is right in 62 % and 88 % of 16 clips. An r has no closure
-to cut in, so the run-in cut does not apply. **rr is never a trill**: by the verification's measure two closures in 0
+to cut in, so the run-in cut does not apply; the onset cut is for a short line that opens with r («How a clip is
+said»: of 15 such lines it keeps 13 in six seeds, where the cut after a pause keeps 8). **rr is never a trill**: by the verification's measure two closures in 0
 takes of 15 of *karréta*, *arro* and *vúrro*, where the Spanish voice's rr has two or more in 25 of 25; it is one tap,
 longer (128 to 184 ms). *arro* comes back «aro» from both recognisers. So in «La r, siempre suave» the words that play
 show neither of the lesson's two points, and its pairs stay silent.
@@ -2412,7 +2469,9 @@ python3 tools/hear-sound.py sound/A1/voz --list                    # the lines b
   `--redo` to keep one particular take of a line (the seeds a clip tries are its key's CRC-32 plus 7919 for each
   further take; name the line's slow take with it, `<key>.slow`, so that it is said again with the same seed: a slow
   take is its line's take said more slowly, and `tools/hear-sound.py` does this by itself); `--cut pause` or `--cut
-  closure` with them to keep one of the two cuts of a line that opens with p, t, k or j; `--silent none` with a new
+  closure` with them to keep one of the two cuts of a line that opens with p, t, k or j; `--cut onset` with them to say
+  a line of one or two words that opens with v, g, r, s, ñ, m, n, h or ch with the onset cut alone (`--cut pause` keeps
+  the cut after a pause for a line that opens with v, g, r or s); `--silent none` with a new
   folder to say everything as if no rule kept a row out (the clips of the silent rows are in `left-out/` already);
   `--prune` to delete the clips whose key the list no longer has.
 - A new name, a Spanish word or a new character in the content stops the run until `sound/respell.json` has it, and a

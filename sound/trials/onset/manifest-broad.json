@@ -1,0 +1,2392 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "broad sample",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 238,
+ "clips": [
+  {
+   "key": "b001.f",
+   "voice": "F",
+   "text": "Mba'éichapa, Juan?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "b002.f",
+   "voice": "F",
+   "text": "Maitei",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "b003.f",
+   "voice": "F",
+   "text": "Mba'éichapa?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "b004.f",
+   "voice": "F",
+   "text": "Mba'éichapa reiko?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "b005.f",
+   "voice": "F",
+   "text": "che sy",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "b006.f",
+   "voice": "F",
+   "text": "che ru",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "b007.f",
+   "voice": "F",
+   "text": "mitã",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "b008.f",
+   "voice": "F",
+   "text": "Che Paraguaigua.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "b009.f",
+   "voice": "F",
+   "text": "mbo'ehára",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "b010.f",
+   "voice": "F",
+   "text": "mbo'ehao",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "b011.f",
+   "voice": "F",
+   "text": "mbo'epy",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "b012.f",
+   "voice": "F",
+   "text": "ñe'ẽryru",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "b013.f",
+   "voice": "F",
+   "text": "sa'i",
+   "es": "",
+   "lang": "gn",
+   "where": "course s",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "b014.f",
+   "voice": "F",
+   "text": "sa'y",
+   "es": "",
+   "lang": "gn",
+   "where": "course s",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "b015.f",
+   "voice": "F",
+   "text": "hendu",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "b016.f",
+   "voice": "F",
+   "text": "hendy",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 16
+  },
+  {
+   "key": "b017.f",
+   "voice": "F",
+   "text": "Ha'e Argentina-gua.",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 17
+  },
+  {
+   "key": "b018.f",
+   "voice": "F",
+   "text": "Mba'épa reipota?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 18
+  },
+  {
+   "key": "b019.f",
+   "voice": "F",
+   "text": "Mávapa ha'e?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 19
+  },
+  {
+   "key": "b020.f",
+   "voice": "F",
+   "text": "Moõpa reiko?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 20
+  },
+  {
+   "key": "b021.f",
+   "voice": "F",
+   "text": "chipa",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 21
+  },
+  {
+   "key": "b022.f",
+   "voice": "F",
+   "text": "so'o",
+   "es": "",
+   "lang": "gn",
+   "where": "course s",
+   "file": "gn-sound-try.js",
+   "order": 22
+  },
+  {
+   "key": "b023.f",
+   "voice": "F",
+   "text": "mandi'o",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 23
+  },
+  {
+   "key": "b024.f",
+   "voice": "F",
+   "text": "he'ẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 24
+  },
+  {
+   "key": "b025.f",
+   "voice": "F",
+   "text": "Mboýpa ovale?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 25
+  },
+  {
+   "key": "b026.f",
+   "voice": "F",
+   "text": "mbo'y",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 26
+  },
+  {
+   "key": "b027.f",
+   "voice": "F",
+   "text": "mboy",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 27
+  },
+  {
+   "key": "b028.f",
+   "voice": "F",
+   "text": "sevo'i",
+   "es": "",
+   "lang": "gn",
+   "where": "course s",
+   "file": "gn-sound-try.js",
+   "order": 28
+  },
+  {
+   "key": "b029.f",
+   "voice": "F",
+   "text": "sevói",
+   "es": "",
+   "lang": "gn",
+   "where": "course s",
+   "file": "gn-sound-try.js",
+   "order": 29
+  },
+  {
+   "key": "b030.f",
+   "voice": "F",
+   "text": "Nahániri, aguyje.",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 30
+  },
+  {
+   "key": "b031.f",
+   "voice": "F",
+   "text": "Cheñyrõmi",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 31
+  },
+  {
+   "key": "b032.f",
+   "voice": "F",
+   "text": "Héẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 32
+  },
+  {
+   "key": "b033.f",
+   "voice": "F",
+   "text": "Che apurahéi.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 33
+  },
+  {
+   "key": "b034.f",
+   "voice": "F",
+   "text": "Ha'e ojeroky.",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 34
+  },
+  {
+   "key": "b035.f",
+   "voice": "F",
+   "text": "Mávapa okaru?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 35
+  },
+  {
+   "key": "b036.f",
+   "voice": "F",
+   "text": "Che akaru.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 36
+  },
+  {
+   "key": "b037.m",
+   "voice": "M",
+   "text": "Mávapa ou?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 37
+  },
+  {
+   "key": "b038.f",
+   "voice": "F",
+   "text": "heta",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 38
+  },
+  {
+   "key": "b039.m",
+   "voice": "M",
+   "text": "Remba'apo.",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 39
+  },
+  {
+   "key": "b040.f",
+   "voice": "F",
+   "text": "Ñañe'ẽ guaraníme.",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 40
+  },
+  {
+   "key": "b041.f",
+   "voice": "F",
+   "text": "Moõpa peho?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 41
+  },
+  {
+   "key": "b042.f",
+   "voice": "F",
+   "text": "ñañe'ẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 42
+  },
+  {
+   "key": "b043.f",
+   "voice": "F",
+   "text": "ñamba'apo",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 43
+  },
+  {
+   "key": "b044.f",
+   "voice": "F",
+   "text": "roju",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 44
+  },
+  {
+   "key": "b045.f",
+   "voice": "F",
+   "text": "roho",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 45
+  },
+  {
+   "key": "b046.f",
+   "voice": "F",
+   "text": "ru",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 46
+  },
+  {
+   "key": "b047.f",
+   "voice": "F",
+   "text": "vúrro",
+   "es": "",
+   "lang": "gn",
+   "where": "course v",
+   "file": "gn-sound-try.js",
+   "order": 47
+  },
+  {
+   "key": "b048.f",
+   "voice": "F",
+   "text": "nde réra",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 48
+  },
+  {
+   "key": "b049.f",
+   "voice": "F",
+   "text": "ñúme",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 49
+  },
+  {
+   "key": "b050.f",
+   "voice": "F",
+   "text": "ñu",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 50
+  },
+  {
+   "key": "b051.f",
+   "voice": "F",
+   "text": "Moõpa remba'apo?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 51
+  },
+  {
+   "key": "b052.f",
+   "voice": "F",
+   "text": "Moõguipa ou?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 52
+  },
+  {
+   "key": "b053.f",
+   "voice": "F",
+   "text": "Moõguipa peju?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 53
+  },
+  {
+   "key": "b054.m",
+   "voice": "M",
+   "text": "Roju mbo'ehaógui.",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 54
+  },
+  {
+   "key": "b055.f",
+   "voice": "F",
+   "text": "Moõguipa reju?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 55
+  },
+  {
+   "key": "b056.f",
+   "voice": "F",
+   "text": "ñanduti",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 56
+  },
+  {
+   "key": "b057.f",
+   "voice": "F",
+   "text": "Ndajapói mba'eve.",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 57
+  },
+  {
+   "key": "b058.f",
+   "voice": "F",
+   "text": "ndaikuaái",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 58
+  },
+  {
+   "key": "b059.f",
+   "voice": "F",
+   "text": "ndahái",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 59
+  },
+  {
+   "key": "b060.f",
+   "voice": "F",
+   "text": "mba'eve",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 60
+  },
+  {
+   "key": "b061.f",
+   "voice": "F",
+   "text": "Ndaipóri",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 61
+  },
+  {
+   "key": "b062.f",
+   "voice": "F",
+   "text": "mbarakaja",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 62
+  },
+  {
+   "key": "b063.f",
+   "voice": "F",
+   "text": "mante",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 63
+  },
+  {
+   "key": "b064.f",
+   "voice": "F",
+   "text": "mba'e",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 64
+  },
+  {
+   "key": "b065.m",
+   "voice": "M",
+   "text": "Nahániri, aha.",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 65
+  },
+  {
+   "key": "b066.m",
+   "voice": "M",
+   "text": "Héẽ, ndahái.",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 66
+  },
+  {
+   "key": "b067.m",
+   "voice": "M",
+   "text": "Chekane'õ.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 67
+  },
+  {
+   "key": "b068.f",
+   "voice": "F",
+   "text": "Ndepochy, Juan.",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 68
+  },
+  {
+   "key": "b069.f",
+   "voice": "F",
+   "text": "Nekane'õ, Vicente.",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 69
+  },
+  {
+   "key": "b070.f",
+   "voice": "F",
+   "text": "Mitã ivare'a.",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 70
+  },
+  {
+   "key": "b071.f",
+   "voice": "F",
+   "text": "chekane'õ",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 71
+  },
+  {
+   "key": "b072.f",
+   "voice": "F",
+   "text": "chevare'a",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 72
+  },
+  {
+   "key": "b073.f",
+   "voice": "F",
+   "text": "chey'uhéi",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 73
+  },
+  {
+   "key": "b074.f",
+   "voice": "F",
+   "text": "chero'y",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 74
+  },
+  {
+   "key": "b075.f",
+   "voice": "F",
+   "text": "haku",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 75
+  },
+  {
+   "key": "b076.f",
+   "voice": "F",
+   "text": "chepochy",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 76
+  },
+  {
+   "key": "b077.f",
+   "voice": "F",
+   "text": "chekaigue",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 77
+  },
+  {
+   "key": "b078.f",
+   "voice": "F",
+   "text": "cheakãrasy",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 78
+  },
+  {
+   "key": "b079.f",
+   "voice": "F",
+   "text": "ro'y",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 79
+  },
+  {
+   "key": "b080.f",
+   "voice": "F",
+   "text": "Chevare'a. Akaru.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 80
+  },
+  {
+   "key": "b081.f",
+   "voice": "F",
+   "text": "Chemandu'a, Vicente.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 81
+  },
+  {
+   "key": "b082.f",
+   "voice": "F",
+   "text": "chemandu'a",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 82
+  },
+  {
+   "key": "b083.f",
+   "voice": "F",
+   "text": "nahániri",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 83
+  },
+  {
+   "key": "b084.f",
+   "voice": "F",
+   "text": "Che mbo'ehára.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 84
+  },
+  {
+   "key": "b085.f",
+   "voice": "F",
+   "text": "Ha'e pohanohára.",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 85
+  },
+  {
+   "key": "b086.m",
+   "voice": "M",
+   "text": "Mávapa ha'e?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 86
+  },
+  {
+   "key": "b087.f",
+   "voice": "F",
+   "text": "mba'apohára",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 87
+  },
+  {
+   "key": "b088.f",
+   "voice": "F",
+   "text": "chokokue",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 88
+  },
+  {
+   "key": "b089.f",
+   "voice": "F",
+   "text": "ñemuhára",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 89
+  },
+  {
+   "key": "b090.f",
+   "voice": "F",
+   "text": "mitãrusu",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 90
+  },
+  {
+   "key": "b091.f",
+   "voice": "F",
+   "text": "mitãkuña",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 91
+  },
+  {
+   "key": "b092.f",
+   "voice": "F",
+   "text": "che irũ",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 92
+  },
+  {
+   "key": "b093.f",
+   "voice": "F",
+   "text": "ñande",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 93
+  },
+  {
+   "key": "b094.f",
+   "voice": "F",
+   "text": "ñe'ẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 94
+  },
+  {
+   "key": "b095.m",
+   "voice": "M",
+   "text": "Mba'éichapa, kuñakarai?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 95
+  },
+  {
+   "key": "b096.m",
+   "voice": "M",
+   "text": "Maitei, Moisés.",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 96
+  },
+  {
+   "key": "b097.f",
+   "voice": "F",
+   "text": "Ndépa pohanohára?",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 97
+  },
+  {
+   "key": "b098.f",
+   "voice": "F",
+   "text": "Héẽ, upéicha.",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 98
+  },
+  {
+   "key": "b099.f",
+   "voice": "F",
+   "text": "Nekane'õpa?",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 99
+  },
+  {
+   "key": "b100.f",
+   "voice": "F",
+   "text": "ndaha'éi",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 100
+  },
+  {
+   "key": "b101.f",
+   "voice": "F",
+   "text": "ndaikatúi",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 101
+  },
+  {
+   "key": "b102.f",
+   "voice": "F",
+   "text": "nachemandu'ái",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 102
+  },
+  {
+   "key": "b103.f",
+   "voice": "F",
+   "text": "Reikuaápa Ypakarai?",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 103
+  },
+  {
+   "key": "b104.f",
+   "voice": "F",
+   "text": "che memby",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 104
+  },
+  {
+   "key": "b105.f",
+   "voice": "F",
+   "text": "che ra'y",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 105
+  },
+  {
+   "key": "b106.f",
+   "voice": "F",
+   "text": "che rajy",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 106
+  },
+  {
+   "key": "b107.f",
+   "voice": "F",
+   "text": "che jarýi",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 107
+  },
+  {
+   "key": "b108.f",
+   "voice": "F",
+   "text": "che ramói",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 108
+  },
+  {
+   "key": "b109.f",
+   "voice": "F",
+   "text": "che rembireko",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 109
+  },
+  {
+   "key": "b110.f",
+   "voice": "F",
+   "text": "ramói",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 110
+  },
+  {
+   "key": "b111.f",
+   "voice": "F",
+   "text": "Héra Genaro.",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 111
+  },
+  {
+   "key": "b112.f",
+   "voice": "F",
+   "text": "Guyrakuéra opurahéi.",
+   "es": "",
+   "lang": "gn",
+   "where": "course g",
+   "file": "gn-sound-try.js",
+   "order": 112
+  },
+  {
+   "key": "b113.f",
+   "voice": "F",
+   "text": "mitãnguéra",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 113
+  },
+  {
+   "key": "b114.f",
+   "voice": "F",
+   "text": "mbo'eharakuéra",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 114
+  },
+  {
+   "key": "b115.f",
+   "voice": "F",
+   "text": "guyrakuéra",
+   "es": "",
+   "lang": "gn",
+   "where": "course g",
+   "file": "gn-sound-try.js",
+   "order": 115
+  },
+  {
+   "key": "b116.f",
+   "voice": "F",
+   "text": "mymbakuéra",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 116
+  },
+  {
+   "key": "b117.f",
+   "voice": "F",
+   "text": "ha'e",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 117
+  },
+  {
+   "key": "b118.f",
+   "voice": "F",
+   "text": "ha'ekuéra",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 118
+  },
+  {
+   "key": "b119.f",
+   "voice": "F",
+   "text": "ryguasu",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 119
+  },
+  {
+   "key": "b120.f",
+   "voice": "F",
+   "text": "vaka",
+   "es": "",
+   "lang": "gn",
+   "where": "course v",
+   "file": "gn-sound-try.js",
+   "order": 120
+  },
+  {
+   "key": "b121.f",
+   "voice": "F",
+   "text": "Che memby.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 121
+  },
+  {
+   "key": "b122.f",
+   "voice": "F",
+   "text": "Mávapa?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 122
+  },
+  {
+   "key": "b123.f",
+   "voice": "F",
+   "text": "Mba'épa?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 123
+  },
+  {
+   "key": "b124.f",
+   "voice": "F",
+   "text": "Mba'épa he'ise?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 124
+  },
+  {
+   "key": "b125.f",
+   "voice": "F",
+   "text": "Mba'érepa?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 125
+  },
+  {
+   "key": "b126.f",
+   "voice": "F",
+   "text": "mokõi",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 126
+  },
+  {
+   "key": "b127.f",
+   "voice": "F",
+   "text": "mbohapy",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 127
+  },
+  {
+   "key": "b128.m",
+   "voice": "M",
+   "text": "Héẽ, oĩ.",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 128
+  },
+  {
+   "key": "b129.m",
+   "voice": "M",
+   "text": "Reikuaápa Ka'akupe?",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 129
+  },
+  {
+   "key": "b130.f",
+   "voice": "F",
+   "text": "Héẽ, aikuaa.",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 130
+  },
+  {
+   "key": "b131.f",
+   "voice": "F",
+   "text": "Ndaipotái kamby.",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 131
+  },
+  {
+   "key": "b132.f",
+   "voice": "F",
+   "text": "Ñaikotevẽ kamby.",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 132
+  },
+  {
+   "key": "b133.f",
+   "voice": "F",
+   "text": "Naikotevẽi mba'eve.",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 133
+  },
+  {
+   "key": "b134.f",
+   "voice": "F",
+   "text": "ndaipotái",
+   "es": "",
+   "lang": "gn",
+   "where": "course n",
+   "file": "gn-sound-try.js",
+   "order": 134
+  },
+  {
+   "key": "b135.f",
+   "voice": "F",
+   "text": "Siete.",
+   "es": "",
+   "lang": "gn",
+   "where": "course s",
+   "file": "gn-sound-try.js",
+   "order": 135
+  },
+  {
+   "key": "b136.f",
+   "voice": "F",
+   "text": "Mba'e aravópa?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 136
+  },
+  {
+   "key": "b137.f",
+   "voice": "F",
+   "text": "mombyry",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 137
+  },
+  {
+   "key": "b138.f",
+   "voice": "F",
+   "text": "hi'ag̃ui",
+   "es": "",
+   "lang": "gn",
+   "where": "course h",
+   "file": "gn-sound-try.js",
+   "order": 138
+  },
+  {
+   "key": "b139.f",
+   "voice": "F",
+   "text": "ñemuha",
+   "es": "",
+   "lang": "gn",
+   "where": "course ñ",
+   "file": "gn-sound-try.js",
+   "order": 139
+  },
+  {
+   "key": "b140.f",
+   "voice": "F",
+   "text": "moõ",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 140
+  },
+  {
+   "key": "b141.m",
+   "voice": "M",
+   "text": "Mávapepa rehenói?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 141
+  },
+  {
+   "key": "b142.f",
+   "voice": "F",
+   "text": "Che jarýipe.",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 142
+  },
+  {
+   "key": "b143.f",
+   "voice": "F",
+   "text": "chéve",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 143
+  },
+  {
+   "key": "b144.f",
+   "voice": "F",
+   "text": "Mávapepa?",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 144
+  },
+  {
+   "key": "b145.f",
+   "voice": "F",
+   "text": "che sýpe",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 145
+  },
+  {
+   "key": "b146.f",
+   "voice": "F",
+   "text": "mitãme",
+   "es": "",
+   "lang": "gn",
+   "where": "course m",
+   "file": "gn-sound-try.js",
+   "order": 146
+  },
+  {
+   "key": "b147.f",
+   "voice": "F",
+   "text": "che rúpe",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 147
+  },
+  {
+   "key": "b148.f",
+   "voice": "F",
+   "text": "che angirũme",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 148
+  },
+  {
+   "key": "b149.f",
+   "voice": "F",
+   "text": "che jarýipe",
+   "es": "",
+   "lang": "gn",
+   "where": "course c",
+   "file": "gn-sound-try.js",
+   "order": 149
+  },
+  {
+   "key": "b150.f",
+   "voice": "F",
+   "text": "ho'a",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 150
+  },
+  {
+   "key": "b151.f",
+   "voice": "F",
+   "text": "Mba'épa oiko?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 151
+  },
+  {
+   "key": "b152.f",
+   "voice": "F",
+   "text": "Ha Vicente?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 152
+  },
+  {
+   "key": "b153.m",
+   "voice": "M",
+   "text": "Ha Vicente?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 153
+  },
+  {
+   "key": "b154.f",
+   "voice": "F",
+   "text": "Ndoumo'ãi. Omba'apóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 154
+  },
+  {
+   "key": "b155.m",
+   "voice": "M",
+   "text": "Ndoumo'ãi. Omba'apóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 155
+  },
+  {
+   "key": "b156.f",
+   "voice": "F",
+   "text": "ndaikatumo'ãi",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 156
+  },
+  {
+   "key": "b157.f",
+   "voice": "F",
+   "text": "Rejútapa ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 157
+  },
+  {
+   "key": "b158.f",
+   "voice": "F",
+   "text": "guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 158
+  },
+  {
+   "key": "b159.f",
+   "voice": "F",
+   "text": "guive",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 159
+  },
+  {
+   "key": "b160.f",
+   "voice": "F",
+   "text": "gueteri",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 160
+  },
+  {
+   "key": "b161.f",
+   "voice": "F",
+   "text": "vy'a guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "plan v",
+   "file": "gn-sound-try.js",
+   "order": 161
+  },
+  {
+   "key": "b162.f",
+   "voice": "F",
+   "text": "so'o mbichy",
+   "es": "",
+   "lang": "gn",
+   "where": "plan s",
+   "file": "gn-sound-try.js",
+   "order": 162
+  },
+  {
+   "key": "b163.m",
+   "voice": "M",
+   "text": "Rejútapa ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 163
+  },
+  {
+   "key": "b164.f",
+   "voice": "F",
+   "text": "Ndaipóri mbujape.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 164
+  },
+  {
+   "key": "b165.f",
+   "voice": "F",
+   "text": "Ndaipóri mba'eve.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 165
+  },
+  {
+   "key": "b166.f",
+   "voice": "F",
+   "text": "mbujape",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 166
+  },
+  {
+   "key": "b167.m",
+   "voice": "M",
+   "text": "Ndaipóri mbujape.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 167
+  },
+  {
+   "key": "b168.m",
+   "voice": "M",
+   "text": "Mba'épa reipota?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 168
+  },
+  {
+   "key": "b169.f",
+   "voice": "F",
+   "text": "Hepyeterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 169
+  },
+  {
+   "key": "b170.f",
+   "voice": "F",
+   "text": "Ndahepýi.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 170
+  },
+  {
+   "key": "b171.f",
+   "voice": "F",
+   "text": "Ndarekói viru.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 171
+  },
+  {
+   "key": "b172.f",
+   "voice": "F",
+   "text": "viru",
+   "es": "",
+   "lang": "gn",
+   "where": "plan v",
+   "file": "gn-sound-try.js",
+   "order": 172
+  },
+  {
+   "key": "b173.f",
+   "voice": "F",
+   "text": "hepy",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 173
+  },
+  {
+   "key": "b174.f",
+   "voice": "F",
+   "text": "vosa",
+   "es": "",
+   "lang": "gn",
+   "where": "plan v",
+   "file": "gn-sound-try.js",
+   "order": 174
+  },
+  {
+   "key": "b175.f",
+   "voice": "F",
+   "text": "ryguasu rupi'a",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 175
+  },
+  {
+   "key": "b176.f",
+   "voice": "F",
+   "text": "Ndahaséi távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 176
+  },
+  {
+   "key": "b177.f",
+   "voice": "F",
+   "text": "Ndahaséi amba'apo.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 177
+  },
+  {
+   "key": "b178.f",
+   "voice": "F",
+   "text": "Ndahaséi. Chekane'õ.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 178
+  },
+  {
+   "key": "b179.m",
+   "voice": "M",
+   "text": "Ndahaséi. Chekane'õ.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 179
+  },
+  {
+   "key": "b180.f",
+   "voice": "F",
+   "text": "sapatu",
+   "es": "",
+   "lang": "gn",
+   "where": "plan s",
+   "file": "gn-sound-try.js",
+   "order": 180
+  },
+  {
+   "key": "b181.f",
+   "voice": "F",
+   "text": "morotĩ",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 181
+  },
+  {
+   "key": "b182.f",
+   "voice": "F",
+   "text": "hũ",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 182
+  },
+  {
+   "key": "b183.f",
+   "voice": "F",
+   "text": "hovy",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 183
+  },
+  {
+   "key": "b184.f",
+   "voice": "F",
+   "text": "sa'yju",
+   "es": "",
+   "lang": "gn",
+   "where": "plan s",
+   "file": "gn-sound-try.js",
+   "order": 184
+  },
+  {
+   "key": "b185.f",
+   "voice": "F",
+   "text": "Rejútapa chendive?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 185
+  },
+  {
+   "key": "b186.f",
+   "voice": "F",
+   "text": "chendive",
+   "es": "",
+   "lang": "gn",
+   "where": "plan c",
+   "file": "gn-sound-try.js",
+   "order": 186
+  },
+  {
+   "key": "b187.f",
+   "voice": "F",
+   "text": "nendive",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 187
+  },
+  {
+   "key": "b188.f",
+   "voice": "F",
+   "text": "hendive",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 188
+  },
+  {
+   "key": "b189.f",
+   "voice": "F",
+   "text": "Máva ndivepa?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 189
+  },
+  {
+   "key": "b190.f",
+   "voice": "F",
+   "text": "ha'eño",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 190
+  },
+  {
+   "key": "b191.f",
+   "voice": "F",
+   "text": "che ména",
+   "es": "",
+   "lang": "gn",
+   "where": "plan c",
+   "file": "gn-sound-try.js",
+   "order": 191
+  },
+  {
+   "key": "b192.f",
+   "voice": "F",
+   "text": "che rogaygua",
+   "es": "",
+   "lang": "gn",
+   "where": "plan c",
+   "file": "gn-sound-try.js",
+   "order": 192
+  },
+  {
+   "key": "b193.f",
+   "voice": "F",
+   "text": "Ha Rosa?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 193
+  },
+  {
+   "key": "b194.m",
+   "voice": "M",
+   "text": "Ha Rosa?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 194
+  },
+  {
+   "key": "b195.m",
+   "voice": "M",
+   "text": "Rejútapa chendive?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 195
+  },
+  {
+   "key": "b196.f",
+   "voice": "F",
+   "text": "Mba'épa re'u?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 196
+  },
+  {
+   "key": "b197.f",
+   "voice": "F",
+   "text": "Ha'use mbeju.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 197
+  },
+  {
+   "key": "b198.f",
+   "voice": "F",
+   "text": "Ha'use. Heterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 198
+  },
+  {
+   "key": "b199.m",
+   "voice": "M",
+   "text": "Ha'use. Heterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 199
+  },
+  {
+   "key": "b200.f",
+   "voice": "F",
+   "text": "mbeju",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 200
+  },
+  {
+   "key": "b201.f",
+   "voice": "F",
+   "text": "chipa guasu",
+   "es": "",
+   "lang": "gn",
+   "where": "plan c",
+   "file": "gn-sound-try.js",
+   "order": 201
+  },
+  {
+   "key": "b202.f",
+   "voice": "F",
+   "text": "sópa",
+   "es": "",
+   "lang": "gn",
+   "where": "plan s",
+   "file": "gn-sound-try.js",
+   "order": 202
+  },
+  {
+   "key": "b203.f",
+   "voice": "F",
+   "text": "guampa",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 203
+  },
+  {
+   "key": "b204.f",
+   "voice": "F",
+   "text": "he",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 204
+  },
+  {
+   "key": "b205.f",
+   "voice": "F",
+   "text": "ho'ysã",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 205
+  },
+  {
+   "key": "b206.m",
+   "voice": "M",
+   "text": "Mba'épa re'u?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 206
+  },
+  {
+   "key": "b207.f",
+   "voice": "F",
+   "text": "Mba'épa re'use?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 207
+  },
+  {
+   "key": "b208.m",
+   "voice": "M",
+   "text": "Mba'épa re'use?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 208
+  },
+  {
+   "key": "b209.f",
+   "voice": "F",
+   "text": "Néi, aha.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 209
+  },
+  {
+   "key": "b210.m",
+   "voice": "M",
+   "text": "Néi, aha.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 210
+  },
+  {
+   "key": "b211.f",
+   "voice": "F",
+   "text": "Néi, jaha.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 211
+  },
+  {
+   "key": "b212.m",
+   "voice": "M",
+   "text": "Néi, jaha.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 212
+  },
+  {
+   "key": "b213.f",
+   "voice": "F",
+   "text": "mbeguekatu",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 213
+  },
+  {
+   "key": "b214.f",
+   "voice": "F",
+   "text": "néi",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 214
+  },
+  {
+   "key": "b215.f",
+   "voice": "F",
+   "text": "Néi. Ag̃aite.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 215
+  },
+  {
+   "key": "b216.m",
+   "voice": "M",
+   "text": "Néi. Ag̃aite.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 216
+  },
+  {
+   "key": "b217.f",
+   "voice": "F",
+   "text": "cheresarái",
+   "es": "",
+   "lang": "gn",
+   "where": "plan c",
+   "file": "gn-sound-try.js",
+   "order": 217
+  },
+  {
+   "key": "b218.f",
+   "voice": "F",
+   "text": "sapy'ami",
+   "es": "",
+   "lang": "gn",
+   "where": "plan s",
+   "file": "gn-sound-try.js",
+   "order": 218
+  },
+  {
+   "key": "b219.f",
+   "voice": "F",
+   "text": "mesa",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 219
+  },
+  {
+   "key": "b220.f",
+   "voice": "F",
+   "text": "Mba'éichapa ojehai?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 220
+  },
+  {
+   "key": "b221.f",
+   "voice": "F",
+   "text": "haiha",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 221
+  },
+  {
+   "key": "b222.f",
+   "voice": "F",
+   "text": "marandu",
+   "es": "",
+   "lang": "gn",
+   "where": "plan m",
+   "file": "gn-sound-try.js",
+   "order": 222
+  },
+  {
+   "key": "b223.f",
+   "voice": "F",
+   "text": "Che rohayhu",
+   "es": "",
+   "lang": "gn",
+   "where": "plan c",
+   "file": "gn-sound-try.js",
+   "order": 223
+  },
+  {
+   "key": "b224.f",
+   "voice": "F",
+   "text": "ñe'ẽkõi",
+   "es": "",
+   "lang": "gn",
+   "where": "plan ñ",
+   "file": "gn-sound-try.js",
+   "order": 224
+  },
+  {
+   "key": "b225.f",
+   "voice": "F",
+   "text": "ndahamo'ãi",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 225
+  },
+  {
+   "key": "b226.f",
+   "voice": "F",
+   "text": "guata",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 226
+  },
+  {
+   "key": "b227.f",
+   "voice": "F",
+   "text": "guarani",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 227
+  },
+  {
+   "key": "b228.f",
+   "voice": "F",
+   "text": "ndahaséi",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 228
+  },
+  {
+   "key": "b229.f",
+   "voice": "F",
+   "text": "Nde reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 229
+  },
+  {
+   "key": "b230.f",
+   "voice": "F",
+   "text": "Nde reho.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 230
+  },
+  {
+   "key": "b231.f",
+   "voice": "F",
+   "text": "Nde rejapo.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 231
+  },
+  {
+   "key": "b232.f",
+   "voice": "F",
+   "text": "Che",
+   "es": "",
+   "lang": "gn",
+   "where": "plan c",
+   "file": "gn-sound-try.js",
+   "order": 232
+  },
+  {
+   "key": "b233.f",
+   "voice": "F",
+   "text": "Nde",
+   "es": "",
+   "lang": "gn",
+   "where": "plan n",
+   "file": "gn-sound-try.js",
+   "order": 233
+  },
+  {
+   "key": "b234.f",
+   "voice": "F",
+   "text": "g̃uarã",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 234
+  },
+  {
+   "key": "b235.f",
+   "voice": "F",
+   "text": "Guãpa.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 235
+  },
+  {
+   "key": "b236.m",
+   "voice": "M",
+   "text": "Guãpa.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan g",
+   "file": "gn-sound-try.js",
+   "order": 236
+  },
+  {
+   "key": "b237.f",
+   "voice": "F",
+   "text": "Hepy.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 237
+  },
+  {
+   "key": "b238.f",
+   "voice": "F",
+   "text": "Heta.",
+   "es": "",
+   "lang": "gn",
+   "where": "plan h",
+   "file": "gn-sound-try.js",
+   "order": 238
+  }
+ ]
+}
