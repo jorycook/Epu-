@@ -12,7 +12,7 @@ sound/A1/voz: they cannot be made again sample for sample on another machine, so
 
 usage:  python3 tools/make-tts.py --out <folder> --verify --changed       after a change of the content: only what is new or changed
         python3 tools/make-tts.py --out <folder> --verify [both|ivan|mms] [--manifest sound/A1/manifest.json]
-                                  [--only <key or pattern> ...] [--voices F,M,N] [--tries N] [--redo] [--seed N] [--cut pause|closure]
+                                  [--only <key or pattern> ...] [--voices F,M,N] [--tries N] [--redo] [--seed N] [--cut pause|closure|onset]
                                   [--pitch F=0,M=-2]
         python3 tools/make-tts.py --out <folder> --takes <takes.json>     the same clips again, without the recognisers
         python3 tools/make-tts.py --out <folder> --format flac|wav        the folder's clips in the other format, sample for sample
@@ -185,6 +185,19 @@ SLOW = (0.8, 0.74, 0.68)                   # speaking rates of a slow take: the 
 SLOWER = 1.15                              # a slow take's sounds must take this many times as long as its normal take's
 LEAD = -0.01                               # a sentence starts 10 ms inside the place the model's alignment gives its first symbol (it hums before)
 RUN_IN = {'p': 0.025, 't': 0.025, 'k': 0.025, 'j': 0.040}          # the first letters a run-in take can be cut at (Voice.after_vowel), and how long before the release it starts
+# The onset cut (Voice.at_onset): the first letters it can be cut at, and for each how far the quietest 5 ms are looked
+# for before and after the place the model's alignment gives the letter, and how long the sound fades in from the cut
+# (seconds). ONSET_FIRST: the letters for which a line of one or two words is tried with it first.
+ONSET = {'v': (0.030, 0.020, 0.015), 'r': (0.030, 0.030, 0.005), 'g': (0.040, 0.040, 0.005),
+         'ñ': (0.020, 0.015, 0.015), 'm': (0.020, 0.015, 0.015), 'n': (0.020, 0.015, 0.015),
+         'h': (0.020, 0.015, 0.010), 's': (0.020, 0.015, 0.010), 'c': (0.020, 0.015, 0.010)}
+ONSET_FIRST = 'vgrs'
+# the word that stands between the carrier and the line: it ends in the line's own first vowel. The first carrier ends
+# in i itself; after the second, which ends in e, a line whose first vowel is i gets the first carrier's last word.
+FILLER = {'a': 'upéva', 'e': 'pe', 'o': 'ko', 'u': 'aju', 'y': 'oguapy'}
+FILLER_I = ('', "he'i")
+PLAIN_VOWEL = {'á': 'a', 'ã': 'a', 'é': 'e', 'ẽ': 'e', 'í': 'i', 'ĩ': 'i', 'ó': 'o', 'õ': 'o', 'ú': 'u', 'ũ': 'u', 'ý': 'y', 'ỹ': 'y'}
+ONSET_MADE = []                            # the carrier (0, 1) of every onset cut of this run, for the last line it prints
 NOISE_WORD = 0.33                          # the model's noise_scale for a line of one or two words (its default, 0.667, for the rest)
 RECOGNISERS = {'ivan': 'ivangtorre/wav2vec2-xlsr-300m-guarani', 'mms': 'facebook/mms-1b-all'}
 
@@ -798,21 +811,57 @@ class Voice:
             return wave, a, b, spans[d + 1:]
         return None
 
-    def say(self, sentences, seed, rate=1.0, noise='auto', marks=None, run_in=False, cuts=None):
+    def at_onset(self, words, seed, rate, noise):
+        """One sentence that opens with a letter of ONSET, said right after the carrier and a filler word that ends in
+        the sentence's own first vowel, without a dash and without a pause, and cut at the quietest 5 ms near the place
+        the model's alignment gives its first letter (not earlier than the middle of the vowel before it), with a short
+        fade-in → as after_pause, or None when there is no room to look in. Nothing of the vowel before is kept: whatever
+        is kept of it is heard as a vowel («iroho», «oroho»). Measured in sound/VOICE.md, «The onset cut»."""
+        np = np_()
+        before, after, fade = ONSET[words[0]]
+        first = next((PLAIN_VOWEL.get(ch, ch) for ch in words if PLAIN_VOWEL.get(ch, ch) in 'aeiouy'), '')
+        for nth, carrier in enumerate(CARRIER[self.lang][:2]):
+            filler = FILLER.get(first, '') or (FILLER_I[nth] if first == 'i' else '')
+            if filler:
+                carrier = carrier + ' ' + filler
+            wave, spans = self.run(f'{carrier} {words}', seed, rate, noise)
+            d = len(carrier)                       # the space between the carrier and the sentence
+            s0 = spans[d + 1][1]                   # where the model puts the sentence's first letter
+            va, vb = spans[d - 1][1], spans[d - 1][2]          # the vowel before it
+            e = level_db(wave)
+            lo = max((va + vb) // 2, s0 - int(before * RATE)) // 80
+            hi = min(len(e) - 1, (s0 + int(after * RATE)) // 80)
+            if hi - lo < 2:
+                continue
+            a = max((va + vb) // 2, (lo + int(np.argmin(e[lo:hi + 1]))) * 80)
+            wave = wave.copy()
+            n = min(int(fade * RATE), len(wave) - a)
+            wave[a:a + n] *= (np.sin(np.linspace(0, np.pi / 2, n)) ** 2).astype('float32')
+            b = a + trim_ends(wave[a:])[1]
+            ONSET_MADE.append(nth)
+            return wave, a, b, spans[d + 1:]
+        return None
+
+    def say(self, sentences, seed, rate=1.0, noise='auto', marks=None, way='pause', cuts=None):
         """The sentences of one row → samples. Each sentence is one utterance after a carrier: cut off at the pause
-        the model makes for the dash or, with run_in and for a sentence that opens with p, t, k or j, in the closure of
-        that consonant (after_vowel). The sentences are PAUSE['stop'] apart. A comma makes no pause (measured: a pause
+        the model makes for the dash or, with way 'closure' and for a sentence that opens with p, t, k or j, in the closure
+        of that consonant (after_vowel), or, with way 'onset' and for a sentence that opens with a letter of ONSET, at the
+        quietest place before that letter (at_onset). The sentences are PAUSE['stop'] apart. A comma makes no pause (measured: a pause
         inside a sentence costs more than it gives, the voice starts badly after each one). `marks`, a list, receives
         where each symbol sits in the result: (symbol, start sample, end sample); `cuts`, a list, how each sentence
-        was cut: 'closure' or 'pause'."""
+        was cut: 'closure', 'onset' or 'pause'."""
         np = np_()
         out, at = [], 0
         for n, phrases in enumerate(sentences):
             words = ' '.join(phrases)
             use = (NOISE_WORD if len(words.split()) <= 2 else None) if noise == 'auto' else noise
-            piece = self.after_vowel(words, seed + n, rate, use) if run_in and words[0] in RUN_IN else None
+            piece = None
+            if way == 'closure' and words[0] in RUN_IN:
+                piece = self.after_vowel(words, seed + n, rate, use)
+            elif way == 'onset' and words[0] in ONSET:
+                piece = self.at_onset(words, seed + n, rate, use)
             if cuts is not None:
-                cuts.append('closure' if piece else 'pause')
+                cuts.append(way if piece else 'pause')
             wave, a, b, spans = piece or self.after_pause(words, seed + n, rate, use)
             if n:
                 gap = int(PAUSE['stop'] / rate * RATE)
@@ -1037,8 +1086,10 @@ def parse_args(argv=None):
     p.add_argument('--takes', default='', help='the takes.json (or tts-report.json) of an earlier run: its seeds are used again and what it left out stays out, '
                                                'so the same clips come out without the recognisers')
     p.add_argument('--seed', type=int, default=0, help='added to every clip\'s own seed: another number, another take of everything')
-    p.add_argument('--cut', default='', choices=['pause', 'closure'], help='with --only: the one cut to try for a line that opens with p, t, k or j (pause: after the '
-                                                                          'carrier\'s pause; closure: run in). A word run in is the end of the carrier\'s phrase and '
+    p.add_argument('--cut', default='', choices=['pause', 'closure', 'onset'], help='with --only: the one cut to try for a line that has it (pause: after the '
+                                                                          'carrier\'s pause; closure: run in, for a line that opens with p, t, k or j; onset: at the '
+                                                                          'quietest place before the first letter, for a line of one or two words that opens with v, g, '
+                                                                          'r, s, ñ, m, n, h or ch). A word run in is the end of the carrier\'s phrase and '
                                                                           'can trail off: tetãme and ko\'ág̃a were kept with --cut pause for that (sound/VOICE.md)')
     p.add_argument('--pitch', default='', help='semitones per voice, e.g. "F=0,M=-3" (the default is in VOICES)')
     a = p.parse_args(argv)
@@ -1334,6 +1385,10 @@ def main(argv=None):
         return {'heard': heard, 'cer': rates, 'as_partner': wrong, 'letters_wrong': off, 'score': sum(rates.values()) + len(wrong) + (1 if all_off else 0),
                 'partner': other['text'] if other else ''}
 
+    def way_of(take):
+        """how a recorded take was cut → the way to say it again"""
+        return take.get('cut') if take.get('cut') in ('closure', 'onset') else 'pause'
+
     def normal_take(key):
         """for a slow take: the key of the take at the normal rate it is the slow version of, and that take's row (this
         run's, or the folder's from an earlier run: its seed, its cut, its pitch) or None when there is none"""
@@ -1373,7 +1428,7 @@ def main(argv=None):
                 engines[lang] = load_voice(lang)
             base_body = None
             if given:
-                takes_to_try = [(given['clips'][key]['seed'], given['clips'][key].get('cut') == 'closure', given['clips'][key].get('rate') or (SLOW[0] if slow else 1.0))]
+                takes_to_try = [(given['clips'][key]['seed'], way_of(given['clips'][key]), given['clips'][key].get('rate') or (SLOW[0] if slow else 1.0))]
             elif base:
                 # A slow take is the normal take of the same line said again, with its seed and its cut, at a lower rate:
                 # the same seed draws the same lengths, and each sound is then as long or longer. The rate goes down
@@ -1381,34 +1436,40 @@ def main(argv=None):
                 # 16 ms, so 0.8 of the rate gives 1.1 to 1.25 times the length). No other seed is tried: with a seed of
                 # its own, one slow take in six came out no slower than the normal one.
                 normal_marks = []
-                engines[lang].say(sentences, base['seed'], 1.0, run_in=base.get('cut') == 'closure', marks=normal_marks)
+                engines[lang].say(sentences, base['seed'], 1.0, way=way_of(base), marks=normal_marks)
                 base_body = body(normal_marks)
-                takes_to_try = [(base['seed'], base.get('cut') == 'closure', rate) for rate in SLOW]
+                takes_to_try = [(base['seed'], way_of(base), rate) for rate in SLOW]
             else:
                 # Each seed is another take. A line that opens with p, t, k or j can also be cut two ways (Voice.say): both
                 # are tried with a seed before the next seed, the run-in cut first for a line of one or two words (measured
-                # on those: both recognisers hear wrong letters in 13 takes of 156, against 31 after a pause).
+                # on those: both recognisers hear wrong letters in 13 takes of 156, against 31 after a pause). A line of
+                # one or two words that opens with v, g, r or s is tried with the onset cut first and after a pause second
+                # (measured on those: no recogniser right in 12 takes of 82, against 38 after a pause).
                 own = [seed_of(base_key or key, a.seed, n) for n in range(tries + 2)]
                 opens = [' '.join(sn)[0] for sn in sentences] if lang == 'gn' else []
-                ways = [False] if not any(c in RUN_IN for c in opens) else ([True, False] if short and opens[0] in RUN_IN else [False, True])
-                if a.cut:
-                    ways = [way for way in ways if way == (a.cut == 'closure')] or ways          # the one cut asked for, where the line has it
+                ways = ['pause'] if not any(c in RUN_IN for c in opens) else (['closure', 'pause'] if short and opens[0] in RUN_IN else ['pause', 'closure'])
+                if short and opens[0] in ONSET_FIRST:
+                    ways = ['onset', 'pause']
+                if a.cut == 'onset':
+                    ways = ['onset'] if short and opens[0] in ONSET else ways          # the onset cut alone, for a short line it can serve
+                elif a.cut:
+                    ways = [way for way in ways if way == a.cut] or ways          # the one cut asked for, where the line has it
                 takes_to_try = [(sd, way, SLOW[0] if slow else 1.0) for sd in own for way in ways]
             tried = set()
             n = -1
             tried_takes = []
-            for seed, run_in, rate in takes_to_try:
+            for seed, way, rate in takes_to_try:
                 if best is not None and (best.get('too_fast') is False or (n + 1 >= tries and not best.get('too_fast'))):
                     break                        # a slow take that is slow enough; or the takes --tries allows (the extra ones are for a cut that was not clean)
                 cuts, marks = [], []
                 try:
-                    raw = engines[lang].say(sentences, seed, rate, run_in=run_in, cuts=cuts, marks=marks)
+                    raw = engines[lang].say(sentences, seed, rate, way=way, cuts=cuts, marks=marks)
                 except ValueError as err:        # no clear pause after any carrier: the next take
                     last = str(err)
                     continue
-                cut = 'closure' if 'closure' in cuts else 'pause'
+                cut = next((c for c in ('onset', 'closure') if c in cuts), 'pause')
                 if (seed, cut, rate) in tried:
-                    continue                     # the consonant showed no closure: this is the take after a pause again
+                    continue                     # the consonant showed no closure (or no room for the onset cut): this is the take after a pause again
                 tried.add((seed, cut, rate))
                 n += 1
                 semitones = pitch.get(r['voice'], 0.0) if VOICES[r['voice']]['lang'] == lang else 0.0
@@ -1466,11 +1527,13 @@ def main(argv=None):
         done[key] = row
         heard = ''.join(f'  {n}: «{normal(h)}» {100 * best["cer"][n]:.0f}%' for n, h in best['heard'].items())
         print(f'  {r["order"]:4d}  {key:26s} [{r["voice"]}{" slow" if slow else ""}] {len(x) / RATE:5.2f} s  {said}{heard}' + (f'  (take {best["attempt"] + 1})' if best['attempt'] else '')
-              + ('  (run in)' if row['cut'] == 'closure' else '') + (f'  ({row["semitones"]:+g} st)' if row['semitones'] else '')
+              + ('  (run in)' if row['cut'] == 'closure' else '  (onset)' if row['cut'] == 'onset' else '') + (f'  ({row["semitones"]:+g} st)' if row['semitones'] else '')
               + (f'  (×{row["slow_ratio"]:.2f} the normal take)' if 'slow_ratio' in row else ''), flush=True)
 
     # what the recognisers leave out: short clips heard wrong by both, slow takes heard worse than the line itself; and
     # what they flag: pair words whose taught mark neither writes
+    if ONSET_MADE:
+        print(f'  onset cuts made: {len(ONSET_MADE)}, {sum(ONSET_MADE)} of them after the second carrier', flush=True)
     names = list(recognisers)
     left, stays, flags = left_out_by_ear(manifest, report, names, rules) if recognisers else ({}, [], [])
     if recognisers:
