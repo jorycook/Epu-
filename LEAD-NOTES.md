@@ -988,3 +988,64 @@ adversarial verifier (workflow) on the repaired build → fixes → affected sui
 - prefix/ keeps run.sh, all.log, the six logs and the patch (in the kit); prefix/out (125 MB of screenshots) is NOT
   in the kit and need not be kept.
 - NOTHING IS RUNNING. No agent workflow until the reset of 27 Dec 02:00 UTC; the follow-up of 02:30 UTC stands.
+- Kit pushed 22:08 UTC as a child commit: epua-wip/probe = 06ff59cf1314 (parent c7751bb07dd2), no force. The
+  garbled notes line of the push before is repaired in it.
+
+## 17:31 UTC 26 Dec — «continue» from the user; THE LEAD PORTS GROUP V IN IDLE TIME (no agents until 27 Dec 02:00 UTC)
+- Usage at 17:17 UTC: out 4.81M / cw 21.48M / cr 619.9M = ~565 units of ~582: ~15 left -> NO WORKFLOW before the
+  reset; solo work only, few calls, a reserve of 5. The machine restarted (uptime 0) but the disk kept everything.
+- Way B of the notes of 13 Dec: the lead ports the reference (improve-V/evidence/softcut.py, SOFT_FILLER=all) into
+  tools/make-tts.py, in the worktree /home/user/epu-iV (branch imp-V, fast-forwarded to d135f5d first).
+  Commit bbb2807 on imp-V, pushed as the backup branch epua-wip/imp4. tools/hear-sound.py passes 'onset' on a retake.
+  Decision the worklist left open: after the second carrier a line whose first vowel is i gets «he'i» before it
+  (FILLER_I). The tool prints «onset cuts made: N, M of them after the second carrier».
+- Scratch: improve-V/port/ (run-port.sh stages A2 A1 B1 B2 V2a V2b; run-v4.sh; cmp-report.py; STATUS; v4-keys.json =
+  the 48 rows of the list that are a line of their own and have no clip). tools/make-tts-before.py in the worktree
+  is the tool of d135f5d (untracked, for stage B1; delete after).
+- PROOF A on the r rows (A2): 15 rows the same as evidence/rD (seed, take, length, every hearing, every tried
+  take), 0 different; 13 of 15 kept, as in the trial.
+- RUNNING (background task bei2yzdkc, started 17:29, ~70 min): A1 (the 36 hard words against evidence/softF), B1
+  and B2 (every recorded take said again by the tool before and after), V2a/V2b (the broad sample at the default,
+  tries 3 and 2, against ref/before-t3 and before-t2). THEN: bash improve-V/port/run-v4.sh (V4: the 48 unvoiced
+  lines, at the tool's own thread count), then V3 (the notes: sound/VOICE.md «How a clip is said», lines 408-409,
+  the table «Each sound the course teaches», line 2415; the tool's header; README), then compare and report.
+- AFTER THE RESET: the independent tester + repairer for V (wf/voice-v.js with skipBuild), beside or before unit
+  7's writing; V's tool must be merged before unit 7 is voiced (its v, g, r, s words gain from it).
+- Of the 48 unvoiced lines the short ones open with: r 4 (roju, roho, ru, ro'y), v 2 (vúrro, vy'a guasu), ñ 3, m 3,
+  n 2, h 4, ch 3; p/t/k 11 and vowels 9 are not touched by this group; 7 are longer lines.
+
+## 18:38 UTC 26 Dec — GROUP V IS PORTED AND PROVED BY THE LEAD (imp-V = 2416262, backup epua-wip/imp4); it waits for its independent tester
+- Usage 18:36 UTC: 570.8 units of ~582 -> STOP solo work now (reserve). Reset 27 Dec 02:00 UTC.
+- imp-V (worktree /home/user/epu-iV) = epua-design d135f5d + bbb2807 (the cut: tools/make-tts.py, tools/hear-sound.py)
+  + 2416262 (sound/VOICE.md, the tool's header, sound/trials/onset/ = the trial's lists, v2-stats.py, cmp-report.py).
+  No clip, no list, nothing under project/ content/ docs/ epua-app/ changed; `node tools/sound-list.mjs A1`: nothing
+  in the list changed.
+- PROOF A: `--cut onset` on the 36 hard words and the 15 r lines = the trial's reports (evidence/softF, rD) row for
+  row: seed, take, length, every hearing, every tried take; 0 different; left out 3|3 and 2|2.
+- PROOF B: the 706 recorded takes said again by the tool before (d135f5d's) and after: 706 the same sample for
+  sample, 0 different; and the same as the clips in sound/A1/voz (706, 0, 0). (improve-V/port/B*.cmp.txt)
+- V2 (broad sample, 238 rows, the tool before = ref/before-t3, -t2; after = port/after-t3, -t2; port/v2-stats.py):
+  tries 3: v g r s (42 rows) left out 8 -> 2, a take both hear right 13 -> 24; the 196 others identical; all 24 -> 18
+  and 154 -> 165; no row lost; gained roho, ro'y, ryguasu, vosa, guata, guãpa. tries 2: 12 -> 3, 10 -> 19 (all 34 ->
+  25, 143 -> 152). Price: kept one-word clips of the 42 rows 130 Hz 0.58 s -> 101 Hz 0.47 s. A letter before the
+  word: 5 -> 2 kept clips. The second carrier was needed in 0 of 361 onset cuts (and 0 of 60 in V4).
+- V4 (port/V4-LIST.txt; port/v4-default, port/v4-onset; the tool's own thread count; 45 of the 48 unvoiced lines:
+  three of unit 6 hold «domingo»/«sábado», which the Guarani voice is not given): kept with the defaults 27 of 45
+  (MOST OF THE 45 ARE SILENT BY RULE, sound/silent.json: a kept take does not free them). What the cut changes:
+    by default:      vy'a guasu KEPT, onset take 1, both right («vy'aguasu» / «vy'a guasu»; today «mby'aguasu»);
+                     roho kept, onset take 1 («koho»* / «roho»); ru kept, onset take 5 («ydu»* / «ru»);
+                     roju still left out («yoju» / «rdu»); vúrro left out (rr, by rule anyway).
+    --cut onset:     ñemuhára KEPT take 1, both right; ndaipotái KEPT take 1, both right; hi'ag̃ui kept take 1
+                     («hi'agui» / «hiagui»*); chero'y kept take 2 («chero'y» / «échero'y»*) -> its pair ro'y is
+                     heard right by both after a pause; ñúme kept take 1 («jume»* / «ñume») -> its pair ñu is right
+                     after a pause (take 4); mbo'y and mboy kept (mms «mbo'y» / «mboyo»*; a pair by rule: read the
+                     rule first); héẽ and ñu: left out with it too.
+  THE LEAD DECIDES after the tester, by sound/VOICE.md and sound/silent.json: candidates for a clip are vy'a guasu
+  (default), ñemuhára, ndaipotái, hi'ag̃ui, chero'y + ro'y, ñúme + ñu (named with --cut onset), roho and ru (default;
+  one recogniser each: read silent.json's rule for the r that opens a word first).
+- AFTER THE RESET, for V: Workflow wf/voice-v.js with args {group:'V', title, worklist: improve-V/WORKLIST.md,
+  evidence: improve-V/evidence, repo:/home/user/epu-, scratch: improve-V/…, wt:/home/user/epu-iV, branch:'imp-V',
+  backup:'epua-wip/imp4', port, skipBuild:true} (independent tester, then repairer): tell them the lead built it,
+  where the proofs are (improve-V/port/: STATUS, run-port.sh, run-v4.sh, cmp-report.py, v2-stats.py, B*.cmp.txt,
+  V4-LIST.txt) and the one decision (FILLER_I «he'i» after the second carrier). Then merge imp-V into epua-design
+  BEFORE unit 7 is voiced, make the clips the lead decides on (`--changed` + `--only … --cut onset`), land.

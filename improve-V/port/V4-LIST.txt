@@ -1,0 +1,90 @@
++ a1u01d2.w.angiru     F «angirũ» → kept, pause take 4: «angiru» / «angiru»
+        today: not in today's report (silent by rule)
++ a1u01d2.s0a          F «pytu» → kept, closure take 1: «»* / «pytu» / «pytu»
+        today: not in today's report (silent by rule)
++ a1u01d2.s0b          F «pytũ» → kept, pause take 4: «»* / «pytũ» / «pytũ»
+        today: not in today's report (silent by rule)
+  a1u01d2.s1a          F «oke» → LEFT OUT, pause take 1: «»* / «oke» / «oke»
+        today: not in today's report (silent by rule)
+  a1u01d2.s1b          F «okẽ» → LEFT OUT, pause take 4: «»* / «otẽ»* / «otẽ»*
+        today: not in today's report (silent by rule)
++ a1u01d2.s2b          F «Tupã» → kept, closure take 5: «»* / «kup»* / «tupã»
+        today: not in today's report (silent by rule)
++ a1u01d2.s3a          F «pyta» → kept, closure take 1: «»* / «pyta» / «pyta»
+        today: not in today's report (silent by rule)
++ a1u01d2.s3b          F «pytã» → kept, pause take 2: «ivan»* / «pyta» / «pytá»
+        today: not in today's report (silent by rule)
++ a1u01d3.p2.x1        F «Che réra Moisés. Che Argentina» → kept, pause take 2: «cherra moisẽsche a hentiragua»* / «che réra moisés che ahentinagua»*
+        today: not in today's report (silent by rule)
++ a1u01d3.r1.l5        F «Ha'e Argentina-gua.» → kept, pause take 2: «ha'e a hentinagua»* / «ha'e ahentinagua»*
+        today: not in today's report (silent by rule)
+  a1u01d4.s0a          F «mbo'y» → LEFT OUT, pause take 1: «»* / «mbohy»* / «mbohy»*  ||  --cut onset: kept, onset take 1: «»* / «mbo'y» / «ombo'y»*
+        today: not in today's report (silent by rule)
+  a1u01d4.s0b          F «mboy» → LEFT OUT, pause take 4: «»* / «mboy» / «mboy»  ||  --cut onset: kept, onset take 3: «»* / «mboy» / «mboyo»*
+        today: not in today's report (silent by rule)
++ a1u01d5.s1a          F «porã» → kept, closure take 1: «»* / «morã»* / «porã»
+        today: not in today's report (silent by rule)
++ a1u01d5.s2b          F «térã» → kept, pause take 2: «»* / «tera» / «térã»
+        today: not in today's report (silent by rule)
++ a1u01d6.w.ikatupa    F «Ikatúpa aike?» → kept, pause take 4: «ikatúpa aike» / «ikatúpa aike»
+        today: not in today's report (silent by rule)
+  a1u01d6.w.hee        F «Héẽ» → LEFT OUT, pause take 2: «he»* / «hé»*  ||  --cut onset: LEFT OUT, onset take 1: «he»* / «hé»*
+        today: not in today's report (silent by rule)
+  a1u02d2.w.roju       F «roju» → LEFT OUT, onset take 1: «yoju»* / «rdu»*
+        today: not in today's report (silent by rule)
++ a1u02d2.w.roho       F «roho» → kept, onset take 1: «koho»* / «roho»
+        today: not in today's report (silent by rule)
++ a1u02d2.s0a          F «ru» → kept, onset take 5: «»* / «ydu»* / «ru»
+        today: not in today's report (silent by rule)
++ a1u02d2.s1b          F «karréta» → kept, closure take 1: «»* / «karréta» / «carreta»
+        today: not in today's report (silent by rule)
+  a1u02d2.s2b          F «arro» → LEFT OUT, pause take 1: «»* / «aro»* / «aro»*
+        today: not in today's report (silent by rule)
+  a1u02d3.w.nume       F «ñúme» → LEFT OUT, pause take 1: «ndume»* / «nume»*  ||  --cut onset: kept, onset take 1: «jume»* / «ñume»
+        today: not in today's report (silent by rule)
+  a1u02d3.s2a          F «ñu» → LEFT OUT, pause take 4: «»* / «ñu» / «ñu»  ||  --cut onset: LEFT OUT, onset take 1: «»* / «ju»* / «nu»*
+        today: left out by --verify: the other word of its pair, «ñúme», was left out
++ a1u02d3.s3a          F «tetã» → kept, closure take 3: «»* / «teta» / «tetã»
+        today: not in today's report (silent by rule)
++ a1u02d5.r1.l7        M «Héẽ, ndahái.» → kept, pause take 3: «he ndahái»* / «héndahái»*
+        today: not in today's report (silent by rule)
++ a1u03d1.p1.x3.l1     M «Héẽ, chekane'õ ha chero'y.» → kept, pause take 3: «héicheka ne'o ha che ro'y»* / «he che kane'õ ha che ro'y»*
+        today: not in today's report (silent by rule)
+  a1u03d1.w.roy        F «chero'y» → LEFT OUT, pause take 1: «cherohy»* / «che rohy»*  ||  --cut onset: kept, onset take 2: «chero'y» / «échero'y»*
+        today: not in today's report (silent by rule)
++ a1u03d2.w.chemandua  F «chemandu'a» → kept, pause take 4: «che mandu'a» / «che mandu'a»
+        today: not in today's report (silent by rule)
++ a1u03d3.p1.x3        F «Che ru chokokue ha che sy ñemu» → kept, pause take 3: «cheru chokokue a chesy ñemohára»* / «che ru chokokue ha che sy ñemohára»*
+        today: not in today's report (silent by rule)
+  a1u03d3.w.nemuhara   F «ñemuhára» → LEFT OUT, pause take 2: «ñemohára»* / «ñemohára»*  ||  --cut onset: kept, onset take 1: «ñemuhára» / «ñemuhára»
+        today: not in today's report (silent by rule)
++ a1u03d3.w.cheiru     F «che irũ» → kept, pause take 4: «chehiru»* / «che iru»
+        today: not in today's report (silent by rule)
+  a1u03d5.p2.x3        F «Aike mbo'ehaópe.» → LEFT OUT, pause take 6: «aike mbo'ehaúpe»* / «aike mbo'ehaúpe»*
+        today: not in today's report (silent by rule)
+  a1u05d1.w.ndaipotai  F «ndaipotái» → LEFT OUT, pause take 5: «ndaipotáe»* / «ndaipotáe»*  ||  --cut onset: kept, onset take 1: «ndaipotái» / «ndaipotái»
+        today: left out by --verify: heard with wrong letters by every recogniser: «ndaipotáe» / «ndaipotáe»
+  a1u05d4.w.hiagui     F «hi'ag̃ui» → LEFT OUT, pause take 6: «hi 'angui»* / «hi'angui»*  ||  --cut onset: kept, onset take 1: «hi'agui» / «hiagui»*
+        today: left out by --verify: heard with wrong letters by every recogniser: «hi 'angui» / «hi'angui»
++ a1u06d5.w.vyaguasu   F «vy'a guasu» → kept, onset take 1: «vy'aguasu» / «vy'a guasu»
+        today: left out by --verify: heard with wrong letters by every recogniser: «mby'aguasu» / «mby'a guasu
++ pl.3.l1              M «Ag̃uahẽma che rógape. Ka'aru a» → kept, pause take 1: «aguahẽma he rogapea aru ahata mbo'ehaópe»* / «aguahẽma che rógape ha aru aháta mbo'ehaópe»*
+        today: not in today's report (silent by rule)
++ a1u01d2.s2a          F «tupa» → kept, closure take 1: «»* / «kupa»* / «tupa»
+        today: not in today's report (silent by rule)
++ a1u01d5.s1b          F «póra» → kept, closure take 1: «»* / «yora»* / «póra»
+        today: not in today's report (silent by rule)
+  a1u02d2.s0b          F «vúrro» → LEFT OUT, pause take 2: «»* / «yvuro»* / «vúro»*
+        today: not in today's report (silent by rule)
++ a1u02d2.s1a          F «nde réra» → kept, pause take 3: «»* / «nderéra» / «nde réra»
+        today: not in today's report (silent by rule)
++ a1u02d5.s1b          F «mante» → kept, pause take 1: «»* / «mante» / «mante»
+        today: left out by --verify: the other word of its pair, «angirũ», was left out
+  a1u03d1.s1a          F «ro'y» → LEFT OUT, pause take 2: «»* / «ro'y» / «ro'y»
+        today: left out by --verify: the other word of its pair, «chero'y», was left out
+  a1u03d3.s1b          F «irũ» → LEFT OUT, pause take 2: «»* / «iiru»* / «iro»*
+        today: left out by --verify: heard with wrong letters by every recogniser: «iiru» / «iro»
++ a1u04d2.s0b          F «ogakuéra» → kept, pause take 1: «»* / «ogakuéra» / «óra kuéra»*
+        today: not in today's report (silent by rule)
+  a1u06d1.s1b          F «aháta» → LEFT OUT, pause take 1: «»* / «ahasa»* / «aháza»*
+        today: left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»

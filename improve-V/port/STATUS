@@ -1,0 +1,24 @@
+A2 start 17:22:28
+A2 exit 0 17:29:01
+done 17:29:01
+A1 start 17:29:14
+A1 exit 0 17:34:18
+B1 start 17:34:18
+B1 exit 0 17:43:21
+B2 start 17:43:21
+B2 exit 0 17:52:50
+V2a start 17:52:50
+V2a exit 0 18:12:19
+V2b start 18:12:19
+V2b exit 0 18:27:33
+done 18:27:33
+V4a start 18:27:41
+V4a exit 2 18:27:41
+V4b keys: 
+V4 done 18:27:41
+(V4 again without the three lines of unit 6 that hold a Spanish day name the Guarani voice is not given: domingo, sábado)
+V4a start 18:27:57
+V4a exit 0 18:35:04
+V4b keys: a1u01d4.s0a a1u01d4.s0b a1u01d6.w.hee a1u02d3.w.nume a1u02d3.s2a a1u03d1.w.roy a1u03d3.w.nemuhara a1u05d1.w.ndaipotai a1u05d4.w.hiagui
+V4b exit 0 18:36:09
+V4 done 18:36:09
