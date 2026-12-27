@@ -1,0 +1,422 @@
+{
+ "0": {
+  "checked": 300,
+  "wrong": [
+   {
+    "file": "sound/VOICE.md",
+    "line": 1837,
+    "statement": "«che ndive» for *chendive*",
+    "found": "No wrong line of unit 7's form entries is «che ndive». The entry for «Rejútapa chendive?» (a1u07d4.p2.x0) lists «Rejútapa nendive?», «Rejútapa hendive?», «Rejútapa orendive?», and its point says \"chendive, che and ndive in one word (the lesson's «che ndive» sounds the same)\". The split forms that are listed are «nde ndive» for nendive (a1u07d4.p2.x1, «Aháta nde ndive.») and «ha'e ndive» for hendive (a1u07d4.p2.x2, «Tania oĩ ha'e ndive.»). The sentence's other five examples are in the lists; 43 entries, 160 wrong lines and 8 acutes are right.",
+    "how": "sound/silent.json, \"forms\": the 43 entries whose key begins a1u07; their 160 \"not\" lines searched for «che ndive»: 0. Entries with «ndive» printed whole.",
+    "sure": "certain"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1796,
+    "statement": "the same texts write *pevépa* 57 times and never «pevepa»",
+    "found": "The texts have pevépa in 7 lines as a word (joja:seminario 4, cv 2, joja:libro_gn 1), 9 lines when longer words that end in it are counted; «pevepa» 0 (that half is right). notes/REVIEW-NEEDED.md line 1201 says \"pevépa with the accent (7 lines)\". No count gives 57: a raw search of the downloaded sources finds at most 6 in one file.",
+    "how": "python3 -I /tmp/claude-0/s/063964463969/scratchpad/corpus/tools/lookup.py -n 0 pevépa pevepa (7 and 0), the same with --suffix (9 and 0); my own count over corpus/lines.tsv, 36,424 lines (7 as a word, 9 as part of one); grep -r -c pevépa corpus/src.",
+    "sure": "certain"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1817,
+    "statement": "the take in the folder is written letter for letter by the independent recogniser and as «hepyetevei» by the large one, in the three hearings",
+    "found": "In the committed record the large recogniser writes «hepyetevei» in one hearing of three: «kopira hepy eterei» / «kopira hepyetevei» / «kopira hepyeterei», wrong = none / mms / none. Line 2763 of the same file (item 23 for the listener) says \"«hepyetevei» for one recogniser in one hearing\". Three of three is what the trial heard of the same seed inside its own clip (second seed, k1). The independent recogniser's half is right («Kopira hepyeterei.» three times).",
+    "how": "sound/A1/voz/mp3-heard.json at 51a9cca, id a1u07d2.r1#4 (recording a1u07d2.r1.l3), heard.mms and wrong; compared with /tmp/claude-0/s/063964463969/scratchpad/unit-07/retake/k1/mp3-heard.json, same id (the folder's seed 662614479 is k1's).",
+    "sure": "certain"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1828,
+    "statement": "the onset first says fewer takes (418 against 442 on the tuned list)",
+    "found": "The three reports of the tool as it is hold 421 takes for the tuned list's 123 runs (v 54, g 101, r 187, s 79), not 418. 418 is what the simulation's order gives (r 184). The three it misses are third takes the tool said where an onset cut could not be made and the best of the first two takes already had no wrong letter: b185.f «rejútapa chendive» with its own seed and with --seed 2000 (takes p1, o2, p2) and b163.m «rejútapa ko'ẽrõ» with --seed 1000 (p1, p2, p3); the tool goes on until three takes are made (make-tts.py lines 1556-1561), the simulation stops after the names o1 p1 o2. Same in the other groups: held-out 203 in the report against 202, unit 7 + no clip 47 against 46. Still fewer than 442, which is itself a count that leaves out the takes no report holds.",
+    "how": "Sum of len(tried) over the Guarani rows of one sentence and one or two words that open with v, g, r, s in /tmp/claude-0/s/063964463969/scratchpad/improve-V/repair/meas3/{broad-t3,seed1,seed2}/tts-report.json (osim.py, osim3.py in my scratch folder). The README's table comes out cell for cell (418, 442, 84 of 195) when its order is applied with my own functions to these reports and the pause reports ref/before-t3, test/out/seed1/before, test/out/seed2/before, test/out/held/before, test/out/u7/before, test/out/noclip/before (osim4.py).",
+    "sure": "likely"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1803,
+    "statement": "the test's «Máva ndivépa oiko Tania?» («oikóta ñiva», «oikóta ñia»: the name run into the verb)",
+    "found": "«oikóta ñiva» is the independent recogniser's hearing of the run's take. The large recogniser wrote «máva ndivépa oiko táñia» of that take: the name apart, ñ for n, in the take's report and in all three hearings of the same seed's MP3. «oikóta ñia» is the large recogniser's first hearing of another seed, the trial's first (k0: «máva ndivépa oikóta ñia» / «…oikóta aña» / «…oiko tañia»). The record of the MP3 as heard right after the run was overwritten, so this rests on the trial's record of the same seed.",
+    "how": "/tmp/claude-0/s/063964463969/scratchpad/unit-07/voice-run4.log line 33 (a1u07t.19.l0, take 3); retake/k2/mp3-heard.json and retake/k0/mp3-heard.json, id a1u07t.19#1 (k2 is the run's seed, crc32 of the key + 2 x 7919; for k7 the trial's MP3 has the SHA-1 and the hearings of the folder's, so a seed gives the same sound in both).",
+    "sure": "likely"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1907,
+    "statement": "a recogniser writes the l in two of the unit's four recordings with the word, *ovale* alone and the lesson's question",
+    "found": "The independent recogniser also writes «ovale» in a third, the dialogue line «Aipota mokõi kesu. Mboýpa ovale?» (a1u07d2.p1.x4.l1): «Aipotamokõi kesuboypa ovale.» in the first of the three hearings of its MP3 and in the take's own report; the other two hearings have «ovave». By the rule of two hearings of three the sentence holds; read plainly it is three of four. Unit 7 has a fifth recording with the word, the slow take of the question (a1u07d2.r1.l1.slow), where the large recogniser writes «ovalépe» in three hearings.",
+    "how": "sound/A1/voz/mp3-heard.json ids a1u07d2.p1.x1, a1u07d2.p1.x4#2, a1u07d2.s0b, a1u07d2.r1#2, a1u07d2.r1.slow#2; sound/A1/voz/tts-report.json row a1u07d2.p1.x4.l1 (heard_ivan); sound/A1/manifest.json rows of unit 7 with «ovale» and an order.",
+    "sure": "doubt"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1774,
+    "statement": "is «hi'agui» for the independent recogniser, which has no g̃",
+    "found": "If \"which\" is the recogniser: the independent recogniser does write g̃, in 68 hearings of takes in tts-report.json and 48 hearings of mp3-heard.json («Tereg̃uahẽporãite.», «Koʼág̃a amba'apo.»); it is the large one that writes it once in each file. Lines 218, 1937 and 1986 of the same notes say the independent recogniser writes g̃; line 1359 says the voice's model has none. If \"which\" is the written form «hi'agui», the sentence holds.",
+    "how": "Count of heard_ivan and heard_mms that hold g + U+0303 in sound/A1/voz/tts-report.json (rows and their tried takes) and in sound/A1/voz/mp3-heard.json; grep of sound/VOICE.md for g̃.",
+    "sure": "doubt"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1755,
+    "statement": "*aháta*, which waits in `left-out/` since unit 6 because no screen played it",
+    "found": "The recorded reason is the ear: a1u06d1.s1b is \"left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»\", and lines 1609-1610 say \"They stay out, by ear, and wait in left-out/\". Words of pairs that no screen plays are otherwise kept in the folder (30 of the 823 recordings). \"Since unit 6\" is right.",
+    "how": "sound/A1/voz/manifest.json at 51a9cca^ and at 51a9cca, \"silent\", keys a1u06d1.s1b, a1u06d2.s2a, a1u06d6.s0b, a1u07d3.s0a, a1u07d6.s2a; make-sound's line \"30 words of sound pairs that do not play\" in unit-07/voice-run5.log line 1015.",
+    "sure": "doubt"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1779,
+    "statement": "The other words of that list stay on it: *chero'y* … *ñúme* … *roho* and *roju* … *angirũ* and *chemandu'a*",
+    "found": "Seven words stay on the list of texts, not six: okẽ, ñúme, angirũ, roju, roho, chero'y, chemandu'a. okẽ is not named (six pause takes in the test of 27 December, none right for either recogniser).",
+    "how": "sound/silent.json \"texts\" at 51a9cca (at 51a9cca^ the same seven and ñemuhára); improve-V/repair/meas3/v4-t6/tts-report.json row a1u01d2.s1b.",
+    "sure": "doubt"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1781,
+    "statement": "*ñúme* («Jume» for the independent recogniser in six takes of six)",
+    "found": "Under the course's own key, in the report that gives chero'y's four and two in the same sentence, the six onset takes are «Jume.», «Jume.», «Ndume.», «Jũme.», «Jume.», «Jume.»: four of six (wrong letters in all six; the large one writes «ñume» in four). Six of six holds for the hard list's row of the same word (soft18.f), where chero'y is three and none, not four and two.",
+    "how": "/tmp/claude-0/s/063964463969/scratchpad/improve-V/port/v4-onset/tts-report.json rows a1u02d3.w.nume and a1u03d1.w.roy; improve-V/test/out/proofA-soft/tts-report.json rows soft18.f and soft26.f (the same in port/A-soft and repair/meas3/A-soft).",
+    "sure": "doubt"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1793,
+    "statement": "Until that day the unit wrote «Máva ndivepa?», as six lines of the texts the course was built from have it",
+    "found": "Six lines have the word «ndivepa» (joja:spl 3, joja:anlp 2, cv 1). «Máva ndivepa» is in three of them (anlp 2, cv 1); the others are «ñe'ẽ ndivepa» twice and «mavamáva ndivepa». notes/PLAN-a1-u06-u08.md line 680 counts «Máva ndivepa» (3); notes/REVIEW-NEEDED.md line 1196 says \"ndivepa without an accent (6 lines; ndivépa none)\".",
+    "how": "python3 -I /tmp/claude-0/s/063964463969/scratchpad/corpus/tools/lookup.py -n 8 ndivepa; -n 0 \"máva ndivepa\" \"mavamáva ndivepa\" \"ñe'ẽ ndivepa\" ndivépa.",
+    "sure": "doubt"
+   }
+  ],
+  "could_not_check": [
+   {
+    "file": "sound/VOICE.md",
+    "line": 1757,
+    "statement": "For these four pairs the Words step shows the pair's words to read, as it does wherever the word that plays has no clip.",
+    "why": "A screen's behaviour: no browser may be started and I did not trace the screen's code. The four pairs themselves are right (a1u07d1.s1, a1u07d3.s0, a1u07d4.s2, a1u07d6.s2: the word that plays is silent in each)."
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1769,
+    "statement": "the short clips that had stayed silent by ear were said again",
+    "why": "True of vy'a guasu, ndaipotái and hi'ag̃ui (unit-07/clips2.sh and clips2.log) and of aháta (said in the run under a1u07d3.s0a). For the fifth short clip silent by ear at 51a9cca^, irũ (a1u03d3.s1b, «iiru» / «iro», a pair word no screen plays), no log I may read names it, and its seed, cut and three tried takes in tts-report.json are those of 51a9cca^. A redo with the same seeds would leave the same record, so the data cannot say."
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1803,
+    "statement": "After the run three of unit 7's were heard wrong from their MP3",
+    "why": "mp3-heard.json as it was after that run was overwritten by the later runs and is in no commit. Checked instead on the trial's record of the same seeds (retake/k0, k1, k2): with the run's seeds exactly these three lines are heard wrong by the rule, and the quotes «ováveẽ», «ovave» and «teléfono santiago…» (lost in two hearings of three) are there; «oikóta ñia» is not (see wrong)."
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1726,
+    "statement": "on the machine of 13 December (four shared CPUs, three threads; `takes.json` has the libraries)",
+    "why": "nproc says 4 today and takes.json has threads 3, torch 2.15.0+cu132, transformers 5.22.2. That it is the machine of 13 December, and that its CPUs are shared, no file says."
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1849,
+    "statement": "The review's second tracker was not run on these files.",
+    "why": "A statement that something was not done: no data to hold it against. The sixteen exchanges and every Hz and semitone figure of the paragraph are right by takes.json."
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 1923,
+    "statement": "Nobody listened.",
+    "why": "No data can show it."
+   }
+  ],
+  "notes": "Nothing in the repository was changed, staged or committed. My scripts are in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers/part (lib.py has the tool's text rules written again from its code). Nothing under the lead's folders was read or run but for nothing at all: I did not need lead/same-result.txt.\n\nBOTH TABLES ARE RIGHT, cell for cell.\n- «The files, as they are now»: bytes, gzip level 9 (python), clips (own entries), keys (aliases) and seconds (sum of ms) of all ten files and the total (7,290,063; 4,511,102; 682; 111; 1,272,962 ms). The earlier table comes out the same way on 51a9cca^. MB in the prose are decimal.\n- «The whole set, heard»: the way that reproduces the table of 22 December on 51a9cca^ data is CER pooled over the letters said (sum of edits / sum of lengths of the normalised text said), over the rows of tts-report.json that are not left out, by the take that was kept; words = no space in what was said; «with the right letters» = the tool's right_letters(heard, said, text). The mean of the clips' own CERs does not reproduce it. The same way gives every cell now, and unit 7's own figures (36 words, 70 lines, 5 slow, 4 narrator).\n\nCounts that are right and how they were taken: 1147 to 1331 rows; 905 recordings F 756 / M 112 / N 37, 70 slow; the run's figures and times from unit-07/voice-run.log (121, 704, 2 passed on, 13 onset cuts, 36:37, 8:59, 16:45); «keys a screen can ask for» by make-sound.mjs's own rule (parts or tone, or not unused and not a line key): 868, 793 with a clip, 75 silent = 48 + 6 + 21, 463 not asked = 320 + 143, 143 rows without a clip = 74 + 48 (17 + 31) + 21; 823 and 82 flac; 788 lines in 682 clips, 361 short, 50 of 736 heard wrong (48 recordings, 49 at the normal rate, the 43 earlier ones unchanged, seven of unit 7); 113 of 123 with its breakdown; the levels from voice-run5.log (my own parse: -17.8 is the next lowest clip, a1u04d6.w.koa); the sixteen exchanges (9 / 2 / 5) and all Hz; the eight-seed trial (thirteen recordings, 11:28:49 to 11:41:55, five of eight heard wrong for the test's line, seeds 55433 = 7919 x 7 and 39595 = 7919 x 5 are the folder's); the six «ndivépa» recordings; ñemuhára right in five onset seeds of five and «ñemohára» in all 24 pause takes any report holds.\n\nAmbiguous rules, not reported as wrong:\n- Line 1899, takes 463 / 209 / 111 / 3: this is tts-report.json's take field. takes.json, the folder's own record, gives 477 / 199 / 107 / 3: the two files differ in 14 clips of units 1 and 2 (takes.json says take 1, the report 2 or 3; the same 14 at 51a9cca^).\n- Line 1832, «9 of the 782 rows»: 782 is the report's rows at 51a9cca^. I get 9 when a take heard as its pair's other word still ranks last, and 10 with a plain order (wrong letters, then score): the tenth is pytũ (a1u01d2.s0b). Counted against the take the folder really kept it is 22 or 23, because 13 rows keep a take made before the tie-break existed.\n- Line 1829, «84 of the 195 runs»: it is the README's order (p1 o1 p2, then o2 p3 o3) and I get 84 with it. Transposing the tool's loop faithfully (three takes made, then the rest) I get 89, and 443 takes for 442. The outcome counts and the one differing run («roju mbo'ehaógui») come out the same either way. order-sim.py itself was not run (it loads the voice tool); osim2.py and osim4.py are my own.\n- Quotes that stand for three hearings and are exact in some only: line 1810 «mboýpa ovalépe pira» is «…pirã» in two of the fourth seed's three hearings (the l is in all); line 1808 «máva ndivépa oiko tania» is «…tánia» in the eighth seed's second and third.\n- Line 1815, «heard them as the trial had»: same verdicts and the large recogniser's hearings identical; one hearing of the independent recogniser differs for the lesson's question («Mboy pa ova nepepira.» for «…neẽpepiraa.»), whose clip is not byte for byte the trial's.\n- Line 1773: ndaipotái is written by both in the take; from the MP3 the large recogniser writes «jondaipotái» in two hearings of three (not heard wrong by the rule).\n- Lines 1781-1782: roho and roju hold with the course's keys (no take right for the independent recogniser in up to nine); with the hard list's key one roju take of six is right («Roju.», soft11.f)."
+ },
+ "1": {
+  "checked": 280,
+  "wrong": [
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 1817,
+    "statement": "the take in the folder is written letter for letter by the independent recogniser and as «hepyetevei» by the large one, in the three hearings",
+    "found": "Not in my part, but it contradicts lines 2291-2292 and 2763 of my part, and those two are what the record has. Of «Ko pira hepyeterei!» as the folder's sound file plays it the large recogniser wrote «kopira hepy eterei», «kopira hepyetevei», «kopira hepyeterei»: «hepyetevei» in one hearing of three (the trimmed one). Three of three is what the trial wrote of the same seed (its second, k1), not what the record of the folder has.",
+    "how": "sound/A1/voz/mp3-heard.json, row id a1u07d2.r1#4 (recording a1u07d2.r1.l3): heard.mms, and wrong = [[], ['mms'], []]. /tmp/claude-0/s/063964463969/scratchpad/unit-07/retake/k1/mp3-heard.json, same id: «kopira hepyetevei» three times.",
+    "sure": "certain"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 111,
+    "statement": "in the Guarani clips that stay a person's name is said 50 times, and both recognisers hear its letters in 46 of them",
+    "found": "50 and 46 are the figures of units 1 to 5 and the extras alone (48 clips). In the Guarani clips that stay today a person's name is said 70 times, in 68 clips: those 50, the week tests' 5 that the next sentence adds, 7 in unit 6 (a1u06d1.p1.x4.l0 Ana, a1u06d2.p1.x2 Tania, a1u06d2.r1.l3 and its slow take Vicente, a1u06d4.p2.x2 Tania, a1u06d4.p2.x4.l0 Vicente, a1u06d4.r1.l1 Ana) and 8 in unit 7 (a1u07d3.p2.x2 Tomás, a1u07d4.p1.x3 Rosa, a1u07d4.p2.x2 Tania, a1u07d4.r1.l3 and its slow take Rosa, a1u07d4.r1.l4 Teresa, a1u07d5.p1.x3 Tania, a1u07t.19.l0 Tania). By the same test both recognisers write the name's letters in 59 of the 70 (46, 2, 5 and 6). Line 29 says «In one screen» gives the totals of 27 December.",
+    "how": "sound/A1/voz/tts-report.json: rows without left_out and with lang gn (slow takes included). A name is a word of text among Ana, Vicente, Juan, Rosa, Tania, Moisés, Casimiro, Sara, Santiago, Susana, Karina, Ramona, Genaro, Tomás, Teresa. «Both hear» = the name's letters, as written or as said, stand inside the letters of heard_ivan and of heard_mms. Keys of units 1 to 5 without their tests, plus the extras, give exactly 50 and 46, so the test is the bullet's own. Script s43.py in my scratch folder.",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2597,
+    "statement": "the lines after them are one and two further on",
+    "found": "That holds for the woman's lines 81 to 567 of the list of 22 December: 81-484 are now 82-485 and 485-567 are now 487-569. The 83 lines that stood after those are 95 to 101 further on, because unit 7's 93 lines (570-662) stand before them: 568-583 are now 663-678, 584-618 are 681-715. One row of the table is among them: `a1u06t.19.l0` was line 583 and is 678. The narrator's `a1x.4.l0` moved too, from 32 to 36. No row of the man's table moved.",
+    "how": "Rank within the voice among the rows with order and without same, parts or tone, sorted by order (the rule of docs/estudio/index.html and of table() in tools/hear-sound.py), on sound/A1/manifest.json at 51a9cca and at 51a9cca^, compared key by key (s35.py, s46.py).",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2524,
+    "statement": "1.03 MB as sent in a first session",
+    "found": "That is the size of 17 November, the day the sentence was written (commit d4e393c; by gzip -9 the three files were 1,037,672 bytes then). Today unit 1's file, unit 2's and the speaking game's are 455,839 + 571,837 + 47,458 = 1,075,134 bytes gzipped: 1.08 MB. The rest of the passage holds: unit 6's file is still the largest, 774,717 bytes gzipped, 15.49 s at 400 kbit/s, 310 kbit/s for 20 s; fourteen of the sixteen lessons that play have no slower version.",
+    "how": "python gzip.compress(bytes, 9) of project/gn-sound-a1-u01.js, gn-sound-a1-u02.js and gn-sound-sp.js as git show 51a9cca gives them (the measure that gives the head's 4.51 MB for the ten files, and 3.82 MB for the nine of 51a9cca^); git log -S'1.03 MB as sent in a first session' -- sound/VOICE.md names d4e393c. I took the three files from the sentence itself, not from the app's code.",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 27,
+    "statement": "one word of unit 7 was silenced by the ear's test, and three lines were said again by hand",
+    "found": "Four lines were said again with a seed given by hand. Besides the three of the listening items (a1u07t.19.l0, a1u07d2.r1.l1 with its slow take, a1u07d4.r1.l0) there is «Jaha távape!» (a1u07d3.p2.x4.l0), said again for its level: the notes give the command at lines 1789-1791 (--only a1u07d3.p2.x4.l0 --redo --seed 7919 --tries 1). Lines 77-79 are right as they stand, since they speak of the ear's test only.",
+    "how": "sound/A1/voz/takes.json: a1u07d3.p2.x4.l0 is take 1 with seed crc32(key)+7919 (s28.py); /tmp/claude-0/s/063964463969/scratchpad/unit-07/clips3.log lines 2-9: «1 clips to say», that key, 0.85 s.",
+    "sure": "doubt"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2299,
+    "statement": "the large recogniser writes «mboýpa ovalépe pira» in the three hearings, the independent one «mboy pa ova nepepira»",
+    "found": "The large recogniser's words hold three times. «mboy pa ova nepepira» is the independent one's first hearing only; in the second and the third it wrote «mboy pa ova neẽpepiraa».",
+    "how": "sound/A1/voz/mp3-heard.json, row id a1u07d2.r1#2, heard.ivan (the trial's k7 has «mboy pa ova neẽpepiraa» three times).",
+    "sure": "doubt"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2302,
+    "statement": "and the independent one «o tatéresa ndiveakarúta oñondive», the name whole and the words run together",
+    "found": "That is the first hearing of three. The second is «ou tatéresa ndiveakarúta oñondive» and the third «o tatéresa ndivejakarúta oñondivée». The name is whole in all three.",
+    "how": "sound/A1/voz/mp3-heard.json, row id a1u07d4.r1#5, heard.ivan.",
+    "sure": "doubt"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2318,
+    "statement": "turns on *Máva ndivépa*, which both wrote in every hearing of the second take",
+    "found": "The large recogniser did, three times. The independent one wrote «máva ndivépa» in two hearings and «máava ndivépa», one a too many, in the third, the bare one («máava ndivépa oikóta ñive»). By the tool's letters that is not the word: the same «máava» is why line 2322 counts the take in the folder right in two hearings only.",
+    "how": "The second take is the third try (voice-run4.log line 33: a1u07t.19.l0, take 3, 1.74 s). The trial made the same seed as k2 (retake/k2/tts.log: 1.74 s) and heard it as the app plays it: retake/k2/mp3-heard.json, id a1u07t.19#1. The trial's k7 gives, string for string, what sound/A1/voz/mp3-heard.json has for the take in the folder, so a trial folder stands for the app. The record of the second take itself was overwritten.",
+    "sure": "doubt"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2595,
+    "statement": "*sevói* and *aháta*, until then words of sound pairs that no screen played, are played in unit 7",
+    "found": "True of sevói: a1u07d1.w.sevoi, a1u07d1.s0b and a1u07d6.s0b have its clip. Not of aháta: the two keys of unit 7 that ask for it, a1u07d3.s0a and a1u07d6.s2a, are silent rows (left out by ear, «ahasa» / «aháza»), and the take waits in left-out/. A screen of unit 7 asks for the word and nothing sounds, as lines 62-67 and 2742-2743 say. The places in the list, lines 81 and 486, are right.",
+    "how": "sound/A1/manifest.json: the rows with text aháta or sevói, their same and unused; sound/A1/voz/manifest.json: «silent» holds a1u06d1.s1b, a1u07d3.s0a and a1u07d6.s2a; sound/A1/voz/left-out/a1u06d1.s1b.flac is there and sound/A1/voz/a1u06d1.s1b.flac is not (s36.py).",
+    "sure": "doubt"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2604,
+    "statement": "line 180, «Vicente ndoúi ko ka'aru: oky.», is new that day as well",
+    "found": "The last day the item names before this is now 27 December (the sentence on the line numbers, new in this commit), and the row is not new that day: it was in the table of 22 December as line 179, with the same hearings and 3 of 3. The sentence dates from 22 November (commit 964c4a8) and has not changed but for the number.",
+    "how": "git show 51a9cca^:sound/VOICE.md, item 18 (line 179 there); the table I made from 51a9cca^'s mp3-heard.json has a1u02d5.p1.x3 with the same cells (s30.py: no row's hearings changed); git log -S'is new that day as well' -- sound/VOICE.md names 964c4a8.",
+    "sure": "doubt"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2766,
+    "statement": "`a1u07t.19.l0`, chosen among eight seeds because the name stands apart from the verb",
+    "found": "It stands apart for the large recogniser only («máva ndivépa oiko tania», then «…oiko tánia» twice). The independent one writes it run into the verb in all three hearings of the take in the folder: «oikótania». Lines 2321-2322 and 1807-1809 say so.",
+    "how": "sound/A1/voz/mp3-heard.json, row id a1u07t.19#1; the same strings in retake/k7/mp3-heard.json.",
+    "sure": "doubt"
+   }
+  ],
+  "could_not_check": [
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 97,
+    "statement": "the review's measure was not taken on the files of units 6 and 7",
+    "why": "It says what was not done; no file or log records a measure that was not taken."
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2712,
+    "statement": "Of the 31 recordings the review of 16 November listed, 3 are silent since (item 11), 9 were said again (item 19 ...), 18 are in the table as they were",
+    "why": "The review's list is not in the repository: the notes place it in a scratch folder, voice-ship/review, which this session's scratchpad does not have. Checked only: 3 + 9 + 18 + 1 = 31; «Héẽ, upéicha.» and «Héẽ. Ha amo kavaju ituicha.» are in the table (woman's line 251, man's line 31); a1u01d1.r1.l5 is line 2 of the man's voice and its hearings are as quoted, wrong for the large recogniser only."
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2316,
+    "statement": "was heard wrong in the take the run kept and in the one made when the word got its accent (also line 2297, «was heard wrong in the take the run kept», and line 2307, «lost its first word in two hearings of the take the run kept»)",
+    "why": "mp3-heard.json holds only the takes now in the folder. I checked these through the trial's folders with the same seeds and lengths (k2 for the two Guarani lines, k0 for the narrator's), which bear them out, and through the run logs' counts of Guarani lines heard wrong (53, 51, 51, 51, then 50 against 43 before unit 7), which fit. The very first take of a1u07t.19.l0, said without the accent, has no hearing of its MP3 left anywhere: only its take's hearing in voice-run.log («máva ndirepa oikóta ñiva» / «máva ndivépa oiko táñia»)."
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2742,
+    "statement": "the first one had an r for both («che raháta») ... as *guata* would have («guasa» in the trial of 13 December)",
+    "why": "Takes of 22 and 13 December that are in no file of the repository now; they agree with lines 1587, 1622 and 2267 of the notes, which is all I can say."
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 46,
+    "statement": "on 22 November the first take alone of the 568 clips of that day scored 8.8 % and 7.9 % on words, 12.3 % and 5.3 % on lines). Real Guarani speech scores 11.0 % and 6.5 %",
+    "why": "Figures of earlier days inside «In one screen», not measured again; the same goes for the lists «Rendered», «Rendered in part», «Not rendered» and «Cannot tell» (lines 99-107, 114) and for «7 to 11 ... depending on which pitch tracker counts» and «11 of 44» (lines 117-118): the tool's own tracker gives 7 of 45, the review's tracker is not in the repository."
+   }
+  ],
+  "notes": "METHOD. Own scripts only, in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers/screen (lib.py holds my own copy of the letters rule; s1.py to s46.py count). My wrong-letters function gives the record's own «wrong» field for all 788 rows of mp3-heard.json. Nothing in the repository was changed; no voice tool, build or test was run.\n\nTHE TABLE OF ITEM 18. I built it from sound/A1/voz/mp3-heard.json and sound/A1/manifest.json by the rule read in table() of tools/hear-sound.py: a line is kept when, in at least one of the three hearings, every recogniser that judges it wrote wrong letters (two for Guarani, the large one alone for Spanish); slow lines are left out; one row per recording, the worst; the number is the rank within the voice among rows with order and without same, parts or tone; the row stands under the recording's key, with the put-together clip it is heard in. Mine equals lines 2611-2710 line for line: 86 rows, every unit 7 row (11) and unit 6 row (16) among them, no recording missing and none there that should not be. The headings hold (756 / 36 of 61; 112 / 12 of 15; 37 / 6 of 10), so do 54 = 36 + 11 + «Treinta.» + 6, and 75, 59, 60, 45 come out of the same rule at commits 9c83432, 8affadd, 5f8ef66 and 33e58e8, 964c4a8. Each of the 86 keys has its .flac in sound/A1/voz. Every line number, key and quoted hearing of items 22 and 23 is in the table or the reports as cited, but for what is listed as wrong.\n\nTHE STUDIO PAGE. docs/estudio/A1/manifest.json at 51a9cca is still the list of 22 December (the same blob as sound/A1/manifest.json at 51a9cca^). Until the site folder is rebuilt the page shows the old numbers (line 82 for «Aguyje ndéve, Sara.», no unit 7); the notes' numbers are those of sound/A1/manifest.json.\n\nTHE TRIAL. retake/ bears out thirteen recordings, eight seeds, 11:28:49 to 11:41:55; mini.json gives the two «same» lines rows of their own; takes.json has crc32(key)+55433 for a1u07t.19.l0 and a1u07d2.r1.l1 (eighth seed) and +39595 for a1u07d4.r1.l0 (sixth); the two seeds of «Ko pira hepyeterei!» that both write whole are the fifth and sixth (k4, k5), and slow-l3-k4 and slow-l3-k5 leave their slow takes out. Questions, options and answers of u07-d2.json, u07-d4.json and u07-test.json are as quoted.\n\nNOT COUNTED AS WRONG. (1) Line 2842, «998 files»: right when the run ended at 12:04:27 (lead/same-result.txt). The commit has 999 in sound/ and project/: sound/trials/onset/order-sim.py was written at 12:09, and five of the 998 were written after the run as well (project/gn-course.js, sound/A1/voz/README.md, sound/respell.json, sound/trials/onset/README.md, sound/VOICE.md; by the commit's diff a comment, texts and guampa's «why», no clip, list or record). So the tree as committed was not itself run through the line. (2) Line 2292, «hepyetevei in the third»: it is the second hearing in the record's order (padded, trimmed, bare); line 2308 uses «the third, the bare one» by position. (3) Line 1803, not my part, gives «oikóta ñia» beside «oikóta ñiva» for the run's take of the test's line: in the trial that is the large recogniser's first hearing of the first seed (k0); for the run's seed (k2) it writes «oiko táñia» three times, as line 2317 says. (4) «Pyvuasu» (line 2757) is what the independent recogniser wrote of the take (tts-report.json); of the MP3 it wrote «Pyguasu» once and «Pyyguasu» twice. (5) The gzip figures are gzip -9. (6) The 682 clips and 21.2 minutes count a shared clip once per file that holds it, as the tools print it."
+ },
+ "2": {
+  "checked": 190,
+  "wrong": [
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 852,
+    "statement": "«names what lands more than 2 LU from the target (none of the synthetic voice's clips does: `sound/VOICE.md`, «The sound files»)»",
+    "found": "One does since 27 December: a1u07d3.w.sapatu ships at -18.9 LUFS, 2.9 LU under the target of -16. The tool's own closing line of that day reads «the 547 clips of one recording are at -16.0 LUFS at the median, from -18.9 to -15.8 … 1 of them is more than 2 LU from the target: a1u07d3.w.sapatu -18.9». With unit 6 the same line ended «None is more than 2 LU from the target» (-17.8 to -15.8), so the sentence was true until this commit. The section the README points to, sound/VOICE.md lines 94-96, says «Every clip but one … but for sapatu … at −18.9».",
+    "how": "Line 1017 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/same-run.log (the run with nothing changed; voice-run5.log line 1017 reads the same); line 876 of /tmp/claude-0/s/063964463969/scratchpad/unit-06/voice-run7.log for the state before; sed -n 94,96p sound/VOICE.md.",
+    "sure": "certain"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/VOICE.md",
+    "line": 2581,
+    "statement": "«16. **The levels** (as the app plays them; since 17 November every clip measures within 2 LU of the others)»",
+    "found": "Not since 27 December: the clips of one recording run from -18.9 LUFS (sapatu, a1u07d3.w.sapatu) to -15.8, 3.1 LU apart, and sapatu is 2.9 LU under the target; before unit 7 the range was -17.8 to -15.8, so the sentence held until this commit. The same file gives -18.9 at lines 94-96 and 1871-1872. (The same item's «the loudest moments of 271 takes are turned down …, by 1.8 dB at the median» is a figure of 17 November: the run of 27 December says 508 of the 823 recordings, 1.7 dB at the median; with unit 6 it was 438 of 706.)",
+    "how": "Lines 1016-1017 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/same-run.log; lines 875-876 of /tmp/claude-0/s/063964463969/scratchpad/unit-06/voice-run7.log.",
+    "sure": "certain"
+   },
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 800,
+    "statement": "«three examples of Teach in which both mishear a word that is silent on its own (one of them a dialogue)»",
+    "found": "True of two. The third example, a1u03d3.p1.x3 «Che ru chokokue ha che sy ñemuhára.», is still silent by its key, but its word is no longer silent on its own: this commit took «ñemuhára» out of `texts` in sound/silent.json (8 texts before, 7 now), a1u03d3.w.nemuhara has a clip in project/gn-sound-a1-u03.js (cut onset, take 1, heard «ñemuhára.» / «ñemuhára»), and the same README sentence, one line up, names ñemuhára among the four that «have a clip since». The other two turn on argentina-gua (a1u01d3.p2.x1) and héẽ (a1u03d1.p1.x3.l1, the dialogue), which silent.json still lists under `words`.",
+    "how": "sound/silent.json: `why` of a1u01d3.p2.x1, a1u03d1.p1.x3.l1 and a1u03d3.p1.x3, and `texts` now and in git show 51a9cca^:sound/silent.json; row a1u03d3.w.nemuhara of sound/A1/voz/tts-report.json; grep -F \"c['a1u03d3.w.nemuhara'] = \" project/gn-sound-a1-u03.js.",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 937,
+    "statement": "«the 50 of the 736 Guarani lines that still are stand in `sound/VOICE.md`, laid out for a native listener to go through with the studio page (`python3 tools/hear-sound.py sound/A1/voz --list` prints them)»",
+    "found": "49 of the 50 are in the listener's table, as 47 recordings (36 of the woman's, 11 of the man's; a1u02d3.p1.x1 and a1u05d4.p1.x0.l1 are each heard wrong in two clips). The fiftieth is a line of a slower version, «Ndahepýi! Ko pira ituicha.» (clip a1u07d2.r1.slow, recording a1u07d2.r1.l4.slow, both recognisers wrong in 2 hearings of 3). table() leaves slow rows out (tools/hear-sound.py line 725: `if n and not c.get('slow') …`), VOICE.md line 2594 says «The lines of a slower version are not in the table», and that line is named only in prose (VOICE.md 1819-1821). In the record before this commit (43 of 624) no line heard wrong was a slow one, so the sentence was exact then. The counts 50, 736 and 361 themselves are right. I did not run the tool: this is from its code and its record.",
+    "how": "My count from sound/A1/voz/mp3-heard.json (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers/readme/heard4.py): Guarani lines with every recogniser wrong in at least 2 of the 3 hearings: 50; with `slow` among them: 1; the other 49 grouped by `recording`: 47. Reading of table() in tools/hear-sound.py lines 713-746.",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 915,
+    "statement": "«82 more in `left-out/`, every recording that stays silent, kept for a native listener» (line 24 likewise: «in `left-out/` the 82 clips that stay silent»)",
+    "found": "82 files, of which 80 are recordings that stay silent. Two are, byte for byte, takes that play in the app under another key: left-out/a1u07d1.s1a.flac is the same file as a1u07d3.w.sapatu.flac (sha1 681e7d64…, «sapatu», the word card's clip) and left-out/a1u07d3.s0b.flac the same as a1u07d3.s1a.flac (sha1 a89c4b36…, «ahase», the word that plays of the next pair). Each is the unused word of a sound pair whose other word is silent, and its recording passed to the row that names it under `same`. Before this commit (706 + 76 files) no file stood in both folders.",
+    "how": "sha1sum of left-out/a1u07d1.s1a.flac, a1u07d3.w.sapatu.flac, left-out/a1u07d3.s0b.flac and a1u07d3.s1a.flac in sound/A1/voz; rows a1u07d1.s1a, a1u07d3.w.sapatu, a1u07d3.s0b and a1u07d3.s1a of sound/A1/manifest.json (`order`, `same`, `unused`); grep -F \"c['a1u07d3.w.sapatu'] = \" and \"c['a1u07d3.s1a'] = \" in project/gn-sound-a1-u07.js; for the state before, the blob ids of git ls-tree -r 51a9cca^ -- sound/A1/voz (none in both folders).",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/A1/voz/README.md",
+    "line": 16,
+    "statement": "«82 clips that stay silent in the app, kept for a listener: every recording that `sound/silent.json` names (…) or that the recognisers left out, of the take or of its MP3»",
+    "found": "The same two files: a1u07d1.s1a (sapatu) and a1u07d3.s0b (ahase) lie in left-out/ and their takes play in the app as a1u07d3.w.sapatu and a1u07d3.s1a, the same bytes in the folder above. 80 of the 82 stay silent. Every other figure of this file agrees with my counts (823 and 82 files, 19.9 MB and 2.1 MB, 1188 rows of the folder's list with 823 in order, the five never said).",
+    "how": "As for README.md line 915.",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/trials/onset/README.md",
+    "line": 151,
+    "statement": "«The onset first says fewer takes: 418 against 442 on the tuned list.» (and the block's lines 126, 135 and 142: r, onset first, takes 184, 78 and 27)",
+    "found": "The tool's own reports hold 421 takes for those 123 runs (v 54, g 101, r 187, s 79), 203 for the held-out rows (r 79, the block 78) and 47 for unit 7 + no clip (r 28, the block 27). The simulation counts five takes too few. Where an onset cut could not be made the tool records it as that seed's take after a pause and still makes three regular takes; order-sim.py makes two and goes on only while a letter is wrong. The five runs: broad-t3 b185.f «rejútapa chendive» (tried p1, o2, p2), seed1 b163.m (p1, p2, p3), seed2 b185.f (p1, o2, p2), held hr02.f (p1, p2, p3), u7 a1u07d4.p1.x4.l0 (p1, p2, p3). The kept take and the left-out status agree in all 195 runs, and «fewer» still holds (421 against 442). The block's last line checks the kept take and the left-out status, not the number of takes.",
+    "how": "Sum of len(clip['tried']) over the rows order-sim selects (Guarani, not slow, `said` opens with v, g, r or s, two words at most) in the six «now» reports /tmp/claude-0/s/063964463969/scratchpad/improve-V/repair/meas2/{broad-t3,seed1,seed2,held,u7,noclip}/tts-report.json (simcheck.py in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers/readme); the tool's loop of tools/make-tts.py lines 1542-1606 replayed on the recorded hearings gives the tried list of each of the 195 runs (simmine.py, same folder).",
+    "sure": "certain"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/trials/onset/README.md",
+    "line": 109,
+    "statement": "«the reports that the test and the repair of that day had made»",
+    "found": "Eleven of the twelve reports say `made: 2026-12-27`. The first «pause» report of the tuned list, improve-V/ref/before-t3/tts-report.json (238 clips, 41 of them selected), says `made: 2026-12-13` and its file is of 13 December 09:40.",
+    "how": "The `made` field and the file time of the twelve reports that reproduce the block (the command is in the notes below).",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/trials/onset/README.md",
+    "line": 112,
+    "statement": "«14 rows that had no report before: unit 7's short lines and six words that had no clip»",
+    "found": "8 + 6 rows. By the tool's rule (one Guarani sentence of one or two words that opens with v, g, r or s) unit 7 has nine such recordings: sapatu, viru, vosa, ryguasu rupi'a, sa'yju, «Rejútapa ko'ẽrõ?», «Rejútapa chendive?», sópa and guampa. guampa (a1u07d5.w.guampa, which the app plays cut at the onset) is in neither report of the group, and the block's third group has no g row.",
+    "how": "Rows of sound/A1/manifest.json with a key a1u07…, `order`, a Guarani voice, not slow, one sentence, two words at most, first letter v, g, r or s (u7short.py in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers/readme) against the keys of improve-V/test/out/u7/before/tts-report.json and improve-V/repair/meas2/u7/tts-report.json (8 each).",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/notes/PLAN-a1-u06-u08.md",
+    "line": 797,
+    "statement": "«The line keeps the frame of the texts («Máva ndivépa ha'e oiko.», cv)»",
+    "found": "The line of cv is «Máva ndivepa ha'e oiko.», without the accent. «ndivépa» is in no line of the texts (0 of 36,424), «ndivepa» in 6. The commit's replacement put the unit's accent into a quotation from the texts; lines 114, 680 and 1348 of the same file and notes/REVIEW-NEEDED.md line 1271 say the texts have none.",
+    "how": "grep -n -i '\\bndivepa\\b' and '\\bndivépa\\b' in /tmp/claude-0/s/063964463969/scratchpad/corpus/lines.tsv (line 33213, source cv).",
+    "sure": "certain"
+   },
+   {
+    "file": "/home/user/epu-u6/notes/PLAN-a1-u06-u08.md",
+    "line": 114,
+    "statement": "«With a verb in the second person («Máva ndivepa reiko?») the phrase is by rule … the heard lines keep the frame as the texts have it («Máva ndivepa?» alone, «Máva ndivepa oiko Tania?»)»",
+    "found": "These three are lines of the unit, not of the texts, and the unit writes all three with the accent: a1u07d4.p2.x4 «Máva ndivépa reiko?», a1u07d4.r1.l1 «Rejútapa ko'ẽrõ? Máva ndivépa?» (and the card a1u07d4.w.mavandivepa «Máva ndivépa?»), a1u07t.19 «Máva ndivépa oiko Tania?». The paragraph's closing sentences exempt only «what this paragraph quotes from the texts», which are «Máva ndivepa ha'e oiko.» and «…máva ndivepa oĩ»; line 1348 writes the same two phrases with the accent. The sentences stand before the ruling in the paragraph, so they may be meant as the plan of before.",
+    "how": "grep -o of the word in content/a1/u07.json (15 «ndivépa», no «ndivepa» but the id mavandivepa) and the texts of those keys in sound/A1/manifest.json.",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/silent.json",
+    "line": 60,
+    "statement": "«its row keeps that cut when it is said again» (of ñemuhára, in the reason under \"texts\")",
+    "found": "By the code (the tool was not run): true when the take is said again from its record (`--takes`: way_of(), tools/make-tts.py line 1528) and when the ear's test says it again (tools/hear-sound.py lines 554-564 pass `--cut` with the cut of the take it replaces). Not true of a plain `make-tts.py … --only a1u03d3.w.nemuhara --redo`, or of a `--redo` of everything: there the cuts come from ways_to_try(opens, short, a.cut) alone (line 1543), which reads no record, and ñ is in ONSET but not in ONSET_FIRST ('vgrs', line 220). The word would be tried after a pause only, where both recognisers write «ñemohára». The same goes for ndaipotái (n) and hi'ag̃ui (h). The rest of the changed reason agrees with the logs (letter for letter in 5 seeds of 5: clips2.log; vosa's hearings and seeds: voice-run.log).",
+    "how": "Reading of tools/make-tts.py lines 213-220, 781-800 and 1526-1545 and of tools/hear-sound.py lines 546-564.",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/sound/respell.json",
+    "line": 23,
+    "statement": "«tania … no clip says it today»",
+    "found": "Five clips of the app say it: a1u06d2.p1.x2 «Tania ohókuri mbo'ehaópe.», a1u06d4.p2.x2 «Tania ndohomo'ãi mbo'ehaópe: hasy.», a1u07d4.p2.x2 «Tania oĩ hendive.», a1u07d5.p1.x3 «Tania ho'u sópa.» and a1u07t.19 «Máva ndivépa oiko Tania?». Seven rows of the list say the name; a1u07d4.s2a «Tania ndive» is silent. The first two play since unit 6's clips of 22 December, so the sentence was out of date before this commit; unit 7 adds three.",
+    "how": "Rows of sound/A1/manifest.json whose text has the word Tania, each key looked up as c['<key>'] = in project/gn-sound-a1-u06.js and project/gn-sound-a1-u07.js; the same on git show 51a9cca^:sound/A1/manifest.json (2 rows).",
+    "sure": "certain"
+   },
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 577,
+    "statement": "«the goal screen says so («5 de 8 unidades escritas · 35 sesiones», «Entra lo escrito, una sesión por día. Las otras 3 unidades se abren cuando estén escritas.»)»",
+    "found": "With seven units written the engine gives 7 of 8 units and 49 of 56 sessions, so the goal screen reads «7 de 8 unidades escritas · 49 sesiones» and «La otra unidad se abre cuando esté escrita.» (project/Goal.dc.html lines 590-591 and 733). The example was already out of date with unit 6 (6 de 8, 42 sesiones), so it is not new with unit 7's clips.",
+    "how": "The engine and the built level data loaded in a node vm (mins.js in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers/readme): gnCourse.written('A1', 0) gives sessions 49, of 56, units 7, unitCount 8, part true.",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 640,
+    "statement": "«the tab says how many are («Lo ideal: después de la unidad 8. Hoy hay 5 escritas.»)»",
+    "found": "Seven are written, so the tab reads «Hoy hay 7 escritas.». Out of date since unit 6.",
+    "how": "As for line 577; `nice -n 19 node tools/build-course.mjs --check` prints «A1: 8 units, 42 days written, 644 items».",
+    "sure": "likely"
+   },
+   {
+    "file": "/home/user/epu-u6/check/flows-test.js",
+    "line": 14,
+    "statement": "«H  the last written week (whichever it is: A1 unit 5 today)»",
+    "found": "A1 unit 7 today (units 1 to 7 are written); it was unit 6 from 21 December.",
+    "how": "As for README.md line 577 (gnCourse.written: 7 units).",
+    "sure": "certain"
+   },
+   {
+    "file": "/home/user/epu-u6/brief/BOARDS.md",
+    "line": 88,
+    "statement": "«\"5 de 8 unidades escritas · 35 sesiones\"; \"Una sesión por día, a tu ritmo: unas 5 semanas para las 5 unidades escritas.\"» (and lines 89-93 «Las otras 3 unidades…», «1 de las 5 unidades escritas»; line 964 «Hoy hay 5 escritas.»)",
+    "found": "The course's numbers today are 7 of 8 units and 49 sessions, and one unit is left («La otra unidad se abre cuando esté escrita.»). Line 94 of the brief says «Every number is the course's», so these may be meant as examples of an earlier day; out of date since unit 6.",
+    "how": "As for README.md line 577.",
+    "sure": "doubt"
+   }
+  ],
+  "could_not_check": [
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 772,
+    "statement": "«No blind solver has seen those eight as they are now.»",
+    "why": "A negative about the work. /tmp/claude-0/s/063964463969/scratchpad/unit-07/close/NOTES.md records the solver's 92 of 92 before the eight items were changed and no blind run after, but no log can show that none took place."
+   },
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 778,
+    "statement": "«No second reviewer and no cross-unit audit has read units 5 to 7 yet.»",
+    "why": "A negative. I found no record of such a reading (notes/REVIEW-NEEDED.md line 1104 says the same of unit 7), which does not prove there was none."
+   },
+   {
+    "file": "/home/user/epu-u6/README.md",
+    "line": 886,
+    "statement": "«where unit 1's took 9.5 s»",
+    "why": "A time measured on 17 November (the words are of commit d4e393c) and I have no log of it. By the arithmetic that gives unit 6's 15.5 s in the same sentence (bytes as sent x 8 / 400 kbit/s; 773,630 B gives 15.47 s), unit 1's file comes to 9.1 s (455,207 B as sent today, 453,786 B on 17 November), so the two figures of the sentence do not seem to stand on the same footing."
+   }
+  ],
+  "notes": "WHAT AGREED. All other figures of my part agree with my own counts from the data: 682 clips in ten files, 7.3 MB (7,290,063 B) and 4.5 MB as sent (gzip -9), 21.2 minutes (sum of the clips' ms), 793 of 868 keys with a clip and 75 silent (each of the 75 falls in one group of the README's list), 905 recordings for 1331 keys with 143 unused and 37 serving only those, 823 + 82 files (19.9 and 2.1 MB), 361 short clips with none heard wrong, 50 of 736 Guarani lines heard wrong, 177 questions that name a page (6, 6, 6, 3, 20, 68, 68), «A1: 8 units, 42 days written, 644 items» from build-course --check, unit 6's file 0.77 MB as sent and 15.5 s, the run with nothing changed (998 files, 482 s = 8 min 2 s; 858 files and 10 min 33 s with unit 6), the dates of the heard questions' clips (commits of 13, 22 and 27 December), the goal's chips 20/25/30 min (engine in a node vm), the Guarani quoted for unit 7 letter for letter, and the old figures at 51a9cca^ by the same method. The guampa entry of sound/respell.json agrees with sound/A1/voz/tts-report.json (kept take 1, onset, «Guampa.» / «guanpa»; the takes after a pause «Yuampa.» / «juampa», «Yguampã.» / «iguanpa», «Gguaampa.» / «guámpa»); it drops the recogniser's full stop in the three quotes after a pause and does not mention the second onset take (seed 1759869992, heard the same). What the commit changed in notes/REVIEW-NEEDED.md is right throughout (ndivepa 6 lines and ndivépa none in the texts, pevépa 7, rehepa 12).\n\n(c) THE SIMULATION. Run again from /home/user/epu-u6 as: I=/tmp/claude-0/s/063964463969/scratchpad/improve-V; python3 -I sound/trials/onset/order-sim.py tools/make-tts.py \"tuned (41 rows x 3 seeds)=$I/ref/before-t3/tts-report.json=$I/repair/meas2/broad-t3/tts-report.json\" \"tuned (41 rows x 3 seeds)=$I/test/out/seed1/before/tts-report.json=$I/repair/meas2/seed1/tts-report.json\" \"tuned (41 rows x 3 seeds)=$I/test/out/seed2/before/tts-report.json=$I/repair/meas2/seed2/tts-report.json\" \"held-out (58 rows)=$I/test/out/held/before/tts-report.json=$I/repair/meas2/held/tts-report.json\" \"unit 7 + no clip (14 rows)=$I/test/out/u7/before/tts-report.json=$I/repair/meas2/u7/tts-report.json\" \"unit 7 + no clip (14 rows)=$I/test/out/noclip/before/tts-report.json=$I/repair/meas2/noclip/tts-report.json\". The output is the block of lines 121-146 character for character, with nothing on stderr. The sentences under the block agree with it but for the count of takes (see wrong).\nWhat order-sim.py does: it does not repeat the reports' verdicts. It takes each take's two hearings from the reports, scores them itself with make-tts's own cer() and right_letters(), replays a take loop written in the script (both orders are hard-coded there, none is read from the tool), and applies the tool's test for leaving out a short clip (every recogniser wrong, at least two recognisers, not a line of a dialogue). Its last line compares the kept take and the left-out status with the tool's report: none of 195 differs, and my own replay of the tool's loop agrees.\nWhat it cannot show: (1) the exact number of takes (421 in the reports against its 418); (2) how the pause-first order ends where it needs a take no report holds, which is 84 of 195 runs, where it settles for the best take that is there; (3) the partner rule, which is not in it (one more on the score when a take is heard as the pair's other word, a pair left out together): four rows have a pair key (sapatu, ru, vúrro, ro'y) and none was heard as its partner, so nothing changes here; (4) that the pause-first order would be p1 o1 p2 and then o2 p3 o3, which is the script's assumption and not a rule of the tool; (5) anything beyond these 195 runs of 113 rows, guampa not among them. sound/VOICE.md lines 1823-1825 repeat «applies the tool's own rules».\n\nNOT REPORTED AS WRONG, FOR THE LEAD TO JUDGE. sound/VOICE.md lines 2353-2362, under the heading dated 10 November: «25 do … 22 do not, and all but one of the listening lessons», «The nine lessons that play and have no slower version»; today 39 slow takes stay and 31 are left out of 70, and two lessons have a slower version (a1u02d1.r1.slow, a1u07d2.r1.slow). I read that part as history. sound/trials/onset/manifest-broad.json line 1894 still has the text «Máva ndivepa?» (a trial's list of an earlier day). sound/respell.json «juan»: «No recorded line opens with Juan today» holds for the Guarani voice; the narrator's Spanish line a1u04d1.r1.l3 «Juan señala a un señor de la foto.» opens with it. The commit holds 999 files under sound/ and project/ against the run's 998, because sound/trials/onset/order-sim.py was added after the run ended. left-out/ holds two different takes of aháta (a1u06d1.s1b, a1u07d3.s0a). Every other «ndivepa» left in the repository is an id (mavandivepa), a recogniser's hearing or the texts' own spelling.\n\nHOW I WORKED. Own scripts only, under nice -n 19, one at a time, in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers/readme. Of the project's commands I ran only `node tools/build-course.mjs --check` and order-sim.py. The voice tools, the build and the suites were not run, so what I say of `--list` and of a `--redo` is from the code. Of the lead's folders I read only lead/same-result.txt. One slip: an early script of mine, started from the worktree, wrote an untracked file /home/user/epu-u6/heardrows.json; I moved it to my scratch folder about a minute later. git status has shown no change since, HEAD is 51a9cca, and nothing else in the repository was touched."
+ }
+}

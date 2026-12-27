@@ -1262,3 +1262,136 @@ make-sound.mjs and hear-sound.py as in the line. Before that, the 5-seed count f
 - make-tts.py --changed --dry-run in the merged tree: «121 clips to say (F 103, M 14, N 4; 7 slow takes), 704 keep
   the take they have, 2 take over a clip that was under another key; 134 rows left silent (40 by an earlier
   --verify, the rest by silent.json)».
+
+## 27 Dec, 11:04 UTC — UNIT 7 IS VOICED; THE REPAIRER REPORTED; RULINGS; THE SECOND PASS OVER THE CLIPS
+
+- Voice run (bp5sghv2a) ended 10:55:23, every stage exit 0. 121 clips written, 2 takes passed to unit-7 keys,
+  13 onset cuts. --verify left out 12 unit-7 rows; hear-sound silenced a1u07d2.w.vosa (12 seeds, none passed) and
+  said a1u07d4.p2.x0 «Rejútapa chendive?» again (seed 5, both recognisers right in 3 hearings).
+  gn-sound-a1-u07.js: 98 clips + 16 shared, 1077 KB; the other nine files byte for byte as they were.
+- Repairer (wqfev0cyu) reported: head 0f9f7d8 (notes + sound/trials/onset/shipped-loudness.py only; code = b692838,
+  checked by its same_code.py and by my own AST comparison). Merged into units-6-8: 5e1476f (no rebase).
+  Its report: $SPR/improve-V/lead/repairer.json. Open rulings it leaves to me: loudness of onset clips of words
+  with s/g (12 of 123 in its runs > 2 LU under), pair words with different cuts, wrong letters before the CER sum,
+  the slow take's measure from the cut. Listener's list: roho, guata, «vai eterei», saite + the onset clips.
+- Usage 10:58 UTC: 442 units of ~583 (out 3,762,785; cw 12,337,891; cr 541,292,875). ~141 left.
+- Fallback trigger trig_015Dmw5ueAV8Hs9K1ZEmk42K DELETED (both events handled).
+
+RULINGS (mine, as lead):
+1. The sound step PLAYS one word of each pair (the other row is "unused" in the list). Unit 7 has 18 pairs in six
+   steps; 4 have no clip for the played word and show their words instead (Words.dc.html does that by design):
+   kurusu (d1 pair 2: «purusu» ×2 after a pause, «kusu», «kuvusu» at the closure), aháta (d3 pair 1 and d6 pair 3:
+   «ahasa» / «aháza», as in unit 6), «Tania ndive» (d4 pair 3: «tañi'andive» / «táñi andive»). They stay silent.
+2. hũ («yu», «ku», «pu», «ou») and ha'eño («ha'eiño», «ha'ino» in three seeds) stay silent; ha'eño goes on the
+   listener's list as a likely false alarm (a glide before ñ).
+3. Day 4's listening has no slow version (l1.slow, l4.slow heard worse than their normal takes); same as
+   a1u01d4.r1 and a1u04d5.r1. Candidate for later: a slow dialogue could take the normal take of such a line.
+4. vosa stays silent (MP3 test: «yosa»/«kosa»/«yosa», «vosa»/«bosa»/«bosa»; 12 seeds).
+5. sapatu (a1u07d3.w.sapatu, the take of a1u07d1.s1a) KEEPS its onset take although it ships at -18.9 LUFS:
+   both recognisers write it; after a pause the same seed ships at -16.3 but the independent one writes «Ssapatu»
+   in 3 seeds of 3. Its vowels are at the ceiling (peaks turned down 3.2 dB); three voiceless consonants in 0.56 s
+   leave little to measure. Named in the notes; not a tool rule.
+6. «Jaha távape!» (a1u07d3.p2.x4.l0) was 2.0 LU under as a line (-18.0): said again with --seed 7919 --tries 1
+   (-16.6 as a line in the scratch trial; both recognisers exact in seeds +1, +2, +3).
+7. V's candidates, said with the repaired tool in the course's folder (11:01): vy'a guasu KEPT at the onset
+   («Vy'aguasu.» / «vy'a guasu»; after a pause «My'aguasu» / «mby'a guasu»); ndaipotái KEPT with --cut onset (both
+   exact); hi'ag̃ui KEPT with --cut onset («hi'agui» / «hiagui»: no n any more; d6 follows d4).
+   ñemuhára: 5 seeds of 5 exact for both with --cut onset (scratch: $SPR/unit-07/clips2/nemuhara-*), so it is OFF
+   silent.json's texts list (why rewritten) and said: a1u03d3.w.nemuhara, cut onset. The example a1u03d3.p1.x3
+   stays silent by its key.
+   All of these still have to pass the MP3 ear test: voice-run3 (task bfr705glf, started 11:04) = build-course,
+   sound-list, make-tts --changed (must say nothing), make-sound, hear-sound. Log $SPR/unit-07/voice-run3.log.
+8. Open (not done now): Tania → a respelling that keeps n and i apart («táñia» for both recognisers in two rows);
+   the l of ovale (10 rows: written as l by a recogniser in 4).
+
+NEXT: read voice-run3's end; figures (files.py, figures.js, totals.js adapted); notes-a (README etc.) and notes-b
+(VOICE.md) for unit 7 + V's decision and candidates; sim_order.py into sound/trials/onset; commit on units-6-8;
+push epua-wip/units; ff epua-design; dist-land; ONLY=W; 13 suites; docs; push; live-test; canvas. Then one
+independent reader of the notes' figures, and unit 8's writing with what the week leaves.
+
+## 27 Dec, 11:46 UTC — «ndivépa» CORRECTED; THE CANDIDATES PASS THE MP3 EAR TEST; A SEED TRIAL FOR UNIT 7's HEARD LINES; THE CHOSEN TAKES ARE IN
+
+Usage at 11:46 UTC: ≈ 461 of ≈ 583 units (out 3.88 M, cw 12.72 M, cr 568.9 M). ≈ 122 left. My own turns cost ≈ 24 units an hour.
+
+1. **voice-run3** (11:04–11:11, all exit 0): --changed said 0; make-sound wrote u03, u05, u06, u07 anew; as shipped only
+   a1u07d3.w.sapatu is more than 2 LU from the target (−18.9); hear-sound: «0 recordings may not ship as they are» — the four
+   rescued words (vy'a guasu, ndaipotái, hi'ag̃ui ×2 rows, ñemuhára) and «Jaha távape!» pass the MP3 ear test.
+2. **The spelling «ndivépa»** (my correction as lead, 27 Dec ≈ 11:10): unit 7 wrote «Máva ndivepa?» in 12 + 3 places after six
+   unaccented corpus lines; the course's own accent rule (G1 R6, taught in unit 1 day 5 with «Ikatupa aike?» as the mistake,
+   and in unit 3 day 5) gives «ndivépa»; analogues in the source texts: pevépa 57 / pevepa 0, guivépa 5 / 0. Scripts:
+   unit-07/lead/ndivepa.py (content + silent.json forms; three explanations added in unit 1's wording) and ndivepa-notes.py
+   (plan line 114 ruling; teacher's list item 10 rewritten, «Forms made by rule» bullet). assemble + build + --check passed.
+   The sound key a1u07d4.w.mavandivepa keeps its name.
+3. **voice-run4** (11:12–11:21, all exit 0): 6 clips said (the six rows whose text changed), u07 the only file written anew,
+   hear-sound heard 11 lines, «51 of the 736 Guarani lines heard wrong in all; 0 recordings may not ship».
+   Unit 7's lines heard wrong from the MP3 by the rule (9): a1u07d2.p1.x1, a1u07d2.p1.x4#2, a1u07d2.r1#2 (all three: ovale's l),
+   a1u07d4.p1.x2 (rogaygua → «rogaigua»), a1u07d4.p2.x2 (Tania), a1u07d4.r1#1 (narrator: «Por» lost in 2 hearings),
+   a1u07d5.p1.x4#2 («Ha'use. Heterei!»), a1u07d5.p2.x4#2 («Oĩpa y ho'ysã?»), a1u07t.19#1 (Tania at the end).
+4. **Seed trial** (unit-07/retake: mini.json = t.19 + the two listening lessons with their own lines; run.sh, 8 seeds, 13 min;
+   read.js prints the hearings). The folder's takes are k2 (t.19.l0), k0 (d4.r1.l0), k2 (d2.r1.l1), k1 (d2.r1.l3): folder
+   seed = k0's seed + 7919 × k. CHOSEN, and put in the folder at 11:45 (`--redo --seed 7919k --tries 1`):
+   - a1u07t.19.l0 → k7 (+55433): large «máva ndivépa oiko tania/tánia» ×3, independent «…oikótania»; wrong in 0 hearings of 3
+     (k0, k1, k2, k4, k5 wrong in 3/3: «oikóta ñiva»…). The rule of tests is met.
+   - a1u07d4.r1.l0 (narrator's opening) → k5 (+39595): «por teléfono…» whole in 2 hearings of 3 (k0: «Por» lost in 2).
+   - a1u07d2.r1.l1 «Mboýpa ovale pe pira?» → k7 (+55433), with its slow take in the same command: large «mboýpa ovalépe pira»
+     ×3 (the l written); independent «mboy pa ova neẽpepiraa». k3 has an l for both, but its slow take would be left out
+     (scratch check retake/slow.sh) and the lesson would lose its slower version; with k7 the slow take stays.
+   - a1u07d2.r1.l3 «Ko pira hepyeterei!» STAYS as made (k1: independent exact ×3, large «hepyetevei» ×3; not wrong by the
+     rule). k4 and k5 are exact for both in 3 hearings, but with either the slow take is left out by --verify («hepyetéi»;
+     «kopita») and day 2's lesson, the only one of unit 7 with a slower version, would lose it. Listener's list.
+   - d4's other lines stay (l1 take 3: large exact; l3 «Ha Rosa?» k1: both exact; l4 k0: large exact ×3).
+5. **voice-run5** (task b8ksad3tb, started 11:46): the whole line once more (expect: 0 said, u07 written anew, the new
+   takes heard). THEN: the «nothing changed» run with checksums; the figures (unit-07/lead/files.py [ten files, python gzip 9],
+   unit-06/lead/figures.js, totals.js, u6-facts.js <root> 7, unit-07/lead/heard.py <root> a1u07 [the CER table]); the notes
+   (notes-a.py README etc.; notes-b for VOICE.md); commit on units-6-8; push epua-wip/units; ff epua-design; dist-land;
+   ONLY=W; 13 suites; docs; push; live-test; canvas. Then one independent reader of the notes' figures; unit 8 with what is left.
+
+## 27 Dec, 12:19 UTC — UNIT 7 VOICED, NOTED, COMMITTED (51a9cca); LANDING SUITES RUN; THREE READERS RECOUNT THE NOTES
+- voice-run5 (11:46-11:55, all exit 0) after the chosen takes: 0 said, u07 the only file written anew; hear-sound 19 lines:
+  «788 lines in 682 clips of 10 sound files: 361 clips of one or two words, 0 heard wrong; 50 of the 736 Guarani lines
+  heard wrong in all; 0 recordings may not ship». same-run (11:56-12:04): files 998, differing 0, status same, 482 s.
+- NOTES written by script: $SPR/unit-07/notes/notes-b.py (VOICE.md: 26 passages; new part = notes/part-u7.md; listener's
+  table = lead/list.md) and notes-a.py + vals.json (README 20 passages, BOARDS, BRIEF-core, gn-course.js comment 15.5 s,
+  voz/README 5). respell.json guampa entry: the run's takes. sound/trials/onset: order-sim.py + README section «Which
+  cut first» (output = lead/order-sim.txt). Checks: build-course --check passed; voice-test 44 passed.
+- COMMIT 51a9cca on units-6-8 (on top of merge 5e1476f); pushed to epua-wip/units; epua-design fast-forwarded to it and
+  PUSHED (docs/ untouched: the site is still build a8478825b9).
+- LANDING: dist-land = build 4a3225b75e (49 files, 10.49 MB), EPUA_BUILD_DATE=2026-12-27. ONLY=W passed (123 checks,
+  log land/only-w-u7.log). The 13 suites started 12:14:52 UTC (land/suites/all.log); follow-up trigger at 14:09 UTC
+  (trig_0179DD64q3bDJjawikyfH9bB). THEN: cd epua-app && EPUA_BUILD_DATE=2026-12-27 node build.mjs; diff -rq docs
+  epua-app/dist-land; commit; push; Pages; node check/live-test.js; canvas (project/ changed); kit push.
+- READERS: workflow wf_f5796fde-6c8 (task wep8gop4p), three agents (part / screen / readme), scratch in
+  unit-07/readers/. They read HEAD 51a9cca of /home/user/epu-u6: DO NOT edit that worktree until they return. Their
+  findings: repeat each count, then fix in a notes-only commit on units-6-8 -> ff epua-design (notes are not in the
+  build; if a fix touches project/ or content/, the build changes and the suites must run again).
+  KNOWN, to fix with theirs: trials/onset/README command shows short group names («tuned=…») while the output block
+  has the long ones («tuned (41 rows x 3 seeds)»).
+- USAGE at 12:15 UTC: ~475 of ~583 (msgs 2574, out 3.99M, cw 12.96M, cr 587.9M). Readers ~15-25, landing ~10.
+  Then unit 8's writing with what is left (wf/write-unit-6.js, unit: 8; it will stop at the wall: resume from its
+  journal after 3 Jan 02:00 UTC; set a wake-up for 3 Jan 02:10). Give the user the closing report BEFORE the wall.
+- Tasks #5/#6 updated. Not done yet: kit push (after the suites, the machine must stay quiet).
+
+## 27 Dec, 13:24 UTC — READERS' 39 FINDINGS FIXED (c87e27d on units-6-8 = epua-wip/units); SMOKE FALSE ALARM; USAGE AT THE WALL
+
+- USAGE at 13:21 UTC: ~578 units of ~582-584 ({"out":4791889,"cw":15255704,"cr":726047329}). The three readers cost
+  ~85 units, not 20. LESSON: a reader agent that recounts notes costs ~28 units (cache reads dominate); budget so.
+  => nothing substantial can start before the reset, 3 Jan 02:00 UTC. Wake-up set for 3 Jan 02:10 UTC.
+- DONE: notes-c.py (54 passages, 9 files) + 3 more in VOICE.md; order-sim.py rewritten (plays the tool's loop; 671/703
+  takes, 421/443 tuned, check line 0); tools/smoke-boards.mjs flags only holes printed outside lang="gn" (probe board
+  unit-07/smoke-mut/project/ZzProbe.dc.html: fixed tool flags t and not g; the old tool both). build-course --check
+  and voice-test pass. Commit c87e27d, pushed to epua-wip/units. epua-design is still 51a9cca (the suites read it).
+- SMOKE SUITE exit 1 in the landing run = a false alarm: Escribir draws its sample word at random; with unit 7 written,
+  the first unwritten day whose title quotes Guarani is a2u02d1 («peteĩ abogado-kue») and the sample word can be
+  «peteĩ»; both holes stand inside lang="gn". Fixed in the tool (c87e27d). After the suites: run
+  `node tools/smoke-boards.mjs` on the final tree (52 s); it must exit 0.
+- SUITES at 13:23: platform, d1, d3, d4, content, lint, deep-holes exit 0; smoke exit 1 (above); still running:
+  flows, app-check, sound-test, platform-d5, platform-d6 (end ~14:03; my follow-up fires 14:09).
+- LANDING (only when the other twelve are 0): in /home/user/epu-: `git merge --ff-only units-6-8`; smoke; then
+  `cd epua-app && EPUA_BUILD_DATE=2026-12-27 node build.mjs`; `diff -rq docs epua-app/dist-land` must be empty
+  (c87e27d changes no build input: then build 4a3225b75e and the suites' result stand); commit docs; push; Pages
+  deployment; `node check/live-test.js`; canvas (project/ changed since Version 28); tasks #5/#6; kit.
+- NOT DONE, for 3 Jan: (1) the proof run with checksums after the `why` wording changes (unit-07/same-run.sh;
+  VOICE.md «Tried on 27 December» says the run was not made again: amend it when done); (2) ONE independent reader
+  over c87e27d's diff (my corrections hold new statements: the takes of okẽ, ñúme, angirũ, chemandu'a; the names of
+  units 6-7; the studio's line numbers); (3) unit 8's writing workflow (args in the block of 12:16); (4) the audit of
+  units 5-8; group P; the candidate «--redo keeps a recorded onset cut».

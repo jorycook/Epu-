@@ -1,0 +1,382 @@
+A1: 121 clips to say (F 103, M 14, N 4; 7 slow takes), 704 keep the take they have, 2 take over a clip that was under another key, 0 come back from left-out/ as they are; 134 rows left silent (40 of them by an earlier --verify, the rest by silent.json); Guarani facebook/mms-tts-grn, Spanish facebook/mms-tts-spa; CC BY-NC 4.0 (Meta MMS-TTS: non-commercial use only; Pratap et al. 2023)
+   645  a1u07d3.s0a                [F] aháta
+        says: aháta
+   754  a1u07d1.p1.x0              [F] Oĩpa mbujape?
+        says: oĩpa mbujape
+   755  a1u07d1.p1.x1              [F] Oĩ heta yva.
+        says: oĩ heta yva
+   756  a1u07d1.p1.x2              [F] Che sy oĩ távape.
+        says: che sy oĩ távape
+   757  a1u07d1.p1.x3              [F] Oĩ gueteri chipa.
+        says: oĩ gueteri chipa
+   758  a1u07d1.p1.x4.l0           [M] Oĩpa sevói?
+        says: oĩpa sevói
+   759  a1u07d1.p1.x4.l1           [F] Oĩ. Oĩ avei juky.
+        says: oĩ . oĩ avei juky
+   760  a1u07d1.p2.x0              [F] Ndaipóri mbujape.
+        says: ndaipóri mbujape
+   761  a1u07d1.p2.x1              [F] Ndaipóri juky ógape.
+        says: ndaipóri juky ógape
+   762  a1u07d1.p2.x2              [F] Ko'ápe ndaipóri avati.
+        says: ko'ápe ndaipóri avati
+   763  a1u07d1.p2.x3              [F] Ndaipóri mba'eve.
+        says: ndaipóri mba'eve
+   764  a1u07d1.p2.x4.l0           [M] Oĩpa chipa?
+        says: oĩpa chipa
+   765  a1u07d1.p2.x4.l1           [F] Opáma. Oĩ mbujape.
+        says: opáma . oĩ mbujape
+   766  a1u07d1.w.asuka            [F] asuka
+        says: asuka
+   767  a1u07d1.w.kumanda          [F] kumanda
+        says: kumanda
+   768  a1u07d1.w.juky             [F] juky
+        says: juky
+   769  a1u07d1.w.mbujape          [F] mbujape
+        says: mbujape
+   770  a1u07d1.w.avati            [F] avati
+        says: avati
+   771  a1u07d1.w.yva              [F] yva
+        says: yva
+   772  a1u07d1.w.kaavo            [F] ka'avo
+        says: ka'avo
+   773  a1u07d1.s1a                [F] sapatu
+        says: sapatu
+   774  a1u07d1.s1b                [F] kurusu
+        says: kurusu
+   775  a1u07d2.p1.x1              [F] Mboýpa ovale pe vosa?
+        says: mboýpa ovale pe vosa
+   776  a1u07d2.p1.x2              [F] Aipota mbohapy pakova.
+        says: aipota mbohapy pakova
+   778  a1u07d2.p1.x4.l0           [M] Mba'épa reipota?
+        says: mba'épa reipota      (not said: the take of a1u01t.19.l0 passes to it)
+   779  a1u07d2.p1.x4.l1           [F] Aipota mokõi kesu. Mboýpa ovale?
+        says: aipota mokõi kesu . mboýpa ovale
+   780  a1u07d2.p2.x0              [F] Ko kesu hepy.
+        says: ko kesu hepy
+   781  a1u07d2.p2.x1              [F] Hepyeterei!
+        says: hepyeterei
+   782  a1u07d2.p2.x2              [F] Ndahepýi.
+        says: ndahepýi
+   783  a1u07d2.p2.x3              [F] Ndarekói viru.
+        says: ndarekói viru
+   784  a1u07d2.p2.x4.l1           [F] Ndahepýi. Aipota mokõi.
+        says: ndahepýi . aipota mokõi
+   786  a1u07d2.w.viru             [F] viru
+        says: viru
+   787  a1u07d2.w.hepy             [F] hepy
+        says: hepy
+   788  a1u07d2.w.vosa             [F] vosa
+        says: vosa
+   789  a1u07d2.w.kure             [F] kure
+        says: kure
+   790  a1u07d2.w.ryguasurupia     [F] ryguasu rupi'a
+        says: ryguasu rupi'a
+   791  a1u07d2.w.pakova           [F] pakova
+        says: pakova
+   792  a1u07d2.s0b                [F] ovale
+        says: ovale
+   793  a1u07d2.r1.l0              [N] En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?
+        says: en el mercado . rosa pregunta el precio de un pescado . qué dice rosa del pescado
+   794  a1u07d2.r1.l1              [F] Mboýpa ovale pe pira?
+        says: mboýpa ovale pe pira
+   795  a1u07d2.r1.l3              [F] Ko pira hepyeterei!
+        says: ko pira hepyeterei
+   796  a1u07d2.r1.l4              [M] Ndahepýi! Ko pira ituicha.
+        says: ndahepýi . ko pira ituicha
+   797  a1u07d2.r1.l5              [N] ¿Qué dice Rosa del pescado?
+        says: qué dice rosa del pescado
+   801  a1u07d3.p1.x0              [F] Ahase távape.
+        says: ahase távape
+   802  a1u07d3.p1.x1              [F] Ajoguase peteĩ kamisa.
+        says: ajoguase peteĩ kamisa
+   803  a1u07d3.p1.x2              [F] Ajerokyse!
+        says: ajerokyse
+   804  a1u07d3.p1.x3              [F] Ahechase pe ao po'i.
+        says: ahechase pe ao po'i
+   805  a1u07d3.p1.x4.l0           [M] Mba'épa rejapose ko jueves?
+        says: mba'épa rejapose ko huéves      (jueves → huéves)
+   806  a1u07d3.p2.x0              [F] Mba'épa rejapose ko pyhare?
+        says: mba'épa rejapose ko pyhare
+   807  a1u07d3.p2.x1              [F] Ndahaséi távape.
+        says: ndahaséi távape
+   808  a1u07d3.p2.x2              [F] Tomás ndohoséi mbo'ehaópe.
+        says: tomás ndohoséi mbo'ehaópe
+   809  a1u07d3.p2.x3              [F] Ndahaséi amba'apo.
+        says: ndahaséi amba'apo
+   810  a1u07d3.p2.x4.l0           [F] Jaha távape!
+        says: jaha távape
+   811  a1u07d3.p2.x4.l1           [M] Ndahaséi. Chekane'õ.
+        says: ndahaséi . chekane'õ
+   812  a1u07d3.w.ao               [F] ao
+        says: ao
+   813  a1u07d3.w.kamisa           [F] kamisa
+        says: kamisa
+   814  a1u07d3.w.aopoi            [F] ao po'i
+        says: ao po'i
+   815  a1u07d3.w.moroti           [F] morotĩ
+        says: morotĩ
+   816  a1u07d3.w.hu               [F] hũ
+        says: hũ
+   817  a1u07d3.w.hovy             [F] hovy
+        says: hovy
+   818  a1u07d3.w.sayju            [F] sa'yju
+        says: sa'yju
+   819  a1u07d3.s0b                [F] ahase
+        says: ahase
+   821  a1u07d3.s2a                [F] ajapóta
+        says: ajapóta
+   823  a1u07d4.p1.x0              [F] Aiko che sy ndive.
+        says: aiko che sy ndive
+   824  a1u07d4.p1.x1              [F] Aha távape che memby ndive.
+        says: aha távape che memby ndive
+   825  a1u07d4.p1.x2              [F] Akaru che rogaygua ndive.
+        says: akaru che rogaygua ndive
+   826  a1u07d4.p1.x3              [F] Amba'apo Rosa ndive.
+        says: amba'apo rósa ndive      (Rosa → rósa)
+   827  a1u07d4.p1.x4.l0           [M] Rejútapa ko'ẽrõ?
+        says: rejútapa ko'ẽrõ      (not said: the take of a1u06t.20.l0 passes to it)
+   828  a1u07d4.p1.x4.l1           [F] Ajúta che memby ndive.
+        says: ajúta che memby ndive
+   829  a1u07d4.p2.x0              [F] Rejútapa chendive?
+        says: rejútapa chendive
+   830  a1u07d4.p2.x1              [F] Aháta nendive.
+        says: aháta nendive
+   831  a1u07d4.p2.x2              [F] Tania oĩ hendive.
+        says: tánia oĩ hendive      (Tania → tánia)
+   832  a1u07d4.p2.x3              [F] Máva ndivepa ha'e oiko?
+        says: máva ndivepa ha'e oiko
+   833  a1u07d4.p2.x4.l0           [F] Máva ndivepa reiko?
+        says: máva ndivepa reiko
+   834  a1u07d4.p2.x4.l1           [M] Aiko che angirũ ndive.
+        says: aiko che angirũ ndive
+   835  a1u07d4.w.chendive         [F] chendive
+        says: chendive
+   836  a1u07d4.w.nendive          [F] nendive
+        says: nendive
+   837  a1u07d4.w.hendive          [F] hendive
+        says: hendive
+   838  a1u07d4.w.mavandivepa      [F] Máva ndivepa?
+        says: máva ndivepa
+   839  a1u07d4.w.onondive         [F] oñondive
+        says: oñondive
+   840  a1u07d4.w.haeno            [F] ha'eño
+        says: ha'eño
+   841  a1u07d4.w.chemena          [F] che ména
+        says: che ména
+   842  a1u07d4.w.cherogaygua      [F] che rogaygua
+        says: che rogaygua
+   845  a1u07d4.s2a                [F] Tania ndive
+        says: tánia ndive      (Tania → tánia)
+   846  a1u07d4.r1.l0              [N] Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?
+        says: por teléfono . santiago prepara el almuerzo de mañana y llama a ana , su hija . con quién va a venir rosa
+   847  a1u07d4.r1.l1              [M] Rejútapa ko'ẽrõ? Máva ndivepa?
+        says: rejútapa ko'ẽrõ . máva ndivepa
+   848  a1u07d4.r1.l3              [M] Ha Rosa?
+        says: ha rósa      (Rosa → rósa)
+   849  a1u07d4.r1.l4              [F] Oúta Teresa ndive. Jakarúta oñondive.
+        says: oúta terésa ndive . jakarúta oñondive      (Teresa → terésa)
+   850  a1u07d4.r1.l5              [N] ¿Con quién va a venir Rosa?
+        says: con quién va a venir rosa
+   855  a1u07d5.p1.x0              [F] Ha'u chipa pyhareve.
+        says: ha'u chipa pyhareve
+   856  a1u07d5.p1.x1              [F] Mba'épa re'u?
+        says: mba'épa re'u
+   857  a1u07d5.p1.x2              [F] Ha'use mbeju.
+        says: ha'use mbeju
+   858  a1u07d5.p1.x3              [F] Tania ho'u sópa.
+        says: tánia ho'u sópa      (Tania → tánia)
+   859  a1u07d5.p1.x4.l0           [M] Re'usépa chipa guasu?
+        says: re'usépa chipa guasu
+   860  a1u07d5.p1.x4.l1           [F] Ha'use. Heterei!
+        says: ha'use . heterei
+   861  a1u07d5.p2.x0              [F] Jaterere!
+        says: jaterere
+   862  a1u07d5.p2.x1              [F] Ja'u mbeju!
+        says: ja'u mbeju
+   863  a1u07d5.p2.x2              [F] Ore ro'u chipa guasu.
+        says: ore ro'u chipa guasu
+   864  a1u07d5.p2.x3              [F] Jaha ja'u terere.
+        says: jaha ja'u terere
+   865  a1u07d5.p2.x4.l1           [M] Jaha. Oĩpa y ho'ysã?
+        says: jaha . oĩpa y ho'ysã
+   866  a1u07d5.w.tembiu           [F] tembi'u
+        says: tembi'u
+   867  a1u07d5.w.mbeju            [F] mbeju
+        says: mbeju
+   868  a1u07d5.w.chipaguasu       [F] chipa guasu
+        says: chipa guasu
+   869  a1u07d5.w.sopa             [F] sópa
+        says: sópa
+   870  a1u07d5.w.guampa           [F] guampa
+        says: guampa
+   871  a1u07d5.w.pohanana         [F] pohã ñana
+        says: pohã ñana
+   872  a1u07d5.w.he               [F] he
+        says: he
+   873  a1u07d5.w.hoysa            [F] ho'ysã
+        says: ho'ysã
+   903  a1u07t.18.l0               [F] Ndaipóri mbujape. Mba'épa reipota?
+        says: ndaipóri mbujape . mba'épa reipota
+   904  a1u07t.19.l0               [M] Máva ndivepa oiko Tania?
+        says: máva ndivepa oiko tánia      (Tania → tánia)
+   905  a1u07t.20.l0               [F] Mba'épa re'use?
+        says: mba'épa re'use
+   969  a1u07d2.r1.l1.slow         [F slow] Mboýpa ovale pe pira?
+        says: mboýpa ovale pe pira
+   970  a1u07d2.r1.l3.slow         [F slow] Ko pira hepyeterei!
+        says: ko pira hepyeterei
+   971  a1u07d2.r1.l4.slow         [M slow] Ndahepýi! Ko pira ituicha.
+        says: ndahepýi . ko pira ituicha
+   972  a1u07d4.r1.l1.slow         [M slow] Rejútapa ko'ẽrõ? Máva ndivepa?
+        says: rejútapa ko'ẽrõ . máva ndivepa
+   973  a1u07d4.r1.l2.slow         [F slow] Ajúta che memby ndive.
+        says: ajúta che memby ndive
+   974  a1u07d4.r1.l3.slow         [M slow] Ha Rosa?
+        says: ha rósa      (Rosa → rósa)
+   975  a1u07d4.r1.l4.slow         [F slow] Oúta Teresa ndive. Jakarúta oñondive.
+        says: oúta terésa ndive . jakarúta oñondive      (Teresa → terésa)
+  1008  a1u07d3.s1b                [F] ndahaséi
+        says: ndahaséi
+  1009  a1u07d3.s2b                [F] ajapose
+        says: ajapose
+  1010  a1u07d4.s0a                [F] che sy ndive
+        says: che sy ndive
+  1011  a1u07d4.s1a                [F] nde ru ndive
+        says: nde ru ndive
+  1012  a1u07d5.s1a                [F] Aipota y.
+        says: aipota y
+  silent a1u01d1.r1.l3.slow         Iporã, ha nde?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «iporãva a ndae» / «iporã ha nde», 3 + 0 letters off, against «iporã a nde» / «iporã ha nde», 1 + 0)
+  silent a1u01d1.r1.slow            En la parada del colectivo. ¿Qué responde el hombre? / Mba'éichapa reiko? / 1 / Iporã, ha nde? / 2 / Jajotopáta ko ka'aru. / 3 / Iporã, ha che?  (put together from a line that stays silent)
+  silent a1u01d2.w.angiru           angirũ  (its text is named in silent.json)
+  silent a1u01d2.s0a                pytu  (a pair of the contrast «nasal»)
+  silent a1u01d2.s0b                pytũ  (a pair of the contrast «nasal»)
+  silent a1u01d2.s1a                oke  (a pair of the contrast «nasal»)
+  silent a1u01d2.s1b                okẽ  (its text is named in silent.json)
+  silent a1u01d2.s2a                tupa  (a pair of the contrast «nasal»)
+  silent a1u01d2.s2b                Tupã  (a pair of the contrast «nasal»)
+  silent a1u01d2.s3a                pyta  (a pair of the contrast «nasal»)
+  silent a1u01d2.s3b                pytã  (a pair of the contrast «nasal»)
+  silent a1u01d3.p2.x1              Che réra Moisés. Che Argentina-gua.  (named in silent.json)
+  silent a1u01d3.r1.l5              Ha'e Argentina-gua.  (named in silent.json)
+  silent a1u01d3.r1                 Primer día de clase de guaraní. La profesora habla de ella y de una alumna nueva. / ¿Qué dato de la alumna nueva es correcto? / Mba'éichapa? Che réra Susana. / Che Paraguaigua. / Temimbo'e pyahu héra Karina. / Ha'e Argentina-gua. / ¿Qué dato de la alumna nueva es correcto?  (put together from a line that stays silent)
+  silent a1u01d3.r1.l2.slow         Mba'éichapa? Che réra Susana.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «cba'éichapa heverasusana» / «mba'éichapa che réra susána», 3 + 0 letters off, against «cba'éichapahererasu sana» / «mba'éichapa che réra susána», 2 + 0)
+  silent a1u01d3.r1.l3.slow         Che Paraguaigua.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «cheparaguaiguaa» / «che pára guaiguaa», 1 + 1 letters off, against «cheparaguaivua» / «che paraguaigua», 1 + 0)
+  silent a1u01d3.r1.l4.slow         Temimbo'e pyahu héra Karina.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «tembimbo'epyahu hera karína» / «temimbo'e pyahu héra carína», 1 + 0 letters off, against «temi mbo'epyahu hera karína» / «temimbo'e pyahu héra carína», 0 + 0)
+  silent a1u01d3.r1.l5.slow         Ha'e Argentina-gua.  (named in silent.json)
+  silent a1u01d3.r1.slow            Primer día de clase de guaraní. La profesora habla de ella y de una alumna nueva. / ¿Qué dato de la alumna nueva es correcto? / Mba'éichapa? Che réra Susana. / Che Paraguaigua. / Temimbo'e pyahu héra Karina. / Ha'e Argentina-gua. / ¿Qué dato de la alumna nueva es correcto?  (put together from a line that stays silent)
+  silent a1u01d4.s0a                mbo'y  (named in silent.json)
+  silent a1u01d4.s0b                mboy  (named in silent.json)
+  silent a1u01d4.r1.l3.slow         Nahániri. Oĩ kesu ha mandi'o.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «ndaháguirimĩ kesu ha mandiko» / «nahániri oĩ kesus ha mandi'o», 5 + 1 letters off, against «nahágniriĩkesu a mandi'o» / «nahániri oĩ kesu ha mandi'o», 3 + 0)
+  silent a1u01d4.r1.l4.slow         Mboýpa ovale ko kesu?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «mboyypa ova léko kesuu» / «mboýpa ovaléco jesús», 2 + 2 letters off, against «mboypa ova léko kesu» / «mboýpa ovaléko kesús», 0 + 1)
+  silent a1u01d4.r1.slow            En un puesto del mercado. ¿Qué hay en el puesto? / Mba'éichapa? Mba'épa reipota? / Iporã. Oĩpa chipa? / Nahániri. Oĩ kesu ha mandi'o. / Mboýpa ovale ko kesu? / Diez mil. / ¿Qué hay en el puesto?  (put together from a line that stays silent)
+  silent a1u01d5.w.oke              okẽ  (its text is named in silent.json)
+  silent a1u01d5.w.angiru           angirũ  (its text is named in silent.json)
+  silent a1u01d5.s0a                okẽ  (its text is named in silent.json)
+  silent a1u01d5.s0b                oke  (a pair of the contrast «nasal»)
+  silent a1u01d5.s1a                porã  (a pair of the contrast «nasal»)
+  silent a1u01d5.s1b                póra  (a pair of the contrast «nasal»)
+  silent a1u01d5.s2a                téra  (a pair of the contrast «nasal»)
+  silent a1u01d5.s2b                térã  (a pair of the contrast «nasal»)
+  silent a1u01d6.w.ikatupa          Ikatúpa aike?  (named in silent.json)
+  silent a1u01d6.w.hee              Héẽ  (named in silent.json)
+  silent a1u01d6.s0a                pyta  (a pair of the contrast «nasal»)
+  silent a1u01d6.s0b                pytã  (a pair of the contrast «nasal»)
+  silent a1u02d2.w.roju             roju  (its text is named in silent.json)
+  silent a1u02d2.w.roho             roho  (its text is named in silent.json)
+  silent a1u02d2.s0a                ru  (named in silent.json)
+  silent a1u02d2.s0b                vúrro  (named in silent.json)
+  silent a1u02d2.s1a                nde réra  (named in silent.json)
+  silent a1u02d2.s1b                karréta  (named in silent.json)
+  silent a1u02d2.s2a                roju  (named in silent.json)
+  silent a1u02d2.s2b                arro  (named in silent.json)
+  silent a1u02d3.w.nume             ñúme  (its text is named in silent.json)
+  silent a1u02d3.s2a                ñu  (left out by --verify: the other word of its pair, «ñúme», was left out)
+  silent a1u02d3.s2b                ñúme  (its text is named in silent.json)
+  silent a1u02d3.s3a                tetã  (named in silent.json)
+  silent a1u02d3.s3b                tetãme  (named in silent.json)
+  silent a1u02d3.r1.l2.slow         Amba'apo kokuépe. Ha nde?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «amba'apo ko ukuépea nde» / «amba'apo kokuépe ha nde», 2 + 0 letters off, against «amba'apo kokuépea nde» / «amba'apo kokuépe ha nde», 1 + 0)
+  silent a1u02d3.r1.l3.slow         Che amba'apo mbo'ehaópe, Itauguápe.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «che ambapo mbo'ehaoópe itauguápe» / «che amba'apo mbo'ehaó pe itaguápe», 3 + 1 letters off, against «che amba'apo mbo'ehaope itauguápe» / «che amba'apo mbo'ehaópe itau guápe», 0 + 0)
+  silent a1u02d3.r1.slow            En la ronda de tereré, Rosa habla con un vecino. ¿Dónde trabaja el vecino? / Moõpa remba'apo? / Amba'apo kokuépe. Ha nde? / Che amba'apo mbo'ehaópe, Itauguápe. / ¿Dónde trabaja el vecino?  (put together from a line that stays silent)
+  silent a1u02d4.s0a                tupa  (a pair of the contrast «nasal»)
+  silent a1u02d4.s0b                Tupã  (a pair of the contrast «nasal»)
+  silent a1u02d4.s1a                pytu  (a pair of the contrast «nasal»)
+  silent a1u02d4.s1b                pytũ  (a pair of the contrast «nasal»)
+  silent a1u02d5.s1a                angirũ  (its text is named in silent.json)
+  silent a1u02d5.s1b                mante  (left out by --verify: the other word of its pair, «angirũ», was left out)
+  silent a1u02d5.r1.l7              Héẽ, ndahái.  (named in silent.json)
+  silent a1u02d5.r1                 Llueve. ¿Qué responde Vicente? / Rehópa mbo'ehaópe ko ka'aru, Vicente? / 1 / Nahániri, ndahái. Oky. / 2 / Nahániri, aha. / 3 / Héẽ, ndahái.  (put together from a line that stays silent)
+  silent a1u02d5.r1.l1.slow         Rehópa mbo'ehaópe ko ka'aru, Vicente?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «rehopa mbo'ehaópe oka'aru visénte» / «rehópa mbya'ehaópe ko ka'aruvisénte», 1 + 2 letters off, against «rehopa mbo'eha ópe oka'aruvisénte» / «rehópa mby'ehaópe ko ka'a ruvisénte», 1 + 1)
+  silent a1u02d5.r1.l3.slow         Nahániri, ndahái. Oky.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «naháni rindahái okyvry» / «nahániri ndahái okyy», 3 + 1 letters off, against «nahángi rindahái oky» / «nahániri ndahái oky», 1 + 0)
+  silent a1u02d5.r1.l7.slow         Héẽ, ndahái.  (named in silent.json)
+  silent a1u02d5.r1.slow            Llueve. ¿Qué responde Vicente? / Rehópa mbo'ehaópe ko ka'aru, Vicente? / 1 / Nahániri, ndahái. Oky. / 2 / Nahániri, aha. / 3 / Héẽ, ndahái.  (put together from a line that stays silent)
+  silent a1u02d6.s1a                ru  (named in silent.json)
+  silent a1u02d6.s1b                vúrro  (named in silent.json)
+  silent a1u03d1.p1.x3.l1           Héẽ, chekane'õ ha chero'y.  (named in silent.json)
+  silent a1u03d1.p1.x3              Nekane'õ, Vicente. / Héẽ, chekane'õ ha chero'y.  (put together from a line that stays silent)
+  silent a1u03d1.w.roy              chero'y  (its text is named in silent.json)
+  silent a1u03d1.s1a                ro'y  (left out by --verify: the other word of its pair, «chero'y», was left out)
+  silent a1u03d1.s1b                chero'y  (its text is named in silent.json)
+  silent a1u03d1.r1.l3.slow         Jaha, oĩ terere.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «jaha oi tere'e» / «jaha oĩ tere'e», 1 + 1 letters off, against «jaha oi terere» / «jaha oĩ terere», 0 + 0)
+  silent a1u03d1.r1.slow            Termina el partido. ¿Qué le pasa al hombre? / Mba'éichapa reiko, Vicente? / Chekane'õ ha chey'uhéi. / Jaha, oĩ terere.  (put together from a line that stays silent)
+  silent a1u03d2.w.chemandua        chemandu'a  (its text is named in silent.json)
+  silent a1u03d3.p1.x3              Che ru chokokue ha che sy ñemuhára.  (named in silent.json)
+  silent a1u03d3.w.nemuhara         ñemuhára  (its text is named in silent.json)
+  silent a1u03d3.w.cheiru           che irũ  (named in silent.json)
+  silent a1u03d3.s1b                irũ  (left out by --verify: heard with wrong letters by every recogniser: «iiru» / «iro»)
+  silent a1u03d3.r1.l1.slow         Ha'e che sy, Vicente. Ha'e mbo'ehára.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «ha echesyvisentea emboehára» / «ha'e che sývisénte ha'e mbo'ehára», 4 + 0 letters off, against «ha 'echesyvisentea embo'ehára» / «ha'e che syvisénte ha'e mbo'ehára», 2 + 0)
+  silent a1u03d3.r1.l3.slow         Ha Moisés ha'e che irũ. Ha'e pohanohára.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «ha moiseshae che irua'epohãnohára» / «ha moisés ha'e che irõ ha'e pohanohára», 2 + 1 letters off, against «ha moisesha'e che iro a 'epohãnohára» / «ha moisés ha'e che iru ha'e pohanohára», 2 + 0)
+  silent a1u03d3.r1.slow            En la fiesta de San Juan. Ana presenta a dos personas. ¿Qué es Moisés? / Ha'e che sy, Vicente. Ha'e mbo'ehára. / Mba'éichapa, kuñakarai? / Ha Moisés ha'e che irũ. Ha'e pohanohára. / Maitei, Moisés.  (put together from a line that stays silent)
+  silent a1u03d5.p2.x3              Aike mbo'ehaópe.  (named in silent.json)
+  silent a1u03d5.r1.l1.slow         Aju Itauguágui. Ko'ág̃a aha Ka'akupépe.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «aju itauguaguio'ágã ha ka'akupépe» / «aju itaguágui ko'ágã aha ka akupépe», 2 + 2 letters off, against «aju itauguáguio'ágã aha ka'akupépe» / «aju itaguágui ko'ágã aha ka akupépe», 1 + 2)
+  silent a1u03d5.r1.slow            En la terminal. ¿Adónde va la mujer? / Aju Itauguágui. Ko'ág̃a aha Ka'akupépe. / Ha che aha Ypakaraípe. / ¿Adónde va la mujer?  (put together from a line that stays silent)
+  silent a1u04d1.r1.l1.slow         Ha'e che sy.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «ha echesy» / «ha'e che sy», 1 + 0 letters off, against «ha 'echesy» / «ha'e che sy», 0 + 0)
+  silent a1u04d1.r1.l4.slow         Mávapa ha'e?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «mbávapa ha'e» / «mávapa ha'e», 1 + 0 letters off, against «mávapa ha'e» / «mávapa ha'e», 0 + 0)
+  silent a1u04d1.r1.l6.slow         Mba'éichapa héra ne memby?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «mba'éichapa héra ndememby» / «mba'éichapa héra ne memby», 1 + 0 letters off, against «mba'éichapa héra ne memby» / «mba'éichapa héra ne memby», 0 + 0)
+  silent a1u04d1.r1.l7.slow         Héra Genaro.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «hherahenáro» / «héra henáro», 1 + 0 letters off, against «herahenaro» / «héra henáro», 0 + 0)
+  silent a1u04d1.r1.slow            Ana le muestra a Juan la foto de su familia. ¿Cómo se llama el abuelo de Ana? / Ha'e che sy. / Ha'e che ru, héra Santiago. / Juan señala a un señor de la foto. / Mávapa ha'e? / Che ramói, héra Casimiro. / Mba'éichapa héra ne memby? / Héra Genaro. / ¿Cómo se llama el abuelo de Ana?  (put together from a line that stays silent)
+  silent a1u04d2.s0a                óga  (named in silent.json)
+  silent a1u04d2.s0b                ogakuéra  (named in silent.json)
+  silent a1u04d3.r1.l1.slow         Pe jagua iporã, Juan.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «pejagua ha iporã hoan» / «pe jagua ha iporã juan», 3 + 3 letters off, against «pejagua iporã huan» / «pe jagua iporã juan», 0 + 1)
+  silent a1u04d3.r1.slow            En el patio de la casa de Juan. Rosa habla de los animales. ¿Qué animal está lejos de los dos? / Pe jagua iporã, Juan. / Héẽ. Ha amo kavaju ituicha. / Ha ko mbarakaja? / Che rajy mbarakaja. / ¿Qué animal está lejos de los dos?  (put together from a line that stays silent)
+  silent a1u04d4.w.angiru           angirũ  (its text is named in silent.json)
+  silent a1u04d5.r1.l2.slow         Héẽ, oĩ.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «he'e romi» / «he'e uĩ», 3 + 2 letters off, against «he'eromi» / «hee oi», 3 + 0)
+  silent a1u04d5.r1.l3.slow         Mboýpa ovale?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «mboyy pa ovaye» / «mboýpa ovayẽ», 2 + 1 letters off, against «mboypa ova le» / «mboýpa ovaye», 0 + 1)
+  silent a1u04d5.r1.l5.slow         Mokõi kesu, aguyje.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «mokói ke su 'aguje» / «mokõi jesús águy jee», 2 + 3 letters off, against «mokõi kesu aguyje» / «mokõi jesús aguyje», 0 + 2)
+  silent a1u04d5.r1.slow            En la despensa. ¿Cuántos quesos lleva Rosa y cuánto cuesta el queso? / Mba'éichapa? Oĩpa kesu? / Héẽ, oĩ. / Mboýpa ovale? / Diez mil. / Mokõi kesu, aguyje. / ¿Cuántos quesos lleva Rosa y cuánto cuesta el queso?  (put together from a line that stays silent)
+  silent a1u04d6.s1a                óga  (named in silent.json)
+  silent a1u04d6.s1b                ogakuéra  (named in silent.json)
+  silent a1u05d1.w.ndaipotai        ndaipotái  (left out by --verify: heard with wrong letters by every recogniser: «ndaipotáe» / «ndaipotáe»)
+  silent a1u05d2.r1.l1.slow         Pyhareve apu'ã ha arambosa.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «pyhareve apu'ã ha a ambosa» / «pyhareve apu'ã ha aambosa», 1 + 1 letters off, against «pyhareve apu'ã ha arambosa» / «pyhareve apu'ã ha arambosa», 0 + 0)
+  silent a1u05d2.r1.l4.slow         Pyhare chekane'õ ha añeno.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «pyharéiche kaneoha añeno» / «pyhare che kane'õ ha añeno», 2 + 0 letters off, against «pyharéiche kane'oha añeno» / «pyhare che kane'õ ha añeno», 1 + 0)
+  silent a1u05d2.r1.slow            Ana cuenta su día. ¿Qué hace a la siesta? / Pyhareve apu'ã ha arambosa. / Upéi aha mbo'ehaópe. / Asaje ajevy ógape. / Pyhare chekane'õ ha añeno. / ¿Qué hace Ana a la siesta?  (put together from a line that stays silent)
+  silent a1u05d4.w.hiagui           hi'ag̃ui  (left out by --verify: heard with wrong letters by every recogniser: «hi 'angui» / «hi'angui»)
+  silent a1u05d4.r1.l1.slow         Moõpa opyta ñemuha?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «moóvo pa'ópuipa jemuháa» / «moõpa opyta ñemoha», 8 + 1 letters off, against «movopa opyta jemuhã» / «moõpa opyta ñemuha», 2 + 0)
+  silent a1u05d4.r1.l3.slow         Aguyje. Ha nde, araka'épa reho mbo'ehaópe?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «aguje a nde áraka'épa reho mboeha uupe» / «aguuje ha nde ara ka'épa reho mbo'ehaúpe», 5 + 2 letters off, against «avuje a nde araka'épa reho mbo'ehaúpe» / «aguje ha nde araka'épa reho mbo'ehaópe», 4 + 1)
+  silent a1u05d4.r1.slow            En la plaza de Itauguá, frente a la iglesia. Moisés le pregunta a Ana. ¿Dónde queda el negocio? / Moõpa opyta ñemuha? / Upépe. Hi'ag̃ui. / Aguyje. Ha nde, araka'épa reho mbo'ehaópe? / Pyhareve, ára ha ára. / ¿Dónde queda el negocio?  (put together from a line that stays silent)
+  silent a1u05d6.w.hiagui           hi'ag̃ui  (left out by --verify: heard with wrong letters by every recogniser: «he 'angui» / «he'angui»)
+  silent a1u06d1.s1b                aháta  (left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»)
+  silent a1u06d2.s2a                aháta  (left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»)
+  silent a1u06d2.r1.l2.slow         Ahákuri távape. Ajuhu che angirũme.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «ahakuri távape ajuhúche angirume» / «ahakuri távape ajuhu che anhirúume», 0 + 2 letters off, against «ahákuri távape ajuhúche angirúme» / «ahakuri távape ajuhu che angirúme», 0 + 0)
+  silent a1u06d2.r1.slow            De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día y por Vicente. ¿Adónde fue Vicente? / Mba'épa rejapo ko pyhareve? / Ahákuri távape. Ajuhu che angirũme. / Ha Vicente? Oĩpa ógape? / Nahániri. Ohókuri Paraguaýpe. / ¿Adónde fue Vicente?  (put together from a line that stays silent)
+  silent a1u06d4.r1.l1.slow         Ko'ẽrõ ndahamo'ãi nde rógape, Ana. Amba'apóta.  (left out by --verify: the slow take is heard worse than the normal take of the same line: «koẽro ndahamo'ãinde rógape ánamba'apóta» / «ko'ẽrõ ndaha mo'ãi nde rógape ána amba'apóta», 2 + 0 letters off, against «ko'éro nda hamo'ãinde rogape ánaamba'apóta» / «ko'ẽrõ ndaha mo'ãi nde rógape ána amba'apóta», 0 + 0)
+  silent a1u06d4.r1.l2.slow         Ha ko jueves?  (left out by --verify: the slow take is heard worse than the normal take of the same line: «ha kohuveves» / «ha ko juébes», 1 + 2 letters off, against «ha kohu eves» / «ha ko juébes», 0 + 2)
+  silent a1u06d4.r1.slow            Lunes. Vicente iba a visitar a Ana mañana, y la llama por teléfono. ¿Quién va a ir a la casa de quién? / Ko'ẽrõ ndahamo'ãi nde rógape, Ana. Amba'apóta. / Ha ko jueves? / Ko jueves ndaikatumo'ãi avei. / Upévare che aháta nde rógape. / ¿Quién va a ir a la casa de quién?  (put together from a line that stays silent)
+  silent a1u06d5.p1.x3              Che sy oúta okaru ko domingo.  (named in silent.json)
+  silent a1u06d5.p1.x4.l0           Mba'épa rejapóta ko sábado?  (named in silent.json)
+  silent a1u06d5.p1.x4.l1           Aháta ajogua so'o. Ko domingo jajapóta so'o mbichy.  (named in silent.json)
+  silent a1u06d5.p1.x4              Mba'épa rejapóta ko sábado? / Aháta ajogua so'o. Ko domingo jajapóta so'o mbichy.  (put together from a line that stays silent)
+  silent a1u06d5.w.vyaguasu         vy'a guasu  (left out by --verify: heard with wrong letters by every recogniser: «mby'aguasu» / «mby'a guasu»)
+  silent a1u06d6.s0b                aháta  (left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»)
+  silent a1u07d2.p1.x3              Aipota mokõi kílo mandi'o.  (named in silent.json)
+  silent a1u07d2.w.kilo             kílo  (named in silent.json)
+  silent pl.3.l1                    Ag̃uahẽma che rógape. Ka'aru aháta mbo'ehaópe.  (named in silent.json)
+  silent pl.3                       Moõpa reime ko'ág̃a? / Ag̃uahẽma che rógape. Ka'aru aháta mbo'ehaópe.  (put together from a line that stays silent)
+  silent p0.0                       pyta  (a pair of the contrast «nasal»)
+  silent p0.1                       pytã  (a pair of the contrast «nasal»)
+  silent p1.0                       pytu  (a pair of the contrast «nasal»)
+  silent p1.1                       pytũ  (a pair of the contrast «nasal»)
+  silent p2.0                       téra  (a pair of the contrast «nasal»)
+  silent p2.1                       térã  (a pair of the contrast «nasal»)
+  silent p4.0                       mbo'y  (named in silent.json)
+  silent p4.1                       mboy  (named in silent.json)
+dry run: every check passed; no model loaded, nothing written.

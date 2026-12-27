@@ -1,0 +1,29 @@
+==== tuned (41 rows x 3 seeds)
+ v onset first: rows 15 | left out  5 | both right  6 | one right  4 | kept at the onset  8 | takes  54 | rows that asked for a take not in the reports 0
+ v pause first: rows 15 | left out  5 | both right  6 | one right  4 | kept at the onset  4 | takes  56 | rows that asked for a take not in the reports 0
+ g onset first: rows 33 | left out  0 | both right 23 | one right 10 | kept at the onset 29 | takes 101 | rows that asked for a take not in the reports 0
+ g pause first: rows 33 | left out  0 | both right 23 | one right 10 | kept at the onset 23 | takes 107 | rows that asked for a take not in the reports 0
+ r onset first: rows 45 | left out  4 | both right 16 | one right 25 | kept at the onset 33 | takes 187 | rows that asked for a take not in the reports 0
+ r pause first: rows 45 | left out  4 | both right 15 | one right 26 | kept at the onset 29 | takes 191 | rows that asked for a take not in the reports 0 | ends differ: ["roju mbo'ehaógui o1:0->p2:1"]
+ s onset first: rows 30 | left out  0 | both right 25 | one right  5 | kept at the onset 20 | takes  79 | rows that asked for a take not in the reports 0
+ s pause first: rows 30 | left out  0 | both right 25 | one right  5 | kept at the onset 16 | takes  89 | rows that asked for a take not in the reports 0
+==== held-out (58 rows)
+ v onset first: rows 13 | left out  0 | both right  4 | one right  9 | kept at the onset  6 | takes  57 | rows that asked for a take not in the reports 0
+ v pause first: rows 13 | left out  0 | both right  4 | one right  9 | kept at the onset  6 | takes  56 | rows that asked for a take not in the reports 0
+ g onset first: rows 13 | left out  2 | both right 11 | one right  0 | kept at the onset 11 | takes  27 | rows that asked for a take not in the reports 0
+ g pause first: rows 13 | left out  2 | both right 11 | one right  0 | kept at the onset  8 | takes  34 | rows that asked for a take not in the reports 0
+ r onset first: rows 20 | left out  3 | both right 11 | one right  6 | kept at the onset  5 | takes  79 | rows that asked for a take not in the reports 0
+ r pause first: rows 20 | left out  3 | both right 11 | one right  6 | kept at the onset  5 | takes  77 | rows that asked for a take not in the reports 0
+ s onset first: rows 12 | left out  0 | both right  7 | one right  5 | kept at the onset 11 | takes  40 | rows that asked for a take not in the reports 0
+ s pause first: rows 12 | left out  0 | both right  7 | one right  5 | kept at the onset  8 | takes  43 | rows that asked for a take not in the reports 0
+==== unit 7 + no clip (14 rows)
+ v onset first: rows  4 | left out  1 | both right  3 | one right  0 | kept at the onset  3 | takes  10 | rows that asked for a take not in the reports 0
+ v pause first: rows  4 | left out  1 | both right  3 | one right  0 | kept at the onset  3 | takes  12 | rows that asked for a take not in the reports 0
+ r onset first: rows  7 | left out  2 | both right  3 | one right  2 | kept at the onset  3 | takes  28 | rows that asked for a take not in the reports 0
+ r pause first: rows  7 | left out  2 | both right  3 | one right  2 | kept at the onset  3 | takes  28 | rows that asked for a take not in the reports 0
+ s onset first: rows  3 | left out  0 | both right  3 | one right  0 | kept at the onset  2 | takes   9 | rows that asked for a take not in the reports 0
+ s pause first: rows  3 | left out  0 | both right  3 | one right  0 | kept at the onset  2 | takes  10 | rows that asked for a take not in the reports 0
+==== all
+ onset first: rows 195 | left out 17 | both right 112 | one right 66 | kept at the onset 131 | takes 671 | rows that asked for a take not in the reports 0
+ pause first: rows 195 | left out 17 | both right 111 | one right 67 | kept at the onset 107 | takes 703 | rows that asked for a take not in the reports 0
+rows where the tool's loop played again differs from its report (the take kept, left out or not, the number of takes): 0 | rows with a pair key: 4

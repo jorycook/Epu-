@@ -1,0 +1,17 @@
+A1: 8 units, 42 days written, 644 items
+A2: 10 units, 0 days written, 0 items
+B1: 10 units, 0 days written, 0 items
+B2: 10 units, 0 days written, 0 items
+C1: 8 units, 0 days written, 0 items
+C2: 6 units, 0 days written, 0 items
+extra/exam-a1.json: ok
+extra/placement.json: ok
+extra/reader.json: ok
+extra/speaking.json: ok
+extra/typing.json: ok
+
+2 warning(s):
+  ! a1/u01.json day 4.grammar.points[0]: no example of this form can be said: the day's «Decir» round never asks for "-pa" (an example that is one speaker's single line would be taken)
+  ! a1/u03.json day 4.grammar.points[1]: no example of this form can be said: the day's «Decir» round never asks for "piko · Héẽ / Nahániri / na-…-i" (an example that is one speaker's single line would be taken)
+
+Content checks passed; level files written to /home/user/epu-u6/project

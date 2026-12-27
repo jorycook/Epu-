@@ -1,0 +1,1098 @@
+{
+ "summary": "Write one A1 unit from the plan: two writers, two independent checkers, a fixer, a blind solver who never sees the answers, a resolver",
+ "agentCount": 7,
+ "logs": [
+  "check u07: 17 issue(s) (2 wrong, 2 ambiguous, 6 weak, 7 polish)"
+ ],
+ "result": {
+  "unit": 7,
+  "writeA": {
+   "summary": "Days 1, 2 and 3 of unit 7 are written, examined, built and committed on branch units-6-8 in /home/user/epu-u6; the backup push was accepted after every commit.\n\n- Day 1 «Hay, está y no hay: oĩ, ndaipóri» (reading): 941 s, mission a1u07d1.p1.x0.\n- Day 2 «Preguntar y entender los precios» (listening): 981 s, mission a1u07d2.p1.x0.\n- Day 3 «Decir qué querés hacer: ahase» (reading): 945 s, mission a1u07d3.p1.x1.\n\nAll three reckon under 1,050 s. In each day the examples, the eight words, the pairs, the focus string, the round and the listening or reading lines are the plan's, letter for letter (checked by script against the plan). «Ndaipóri mba'eve.» and «Ndahaséi amba'apo.» remain the last one-line examples of their points, for the review day's round.\n\nFor the lead's sound/silent.json: in day 2 the cards `kilo` (kílo) and `vosa` have no audio by the plan, and example a1u07d2.p1.x3 «Aipota mokõi kílo mandi'o.» is written only. None of them is spelled, paired or a heard line of its own.\n\nOne build rule got in the way of the plan: two options that differ only by an acute accent are refused. Details are in plan_problems; the week test's writer will meet it too.\n\nOnly four repository files changed: the three day files and the assembled content/a1/u07.json. Nothing in /home/user/epu-, docs/, project/ or sound/ was touched. Notes are in /tmp/claude-0/s/063964463969/scratchpad/unit-07/write-a.md.",
+   "files": [
+    "/home/user/epu-u6/content/a1/parts/u07-d1.json",
+    "/home/user/epu-u6/content/a1/parts/u07-d2.json",
+    "/home/user/epu-u6/content/a1/parts/u07-d3.json",
+    "/home/user/epu-u6/content/a1/u07.json"
+   ],
+   "build": "node tools/assemble-unit.mjs a1 7 -> «a1/u07.json: days 1, 2, 3; test 0 items»\nnode tools/build-course.mjs --check, last lines:\n\n3 warning(s):\n  ! a1/u01.json day 4.grammar.points[0]: no example of this form can be said: the day's «Decir» round never asks for \"-pa\" (an example that is one speaker's single line would be taken)\n  ! a1/u03.json day 4.grammar.points[1]: no example of this form can be said: the day's «Decir» round never asks for \"piko · Héẽ / Nahániri / na-…-i\" (an example that is one speaker's single line would be taken)\n  ! a1/u07.json test: only 0 items (Yaoki's week tests have 24)\n\nContent checks passed.\n\nNo errors. The first two warnings are old ones about units 1 and 3, not mine. The third is only about the unwritten week test of unit 7. Nothing complains about my three days.",
+   "head": "8ab22d4 «Unit 7, day 2: the why of «so'ópe» names both uses of -pe» on branch units-6-8. Before it: 0aaa399 (day 3), 2b3ddc9 (day 2), 9f4cb3d (day 1), on top of d135f5d.",
+   "pushed": "Yes, accepted after each of the four commits. `git ls-remote origin refs/heads/epua-wip/units` returns 8ab22d43ac6d991f599fd950529ab8652bf58813, equal to HEAD. The remote prints «This repository moved. Please use the new location: https://github.com/jorycook/Epu-.git» but takes the push.",
+   "composed": [
+    "DAY 1, the plan's own said lines, not found whole in the texts: «Oĩpa mbujape?», «Oĩ heta yva.», «Oĩ gueteri chipa.», «Ndaipóri mbujape.», «Ndaipóri juky ógape.», «Ko'ápe ndaipóri avati.», the two dialogues (Moisés and Teresa) and the five lines of the reading.",
+    "DAY 1, mine, written only (rows, compare, items, a card note): «Che membykuéra oĩ ógape.» · «Teresa oĩ távape.» · «Teresa ha'e che sy.» · «Che sy oĩ Paraguaýpe.» (c1) · «Oĩpa kumanda? / Oĩ. Oĩ avei avati.» (d1) · «Ko árape ndaipóri sevói.» (d2) · «Che membykuéra oĩ korapýpe.» and «Tania ha'e che memby.» (d3) · «Oĩpa yva? / Opáma. Oĩ ka'avo.» (d4) · «Che sy oĩ Itauguápe.» (d5) · «Oĩpa gueteri chipa? / Opáma.» (d6; cv has «oĩpa gueteri ka'a») · «Oĩpa avati? / Oĩ. Oĩ avei kumanda.» (e2) · «Oĩpa ka'avo ko árape?» (e3) · «Oĩ kumanda.» (card note).",
+    "DAY 2, the plan's own said lines, not found whole: «Mboýpa ovale pe vosa?», «Aipota mbohapy pakova.», «Aipota mokõi kílo mandi'o.», «Ko kesu hepy.», «Ndarekói viru.», the two dialogues and the four listening lines («Mboýpa ovale pe pira?», «Ko pira hepyeterei!», «Ndahepýi! Ko pira ituicha.»).",
+    "DAY 2, mine, written only: «Aipota peteĩ kílo so'o.» (d1) · «Pe kure hepy.» (d2) · «Mboýpa ovale pe mbujape?» (d3) · «Ko pira ndahepýi.» (d4) · «Aipota mokõi kílo kumanda.» (d5) · «Aipota mokõi kílo pira.» (e1; the newspaper has «25 kilo pira») · «Aipota mbohapy.» (e2, after the plan's «Aipota mokõi.») · «Ko yva ndahepýi.» (e3) · «Mboýpa ovale?» alone as the whole question (row 1 and c1; it is unit 1's card).",
+    "DAY 3, the plan's own said lines, not found whole: «Ahase távape.», «Ajoguase peteĩ kamisa.», «Ahechase pe ao po'i.», «Mba'épa rejapose ko pyhare?», «Mba'épa rejapose ko jueves?», «Ndahaséi távape.», «Tomás ndohoséi mbo'ehaópe.», «Jaha távape! / Ndahaséi. Chekane'õ.» and the reading's five lines. («Ndahaséi amba'apo.» and «Ajerokyse» are found whole.)",
+    "DAY 3, mine, written only: «Aipota peteĩ kamisa.» (compare, c1) · «Tomás ohose Paraguaýpe.» (d2) · «Ajoguase pe kamisa.» (d5; cv has «Ajoguase peteĩ vaka ikyráva.») · «Ajoguase ao.» with «Ajoguáta ao.» and «Ajogua ao.» as options that say something else (e1) · «Tomás ndojaposéi mba'eve.» (e2; the newspaper has «Ndojaposéi denuncia policial») · «Che ru ndohoséi távape.» (e3) · «Ao hovy» (card note)."
+   ],
+   "by_rule": [
+    "Day 2: «Ndarekói viru.» (the plan's by-rule line: ndarekói 12 lines, none with viru). It stands as example a1u07d2.p2.x3 with its parts nd- + areko + -i, and in the note of the card viru. It is never a key.",
+    "Day 2: «Ndahepýi» explained as nda + hepy + i with the accent written on ý (the word has 1 line, ndahepýiva 3). It is a key in d4, e2 and e3, as the plan rules.",
+    "Day 2: «Hepyeterei» explained as hepy + -eterei, «de la familia del -iterei de chekane'õiterei» (the word has 4 lines whole). I state neither the vowel split nor its stress, only «se escribe sin tilde».",
+    "Day 1: «Opáma» built as opa + ma, with -ma not taking the stress (the plan's ruling; opáma 7 lines). The bad form «Noĩi mbujape.» is the plan's (0 lines, the learner's own build).",
+    "Day 3: no by-rule form is a key. Every key has lines: ahase 2, ajapose 2, ajoguase 1, ohose 1, rejapose 1, ndahaséi 1, ndohoséi 1, ndojaposéi 1. The plan's analysis nd + ahase + i is used as given.",
+    "Wrong forms shown on purpose, all with 0 lines. Day 1: oĩkuéra. Day 2: ihepy, ndahepy, nahepýi, so'ógui (the plan's), so'ópe, so'okuéra, pirakuéra after kílo, pacova, pakoba, pacoba. Day 3: ahasé, ajoguáse, «ajeroky se», ohase, ndahasei (the plan's), ndaikuaase, ndojapósei, «Aipota ajogua ao.» (after the plan's «Aipota aha távape.»)."
+   ],
+   "said_new": [
+    "a1u07d2 skill.audio[0], narrator, Spanish (also item.script[0]): «En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?»",
+    "a1u07d2 skill.audio[5], narrator, Spanish (also item.script[5]): «¿Qué dice Rosa del pescado?»",
+    "No new Guarani word or wording is in anything said. Days 1 and 3 have nothing said that the plan does not have. The four spoken lines of day 2's listening are the plan's, and the only heard price is «Diez mil.»"
+   ],
+   "plan_problems": [
+    "The accent pair of day 3 point 2 cannot be asked as the plan words it. tools/build-course.mjs refuses a choice whose options differ only by an acute accent («options repeat (after removing marks)»: fold() strips á é í ó ú ý), so «ndahaséi» cannot stand beside «ndahasei». I kept the pair as the bad and good of the watch, and asked the accent with a «Cuál está bien escrita» item over four different verbs (a1u07d3.d3: ndahasei, ndohoséi, ndaikuaase, ndojapósei). The week test's item «ndahaséi with its accent (not ndahasei, not ndahase)» will meet the same wall.",
+    "The same rule hit day 2: «ndahepyi» could not be an option beside «ndahepýi» (it was my first build error). The fourth option of a1u07d2.d4 is now «nahepýi», wrong because na- goes with nasal words (unit 3 day 4).",
+    "Day 2: the plan says Ndahepýi «is how barato is said». The dictionary at hand also lists «hepy'íva» as «barato», so the page says «Así se dice también «barato»» and does not call it the only way. e2 still uses Ndahepýi for a price that seems cheap.",
+    "Day 2, rows added to the plan's one-block rules: «Si ya se sabe de qué se habla, alcanza con la pregunta sola» (for the plan's own «Aipota mokõi kesu. Mboýpa ovale?»), and that hepy takes no i- because it already opens with its h, like hasy (tepy and repy are in the texts and the dictionary; ihepy has 0 lines).",
+    "Day 3, rows added: the persons in point 1 (ahase · rehose · ohose, with the ha/ho change of unit 2), and in point 2 the second verb at the side («Ndahaséi amba'apo.», as in unit 6 day 5), since the plan's example needs it.",
+    "Sentence builds: the texts have other word orders for most sentences, so the nine builds join pieces of one word, except a1u07d2.d5, where the number is fixed and two tiles follow («Aipota mokõi» + kílo + kumanda). I did not offer «pira mokõi kílo» (the thing first) as wrong anywhere: I cannot rule it out.",
+    "Day 2, item a1u07d2.d3 (ko, pe, amo, umi by the scene) is tagged with the old point a1u04d3.p1, because only that page explains all four options. Day 1's d5 (Itaugua + pe) is tagged a1u03d5.p2 for the same reason.",
+    "Day 1: «asúka» has 2 lines in the newspaper, so it is not a wrong option of k1 and no note claims the stress of asuka. «sevo'i» is a real word (unit 1's pair), so it is not an option either.",
+    "Nothing else in the plan had to be left: every said line, word, pair, focus, mission and round is as the plan gives it."
+   ],
+   "doubts": "Day 1\n- «Oĩ.» alone as the yes to «Oĩpa…?» is the key of e2. It is the plan's dialogue line, but no line of the texts has it alone.\n- «oĩkuéra» and «ha'ekuéra» as wrong for «están» (d3): no verb takes -kuéra in the texts.\n- «Ndaipóri heta» and «Ndaipóri avei» (e1) are treated as good Guarani that says something else («no hay mucho», «tampoco hay»).\n- Stress notes of mbujape, avati and juky follow the spelling rule only; nothing is claimed for asuka.\n\nDay 2\n- «ihepy» and «ha'e hepy» as wrong (d2): I am sure of the h- class (tepy, repy, hepy), less sure that no speaker says «ihepy».\n- «Ndaha'éi hepy» (the plan's bad form, in the watch and d4) may be heard as «no es que sea caro».\n- «nahepýi» as wrong (d4) rests on na- going only with nasal words.\n- «Aipota kílo mokõi pira.», «Aipota mokõi pira kílo.», «…pirakuéra» (e1) and «so'ópe», «so'okuéra» (d1): 0 lines each, wrong by the order number, kílo, thing. I have no native ear for them.\n- pe for the bread in the seller's hand (d3) follows unit 4 day 3; a speaker standing close might say ko.\n- kure as something Rosa buys («un chancho»): pork as meat would be kure ro'o, which I did not write.\n- «-eterei es de la familia del -iterei»: the grammar note gives the split by the last vowel with middling confidence, so I did not state it.\n\nDay 3\n- «ahasé» as a wrong spelling (d1): the stress it marks is right; it is wrong only because the last vowel takes no written accent.\n- «Aipota ajogua ao.» as wrong (e1): no line has aipota with a second verb, but mixed speech may.\n- «ndaikuaaséi» is glossed «no quiero saber» in a why; its one line is «ndaikuaaséi mba'eve», translated «no me importa».\n- «Tomás ndojaposéi mba'eve.» (e2) is composed; ndojaposéi has one line, with a noun after it.\n- hovy as «azul» is the plan's gloss, on its list to confirm; many speakers use it for green too.\n- ao po'i as «la camisa bordada» is the plan's; my note says the cloth and the shirt.\n- Stress notes sa-pa-TU, ka-mi-SA and a-O follow the spelling rule (kamísa and sapátu have 0 lines).\n- «kamisa morotĩ» and «sapatu hũ» are the plan's and have 0 lines; the colour after the thing is supported by «ao hũ» (4) and «isombrero hovy».\n- Row 4 of point 2 reads «Ndahaséi amba'apo.» as two verbs side by side with the same person."
+  },
+  "writeB": {
+   "summary": "The second half of unit 7 is written, committed and backed up: day 4 «Decir con quién: ndive», day 5 «Tereré y comida paraguaya», the review day and the 20-question week test. The whole unit builds and the content check passes; the only warnings left are the two old ones of units 1 and 3.\n\nWhat the lead should know first:\n- Two of the plan's sets of options for the test cannot be written, because the build treats a form and its twin without the accent or without the space as one option. «ndahaséi» is asked among four different verbs (item 11), and the joined ndive is asked with the key «hendive» beside the plan's three wrong options (item 13). Details are in plan_problems.\n- Every Guarani line that is said is the plan's, letter for letter (examples, pairs, the eight words and four to spell of each day, day 4's listening, the test's three heard lines; checked by script). The only new said wording is the narrator's two Spanish lines of day 4's listening.\n- Missions and rounds equal the plan's section 5.4: a1u07d4.p1.x0, a1u07d5.p2.x0 and a1u07d3.p2.x0; «Jaha ja'u terere.» stays the last one-line example of day 5.\n- The review day asks one question on each of the week's ten points; the test asks the eight the plan lists. A script over the unit's 92 questions found no set of options used twice and no day's sentence repeated in the review day or the test, except three sentences the plan itself fixes.\n- Sizes: day 4 is 16.7 minutes (1,005 s), day 5 is 15.5 (930 s), the review day 12.8 (771 s).\n- Days 1 to 3: I changed nothing and found nothing wrong; three small remarks are at the end of doubts.\n\nNotes are in /tmp/claude-0/s/063964463969/scratchpad/unit-07/write-b.md. Nothing outside content/a1/parts and the assembled content/a1/u07.json was touched.",
+   "files": [
+    "/home/user/epu-u6/content/a1/parts/u07-d4.json",
+    "/home/user/epu-u6/content/a1/parts/u07-d5.json",
+    "/home/user/epu-u6/content/a1/parts/u07-d6.json",
+    "/home/user/epu-u6/content/a1/parts/u07-test.json",
+    "/home/user/epu-u6/content/a1/u07.json",
+    "/tmp/claude-0/s/063964463969/scratchpad/unit-07/write-b.md"
+   ],
+   "build": "node tools/assemble-unit.mjs a1 7 && node tools/build-course.mjs --check (from /home/user/epu-u6, at 41aa8e7):\n\na1/u07.json: days 1, 2, 3, 4, 5, 6; test 20 items\nextra/speaking.json: ok\nextra/typing.json: ok\n\n2 warning(s):\n  ! a1/u01.json day 4.grammar.points[0]: no example of this form can be said: the day's «Decir» round never asks for \"-pa\" (an example that is one speaker's single line would be taken)\n  ! a1/u03.json day 4.grammar.points[1]: no example of this form can be said: the day's «Decir» round never asks for \"piko · Héẽ / Nahániri / na-…-i\" (an example that is one speaker's single line would be taken)\n\nContent checks passed.",
+   "head": "41aa8e7aac84aa0cb19d13a7c6c5a979dce0ac05 on branch units-6-8 (worktree /home/user/epu-u6): «Unit 7, days 5 and 6: two small repairs after the examiner's reading». My commits in order: d93a9ba (day 4), 7474b7b (day 5), b9d5828 (review day), 9af4394 (week test), 41aa8e7. The tree is clean.",
+   "pushed": "Yes. Each of the five pushes «git push -q -f origin HEAD:refs/heads/epua-wip/units» ended with exit 0, and git ls-remote reads refs/heads/epua-wip/units = 41aa8e7aac84aa0cb19d13a7c6c5a979dce0ac05. The remote prints a «This repository moved» notice each time and accepts the push all the same.",
+   "composed": [
+    "Day 4, compare: «Aha távape che sy ndive.» · «Che sy oho távape chendive.» · «Ahecha che sýpe távape.»",
+    "Day 4, c1: «Ko'ẽrõ aháta Paraguaýpe che sy ndive.»",
+    "Day 4, d1: «Amba'apo kokuépe che ra'y ndive.»",
+    "Day 4, d2: «Che memby oho távape che ru ndive.»",
+    "Day 4, d3: «Che aha nendive.»",
+    "Day 4, d4: «Genaro oĩ távape. Che ru oĩ hendive.»",
+    "Day 4, d5 (build): «Añembosarái korapýpe che ramói ndive.»",
+    "Day 4, e2: «Añemongeta Vicente ndive.»",
+    "Day 4, e3 (build): «Rejútapa ne angirũ ndive, Moisés?»",
+    "Day 4, rule row and note: «che angirũ ndive»; note of ha'eño «Che jarýi opyta ha'eño»",
+    "Day 5, compare: «Akaru ógape.» · «Ha'u chipa ógape.» · «Akay'u ógape.»",
+    "Day 5, c1: «Ha'u mandi'o.»",
+    "Day 5, d1: «Tomás ho'u heta kesu.»",
+    "Day 5, d2: «Pyhareve ha'u kamby.»",
+    "Day 5, d3: «Ore ro'u so'o mbichy.»",
+    "Day 5, d5 (build) and rule row: «Nda'úi sevói.» · «Nda'úi so'o.» (the texts have «Nda'úi mba'eveichagua so'o.»)",
+    "Day 5, d6 (build): «Upéi jaha ja'u terere korapýpe.»",
+    "Day 5, e1 and rule row: «Ja'u chipa guasu!»",
+    "Day 5, e2: «Ha'use sópa.»",
+    "Day 5, e3 (build): «Re'usépa so'o mbichy?»",
+    "Review day, compare: «Ko'ápe oĩ pakova.» · «Ko'ápe ndaipóri pakova.» · «Ahase ógape.» · «Tomás oho távape che sy ndive.» · «Tomás oho távape chendive.» · «Akaru che sy ndive.» · «Ha'u mbeju che sy ndive.»",
+    "Review day, c1: «Che kokuépe ndaipóri y.»",
+    "Review day, d1: «Ko árape oĩ heta pakova.»",
+    "Review day, d2: «Tania ndohoséi che jarýi rógape.»",
+    "Review day, d3: «Ko'ẽrõ amba'apóta nendive, Moisés.»",
+    "Review day, d4: «Peẽ pe'u heta mbeju!»",
+    "Review day, d5 (build): «Aipota mbohapy kílo asuka.»",
+    "Review day, d6 (build): «Ko domingo akarúta che ru ha che membykuéra ndive.»",
+    "Review day, e1: «Ko kamisa hepyeterei!»",
+    "Review day, e2: «Mba'épa re'u pyhareve, Moisés?» · «Ha'u mbujape ha kesu.»",
+    "Review day, e3 (build): «Genaro ohose távape che ru ndive.»",
+    "Review day, k1: «kamisa sa'yju» (the texts have «sapatu sa'yju»)",
+    "Test 1: «Aipota kamby ha mbujape.»",
+    "Test 2: «Aipota juky ha sevói.»",
+    "Test 3: «Aikotevẽ viru.» (the texts have «aikotevẽ pirapire»)",
+    "Test 6: «Che jarýi rógape oĩ heta tembi'u.»",
+    "Test 7: «Tomás oĩ mbo'ehaópe.»",
+    "Test 9: «Aipota peteĩ kílo kesu.»",
+    "Test 10: «Ko jueves ahase Ka'akupépe.»",
+    "Test 12: «Ajeroky che sy ndive.»",
+    "Test 13: «Genaro oñembosarái hendive.»",
+    "Test 14: «Pyhare ha'u so'o ha mandi'o.»",
+    "Test 15 to 17, the chat: «Oĩpa so'o ko árape?» · «Oĩ pira, kesu ha mbujape.» · «Aipota pira ha kesu.» · «Ko sábado ajúta Samanta ndive.» · «Tomás ndohoséi: opytáta ógape.»",
+    "Test 18 to 20, replies (the plan's): «Aipota chipa.» · «Oiko Ana ndive.» · «Oiko Itauguápe.» · «Ha'use mbeju.»"
+   ],
+   "by_rule": [
+    "«Máva ndivepa reiko?»: day 4, example a1u07d4.p2.x4 (the plan's dialogue). Never a key: the build of the question (a1u07d4.d6) keeps the line the texts have, «Máva ndivepa ha'e oiko?».",
+    "«Aiko che año.»: day 4, note of ha'eño (the plan's).",
+    "«akay'u»: day 5, in the comparison («Akay'u ógape.») and as a wrong option in c1 and d2. It is unit 5's form; the texts have okay'u (4 lines) and jakay'u (2), never akay'u. Never a key.",
+    "«akaruse»: day 5, e2, only inside the wrong option «Akaruse sópa.» and its explanation (on the plan's by-rule list). Never a key."
+   ],
+   "said_new": [
+    "a1u07d4, skill.audio[0], narrator, in Spanish: «Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?»",
+    "a1u07d4, skill.audio[5], narrator, in Spanish: «¿Con quién va a venir Rosa?»"
+   ],
+   "plan_problems": [
+    "Test, day 3 point 2. The plan wants «ndahaséi» against «ndahasei» and «ndahase». The build removes accents before it compares options, so «ndahaséi» and «ndahasei» cannot stand in one question. Item 11 is «Cuál está bien escrita» among four verbs: «ndahaséi» right; «ndahase» (the plan's), «ndohosei» and «ndaikuaásei» wrong.",
+    "Test, day 4 point 2. The plan wants the key «chendive» with the wrong options «che ndive», «nde ndive», «ha'e ndive» and no others. The build removes spaces too, so «chendive» and «che ndive» are one option to it (error «test[12]: options repeat»). Item 13 keeps the plan's three wrong options and no others, with the key «hendive» («con ella»), whose spaced twin «ha'e ndive» is among them. The key is not the plan's.",
+    "Test sentences that are lesson examples, kept as the plan fixes them. The key of item 8, «Ndaipóri mbujape.», is day 1's example a1u07d1.p2.x0 and comes again inside the heard line of item 18. The right reply of item 20, «Ha'use mbeju.», is day 5's example a1u07d5.p1.x2. Unit 6's checkers asked that a test sentence not be a lesson's example.",
+    "Test, reading question on Rosa's company. Day 4's listening already asks «¿Con quién va a venir Rosa?» (it has to ask about Rosa, because the day's own dialogue answers for Ana). So item 17 is asked «¿Quién va a venir con Rosa el sábado?», with names as options.",
+    "«ndivepa» has no tilde in the plan and in the texts (6 lines; «ndivépa» none). The course's own accent rule (unit 3 day 5: Mboýpa, arýpa) would predict a tilde. No note of day 4 speaks of it.",
+    "«akay'u», which the plan's comparison of day 5 names, has no line in the texts; it stands as unit 5 taught it."
+   ],
+   "doubts": "My own files:\n- Two sentence builds have only two tiles: a1u07d4.d6 [Máva][ndivepa] and a1u07d5.d6 [jaha][ja'u]. In both, a third tile would have been a free verb or object.\n- Three `point`s a reader might place elsewhere: a1u07d5.d6 (p2; could be read as a1u06d5.p2, Jaha and a ja- verb), a1u07d5.e3 [re]['u][se][pa] (p1; -se is day 3's), a1u07d6.d1 (what «oĩ heta» says, on a1u07d1.p1).\n- Keys with few lines in the texts: nda'úi 1, re'usépa 1, ohose 1, ndohoséi 1, pe'u 2, ro'u 2. «Atererese» (2 lines) is shown in a rule row of day 5.\n- Wrong options that rest on having no line: akaru with a food after it, a'u, o'u, roha'u, peha'u, jaha'u, a'use.\n- Test item 9: -gui can mean «de este» with a demonstrative; bare, as in «peteĩ kílo kesúgui», it is the plan's wrong form.\n- a1u07d4.c1: the key «che sy ndive» is four letters longer than the other two options, which are the comparison's own forms. In test item 13 the key is the only one-word option, as it would be in the plan's own set.\n- a1u07d6.d3 shares three of four options with a1u07d4.e1 (another key, another sentence); the stock of joined forms is small.\n- Day 5: the plan's wrong example «Jaha'u terere.» sits one space and one letter from the good «Jaha ja'u terere.»; I added a rule row to keep them apart.\n- The note of hendive names hendivekuéra (60 lines), which the plan does not list.\n\nDays 1 to 3, read again: nothing wrong. Small remarks: the sound notes of days 1 and 2 have four sentences where the brief asks for two or three; in a1u07d1.e1 the explanation itself reads «Ndaipóri heta» and «Ndaipóri avei» as sentences, so only the scene rules them out; the clue of a1u07d3.d1 states the rule that answers it."
+  },
+  "checks": [
+   {
+    "half": "a",
+    "report": {
+     "summary": "Days 1 to 3 of unit 7 (/home/user/epu-u6/content/a1/parts/u07-d1.json, u07-d2.json, u07-d3.json, as committed at 8ab22d4) are sound, with one wrong option that should be replaced before they ship. I answered all 36 questions before reading the keys: every key is right, no second answer stands by the standard spelling, and each of the nine builds fits one order only.\n\n- **The one to fix:** «ajoguáse» in a1u07d3.d1 is refused as a misspelling, but keeping the root's accent before -se is the newspaper's regular spelling in the texts, which ruling 1.13 says is never offered as wrong.\n- **One known weakness:** five of the nine builds have two tiles.\n- **Two points of polish:** ko and pe in the listening of day 2, and a new word with no Spanish in a1u07d1.d4.\n- **The plan:** nothing in Guarani that is said departs from it. The only new said wording is the narrator's two Spanish lines in the listening of day 2.\n- **Where the writer left the plan, rightly:** the plan's test of «ndahaséi» against «ndahasei» in one question cannot be built, because tools/build-course.mjs (lines 26 and 93) refuses options that are equal once accents are folded. The writer asks the accent over four different verbs instead (a1u07d3.d1 and .d3).\n- **For the lead to know:** the sound step of day 3 plays aháta, ahase and ajapóta. That is the app's pick, and typing each pair the other way round gives the same word. Of the focus's two words only ahase is heard there; ndahaséi is recorded and never played in the step.\n\nThe earlier attempt left scripts and outlines in /tmp/claude-0/s/063964463969/scratchpad/unit-07/check-a but no notes and no result. Nothing a checker does here is harmful to repeat, so I re-ran each script and added my own. I changed nothing in /home/user/epu-u6 or /home/user/epu-; the worktree is clean.",
+     "issues": [
+      {
+       "id": "A",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d3.json · a1u07d3.d1 · options[1] «ajoguáse» and why[1]",
+       "severity": "ambiguous",
+       "what": "The drill refuses «ajoguáse» as a wrong spelling («Ajoguáse guarda la tilde de ajoguáta. Pero -se sí se lleva el acento…»). Keeping the root's accent before -se is the regular spelling of the newspaper in the texts, and ruling 1.13 opens by saying that a newspaper spelling is never offered as wrong. The writer looked up the word (0 lines) and not the pattern; the same writer kept «asúka» out of the wrong options of day 1 for this very reason.",
+       "evidence": "Scripts se_pairs.py and se_abc.py in /tmp/claude-0/s/063964463969/scratchpad/unit-07/check-a: 36 distinct verb forms, 41 occurrences, keep the root's accent before -se; 40 are in joja:abc and 1 in joja:seminario. Examples: oikése 2, oipe'áse 2, he'íse 2, oúse («Médicos ImaHelps-gua oúse jey Paraguáipe» = «desean volver a Paraguay»), omba'apóse («Mitãpyahu omba'apóse» = «El joven hoy quiere trabajar»), amombe'úse, ajerurése. Inside abc: 40 occurrences with the accent against 56 without, and many of those 56 end in a nasal vowel, which takes no acute, or are not this ending (he'ise 5, japonese 2). Every other source: 1 with against 295 without, so the spelling the day teaches (ahase) is sound. In the negative abc writes both accents (ndoikuaáséi, nde'íséi, 1 each), so «ndojapósei» in a1u07d3.d3 is not its spelling and can stay. Plan 1.7 counts amombe'use 3 and ajerurese 2 without naming amombe'úse and ajerurése beside them; 1.13 and the list for a native teacher (section 6) are silent on it.",
+       "fix": "Replace the option and its why; the rest of the item stays. options[1]: «ajogua-se». why[1]: «El guion es para un nombre en castellano, como Ramona-pe (unidad 5). Con un verbo guaraní, -se va pegado y sin guion: ajoguase.» A verb with -se after a hyphen has 0 lines, and -se written apart has 0. I tried this text in a second scratch copy (/tmp/claude-0/s/063964463969/scratchpad/unit-07/check-a/copy2) and «node tools/build-course.mjs --check» passes. Also add one line to plan 1.13 and to the list for a native teacher: the root's accent kept before -se (oikése, oúse), the newspaper's spelling, is never a wrong option or a refused spelling."
+      },
+      {
+       "id": "B",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d1.json · a1u07d1.d5, a1u07d1.d6, a1u07d1.e3; u07-d2.json · a1u07d2.d5, a1u07d2.d6",
+       "severity": "weak",
+       "what": "Five of the nine builds have two tiles, and all three builds of day 1 do. With two tiles the bank can only be the answer turned round, so each is solved by tapping the right tile and then the left. In a1u07d1.d5 the capital of «Itaugua» also shows which tile is first.",
+       "evidence": "Tiles: Itaugua + pe, opa + ma, oĩ + pa, kílo + kumanda, hepy + eterei; bank [1, 0] in all five. /home/user/epu-u6/notes/REVIEW-NEEDED.md records the same weakness for units 2, 4 and 6 (line 1081: «Builds of two tiles, which are a coin toss»); unit 6 has 4 in 18, unit 7 has 7 in 18. I looked for longer builds that are safe and found none for day 1: its forms are whole words (Ndaipóri is not taken apart), and in each sentence I tried another order is in the texts (oĩ heta 23 against heta oĩ 11, oĩ avei 59 against avei oĩ 8; the place and the time word open or close the sentence). The writer's notes say the same («No sentence build: every other order is attested»).",
+       "fix": "No change to the items that I can stand behind. Name the five in the unit 7 notes of notes/REVIEW-NEEDED.md, as was done for unit 6, so that a teacher who confirms a longer form can give day 1 a real build."
+      },
+      {
+       "id": "C",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d2.json · skill.audio[1] and skill.audio[3] (clips a1u07d2.r1.l1 and .l3), beside a1u07d2.d3",
+       "severity": "polish",
+       "what": "In the listening Rosa calls the same fish «pe pira» in her first line and «ko pira» in her second. This is the day whose rule row 2 and whose drill a1u07d2.d3 make ko against pe the one right answer; the why that refuses ko there is «Ko es «este»: lo que está cerca de quien habla. El pan lo tiene el vendedor». Both lines are the plan's and both are good Guarani, and the item's question does not turn on it.",
+       "evidence": "audio: F «Mboýpa ovale pe pira?» · M «Diez mil.» · F «Ko pira hepyeterei!» · M «Ndahepýi! Ko pira ituicha.» (plan, day 2, «It might say»). a1u07d2.p1 rule row 2: «ko, lo que tenés cerca; pe, lo que está cerca de quien te escucha». The writer's notes hold the matching doubt about d3 («a speaker standing close might say ko»).",
+       "fix": "Leave the lines as the voice tried them and put the point on the list for a native teacher. If the lead wants Rosa to follow the day's own rule, her second line becomes «Pe pira hepyeterei!»; that is a new wording in something that is said, so the voice must try it first."
+      },
+      {
+       "id": "D",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d1.json · a1u07d1.d4 · q",
+       "severity": "polish",
+       "what": "Teresa's second sentence, «Oĩ ka'avo.», holds a word the learner has not met, and the scene does not give it in Spanish. Its card comes after the grammar lesson and no example of the two points has it. It is not needed for the answer; the learner finds out what it meant only in the why of the right option.",
+       "evidence": "My script (the words of each question against units 1 to 6 and the day's two points): ka'avo is in no string of units 1 to 6 and in neither point. The other new nouns in the questions of these days are given by the scene or by the Spanish line: kumanda in a1u07d1.d1 («si hay porotos»), ka'avo in a1u07d1.e3 (es «¿Hay verdura hoy?», which the build screen shows as its title), kure in a1u07d2.d2 («un chancho»).",
+       "fix": "Scene: «(Ana pide fruta. Teresa tenía, pero ^se acabó^, y le ofrece verdura.)» The rest of the item stays."
+      }
+     ],
+     "said_new": [
+      "/home/user/epu-u6/content/a1/parts/u07-d2.json · skill.audio[0] (clip a1u07d2.r1.l0, narrator, Spanish voice N): «En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?»",
+      "/home/user/epu-u6/content/a1/parts/u07-d2.json · skill.audio[5] (clip a1u07d2.r1.l5, narrator, Spanish voice N): «¿Qué dice Rosa del pescado?»"
+     ],
+     "found_right": "The three days are the plan's days, line for line. Two scripts agree on what is said: said.py reads the parts (82 said rows) and said2.py reads the app's own sound list, built in my scratch copy (94 rows with slow takes and joined dialogues). Every example, word, pair, sound note, reading and listening line is the plan's, in its order and voice.\n\n- **By place:** titles equal the syllabus and each words.sound.focus equals content/levels.json codepoint for codepoint (3 of 3). Rounds and missions are those of plan 5.4: day 1 «Oĩpa mbujape?» · «Ndaipóri mbujape.» · «Oĩ heta yva.», mission a1u07d1.p1.x0; day 2 «Mboýpa ovale ko kesu?» · «Ko kesu hepy.» · «Mboýpa ovale pe vosa?», mission a1u07d2.p1.x0; day 3 «Ahase távape.» · «Mba'épa rejapose ko pyhare?» · «Ajoguase peteĩ kamisa.», mission a1u07d3.p1.x1. The review day takes a1u07d1.p2.x3 and a1u07d3.p2.x3 as planned.\n- **Week test:** its three heard items have the brief's form and the plan's lines and voices.\n- **Shape:** the content check passes with no warning for unit 7. Counts, labels (all with precedent), areas, blanks, support marks and build fields hold; the right answers sit in positions 6/9/6/6 over 27 choices; the page says 15 minutes for each day (941, 981 and 945 seconds).\n- **Points:** all 30 grammar questions are filed on the page I would choose, including a1u07d1.d5 on a1u03d5.p2 and a1u07d2.d3 on a1u04d3.p1.\n- **Rulings:** nothing that ruling 1.13 names is a wrong option, a bad form or a refused spelling; no by-rule form is a key; no voice rule is broken.",
+     "not_checked": "- **No native speaker and no clip heard.** Three things only a teacher can settle:\n  - «Oĩ.» alone as the yes is the key of a1u07d1.e2 and Teresa's line in a dialogue. My script bare_oi.py finds no line of the texts with it alone; it rests on the plan's ruling that the yes is the verb again.\n  - «Ndaha'éi hepy» as wrong is the plan's bad form. The texts have ndaha'éi before nouns, -va forms and Spanish adjectives, and never before a bare Guarani quality.\n  - The order -i before -se has one press line (nomoapañuãise) against 54 occurrences in -séi. The two negative builds of day 3 treat it as wrong and I left that.\n- **Voice step not done yet.** /home/user/epu-u6/sound/silent.json names no unit 7 row. The plan wants three rows without audio: a1u07d2.w.kilo, a1u07d2.w.vosa and the example a1u07d2.p1.x3. Run in my scratch copy, tools/sound-list.mjs lists all three as clips for the woman's voice.\n- **Days 4 to 6 and the week test were not read.** I checked only their rounds and missions and the test's three heard items, by script.\n- **The app's screens were not opened and the suites in check/ were not run.** They name no unit 7 item yet; the two questions filed with a whole id will need entries in the page list of check/flows-test.js.\n- **The texts are small and mostly press**, so a count of 0 is weak evidence.\n- **What I wrote, all under /tmp/claude-0/s/063964463969/scratchpad/unit-07/check-a:** forms.py, forms.txt, after.py, shape2.py, teach-u01.txt, said2.py, targets3.mjs, targets4.mjs, bare_oi.py, copy2 (the second copy holding the tried fix), and copy/sound/A1 (the list written by the tool I ran inside the copy). Re-running the earlier attempt's extract.py and said.py rewrote its strings.tsv and said.json with the same content.\n- **Nothing was committed, pushed or sent outside.**"
+    }
+   },
+   {
+    "half": "b",
+    "report": {
+     "summary": "Independent check of unit 7, days 4, 5, the review day and the week test (/home/user/epu-u6/content/a1/parts/u07-d4.json, u07-d5.json, u07-d6.json, u07-test.json), at commit 41aa8e7. I changed nothing in /home/user/epu-u6 or /home/user/epu- (git status clean before and after; no file there is newer than the writer's last commit). My scripts and notes are in /tmp/claude-0/s/063964463969/scratchpad/unit-07/check-b/w.\n\nResult: no wrong key and no wrong Guarani form offered as right. Thirteen findings: 2 wrong statements, 1 ambiguous note, 5 weak points, 5 matters of polish.\n- Wrong: the review day's tembi'u card cuts the word «tem-bi-'U», against the syllable rule unit 5 teaches; the explanation of a1u07t.13 gives a false rule («suelto va solo después de un nombre»).\n- Ambiguous: the hendive card says «No se arma con ha'e: es una palabra aparte», against the day's own rule row.\n- Weak: a1u07t.13 keys hendive where the plan says chendive, and chendive is the key of no question in the unit; day 4's rule row says -pe turns to -me «con una palabra nasal»; the two-tile build a1u07d4.d6 shows its first tile with a capital (1 build of 48); the reading question of day 5 is answered in Spanish by the day's words intro and by its last drill item; a1u07t.8 is day 1's example word for word and is heard again in a1u07t.18.\n\nSaid lines: every one of the 75 Guarani lines a voice says is the plan's, letter for letter; the only said wording that is not the plan's is the Spanish narrator's two lines in the listening of day 4.\n\nBeyond the plan, looked up and standing: rule row 4 of a1u07d4.p1, one ndive for two persons («che aiko che ru ha che sy ndive» and 2 more lines), which a1u07d6.d6 asks; hendivekuéra (60 lines), hoy'u (11), ñanendive (3) and penendive (3), named in notes or a rule row. The test's reading is the writer's own text: each word is taught and each form has lines (opytáta 13, ndohoséi 1, «apyta ógape» 1), but «opytáta ógape» and «Oĩpa so'o ko árape?» have no line as they stand.\n\nThe earlier, interrupted attempt left scripts and listings in check-b and no findings. I ran its scripts again and redid the said-lines listing with my own. This task has no step that must not happen twice (nothing is written outside the scratch folder and nothing is sent), so nothing was left undone for that reason.",
+     "issues": [
+      {
+       "id": "B1",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d6.json · words.words[7] (id tembiu, «tembi'u») · note",
+       "severity": "wrong",
+       "what": "The card cuts the word as «tem-bi-'U»: a syllable closed by m, and the letter mb cut in two. The course teaches the opposite.",
+       "evidence": "The note ends «Lleva puso: tem-bi-'U.» Unit 5 day 2 has the sound focus «Cada sílaba termina en vocal: arambosa, añeno» and the note «En guaraní ninguna sílaba termina en consonante: mb, nd, ñ y el puso abren la sílaba, nunca la cierran. Por eso se corta a-ra-mbo-sa, no «a-ram-bo-sa»». The same review day's mbujape card says «mb, que es una sola letra: mbu-ja-PE», and day 4 has «che-ndi-VE». Script w/splits.py: of 118 splits with a stressed syllable in capitals in units 1 to 7, this is the only one with a syllable that ends in a consonant.",
+       "fix": "note: «Del día 5. «Lo que se come»: adentro está 'u, el verbo de ha'u y ja'u. Lleva puso: te-mbi-'U.»"
+      },
+      {
+       "id": "B2",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-test.json · a1u07t.13 · explain",
+       "severity": "wrong",
+       "what": "A false rule in the reason: «\"Ha'e ndive\", suelto, no se escribe: suelto va solo después de un nombre, como en Tania ndive.» ndive stands apart after more than a noun. The key itself (hendive) is right.",
+       "evidence": "Day 4 itself writes ndive apart after máva: the card «Máva ndivepa?», two examples, and a1u07d4.d6, whose explanation says «Ndive va detrás de máva como detrás de cualquier persona». The texts have «ore ndive» (2 lines), «ne ndive» (1) and «ñande ndive» (1), which rulings 1.8 and 1.13 say are never to be refused; «solo después de un nombre» refuses them. Content brief, rule 2: a reason never teaches something that is not true in general.",
+       "fix": "Cut the clause. explain: «Con che, nde y ha'e, ndive se pega y es una sola palabra. Con ha'e, además, cambia: hendive, «con él» o «con ella». Genaro oñembosarái hendive: Genaro juega con ella. «Ha'e ndive», suelto, no se escribe. Las otras dos tampoco van sueltas, y son de otra persona: «conmigo» es chendive, y «con vos», nendive.» (If B3 is taken, its explanation replaces this one.)"
+      },
+      {
+       "id": "B3",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-test.json · a1u07t.13 · q, options, answer",
+       "severity": "weak",
+       "what": "The plan's test question for day 4 point 2 asks chendive; the file asks hendive. As a result chendive, the form in the day's title and sound focus, its first word to spell and a phrase of its round, is the right answer of no question in the whole unit.",
+       "evidence": "Plan, unit 7 week test: «day 4 point 2: chendive; the wrong options are «che ndive», «nde ndive» and «ha'e ndive» and no others». Script over days 1 to 6 and the test: chendive is the key nowhere and a wrong option in a1u07d4.c1, a1u07d4.d1 («chendive ra'y»), a1u07d4.d3 and a1u07d4.e1; nendive is the key twice (a1u07d4.d3, a1u07d6.d3), hendive twice (a1u07d4.d4, a1u07t.13), orendive once (a1u07d4.e1).",
+       "fix": "Ask chendive in a sentence that is not the lesson's «Rejútapa chendive?». q: «Tania dice: «Mi abuelo juega conmigo.»\\nTania: Che ramói oñembosarái (   ).» options: [«che ndive», «chendive», «nde ndive», «ha'e ndive»], answer 2 (the same position, so the test keeps 5 keys in each position). explain: «Con che, nde y ha'e, ndive se pega y es una sola palabra: con che, chendive, «conmigo». Che ramói oñembosarái chendive: mi abuelo juega conmigo. «Che ndive», suelto, no se escribe. Las otras dos tampoco van sueltas, y son de otra persona: «con vos» es nendive, y «con él» o «con ella», hendive.» If the lead keeps hendive, take B2's explanation and note the departure from the plan in REVIEW-NEEDED."
+      },
+      {
+       "id": "B4",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d4.json · words.words[2] (id hendive) · note",
+       "severity": "ambiguous",
+       "what": "The card says «No se arma con ha'e: es una palabra aparte, y la h suena.» The day's rule says hendive is ha'e joined to ndive, and «palabra aparte» is the day's term for ndive written apart, so the card can be read as saying the opposite of what it means.",
+       "evidence": "a1u07d4.p2, rule row 1: «Con che, nde y ha'e, ndive se pega y hace una sola palabra» with «ha'e + ndive → hendive»; its watch note: «che, nde y ha'e se pegan a ndive»; a1u07d4.d4, reason 1: «Ha'e no queda entero delante de ndive: los dos hacen una sola palabra, hendive»; a1u07t.13: «Con ha'e, además, cambia: hendive». «palabra aparte» stands 8 times in the day: 7 times for ndive written apart («Después de un nombre, ndive es una palabra aparte: che sy ndive»), once here for a joined word.",
+       "fix": "note: «Es el «con él» o «con ella»: no se dice ha'e ndive, sino hendive, en una sola palabra, y la h suena. Con varios: hendivekuéra, «con ellos».»"
+      },
+      {
+       "id": "B5",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d4.json · a1u07d4.p1 · connect[1].pos",
+       "severity": "weak",
+       "what": "The row recalls the change of -pe to -me as happening «con una palabra nasal». The course's rule goes by the last syllable, and «palabra nasal» is its term for something wider, which takes in memby: read with it, the row gives «membýme».",
+       "evidence": "The row: «No cambia nunca. No es como -pe, que con una palabra nasal pasa a -me (unidad 2)». Unit 2 day 3: «Si la última sílaba es nasal (vocal con ~, o junto a m, n, ñ), -pe se vuelve -me». Unit 5 day 5: «va -me si la última sílaba es nasal (~, m, n, ñ); si no, -pe. La mb no cuenta: memby lleva -pe». Unit 4 day 1 defines «palabra nasal» as «con ~, o con m, n, ñ, mb, nd, ng, nt», and this same day uses it so two rows further on: «delante de una palabra nasal nde pierde la d, como en ne memby». The row above has «che memby ndive» as its example.",
+       "fix": "pos: «No cambia nunca. No es como -pe, que después de una sílaba nasal pasa a -me (unidad 2)»"
+      },
+      {
+       "id": "B6",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d4.json · a1u07d4.d6 · tiles",
+       "severity": "weak",
+       "what": "A build of two tiles whose first tile is written with a capital: «Máva», «ndivepa». The capital says which tile opens the sentence, so the item asks nothing.",
+       "evidence": "Script w/firsttile.py: 48 builds of units 1 to 7 have a first tile that opens the sentence; 47 write it in lower case (mávapa, kuehe, máva, mboy, mba'e, re …) and show the capital in `full` only; this is the one with a capital. The screens show tiles as typed (project/Build.dc.html line 265: tiles = it.tiles.map((t) => C.plain(text(t)))); the answer check lowers case, so a lower-case tile passes (47 builds do).",
+       "fix": "tiles: [«máva», «ndivepa»]; `full` stays «{Máva ndivepa} ha'e oiko?»."
+      },
+      {
+       "id": "B7",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d5.json · a1u07d5.r1 (with words.intro and a1u07d5.d6)",
+       "severity": "weak",
+       "what": "The reading asks «¿Qué van a hacer después de comer?» and the day has already answered it twice in Spanish before the learner reaches the passage. Only one option names tereré, so no reading is needed.",
+       "evidence": "words.intro: «Primero la mesa, con la comida de las fiestas; después, la ronda de tereré en el patio.» a1u07d5.d6, the drill's last item, same people and same Sunday: scene «(Después del almuerzo, Ana invita a Moisés al patio.)», es «Ana: Después vamos a tomar tereré al patio.» The key is «Tomar tereré en el patio.»; the other options are «Tomar mate en la cocina.», «Comer mbeyú en el patio.», «Ir a la casa de la abuela.» Unit 6 had the same fault and mended it (REVIEW-NEEDED, unit 6: «the words check of the same day says in Spanish that Juan goes to the pueblo «mañana». The four options now hold a day and a moment each, so the passage is needed»).",
+       "fix": "Three small changes. (1) words.intro: «Domingo, en lo de doña Ramona. Primero la mesa, con la comida de las fiestas; después, la ronda de tereré. Tocá cada palabra.» (2) a1u07d5.d6, another place: before «(En la escuela, Ana invita a Moisés a su casa.)\\nAna: Upéi», after «terere che rógape.», full «(En la escuela, Ana invita a Moisés a su casa.)\\nAna: Upéi {jaha ja'u} terere che rógape.», es «Ana: Después vamos a tomar tereré a mi casa.» («Jaha che rógape» has 1 line.) (3) a1u07d5.r1, options that need the passage: [«Tomar tereré en el patio.», «Tomar tereré en la cocina.», «Tomar mate en el patio.», «Comer mbeyú en el patio.»], answer 1, short [«Tereré en el patio», «Tereré en la cocina», «Mate en el patio», «Mbeyú en el patio»], why: [«Ana escribe Upéi jaterere korapýpe: «después tomamos tereré en el patio».», «Tereré sí, pero no en la cocina: Ana escribe korapýpe, «en el patio».», «En el patio sí, pero no toman mate: Ana escribe jaterere, «tomamos tereré», y hay agua fría, y ho'ysã.», «El mbeyú es parte de la comida: Re'usépa mbeju?, «¿querés comer mbeyú?». En el patio se toma tereré.»]. The key in place 1 also breaks the run of B12."
+      },
+      {
+       "id": "B8",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-test.json · a1u07t.8",
+       "severity": "weak",
+       "what": "The question asks day 1's own sentence word for word, as the plan words it, and the same sentence is heard again ten questions later in the same test.",
+       "evidence": "«Ndaipóri mbujape.» is the key of a1u07t.8; it is example a1u07d1.p2.x0, a rule row and a phrase of day 1's round (6 strings of day 1), and the wrong option «Noĩi mbujape.» is day 1's `bad`. a1u07t.18 says «Ndaipóri mbujape. Mba'épa reipota?» (the plan's heard line, which must stay). Unit 6's test had the same and was mended (REVIEW-NEEDED, unit 6: «Items 9, 10 and 11 were the lessons' own sentences, as the plan words them; each now has another place … with the plan's key and wrong options»).",
+       "fix": "Another thing of the week, with the plan's key form and wrong forms. q: «En el puesto de Teresa _no hay verdura_. ¿Cómo lo dice Teresa?» options: [«Noĩi ka'avo.», «Ndaipóri ka'avo.», «Ndaha'éi ka'avo.», «Oĩ ka'avo.»], answer 2. explain: ««No hay» es Ndaipóri, una palabra aparte, y va delante de la cosa: Ndaipóri ka'avo. No se arma con el «no» de la unidad 2 sobre oĩ: «noĩi» no se dice. Ndaha'éi es «no es»: Ndaha'éi ka'avo sería «no es verdura». Y Oĩ ka'avo dice lo contrario: «hay verdura».» («ndaipóri ka'avo» has 2 lines; the unit does not have the sentence yet.)"
+      },
+      {
+       "id": "B9",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d5.json · a1u07d5.d6 and u07-d4.json · a1u07d4.d6",
+       "severity": "polish",
+       "what": "Two builds of two tiles, the kind unit 6 lists as a coin toss. In a1u07d5.d6 (jaha, ja'u) the hint also names the order: «Primero jaha, que invita.»",
+       "evidence": "REVIEW-NEEDED, unit 6: «Builds of two tiles, which are a coin toss: a1u06d2.d6 …, a1u06d3.d6 …, a1u06d5.d5 …, a1u06d5.e3». Neither build can take a third tile: ruling 1.13 keeps a time word (upéi) out of the tiles; «terere» before the verb, and «ha'e oiko» against «oiko ha'e», are orders I cannot call wrong.",
+       "fix": "Leave both at two tiles and list them with unit 6's four in REVIEW-NEEDED. For a1u07d5.d6 a hint that does not give the order: «Los dos verbos llevan ja-. Pensá cuál invita y cuál dice qué van a hacer.»"
+      },
+      {
+       "id": "B10",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d4.json · a1u07d4.p2 · watch.note",
+       "severity": "polish",
+       "what": "The note names ha'e, then says «Con ha'e pasa lo mismo», as if ha'e had not been named.",
+       "evidence": "«Uno deja che entero y escribe ndive aparte, como con un nombre. Pero che, nde y ha'e se pegan a ndive. Con ha'e pasa lo mismo: no es «ha'e ndive» sino hendive, como en Tania oĩ hendive.»",
+       "fix": "«Uno deja che entero y escribe ndive aparte, como con un nombre. Pero che y nde se pegan a ndive: chendive, nendive. Con ha'e pasa lo mismo: no es «ha'e ndive» sino hendive, como en Tania oĩ hendive.»"
+      },
+      {
+       "id": "B11",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d4.json · a1u07d4.d2 · options",
+       "severity": "polish",
+       "what": "The four Spanish options are written inside «…». No other «Qué significa» question of the course does that.",
+       "evidence": "Script over units 1 to 7: 31 grammar questions labelled «Qué significa»; 30 give plain options («Mi hijo va a la escuela.», «Que hoy hay muchas.»); a1u07d4.d2 alone has «Voy al pueblo con mi hijo.» with the angle quotes in the option text.",
+       "fix": "options: [«Voy al pueblo con mi hijo.», «Mi papá va al pueblo conmigo.», «Mi hijo va al pueblo con mi papá.», «Mi hijo va a la casa de mi papá.»] written without the angle quotes."
+      },
+      {
+       "id": "B12",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d4.json, u07-d5.json, u07-d6.json · c1 and r1 · answer",
+       "severity": "polish",
+       "what": "In unit 7 the comparison's check has its key in the last place in five days of six, and in days 4, 5 and 6 both the check and the skill question are keyed 3. The screens do not shuffle options.",
+       "evidence": "Script w/positions.py. Unit 7, c1: 3, 3, 2, 3, 3, 3; r1: 2, 2, 2, 3, 3, 3. Unit 5, c1: 2, 3, 2, 2, 1, 2. Unit 6, c1: 2, 2, 1, 3, 2, 2. No shuffle in project/Compare.dc.html, Drill.dc.html, Exam.dc.html, Reading.dc.html, Listening.dc.html (grep).",
+       "fix": "Move two of the three keys, with their reasons. a1u07d4.c1: options [«che sy ndive», «che sýpe», «chendive»], answer 1, why in the order 3, 1, 2 of the present ones. a1u07d5.c1: options [«Akaru», «Ha'u», «Akay'u»], answer 2, why in the order 1, 3, 2. With B7, a1u07d5.r1 is keyed 1."
+      },
+      {
+       "id": "B13",
+       "where": "/home/user/epu-u6/content/a1/parts/u07-d5.json · a1u07d5.e2 · explain",
+       "severity": "polish",
+       "what": "The explanation gives akaruse a meaning as a fact («Akaruse es «quiero comer», pero sin decir qué»). The form has no line, and the plan has put the question to a native teacher.",
+       "evidence": "lookup.py: akaruse 0 lines. Plan 1.7: «Not found (by rule, never a key): akese, akaruse …»; plan section 6, item 8: «akese, akaruse and rehosépa have no line. Are they as ordinary as they look?» It is a wrong option here, which the plan allows; only the sentence that explains it asserts the form.",
+       "fix": "In the explanation, replace that sentence with: «Akaruse sópa tampoco va: akaru es comer sin decir qué, y no lleva la cosa detrás.»"
+      }
+     ],
+     "said_new": [
+      "a1u07d4.r1 · audio line 1 · narrator, Spanish voice: «Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?»",
+      "a1u07d4.r1 · audio line 6 · narrator, Spanish voice: «¿Con quién va a venir Rosa?»"
+     ],
+     "found_right": "The Guarani is the plan's. Two scripts (the earlier attempt's said_new.py and my own w/said_mine.py) list 77 said lines: the 75 Guarani ones stand letter for letter in the plan's section for their day, with the plan's speakers and voices, and no plan line is missing. The app's own code, run in node on a build written to my scratch folder, gives the plan's rounds and missions for days 4, 5 and 6 and 15 minutes for each day; titles and sound foci equal content/levels.json.\n\nI answered all 56 questions before reading the keys and reached the same key each time, tried the other tile orders of the eight builds, and placed the 38 grammar questions on the same page as the file. Every form I looked up has the count the plan gives. Ruling 1.13 holds item by item, the voice rules hold (no line over 7 words; the one woman's line that opens with re- is the plan's tried exception), every back-reference to an earlier unit is true, every word leaned on is taught, the cast agrees with plan 5.2, and `node tools/build-course.mjs --check` passes with only the two old warnings of units 1 and 3.",
+     "not_checked": "- No native speaker has read this, and I heard nothing: no clip exists for these lines yet, so how the voice says «he», «sópa», «guampa» or «Rejútapa chendive?» is untested here.\n- The screens were not opened in a browser. I read the code of the build screens and ran gn-course.js's own functions (sayings, mission, daySeconds) in node.\n- Forms that rest on the plan's ruling alone, by rule or on one line: «Máva ndivepa reiko?», «Aiko che año», akaruse, re'usépa (1), nda'úi (1), ho'use (1), ohose (1), ndahaséi (1), pe'u (2), he'u (1). The plan's claims that a form is wrong (akaru with a food, «aipota aha», «noĩi», «a'u», «che ndive») rest on its absence from the texts.\n- Whether a native would accept a refused tile order such as «Aipota asuka mbohapy kílo» (a1u07d6.d5). The texts have number, kilo, thing in every line of that kind, and one «garrafa 10 kilogramo».\n- Days 1 to 3 were read as context only: for the `point` ids, the cross-references and the answer positions.\n- tools/assemble-unit.mjs was not run, because it writes into the repo; content/a1/u07.json was only compared with the parts (equal). The test suites (check/flows-test.js and the others) were not run. build-course.mjs was run twice: with --check in place, and once with GN_OUT set to my scratch folder so the app's code could be loaded.\n- Spanish spelling was checked by eye and through a list of the 121 words these four files have and no earlier lesson has; no spell checker is installed.\n- The fixes I propose are not built or tested: after any of them the unit must be assembled and checked again."
+    }
+   }
+  ],
+  "fixed": {
+   "summary": "Unit 7 is fixed, built, committed and backed up. Of the two checkers' 17 issues, 16 were taken and one (b-B3) was not. Each was decided on a lookup of my own in the texts.\n\nWhat changed, by file (all in /home/user/epu-u6):\n- content/a1/parts/u07-d1.json: a1u07d1.d4's scene now says Teresa offers greens (a-D).\n- content/a1/parts/u07-d3.json: a1u07d3.d1 no longer offers one newspaper's spelling «ajoguáse» as wrong; «ajogua-se» stands there with a new reason (a-A).\n- content/a1/parts/u07-d4.json: «después de una sílaba nasal» in row 2 of point 1 (b-B5); the mistake note of point 2 names chendive and nendive before hendive (b-B10); a1u07d4.c1 key moved to place 1 (b-B12); a1u07d4.d2 options without «» (b-B11); a1u07d4.d6 tile «máva» in lower case (b-B6); the hendive card's note shows the wrong form inside «» (b-B4).\n- content/a1/parts/u07-d5.json: the reading's answer is no longer given in Spanish before the passage: the words intro drops «en el patio», the build a1u07d5.d6 has another scene and ending («Upéi jaha ja'u terere che rógape.») and a hint that no longer gives the order, and a1u07d5.r1 has four options of a drink and a place each, key 1 (b-B7, b-B9); a1u07d5.c1 key moved to place 2 (b-B12); a1u07d5.e2's explanation refuses «Akaruse sópa» without giving it a meaning (b-B13).\n- content/a1/parts/u07-d6.json: te-mbi-'U (b-B1).\n- content/a1/parts/u07-test.json: item 8 asks «Ndaipóri ka'avo.» instead of the lesson's own sentence (b-B8); item 13's explanation loses the false rule (b-B2).\n- content/a1/u07.json: assembled again.\n- notes/PLAN-a1-u06-u08.md: the root's accent before -se joins ruling 1.13, and section 6 item 8 asks the teacher which spelling to write (a-A).\n- notes/REVIEW-NEEDED.md: the section «## A1 unit 7, «En el mercado y en la mesa»» appended (305 lines, 15 things to settle first). a-B, a-C and the two-tile part of b-B9 changed no item and are recorded there.\n\nNo example was changed or moved, so the rounds and missions still equal the plan's section 5.4. After the fixes my read-only script found no option fault, all 18 builds matching, and nothing said beyond the plan's lines except the four narrator lines. The blind-solve files are written: 92 questions (74 to choose, 18 to build) and their keys, in two folders.",
+   "accepted": [
+    "a-A",
+    "a-B",
+    "a-C",
+    "a-D",
+    "b-B1",
+    "b-B2",
+    "b-B4",
+    "b-B5",
+    "b-B6",
+    "b-B7",
+    "b-B8",
+    "b-B9",
+    "b-B10",
+    "b-B11",
+    "b-B12",
+    "b-B13"
+   ],
+   "rejected": [
+    {
+     "id": "b-B3",
+     "why": "As proposed it cannot be built: the build compares options without spaces and accents, so «che ndive» and «chendive» are one option («options repeat»); without «che ndive» a chendive item is answered by the person alone, weaker than the item that stands, so a1u07t.13 keeps hendive with the plan's three wrong options and b-B2's mended explanation, and the departure from the plan is in REVIEW-NEEDED."
+    }
+   ],
+   "build": "node tools/assemble-unit.mjs a1 7\na1/u07.json: days 1, 2, 3, 4, 5, 6; test 20 items\n\nnode tools/build-course.mjs --check (last lines)\nextra/speaking.json: ok\nextra/typing.json: ok\n\n2 warning(s):\n  ! a1/u01.json day 4.grammar.points[0]: no example of this form can be said: the day's «Decir» round never asks for \"-pa\" (an example that is one speaker's single line would be taken)\n  ! a1/u03.json day 4.grammar.points[1]: no example of this form can be said: the day's «Decir» round never asks for \"piko · Héẽ / Nahániri / na-…-i\" (an example that is one speaker's single line would be taken)\n\nContent checks passed.\n\nBoth warnings are on units 1 and 3 and were there before this work; none is on unit 7. The full build (node tools/build-course.mjs) ended «Content checks passed; level files written to /home/user/epu-u6/project», and node tools/blind-export.mjs printed «655 questions exported (521 choice, 134 build, 0 spell)».",
+   "blind_questions": "/tmp/claude-0/s/063964463969/scratchpad/unit-07/blind/questions.json",
+   "blind_keys": "/tmp/claude-0/s/063964463969/scratchpad/unit-07/keys/keys.json",
+   "head": "a3bf93ae44f13bd236f3c073692749f6dfce4b4e on branch units-6-8 in /home/user/epu-u6: «Unit 7 after the two checkers: sixteen of their seventeen issues taken» (27 Dec 2026, 06:03 UTC; nine files, nothing under docs/, project/ or sound/; working tree clean after «git checkout -- project»)",
+   "pushed": "Accepted. «git push -q -f origin HEAD:refs/heads/epua-wip/units» exited 0, and «git ls-remote origin refs/heads/epua-wip/units» reads a3bf93ae44f13bd236f3c073692749f6dfce4b4e, the same as HEAD. The remote also printed a notice that the repository has moved to a new location; the push went through all the same.",
+   "said_new": [
+    "a1u07d2.r1, skill.audio[0] (narrator, Spanish voice; also item.script[0]): «En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?»",
+    "a1u07d2.r1, skill.audio[5] (narrator, Spanish voice; also item.script[5]): «¿Qué dice Rosa del pescado?»",
+    "a1u07d4.r1, skill.audio[0] (narrator, Spanish voice; also item.script[0]): «Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?»",
+    "a1u07d4.r1, skill.audio[5] (narrator, Spanish voice; also item.script[5]): «¿Con quién va a venir Rosa?»"
+   ],
+   "for_the_lead": "1. SAID LINES. The four narrator lines in said_new are the only things said that the plan does not have, and they are needed: the plan gives no narrator wording for the two listenings. No new Guarani word or wording is said. None of my fixes touched an example, a card's word, a pair or a heard line, so no clip changes because of them.\n\n2. THE PLAN WAS EDITED (notes/PLAN-a1-u06-u08.md), for a-A. Ruling 1.13 has a new bullet: the root's accent kept before -se (oikése, oúse, omba'apóse) is one newspaper's spelling (36 forms written 41 times, 40 of them in abc) and is never offered or refused; section 6 item 8 asks the teacher which to write. Unit 8's writers should read it.\n\n3. b-B3 NOT TAKEN: chendive is the right answer of no item. The plan's test item for day 4 point 2 (chendive against «che ndive», «nde ndive», «ha'e ndive») cannot be written as a choice, because the build folds «che ndive» and chendive into one option. Asking it needs either the build to keep the space for such a pair (your tool) or another kind of item. chendive is still said in the round, a card, a pair, a word to spell, and a wrong option three times.\n\n4. WHERE I LEFT THE CHECKERS' OR THE PLAN'S WORDING.\n- b-B7: the new scene of the build a1u07d5.d6 is «En el mercado», not the school the checker proposed: Moisés is the doctor and is never at the school.\n- b-B4: the note of the hendive card is my wording.\n- b-B8: a1u07t.8 now asks «Ndaipóri ka'avo.», where the plan's test line has mbujape. The heard line of a1u07t.18 is the plan's and still says «Ndaipóri mbujape.»; I did not touch it.\n- a-C: nothing said was changed. If a teacher says a buyer uses pe for what the seller holds, Rosa's second line in day 2's listening would become «Pe pira hepyeterei!», a new said wording the voice must try first.\n\n5. FOUND BEYOND THE 17 ISSUES AND NOT CHANGED (nobody objected; each is in REVIEW-NEEDED).\n- The plan's ruling 1.12 says akaru never takes a food. That holds for akaru (7 lines), but okaru has a thing right after it in three lines (one newspaper, two of Common Voice) and Apertium's dictionary has karu as a verb that takes an object. Five items refuse karu with a food: a1u07d5.c1, a1u07d5.d1, a1u07d5.e1, a1u07d5.e2, a1u07t.14. If a teacher says «Akaru chipa» is only less usual, those five refuse a good answer.\n- ka'avo, the day 1 card glossed «verdura» and now the noun of a1u07t.8, is mostly «planta» in the texts: of 24 lines with a Spanish side, 17 say planta or flora, 3 verdura or hortalizas, 3 ensalada (ka'avo jehe'a).\n- The review day's build a1u07d6.d5 (tiles mbohapy, kílo, asuka) lets a learner build «Aipota asuka mbohapy kílo.» and be told it is wrong, though the unit never offers the thing-first order as wrong because nothing rules it out. Putting asuka in the fixed text would close it, at the cost of one more two-tile build.\n- Seven of the 18 builds have two tiles (a1u07d1.d5, a1u07d1.d6, a1u07d1.e3, a1u07d2.d5, a1u07d2.d6, a1u07d4.d6, a1u07d5.d6), and in five the drill's hint names the order. The writers and both checkers found no longer build they could stand behind.\n- «ndivepa» is written without an accent throughout, as the texts have it (6 lines, ndivépa none), against the course's own rule in a1u03d5.p2 (ikatúpa). No note of day 4 speaks of it.\n- a1u07d5.r1's key shares a half with each of two wrong options (the checker's own four options).\n\n6. REVIEW-NEEDED. The unit 7 section is appended at the end of notes/REVIEW-NEEDED.md. Its header says that no solver and no auditor had read the unit when it was written: update it after the blind solve and the audit. I did not touch the file's opening paragraph, which sums up the units.\n\n7. KEYS. Three keys moved: a1u07d4.c1 (3 to 1), a1u07d5.c1 (3 to 2), a1u07d5.r1 (3 to 1). The comparison check is now keyed 3, 3, 2, 1, 2, 3 over the six days and the skill question 2, 2, 2, 3, 1, 3. The week test is unchanged, five keys in each place.\n\n8. BLIND SOLVE. Give the solver only /tmp/claude-0/s/063964463969/scratchpad/unit-07/blind/questions.json. Its fields are id, kind, context, q, options, passage, script, join, es, before, after and tiles_shuffled: no answer, reason, hint or key, and no build's tiles stand in the answer's order. The solver must not see:\n- /tmp/claude-0/s/063964463969/scratchpad/unit-07/keys/\n- /tmp/claude-0/s/063964463969/scratchpad/unit-07/fix/ (my notes hold the decisions and the keys)\n- the folders check-a, check-b, wa, wb and the files write-a.md, write-b.md beside them\n- /home/user/epu-u6/blind/, where the export wrote the whole course's questions and keys side by side\n- the repository's content/ folder."
+  },
+  "solved": {
+   "answers": [
+    {
+     "id": "a1u07d1.c1",
+     "answer": "3. oĩ",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.d1",
+     "answer": "2. Oĩpa",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.d2",
+     "answer": "4. Ndaipóri",
+     "sure": "sure",
+     "note": "One right answer, but two flaws in the options. (1) They are capitalised although the gap is in mid-sentence (Ko árape ndaipóri sevói). (2) «Noĩi» is not a Guarani form: the negative of oĩ is noĩri (texts: noĩi 0 lines; noĩri, noĩriha, noĩriva 6 lines), and noĩri is itself used for «no está / no hay» (libro_td: «noĩri ta'angamyikuéra»). So the distractor is wrong only by its spelling; written right it would be a second defensible answer."
+    },
+    {
+     "id": "a1u07d1.d3",
+     "answer": "1. oĩ",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.d4",
+     "answer": "3. Opáma.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.d5",
+     "answer": "Itaugua pe",
+     "sure": "sure",
+     "note": "The joined tiles read «Itauguape»; the word is written Itauguápe (a1u07t.19 writes it so): the acute is on neither tile. With two tiles, one of them capitalised, there is nothing to decide."
+    },
+    {
+     "id": "a1u07d1.d6",
+     "answer": "opa ma",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.e1",
+     "answer": "4. mba'eve",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.e2",
+     "answer": "1. Oĩ.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.e3",
+     "answer": "oĩ pa",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.k1",
+     "answer": "2. asuka",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d1.r1",
+     "answer": "2. Pan.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.c1",
+     "answer": "3. Mboýpa ovale?",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.d1",
+     "answer": "2. so'o",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.d2",
+     "answer": "3. hepy",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.d3",
+     "answer": "4. pe",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.d4",
+     "answer": "1. ndahepýi",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.d5",
+     "answer": "kílo kumanda",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.d6",
+     "answer": "hepy eterei",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.e1",
+     "answer": "1. Aipota mokõi kílo pira.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.e2",
+     "answer": "2. Ndahepýi.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.e3",
+     "answer": "nda hepy i",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.k1",
+     "answer": "4. pakova",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d2.r1",
+     "answer": "2. Que es carísimo.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.c1",
+     "answer": "2. Ahase",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.d1",
+     "answer": "3. ajapose",
+     "sure": "sure",
+     "note": "Answerable, but the hint can mislead: «sí se lleva el acento» is easily read as «lleva tilde», and that points to «ahasé», the one option with a written accent, which is wrong (a final stressed vowel is never marked). «La sílaba fuerte», the wording of a1u07d3.d3, would not have this problem."
+    },
+    {
+     "id": "a1u07d3.d2",
+     "answer": "4. ohose",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.d3",
+     "answer": "2. ndohoséi",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.d4",
+     "answer": "1. rejapose",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.d5",
+     "answer": "a jogua se",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.d6",
+     "answer": "nd aha se i",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.e1",
+     "answer": "4. Ajoguase ao.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.e2",
+     "answer": "1. Que Tomás no quiere hacer nada.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.e3",
+     "answer": "nd oho se i",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.k1",
+     "answer": "3. hũ",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d3.r1",
+     "answer": "2. Rosa.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.c1",
+     "answer": "1. che sy ndive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.d1",
+     "answer": "1. che ra'y ndive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.d2",
+     "answer": "3. Mi hijo va al pueblo con mi papá.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.d3",
+     "answer": "4. nendive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.d4",
+     "answer": "2. hendive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.d5",
+     "answer": "che ramói ndive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.d6",
+     "answer": "máva ndivepa",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.e1",
+     "answer": "2. orendive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.e2",
+     "answer": "1. Añemongeta Vicente ndive.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.e3",
+     "answer": "ne angirũ ndive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.k1",
+     "answer": "2. che rogaygua",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d4.r1",
+     "answer": "3. Con Teresa.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d5.c1",
+     "answer": "2. Ha'u",
+     "sure": "sure",
+     "note": "Right by the rule (karu takes no object, 'u does). But karu with an object is in the texts, if rarely: cv «Okaru ka'a.», «Okaru vícho ha yso.», «…mba'épa okaru hikuái», abc «okaru jopara ha matambre rykue» (4 of the 44 lines that have karu). So «Akaru mandi'o» is non-standard rather than impossible, and a native teacher may not reject it. The same holds for a1u07d5.d1, a1u07d5.e1, a1u07d5.e2 and a1u07t.14."
+    },
+    {
+     "id": "a1u07d5.d1",
+     "answer": "4. ho'u",
+     "sure": "sure",
+     "note": "The distractor «okaru» (heta kesu): see a1u07d5.c1, karu with an object does occur in the texts."
+    },
+    {
+     "id": "a1u07d5.d2",
+     "answer": "1. ha'u",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d5.d3",
+     "answer": "3. ro'u",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d5.d4",
+     "answer": "2. Jaterere",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d5.d5",
+     "answer": "nd a 'u i",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d5.d6",
+     "answer": "jaha ja'u",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d5.e1",
+     "answer": "4. Ja'u chipa guasu!",
+     "sure": "sure",
+     "note": "The distractor «Jakaru chipa guasu!»: see a1u07d5.c1, karu with an object does occur in the texts."
+    },
+    {
+     "id": "a1u07d5.e2",
+     "answer": "1. Ha'use sópa.",
+     "sure": "sure",
+     "note": "The distractor «Akaruse sópa.»: see a1u07d5.c1, karu with an object does occur in the texts."
+    },
+    {
+     "id": "a1u07d5.e3",
+     "answer": "re 'u se pa",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d5.k1",
+     "answer": "2. Heterei!",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d5.r1",
+     "answer": "1. Tomar tereré en el patio.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.c1",
+     "answer": "3. ndaipóri",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.d1",
+     "answer": "2. Que hoy hay muchas.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.d2",
+     "answer": "3. ndohoséi",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.d3",
+     "answer": "1. nendive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.d4",
+     "answer": "4. pe'u",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.d5",
+     "answer": "mbohapy kílo asuka",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.d6",
+     "answer": "che membykuéra ndive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.e1",
+     "answer": "1. hepyeterei",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.e2",
+     "answer": "2. Ha'u",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.e3",
+     "answer": "o ho se",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.k1",
+     "answer": "4. kamisa sa'yju",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07d6.r1",
+     "answer": "3. Queso y sal.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.1",
+     "answer": "3. mbujape",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.2",
+     "answer": "4. sal",
+     "sure": "sure",
+     "note": "The item has no question: only a Guarani sentence and four Spanish words, and nothing says which word is asked. It can be answered because juky = sal is the only option that translates a word of the sentence (sevói, cebolla, is not offered)."
+    },
+    {
+     "id": "a1u07t.3",
+     "answer": "2. plata",
+     "sure": "sure",
+     "note": "No question in the item, as in a1u07t.2: a sentence and four Spanish words. viru = plata is the only one that fits."
+    },
+    {
+     "id": "a1u07t.4",
+     "answer": "1. sapatu",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.5",
+     "answer": "2. oñondive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.6",
+     "answer": "3. tembi'u",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.7",
+     "answer": "4. oĩ",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.8",
+     "answer": "2. Ndaipóri ka'avo.",
+     "sure": "sure",
+     "note": "«Noĩi ka'avo.» again: noĩi is not a form. The negative of oĩ is noĩri, which can itself mean «no hay / no está»; see a1u07d1.d2."
+    },
+    {
+     "id": "a1u07t.9",
+     "answer": "1. peteĩ kílo kesu",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.10",
+     "answer": "4. ahase",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.11",
+     "answer": "3. ndahaséi",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.12",
+     "answer": "1. che sy ndive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.13",
+     "answer": "2. hendive",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.14",
+     "answer": "4. ha'u",
+     "sure": "sure",
+     "note": "The distractor «akaru» (so'o ha mandi'o): see a1u07d5.c1, karu with an object does occur in the texts."
+    },
+    {
+     "id": "a1u07t.15",
+     "answer": "3. Pescado, queso y pan.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.16",
+     "answer": "1. La carne.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.17",
+     "answer": "4. Samanta.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.18",
+     "answer": "2. Aipota chipa.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.19",
+     "answer": "1. Oiko Ana ndive.",
+     "sure": "sure"
+    },
+    {
+     "id": "a1u07t.20",
+     "answer": "3. Ha'use mbeju.",
+     "sure": "sure"
+    }
+   ],
+   "remarks": "All 92 items are answered (74 choices, 18 builds; the file has no item of kind «spelling», the spelling questions are choices). Build answers are the tiles in order, separated by spaces. I opened only the questions file, the corpus README and its two tools. I could not see the lessons, so I cannot say what was taught; judging by the test alone, every item has one answer that is plainly the intended one and none asks for more than first-year Guarani.\n\nWhat a reviewer should look at, most important first:\n\n1. karu with an object (a1u07d5.c1, a1u07d5.d1, a1u07d5.e1, a1u07d5.e2, a1u07t.14). The right answers rest on «karu takes no object». The texts do have it with one, rarely: 4 of the 44 lines with karu (cv «Okaru ka'a.», «Okaru vícho ha yso.», «…mba'épa okaru hikuái»; abc «okaru jopara ha matambre rykue»). The key is right by the norm, but the distractor is non-standard, not impossible: one for the native teacher.\n\n2. «Noĩi» (a1u07d1.d2, a1u07t.8) is not a form. The negative of oĩ is noĩri (6 lines with noĩriha and noĩriva), used for «no está» and also «no hay». The course shows a misspelt form and marks wrong an idea that real Guarani allows.\n\n3. a1u07t.2 and a1u07t.3 carry no question, only a sentence and four Spanish words.\n\n4. a1u07d3.d1: «sí se lleva el acento» can be read as «lleva tilde», which points to the wrong option «ahasé».\n\n5. a1u07d1.d2: the options are capitalised for a gap in mid-sentence.\n\n6. Builds. In seven word builds the written accent appears only when the tiles are joined and is on no tile: Itauguápe, opáma, ndahepýi, ndahaséi, ndohoséi, nda'úi, re'usépa (the bare tiles read Itauguape, opama, ndahepyi…). So a build cannot test the tilde, which is this unit's spelling point, and the app must supply the accent itself. Seven builds have only two tiles (a1u07d1.d5, d1.d6, d1.e3, d2.d5, d2.d6, d4.d6, d5.d6): a coin toss, and the shape of the tiles (a capital, a suffix) settles it.\n\n7. Consistency inside the Guarani, for the native teacher. (a) a1u07d2.r1: Rosa says «pe pira» and then «Ko pira», and the seller says «Ko pira» too, just after a1u07d2.d3 drills ko against pe. (b) a1u07d5.r1 and a1u07d6.r1: «ja'u…» (inclusive) and then «Rejútapa orendive?» (exclusive) to the same person, in the unit that drills ore against the inclusive (a1u07d5.d3). It reads as «let us eat», but «ro'úta… Rejútapa orendive?» would be the consistent wording. (c) a1u07t.15-17: «ajúta Samanta ndive… Tomás ndohoséi»: come, then go; «ndouséi» would match.\n\n8. Spanish side: «chipá» (a1u07d1.d6, a1u07d1.r1) but «chipa guasú» (a1u07d5.e1); as far as I know Paraguayan Spanish says «la chipa» and «el chipá» is the Argentine form. The price «Diez mil» is Spanish inside Guarani dialogue, and a1u07d2.r1 is heard: right for Paraguay, but check how the voice says it.\n\nChecked and found sound: nendive, hendive, chendive against «nde ndive», «ha'e ndive», «che ndive» (0 lines each, against 19, 126 and 14); «ndivepa» without an acute (6 lines in three sources, ndivépa 0), though a learner fresh from re'usépa and Itauguápe may ask why; aipota with a same-subject verb is not in the texts, so «Aipota ajogua ao» and «aipota aha» are fair distractors; ñemongeta goes with ndive; every vocabulary spelling asked for is in the dictionary. The position of the right answer is balanced (four options: 17, 18, 12, 16; three options: 2, 4, 5) and the longest option is the answer in only 5 of 74."
+  },
+  "resolved": {
+   "summary": "Unit 7 («En el mercado y en la mesa») is closed in the worktree /home/user/epu-u6, branch units-6-8, five commits after the fixer's a3bf93a, each backed up.\n\n1. Compare (script /tmp/claude-0/s/063964463969/scratchpad/unit-07/close/compare.py): the solver and the key agreed on all 92 items, every answer marked sure, with notes on 11. The solver's first remark was right: the texts have karu with a thing (4 lines without rehe, 6 more with rehe or -re, and the dictionary marks karu transitive), so a wrong option the texts have was being refused in five items. I changed the questions, not the keys: no item now offers karu with a food; another person of 'u stands in its place, and a1u07d5.c1 tells the three verbs apart by meaning («Tomo leche»). Two more items were mended on the solver's notes (the clue of a1u07d3.d1, the capitals of a1u07d1.d2). Eight items in all; I answered them again from the questions alone with lookups (8 of 8), which is not a second blind solve. This departs from the plan (day 5: «Akaru chipa» told as a mistake and asked), so the plan carries dated lines saying so (rulings 1.12 and 1.13, day 5 point 1, the week test line, section 6 item 22).\n\n2. The teacher's note: the section «## A1 unit 7, «En el mercado y en la mesa»» already stood at the end of notes/REVIEW-NEEDED.md (the fixer's); I revised it in place rather than add a second one: the blind solve in numbers, item 12 written again (karu), the solver's doubts where a teacher will meet them (noĩri for «no hay», ko and pe in the listening, ndivepa without its accent, two new items 16 and 17 on ajúta/ndohoséi and ja'u/orendive), and the lists of forms and composed sentences brought in line with the items as they now are. A script checks every id cited (107, none unknown) and every quote against the unit. The file's opening now counts unit 7.\n\n3. The voice's note: /tmp/claude-0/s/063964463969/scratchpad/unit-07/forms-u07.json, 43 keys for 40 of the 50 teach examples, 160 «not» lines, 8 entries with «acute» (opáma, ndahepýi twice, ndahaséi three times, ndohoséi, re'usépa). Built by script from the day files and passed through the voice tool's own text functions (prepare, spoken, letters; nothing said, nothing written): 0 problems. Ten examples have no entry: 2 turn on a whole word (a1u07d1.p1.x1 «Oĩ heta yva.», a1u07d1.p1.x3 «Oĩ gueteri chipa.»), 7 on the order of the words (a1u07d2.p1.x2, a1u07d2.p1.x4, a1u07d4.p1.x0 to x4: the number before the thing; the person, then ndive), and 1 is written only and has no clip (a1u07d2.p1.x3).\n\n4. Count: 92 items, 74 choice and 18 build.\n\n5. Last look (script /tmp/claude-0/s/063964463969/scratchpad/unit-07/close/said.py): all six rounds, all six missions and all six sound foci are the plan's; nothing needed mending. Of 159 said texts, 4 are not among the plan's said lines: the Spanish narrator lines of the two listenings. No Guarani word is said that no plan said line holds, and I put no new word or wording into anything that is said.",
+   "agreed": "Before my changes: 92 of 92 (74 choices, 18 builds), every answer marked sure, notes on 11 items (a1u07d1.d2, d1.d5, d3.d1, d5.c1, d5.d1, d5.e1, d5.e2, t.2, t.3, t.8, t.14). After: the 84 items that did not change still agree with the solver (84 of 84); the 8 changed items (a1u07d1.d2, a1u07d3.d1, a1u07d5.c1, a1u07d5.d1, a1u07d5.d2, a1u07d5.e1, a1u07d5.e2, a1u07t.14) were answered again by me from the questions alone, with lookups, and agree with their keys (8 of 8): 92 of 92. Those 8 have not been solved blind again.",
+   "changed": [
+    {
+     "id": "a1u07d5.p1 (the note of the mistake)",
+     "what": "The note said «akaru no lleva la cosa detrás; con la cosa va ha'u». It now says «cuando decís qué comés o qué tomás, el verbo es ha'u: akaru queda para comer sin decir qué». The bad and good forms («A'u chipa.» / «Ha'u chipa.») are untouched; nothing that is said changed."
+    },
+    {
+     "id": "a1u07d5.c1",
+     "what": "Was «Como mandioca» with Akaru refused before a food. Now «Tania no toma mate. Dice qué toma: «Tomo leche.»» / «Tania: (   ) kamby.», options Akaru, Ha'u, Akay'u, key 2: Akaru is refused as eating, not drinking, and Akay'u as the verb that has the mate inside. Rests on «Akaru kamby» being odd for «tomo leche» (no line; asked of the teacher)."
+    },
+    {
+     "id": "a1u07d5.d1",
+     "what": "The wrong option okaru (third person with a food, which the texts have) became re'u; key still ho'u, place 4."
+    },
+    {
+     "id": "a1u07d5.d2",
+     "what": "A new question, because a1u07d5.c1 took its milk: «Santiago ve a Ana con un plato en la mano y le pregunta: «¿Qué comés?»» / «Santiago: Mba'épa (   )?», options re'u, ha'u, ho'u, pe'u, key 1. Its sentence is the plan's example a1u07d5.p1.x1."
+    },
+    {
+     "id": "a1u07d5.e1",
+     "what": "The wrong option «Jakaru chipa guasu!» became «Ro'u chipa guasu!» (the form of ore, which leaves the guests out); explanation rewritten; key still «Ja'u chipa guasu!», place 4."
+    },
+    {
+     "id": "a1u07d5.e2",
+     "what": "The wrong option «Akaruse sópa.» became «Re'use sópa.»; explanation rewritten (the other persons); key still «Ha'use sópa.», place 1."
+    },
+    {
+     "id": "a1u07t.14",
+     "what": "The wrong option akaru became re'u; explanation rewritten; key still ha'u, place 4."
+    },
+    {
+     "id": "a1u07d3.d1",
+     "what": "The clue «-se va pegado y sí se lleva el acento», which the solver read as «lleva tilde» (pointing to the wrong «ahasé»), now says «-se va pegado, y la sílaba fuerte es la última». Options and key unchanged."
+    },
+    {
+     "id": "a1u07d1.d2",
+     "what": "The four options opened with a capital though the gap is inside the sentence; they are in lower case now (noĩi, ndaha'éi, nahániri, ndaipóri). Key unchanged."
+    },
+    {
+     "id": "notes/PLAN-a1-u06-u08.md",
+     "what": "Five dated additions (27 December 2026) recording the departure: rulings 1.12 and 1.13 (karu with the food after it is never offered as wrong), unit 7 day 5 point 1, the week test's line for that point, and a new item 22 in section 6 for the native teacher."
+    },
+    {
+     "id": "notes/REVIEW-NEEDED.md",
+     "what": "The unit 7 section revised in place (intro with the blind solve; «Settle first» 5, 6, 10, 12, 13, 14 and new 16, 17; «Forms made by rule»; «Composed sentences»; «Pedagogy and keys») and the file's opening paragraph, which now counts unit 7 among the units solved blind."
+    },
+    {
+     "id": "content/a1/u07.json",
+     "what": "Assembled again from the parts after the item changes."
+    }
+   ],
+   "kept": [
+    {
+     "id": "a1u07d1.d2, a1u07t.8 («Noĩi»)",
+     "why": "It is the plan's deliberate bad form and has no line; the real negative noĩri/noĩrĩ says in all 36 of its lines that someone or something named is not there or not in a state, never that there is none of a thing, and one line has ndaipóri and noĩrĩ each in its place; the day's note names noĩri and no item offers or refuses it. The solver's doubt is put to the teacher («Settle first», 5)."
+    },
+    {
+     "id": "a1u07t.2, a1u07t.3",
+     "why": "They do carry a question on screen: the label «Qué significa» heads the item and the word asked is underlined; the blind export has neither. Same shape as the tests of units 4 to 6."
+    },
+    {
+     "id": "a1u07d1.d5",
+     "why": "A fair build that the solver got right; a two-tile word build with a place name and its capital is in the course since unit 3 (a1u03d5.d5). Too easy is not a second answer."
+    },
+    {
+     "id": "a1u07d1.d6, a1u07d1.e3, a1u07d2.d5, a1u07d2.d6, a1u07d4.d6, a1u07d5.d6 (two tiles)",
+     "why": "One answer each, and the solver built them all; two-tile builds are in every unit (4 to 16 a unit). Writers and checkers found no longer form they could stand behind. Listed for the teacher."
+    },
+    {
+     "id": "a1u07d1.d5, a1u07d1.d6, a1u07d2.e3, a1u07d3.d6, a1u07d3.e3, a1u07d5.d5, a1u07d5.e3 (no accent on a tile)",
+     "why": "The course's way since unit 1: the screen shows the whole word with its accent after the answer and says why; the accent is asked by the «Cuál está bien escrita» items (a1u07d3.d1, a1u07d3.d3, a1u07t.11)."
+    },
+    {
+     "id": "a1u07d2.r1 (pe pira, then ko pira)",
+     "why": "The plan's said lines, tried in the voice; the question does not turn on them and a change would be a new wording in something said. Put to the teacher («Settle first», 6)."
+    },
+    {
+     "id": "a1u07d5.r1, a1u07d6.r1 («ja'u…», then «Rejútapa orendive?»)",
+     "why": "The plan's lines, each following a lesson (ja'u invites; orendive because the guest is not yet of the group); the solver's «ro'úta» has no line, nor has ja'úta. Put to the teacher («Settle first», 17)."
+    },
+    {
+     "id": "a1u07t.15, a1u07t.16, a1u07t.17 («ajúta… ndohoséi»)",
+     "why": "The solver answered all three right; ndohoséi has a line and is a key of day 3, the proposed «ndouséi» has none. Put to the teacher («Settle first», 16)."
+    },
+    {
+     "id": "a1u07d1.d6, a1u07d1.r1, a1u07t.18 («el chipá»), a1u07d5.e1 («chipa guasú»)",
+     "why": "«el chipá» was ruled for the whole course in «Entre unidades» (item 9); chipa guasú is the dish's own name. The solver's «la chipa» is noted there for the teacher."
+    },
+    {
+     "id": "a1u07d2.p2.x4, a1u07d2.r1 («Diez mil.»)",
+     "why": "The plan's ruling 1.6: the price is said with the Spanish number alone; right for Paraguay, as the solver says. How the voice says it is the lead's."
+    },
+    {
+     "id": "a1u07d6.d5 (not a solver's note; the fixer's open point)",
+     "why": "A learner can build «Aipota asuka mbohapy kílo.» and is told it is wrong; that order has no line, the hint names the order, and the solver built the key. Left as the fixer left it, with the question to the teacher («Settle first», 4)."
+    }
+   ],
+   "build": "node tools/assemble-unit.mjs a1 7: «a1/u07.json: days 1, 2, 3, 4, 5, 6; test 20 items». node tools/build-course.mjs --check, last lines: «extra/speaking.json: ok», «extra/typing.json: ok», «2 warning(s):», «! a1/u01.json day 4.grammar.points[0]: no example of this form can be said: the day's «Decir» round never asks for \"-pa\" …», «! a1/u03.json day 4.grammar.points[1]: no example of this form can be said: the day's «Decir» round never asks for \"piko · Héẽ / Nahániri / na-…-i\" …», «Content checks passed.» Both warnings are old (units 1 and 3); unit 7 gives none. Run again on the final state; the tree is clean after it.",
+   "review_section": "/home/user/epu-u6/notes/REVIEW-NEEDED.md, the last section, «## A1 unit 7, «En el mercado y en la mesa»», lines 1091 to 1447 (the end of the file): the opening, then «Settle first» (17 items), «Forms made by rule», «Composed sentences», «Notes that rest on inference», «Pedagogy and keys». The file's opening paragraph (lines 3 to 17) was brought up to date for unit 7. Its source, one paragraph a line, is /tmp/claude-0/s/063964463969/scratchpad/unit-07/close/section7.src.md.",
+   "forms_file": "/tmp/claude-0/s/063964463969/scratchpad/unit-07/forms-u07.json",
+   "items": "92 items in all: 74 of kind choice and 18 of kind build (11 word builds, 7 sentence builds); none of kind spelling (the spelling questions are choices). By area: grammar 68, vocab 12, reading 7, listening 5. By place: 12 in each of the six days (1 comparison check with three options, 6 drill items = 4 choice + 2 build, 3 exam items = 2 choice + 1 build, 1 words check, 1 skill item: readings on days 1, 3, 5 and the review day, listenings on days 2 and 4) and 20 in the week test, all choice (6 vocab, 8 grammar, 3 reading, 3 heard). Choices: 63 with four options, 11 with three. Builds: 7 of two tiles, 7 of three, 4 of four. Keys by place: four options 17, 18, 12, 16; three options 2, 4, 5; the key is alone the longest option in 5 of 74.",
+   "head": "ac9f139 «Unit 7, the teacher's section: re'u is a wrong option of the review day too», branch units-6-8 in /home/user/epu-u6. My commits, oldest first: e26abc9 (the items), c0a64b1 (the plan), 9d98ae4, 2a15890 and ac9f139 (the teacher's section). Tree clean. Files changed since a3bf93a: content/a1/parts/u07-d1.json, u07-d3.json, u07-d5.json, u07-test.json, content/a1/u07.json, notes/PLAN-a1-u06-u08.md, notes/REVIEW-NEEDED.md; nothing under docs/, project/ or sound/.",
+   "pushed": "Accepted. «git push -q -f origin HEAD:refs/heads/epua-wip/units» returned 0 after each of the five commits, and git ls-remote shows the ref at ac9f139, my last commit. The remote prints a notice each time that the repository has moved to a new location; the push goes through all the same.",
+   "said_new": [
+    "a1u07d2.r1, audio line 0 (the narrator, in Spanish): «En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?»",
+    "a1u07d2.r1, audio line 5 (the narrator, in Spanish): «¿Qué dice Rosa del pescado?»",
+    "a1u07d4.r1, audio line 0 (the narrator, in Spanish): «Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?»",
+    "a1u07d4.r1, audio line 5 (the narrator, in Spanish): «¿Con quién va a venir Rosa?»"
+   ],
+   "rounds": "Day 1: «Oĩpa mbujape?» (a1u07d1.p1.x0), «Ndaipóri mbujape.» (a1u07d1.p2.x0), «Oĩ heta yva.» (a1u07d1.p1.x1); mission a1u07d1.p1.x0 «Oĩpa mbujape?». Day 2: «Mboýpa ovale ko kesu?» (a1u07d2.p1.x0), «Ko kesu hepy.» (a1u07d2.p2.x0), «Mboýpa ovale pe vosa?» (a1u07d2.p1.x1); mission a1u07d2.p1.x0 «Mboýpa ovale ko kesu?». Day 3: «Ahase távape.» (a1u07d3.p1.x0), «Mba'épa rejapose ko pyhare?» (a1u07d3.p2.x0), «Ajoguase peteĩ kamisa.» (a1u07d3.p1.x1); mission a1u07d3.p1.x1 «Ajoguase peteĩ kamisa.». Day 4: «Aiko che sy ndive.» (a1u07d4.p1.x0), «Rejútapa chendive?» (a1u07d4.p2.x0), «Aha távape che memby ndive.» (a1u07d4.p1.x1); mission a1u07d4.p1.x0 «Aiko che sy ndive.». Day 5: «Ha'u chipa pyhareve.» (a1u07d5.p1.x0), «Jaterere!» (a1u07d5.p2.x0), «Mba'épa re'u?» (a1u07d5.p1.x1); mission a1u07d5.p2.x0 «Jaterere!». Review day: «Ndaipóri mba'eve.» (a1u07d1.p2.x3), «Ndahaséi amba'apo.» (a1u07d3.p2.x3), «Jaha ja'u terere.» (a1u07d5.p2.x3); mission a1u07d3.p2.x0 «Mba'épa rejapose ko pyhare?». Every one of the eighteen phrases and the six missions is the one of the plan's section 5.4 and of the day's own «Round» and «Mission» lines; in days 1 to 5 the mission is one of the round's three. Sound focus: days 1 to 5 equal content/levels.json letter for letter, and the day titles equal the syllabus; the review day's focus («Repaso: la s, la v, la sílaba se, ndive y la y») equals the plan's review day, since levels.json has five. Place by place (examples, cards, words to spell, pairs, listening lines, heard test lines) the unit differs from the plan in 0 places. Nothing had to be mended.",
+   "for_the_lead": "1. A departure from the plan, for you to accept or undo. The plan had «Akaru chipa» told as a mistake and asked in a drill and in the week test. The texts have the verb with a thing, so the unit no longer refuses it anywhere; the plan says so in dated lines (1.12, 1.13, unit 7 day 5 point 1, the week test line, section 6 item 22). Unit 8's writers should read ruling 1.13. If a teacher later says «Akaru chipa» is plainly wrong, the old items can come back.\n\n2. The eight changed items were not solved blind again; only I answered them, from the questions alone. a1u07d5.d2 is a wholly new question and a1u07d5.c1 a new frame. A second blind pass over those eight ids would close that gap.\n\n3. a1u07d5.c1 rests on an inference: that «Akaru kamby» is odd for «tomo leche» (no line of karu with a drink). It is asked of the teacher in «Settle first», 12.\n\n4. For the voice. Merging /tmp/claude-0/s/063964463969/scratchpad/unit-07/forms-u07.json into sound/silent.json is yours; I did not edit that file. By the plan, three keys stay silent and are yours to name there: the example a1u07d2.p1.x3 («Aipota mokõi kílo mandi'o.», written only) and the cards a1u07d2.w.kilo and a1u07d2.w.vosa. Two of the lessons' own mistakes cannot be heard and have no «not» line: «Rejútapa che ndive?» (a space) and «Ndahasei távape.» (an accent, which «acute» asks instead). Day 5's entries listen for the h of ha'u and ho'u («A'u», «o'u» as «not» lines); if the recognisers drop a weak h, the tool will ask for new takes of the round phrase «Ha'u chipa pyhareve.», so a person's ear before anything is silenced. Some «not» lines are right Guarani that is simply not the clip («Ahase távape.», «Ja'u terere.», «Aha távape.»). I used the review day's questions on a point as well as the day's own, and for a swallowed ending the line without it. The solver asks how the voice says «Diez mil.» (a1u07d2.p2.x4.l0 and the listening a1u07d2.r1), a Spanish line inside a Guarani exchange.\n\n5. The solver could not see what a1u07t.2 and a1u07t.3 ask because the blind export carries no label; if tools/blind-export.mjs wrote the label, a solver would see «Qué significa».\n\n6. Open points I did not change, all in the teacher's section: the loose asuka tile of a1u07d6.d5; seven of the eighteen builds have two tiles; chendive is the right answer of no item (a1u07t.13 asks hendive); ka'avo is mostly «planta» in the texts; ko and pe in the listening of day 2. Unit 7 has not been read against units 1 to 6 by an auditor.\n\n7. project/ and docs/ were not touched: the site still has to be built from content/a1/u07.json as it now stands.\n\n8. One slip: to see its output I ran unit 6's own script /tmp/claude-0/s/063964463969/scratchpad/unit-06/close/forms.py, which wrote /tmp/claude-0/s/063964463969/scratchpad/unit-06/forms-u06.json again. The content is identical (I checked it equal, key for key, to the a1u06 entries of sound/silent.json); only its date changed.\n\nScripts and notes: /tmp/claude-0/s/063964463969/scratchpad/unit-07/close/ (compare.py, changed.py, resolve.txt, count.py, forms.py, forms_test.py, said.py, section.py, edit_section.py, NOTES.md)."
+  }
+ },
+ "workflowProgress": [
+  {
+   "type": "workflow_phase",
+   "index": 1,
+   "title": "Write"
+  },
+  {
+   "type": "workflow_phase",
+   "index": 2,
+   "title": "Check"
+  },
+  {
+   "type": "workflow_phase",
+   "index": 3,
+   "title": "Fix"
+  },
+  {
+   "type": "workflow_phase",
+   "index": 4,
+   "title": "Solve blind"
+  },
+  {
+   "type": "workflow_phase",
+   "index": 5,
+   "title": "Resolve"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 1,
+   "label": "write:u07 d1-3",
+   "phaseIndex": 1,
+   "phaseTitle": "Write",
+   "agentId": "a6c484daae250df52",
+   "model": "claude-fable-5-2",
+   "state": "done",
+   "startedAt": 1798345844321,
+   "lastProgressAt": 1798345844321,
+   "cached": true,
+   "resultPreview": "{\"summary\":\"Days 1, 2 and 3 of unit 7 are written, examined, built and committed on branch units-6-8 in /home/user/epu-u6; the backup push was accepted after every commit.\\n\\n- Day 1 «Hay, está y no hay: oĩ, ndaipóri» (reading): 941 s, mission a1u07d1.p1.x0.\\n- Day 2 «Preguntar y entender los precios» (listening): 981 s, mission a1u07d2.p1.x0.\\n- Day 3 «Decir qué querés hacer: ahase» (reading): 94…",
+   "promptPreview": "You are writing the first three days of unit 7 of a Guarani course for Spanish speakers: the files /home/user/epu-u6/content/a1/parts/u07-d1.json, u07-d2.json and u07-d3.json.\n\nTHE PROJECT. Epu'ã is a phone app that teaches Paraguayan Guarani (avañe'ẽ) to Spanish speakers. Level A1 has 8 units; you are working on unit 7. The repository is /home/user/epu-; YOUR copy is the worktree /home/user/epu-u…"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 2,
+   "label": "write:u07 d4-test",
+   "phaseIndex": 1,
+   "phaseTitle": "Write",
+   "agentId": "ab1a61d36bb2c5580",
+   "model": "claude-fable-5-2",
+   "state": "done",
+   "startedAt": 1798345844323,
+   "lastProgressAt": 1798345844323,
+   "cached": true,
+   "resultPreview": "{\"summary\":\"The second half of unit 7 is written, committed and backed up: day 4 «Decir con quién: ndive», day 5 «Tereré y comida paraguaya», the review day and the 20-question week test. The whole unit builds and the content check passes; the only warnings left are the two old ones of units 1 and 3.\\n\\nWhat the lead should know first:\\n- Two of the plan's sets of options for the test cannot be wr…",
+   "promptPreview": "You are writing the second half of unit 7 of a Guarani course for Spanish speakers: days 4 and 5 (/home/user/epu-u6/content/a1/parts/u07-d4.json, u07-d5.json), the review day (u07-d6.json) and the week test (u07-test.json, 20 items). Days 1 to 3 were written just now by someone else and are in the same folder: read them first; your days lean on them, and the review day and the test are made of the…"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 3,
+   "label": "check:u07 d1-3",
+   "phaseIndex": 2,
+   "phaseTitle": "Check",
+   "agentId": "a5ab12037f63291ac",
+   "model": "claude-fable-5-2",
+   "state": "done",
+   "startedAt": 1798345844328,
+   "queuedAt": 1798345844326,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "Days 1 to 3 of unit 7 (/home/user/epu-u6/content/a1/parts/u…",
+   "promptPreview": "You are an independent checker of lessons that someone else has just written: unit 7 of a Guarani course for Spanish speakers, the files u07-d1.json, u07-d2.json and u07-d3.json in /home/user/epu-u6/content/a1/parts. You are the last person to read them before learners do, and before a voice says them. Assume there are mistakes; find them.\n\nTHE PROJECT. Epu'ã is a phone app that teaches Paraguayan…",
+   "promptFramed": true,
+   "lastProgressAt": 1798348283166,
+   "tokens": 312458,
+   "toolCalls": 169,
+   "durationMs": 2438478,
+   "resultPreview": "{\"summary\":\"Days 1 to 3 of unit 7 (/home/user/epu-u6/content/a1/parts/u07-d1.json, u07-d2.json, u07-d3.json, as committed at 8ab22d4) are sound, with one wrong option that should be replaced before they ship. I answered all 36 questions before reading the keys: every key is right, no second answer stands by the standard spelling, and each of the nine builds fits one order only.\\n\\n- **The one to f…"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 4,
+   "label": "check:u07 d4-test",
+   "phaseIndex": 2,
+   "phaseTitle": "Check",
+   "agentId": "a6e8026826ef00911",
+   "model": "claude-fable-5-2",
+   "state": "done",
+   "startedAt": 1798345844328,
+   "queuedAt": 1798345844326,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "Independent check of unit 7, days 4, 5, the review day and …",
+   "promptPreview": "You are an independent checker of lessons that someone else has just written: unit 7 of a Guarani course for Spanish speakers, the files u07-d4.json, u07-d5.json, u07-d6.json (the review day) and u07-test.json (the week test) in /home/user/epu-u6/content/a1/parts. You are the last person to read them before learners do, and before a voice says them. Assume there are mistakes; find them.\n\nTHE PROJE…",
+   "promptFramed": true,
+   "lastProgressAt": 1798348580936,
+   "tokens": 249238,
+   "toolCalls": 143,
+   "durationMs": 2735317,
+   "resultPreview": "{\"summary\":\"Independent check of unit 7, days 4, 5, the review day and the week test (/home/user/epu-u6/content/a1/parts/u07-d4.json, u07-d5.json, u07-d6.json, u07-test.json), at commit 41aa8e7. I changed nothing in /home/user/epu-u6 or /home/user/epu- (git status clean before and after; no file there is newer than the writer's last commit). My scripts and notes are in /tmp/claude-0/s/063964463969…"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 5,
+   "label": "fix:u07",
+   "phaseIndex": 3,
+   "phaseTitle": "Fix",
+   "agentId": "ad209c3720dd300e6",
+   "model": "claude-fable-5-2",
+   "state": "done",
+   "startedAt": 1798348580943,
+   "queuedAt": 1798348580941,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "Unit 7 is fixed, built, committed and backed up. Of the two…",
+   "promptPreview": "You are fixing unit 7 of a Guarani course for Spanish speakers after two independent checkers read it. The unit is in /home/user/epu-u6/content/a1/parts (u07-d1.json … u07-d6.json, u07-test.json).\n\nTHE PROJECT. Epu'ã is a phone app that teaches Paraguayan Guarani (avañe'ẽ) to Spanish speakers. Level A1 has 8 units; you are working on unit 7. The repository is /home/user/epu-; YOUR copy is the work…",
+   "promptFramed": true,
+   "lastProgressAt": 1798351553988,
+   "tokens": 156619,
+   "toolCalls": 198,
+   "durationMs": 2973045,
+   "resultPreview": "{\"summary\":\"Unit 7 is fixed, built, committed and backed up. Of the two checkers' 17 issues, 16 were taken and one (b-B3) was not. Each was decided on a lookup of my own in the texts.\\n\\nWhat changed, by file (all in /home/user/epu-u6):\\n- content/a1/parts/u07-d1.json: a1u07d1.d4's scene now says Teresa offers greens (a-D).\\n- content/a1/parts/u07-d3.json: a1u07d3.d1 no longer offers one newspaper…"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 6,
+   "label": "solve:u07",
+   "phaseIndex": 4,
+   "phaseTitle": "Solve blind",
+   "agentId": "ac2f5cd9a84c44e8f",
+   "model": "claude-fable-5-2",
+   "state": "done",
+   "startedAt": 1798351553992,
+   "queuedAt": 1798351553990,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "All 92 items are answered (74 choices, 18 builds; the file …",
+   "promptPreview": "You are sitting a test. The file /tmp/claude-0/s/063964463969/scratchpad/unit-07/blind/questions.json holds the questions of one unit of a Guarani course for Spanish speakers (A1, unit 7), without their answers. Answer every one.\n\nTHE ONE RULE: you open that file and NOTHING ELSE of this project: no other file under /tmp/claude-0/s/063964463969/scratchpad, nothing under /home/user/epu-u6 or /home/…",
+   "promptFramed": true,
+   "lastProgressAt": 1798352213848,
+   "tokens": 167729,
+   "toolCalls": 20,
+   "durationMs": 659856,
+   "resultPreview": "{\"answers\":[{\"id\":\"a1u07d1.c1\",\"answer\":\"3. oĩ\",\"sure\":\"sure\"},{\"id\":\"a1u07d1.d1\",\"answer\":\"2. Oĩpa\",\"sure\":\"sure\"},{\"id\":\"a1u07d1.d2\",\"answer\":\"4. Ndaipóri\",\"sure\":\"sure\",\"note\":\"One right answer, but two flaws in the options. (1) They are capitalised although the gap is in mid-sentence (Ko árape ndaipóri sevói). (2) «Noĩi» is not a Guarani form: the negative of oĩ is noĩri (texts: noĩi 0 lines; …"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 7,
+   "label": "resolve:u07",
+   "phaseIndex": 5,
+   "phaseTitle": "Resolve",
+   "agentId": "ad7c7baa2b6cee13a",
+   "model": "claude-fable-5-2",
+   "state": "done",
+   "startedAt": 1798352213854,
+   "queuedAt": 1798352213852,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "Unit 7 («En el mercado y en la mesa») is closed in the work…",
+   "promptPreview": "You are closing unit 7 of a Guarani course for Spanish speakers. A solver who never saw the answers has answered every question of the unit; you compare those answers with the key, settle every disagreement, and write the two notes the unit needs.\n\nTHE PROJECT. Epu'ã is a phone app that teaches Paraguayan Guarani (avañe'ẽ) to Spanish speakers. Level A1 has 8 units; you are working on unit 7. The r…",
+   "promptFramed": true,
+   "lastProgressAt": 1798354772673,
+   "tokens": 312968,
+   "toolCalls": 164,
+   "durationMs": 2558819,
+   "resultPreview": "{\"summary\":\"Unit 7 («En el mercado y en la mesa») is closed in the worktree /home/user/epu-u6, branch units-6-8, five commits after the fixer's a3bf93a, each backed up.\\n\\n1. Compare (script /tmp/claude-0/s/063964463969/scratchpad/unit-07/close/compare.py): the solver and the key agreed on all 92 items, every answer marked sure, with notes on 11. The solver's first remark was right: the texts have…"
+  }
+ ],
+ "totalTokens": 1199012,
+ "totalToolCalls": 694
+}

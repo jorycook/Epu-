@@ -1,0 +1,7 @@
+<x-dc>
+<p>{{ t }}</p>
+<p><span lang="gn">{{ g }}</span></p>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component { constructor(p) { this.p = p || {}; } renderVals() { const s = (this.p.app && this.p.app.session) || {}; const x = window.gnCourse.plain(s.title || ''); return { t: x, g: x }; } }
+</script>
