@@ -1,0 +1,327 @@
+{
+  "title": "Decir con quién: ndive",
+  "mission": "a1u07d4.p1.x0",
+  "grammar": {
+    "points": [
+      {
+        "id": "a1u07d4.p1",
+        "form": "che sy ndive · Rosa ndive",
+        "gloss": "con mi mamá · con Rosa",
+        "connect": [
+          { "pos": "Para decir con quién: la persona y después ndive, como palabra aparte", "rule": "che sy {ndive} · che memby {ndive}" },
+          { "pos": "No cambia nunca. No es como -pe, que con una palabra nasal pasa a -me (unidad 2)", "rule": "che sy {ndive} · che angirũ {ndive}" },
+          { "pos": "Con un nombre va igual, y sin guion: ndive es una palabra, no un final como -pe (unidad 5)", "rule": "Rosa {ndive} · Tania {ndive}" },
+          { "pos": "Con dos personas alcanza un solo ndive, al final del grupo", "rule": "che ru ha che sy {ndive}" }
+        ],
+        "examples": [
+          {
+            "gn": "Aiko che sy {ndive}.",
+            "es": "Vivo con mi mamá.",
+            "parts": [["aiko", "vivo"], ["che sy", "mi mamá"], ["ndive", "con"]]
+          },
+          {
+            "gn": "Aha távape che memby {ndive}.",
+            "es": "Voy al pueblo con mi hijo.",
+            "parts": [["aha", "voy"], ["távape", "al pueblo"], ["che memby", "mi hijo, mi hija (de una mujer)"], ["ndive", "con"]]
+          },
+          {
+            "gn": "Akaru che rogaygua {ndive}.",
+            "es": "Como con mi familia.",
+            "parts": [["akaru", "como (de comer)"], ["che rogaygua", "mi familia, los de mi casa"], ["ndive", "con"]]
+          },
+          {
+            "gn": "Amba'apo Rosa {ndive}.",
+            "es": "Trabajo con Rosa.",
+            "parts": [["amba'apo", "trabajo"], ["ndive", "con"]]
+          },
+          {
+            "gn": "Santiago: Rejútapa ko'ẽrõ?\nAna: Ajúta che memby {ndive}.",
+            "es": "Santiago: ¿Venís mañana?\nAna: Voy a venir con mi hijo.",
+            "parts": [["rejútapa", "¿venís?"], ["ko'ẽrõ", "mañana"], ["ajúta", "voy a venir"], ["che memby", "mi hijo, mi hija"], ["ndive", "con"]]
+          }
+        ],
+        "watch": {
+          "note": "El castellano pone el «con» adelante: «con mi mamá». En guaraní es al revés: primero la persona y después ndive. Ya lo viste con -pe: ógape es «en casa», con el «en» atrás.",
+          "bad": "Aiko ndive che sy.",
+          "good": "Aiko che sy ndive."
+        }
+      },
+      {
+        "id": "a1u07d4.p2",
+        "form": "chendive · nendive · hendive",
+        "gloss": "conmigo · con vos · con él, con ella",
+        "connect": [
+          { "pos": "Con che, nde y ha'e, ndive se pega y hace una sola palabra", "rule": "che + ndive → {chendive} · ha'e + ndive → {hendive}" },
+          { "pos": "Con nde es nendive, con ne- y no con nde-: delante de una palabra nasal nde pierde la d, como en ne memby (unidad 4)", "rule": "nde + ndive → {nendive}" },
+          { "pos": "Con ore, «nosotros, sin vos», también se pega. Y vas a ver ñanendive, con ñande, y penendive, con peẽ", "rule": "ore + ndive → {orendive}" },
+          { "pos": "Para preguntar con quién: máva, «quién», y ndive con la -pa", "rule": "{Máva ndivepa} ha'e oiko?" }
+        ],
+        "examples": [
+          {
+            "gn": "Rejútapa {chendive}?",
+            "es": "¿Venís conmigo?",
+            "parts": [["reju", "venís"], ["-ta", "futuro"], ["-pa", "pregunta"], ["chendive", "conmigo"]]
+          },
+          {
+            "gn": "Aháta {nendive}.",
+            "es": "Voy a ir con vos.",
+            "parts": [["aháta", "voy a ir"], ["nendive", "con vos"]]
+          },
+          {
+            "gn": "Tania oĩ {hendive}.",
+            "es": "Tania está con él (o con ella).",
+            "parts": [["oĩ", "está"], ["hendive", "con él, con ella"]]
+          },
+          {
+            "gn": "{Máva ndivepa} ha'e oiko?",
+            "es": "¿Con quién vive él (o ella)?",
+            "parts": [["máva", "quién"], ["ndive", "con"], ["-pa", "pregunta"], ["ha'e", "él, ella"], ["oiko", "vive"]]
+          },
+          {
+            "gn": "Rosa: {Máva ndivepa} reiko?\nMoisés: Aiko che angirũ {ndive}.",
+            "es": "Rosa: ¿Con quién vivís?\nMoisés: Vivo con mi amigo.",
+            "parts": [["máva ndivepa", "¿con quién?"], ["reiko", "vivís"], ["aiko", "vivo"], ["che angirũ", "mi amigo"], ["ndive", "con"]]
+          }
+        ],
+        "watch": {
+          "note": "Uno deja che entero y escribe ndive aparte, como con un nombre. Pero che, nde y ha'e se pegan a ndive. Con ha'e pasa lo mismo: no es «ha'e ndive» sino hendive, como en Tania oĩ hendive.",
+          "bad": "Rejútapa che ndive?",
+          "good": "Rejútapa chendive?"
+        }
+      }
+    ],
+    "compare": {
+      "intro": "Tres formas que nombran a una persona: con ndive aparte, con ndive pegado y con el -pe de la unidad 5.",
+      "forms": [
+        { "form": "che sy ndive", "tag": "con mi mamá: ndive aparte", "mark": "dot", "gn": "Aha távape che sy {ndive}.", "es": "Voy al pueblo con mi mamá." },
+        { "form": "chendive", "tag": "conmigo: ndive pegado", "mark": "dot", "gn": "Che sy oho távape {chendive}.", "es": "Mi mamá va al pueblo conmigo." },
+        { "form": "che sýpe", "tag": "a mi mamá: a quién (unidad 5)", "mark": "dot", "gn": "Ahecha che sý{pe} távape.", "es": "Veo a mi mamá en el pueblo." }
+      ],
+      "check": {
+        "id": "a1u07d4.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "Ana cuenta: «Mañana voy a ir a Asunción ^con mi mamá^.»\nAna: Ko'ẽrõ aháta Paraguaýpe (   ).",
+        "options": ["che sýpe", "chendive", "che sy ndive"],
+        "answer": 3,
+        "why": [
+          "Che sýpe es «a mi mamá» (unidad 5): la persona que ves, llamás o ayudás. Para decir con quién va ndive.",
+          "Chendive es «conmigo». Ana va con su mamá, no con ella misma.",
+          "La persona y después ndive, como palabra aparte: Ko'ẽrõ aháta Paraguaýpe che sy ndive, «mañana voy a ir a Asunción con mi mamá»."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u07d4.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "Juan trabaja en la chacra ^con su hijo^.\nJuan: Amba'apo kokuépe (   ).",
+        "options": ["che ra'y ndive", "ndive che ra'y", "chendive ra'y", "che ra'ýpe"],
+        "answer": 1,
+        "why": [
+          "Primero la persona, che ra'y, y después ndive, como palabra aparte: Amba'apo kokuépe che ra'y ndive, «trabajo en la chacra con mi hijo».",
+          "Es el orden del castellano, «con mi hijo». En guaraní ndive va después de la persona.",
+          "Chendive es «conmigo», todo en una palabra. Acá la persona es che ra'y, «mi hijo»: ndive va aparte, después.",
+          "Che ra'ýpe, con -pe, es «a mi hijo» (unidad 5). Para decir con quién va ndive."
+        ]
+      },
+      {
+        "id": "a1u07d4.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p1",
+        "q": "Ana le escribe a Rosa: Che memby ^oho^ távape _che ru ndive_.\n¿Qué dice el mensaje?",
+        "options": ["«Voy al pueblo con mi hijo.»", "«Mi papá va al pueblo conmigo.»", "«Mi hijo va al pueblo con mi papá.»", "«Mi hijo va a la casa de mi papá.»"],
+        "answer": 3,
+        "why": [
+          "Quien va es che memby, «mi hijo»: oho lleva o-, no a-. Y ndive está después de che ru, no de che memby.",
+          "Quien va es che memby, que está delante del verbo. Che ru lleva ndive: es con quien va. Y «conmigo» sería chendive.",
+          "Che memby oho távape, «mi hijo va al pueblo», y che ru ndive, «con mi papá»: ndive va después de la persona que acompaña.",
+          "Távape es «al pueblo». «A la casa de mi papá» sería che ru rógape (unidad 4)."
+        ]
+      },
+      {
+        "id": "a1u07d4.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Tomás no quiere ir solo a la escuela. Rosa, su mamá, le dice: «Yo voy ^con vos^.»)\nRosa: Che aha (   ).",
+        "options": ["nde ndive", "chendive", "ndéve", "nendive"],
+        "answer": 4,
+        "why": [
+          "Con nde, ndive se pega, y nde pierde la d: nendive, una sola palabra.",
+          "Chendive es «conmigo». Rosa va con Tomás: «con vos».",
+          "Ndéve es «a vos» (unidad 5): para quien recibe algo. Para decir con quién va ndive.",
+          "Nde y ndive, en una sola palabra y con ne-: Che aha nendive, «yo voy con vos»."
+        ]
+      },
+      {
+        "id": "a1u07d4.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Rosa pregunta por Genaro. Ana le cuenta: «Mi papá está ^con él^.»)\nAna: Genaro oĩ távape. Che ru oĩ (   ).",
+        "options": ["ha'e ndive", "hendive", "ichupe", "nendive"],
+        "answer": 2,
+        "why": [
+          "Ha'e no queda entero delante de ndive: los dos hacen una sola palabra, hendive.",
+          "Hendive, «con él»: Che ru oĩ hendive, «mi papá está con él».",
+          "Ichupe es «a él», «le» o «lo» (unidad 5). Para decir con quién va hendive.",
+          "Nendive es «con vos». Ana habla de Genaro: «con él»."
+        ]
+      },
+      {
+        "id": "a1u07d4.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la oración",
+        "point": "p1",
+        "join": "sentence",
+        "before": "(Tania cuenta con quién juega en el patio.)\nTania: Añembosarái korapýpe",
+        "after": ".",
+        "tiles": ["che", "ramói", "ndive"],
+        "bank": [2, 0, 1],
+        "hint": "Primero la persona, entera. Ndive va al final, como palabra aparte.",
+        "full": "(Tania cuenta con quién juega en el patio.)\nTania: Añembosarái korapýpe che ramói {ndive}.",
+        "es": "Tania: Juego en el patio con mi abuelo.",
+        "explain": "Che ramói, «mi abuelo», y después ndive: che ramói ndive, «con mi abuelo». Ndive va después de la persona, al revés que el «con» del castellano, y no se mete entre che y ramói."
+      },
+      {
+        "id": "a1u07d4.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la oración",
+        "point": "p2",
+        "join": "sentence",
+        "before": "(Rosa pregunta por Moisés, el médico nuevo.)\nRosa:",
+        "after": "ha'e oiko?",
+        "tiles": ["Máva", "ndivepa"],
+        "bank": [1, 0],
+        "hint": "Ndive va después de máva, «quién», como después de cualquier persona. Y lleva la -pa de pregunta.",
+        "full": "(Rosa pregunta por Moisés, el médico nuevo.)\nRosa: {Máva ndivepa} ha'e oiko?",
+        "es": "Rosa: ¿Con quién vive él?",
+        "explain": "Máva, «quién», y después ndive con la -pa de pregunta: Máva ndivepa, «¿con quién?». Ndive va detrás de máva como detrás de cualquier persona: che sy ndive, máva ndive. Ha'e oiko es «él vive»."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u07d4.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "Ana y sus hijos van a Caacupé el domingo. Ana invita a Moisés: «¿Venís _con nosotros_?»\nAna: Rejútapa (   )?",
+        "options": ["chendive", "orendive", "nendive", "hendive"],
+        "answer": 2,
+        "explain": "Con ore, «nosotros, sin vos», ndive también se pega: orendive. Ana habla por ella y sus hijos, y Moisés todavía no es del grupo: Rejútapa orendive?, «¿venís con nosotros?». Chendive es «conmigo», nendive es «con vos» y hendive, «con él» o «con ella»."
+      },
+      {
+        "id": "a1u07d4.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la frase",
+        "point": "p1",
+        "q": "Moisés cuenta: «Converso _con Vicente_.» ¿Cómo lo dice en guaraní?",
+        "options": ["Añemongeta Vicente ndive.", "Añemongeta ndive Vicente.", "Añemongeta Vicente-pe.", "Añemongeta Vicente rógape."],
+        "answer": 1,
+        "explain": "Ndive va después de la persona, como palabra aparte, y con un nombre no lleva guion: Añemongeta Vicente ndive, «converso con Vicente». Ndive Vicente copia el orden del castellano. Vicente-pe es «a Vicente» (unidad 5), y Vicente rógape, «en la casa de Vicente»."
+      },
+      {
+        "id": "a1u07d4.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la oración",
+        "point": "p1",
+        "join": "sentence",
+        "before": "(Ana invita a Moisés al almuerzo del domingo.)\nAna: Rejútapa",
+        "after": ", Moisés?",
+        "tiles": ["ne", "angirũ", "ndive"],
+        "bank": [1, 2, 0],
+        "full": "(Ana invita a Moisés al almuerzo del domingo.)\nAna: Rejútapa ne angirũ ndive, Moisés?",
+        "es": "Ana: ¿Venís con tu amigo, Moisés?",
+        "explain": "Ne angirũ, «tu amigo», y después ndive: ne angirũ ndive, «con tu amigo». Ndive va después de la persona, como palabra aparte, y no se mete entre ne y angirũ. Delante de angirũ, que es nasal, nde es ne (unidad 4)."
+      }
+    ]
+  },
+  "words": {
+    "es": "Quién viene con quién a lo de doña Ramona",
+    "intro": "Domingo, en Caacupé: almuerzo en lo de doña Ramona, la abuela de Ana. Ana cuenta quién viene con quién, quién se queda solo y quiénes comen juntos. Tocá cada palabra.",
+    "sound": {
+      "focus": "ndive, suelto o pegado: che sy ndive, chendive",
+      "letters": ["nd"],
+      "note": "Después de un nombre, ndive es una palabra aparte: che sy ndive. Con che, nde y ha'e se pega y es una sola palabra: chendive, nendive, hendive. Suelto o pegado, el golpe va siempre en VE: los pares de hoy son para contrastar, uno suelto y uno pegado.",
+      "pairs": [
+        ["che sy ndive", "con mi mamá", "chendive", "conmigo"],
+        ["nde ru ndive", "con tu papá", "nendive", "con vos"],
+        ["Tania ndive", "con Tania", "hendive", "con él, con ella"]
+      ]
+    },
+    "words": [
+      { "id": "chendive", "gn": "chendive", "es": "conmigo", "parts": [["che", "yo"], ["ndive", "con"]], "note": "Una sola palabra, con el golpe al final: che-ndi-VE." },
+      { "id": "nendive", "gn": "nendive", "es": "con vos", "parts": [["ne", "vos: nde delante de nasal"], ["ndive", "con"]], "note": "Con ne-, no con nde-: delante de ndive, que es nasal, nde pierde la d, como en ne memby (unidad 4)." },
+      { "id": "hendive", "gn": "hendive", "es": "con él, con ella", "note": "No se arma con ha'e: es una palabra aparte, y la h suena. Con varios: hendivekuéra, «con ellos»." },
+      { "id": "mavandivepa", "gn": "Máva ndivepa?", "es": "¿Con quién?", "parts": [["máva", "quién"], ["ndive", "con"], ["-pa", "pregunta"]], "note": "Dos palabras: máva, «quién», y ndive con la -pa de pregunta." },
+      { "id": "onondive", "gn": "oñondive", "es": "juntos", "note": "Juntos o juntas. Adentro se ve ndive. Jakarúta oñondive: vamos a comer juntos." },
+      { "id": "haeno", "gn": "ha'eño", "es": "solo, sola (él, ella)", "parts": [["ha'e", "él, ella"], ["-ño", "solo"]], "note": "Che jarýi opyta ha'eño: mi abuela se queda sola. Para «yo» se dice che año: Aiko che año, «vivo solo» o «vivo sola»." },
+      { "id": "chemena", "gn": "che ména", "es": "mi esposo", "parts": [["che", "mi"], ["ména", "esposo"]], "note": "La viste en la unidad 4, al lado de che rembireko, «mi esposa»." },
+      { "id": "cherogaygua", "gn": "che rogaygua", "es": "mi familia, los de mi casa", "parts": [["che", "mi"], ["róga", "casa"], ["-ygua", "los de"]], "note": "Los que viven con vos. Akaru che rogaygua ndive: como con mi familia." }
+    ],
+    "spell": ["chendive", "onondive", "haeno", "chemena"],
+    "check": {
+      "id": "a1u07d4.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Elegí la palabra",
+      "q": "Ana habla de _su familia_, los de su casa. ¿Qué palabra usa?",
+      "options": ["che róga", "che rogaygua", "che ména", "che rembireko"],
+      "answer": 2,
+      "explain": "Che rogaygua es «mi familia», «los de mi casa»: che róga, «mi casa», con -ygua, «los de». Che róga sola es «mi casa». Che ména es «mi esposo» y che rembireko, «mi esposa» (unidad 4)."
+    }
+  },
+  "skill": {
+    "kind": "listening",
+    "es": "Comprensión de puntos clave",
+    "situation": "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija: quiere saber quién viene y con quién.",
+    "ask": "¿Con quién va a venir Rosa?",
+    "item": {
+      "id": "a1u07d4.r1",
+      "kind": "choice",
+      "area": "listening",
+      "label": "Qué escuchaste",
+      "q": "¿Con quién va a venir Rosa?",
+      "options": ["Con el hijo de Ana.", "Sola.", "Con Teresa."],
+      "short": ["Con el hijo de Ana", "Sola", "Con Teresa"],
+      "printed": true,
+      "answer": 3,
+      "why": [
+        "Con su hijo viene Ana: Ajúta che memby ndive, «voy a venir con mi hijo». Ajúta lleva a-: Ana habla de ella misma.",
+        "Nadie viene solo. De Rosa, Ana dice Oúta Teresa ndive, y al final Jakarúta oñondive: «vamos a comer juntos».",
+        "Santiago pregunta Ha Rosa?, «¿y Rosa?», y Ana responde Oúta Teresa ndive: «va a venir con Teresa»."
+      ],
+      "script": [
+        "Narrador: Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?",
+        "Hombre: Rejútapa ko'ẽrõ? Máva ndivepa?",
+        "Mujer: Ajúta che memby ndive.",
+        "Hombre: Ha Rosa?",
+        "Mujer: Oúta Teresa ndive. Jakarúta oñondive.",
+        "Narrador: ¿Con quién va a venir Rosa?"
+      ]
+    },
+    "audio": [
+      ["N", "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?", "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?"],
+      ["M", "Rejútapa ko'ẽrõ? Máva ndivepa?", "¿Venís mañana? ¿Con quién?"],
+      ["F", "Ajúta che memby ndive.", "Voy a venir con mi hijo."],
+      ["M", "Ha Rosa?", "¿Y Rosa?"],
+      ["F", "Oúta Teresa ndive. Jakarúta oñondive.", "Va a venir con Teresa. Vamos a comer juntos."],
+      ["N", "¿Con quién va a venir Rosa?", "¿Con quién va a venir Rosa?"]
+    ]
+  }
+}
