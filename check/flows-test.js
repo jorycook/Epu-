@@ -7684,6 +7684,22 @@ async function partW(browser) {
     'a1u06d3.c1': 'a1u06d3.p1', 'a1u06d3.d1': 'a1u06d3.p1', 'a1u06d3.d2': 'a1u06d3.p1', 'a1u06d3.d3': 'a1u06d3.p2', 'a1u06d3.d4': 'a1u06d3.p2', 'a1u06d3.d5': 'a1u06d1.p1', 'a1u06d3.d6': 'a1u06d3.p2', 'a1u06d3.e1': 'a1u06d3.p1', 'a1u06d3.e2': 'a1u06d3.p2', 'a1u06d3.e3': 'a1u06d1.p2',
     'a1u06d4.c1': 'a1u06d4.p1', 'a1u06d4.d1': 'a1u06d4.p1', 'a1u06d4.d2': 'a1u06d4.p1', 'a1u06d4.d3': 'a1u06d4.p2', 'a1u06d4.d4': 'a1u06d4.p2', 'a1u06d4.d5': 'a1u06d4.p1', 'a1u06d4.d6': 'a1u06d4.p2', 'a1u06d4.e1': 'a1u06d4.p1', 'a1u06d4.e2': 'a1u06d4.p2', 'a1u06d4.e3': 'a1u06d4.p2',
     'a1u06d5.c1': 'a1u06d5.p2', 'a1u06d5.d1': 'a1u06d5.p1', 'a1u06d5.d2': 'a1u06d5.p1', 'a1u06d5.d3': 'a1u06d5.p2', 'a1u06d5.d4': 'a1u06d5.p2', 'a1u06d5.d5': 'a1u06d5.p1', 'a1u06d5.d6': 'a1u06d5.p2', 'a1u06d5.e1': 'a1u06d5.p1', 'a1u06d5.e2': 'a1u06d5.p2', 'a1u06d5.e3': 'a1u06d5.p1',
+    /* unit 7: every question that names a page, all 68, as two readers placed them one by one on 27 December 2026,
+       each with the ten pages and the questions before them and nothing else: not the page the lesson named, not
+       the other's reading. They and the lesson agreed on 66. The other two named a page of an earlier unit, which
+       the readers did not have: both readers named the day's own page instead, as did a third who was given the
+       candidates without being told whose they were. a1u07d2.d3 (ko, amo, umi or pe in «Mboýpa ovale … mbujape?»)
+       now names its day's own page, which says ko and pe in that very question; the unit 4 page the lesson named
+       has no umi either. a1u07d1.d5 keeps the lesson's page: a build question that only joins a place and -pe
+       names the page on -pe and the accent, as the one of unit 4 does (a1u04d3.d5), and its word, Itauguápe, is
+       that page's own. The review day and the week test first, then the days */
+    'a1u07d6.c1': 'a1u07d1.p2', 'a1u07d6.d1': 'a1u07d1.p1', 'a1u07d6.d2': 'a1u07d3.p2', 'a1u07d6.d3': 'a1u07d4.p2', 'a1u07d6.d4': 'a1u07d5.p2', 'a1u07d6.d5': 'a1u07d2.p1', 'a1u07d6.d6': 'a1u07d4.p1', 'a1u07d6.e1': 'a1u07d2.p2', 'a1u07d6.e2': 'a1u07d5.p1', 'a1u07d6.e3': 'a1u07d3.p1',
+    'a1u07t.7': 'a1u07d1.p1', 'a1u07t.8': 'a1u07d1.p2', 'a1u07t.9': 'a1u07d2.p1', 'a1u07t.10': 'a1u07d3.p1', 'a1u07t.11': 'a1u07d3.p2', 'a1u07t.12': 'a1u07d4.p1', 'a1u07t.13': 'a1u07d4.p2', 'a1u07t.14': 'a1u07d5.p1',
+    'a1u07d1.c1': 'a1u07d1.p1', 'a1u07d1.d1': 'a1u07d1.p1', 'a1u07d1.d2': 'a1u07d1.p2', 'a1u07d1.d3': 'a1u07d1.p1', 'a1u07d1.d4': 'a1u07d1.p2', 'a1u07d1.d5': 'a1u03d5.p2', 'a1u07d1.d6': 'a1u07d1.p2', 'a1u07d1.e1': 'a1u07d1.p2', 'a1u07d1.e2': 'a1u07d1.p1', 'a1u07d1.e3': 'a1u07d1.p1',
+    'a1u07d2.c1': 'a1u07d2.p1', 'a1u07d2.d1': 'a1u07d2.p1', 'a1u07d2.d2': 'a1u07d2.p2', 'a1u07d2.d3': 'a1u07d2.p1', 'a1u07d2.d4': 'a1u07d2.p2', 'a1u07d2.d5': 'a1u07d2.p1', 'a1u07d2.d6': 'a1u07d2.p2', 'a1u07d2.e1': 'a1u07d2.p1', 'a1u07d2.e2': 'a1u07d2.p2', 'a1u07d2.e3': 'a1u07d2.p2',
+    'a1u07d3.c1': 'a1u07d3.p1', 'a1u07d3.d1': 'a1u07d3.p1', 'a1u07d3.d2': 'a1u07d3.p1', 'a1u07d3.d3': 'a1u07d3.p2', 'a1u07d3.d4': 'a1u07d3.p2', 'a1u07d3.d5': 'a1u07d3.p1', 'a1u07d3.d6': 'a1u07d3.p2', 'a1u07d3.e1': 'a1u07d3.p1', 'a1u07d3.e2': 'a1u07d3.p2', 'a1u07d3.e3': 'a1u07d3.p2',
+    'a1u07d4.c1': 'a1u07d4.p1', 'a1u07d4.d1': 'a1u07d4.p1', 'a1u07d4.d2': 'a1u07d4.p1', 'a1u07d4.d3': 'a1u07d4.p2', 'a1u07d4.d4': 'a1u07d4.p2', 'a1u07d4.d5': 'a1u07d4.p1', 'a1u07d4.d6': 'a1u07d4.p2', 'a1u07d4.e1': 'a1u07d4.p2', 'a1u07d4.e2': 'a1u07d4.p1', 'a1u07d4.e3': 'a1u07d4.p1',
+    'a1u07d5.c1': 'a1u07d5.p1', 'a1u07d5.d1': 'a1u07d5.p1', 'a1u07d5.d2': 'a1u07d5.p1', 'a1u07d5.d3': 'a1u07d5.p2', 'a1u07d5.d4': 'a1u07d5.p2', 'a1u07d5.d5': 'a1u07d5.p1', 'a1u07d5.d6': 'a1u07d5.p2', 'a1u07d5.e1': 'a1u07d5.p2', 'a1u07d5.e2': 'a1u07d5.p1', 'a1u07d5.e3': 'a1u07d5.p1',
   };
   const pagesNow = await page.evaluate((ids) => { const C = window.gnCourse; return ids.map((id) => { const it = C.item(id); const r = it ? C.ruleOf(id) : null; const pt = r ? (C.day(r.sid).grammar.points[r.tp] || {}) : {}; return { id, has: !!it, got: r ? (r.day ? 'the day of ' : '') + (pt.id || '?') : 'none', form: r ? r.form : '', page: C.plain(pt.form || '') }; }); }, Object.keys(PAGES));
   const pagesOff = pagesNow.filter((x) => x.has && (x.got !== PAGES[x.id] || x.form !== x.page));

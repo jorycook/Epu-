@@ -105,7 +105,8 @@ every unit; a line that names unit 1 gives an example.
   the person drill the page on the persons, whatever form the right answer shows). Before a unit is published two
   readers place every one of its questions without seeing the `point` written here, and what they agree on goes
   into the list of check/flows-test.js (part W4), which fails for a written unit that has no question in it: in
-  unit 6 they moved three of 68. The build checks that
+  unit 6 they moved three of 68, in unit 7 one (their folder held the unit's own ten pages, so a question that
+  names a page of an earlier unit comes back to the lead, who reads both pages). The build checks that
   the point exists and warns, unit by unit, of grammar questions that name none: for those the screens open the
   day's pages without claiming a form, or, on a review day and in a week test, offer nothing. Words questions,
   readings and listenings take no `point`.

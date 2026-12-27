@@ -999,7 +999,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la palabra",
-      "point": "a1u04d3.p1",
+      "point": "p1",
       "q": "(Rosa le habla al vendedor y señala el pan que él ^tiene en la mano^.)\nRosa: Mboýpa ovale (   ) mbujape?",
       "options": [
        "ko",
