@@ -1,0 +1,172 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "longer lines",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 16,
+ "clips": [
+  {
+   "key": "L001.f",
+   "voice": "F",
+   "text": "Rosa ou ko pyhareve.",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "L002.f",
+   "voice": "F",
+   "text": "Rejúpa ko pyhare?",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "L003.f",
+   "voice": "F",
+   "text": "Vicente oho ko ka'aru, ha che aha ko pyhare.",
+   "es": "",
+   "lang": "gn",
+   "where": "course v",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "L004.f",
+   "voice": "F",
+   "text": "Vicente oho Ñembýpe, ha Rosa oho ñúme.",
+   "es": "",
+   "lang": "gn",
+   "where": "course v",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "L005.f",
+   "voice": "F",
+   "text": "Rosa ou Paraguaýgui.",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "L006.f",
+   "voice": "F",
+   "text": "Vicente osẽ mbo'ehaógui ko ka'aru.",
+   "es": "",
+   "lang": "gn",
+   "where": "course v",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "L007.f",
+   "voice": "F",
+   "text": "Rehópa mbo'ehaópe ko ka'aru, Vicente?",
+   "es": "",
+   "lang": "gn",
+   "where": "course r",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "L008.f",
+   "voice": "F",
+   "text": "Vicente ndaha'éi mbo'ehára, ha'e pohanohára.",
+   "es": "",
+   "lang": "gn",
+   "where": "course v",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "L009.f",
+   "voice": "F",
+   "text": "Rehótapa távape ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "L010.f",
+   "voice": "F",
+   "text": "Rehótapa Paraguaýpe ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "L011.m",
+   "voice": "M",
+   "text": "Rehótapa Paraguaýpe ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "L012.f",
+   "voice": "F",
+   "text": "Rehótapa távape ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "L013.m",
+   "voice": "M",
+   "text": "Rehótapa távape ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "L014.m",
+   "voice": "M",
+   "text": "Rejúpa ko pyhare?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "L015.f",
+   "voice": "F",
+   "text": "Re'usépa chipa guasu?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "L016.m",
+   "voice": "M",
+   "text": "Re'usépa chipa guasu?",
+   "es": "",
+   "lang": "gn",
+   "where": "plan r",
+   "file": "gn-sound-try.js",
+   "order": 16
+  }
+ ]
+}

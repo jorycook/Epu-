@@ -1,0 +1,162 @@
+{
+ "level": "A1",
+ "made": "2026-12-13",
+ "about": "r trial",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 15,
+ "clips": [
+  {
+   "key": "softr01.f",
+   "voice": "F",
+   "text": "roju",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "softr02.f",
+   "voice": "F",
+   "text": "roho",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "softr03.f",
+   "voice": "F",
+   "text": "ru",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "softr04.f",
+   "voice": "F",
+   "text": "ro'y",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "softr05.f",
+   "voice": "F",
+   "text": "reju",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "softr06.f",
+   "voice": "F",
+   "text": "ryguasu",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "softr07.f",
+   "voice": "F",
+   "text": "réra",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "softr08.f",
+   "voice": "F",
+   "text": "róga",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "softr09.f",
+   "voice": "F",
+   "text": "rehe",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "softr10.f",
+   "voice": "F",
+   "text": "rupi",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "softr11.f",
+   "voice": "F",
+   "text": "ryguasu rupi'a",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "softr12.f",
+   "voice": "F",
+   "text": "rohayhu",
+   "es": "",
+   "lang": "gn",
+   "where": "r",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "softr13.m",
+   "voice": "M",
+   "text": "Reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "r man",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "softr14.m",
+   "voice": "M",
+   "text": "Roho.",
+   "es": "",
+   "lang": "gn",
+   "where": "r man",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "softr15.m",
+   "voice": "M",
+   "text": "Ru.",
+   "es": "",
+   "lang": "gn",
+   "where": "r man",
+   "file": "gn-sound-try.js",
+   "order": 15
+  }
+ ]
+}

@@ -536,7 +536,7 @@ def letters_off(lines):
 def retake_of(folder, recording, paths):
     """what is said again with a recording, read once from the folder as it is → (the keys: the recording, and the
     slow take of every line that plays it; those of the slow takes that the folder holds now; the cut of the take that
-    is replaced: 'pause', 'closure' or None). A slow take is its line's normal take said again more slowly, with the
+    is replaced: 'pause', 'closure', 'onset' or None). A slow take is its line's normal take said again more slowly, with the
     same seed (make-tts.py), so it goes with its line also when it waits in left-out/: said again and judged afresh, it
     stays the slow version of the take that is in the folder, which is what a listener is asked to compare it with."""
     with open(paths['list'], encoding='utf-8') as f:
@@ -552,7 +552,7 @@ def retake_of(folder, recording, paths):
         here = {r['key'] for r in json.load(f)['clips']}
     with open(os.path.join(folder, 'takes.json'), encoding='utf-8') as f:
         cut = next((c.get('cut') for c in json.load(f)['clips'] if c['key'] == recording), None)
-    return [recording] + slow, [k for k in slow if k in here], cut if cut in ('pause', 'closure') else None
+    return [recording] + slow, [k for k in slow if k in here], cut if cut in ('pause', 'closure', 'onset') else None
 
 
 def say_again(folder, said, cut, n, paths):
