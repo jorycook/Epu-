@@ -3420,6 +3420,429 @@
      "explain": "Upéi es «después». Primero la comida, Ko domingo ja'u chipa guasu ha sópa che jarýi rógape: «este domingo comemos chipa guasú y sopa paraguaya en la casa de mi abuela». Y enseguida, Upéi jaterere korapýpe: «después tomamos tereré en el patio», con agua fría y yuyos, y ho'ysã ha pohã ñana."
     }
    }
+  },
+  "6": {
+   "title": "Repaso de la semana",
+   "mission": "a1u07d3.p2.x0",
+   "grammar": {
+    "points": [],
+    "compare": {
+     "intro": "Cuatro pares de la semana que se parecen: fijate si hay o no hay, si querés una cosa o querés hacer algo, si ndive va suelto o pegado, y si decís o no qué comés.",
+     "forms": [
+      {
+       "form": "oĩ · ndaipóri",
+       "tag": "hay · no hay",
+       "mark": "dot",
+       "gn": "Ko'ápe {oĩ} pakova.\nKo'ápe {ndaipóri} pakova.",
+       "es": "Acá hay bananas.\nAcá no hay bananas."
+      },
+      {
+       "form": "aipota · ahase",
+       "tag": "quiero algo · quiero hacer algo",
+       "mark": "dot",
+       "gn": "{Aipota} ka'ay.\nAha{se} ógape.",
+       "es": "Quiero mate.\nQuiero ir a casa."
+      },
+      {
+       "form": "che sy ndive · chendive",
+       "tag": "suelto · pegado",
+       "mark": "dot",
+       "gn": "Tomás oho távape che sy {ndive}.\nTomás oho távape che{ndive}.",
+       "es": "Tomás va al pueblo con mi mamá.\nTomás va al pueblo conmigo."
+      },
+      {
+       "form": "akaru · ha'u",
+       "tag": "como · como algo",
+       "mark": "dot",
+       "gn": "{Akaru} che sy ndive.\n{Ha'u} mbeju che sy ndive.",
+       "es": "Como con mi mamá.\nComo mbeyú con mi mamá."
+      }
+     ],
+     "check": {
+      "id": "a1u07d6.c1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la palabra",
+      "point": "a1u07d1.p2",
+      "q": "Juan dice: «En mi chacra ^no hay^ agua.»\nJuan: Che kokuépe (   ) y.",
+      "options": [
+       "oĩ",
+       "ndaha'éi",
+       "ndaipóri"
+      ],
+      "answer": 3,
+      "why": [
+       "Oĩ es «hay»: Che kokuépe oĩ y sería «en mi chacra hay agua». Juan dice que no hay.",
+       "Ndaha'éi es «no es» (unidad 3) y va con un nombre, como en Ndaha'éi che sy. Para «no hay» no sirve.",
+       "«No hay» es ndaipóri, una sola palabra: Che kokuépe ndaipóri y, «en mi chacra no hay agua»."
+      ]
+     }
+    },
+    "drill": [
+     {
+      "id": "a1u07d6.d1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Qué significa",
+      "point": "a1u07d1.p1",
+      "q": "(En el mercado, bien temprano. El puesto de Teresa ^está lleno^.)\nTeresa: Ko árape _oĩ heta_ pakova.\n¿Qué dice Teresa de las bananas?",
+      "options": [
+       "Que hoy no hay.",
+       "Que hoy hay muchas.",
+       "Que hoy son caras.",
+       "Que hoy quiere muchas."
+      ],
+      "answer": 2,
+      "why": [
+       "«No hay» sería Ndaipóri pakova. Teresa dice oĩ: hay.",
+       "Oĩ es «hay», y heta, «mucho»: Ko árape oĩ heta pakova, «hoy hay muchas bananas».",
+       "«Son caras» sería hepy (día 2). Teresa no habla del precio.",
+       "«Quiero» es aipota (unidad 5). Oĩ dice lo que hay, no lo que uno quiere."
+      ]
+     },
+     {
+      "id": "a1u07d6.d2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "a1u07d3.p2",
+      "q": "(Llueve. Tania ^no quiere ir^ a lo de doña Ramona, la abuela de Ana.)\nAna: Tania (   ) che jarýi rógape.",
+      "options": [
+       "ndohói",
+       "ohose",
+       "ndohoséi",
+       "ndahaséi"
+      ],
+      "answer": 3,
+      "why": [
+       "Ndohói es «no va»: tiene el «no», pero le falta -se. Tania no quiere ir.",
+       "Ohose es «quiere ir»: le falta el «no».",
+       "El «no» abraza el verbo y -se: nd + ohose + i, ndohoséi, «no quiere ir». Se sigue siendo la sílaba fuerte y, como ya no es la última, lleva tilde.",
+       "Ndahaséi lleva a-, «yo»: es «no quiero ir». Ana habla de Tania, con o-."
+      ]
+     },
+     {
+      "id": "a1u07d6.d3",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "a1u07d4.p2",
+      "q": "Vicente le avisa a Moisés: «Mañana voy a trabajar ^con vos^.»\nVicente: Ko'ẽrõ amba'apóta (   ), Moisés.",
+      "options": [
+       "nendive",
+       "nde ndive",
+       "hendive",
+       "orendive"
+      ],
+      "answer": 1,
+      "why": [
+       "Con nde, ndive se pega, y nde pierde la d delante de una palabra nasal: nendive, «con vos».",
+       "Con nde, ndive no va suelto: se pega, y nde pasa a ne-. Se escribe nendive.",
+       "Hendive es «con él» o «con ella». Vicente le habla a Moisés: «con vos».",
+       "Orendive es «con nosotros», sin vos. Vicente dice «con vos»."
+      ]
+     },
+     {
+      "id": "a1u07d6.d4",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "a1u07d5.p2",
+      "q": "Santiago mira a Tania y a Genaro, que no paran de comer: «¡^Ustedes^ comen mucho mbeyú!»\nSantiago: Peẽ (   ) heta mbeju!",
+      "options": [
+       "ho'u",
+       "peha'u",
+       "ro'u",
+       "pe'u"
+      ],
+      "answer": 4,
+      "why": [
+       "Ho'u es «come», de él o de ella. Con peẽ, «ustedes», va pe-.",
+       "La ha- de ha'u es solo de «yo». Con peẽ el verbo es regular: pe'u.",
+       "Ro'u es «comemos», con ore. Santiago les habla a los chicos: peẽ.",
+       "Con peẽ, pe-: Peẽ pe'u heta mbeju, «ustedes comen mucho mbeyú»."
+      ]
+     },
+     {
+      "id": "a1u07d6.d5",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la oración",
+      "point": "a1u07d2.p1",
+      "join": "sentence",
+      "before": "(En el puesto de Teresa, Rosa pide tres kilos de azúcar.)\nRosa: Aipota",
+      "after": ".",
+      "tiles": [
+       "mbohapy",
+       "kílo",
+       "asuka"
+      ],
+      "bank": [
+       1,
+       2,
+       0
+      ],
+      "hint": "Primero el número, después la medida y al final la cosa. Entre kílo y la cosa no va nada.",
+      "full": "(En el puesto de Teresa, Rosa pide tres kilos de azúcar.)\nRosa: Aipota {mbohapy kílo asuka}.",
+      "es": "Rosa: Quiero tres kilos de azúcar.",
+      "explain": "El número, kílo y la cosa van uno detrás del otro: mbohapy kílo asuka, «tres kilos de azúcar». En guaraní no hay un «de» entre la medida y la cosa, y el número va delante de todo."
+     },
+     {
+      "id": "a1u07d6.d6",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la oración",
+      "point": "a1u07d4.p1",
+      "join": "sentence",
+      "before": "(Ana cuenta con quién va a comer el domingo: con su papá y con sus hijos.)\nAna: Ko domingo akarúta che ru ha",
+      "after": ".",
+      "tiles": [
+       "che",
+       "membykuéra",
+       "ndive"
+      ],
+      "bank": [
+       2,
+       0,
+       1
+      ],
+      "hint": "Ndive va una sola vez, al final del grupo: después de la última persona.",
+      "full": "(Ana cuenta con quién va a comer el domingo: con su papá y con sus hijos.)\nAna: Ko domingo akarúta che ru ha che membykuéra {ndive}.",
+      "es": "Ana: Este domingo voy a comer con mi papá y con mis hijos.",
+      "explain": "Ndive va después de la persona, y con dos personas alcanza uno solo, al final del grupo: che ru ha che membykuéra ndive, «con mi papá y con mis hijos». Va suelto, como palabra aparte."
+     }
+    ],
+    "exam": [
+     {
+      "id": "a1u07d6.e1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la palabra",
+      "point": "a1u07d2.p2",
+      "q": "(En la feria. El vendedor pide muchísimo por una camisa de ao po'i: para Samanta es carísima.)\nSamanta: Ko kamisa (   )!",
+      "options": [
+       "hepyeterei",
+       "heterei",
+       "ndahepýi",
+       "ituicha"
+      ],
+      "answer": 1,
+      "explain": "Hepy es «caro», y con -eterei pegado, «muy»: hepyeterei, «carísima». Ko kamisa hepyeterei!: «¡esta camisa es carísima!». Heterei se parece, pero viene de he, «rico»: es «riquísimo» (día 5). Ndahepýi dice lo contrario: «no es cara». E ituicha es «es grande»: habla del tamaño, no del precio."
+     },
+     {
+      "id": "a1u07d6.e2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la respuesta",
+      "point": "a1u07d5.p1",
+      "q": "(Ana quiere saber qué desayuna Moisés. Él responde por él mismo.)\nAna: Mba'épa re'u pyhareve, Moisés?\nMoisés: (   ) mbujape ha kesu.",
+      "options": [
+       "Re'u",
+       "Ha'u",
+       "Ho'u",
+       "Ja'u"
+      ],
+      "answer": 2,
+      "explain": "Te preguntan con re'u y respondés con ha'u: Ha'u mbujape ha kesu, «como pan y queso». Con «yo», 'u es raro: lleva ha-, no a-. Re'u, «comés», repite la persona de la pregunta. Ho'u es «come», de él o de ella. Y ja'u es «comemos», vos y yo: Moisés habla solo de él."
+     },
+     {
+      "id": "a1u07d6.e3",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "a1u07d3.p1",
+      "join": "word",
+      "before": "(Santiago va al pueblo, y Genaro quiere ir con él.)\nAna: Genaro ",
+      "after": " távape che ru ndive.",
+      "tiles": [
+       "o",
+       "ho",
+       "se"
+      ],
+      "bank": [
+       2,
+       0,
+       1
+      ],
+      "full": "(Santiago va al pueblo, y Genaro quiere ir con él.)\nAna: Genaro ohose távape che ru ndive.",
+      "es": "Ana: Genaro quiere ir al pueblo con mi papá.",
+      "explain": "o- («él») va primero, después la raíz ho, «ir», y al final -se, «querer»: ohose, «quiere ir». Con ir, la raíz cambia como en aha, reho, oho. -se se lleva el acento y, como es la última sílaba, no se escribe tilde."
+     }
+    ]
+   },
+   "words": {
+    "es": "La semana de Ana: del mercado a la mesa",
+    "intro": "Una semana en Itauguá: el puesto de Teresa, la feria y la mesa del domingo. Tocá cada palabra: son ocho de toda la semana, y cada una te dice de qué día viene.",
+    "sound": {
+     "focus": "Repaso: la s, la v, la sílaba se, ndive y la y",
+     "letters": [
+      "s",
+      "v",
+      "se",
+      "nd",
+      "y"
+     ],
+     "note": "Lo de la semana, en cinco pares. Los dos primeros y el cuarto son palabras para contrastar: la s de asuka y sevói, la v de viru y pakova, y ndive, suelto o pegado, con el golpe siempre en VE. En ahase el acento pasa a se, y al final de ka'ay se oye la y sola, «agua».",
+     "pairs": [
+      [
+       "asuka",
+       "azúcar",
+       "sevói",
+       "cebolla"
+      ],
+      [
+       "viru",
+       "plata",
+       "pakova",
+       "banana"
+      ],
+      [
+       "aháta",
+       "voy a ir",
+       "ahase",
+       "quiero ir"
+      ],
+      [
+       "che sy ndive",
+       "con mi mamá",
+       "chendive",
+       "conmigo"
+      ],
+      [
+       "ka'a",
+       "yerba",
+       "ka'ay",
+       "mate"
+      ]
+     ]
+    },
+    "words": [
+     {
+      "id": "mbujape",
+      "gn": "mbujape",
+      "es": "pan",
+      "note": "Del día 1. Empieza con mb, que es una sola letra: mbu-ja-PE. Oĩpa mbujape?: «¿hay pan?»."
+     },
+     {
+      "id": "juky",
+      "gn": "juky",
+      "es": "sal",
+      "note": "Del día 1. Se dice ju-KY, con la y guaraní al final. No la confundas con asuka, «azúcar»."
+     },
+     {
+      "id": "hepy",
+      "gn": "hepy",
+      "es": "caro",
+      "note": "Del día 2. También es «es caro»: Ko kesu hepy. Con el «no», ndahepýi; y si es muy caro, hepyeterei."
+     },
+     {
+      "id": "pakova",
+      "gn": "pakova",
+      "es": "banana",
+      "note": "Del día 2. Con k y con v: en guaraní no hay b sola. Aipota mbohapy pakova: quiero tres bananas."
+     },
+     {
+      "id": "moroti",
+      "gn": "morotĩ",
+      "es": "blanco",
+      "note": "Del día 3. Con la ~ en la i del final: mo-ro-TĨ. El color va después de la cosa: kamisa morotĩ, «camisa blanca»."
+     },
+     {
+      "id": "sayju",
+      "gn": "sa'yju",
+      "es": "amarillo",
+      "parts": [
+       [
+        "sa'y",
+        "color"
+       ],
+       [
+        "ju",
+        "amarillo"
+       ]
+      ],
+      "note": "Del día 3. Con puso entre la a y la y. Va después de la cosa, como todos los colores: sapatu sa'yju, «zapatos amarillos»."
+     },
+     {
+      "id": "onondive",
+      "gn": "oñondive",
+      "es": "juntos",
+      "note": "Del día 4. Juntos o juntas: adentro se ve ndive. Jakarúta oñondive: vamos a comer juntos."
+     },
+     {
+      "id": "tembiu",
+      "gn": "tembi'u",
+      "es": "comida",
+      "parts": [
+       [
+        "tembi-",
+        "lo que se"
+       ],
+       [
+        "'u",
+        "comer"
+       ]
+      ],
+      "note": "Del día 5. «Lo que se come»: adentro está 'u, el verbo de ha'u y ja'u. Lleva puso: tem-bi-'U."
+     }
+    ],
+    "spell": [
+     "mbujape",
+     "sayju",
+     "onondive",
+     "tembiu"
+    ],
+    "check": {
+     "id": "a1u07d6.k1",
+     "kind": "choice",
+     "area": "vocab",
+     "label": "Elegí la frase",
+     "q": "En la feria, Samanta busca una camisa _amarilla_. ¿Qué pide?",
+     "options": [
+      "kamisa morotĩ",
+      "sa'yju kamisa",
+      "kamisa hovy",
+      "kamisa sa'yju"
+     ],
+     "answer": 4,
+     "explain": "Sa'yju es «amarillo», y el color va después de la cosa: kamisa sa'yju, «camisa amarilla». Por eso «sa'yju kamisa» no va. Morotĩ es «blanco», y hovy, «azul»."
+    }
+   },
+   "skill": {
+    "kind": "reading",
+    "es": "Un chat antes del domingo",
+    "ask": "¿Qué necesita Ana?",
+    "seconds": 75,
+    "passage": "Ana: Ko domingo ja'u chipa guasu che jarýi rógape. Rejútapa orendive?\nVicente: Ajúta che sy ndive. ^Mba'épa reikotevẽ?^\nAna: ^Kesu ha juky.^ Che rógape ndaipóri.\nVicente: Aguyje. Ha'use chipa guasu!",
+    "strategy": "Ana y Vicente arreglan el almuerzo del domingo. Reikotevẽ es «necesitás»: es aikotevẽ, «necesito» (unidad 5), con re-. Buscá la pregunta de Vicente, Mba'épa reikotevẽ?, y leé lo que responde Ana.",
+    "item": {
+     "id": "a1u07d6.r1",
+     "kind": "choice",
+     "area": "reading",
+     "label": "Texto corto",
+     "q": "¿Qué necesita Ana?",
+     "options": [
+      "Queso y azúcar.",
+      "Chipa guasú y sal.",
+      "Queso y sal.",
+      "Sal y cebolla."
+     ],
+     "short": [
+      "Queso y azúcar",
+      "Chipa guasú y sal",
+      "Queso y sal",
+      "Sal y cebolla"
+     ],
+     "answer": 3,
+     "why": [
+      "El queso sí, pero juky no es «azúcar»: es «sal». «Azúcar» es asuka.",
+      "La chipa guasú es lo que van a comer: ja'u chipa guasu. Ana no la pide: pide kesu ha juky.",
+      "Vicente pregunta Mba'épa reikotevẽ?, «¿qué necesitás?», y Ana responde Kesu ha juky: «queso y sal».",
+      "La sal sí, pero el chat no habla de cebolla, sevói. Lo otro que pide Ana es kesu, «queso»."
+     ],
+     "explain": "Ana invita: Ko domingo ja'u chipa guasu che jarýi rógape, «este domingo comemos chipa guasú en la casa de mi abuela», y pregunta Rejútapa orendive?, «¿venís con nosotros?». Vicente va a venir con su mamá, Ajúta che sy ndive, y pregunta qué hace falta: Mba'épa reikotevẽ? Ana responde Kesu ha juky. Che rógape ndaipóri: «queso y sal. En mi casa no hay»."
+    }
+   }
   }
  },
  "test": []
