@@ -146,7 +146,7 @@ Written on 7 December for the three people who will write unit 6 «Ayer y mañan
 
 ### 1.12 The verb 'u, two verbs side by side, and spellings fixed for the writers
 
-- **'u, to eat or drink something** (unit 7 day 5). ha'u (8), re'u (2), ho'u (27), ja'u (7, two of them the place name Yvy Ja'u), ro'u (1 as this verb; a second line is another word), pe'u (2); nda'úi (1); ha'use (8). Its command is he'u (ruling 1.9). akaru stays «como» with no object: no line has akaru with a food after it. With tereré there is a verb of its own, jaterere (4), atererese (2); the plain «aterere» is in no line and is kept out. hoy'u (11), «toma agua», goes in a note.
+- **'u, to eat or drink something** (unit 7 day 5). ha'u (8), re'u (2), ho'u (27), ja'u (7, two of them the place name Yvy Ja'u), ro'u (1 as this verb; a second line is another word), pe'u (2); nda'úi (1); ha'use (8). Its command is he'u (ruling 1.9). akaru stays «como» with no object: no line has akaru with a food after it. (The third person has the thing after it in four lines: «Okaru ka'a.», «Okaru vícho ha yso.» and «…mba'épa okaru hikuái», cv; «okaru jopara ha matambre rykue», abc. So the course teaches 'u for eating or drinking something and never offers karu with a food as wrong: see 1.13. Added on 27 December 2026, after the blind solve of unit 7.) With tereré there is a verb of its own, jaterere (4), atererese (2); the plain «aterere» is in no line and is kept out. hoy'u (11), «toma agua», goes in a note.
 - **Two verbs side by side** (unit 6 day 5). «I am going to buy» is aháta ajogua: both verbs carry the person and nothing stands between them. 16 lines have aha or aháta with a second a- verb («Aháta ajahu.», cv), 16 have jaha with a ja- or ña- verb («jaha ja'u tembi'u…»), 61 have oho with an o- verb.
 - **«Solo».** ha'eño (31) is «él solo, ella sola». For «yo» the word is che año: «aime che año», «estoy solo» (hackaton), «aiko porãiterei niko che año» (blogs), «Cheaño che rógape.» (cv); «aiko ha'eño» is in no line. So ha'eño is glossed with «(él, ella)», its note gives «Aiko che año: vivo solo, sola», and ha'eño is never the answer for «yo».
 - **«Así».** The learner has upéicha (unit 3 day 4), so the plan writes upéicha and not péicha (1,165 lines, in no string of units 1 to 5): «upéicha oje'e» (2), «así se dice».
@@ -165,6 +165,7 @@ The earlier units ruled that an unsettled variant or a newspaper spelling is nev
 - noĩri and noĩrĩ; Opáma where Ndaipóri is the key, and Ndaipóri where Opáma is; opyta where oĩ is the key, and oĩ where opyta is: both say where a place is, as unit 5 day 4 told the learner (1.5);
 - «kilo» without its accent (1.6); aha'ãrõ (1.12);
 - the root's accent kept before -se (oikése, oúse, omba'apóse, amombe'úse): one newspaper's spelling, 36 forms written 41 times in the texts, 40 of them in abc, where the other sources write the word without it (once against some 295 times). The course writes ahase and never offers or refuses the other spelling (1.7; added on 27 December 2026, after the check of unit 7);
+- karu with the food after it («Akaru chipa», «Tomás okaru heta kesu», «Jakaru chipa guasu!»): four lines of the texts have okaru with a thing. The lessons say ha'u with the thing and akaru without one, and no item asks the learner to refuse the other (1.12; added on 27 December 2026, after the blind solve of unit 7);
 - «ore ndive», «ne ndive», «ñande ndive» (1.8);
 - he'u; ere read as «decís»; «por favor» inside a Guarani sentence; a softened or a loaded command where the plain one is the key (1.9);
 - Ani with the e- form (1.10);
@@ -727,7 +728,7 @@ Sound focus (fixed): «Repaso: la y sola es una palabra: y, ka'ay». Skill: read
   3. «Ha'use mbeju.» = Quiero comer mbeyú. **(say)**
   4. «Tania ho'u sópa.» = Tania come sopa paraguaya.
   5. A dialogue: Moisés asks «Re'usépa chipa guasu?» and Ana answers «Ha'use. Heterei!»
-- The mistake: the learner makes the verb regular, or uses akaru with a food. Bad: «A'u chipa.» Good: «Ha'u chipa.» These two go into `bad` and `good`. The other slip, «Akaru chipa.», is told in the note and asked in a drill item: the comparison sets akaru beside ha'u.
+- The mistake: the learner makes the verb regular, or uses akaru with a food. Bad: «A'u chipa.» Good: «Ha'u chipa.» These two go into `bad` and `good`. The other slip, «Akaru chipa.», is told in the note and asked in a drill item: the comparison sets akaru beside ha'u. (Changed on 27 December 2026, after the blind solve: the texts have okaru with a thing, so the note tells the learner to say ha'u with the thing and calls nothing else a slip, and no item offers akaru with a food as wrong; the comparison's question sets the three verbs apart by what they mean, with «Tomo leche». Rulings 1.12 and 1.13.)
 - One line for the table, at the end of the note: «En la mesa vas a oír He'u!: "comé", "tomá".» he'u is the command of 'u (1 line; ruling 1.9). It is on the native teacher's list: a note only, never a key, never a wrong option, and «e'u» is never shown.
 
 **Point 2.** Form: `ja'u · ro'u · pe'u · Jaterere!`, glossed «comemos (vos y yo) · comemos (sin vos) · ustedes comen · ¡tomemos tereré!».
@@ -788,7 +789,7 @@ Sound step. Letter: y. Note: «Y, sola, es una palabra: "agua". Está adentro de
   - day 3 point 2: ndahaséi with its accent (not «ndahasei», not «ndahase»);
   - day 4 point 1: ndive after the person (che sy ndive, not «ndive che sy»);
   - day 4 point 2: chendive; the wrong options are «che ndive», «nde ndive» and «ha'e ndive» and no others;
-  - day 5 point 1: ha'u with a food, not akaru and not «a'u».
+  - day 5 point 1: ha'u with a food, not akaru and not «a'u». (Since 27 December 2026 the wrong options are «a'u» and two other persons, re'u and ho'u: akaru with a food is never a wrong option, ruling 1.13.)
 - **Six vocabulary questions:** mbujape, juky, viru, sapatu, oñondive, tembi'u.
 - **Three reading questions** on one chat of five lines between Rosa and Teresa: what there is at the stall today, what has run out («Opáma», asked as «¿Qué se acabó?»), with whom Rosa will come on Saturday.
 - **Three «respuesta rápida», heard,** each with three options:
@@ -1348,6 +1349,7 @@ Each line is a form or a choice that the texts could not settle. The plan uses t
 19. **Two things a learner needs at once and the texts do not give.** «Ko'ẽrõ peve!» as the farewell «hasta mañana» (the texts have ko'ẽrõ peve five times, always for something that lasts until tomorrow). And «Aiko che año» for «vivo solo, sola» (che año has three lines, cheaño one; ha'eño is only «él solo, ella sola»).
 20. **The v of borrowed words.** The sound focus of unit 7 day 2 is «Repaso: la v escribe la b y la v: sevói, ovale» (it was «La l: kílo, ovale» until 13 December; the reason is the voice, and `notes/REVIEW-NEEDED.md` asks a teacher about the l, which A1 now teaches nowhere as a sound of its own). Under it the plan tells the learner that what Spanish writes with b or v comes into Guarani with v (sevói, ovale, vosa, vaka, kavaju, ovecha) and that there is no b outside mb. One old word goes another way (mburika). Is the statement fair as a first rule?
 21. **Regular forms that no text has.** Two stand where a learner reads them: amopotĩta, «voy a limpiar» (the reading of unit 6 day 1), and ahaíta, «voy a escribir» («Ahaíta ndéve ko'ẽrõ.», an example of unit 8 day 5). The others are allowed in examples and are never asked for: they fill the right-hand column of the table in 5.3 (forms in -ta, with kuri, in -mo'ãi and in -se, commands and their endings, Ani with verbs that have no line). Is any of them odd to a speaker's ear?
+22. **karu with the thing after it.** The plan taught akaru as «como» with nothing after it and ha'u for eating something. The texts have the third person with a thing in four lines («Okaru ka'a.», «Okaru vícho ha yso.», «Oporandu mitã'ikúerape mba'épa okaru hikuái.», cv; «okaru jopara ha matambre rykue», abc), and the dictionary marks the verb transitive (karu, v.tv, «comer»). Is «Akaru chipa.» wrong to a speaker's ear, merely less usual than «Ha'u chipa.», or fine? Since 27 December 2026 the course says ha'u with the thing and refuses nothing (1.13).
 
 ## 7. For the lead
 
