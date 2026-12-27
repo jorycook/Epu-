@@ -188,7 +188,7 @@
       { "id": "moroti", "gn": "morotĩ", "es": "blanco", "note": "Del día 3. Con la ~ en la i del final: mo-ro-TĨ. El color va después de la cosa: kamisa morotĩ, «camisa blanca»." },
       { "id": "sayju", "gn": "sa'yju", "es": "amarillo", "parts": [["sa'y", "color"], ["ju", "amarillo"]], "note": "Del día 3. Con puso entre la a y la y. Va después de la cosa, como todos los colores: sapatu sa'yju, «zapatos amarillos»." },
       { "id": "onondive", "gn": "oñondive", "es": "juntos", "note": "Del día 4. Juntos o juntas: adentro se ve ndive. Jakarúta oñondive: vamos a comer juntos." },
-      { "id": "tembiu", "gn": "tembi'u", "es": "comida", "parts": [["tembi-", "lo que se"], ["'u", "comer"]], "note": "Del día 5. «Lo que se come»: adentro está 'u, el verbo de ha'u y ja'u. Lleva puso: tem-bi-'U." }
+      { "id": "tembiu", "gn": "tembi'u", "es": "comida", "parts": [["tembi-", "lo que se"], ["'u", "comer"]], "note": "Del día 5. «Lo que se come»: adentro está 'u, el verbo de ha'u y ja'u. Lleva puso: te-mbi-'U." }
     ],
     "spell": ["mbujape", "sayju", "onondive", "tembiu"],
     "check": {

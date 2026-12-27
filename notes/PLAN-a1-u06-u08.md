@@ -164,6 +164,7 @@ The earlier units ruled that an unsettled variant or a newspaper spelling is nev
 - the time word at the head or at the end of its sentence; «kuehe pyhare» (1.4);
 - noĩri and noĩrĩ; Opáma where Ndaipóri is the key, and Ndaipóri where Opáma is; opyta where oĩ is the key, and oĩ where opyta is: both say where a place is, as unit 5 day 4 told the learner (1.5);
 - «kilo» without its accent (1.6); aha'ãrõ (1.12);
+- the root's accent kept before -se (oikése, oúse, omba'apóse, amombe'úse): one newspaper's spelling, 36 forms written 41 times in the texts, 40 of them in abc, where the other sources write the word without it (once against some 295 times). The course writes ahase and never offers or refuses the other spelling (1.7; added on 27 December 2026, after the check of unit 7);
 - «ore ndive», «ne ndive», «ñande ndive» (1.8);
 - he'u; ere read as «decís»; «por favor» inside a Guarani sentence; a softened or a loaded command where the plain one is the key (1.9);
 - Ani with the e- form (1.10);
@@ -1333,7 +1334,7 @@ Each line is a form or a choice that the texts could not settle. The plan uses t
 5. **«ko'ẽrõ ka'aru».** No line, though «kuehe ka'aru» has twelve. Is it said, or is there another way to say «mañana a la tarde»? The plan does not use it.
 6. **Coming and going in an answer.** To «Rejútapa ko'ẽrõ?» the plan answers «Ajúta». Is «Aháta» also right when the speaker will go to the other person's house?
 7. **The second person of the negative future** (nderehomo'ãi) and **ndajumo'ãi**: no line.
-8. **-se:** akese, akaruse and rehosépa have no line. Are they as ordinary as they look?
+8. **-se:** akese, akaruse and rehosépa have no line. Are they as ordinary as they look? And one newspaper keeps the root's accent before -se (oikése, oúse, he'íse, omba'apóse: 36 forms written 41 times, 40 of them in abc), where the other sources write the word without it (once against some 295 times). The course writes ahase and refuses neither spelling (1.13): which does a teacher write?
 9. **Title forms with one or two lines:** akarúta (1), ejúke (1), eguerúna (1), ejapomína (2), kílo with its accent (1), asuka (4, one source). All are regular; a teacher's ear on each would help.
 10. **«Comé», «tomá».** The texts have he'u once («Kóina ápe he'u kóva.») and never «e'u». The plan names «He'u!» in two notes and asks for it nowhere. Is it what one says at the table, and is it pe'u to several people? The other commands with no line are ekaru, ejahu, eme'ẽna, ejúna and ejumína: what does one say for «dame, por favor»?
 11. **-ke and -py.** The plan says -ke is firm or caring and -py hurries or cheers on, mostly with eju and jaha, and asks for them only by the Spanish or by their spelling. Is that the right way to tell a learner? Is «ehópy» said?

@@ -50,10 +50,10 @@
  },
  {
   "id": "a1u07t.8", "kind": "choice", "area": "grammar", "label": "Elegí la frase", "point": "a1u07d1.p2",
-  "q": "En el puesto de Teresa _no hay pan_. ¿Cómo lo dice Teresa?",
-  "options": ["Noĩi mbujape.", "Ndaipóri mbujape.", "Ndaha'éi mbujape.", "Oĩ mbujape."],
+  "q": "En el puesto de Teresa _no hay verdura_. ¿Cómo lo dice Teresa?",
+  "options": ["Noĩi ka'avo.", "Ndaipóri ka'avo.", "Ndaha'éi ka'avo.", "Oĩ ka'avo."],
   "answer": 2,
-  "explain": "«No hay» es Ndaipóri, una palabra aparte, y va delante de la cosa: Ndaipóri mbujape. No se arma con el «no» de la unidad 2 sobre oĩ: «noĩi» no se dice. Ndaha'éi es «no es»: Ndaha'éi mbujape sería «no es pan». Y Oĩ mbujape dice lo contrario: «hay pan»."
+  "explain": "«No hay» es Ndaipóri, una palabra aparte, y va delante de la cosa: Ndaipóri ka'avo. No se arma con el «no» de la unidad 2 sobre oĩ: «noĩi» no se dice. Ndaha'éi es «no es»: Ndaha'éi ka'avo sería «no es verdura». Y Oĩ ka'avo dice lo contrario: «hay verdura»."
  },
  {
   "id": "a1u07t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u07d2.p1",
@@ -88,7 +88,7 @@
   "q": "Ana habla de Tania: «Genaro juega con ella.»\nAna: Genaro oñembosarái (   ).",
   "options": ["che ndive", "hendive", "nde ndive", "ha'e ndive"],
   "answer": 2,
-  "explain": "Con che, nde y ha'e, ndive se pega y es una sola palabra. Con ha'e, además, cambia: hendive, «con él» o «con ella». Genaro oñembosarái hendive: Genaro juega con ella. «Ha'e ndive», suelto, no se escribe: suelto va solo después de un nombre, como en Tania ndive. Las otras dos tampoco van sueltas, y son de otra persona: «conmigo» es chendive, y «con vos», nendive."
+  "explain": "Con che, nde y ha'e, ndive se pega y es una sola palabra. Con ha'e, además, cambia: hendive, «con él» o «con ella». Genaro oñembosarái hendive: Genaro juega con ella. «Ha'e ndive», suelto, no se escribe. Las otras dos tampoco van sueltas, y son de otra persona: «conmigo» es chendive, y «con vos», nendive."
  },
  {
   "id": "a1u07t.14", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u07d5.p1",

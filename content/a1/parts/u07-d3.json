@@ -121,11 +121,11 @@
         "label": "Cuál está bien escrita",
         "point": "p1",
         "q": "Samanta anota cuatro cosas que quiere hacer. ^-se va pegado y sí se lleva el acento^. Solo una está _bien escrita_. ¿Cuál?",
-        "options": ["ahasé", "ajoguáse", "ajapose", "ajeroky se"],
+        "options": ["ahasé", "ajogua-se", "ajapose", "ajeroky se"],
         "answer": 3,
         "why": [
           "Ahasé tiene una tilde de más. La sílaba fuerte ya es la última, y ahí no se escribe: ahase.",
-          "Ajoguáse guarda la tilde de ajoguáta. Pero -se sí se lleva el acento, y esa a ya no suena fuerte: ajoguase.",
+          "El guion es para un nombre en castellano, como Ramona-pe (unidad 5). Con un verbo guaraní, -se va pegado y sin guion: ajoguase.",
           "Ajapose, «quiero hacer»: -se pegado al verbo y sin tilde, porque la sílaba fuerte es la última.",
           "-se va pegado al verbo, en una sola palabra: ajerokyse."
         ]

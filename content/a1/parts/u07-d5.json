@@ -104,12 +104,12 @@
         "label": "Elegí la forma",
         "point": "p1",
         "q": "Juan dice qué come: «Como ^mandioca^.»\nJuan: (   ) mandi'o.",
-        "options": ["Akaru", "Akay'u", "Ha'u"],
-        "answer": 3,
+        "options": ["Akaru", "Ha'u", "Akay'u"],
+        "answer": 2,
         "why": [
           "Akaru es «como», sin decir qué. Con la cosa, mandi'o, va ha'u.",
-          "Akay'u es «tomo mate» (unidad 5): ya trae la bebida adentro.",
-          "Ha'u va con la cosa que comés: Ha'u mandi'o, «como mandioca»."
+          "Ha'u va con la cosa que comés: Ha'u mandi'o, «como mandioca».",
+          "Akay'u es «tomo mate» (unidad 5): ya trae la bebida adentro."
         ]
       }
     },
@@ -201,13 +201,13 @@
         "label": "Armá la oración",
         "point": "p2",
         "join": "sentence",
-        "before": "(Después del almuerzo, Ana invita a Moisés al patio.)\nAna: Upéi",
-        "after": "terere korapýpe.",
+        "before": "(En el mercado, Ana invita a Moisés a su casa.)\nAna: Upéi",
+        "after": "terere che rógape.",
         "tiles": ["jaha", "ja'u"],
         "bank": [1, 0],
-        "hint": "Primero jaha, que invita. Al lado, el verbo de tomar, también con ja-.",
-        "full": "(Después del almuerzo, Ana invita a Moisés al patio.)\nAna: Upéi {jaha ja'u} terere korapýpe.",
-        "es": "Ana: Después vamos a tomar tereré al patio.",
+        "hint": "Los dos verbos llevan ja-. Pensá cuál invita y cuál dice qué van a hacer.",
+        "full": "(En el mercado, Ana invita a Moisés a su casa.)\nAna: Upéi {jaha ja'u} terere che rógape.",
+        "es": "Ana: Después vamos a tomar tereré a mi casa.",
         "explain": "Jaha va primero, y al lado va ja'u, con el mismo ja-, «vos y yo». Con «nosotros» el verbo es regular: ja'u, sin la ha- de «yo». Terere, lo que se toma, va después de ja'u."
       }
     ],
@@ -232,7 +232,7 @@
         "q": "Moisés mira la sopa paraguaya y dice: «_Quiero comer_ sopa.» ¿Cómo lo dice en guaraní?",
         "options": ["Ha'use sópa.", "A'use sópa.", "Akaruse sópa.", "Ho'use sópa."],
         "answer": 1,
-        "explain": "Con la cosa va 'u, y con «yo» es ha'u; con -se (día 3), ha'use: Ha'use sópa, «quiero comer sopa». «A'use» no se dice: 'u es raro y con «yo» lleva ha-, con h. Akaruse es «quiero comer», pero sin decir qué: akaru no lleva la cosa detrás. Y ho'use es de otra persona: «quiere comer»."
+        "explain": "Con la cosa va 'u, y con «yo» es ha'u; con -se (día 3), ha'use: Ha'use sópa, «quiero comer sopa». «A'use» no se dice: 'u es raro y con «yo» lleva ha-, con h. Akaruse sópa tampoco va: akaru es comer sin decir qué, y no lleva la cosa detrás. Y ho'use es de otra persona: «quiere comer»."
       },
       {
         "id": "a1u07d5.e3",
@@ -253,7 +253,7 @@
   },
   "words": {
     "es": "La mesa del domingo y la ronda de tereré",
-    "intro": "Domingo, en lo de doña Ramona. Primero la mesa, con la comida de las fiestas; después, la ronda de tereré en el patio. Tocá cada palabra.",
+    "intro": "Domingo, en lo de doña Ramona. Primero la mesa, con la comida de las fiestas; después, la ronda de tereré. Tocá cada palabra.",
     "sound": {
       "focus": "Repaso: la y sola es una palabra: y, ka'ay",
       "letters": ["y"],
@@ -298,14 +298,14 @@
       "area": "reading",
       "label": "Buscar el dato",
       "q": "¿Qué van a hacer después de comer?",
-      "options": ["Tomar mate en la cocina.", "Comer mbeyú en el patio.", "Tomar tereré en el patio.", "Ir a la casa de la abuela."],
-      "short": ["Mate en la cocina", "Mbeyú en el patio", "Tereré en el patio", "Ir a lo de la abuela"],
-      "answer": 3,
+      "options": ["Tomar tereré en el patio.", "Tomar tereré en la cocina.", "Tomar mate en el patio.", "Comer mbeyú en el patio."],
+      "short": ["Tereré en el patio", "Tereré en la cocina", "Mate en el patio", "Mbeyú en el patio"],
+      "answer": 1,
       "why": [
-        "El mensaje no habla de mate ni de la cocina: después de comer viene jaterere, «tomamos tereré», y es korapýpe, «en el patio».",
-        "El mbeyú es parte de la comida: Re'usépa mbeju?, «¿querés comer mbeyú?». En el patio se toma tereré.",
         "Ana escribe Upéi jaterere korapýpe: «después tomamos tereré en el patio».",
-        "En la casa de la abuela ya están: ahí comen, che jarýi rógape. Después pasan al patio."
+        "Tereré sí, pero no en la cocina: Ana escribe korapýpe, «en el patio».",
+        "En el patio sí, pero no toman mate: Ana escribe jaterere, «tomamos tereré», y hay agua fría, y ho'ysã.",
+        "El mbeyú es parte de la comida: Re'usépa mbeju?, «¿querés comer mbeyú?». En el patio se toma tereré."
       ],
       "explain": "Upéi es «después». Primero la comida, Ko domingo ja'u chipa guasu ha sópa che jarýi rógape: «este domingo comemos chipa guasú y sopa paraguaya en la casa de mi abuela». Y enseguida, Upéi jaterere korapýpe: «después tomamos tereré en el patio», con agua fría y yuyos, y ho'ysã ha pohã ñana."
     }

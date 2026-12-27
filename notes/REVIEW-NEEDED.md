@@ -1086,3 +1086,308 @@ Made from attested pieces and not found whole. Do they sound right?
   invites with «jaha jaguata». It is now a message to Moisés, whom a1u06d5.d3 has Ana invite to her house; in the week
   test she invites Vicente for the same Sunday. Rosa is in that asado in two examples of day 5 and out of it in the
   review day's chat («rojapo»): each text is read alone.
+
+## A1 unit 7, «En el mercado y en la mesa»
+
+Written on 27 December 2026 from the plan of units 6 to 8 (`notes/PLAN-a1-u06-u08.md`): five days, a review day and a
+week test (92 items: 74 to choose and 18 to build). Two writers wrote it (days 1 to 3; days 4 and 5, the review day
+and the test), two checkers read it, and a fixer decided their 17 issues: sixteen were taken and one was not (the week
+test's question on day 4 point 2, under «Pedagogy and keys»). When this was written no solver had yet answered the
+unit without seeing the answers, and no auditor had read it against units 1 to 6. The plan counted every form of its
+own in the texts at hand (the press, Common Voice, Jojajovai, the SPL corpus and Apertium's dictionary) and had each
+of its lines that is said tried in the synthetic voice. What it left for a native teacher (its section 6) is here with
+the place where each thing now stands, beside what the writing and the checking added: forms by rule, composed
+sentences, and choices a teacher should see. The figures are lines of those texts.
+
+### Settle first
+
+1. **How a price is asked and said** (day 2). The seller says the Spanish number alone, and «Diez mil.» is the only
+   price of the unit: a row of a1u07d2.p2, its example a1u07d2.p2.x4, a1u07d2.e2 and the listening of day 2. The note
+   of that point's mistake says «el número en castellano del vendedor no es pasarse al castellano. La charla sigue en
+   guaraní». No everyday line of the texts says a price. The question is «Mboýpa ovale ko kesu?» (cv has it with the
+   thing and without, one line each; «Mboýpiko…» has one), and a1u07d2.c1 asks it alone. Is this how it goes at a
+   stall, and does anything follow the number?
+2. **«Barato» and «no tengo plata»** (day 2). Ndahepýi has one line, a newspaper's, and ndahepýiva three; the
+   dictionary gives ndahepýi and hepy'íva for «barato». The unit says «Así se dice también «barato»» (a row of
+   a1u07d2.p2 and the explanation of a1u07d2.e3), and a1u07d2.e2 asks Ndahepýi by the scene «El precio le parece
+   barato». It is also the key of a1u07d2.d4 and the word of the build a1u07d2.e3. Is it the everyday word? «Ndarekói
+   viru.» (a1u07d2.p2.x3 and the note of the card viru) is made by rule: ndarekói has 12 lines, none with viru, and
+   the texts have nda'orevirúi once («nunca tuvimos fondos»). No item asks it. Which does one say? The same card says
+   «En la calle también se dice pláta» (6 lines).
+3. **hepy and its «no»** (day 2). A row of a1u07d2.p2 says «hepy, «caro» y también «es caro», sin ha'e. No lleva i-
+   delante: ya empieza con su h, como hasy (unidad 3)», and the note of the mistake, whose bad form is «Ndaha'éi
+   hepy.», says «Una cualidad se niega ella misma». Offered as wrong, with no line each: ihepy and «ha'e hepy»
+   (a1u07d2.d2); «ndaha'éi hepy», ndahepy and nahepýi (a1u07d2.d4). hepy has 6 lines. Does no speaker say «ihepy»? Is
+   «Ndaha'éi hepy» heard as «no es que sea caro»? Row 3 says that -eterei «es de la familia del -iterei de
+   chekane'õiterei» and does not say when each is used (hepyeterei has 4 lines, hepyete 1); the build a1u07d2.d6 gives
+   the pieces hepy and eterei.
+4. **A number, kílo and the thing** (day 2). «Con una medida como kílo no hay «de»: el número, kílo y la cosa, uno
+   detrás del otro» (a row of a1u07d2.p1, whose bad form is «peteĩ kílo so'ógui»). The texts write kilo without its
+   accent in 27 lines, all of one newspaper, and kílo in one («mbohapy kílo chipa»); wherever they tell how much of a
+   thing, the number stands first and the thing last. Offered as wrong, with no line each: so'ógui, so'ópe and
+   so'okuéra after «peteĩ kílo» (a1u07d2.d1); «Aipota kílo mokõi pira.», «Aipota mokõi pira kílo.» and «Aipota mokõi
+   kílo pirakuéra.» (a1u07d2.e1); «peteĩ kílo kesúgui», «peteĩ kesu kílo» and «peteĩ kílo kesúpe» (a1u07t.9). The
+   order with the thing first («pira mokõi kílo») has no line either, and it was not offered as wrong because nothing
+   rules it out. But the review day's build a1u07d6.d5 has the thing as a loose piece (mbohapy, kílo, asuka), so a
+   learner can build «Aipota asuka mbohapy kílo.» and is told it is wrong. Is that order said? If it is, asuka belongs
+   in the fixed text of that build. And in a1u07d2.d2 Rosa asks the price of «un chancho» («Pe kure hepy.»): pork as
+   meat would be kure ro'o, which the unit does not write.
+5. **«Oĩ.» as a yes, and what stands around «no hay»** (day 1). To «Oĩpa…?» the unit answers with the bare «Oĩ.»: the
+   plan's dialogue (a1u07d1.p1.x4), a row of a1u07d1.p1 («Para decir que sí alcanza el mismo oĩ, sin -pa»), the key of
+   a1u07d1.e2 and a line of the reading of day 1. Oĩpa has 16 lines and no line has Oĩ alone as a sentence. Does one
+   answer so? «Noĩi» has no line: it is the bad form of a1u07d1.p2 and a wrong option of a1u07d1.d2 and a1u07t.8. The
+   note says «Para una persona que no está, en el habla también se oye ndaipóri, y escrito vas a ver noĩri: acá no te
+   pedimos ninguna de las dos» (noĩri has 2 lines and noĩrĩ 20, the twenty in one newspaper), and no item offers or
+   refuses either. Opáma (7 lines, none of them an answer to «Oĩpa…?») is the key of a1u07d1.d4 and the word of the
+   build a1u07d1.d6, each with «se acabó» in its scene, and Teresa's answer in the chat of a1u07t.15 to 17; Opáma is
+   never a wrong option where Ndaipóri is the key, nor Ndaipóri where Opáma is. a1u07d1.d3 offers oĩkuéra (no line)
+   and ha'ekuéra as wrong for «están». In a1u07d1.e1 the wrong options heta and avei are told as good Guarani that
+   says something else («Con heta diría «no hay mucho», y con avei, «tampoco hay»»; «ndaipóri avei» has one line and
+   «ndaipóri heta» none). Are they heard so?
+6. **ko and pe at the stall** (day 2). A row of a1u07d2.p1 says «ko, lo que tenés cerca; pe, lo que está cerca de
+   quien te escucha», and a1u07d2.d3 asks pe for the bread that the seller has in his hand and refuses ko («El pan lo
+   tiene el vendedor, el que escucha»). In the listening of the same day Rosa calls one fish «pe pira» in her first
+   line and «ko pira» in her second («Mboýpa ovale pe pira?», then «Ko pira hepyeterei!»), and the seller says «Ko
+   pira ituicha.» They are the plan's lines, as the voice tried them, and the question does not turn on them. Would a
+   buyer at the stall say ko for what the seller holds? If she would, a1u07d2.d3 refuses a good answer; if she would
+   not, Rosa's second line should be «Pe pira hepyeterei!», which the voice has not tried.
+7. **-se and the written accent** (day 3). The day teaches «-se sí se lleva el acento: ahaSE. Como la sílaba fuerte es
+   la última, no se escribe tilde» and, with the «no», «ndahaSÉi». One newspaper keeps the root's accent before -se
+   (oikése, oúse, he'íse, omba'apóse: 36 forms written 41 times, 40 of them in that newspaper), where the other
+   sources write the word without it. a1u07d3.d1 offered that spelling as wrong («ajoguáse»); it now offers a hyphen
+   («ajogua-se», which no line has), and the plan's ruling 1.13 fences the newspaper's spelling. Which does a teacher
+   write, and is the root's stress still heard before -se? Offered as wrong, with no line each: ahasé, «ajogua-se» and
+   «ajeroky se» (a1u07d3.d1); ohase (a1u07d3.d2); ndahasei, ndaikuaase and ndojapósei (a1u07d3.d3); ndahase, ndohosei
+   and ndaikuaásei (a1u07t.11); and the bad form «Ndahasei távape.» of a1u07d3.p2. «ahasé» marks the stress the day
+   teaches and is wrong only by the rule that a last vowel takes no written accent. With the «no» the texts write -séi
+   60 times (46 forms); that newspaper writes both accents twice (ndoikuaáséi, nde'íséi) and one line of another
+   source has none (nde'isei).
+8. **aipota with a verb, and the thin forms of -se** (day 3). The mistake of a1u07d3.p1 is «Aipota aha távape.», and
+   «Aipota ajogua ao.» (a1u07d3.e1) and «aipota aha» (a1u07t.10) are wrong options; the explanations say «Aipota va
+   con una cosa, no con otro verbo» and ««aipota aha» no se dice». No line has aipota with a second verb of the same
+   person (a few have it with a verb of another person, «quiero que…»), but mixed speech may. Would a teacher call it
+   wrong? The forms asked have few lines: ahase 2, ajapose 2, ajoguase 1, rejapose 1 («Añetehápepa rejapose ko
+   mba'e?»), ohose 1, ndahaséi 1, ndohoséi 1, ndojaposéi 1. «Mba'épa rejapose?» has none; it is in three of the plan's
+   lines (a1u07d3.p1.x4, a1u07d3.p2.x0, the reading of day 3), in a1u07d3.d4 and in the review day's mission. Row 4 of
+   a1u07d3.p2 reads «Ndahaséi amba'apo.», a line of cv, as two verbs side by side: «Si no querés ir a hacer algo, el
+   segundo verbo va al lado, con su misma persona, como en aháta ajogua (unidad 6)».
+9. **ndive apart and joined** (day 4). The unit writes ndive apart after a noun, a name or máva, and joined with che,
+   nde, ha'e and ore (chendive 14 lines, nendive 19, hendive 126, orendive 13). The only spellings it offers as wrong
+   are «che ndive» (the bad form of a1u07d4.p2, «Rejútapa che ndive?», and a1u07t.13), «nde ndive» (a1u07d4.d3,
+   a1u07d6.d3, a1u07t.13) and «ha'e ndive» (a1u07d4.d4, a1u07t.13): no line has any of them. «ore ndive» (2 lines),
+   «ne ndive» (1) and «ñande ndive» (1) are in the texts and are neither offered nor refused. Would a teacher mark
+   «che ndive» wrong in a pupil's writing? Three rows are the writer's own: «Con un nombre va igual, y sin guion:
+   ndive es una palabra, no un final como -pe» (a1u07d4.e2 has «Añemongeta Vicente-pe.» as a wrong option, told as «a
+   Vicente»); «Con dos personas alcanza un solo ndive, al final del grupo» («che ru ha che sy ndive» has one line; the
+   build a1u07d6.d6 asks for it); and, for nendive, «delante de una palabra nasal nde pierde la d, como en ne memby
+   (unidad 4)». The card of hendive says «Con varios: hendivekuéra, «con ellos»» (60 lines).
+10. **«Máva ndivepa?»** (day 4). The texts write ndivepa without an accent (6 lines; ndivépa none), and so does the
+    unit: a row and two examples of a1u07d4.p2, the card, the build a1u07d4.d6, the listening of day 4 and the heard
+    line of a1u07t.19. The course's own rule would give «ndivépa»: a row of a1u03d5.p2 says that -pa does not take the
+    stress, which stays in the root, «y como esa vocal ya no es la última de la palabra, se escribe la tilde»
+    (ikatúpa); the texts have pevépa with it (7 lines) and rehepa without (12). No note of the day speaks of it. Which
+    is right, and why? «Máva ndivepa ha'e oiko?» is a line of cv as it stands (a1u07d4.p2.x3 and the build
+    a1u07d4.d6). «Máva ndivepa reiko?» (a1u07d4.p2.x4) and «Máva ndivepa oiko Tania?» (the heard line of a1u07t.19)
+    are made on it by rule, and neither is the answer of an item.
+11. **«Solo, sola»** (day 4). ha'eño is glossed «solo, sola (él, ella)» (31 lines), and its note says «Para «yo» se
+    dice che año: Aiko che año, «vivo solo» o «vivo sola»». che año has 3 lines («aime che año», «aiko porãiterei niko
+    che año»), none of them «Aiko che año»; the note's other sentence is «Che jarýi opyta ha'eño» (opyta ha'eño has 8
+    lines). No question asks either, and ha'eño is a word to spell. Is «Aiko che año» what one says?
+12. **akaru with a food** (day 5). A row of a1u07d5.p1 says «Akaru (unidad 2) es comer sin decir qué. Ha'u pide la
+    cosa», and the note of its mistake «akaru no lleva la cosa detrás; con la cosa va ha'u». Five items refuse the
+    verb karu with a food after it: Akaru (a1u07d5.c1, a1u07t.14), okaru (a1u07d5.d1), «Jakaru chipa guasu!»
+    (a1u07d5.e1) and «Akaruse sópa.» (a1u07d5.e2). The plan found no line with akaru and a food after it, and that
+    holds for akaru (7 lines; one has «akaru yvy rehe», «estoy comiendo arena»). But okaru has a thing right after it
+    in three lines («okaru jopara ha matambre rykue» in one newspaper; «Okaru ka'a.» and «Okaru vícho ha yso.» in cv)
+    and with rehe in a fourth («okaru yva rehe»), and Apertium's dictionary has karu, «comer», as a verb that takes an
+    object. Neither checker raised it, and the items stand as the plan has them. Is «Akaru chipa» wrong to a teacher's
+    ear, or only less usual than «Ha'u chipa»? If it is not wrong, those five items refuse a good answer.
+13. **The odd forms of 'u** (day 5). ha'u has 8 lines, ho'u 27, re'u 2, ja'u 7 (two of them a place name), pe'u 2,
+    ro'u one as this verb, ha'use 8, re'usépa 1, nda'úi 1. Made regular and offered as wrong, with no line each: a'u
+    (the bad form «A'u chipa.» of a1u07d5.p1, and a1u07t.14), o'u (a1u07d5.d1), roha'u (a1u07d5.d3), peha'u
+    (a1u07d6.d4), «Jaha'u…» (the bad form of a1u07d5.p2, a1u07d5.d4, a1u07d5.e1) and «A'use sópa.» (a1u07d5.e2). Row 4
+    of a1u07d5.p1 says of the «no» «ahí la h no está» (nda'úi; the texts have ndo'úi once too), and the build
+    a1u07d5.d5 asks it with the pieces nd, a, 'u and i. «He'u!» is named once, in the note of the mistake of
+    a1u07d5.p1 («En la mesa vas a oír He'u!: «comé», «tomá»»); he'u has one line and no item asks it. «Mba'épa re'u?»
+    (a1u07d5.p1.x1) and «Mba'épa re'use?» (the heard line of a1u07t.20) have no line as they stand.
+14. **The tereré and the mate** (day 5). «El tereré tiene su propio verbo. Con ja- invita; con -se dice las ganas» (a
+    row of a1u07d5.p2: jaterere has 4 lines and atererese 2; the plain «aterere» has none and is not shown), and
+    «También se dice con 'u» («Ja'u terere.», 2 lines; «Jaha ja'u terere.», the plan's, has the two verbs together in
+    one line of the texts). «Ha'u terere» has no line and is a wrong option of a1u07d5.d4, told as «tomo tereré», yo.
+    akay'u, «tomo mate», the form of unit 5, has no line (jakay'u 2, okay'u 4): it stands in the day's comparison and
+    is a wrong option of a1u07d5.c1 and a1u07d5.d2, and Jakay'u is one of a1u07d5.d4, where the reason is «el mate va
+    caliente, y Ana ofrece tereré».
+15. **Colours after the thing** (day 3). The intro of the words says «En guaraní el color va después de la cosa:
+    kamisa morotĩ», the card of morotĩ says it again, the review day's card of sa'yju says «Va después de la cosa,
+    como todos los colores», and a1u07d6.k1 refuses «sa'yju kamisa». The texts have «ao hũ» (4 lines) and «sapatu
+    sa'yju» (1); «kamisa morotĩ», «sapatu hũ», «ao hovy» and «kamisa sa'yju», which the unit writes, have none. Is the
+    colour ever put first?
+
+### Forms made by rule
+
+- **«Ndarekói viru.»**, **«Máva ndivepa reiko?»**, **«Máva ndivepa oiko Tania?»** and **«Aiko che año»** («Settle
+  first», 2, 10 and 11): no line. The first three are the plan's and the fourth is in a note; none is the answer of an
+  item.
+- Regular forms with no line that stand only as wrong answers, with their meaning told: «Ha'u terere» (a1u07d5.d4),
+  «Ha'u chipa guasu!» (a1u07d5.e1), «Ajoguáta ao.» and «Ajogua ao.» (a1u07d3.e1; ajoguáta has 1 line), che ra'ýpe
+  (a1u07d4.d1), «Añemongeta Vicente-pe.» and «Añemongeta Vicente rógape.» (a1u07d4.e2), che sýgui (a1u07t.12),
+  «Ndaha'éi ka'avo.» (a1u07t.8), «kamisa hovy» (a1u07d6.k1), «Ho'use sópa.» (a1u07d5.e2) and «Ho'use mbeju.»
+  (a1u07t.20; ho'use has one line, «Yvypóra ho'use ho'okue.»). «Akaruse sópa.» (a1u07d5.e2) is a wrong option too:
+  akaruse has no line, the plan asks a teacher whether it is as ordinary as it looks, and the explanation no longer
+  gives it a meaning.
+- Wrong by the person or by the sense, and in the texts: rehose 1 (a1u07d3.d2, a1u07t.10), ajapose 2 and ojapose 2
+  (a1u07d3.d4), ahákuri 4 (a1u07t.10), ndohói 14 (a1u07d6.d2), jaterere 4 (a1u07d5.d2), Jakay'u 2 (a1u07d5.d4), pe'u 2
+  (a1u07d5.d3), heterei 6 (a1u07d6.e1).
+- Made up as wrong options, no line each. Day 1: Noĩi, oĩkuéra, azuka, asuca, azuca. Day 2: so'ógui, so'ópe,
+  so'okuéra, ihepy, «ha'e hepy», «ndaha'éi hepy», ndahepy, nahepýi, the three orders of a1u07d2.e1, pacova, pakoba,
+  pacoba. Day 3: ahasé, «ajogua-se», «ajeroky se», ohase, ndahasei, ndaikuaase, ndojapósei, «Aipota ajogua ao.». Day
+  4: «ndive che ra'y», «chendive ra'y», «nde ndive», «ha'e ndive», «Añemongeta ndive Vicente.». Day 5: o'u, roha'u,
+  «Jaha'u terere», «Jaha'u chipa guasu!», «Jakaru chipa guasu!», «A'use sópa.». Review day: «nde ndive», peha'u,
+  «sa'yju kamisa». Week test: zapatu, sapato, zapato, onondive, oñondibe, oñodive, «Noĩi ka'avo.», «peteĩ kílo
+  kesúgui», «peteĩ kesu kílo», «peteĩ kílo kesúpe», «aipota aha», ndahase, ndohosei, ndaikuaásei, «ndive che sy», «che
+  ndive», «nde ndive», «ha'e ndive», a'u.
+- Thin keys, all regular: Mboýpa ovale 2 lines (a1u07d2.c1); Ndahepýi 1 (a1u07d2.d4, a1u07d2.e2, the build
+  a1u07d2.e3); hepyeterei 4 (the build a1u07d2.d6, a1u07d6.e1); Ahase 2 (a1u07d3.c1, a1u07t.10); ajapose 2
+  (a1u07d3.d1); ohose 1 (a1u07d3.d2, the build a1u07d6.e3); rejapose 1 (a1u07d3.d4); ndohoséi 1 (a1u07d3.d3,
+  a1u07d6.d2, the build a1u07d3.e3); ndahaséi 1 (a1u07t.11, the build a1u07d3.d6); che sy ndive 2 (a1u07d4.c1,
+  a1u07t.12); che ra'y ndive 1 (a1u07d4.d1); che rogaygua 2 (a1u07d4.k1); ro'u 1 as this verb (a1u07d5.d3); pe'u 2
+  (a1u07d6.d4); nda'úi 1 (the build a1u07d5.d5); re'usépa 1 (the build a1u07d5.e3); Heterei 6 (a1u07d5.k1); Opáma 7
+  (a1u07d1.d4, the build a1u07d1.d6); asuka 4, all of one newspaper, which also writes asúka twice (a1u07d1.k1 asks
+  its spelling and does not offer asúka).
+
+### Composed sentences
+
+Made from attested pieces and not found whole. Do they sound right?
+
+- The plan's own lines, which are what the learner repeats aloud. Of the fifty examples six stand whole in the texts:
+  «Ndaipóri mba'eve.» (a1u07d1.p2.x3), «Mboýpa ovale ko kesu?» (a1u07d2.p1.x0), «Ajerokyse!» (a1u07d3.p1.x2),
+  «Ndahaséi amba'apo.» (a1u07d3.p2.x3), «Aháta nendive.» (a1u07d4.p2.x1) and «Máva ndivepa ha'e oiko?»
+  (a1u07d4.p2.x3), beside short turns («Mboýpa ovale?», «Mba'épa reipota?», «Rejútapa orendive?», «Ja'u terere.»).
+  Every other example (a1u07d1.p1.x0 to a1u07d5.p2.x4), the lines of the two listenings (a1u07d2.r1, a1u07d4.r1), the
+  four readings, the chat of the week test and its three heard questions with their replies (a1u07t.18 to 20) were
+  composed by the plan from forms it counted. A teacher's ear on these comes first. The plan itself doubts «peteĩ kílo
+  so'o» and «Ore ro'u chipa guasu.» (a1u07d5.p2.x2).
+- Day 1: «Oĩ mbohapy apyka.», «Che membykuéra oĩ ógape.», «Ndaipóri chipa.» and «Ndaipóri juky.» in the rows; «Teresa
+  oĩ távape.» and «Teresa ha'e che sy.» in the comparison; «Che sy oĩ Paraguaýpe.», «Oĩpa kumanda?» «Oĩ. Oĩ avei
+  avati.», «Ko árape ndaipóri sevói.», «Che membykuéra oĩ korapýpe.», «Oĩpa yva?» «Opáma. Oĩ ka'avo.», «Che sy oĩ
+  Itauguápe.», «Oĩpa gueteri chipa?» «Opáma.» (cv has «Oporandu oĩpa gueteri ka'a.»), «Oĩpa avati?» «Oĩ. Oĩ avei
+  kumanda.», «Oĩpa ka'avo ko árape?»; in a note «Oĩ kumanda».
+- Day 2: «Aipota peteĩ kílo so'o.», «Pe kure hepy.», «Mboýpa ovale pe mbujape?», «Ko pira ndahepýi.», «Aipota mokõi
+  kílo kumanda.», «Aipota mokõi kílo pira.» (one newspaper has «25 kilo pira»), «Aipota mbohapy.», «Ko yva ndahepýi.».
+- Day 3: «Aipota peteĩ kamisa.» and «Aháta távape.» in the comparison; «Tomás ohose Paraguaýpe.», «Ajoguase pe
+  kamisa.» (cv has «Ajoguase peteĩ vaka ikyráva.»), «Ajoguase ao.», «Tomás ndojaposéi mba'eve.», «Che ru ndohoséi
+  távape.»; in the notes «Sapatu hũ» and «Ao hovy».
+- Day 4: «Aha távape che sy ndive.», «Che sy oho távape chendive.» and «Ahecha che sýpe távape.» in the comparison;
+  «Ko'ẽrõ aháta Paraguaýpe che sy ndive.», «Amba'apo kokuépe che ra'y ndive.», «Che memby oho távape che ru ndive.»,
+  «Che aha nendive.», «Genaro oĩ távape. Che ru oĩ hendive.» (cv has «oĩ hendive» once), «Añembosarái korapýpe che
+  ramói ndive.», «Añemongeta Vicente ndive.», «Rejútapa ne angirũ ndive, Moisés?»; in a note «Che jarýi opyta ha'eño».
+- Day 5: «Nda'úi so'o.» in a row (the texts have «Nda'úi mba'eveichagua so'o.»); «Akaru ógape.», «Ha'u chipa ógape.»
+  and «Akay'u ógape.» in the comparison; «Ha'u mandi'o.», «Tomás ho'u heta kesu.», «Pyhareve ha'u kamby.» (the texts
+  have «Ndaikatúi ha'u kamby.»), «Ore ro'u so'o mbichy.», «Nda'úi sevói.», «Upéi jaha ja'u terere che rógape.» (the
+  texts have «jaha che rógape» once), «Ja'u chipa guasu!», «Ha'use sópa.», «Re'usépa so'o mbichy?». The note of
+  tembi'u has «Ndaipóri tembi'u», which is a line of the texts.
+- Review day: the eight sentences of the comparison («Ko'ápe oĩ pakova.», «Ko'ápe ndaipóri pakova.», «Aipota ka'ay.»,
+  «Ahase ógape.», «Tomás oho távape che sy ndive.», «Tomás oho távape chendive.», «Akaru che sy ndive.», «Ha'u mbeju
+  che sy ndive.»); «Che kokuépe ndaipóri y.» («ndaipóri y» has 3 lines), «Ko árape oĩ heta pakova.», «Tania ndohoséi
+  che jarýi rógape.», «Ko'ẽrõ amba'apóta nendive, Moisés.», «Peẽ pe'u heta mbeju!», «Aipota mbohapy kílo asuka.», «Ko
+  domingo akarúta che ru ha che membykuéra ndive.», «Ko kamisa hepyeterei!», «Mba'épa re'u pyhareve, Moisés?» «Ha'u
+  mbujape ha kesu.» (cv has «Ha'u mbujape mba'ehe'ẽre.»), «Genaro ohose távape che ru ndive.», «kamisa sa'yju».
+- Week test: «Aipota kamby ha mbujape.» (1; cv has «ajogua kamby ha mbujape»), «Aipota juky ha sevói.» (2), «Aikotevẽ
+  viru.» (3), «Che jarýi rógape oĩ heta tembi'u.» (6), «Tomás oĩ mbo'ehaópe.» (7), «Ndaipóri ka'avo.» (8: the words
+  stand together in one sentence of the texts, twice, where ka'avo is «planta»), «Aipota peteĩ kílo kesu.» (9), «Ko
+  jueves ahase Ka'akupépe.» (10), «Ajeroky che sy ndive.» (12), «Genaro oñembosarái hendive.» (13), «Pyhare ha'u so'o
+  ha mandi'o.» (14), and the chat of 15 to 17: «Oĩpa so'o ko árape?», «Opáma. Oĩ pira, kesu ha mbujape.», «Aipota pira
+  ha kesu. Ko sábado ajúta Samanta ndive.», «Ha Tomás?», «Tomás ndohoséi: opytáta ógape.»
+
+### Notes that rest on inference
+
+- Glosses that a teacher should confirm, and where they stand. ka'avo, «verdura» (the card of day 1, a word to spell,
+  the scene of a1u07d1.d4, the build a1u07d1.e3, a1u07t.6 and now a1u07t.8): of its 37 lines 24 have a Spanish side,
+  and most of those say «planta», «plantas» or «flora»; three say «verdura» or «hortalizas» («mba'ére ndere'úi
+  ka'avo?», «por qué no comes verdura») and three have «ka'avo jehe'a» for «ensalada»; Apertium's dictionary gives
+  «vegetal» and «lechuga». Is it the word for what a stall sells? The plan's own list: hovy, «azul» (the card of day
+  3, a1u07d3.k1, a1u07d6.k1; 24 lines, and «azul» wherever the Spanish side names the colour; the dictionary has hovyũ
+  for «verde»); he and heterei, «rico, riquísimo» (the card of day 5, a1u07d5.p1.x4, a1u07d5.k1, a1u07d6.e1); che
+  rogaygua, «mi familia, los de mi casa» (the card of day 4, a1u07d4.p1.x2, a1u07d4.k1; 2 lines); kumanda, «poroto» (6
+  lines); pakova, «banana» (14); hepy, «caro» (6); opa and Opáma, «se acaba, se acabó». And in the writers' notes: ao
+  as «La ropa en general, y también la tela»; ao po'i as «la tela bordada a mano y la camisa que se hace con ella»;
+  pohã ñana as «Los yuyos frescos que se machacan y van al agua del tereré»; guampa as «El vaso del tereré y del mate,
+  de cuerno o de madera»; and the three dishes (mbeju, chipa guasu, sópa), told in one line each.
+- Glosses of parts, in the cards and the examples: -eterei as «muy» (hepyeterei); -ma as «ya» (Opáma); tembi- as «lo
+  que se» (tembi'u); -ygua as «los de» (che rogaygua); -ño as «solo» (ha'eño); sa'y as «color» and ju as «amarillo»
+  (sa'yju); po'i as «fino»; rupi'a as «huevo» («el huevo de la gallina»); ne as «vos: nde delante de nasal» (nendive).
+  The note of oñondive says «Adentro se ve ndive», and the note of ka'avo «Empieza como ka'a, «yerba mate»».
+- A reason of a1u07d3.d3 and the explanation of a1u07t.11 gloss ndaikuaaséi as «no quiero saber»; its one line is
+  «ndaikuaaséi mba'eve», «no me importa».
+- Stress and syllables written by the course's rules, not from a source: se-VÓI, ju-KY, mbu-ja-PE, a-va-TI, KÍ-lo,
+  he-PY, ku-RE, a-O, sa-pa-TU, ka-mi-SA, mo-ro-TĨ, ho-VY, che-ndi-VE, mbe-JU, SÓ-pa, te-mbi-'U; «el golpe va siempre
+  en VE» for ndive, apart or joined (the sound step of day 4); ahaSE and ndahaSÉi (day 3). Nothing is said of the
+  stress of asuka. The builds tell where the accent stays when an ending is added: «-pe no se lleva el acento»
+  (a1u07d1.d5), «-ma no se lleva el acento» (a1u07d1.d6), «La -i no se lleva el acento» (a1u07d2.e3), and, for se,
+  that it stays strong before -i and -pa (a1u07d3.d6, a1u07d5.e3).
+- Spellings the plan asks about: kílo with its accent (the card says «Lleva tilde porque el acento no va al final»;
+  one line against 27 of kilo, and no item refuses kilo) and sópa (4 lines; sopa has 4 too; the card says «Lleva
+  tilde: SÓ-pa», and no item asks its spelling).
+- The sound steps of days 1 and 2 tell two first rules for borrowed words, both the plan's: «Lo que el castellano
+  escribe con z o con c suave, acá va con s», and «En guaraní no hay b sola: la b va siempre dentro de mb. Lo que el
+  castellano escribe con b o con v, acá va con v». The cards add how each word came over: asuka («la z pasa a s, y la
+  c, a k»), sevói («s por la c y v por la b»), vosa («v por la b, y sin la l»).
+- Two notes of day 1, both the plan's: «Para decir dónde queda un lugar ya tenés opyta (unidad 5); ahí también se oye
+  oĩ» (no item sets oĩ against opyta), and the one on ndaipóri and noĩri for a person who is not there («Settle
+  first», 5).
+- The note of ho'ysã says «También vas a oír hoy'u, «toma agua»: adentro está la y» (hoy'u has 11 lines), and the
+  sound step of day 5 that ka'ay is «ka'a más y, «agua de yerba»» and that the same y is inside akay'u.
+- The reading of day 5 and the review day's chat say «Ko domingo ja'u chipa guasu…» for what will be eaten on Sunday,
+  with the bare verb: the plan keeps -ta off this verb because ja'úta has no line.
+
+### Pedagogy and keys
+
+- **The week test's question on day 4 point 2** (a1u07t.13). The plan asks chendive there, with «che ndive», «nde
+  ndive» and «ha'e ndive» as the only wrong options. The build compares options without their spaces and accents, so
+  «che ndive» and chendive are one option to it and the item cannot be written. The test asks hendive instead, with
+  the plan's three wrong options. A checker proposed chendive again with the same four options; that cannot be built
+  either, and without «che ndive» the question is answered by the person alone, so the item stayed and its explanation
+  was mended. So chendive, the word of the day's sound focus, is the right answer of no item: it is said in the round
+  («Rejútapa chendive?»), is a card, a pair and a word to spell, and a wrong option of a1u07d4.c1, a1u07d4.d3 and
+  a1u07d4.e1. The other forms are asked: nendive (a1u07d4.d3, a1u07d6.d3), hendive (a1u07d4.d4, a1u07t.13), orendive
+  (a1u07d4.e1).
+- The same rule of the build shaped three more items. a1u07d3.d3 and a1u07t.11 could not set ndahaséi beside
+  «ndahasei», so each shows four different verbs and asks which one is well written; in a1u07d2.d4 nahepýi stands
+  where «ndahepyi» was meant. The pair «Ndahasei távape.» and «Ndahaséi távape.» is in the mistake of a1u07d3.p2.
+- Builds of two tiles, which are a coin toss: a1u07d1.d5 (Itaugua, pe), a1u07d1.d6 (opa, ma), a1u07d1.e3 (oĩ, pa),
+  a1u07d2.d5 (kílo, kumanda), a1u07d2.d6 (hepy, eterei), a1u07d4.d6 (máva, ndivepa) and a1u07d5.d6 (jaha, ja'u): seven
+  of the unit's eighteen, with unit 6's four. All three builds of day 1 are of two tiles, and the capital of Itaugua
+  shows which goes first. The writers and the checkers looked for longer builds and found none they could stand
+  behind: day 1's forms are whole words and every other order of its sentences is in the texts; the place of a time
+  word is never asked (the plan's ruling 1.13); «terere» before its verb and «oiko ha'e» for «ha'e oiko» could not be
+  called wrong. In five of the seven the hint of the drill names the order. A teacher who confirms a longer form can
+  give these days a real build.
+- Word builds. The pieces carry no accent (opa, ma; nda, hepy, i; nd, aha, se, i; re, 'u, se, pa; nd, a, 'u, i); after
+  the answer the screen shows the whole word with its accent (Opáma, ndahepýi, ndahaséi, re'usépa, nda'úi) and says
+  why, as in unit 6.
+- The week test. Item 8 asked day 1's own sentence, «Ndaipóri mbujape.», as the plan words it; it now asks «Ndaipóri
+  ka'avo.», with the plan's key form and wrong forms. The heard line of item 18 is the plan's and keeps that sentence
+  («Ndaipóri mbujape. Mba'épa reipota?»), while in the test's own chat (items 15 to 17) Teresa has bread: each text is
+  read alone. The right reply of item 20, «Ha'use mbeju.», is the example a1u07d5.p1.x2 (the plan's). Item 17 asks
+  «¿Quién va a venir con Rosa el sábado?», with names for options, so as not to repeat the question of day 4's
+  listening. The eight grammar questions leave out day 2 point 2 and day 5 point 2, which the review day asks
+  (a1u07d6.e1, a1u07d6.d4).
+- The reading of day 5 asked what they will do after the meal, and the day had answered it twice in Spanish before the
+  passage: in the intro of the words and in the build a1u07d5.d6, which had the same people on the same Sunday. The
+  intro no longer names the patio, the build has another scene («Upéi jaha ja'u terere che rógape.»), and the four
+  options now hold a drink and a place each, so the passage is needed to tell them apart. The key shares a half with
+  each of two wrong options.
+- The two listenings. Day 2's asks what Rosa says of the fish; day 4's asks about Rosa and not about Ana, because its
+  first two lines are the day's own dialogue (a1u07d4.p1.x4). The narrator's four lines are the only things said in
+  the unit that the plan does not have: «En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del
+  pescado?» and «¿Qué dice Rosa del pescado?» (a1u07d2.r1); «Por teléfono. Santiago prepara el almuerzo de mañana y
+  llama a Ana, su hija. ¿Con quién va a venir Rosa?» and «¿Con quién va a venir Rosa?» (a1u07d4.r1).
+- Two cards of day 2 have no audio, by the plan: kílo and vosa. The example a1u07d2.p1.x3, «Aipota mokõi kílo
+  mandi'o.», is written only, and kílo stands in nothing that is said or heard.
+- Where the keys stand. The screens do not shuffle options. After the fix the check of the comparison is keyed 3, 3,
+  2, 1, 2, 3 over the six days and the skill question 2, 2, 2, 3, 1, 3; the week test has five keys in each place.
+- `point`s a reader might place elsewhere: a1u07d1.d5 names a1u03d5.p2 (the accent of Itauguápe); a1u07d2.d3 names
+  a1u04d3.p1 (ko, pe, amo and umi by the scene); a1u07d5.d6 names the day's point 2, though «Jaha» with a second verb
+  is unit 6 day 5's; a1u07d5.e3 (re'usépa) and a1u07d5.e2 («Ha'use sópa.») name the day's point 1, though -se is day
+  3's.
+- a1u07d6.d3 and a1u07d4.e1 share three options (nendive, hendive, orendive), with another key and another sentence.

@@ -168,7 +168,7 @@
         "area": "grammar",
         "label": "Elegí la respuesta",
         "point": "p2",
-        "q": "(Ana pide fruta. Teresa tenía, pero ^se acabó^.)\nAna: Oĩpa yva?\nTeresa: (   ) Oĩ ka'avo.",
+        "q": "(Ana pide fruta. Teresa tenía, pero ^se acabó^, y le ofrece verdura.)\nAna: Oĩpa yva?\nTeresa: (   ) Oĩ ka'avo.",
         "options": ["Oĩ gueteri.", "Ndaha'éi.", "Opáma.", "Oĩ heta."],
         "answer": 3,
         "why": [

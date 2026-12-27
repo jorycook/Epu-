@@ -376,7 +376,7 @@
       "area": "grammar",
       "label": "Elegí la respuesta",
       "point": "p2",
-      "q": "(Ana pide fruta. Teresa tenía, pero ^se acabó^.)\nAna: Oĩpa yva?\nTeresa: (   ) Oĩ ka'avo.",
+      "q": "(Ana pide fruta. Teresa tenía, pero ^se acabó^, y le ofrece verdura.)\nAna: Oĩpa yva?\nTeresa: (   ) Oĩ ka'avo.",
       "options": [
        "Oĩ gueteri.",
        "Ndaha'éi.",
@@ -1683,14 +1683,14 @@
       "q": "Samanta anota cuatro cosas que quiere hacer. ^-se va pegado y sí se lleva el acento^. Solo una está _bien escrita_. ¿Cuál?",
       "options": [
        "ahasé",
-       "ajoguáse",
+       "ajogua-se",
        "ajapose",
        "ajeroky se"
       ],
       "answer": 3,
       "why": [
        "Ahasé tiene una tilde de más. La sílaba fuerte ya es la última, y ahí no se escribe: ahase.",
-       "Ajoguáse guarda la tilde de ajoguáta. Pero -se sí se lleva el acento, y esa a ya no suena fuerte: ajoguase.",
+       "El guion es para un nombre en castellano, como Ramona-pe (unidad 5). Con un verbo guaraní, -se va pegado y sin guion: ajoguase.",
        "Ajapose, «quiero hacer»: -se pegado al verbo y sin tilde, porque la sílaba fuerte es la última.",
        "-se va pegado al verbo, en una sola palabra: ajerokyse."
       ]
@@ -2043,7 +2043,7 @@
         "rule": "che sy {ndive} · che memby {ndive}"
        },
        {
-        "pos": "No cambia nunca. No es como -pe, que con una palabra nasal pasa a -me (unidad 2)",
+        "pos": "No cambia nunca. No es como -pe, que después de una sílaba nasal pasa a -me (unidad 2)",
         "rule": "che sy {ndive} · che angirũ {ndive}"
        },
        {
@@ -2288,7 +2288,7 @@
        }
       ],
       "watch": {
-       "note": "Uno deja che entero y escribe ndive aparte, como con un nombre. Pero che, nde y ha'e se pegan a ndive. Con ha'e pasa lo mismo: no es «ha'e ndive» sino hendive, como en Tania oĩ hendive.",
+       "note": "Uno deja che entero y escribe ndive aparte, como con un nombre. Pero che y nde se pegan a ndive: chendive, nendive. Con ha'e pasa lo mismo: no es «ha'e ndive» sino hendive, como en Tania oĩ hendive.",
        "bad": "Rejútapa che ndive?",
        "good": "Rejútapa chendive?"
       }
@@ -2327,15 +2327,15 @@
       "point": "p1",
       "q": "Ana cuenta: «Mañana voy a ir a Asunción ^con mi mamá^.»\nAna: Ko'ẽrõ aháta Paraguaýpe (   ).",
       "options": [
+       "che sy ndive",
        "che sýpe",
-       "chendive",
-       "che sy ndive"
+       "chendive"
       ],
-      "answer": 3,
+      "answer": 1,
       "why": [
+       "La persona y después ndive, como palabra aparte: Ko'ẽrõ aháta Paraguaýpe che sy ndive, «mañana voy a ir a Asunción con mi mamá».",
        "Che sýpe es «a mi mamá» (unidad 5): la persona que ves, llamás o ayudás. Para decir con quién va ndive.",
-       "Chendive es «conmigo». Ana va con su mamá, no con ella misma.",
-       "La persona y después ndive, como palabra aparte: Ko'ẽrõ aháta Paraguaýpe che sy ndive, «mañana voy a ir a Asunción con mi mamá»."
+       "Chendive es «conmigo». Ana va con su mamá, no con ella misma."
       ]
      }
     },
@@ -2369,10 +2369,10 @@
       "point": "p1",
       "q": "Ana le escribe a Rosa: Che memby ^oho^ távape _che ru ndive_.\n¿Qué dice el mensaje?",
       "options": [
-       "«Voy al pueblo con mi hijo.»",
-       "«Mi papá va al pueblo conmigo.»",
-       "«Mi hijo va al pueblo con mi papá.»",
-       "«Mi hijo va a la casa de mi papá.»"
+       "Voy al pueblo con mi hijo.",
+       "Mi papá va al pueblo conmigo.",
+       "Mi hijo va al pueblo con mi papá.",
+       "Mi hijo va a la casa de mi papá."
       ],
       "answer": 3,
       "why": [
@@ -2458,7 +2458,7 @@
       "before": "(Rosa pregunta por Moisés, el médico nuevo.)\nRosa:",
       "after": "ha'e oiko?",
       "tiles": [
-       "Máva",
+       "máva",
        "ndivepa"
       ],
       "bank": [
@@ -2596,7 +2596,7 @@
       "id": "hendive",
       "gn": "hendive",
       "es": "con él, con ella",
-      "note": "No se arma con ha'e: es una palabra aparte, y la h suena. Con varios: hendivekuéra, «con ellos»."
+      "note": "No es «ha'e ndive», sino hendive: una sola palabra, y la h suena. Con varios: hendivekuéra, «con ellos»."
      },
      {
       "id": "mavandivepa",
@@ -3054,14 +3054,14 @@
       "q": "Juan dice qué come: «Como ^mandioca^.»\nJuan: (   ) mandi'o.",
       "options": [
        "Akaru",
-       "Akay'u",
-       "Ha'u"
+       "Ha'u",
+       "Akay'u"
       ],
-      "answer": 3,
+      "answer": 2,
       "why": [
        "Akaru es «como», sin decir qué. Con la cosa, mandi'o, va ha'u.",
-       "Akay'u es «tomo mate» (unidad 5): ya trae la bebida adentro.",
-       "Ha'u va con la cosa que comés: Ha'u mandi'o, «como mandioca»."
+       "Ha'u va con la cosa que comés: Ha'u mandi'o, «como mandioca».",
+       "Akay'u es «tomo mate» (unidad 5): ya trae la bebida adentro."
       ]
      }
     },
@@ -3183,8 +3183,8 @@
       "label": "Armá la oración",
       "point": "p2",
       "join": "sentence",
-      "before": "(Después del almuerzo, Ana invita a Moisés al patio.)\nAna: Upéi",
-      "after": "terere korapýpe.",
+      "before": "(En el mercado, Ana invita a Moisés a su casa.)\nAna: Upéi",
+      "after": "terere che rógape.",
       "tiles": [
        "jaha",
        "ja'u"
@@ -3193,9 +3193,9 @@
        1,
        0
       ],
-      "hint": "Primero jaha, que invita. Al lado, el verbo de tomar, también con ja-.",
-      "full": "(Después del almuerzo, Ana invita a Moisés al patio.)\nAna: Upéi {jaha ja'u} terere korapýpe.",
-      "es": "Ana: Después vamos a tomar tereré al patio.",
+      "hint": "Los dos verbos llevan ja-. Pensá cuál invita y cuál dice qué van a hacer.",
+      "full": "(En el mercado, Ana invita a Moisés a su casa.)\nAna: Upéi {jaha ja'u} terere che rógape.",
+      "es": "Ana: Después vamos a tomar tereré a mi casa.",
       "explain": "Jaha va primero, y al lado va ja'u, con el mismo ja-, «vos y yo». Con «nosotros» el verbo es regular: ja'u, sin la ha- de «yo». Terere, lo que se toma, va después de ja'u."
      }
     ],
@@ -3230,7 +3230,7 @@
        "Ho'use sópa."
       ],
       "answer": 1,
-      "explain": "Con la cosa va 'u, y con «yo» es ha'u; con -se (día 3), ha'use: Ha'use sópa, «quiero comer sopa». «A'use» no se dice: 'u es raro y con «yo» lleva ha-, con h. Akaruse es «quiero comer», pero sin decir qué: akaru no lleva la cosa detrás. Y ho'use es de otra persona: «quiere comer»."
+      "explain": "Con la cosa va 'u, y con «yo» es ha'u; con -se (día 3), ha'use: Ha'use sópa, «quiero comer sopa». «A'use» no se dice: 'u es raro y con «yo» lleva ha-, con h. Akaruse sópa tampoco va: akaru es comer sin decir qué, y no lleva la cosa detrás. Y ho'use es de otra persona: «quiere comer»."
      },
      {
       "id": "a1u07d5.e3",
@@ -3261,7 +3261,7 @@
    },
    "words": {
     "es": "La mesa del domingo y la ronda de tereré",
-    "intro": "Domingo, en lo de doña Ramona. Primero la mesa, con la comida de las fiestas; después, la ronda de tereré en el patio. Tocá cada palabra.",
+    "intro": "Domingo, en lo de doña Ramona. Primero la mesa, con la comida de las fiestas; después, la ronda de tereré. Tocá cada palabra.",
     "sound": {
      "focus": "Repaso: la y sola es una palabra: y, ka'ay",
      "letters": [
@@ -3399,23 +3399,23 @@
      "label": "Buscar el dato",
      "q": "¿Qué van a hacer después de comer?",
      "options": [
-      "Tomar mate en la cocina.",
-      "Comer mbeyú en el patio.",
       "Tomar tereré en el patio.",
-      "Ir a la casa de la abuela."
+      "Tomar tereré en la cocina.",
+      "Tomar mate en el patio.",
+      "Comer mbeyú en el patio."
      ],
      "short": [
-      "Mate en la cocina",
-      "Mbeyú en el patio",
       "Tereré en el patio",
-      "Ir a lo de la abuela"
+      "Tereré en la cocina",
+      "Mate en el patio",
+      "Mbeyú en el patio"
      ],
-     "answer": 3,
+     "answer": 1,
      "why": [
-      "El mensaje no habla de mate ni de la cocina: después de comer viene jaterere, «tomamos tereré», y es korapýpe, «en el patio».",
-      "El mbeyú es parte de la comida: Re'usépa mbeju?, «¿querés comer mbeyú?». En el patio se toma tereré.",
       "Ana escribe Upéi jaterere korapýpe: «después tomamos tereré en el patio».",
-      "En la casa de la abuela ya están: ahí comen, che jarýi rógape. Después pasan al patio."
+      "Tereré sí, pero no en la cocina: Ana escribe korapýpe, «en el patio».",
+      "En el patio sí, pero no toman mate: Ana escribe jaterere, «tomamos tereré», y hay agua fría, y ho'ysã.",
+      "El mbeyú es parte de la comida: Re'usépa mbeju?, «¿querés comer mbeyú?». En el patio se toma tereré."
      ],
      "explain": "Upéi es «después». Primero la comida, Ko domingo ja'u chipa guasu ha sópa che jarýi rógape: «este domingo comemos chipa guasú y sopa paraguaya en la casa de mi abuela». Y enseguida, Upéi jaterere korapýpe: «después tomamos tereré en el patio», con agua fría y yuyos, y ho'ysã ha pohã ñana."
     }
@@ -3783,7 +3783,7 @@
         "comer"
        ]
       ],
-      "note": "Del día 5. «Lo que se come»: adentro está 'u, el verbo de ha'u y ja'u. Lleva puso: tem-bi-'U."
+      "note": "Del día 5. «Lo que se come»: adentro está 'u, el verbo de ha'u y ja'u. Lleva puso: te-mbi-'U."
      }
     ],
     "spell": [
@@ -3958,15 +3958,15 @@
    "area": "grammar",
    "label": "Elegí la frase",
    "point": "a1u07d1.p2",
-   "q": "En el puesto de Teresa _no hay pan_. ¿Cómo lo dice Teresa?",
+   "q": "En el puesto de Teresa _no hay verdura_. ¿Cómo lo dice Teresa?",
    "options": [
-    "Noĩi mbujape.",
-    "Ndaipóri mbujape.",
-    "Ndaha'éi mbujape.",
-    "Oĩ mbujape."
+    "Noĩi ka'avo.",
+    "Ndaipóri ka'avo.",
+    "Ndaha'éi ka'avo.",
+    "Oĩ ka'avo."
    ],
    "answer": 2,
-   "explain": "«No hay» es Ndaipóri, una palabra aparte, y va delante de la cosa: Ndaipóri mbujape. No se arma con el «no» de la unidad 2 sobre oĩ: «noĩi» no se dice. Ndaha'éi es «no es»: Ndaha'éi mbujape sería «no es pan». Y Oĩ mbujape dice lo contrario: «hay pan»."
+   "explain": "«No hay» es Ndaipóri, una palabra aparte, y va delante de la cosa: Ndaipóri ka'avo. No se arma con el «no» de la unidad 2 sobre oĩ: «noĩi» no se dice. Ndaha'éi es «no es»: Ndaha'éi ka'avo sería «no es verdura». Y Oĩ ka'avo dice lo contrario: «hay verdura»."
   },
   {
    "id": "a1u07t.9",
@@ -4046,7 +4046,7 @@
     "ha'e ndive"
    ],
    "answer": 2,
-   "explain": "Con che, nde y ha'e, ndive se pega y es una sola palabra. Con ha'e, además, cambia: hendive, «con él» o «con ella». Genaro oñembosarái hendive: Genaro juega con ella. «Ha'e ndive», suelto, no se escribe: suelto va solo después de un nombre, como en Tania ndive. Las otras dos tampoco van sueltas, y son de otra persona: «conmigo» es chendive, y «con vos», nendive."
+   "explain": "Con che, nde y ha'e, ndive se pega y es una sola palabra. Con ha'e, además, cambia: hendive, «con él» o «con ella». Genaro oñembosarái hendive: Genaro juega con ella. «Ha'e ndive», suelto, no se escribe. Las otras dos tampoco van sueltas, y son de otra persona: «conmigo» es chendive, y «con vos», nendive."
   },
   {
    "id": "a1u07t.14",
