@@ -1142,16 +1142,19 @@ should see. The figures are lines of those texts. Unit 7 has not been read again
    answer so? «Noĩi» has no line: it is the bad form of a1u07d1.p2 and a wrong option of a1u07d1.d2 and a1u07t.8. The
    note says «Para una persona que no está, en el habla también se oye ndaipóri, y escrito vas a ver noĩri: acá no te
    pedimos ninguna de las dos» (noĩri has 2 lines and noĩrĩ 20, the twenty in one newspaper), and no item offers or
-   refuses either. The solver took «Noĩi» for noĩri misspelt and asked whether noĩri is not said for «no hay» as well.
-   Its 22 lines in the texts say that someone or something named is not there, is not allowed or was not foreseen («no
-   está», «no están», «no estaba previsto»); none says plainly that there is none of a thing. Is noĩri heard at a
-   stall for what there is none of? If it is, «Noĩi» stands too near a good form to be offered as wrong. Opáma (7
-   lines, none of them an answer to «Oĩpa…?») is the key of a1u07d1.d4 and the word of the build a1u07d1.d6, each with
-   «se acabó» in its scene, and Teresa's answer in the chat of a1u07t.15 to 17; Opáma is never a wrong option where
-   Ndaipóri is the key, nor Ndaipóri where Opáma is. a1u07d1.d3 offers oĩkuéra (no line) and ha'ekuéra as wrong for
-   «están». In a1u07d1.e1 the wrong options heta and avei are told as good Guarani that says something else («Con heta
-   diría «no hay mucho», y con avei, «tampoco hay»»; «ndaipóri avei» has one line and «ndaipóri heta» none). Are they
-   heard so?
+   refuses either. The solver took «Noĩi» for noĩri misspelt and holds that noĩri is said for «no hay» as well as for
+   «no está». In the lines of noĩri and noĩrĩ (36 with the longer forms noĩriva, noĩriha and noĩrĩgui) somebody is
+   absent («estuvieron ausentes», «no participó») or something named is not in a state («no está disponible», «no
+   estaba autorizado», «no estaba previsto», «no está de acuerdo»). None says that there is none of a thing: the
+   nearest is «200.000 mitã noîrî gueteri pe vaso de leche», «200.000 niños no tendrían su vaso de leche», and one
+   line has the two words, each in its place: «Ndaipóri temimbo'e iguýpe ha ndaipóri ñembyasy temimbo'ére, noîrîgui
+   iguýpe hikuái.» Is noĩri heard at a stall for what there is none of? If it is, «Noĩi» stands too near a good form
+   to be offered as wrong. Opáma (7 lines, none of them an answer to «Oĩpa…?») is the key of a1u07d1.d4 and the word
+   of the build a1u07d1.d6, each with «se acabó» in its scene, and Teresa's answer in the chat of a1u07t.15 to 17;
+   Opáma is never a wrong option where Ndaipóri is the key, nor Ndaipóri where Opáma is. a1u07d1.d3 offers oĩkuéra (no
+   line) and ha'ekuéra as wrong for «están». In a1u07d1.e1 the wrong options heta and avei are told as good Guarani
+   that says something else («Con heta diría «no hay mucho», y con avei, «tampoco hay»»; «ndaipóri avei» has one line
+   and «ndaipóri heta» none). Are they heard so?
 6. **ko and pe at the stall** (day 2). A row of a1u07d2.p1 says «ko, lo que tenés cerca; pe, lo que está cerca de
    quien te escucha», and a1u07d2.d3 asks pe for the bread that the seller has in his hand and refuses ko («El pan lo
    tiene el vendedor, el que escucha»). In the listening of the same day Rosa calls one fish «pe pira» in her first
@@ -1206,22 +1209,23 @@ should see. The figures are lines of those texts. Unit 7 has not been read again
 12. **karu with a food** (day 5). A row of a1u07d5.p1 says «Akaru (unidad 2) es comer sin decir qué. Ha'u pide la
     cosa», and the comparisons of the day and of the review day set «Akaru ógape.» beside «Ha'u chipa ógape.», and
     «Akaru che sy ndive.» beside «Ha'u mbeju che sy ndive.». The plan found no line with akaru and a food after it,
-    and that holds for akaru (7 lines; one has «akaru yvy rehe», «estoy comiendo arena»). But okaru has the thing
-    right after it in four lines («okaru jopara ha matambre rykue» in one newspaper; «Okaru ka'a.», «Okaru vícho ha
-    yso.» and «Oporandu mitã'ikúerape mba'épa okaru hikuái.» in cv), six more lines have the thing with rehe or -re
-    («okaru yva rehe»), and Apertium's dictionary marks karu, «comer», as a verb that takes an object. Until the blind
-    solve the note of the mistake of a1u07d5.p1 said «akaru no lleva la cosa detrás», and five items refused the verb
-    with a food after it: Akaru (a1u07d5.c1, a1u07t.14), okaru (a1u07d5.d1), «Jakaru chipa guasu!» (a1u07d5.e1) and
-    «Akaruse sópa.» (a1u07d5.e2). The solver chose the key in all five and wrote that the refused answer is unusual,
-    not impossible. Now no item offers karu with a food. The note says «cuando decís qué comés o qué tomás, el verbo
-    es ha'u: akaru queda para comer sin decir qué». a1u07d5.c1 sets the three verbs apart by what they mean: for «Tomo
-    leche» the key is Ha'u, Akaru is refused as «comer, no tomar» and Akay'u as the verb that has the mate inside.
-    Another person of 'u stands where the karu form stood: re'u in a1u07d5.d1 and a1u07t.14, «Re'use sópa.» in
-    a1u07d5.e2, and in a1u07d5.e1 «Ro'u chipa guasu!», the form of ore, which leaves the guests out. a1u07d5.d2, whose
-    milk a1u07d5.c1 took, is a new question on the person of «Mba'épa re'u?». The plan says the same since that day
-    (its rulings 1.12 and 1.13, and item 22 of its section 6). Is «Akaru chipa» wrong to a teacher's ear, only less
-    usual than «Ha'u chipa», or as good? If it is plainly wrong, the lessons may say so again and ask it. And is
-    «Akaru kamby» as odd for «tomo leche» as a1u07d5.c1 takes it to be?
+    and that holds for akaru (7 lines; one has «akaru yvy rehe», «estoy comiendo arena»). But okaru takes a thing,
+    with nothing between, in four lines («okaru jopara ha matambre rykue» in one newspaper; «Okaru ka'a.», «Okaru
+    vícho ha yso.» and, where the thing is asked, «Oporandu mitã'ikúerape mba'épa okaru hikuái.» in cv), six more
+    lines of the verb have the thing with rehe or -re («okaru yva rehe»), and Apertium's dictionary marks karu,
+    «comer», as a verb that takes an object. Until the blind solve the note of the mistake of a1u07d5.p1 said «akaru
+    no lleva la cosa detrás», and five items refused the verb with a food after it: Akaru (a1u07d5.c1, a1u07t.14),
+    okaru (a1u07d5.d1), «Jakaru chipa guasu!» (a1u07d5.e1) and «Akaruse sópa.» (a1u07d5.e2). The solver chose the key
+    in all five and wrote that the refused answer is unusual, not impossible. Now no item offers karu with a food. The
+    note says «cuando decís qué comés o qué tomás, el verbo es ha'u: akaru queda para comer sin decir qué». a1u07d5.c1
+    sets the three verbs apart by what they mean: for «Tomo leche» the key is Ha'u, Akaru is refused as «comer, no
+    tomar» and Akay'u as the verb that has the mate inside. Another person of 'u stands where the karu form stood:
+    re'u in a1u07d5.d1 and a1u07t.14, «Re'use sópa.» in a1u07d5.e2, and in a1u07d5.e1 «Ro'u chipa guasu!», the form of
+    ore, which leaves the guests out. a1u07d5.d2, whose milk a1u07d5.c1 took, is a new question on the person of
+    «Mba'épa re'u?». The plan says the same since that day (its rulings 1.12 and 1.13, and item 22 of its section 6).
+    Is «Akaru chipa» wrong to a teacher's ear, only less usual than «Ha'u chipa», or as good? If it is plainly wrong,
+    the lessons may say so again and ask it. And is «Akaru kamby» as odd for «tomo leche» as a1u07d5.c1 takes it to
+    be?
 13. **The odd forms of 'u** (day 5). ha'u has 8 lines, ho'u 27, re'u 2, ja'u 7 (two of them a place name), pe'u 2,
     ro'u one as this verb, ha'use 8, re'usépa 1, nda'úi 1. Made regular and offered as wrong, with no line each: a'u
     (the bad form «A'u chipa.» of a1u07d5.p1, and a1u07t.14), o'u (a1u07d5.d1), roha'u (a1u07d5.d3), peha'u
@@ -1243,12 +1247,12 @@ should see. The figures are lines of those texts. Unit 7 has not been read again
     como todos los colores», and a1u07d6.k1 refuses «sa'yju kamisa». The texts have «ao hũ» (4 lines) and «sapatu
     sa'yju» (1); «kamisa morotĩ», «sapatu hũ», «ao hovy» and «kamisa sa'yju», which the unit writes, have none. Is the
     colour ever put first?
-16. **Coming and going in one chat** (the week test). In the chat of a1u07t.15 to 17 Rosa writes to Teresa, who waits
-    at her stall, «Ko sábado ajúta Samanta ndive.», and then, of her son, «Tomás ndohoséi: opytáta ógape.»: she will
+16. **Coming and going in one chat** (the week test). In the chat of a1u07t.15 to 17 Rosa writes to Teresa, whose
+    stall it is, «Ko sábado ajúta Samanta ndive.», and then, of her son, «Tomás ndohoséi: opytáta ógape.»: she will
     come, and he does not want to go. The solver would write «ndouséi» there, to match. ndohoséi has one line and is a
     key of day 3; «ndouséi» has none, and neither ouse nor ajuse has one. Does a speaker keep ju for both, or is the
     change natural for the one who stays at home? The plan asks the same of an answer (item 6 of its section 6:
-    «Ajúta» or «Aháta» to «Rejútapa ko'ẽrõ?», which is the first line of day 4's listening).
+    «Ajúta» or «Aháta» to «Rejútapa ko'ẽrõ?», the question of the dialogue a1u07d4.p1.x4 and of day 4's listening).
 17. **«Ja'u…» and then «orendive»** (day 5 and the review day). In the message of day 5 and in the review day's chat
     Ana invites with ja'u, which takes the listener in («Ko domingo ja'u chipa guasu ha sópa che jarýi rógape.», «Ko
     domingo ja'u chipa guasu che jarýi rógape.»), and then asks «Rejútapa orendive?», with the ore that leaves him
