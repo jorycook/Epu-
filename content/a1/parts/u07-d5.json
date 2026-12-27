@@ -230,9 +230,9 @@
         "label": "Elegí la frase",
         "point": "p1",
         "q": "Moisés mira la sopa paraguaya y dice: «_Quiero comer_ sopa.» ¿Cómo lo dice en guaraní?",
-        "options": ["Ha'use sópa.", "Ha'u sópa.", "Aipota ha'u sópa.", "Ha'úta sópa."],
+        "options": ["Ha'use sópa.", "A'use sópa.", "Akaruse sópa.", "Ho'use sópa."],
         "answer": 1,
-        "explain": "Ha'u con -se (día 3): Ha'use sópa, «quiero comer sopa». Aipota va con una cosa, no con otro verbo: por eso no sirve Aipota ha'u. Ha'u sópa, sin -se, es «como sopa». Y Ha'úta sópa es «voy a comer sopa»: el plan, no las ganas."
+        "explain": "Con la cosa va 'u, y con «yo» es ha'u; con -se (día 3), ha'use: Ha'use sópa, «quiero comer sopa». «A'use» no se dice: 'u es raro y con «yo» lleva ha-, con h. Akaruse es «quiero comer», pero sin decir qué: akaru no lleva la cosa detrás. Y ho'use es de otra persona: «quiere comer»."
       },
       {
         "id": "a1u07d5.e3",
@@ -287,7 +287,7 @@
   },
   "skill": {
     "kind": "reading",
-    "es": "Un mensaje de Ana a Moisés",
+    "es": "Ana invita a Moisés",
     "ask": "¿Qué van a hacer después de comer?",
     "seconds": 60,
     "passage": "Mba'éichapa, Moisés?\nKo domingo ja'u chipa guasu ha sópa che jarýi rógape.\n^Upéi jaterere korapýpe^: oĩ y ho'ysã ha pohã ñana.\nRe'usépa mbeju? Heterei!\nRejútapa orendive?\nAna",

@@ -3225,12 +3225,12 @@
       "q": "Moisés mira la sopa paraguaya y dice: «_Quiero comer_ sopa.» ¿Cómo lo dice en guaraní?",
       "options": [
        "Ha'use sópa.",
-       "Ha'u sópa.",
-       "Aipota ha'u sópa.",
-       "Ha'úta sópa."
+       "A'use sópa.",
+       "Akaruse sópa.",
+       "Ho'use sópa."
       ],
       "answer": 1,
-      "explain": "Ha'u con -se (día 3): Ha'use sópa, «quiero comer sopa». Aipota va con una cosa, no con otro verbo: por eso no sirve Aipota ha'u. Ha'u sópa, sin -se, es «como sopa». Y Ha'úta sópa es «voy a comer sopa»: el plan, no las ganas."
+      "explain": "Con la cosa va 'u, y con «yo» es ha'u; con -se (día 3), ha'use: Ha'use sópa, «quiero comer sopa». «A'use» no se dice: 'u es raro y con «yo» lleva ha-, con h. Akaruse es «quiero comer», pero sin decir qué: akaru no lleva la cosa detrás. Y ho'use es de otra persona: «quiere comer»."
      },
      {
       "id": "a1u07d5.e3",
@@ -3387,7 +3387,7 @@
    },
    "skill": {
     "kind": "reading",
-    "es": "Un mensaje de Ana a Moisés",
+    "es": "Ana invita a Moisés",
     "ask": "¿Qué van a hacer después de comer?",
     "seconds": 60,
     "passage": "Mba'éichapa, Moisés?\nKo domingo ja'u chipa guasu ha sópa che jarýi rógape.\n^Upéi jaterere korapýpe^: oĩ y ho'ysã ha pohã ñana.\nRe'usépa mbeju? Heterei!\nRejútapa orendive?\nAna",
@@ -3836,7 +3836,7 @@
      "answer": 3,
      "why": [
       "El queso sí, pero juky no es «azúcar»: es «sal». «Azúcar» es asuka.",
-      "La chipa guasú es lo que van a comer: ja'u chipa guasu. Ana no la pide: pide kesu ha juky.",
+      "Chipa guasú es lo que van a comer: ja'u chipa guasu. Lo que Ana pide es kesu ha juky.",
       "Vicente pregunta Mba'épa reikotevẽ?, «¿qué necesitás?», y Ana responde Kesu ha juky: «queso y sal».",
       "La sal sí, pero el chat no habla de cebolla, sevói. Lo otro que pide Ana es kesu, «queso»."
      ],
