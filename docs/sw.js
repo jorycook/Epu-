@@ -5,7 +5,7 @@
  * which replaces the stored copy. Each file is stored under a hash of its own content: the first install takes what
  * the browser has just downloaded for the page instead of downloading it again, and a new build downloads only the
  * files that changed (see fresh below). The sound files are stored when first used (see LAZY below). */
-const VERSION = 'a8478825b9';
+const VERSION = '4a3225b75e';
 /* the store is named after the folder this copy of the app lives in: a second copy under the same web
    address (a trial version, say) keeps its own store and never touches this one */
 const HOME = new URL('./', self.location.href).pathname;
@@ -52,23 +52,23 @@ const FILES = [
 const HASH = {
  "./": "07da23b152",
  "./assets/app.css": "7c9a25ed0e",
- "./assets/build.js": "51e216760a",
+ "./assets/build.js": "026a9e6b29",
  "./assets/fonts.css": "44dc9ffc0f",
  "./assets/fonts/epuatext-400.woff2": "3926394b28",
  "./assets/fonts/epuatext-700.woff2": "14eec5dfbf",
  "./assets/fonts/nunito-500.woff2": "90e2d48816",
  "./assets/fonts/nunito-700.woff2": "622a9100d8",
  "./assets/fonts/nunito-800.woff2": "06145bc4f1",
- "./assets/gn-app.js": "da9abde9e7",
- "./assets/gn-course-a1.js": "d833b57a38",
+ "./assets/gn-app.js": "9c98cf46b7",
+ "./assets/gn-course-a1.js": "d125ad165e",
  "./assets/gn-course-a2.js": "7f2fb81af8",
  "./assets/gn-course-b1.js": "a17ba303f3",
  "./assets/gn-course-b2.js": "b4a16c82b8",
  "./assets/gn-course-c1.js": "83d989ed0a",
  "./assets/gn-course-c2.js": "89e7ec56cd",
- "./assets/gn-course.js": "4c1a31556d",
+ "./assets/gn-course.js": "6d2cb98742",
  "./assets/gn-extra.js": "ee0880d89e",
- "./assets/gn-sound-index.js": "e4597dd46b",
+ "./assets/gn-sound-index.js": "bae4dc36a9",
  "./assets/gn-sound.js": "09f739bf8c",
  "./assets/gn-spell.js": "522c73fe5a",
  "./assets/preact.min.js": "25aa00978f",
@@ -83,7 +83,7 @@ const HASH = {
  "./icons/icon-512-maskable.png": "194a19732e",
  "./icons/icon-512.png": "f2438193ee",
  "./index.html": "07da23b152",
- "./licenses.txt": "a9a65b299c",
+ "./licenses.txt": "78af54d6ce",
  "./manifest.webmanifest": "5848ca0211"
 };
 const keyOf = (f) => f + '?v=' + HASH[f];
@@ -117,10 +117,11 @@ async function fresh(olds, f) {
 const LAZY = {
  "./assets/gn-sound-a1-u01.js": "583598f584",
  "./assets/gn-sound-a1-u02.js": "00f363645c",
- "./assets/gn-sound-a1-u03.js": "d5924461d0",
+ "./assets/gn-sound-a1-u03.js": "8fdf0ab22e",
  "./assets/gn-sound-a1-u04.js": "f32da5b890",
- "./assets/gn-sound-a1-u05.js": "d5bd102a81",
- "./assets/gn-sound-a1-u06.js": "84e83e8598",
+ "./assets/gn-sound-a1-u05.js": "d0f460d302",
+ "./assets/gn-sound-a1-u06.js": "f14a187a9d",
+ "./assets/gn-sound-a1-u07.js": "c6d81086bc",
  "./assets/gn-sound-a1-x.js": "9f1593717a",
  "./assets/gn-sound-pl.js": "ac1c4c140e",
  "./assets/gn-sound-sp.js": "6b43833bda"

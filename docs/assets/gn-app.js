@@ -768,7 +768,7 @@
   }
   /* the bytes of each sound file, as the build found them (build.mjs fills this in) */
   var SOUND_BYTES = {};
-  try { SOUND_BYTES = JSON.parse('{"gn-sound-a1-u01.js":753021,"gn-sound-a1-u02.js":927081,"gn-sound-a1-u03.js":850617,"gn-sound-a1-u04.js":1030839,"gn-sound-a1-u05.js":1169443,"gn-sound-a1-u06.js":1220155,"gn-sound-a1-x.js":93912,"gn-sound-pl.js":46137,"gn-sound-sp.js":80647}') || {}; } catch (e) { SOUND_BYTES = {}; }
+  try { SOUND_BYTES = JSON.parse('{"gn-sound-a1-u01.js":753021,"gn-sound-a1-u02.js":927081,"gn-sound-a1-u03.js":856642,"gn-sound-a1-u04.js":1030839,"gn-sound-a1-u05.js":1180003,"gn-sound-a1-u06.js":1226693,"gn-sound-a1-u07.js":1095088,"gn-sound-a1-x.js":93912,"gn-sound-pl.js":46137,"gn-sound-sp.js":80647}') || {}; } catch (e) { SOUND_BYTES = {}; }
   function keepSound(s) {
     if (!(s && s.plan && /^[abc][12]$/i.test(String(s.level || '')))) return;
     if (C.soundWanted && !C.soundWanted()) return;
