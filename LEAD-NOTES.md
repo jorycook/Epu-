@@ -1106,3 +1106,28 @@ as it is): python3 tools/make-tts.py --out sound/A1/voz --verify --redo --only <
 make-sound.mjs and hear-sound.py as in the line. Before that, the 5-seed count for ñemuhára and ndaipotái:
 --manifest sound/A1/manifest.json --silent none --verify both --tries 1 --seed $((7919*k)) k=1..4 --cut onset
 --only a1u03d3.w.nemuhara a1u05d1.w.ndaipotai --out <scratch> (NOT while the tester runs).
+
+## 04:31 UTC 27 Dec — THE MACHINE RESTARTED AT 04:30 UTC; BOTH WORKFLOWS WERE RESUMED BY THE HARNESS
+- Scratchpad, repository and both worktrees are intact (epu-u6 = 41aa8e7: unit 7 written whole, days 1-6 + test,
+  nine commits; epu-iV = 6fe0b9b clean). The harness says: «These workflows are being resumed automatically after
+  the restart: wlp3yv9fa, wqfev0cyu. Each will report back, so do not start it again or do its work yourself.»
+  Unit 7: both writers done; the two checkers started again as new agents. V: the tester started again as a new
+  agent (its notes improve-V/test/PROGRESS.md are 149 lines long, so it has its own log to go on from).
+  A background task of an agent (bdzn5ysea «Start the batch that runs after the others») died with the machine;
+  it was the tester's, and the tester's new run will redo what it needs. NOT mine to re-create.
+- WHAT THE TESTER HAD FOUND BEFORE THE RESTART (read from its notes; its report is still to come):
+  * held-out rows (58 short rows, seeds no trial had, tries 3): g left out 4 -> 2, both right 6 -> 11; s 0 -> 0,
+    5 -> 6; r left out 3 -> 4, both right 9 -> 7; v 3 -> 3, 3 -> 2. So the gain holds for g (and s a little), NOT
+    for r and v: «the gain for r is the large recogniser's» (the independent one writes the r no more often).
+    => the lead will probably narrow ONSET_FIRST to the letters the held-out rows confirm; wait for the report.
+  * at_onset has no «nothing quiet here» test: for r the cut can fall in a steady vowel (no dip in 13 of 45 takes)
+    and the clip then starts in full voice with a piece of the filler's vowel («eju tapa»); after_vowel has such a
+    test (15 dB) and falls back to the pause.
+  * ONSET_MADE is never cleared between runs in one process (hear-sound.py calls the tool's main repeatedly).
+  * said again with --redo, the heard line a1u06t.20.l0 [M] «Rejútapa ko'ẽrõ?» gets a worse take (the pause take of
+    its third seed is no longer reached in three tries). No clip changes in this group, but new rows of the kind
+    would meet it.
+  * figures: the broad sample's 238 rows hold one Spanish row («Siete.», counted as an s row: 41 Guarani v/g/r/s
+    lines, s 10, 237 lines); three sentences of VOICE.md and one of the tool's header do not hold; check/voice-test.py
+    passes on 9 of 16 broken copies of the tool (it does not look at the filler, the window, the parameters).
+- A fallback check-in is scheduled for 05:13 UTC (trig_01Y8abxfsNoHVpNzsfpr3qdf).
