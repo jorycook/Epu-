@@ -1,0 +1,629 @@
+{
+ "n": 7,
+ "gn": "",
+ "es": "En el mercado y en la mesa",
+ "days": {
+  "1": {
+   "title": "Hay, está y no hay: oĩ, ndaipóri",
+   "mission": "a1u07d1.p1.x0",
+   "grammar": {
+    "points": [
+     {
+      "id": "a1u07d1.p1",
+      "form": "Oĩpa…? · Oĩ chipa · oĩ távape",
+      "gloss": "¿hay…? · hay chipá · está en el pueblo",
+      "connect": [
+       {
+        "pos": "Para decir que hay algo: oĩ y la cosa. Es el oĩ de Oĩpa chipa? (unidad 1)",
+        "rule": "{Oĩ} chipa. · {Oĩ} mbohapy apyka."
+       },
+       {
+        "pos": "El mismo oĩ es «está» (unidad 2): una persona o una cosa, y el lugar con -pe o -me",
+        "rule": "Che sy {oĩ} távape."
+       },
+       {
+        "pos": "No cambia con una cosa o con muchas: también es «están». Si hay mucho, Oĩ heta y la cosa",
+        "rule": "Che membykuéra {oĩ} ógape. · {Oĩ heta} yva."
+       },
+       {
+        "pos": "Para preguntar, -pa pegada a oĩ. La ĩ ya lleva ~: no se agrega tilde. Para decir que sí alcanza el mismo oĩ, sin -pa",
+        "rule": "{Oĩpa} sevói? {Oĩ}."
+       }
+      ],
+      "examples": [
+       {
+        "gn": "{Oĩpa} mbujape?",
+        "es": "¿Hay pan?",
+        "parts": [
+         [
+          "oĩ",
+          "hay"
+         ],
+         [
+          "-pa",
+          "pregunta"
+         ],
+         [
+          "mbujape",
+          "pan"
+         ]
+        ]
+       },
+       {
+        "gn": "{Oĩ} heta yva.",
+        "es": "Hay mucha fruta.",
+        "parts": [
+         [
+          "oĩ",
+          "hay"
+         ],
+         [
+          "heta",
+          "mucho, mucha"
+         ],
+         [
+          "yva",
+          "fruta"
+         ]
+        ]
+       },
+       {
+        "gn": "Che sy {oĩ} távape.",
+        "es": "Mi mamá está en el pueblo.",
+        "parts": [
+         [
+          "che sy",
+          "mi mamá"
+         ],
+         [
+          "oĩ",
+          "está"
+         ],
+         [
+          "távape",
+          "en el pueblo"
+         ]
+        ]
+       },
+       {
+        "gn": "{Oĩ} gueteri chipa.",
+        "es": "Todavía hay chipá.",
+        "parts": [
+         [
+          "oĩ",
+          "hay"
+         ],
+         [
+          "gueteri",
+          "todavía"
+         ],
+         [
+          "chipa",
+          "chipá"
+         ]
+        ]
+       },
+       {
+        "gn": "Moisés: {Oĩpa} sevói?\nTeresa: {Oĩ}. {Oĩ} avei juky.",
+        "es": "Moisés: ¿Hay cebolla?\nTeresa: Hay. También hay sal.",
+        "parts": [
+         [
+          "oĩ",
+          "hay"
+         ],
+         [
+          "-pa",
+          "pregunta"
+         ],
+         [
+          "sevói",
+          "cebolla"
+         ],
+         [
+          "avei",
+          "también"
+         ],
+         [
+          "juky",
+          "sal"
+         ]
+        ]
+       }
+      ],
+      "watch": {
+       "note": "«Es» y «está» se parecen, y uno busca ha'e, el «es» de la unidad 3. Ha'e une dos nombres: Teresa ha'e che sy. Para decir dónde está alguien o algo va oĩ. Para decir dónde queda un lugar ya tenés opyta (unidad 5); ahí también se oye oĩ.",
+       "bad": "Che sy ha'e távape.",
+       "good": "Che sy oĩ távape."
+      }
+     },
+     {
+      "id": "a1u07d1.p2",
+      "form": "Ndaipóri · Opáma",
+      "gloss": "no hay · se acabó",
+      "connect": [
+       {
+        "pos": "«No hay» es una sola palabra, Ndaipóri (unidad 2), y va delante de la cosa",
+        "rule": "{Ndaipóri} mbujape. · {Ndaipóri} juky."
+       },
+       {
+        "pos": "No se arma con el «no» de la unidad 2 sobre oĩ: es una palabra aparte, y se aprende entera",
+        "rule": "Oĩ chipa. · {Ndaipóri} chipa."
+       },
+       {
+        "pos": "El lugar puede ir al final o al principio. Y mba'eve, «nada», va con Ndaipóri como con el verbo negado",
+        "rule": "Ndaipóri juky {ógape}. · {Ko'ápe} ndaipóri avati. · Ndaipóri {mba'eve}."
+       },
+       {
+        "pos": "Si había y se terminó: Opáma, «se acabó». Es opa, «se acaba» (unidad 6), con -ma, «ya»",
+        "rule": "Oĩpa chipa? {Opáma}."
+       }
+      ],
+      "examples": [
+       {
+        "gn": "{Ndaipóri} mbujape.",
+        "es": "No hay pan.",
+        "parts": [
+         [
+          "ndaipóri",
+          "no hay"
+         ],
+         [
+          "mbujape",
+          "pan"
+         ]
+        ]
+       },
+       {
+        "gn": "{Ndaipóri} juky ógape.",
+        "es": "No hay sal en casa.",
+        "parts": [
+         [
+          "ndaipóri",
+          "no hay"
+         ],
+         [
+          "juky",
+          "sal"
+         ],
+         [
+          "ógape",
+          "en casa"
+         ]
+        ]
+       },
+       {
+        "gn": "Ko'ápe {ndaipóri} avati.",
+        "es": "Acá no hay maíz.",
+        "parts": [
+         [
+          "ko'ápe",
+          "acá"
+         ],
+         [
+          "ndaipóri",
+          "no hay"
+         ],
+         [
+          "avati",
+          "maíz"
+         ]
+        ]
+       },
+       {
+        "gn": "{Ndaipóri} mba'eve.",
+        "es": "No hay nada.",
+        "parts": [
+         [
+          "ndaipóri",
+          "no hay"
+         ],
+         [
+          "mba'eve",
+          "nada"
+         ]
+        ]
+       },
+       {
+        "gn": "Moisés: Oĩpa chipa?\nTeresa: {Opáma}. Oĩ mbujape.",
+        "es": "Moisés: ¿Hay chipá?\nTeresa: Se acabó. Hay pan.",
+        "parts": [
+         [
+          "oĩ",
+          "hay"
+         ],
+         [
+          "-pa",
+          "pregunta"
+         ],
+         [
+          "chipa",
+          "chipá"
+         ],
+         [
+          "opa",
+          "se acaba"
+         ],
+         [
+          "-ma",
+          "ya"
+         ],
+         [
+          "mbujape",
+          "pan"
+         ]
+        ]
+       }
+      ],
+      "watch": {
+       "note": "Con el «no» de la unidad 2 uno armaría n + oĩ + i. No se dice: «no hay» es Ndaipóri, una palabra aparte. Para una persona que no está, en el habla también se oye ndaipóri, y escrito vas a ver noĩri: acá no te pedimos ninguna de las dos.",
+       "bad": "Noĩi mbujape.",
+       "good": "Ndaipóri mbujape."
+      }
+     }
+    ],
+    "compare": {
+     "intro": "Tres palabras para lo que el castellano dice con «hay», «está», «no hay» y «es»: fijate qué dice cada una.",
+     "forms": [
+      {
+       "form": "oĩ",
+       "tag": "hay · está",
+       "mark": "dot",
+       "gn": "Teresa {oĩ} távape.",
+       "es": "Teresa está en el pueblo."
+      },
+      {
+       "form": "ndaipóri",
+       "tag": "no hay",
+       "mark": "dot",
+       "gn": "{Ndaipóri} mbujape.",
+       "es": "No hay pan."
+      },
+      {
+       "form": "ha'e",
+       "tag": "es: une dos nombres (unidad 3)",
+       "mark": "dot",
+       "gn": "Teresa {ha'e} che sy.",
+       "es": "Teresa es mi mamá."
+      }
+     ],
+     "check": {
+      "id": "a1u07d1.c1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la palabra",
+      "point": "p1",
+      "q": "Vicente cuenta dónde anda Teresa, su mamá: «Mi mamá ^está^ en Asunción.»\nVicente: Che sy (   ) Paraguaýpe.",
+      "options": [
+       "ha'e",
+       "ndaipóri",
+       "oĩ"
+      ],
+      "answer": 3,
+      "why": [
+       "Ha'e une dos nombres: Teresa ha'e che sy, «Teresa es mi mamá». Para decir dónde está alguien no sirve.",
+       "Ndaipóri es «no hay»: dice que algo falta. Vicente cuenta lo contrario: que su mamá está en Asunción.",
+       "«Está» es oĩ, el mismo de «hay»: Che sy oĩ Paraguaýpe, «mi mamá está en Asunción». El lugar lleva -pe."
+      ]
+     }
+    },
+    "drill": [
+     {
+      "id": "a1u07d1.d1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la pregunta",
+      "point": "p1",
+      "q": "(En el puesto de Teresa. Moisés quiere saber si ^hay^ porotos.)\nMoisés: (   ) kumanda?\nTeresa: ^Oĩ^. Oĩ avei avati.",
+      "options": [
+       "Moõpa",
+       "Oĩpa",
+       "Mboýpa",
+       "Mávapa"
+      ],
+      "answer": 2,
+      "why": [
+       "Moõpa pregunta dónde, y se responde con un lugar: Upépe, Ógape. Teresa responde Oĩ, «hay».",
+       "Oĩ, «hay», con la -pa de pregunta: Oĩpa kumanda?, «¿hay porotos?». La ĩ ya lleva ~, y por eso no se agrega tilde. Teresa responde con el mismo oĩ, sin -pa.",
+       "Mboýpa pregunta cuánto o cuántos, como en Mboýpa ne memby? Moisés no pregunta cuántos porotos hay: pregunta si hay.",
+       "Mávapa pregunta quién: sirve para una persona, no para lo que se vende en un puesto."
+      ]
+     },
+     {
+      "id": "a1u07d1.d2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p2",
+      "q": "(Teresa le avisa a Ana: «Hoy ^no hay^ cebolla.»)\nTeresa: Ko árape (   ) sevói.",
+      "options": [
+       "Noĩi",
+       "Ndaha'éi",
+       "Nahániri",
+       "Ndaipóri"
+      ],
+      "answer": 4,
+      "why": [
+       "Noĩi sale de armar el «no» de la unidad 2 sobre oĩ. No se dice: «no hay» es una palabra aparte.",
+       "Ndaha'éi es «no es» (unidad 3): niega que una cosa sea otra, como en Ndaha'éi che sy. No dice que algo falta.",
+       "Nahániri es el «no» con que se responde a una pregunta (unidad 3). No dice «no hay».",
+       "«No hay» es Ndaipóri, una sola palabra, y va delante de la cosa: Ko árape ndaipóri sevói, «hoy no hay cebolla»."
+      ]
+     },
+     {
+      "id": "a1u07d1.d3",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p1",
+      "q": "(Ana cuenta dónde están ^sus dos hijos^: en el patio.)\nAna: Che membykuéra (   ) korapýpe.",
+      "options": [
+       "oĩ",
+       "oĩkuéra",
+       "ha'e",
+       "ha'ekuéra"
+      ],
+      "answer": 1,
+      "why": [
+       "Oĩ no cambia con una persona o con muchas: Che memby oĩ, che membykuéra oĩ. Che membykuéra oĩ korapýpe, «mis hijos están en el patio».",
+       "El plural -kuéra va en el nombre, membykuéra (unidad 4), y no en oĩ, que queda igual con una persona o con muchas.",
+       "Ha'e une dos nombres: Tania ha'e che memby, «Tania es mi hija». No dice dónde está alguien.",
+       "Ha'ekuéra es «ellos» (unidad 2): nombra a las personas, y falta la palabra que dice que están en un lugar. Esa es oĩ."
+      ]
+     },
+     {
+      "id": "a1u07d1.d4",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la respuesta",
+      "point": "p2",
+      "q": "(Ana pide fruta. Teresa tenía, pero ^se acabó^.)\nAna: Oĩpa yva?\nTeresa: (   ) Oĩ ka'avo.",
+      "options": [
+       "Oĩ gueteri.",
+       "Ndaha'éi.",
+       "Opáma.",
+       "Oĩ heta."
+      ],
+      "answer": 3,
+      "why": [
+       "Oĩ gueteri es «todavía hay». Teresa dice lo contrario: había fruta y se terminó.",
+       "Ndaha'éi es «no es» (unidad 3): niega que una cosa sea otra. No dice que algo se terminó.",
+       "Opáma es «se acabó»: opa, «se acaba» (unidad 6), con -ma, «ya». Había fruta y ya no queda. Por eso Teresa ofrece otra cosa: Oĩ ka'avo, «hay verdura».",
+       "Oĩ heta es «hay mucha»: lo contrario de «se acabó»."
+      ]
+     },
+     {
+      "id": "a1u07d1.d5",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "a1u03d5.p2",
+      "join": "word",
+      "before": "(Moisés busca a Teresa. Vicente le dice dónde está.)\nVicente: Che sy oĩ ",
+      "after": ".",
+      "tiles": [
+       "Itaugua",
+       "pe"
+      ],
+      "bank": [
+       1,
+       0
+      ],
+      "hint": "Primero el lugar y después -pe, pegado.",
+      "full": "(Moisés busca a Teresa. Vicente le dice dónde está.)\nVicente: Che sy oĩ Itauguá{pe}.",
+      "es": "Vicente: Mi mamá está en Itauguá.",
+      "explain": "Con oĩ, «está», el lugar lleva -pe, «en»: Itaugua + -pe. -pe no se lleva el acento: sigue en la a de Itaugua, que ya no es la última vocal, y por eso se escribe Itauguápe (unidad 3)."
+     },
+     {
+      "id": "a1u07d1.d6",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "p2",
+      "join": "word",
+      "before": "(Vicente llega tarde a la casa de su mamá. El chipá se acabó.)\nVicente: Oĩpa gueteri chipa?\nTeresa: ",
+      "after": ".",
+      "tiles": [
+       "opa",
+       "ma"
+      ],
+      "bank": [
+       1,
+       0
+      ],
+      "hint": "Primero la palabra de la unidad 6 que dice «se acaba», y después -ma, «ya».",
+      "full": "(Vicente llega tarde a la casa de su mamá. El chipá se acabó.)\nVicente: Oĩpa gueteri chipa?\nTeresa: Opá{ma}.",
+      "es": "Vicente: ¿Todavía hay chipá?\nTeresa: Se acabó.",
+      "explain": "Opa, «se acaba» (unidad 6), y -ma, «ya»: Opáma, «ya se acabó». -ma no se lleva el acento: sigue en la a de opa, que ya no es la última vocal, y por eso se escribe á."
+     }
+    ],
+    "exam": [
+     {
+      "id": "a1u07d1.e1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la palabra",
+      "point": "p2",
+      "q": "(Es tarde. Teresa ya vendió todo: en el puesto no hay nada.)\nTeresa: Ndaipóri (   ).",
+      "options": [
+       "mba'épa",
+       "heta",
+       "avei",
+       "mba'eve"
+      ],
+      "answer": 4,
+      "explain": "«Nada» es mba'eve, y va con Ndaipóri: Ndaipóri mba'eve, «no hay nada». Mba'épa es la pregunta «¿qué?». Con heta diría «no hay mucho», y con avei, «tampoco hay»: en el puesto de Teresa ya no queda nada."
+     },
+     {
+      "id": "a1u07d1.e2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la respuesta",
+      "point": "p1",
+      "q": "(Ana pide maíz. Teresa tiene.)\nAna: Oĩpa avati?\nTeresa: (   ) Oĩ avei kumanda.",
+      "options": [
+       "Oĩ.",
+       "Oĩpa.",
+       "Ha'e.",
+       "Opáma."
+      ],
+      "answer": 1,
+      "explain": "Para decir que sí alcanza el mismo oĩ de la pregunta, ya sin -pa: Oĩ, «hay». Oĩpa es la pregunta otra vez. Ha'e une dos nombres y no dice que hay. Y Opáma es «se acabó»: Teresa tiene maíz, y por eso sigue con Oĩ avei kumanda, «también hay porotos»."
+     },
+     {
+      "id": "a1u07d1.e3",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "p1",
+      "join": "word",
+      "before": "(Ana le escribe a Teresa antes de ir al mercado.)\nAna: ",
+      "after": " ka'avo ko árape?",
+      "tiles": [
+       "oĩ",
+       "pa"
+      ],
+      "bank": [
+       1,
+       0
+      ],
+      "full": "(Ana le escribe a Teresa antes de ir al mercado.)\nAna: Oĩpa ka'avo ko árape?",
+      "es": "Ana: ¿Hay verdura hoy?",
+      "explain": "Oĩ, «hay», y la -pa de pregunta, pegada: Oĩpa ka'avo ko árape?, «¿hay verdura hoy?». La ĩ ya lleva ~, y por eso no se agrega tilde (unidad 3)."
+     }
+    ]
+   },
+   "words": {
+    "es": "El puesto de Teresa, en el mercado de Itauguá",
+    "intro": "El mercado de Itauguá, bien temprano. Teresa acomoda su puesto: lo que hay hoy para la olla y para la mesa. Tocá cada palabra.",
+    "sound": {
+     "focus": "La s escribe la z y la c: asuka, sevói",
+     "letters": [
+      "s"
+     ],
+     "note": "El alfabeto guaraní no tiene z, y la c va solo dentro de la ch. Lo que el castellano escribe con z o con c suave, acá va con s: azúcar, asuka; cebolla, sevói; zapato, sapatu. Y suena siempre s. Los pares de hoy son palabras para contrastar.",
+     "pairs": [
+      [
+       "asuka",
+       "azúcar",
+       "sevói",
+       "cebolla"
+      ],
+      [
+       "sapatu",
+       "zapato",
+       "kurusu",
+       "cruz"
+      ]
+     ]
+    },
+    "words": [
+     {
+      "id": "asuka",
+      "gn": "asuka",
+      "es": "azúcar",
+      "note": "Viene del castellano «azúcar»: la z pasa a s, y la c, a k."
+     },
+     {
+      "id": "sevoi",
+      "gn": "sevói",
+      "es": "cebolla",
+      "note": "La viste en un par de la unidad 1. Viene del castellano «cebolla»: s por la c y v por la b. La tilde va en la o: se-VÓI."
+     },
+     {
+      "id": "kumanda",
+      "gn": "kumanda",
+      "es": "poroto",
+      "note": "Oĩ kumanda: hay porotos."
+     },
+     {
+      "id": "juky",
+      "gn": "juky",
+      "es": "sal",
+      "note": "Se dice ju-KY, con la y guaraní al final."
+     },
+     {
+      "id": "mbujape",
+      "gn": "mbujape",
+      "es": "pan",
+      "note": "Empieza con mb, que es una sola letra: mbu-ja-PE."
+     },
+     {
+      "id": "avati",
+      "gn": "avati",
+      "es": "maíz",
+      "note": "Sin tilde: el acento va en la i del final, a-va-TI."
+     },
+     {
+      "id": "yva",
+      "gn": "yva",
+      "es": "fruta",
+      "note": "Empieza con la y guaraní. Oĩ heta yva: hay mucha fruta."
+     },
+     {
+      "id": "kaavo",
+      "gn": "ka'avo",
+      "es": "verdura",
+      "note": "Empieza como ka'a, «yerba mate» (unidad 1), con el puso entre las dos a."
+     }
+    ],
+    "spell": [
+     "asuka",
+     "sevoi",
+     "mbujape",
+     "kaavo"
+    ],
+    "check": {
+     "id": "a1u07d1.k1",
+     "kind": "choice",
+     "area": "vocab",
+     "label": "Cómo se escribe",
+     "q": "Teresa escribe los carteles de su puesto. ¿Cómo se escribe _azúcar_ en guaraní?",
+     "options": [
+      "azuka",
+      "asuka",
+      "asuca",
+      "azuca"
+     ],
+     "answer": 2,
+     "explain": "Se escribe asuka. El alfabeto guaraní no tiene z: lo que el castellano escribe con z va con s. Y la c va solo dentro de la ch: ese sonido se escribe con k, como en kesu. Por eso no puede ser azuka, asuca ni azuca."
+    }
+   },
+   "skill": {
+    "kind": "reading",
+    "es": "Un chat antes de ir al mercado",
+    "ask": "¿Qué no hay hoy en el puesto de Teresa?",
+    "seconds": 60,
+    "passage": "Ana: Maitei, Teresa. Oĩpa mbujape ko árape?\nTeresa: ^Ndaipóri mbujape.^ Oĩ chipa ha heta yva.\nAna: Ha sevói?\nTeresa: Oĩ. Oĩ avei kumanda ha juky.\nAna: Aguyje. Ag̃aite aháta.",
+    "strategy": "Ana pregunta por dos cosas y Teresa nombra otras más. Buscá Ndaipóri, «no hay», y leé la palabra que viene después. Todo lo demás va con Oĩ, «hay».",
+    "item": {
+     "id": "a1u07d1.r1",
+     "kind": "choice",
+     "area": "reading",
+     "label": "Buscar el dato",
+     "q": "¿Qué no hay hoy en el puesto de Teresa?",
+     "options": [
+      "Chipá.",
+      "Pan.",
+      "Cebolla.",
+      "Sal."
+     ],
+     "short": [
+      "Chipá",
+      "Pan",
+      "Cebolla",
+      "Sal"
+     ],
+     "answer": 2,
+     "why": [
+      "Chipá hay: después de decir que no hay pan, Teresa escribe Oĩ chipa ha heta yva, «hay chipá y mucha fruta».",
+      "Ana pregunta Oĩpa mbujape ko árape?, «¿hay pan hoy?», y Teresa responde Ndaipóri mbujape: «no hay pan».",
+      "Ana pregunta Ha sevói?, «¿y cebolla?», y Teresa responde Oĩ: «hay».",
+      "Sal hay: Teresa escribe Oĩ avei kumanda ha juky, «también hay porotos y sal»."
+     ],
+     "explain": "Ndaipóri, «no hay», está una sola vez, delante de mbujape, «pan». Todo lo demás va con Oĩ, «hay»: chipá, mucha fruta, cebolla, porotos y sal. Por eso Ana agradece y avisa que va: Ag̃aite aháta, «enseguida voy»."
+    }
+   }
+  }
+ },
+ "test": []
+}
