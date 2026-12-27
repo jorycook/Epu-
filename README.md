@@ -882,8 +882,9 @@ node check/sound-test.js                           # the whole path in Chromium,
   synthetic clip (`gnSound.synthetic(false)`) and every screen shows its written stand-in.
 - **The synthetic voice.** `tools/make-tts.py` says every recorded row of the list with Meta's MMS-TTS
   (`facebook/mms-tts-grn` for Guarani, `facebook/mms-tts-spa` for the narrator; a CPU is enough): each line after a
-  carrier phrase that is cut off, every take heard back by two speech recognisers, the best of three kept, and what
-  both hear wrong left out. The takes live in `sound/A1/voz` (706 clips as FLAC, 17.2 MB, with the seed of each and
+  carrier phrase that is cut off, every take heard back by two speech recognisers, the best of three kept (of up to
+  five for a line of one or two words that opens with r, v, g or s, which is tried with a cut of its own first), and
+  what both hear wrong left out. The takes live in `sound/A1/voz` (706 clips as FLAC, 17.2 MB, with the seed of each and
   what was heard; 76 more in `left-out/`, every recording that stays silent, kept for a native listener; the three
   lines of unit 6's two written-only examples were never said and have no clip). They cannot
   be made again sample for sample on another machine, so that folder is kept and added to: `--verify --changed` says

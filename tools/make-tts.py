@@ -93,23 +93,26 @@ cut off. Three cuts (Voice.say):
     (with --only) keeps the other cut for such a word; both recognisers heard those two the same either way.
   - at the onset: «ha upéi he'i ko …» without dash or pause, for a line of one or two words that opens with v, g, r or
     s. These have no closure to cut in, and after a pause the model opens them badly (vosa came back «mosa», roho
-    «loho», guata «guasa», sa'i «ssa'i»). Between the carrier and the line stands a filler word that ends in the
-    line's own first vowel (a «upéva», e «pe», o «ko», u «aju», y «oguapy»; none for i, where the carrier ends), and
-    the cut is at the quietest 5 ms near the place the model's alignment gives the line's first letter, with a fade-in
-    of 5 to 15 ms; it is meant to keep nothing of the vowel before (what is kept of it is heard as a vowel: «iroho»).
-    Where the voice says no tap for an r the level does not fall, the quietest 5 ms are an instant of a steady vowel and
-    there is nothing to cut at: a line that opens with r is cut at the onset only where the level at the cut lies 3 dB
-    under the loudest 10 ms on both sides, and otherwise after a pause, with the same seed, and recorded so
-    (ONSET_FALL). Tried first for these lines, seed by seed, and after a pause second; when the tries are used up
-    (three: onset and pause with the first seed, onset with the second) and a recogniser still writes wrong letters in
-    the best take, the cut after a pause gets the seeds it has not had (the second and the third): every take the
-    line had before this cut was there is still tried, unless both recognisers already write the letters of one.
-    Measured with this tool on 42 such lines, three tries: 2 left out against
-    8, and 24 with a take both recognisers hear right against 13; the 196 other short lines of the sample come out the
-    same take for take. The price is the run-in cut's: the word is lower and shorter (median 101 Hz and 0.47 s against
-    130 Hz and 0.58 s). --cut onset (with --only) says a short line that opens with ñ, m, n, h or ch with it too; it is
-    no default for those letters (measured: no better for ch, h, nd, n and ñ, worse for m and mb). sound/VOICE.md,
-    «How a clip is said», has the tables.
+    «loho», guata «guasa», sa'i «ssa'i»). Between the carrier and the line stands a filler word that ends in the line's
+    own first vowel (a «upéva», e «pe», o «ko», u «aju», y «oguapy»; none for i, where the carrier ends), and the cut is
+    at the quietest 5 ms near the place the model's alignment gives the line's first letter, with a fade-in of 5 to 15
+    ms; it is meant to keep nothing of the vowel before (what is kept of it is heard as a vowel: «iroho»). Where the
+    voice says no tap for an r the level does not fall, the quietest 5 ms are an instant of a steady vowel and there is
+    nothing to cut at: a line that opens with r is cut at the onset only where the level at the cut lies 3 dB under the
+    loudest 10 ms on both sides, and otherwise after a pause, with the same seed, and recorded so (ONSET_FALL). Tried
+    first for these lines, seed by seed, and after a pause second; when the tries are used up (three: onset and pause
+    with the first seed, onset with the second) and a recogniser still writes wrong letters in the best take, the cut
+    after a pause gets the seeds it has not had (the second and the third): every take the line had before this cut was
+    there is still tried, unless both recognisers already write the letters of one. Measured with this tool on the 41
+    such lines of the trial's list, three tries: 2 left out against 8 before, and 25 with a take both recognisers hear
+    right against 13; the 196 other short lines of the list come out the same take for take. With two other sets of
+    seeds, and on 58 such lines the cut was not fitted to, 12 rows are left out against 29, and no row that was kept
+    before is lost. The price is the run-in cut's, the word is lower and shorter (median 102 Hz and 0.47 s against 130
+    Hz and 0.57 s), and up to five takes are said where there were three. --cut onset (with --only) says a short line
+    that opens with ñ, m, n, h or ch with it too; it is no default for those letters (measured, one take with each of
+    two seeds: fewer takes that both recognisers write right for every one of them, 21 against 40 of 62 for mb, 33
+    against 43 of 62 for m, 45 against 55 of 82 for ch, 10 against 15 of 26 for ñ, and one or two fewer for h, nd and
+    n). sound/VOICE.md, «How a clip is said», has the tables.
 A line of two words or fewer is said with the model's noise scale at 0.33 instead of 0.667 (measured: 145 single words
 go from 19.7 % to 17.8 % CER on the independent recogniser); the duration noise stays at 0.8. A slow take (a row with
 "slow", a key ending in .slow) is the normal take of the same line said again, with its seed, its cut and its pitch, at
@@ -127,23 +130,23 @@ character error rate (CER) against the text that was said:
         Guarani speech it was not trained on.
   mms   facebook/mms-1b-all, adapter grn (3.9 GB, about 5 GB of memory): from the same project and data as the voice,
         so it flatters it (6.5 % on the same real speech). Spanish lines are judged by its spa adapter alone.
-With --tries N (3 under --verify), a clip that is not heard as written is said again (the other cut, then the next
-seed) and the best take is kept, a take heard as the other word of its sound pair counting as the worst; of two takes
-with the same score, the one that fewer recognisers write with wrong letters, and then the first. A line that
-is tried at the onset first can have up to half as many takes again, cut after a pause (above); --tries 1 is one take. Then --verify
+With --tries N (3 under --verify), a clip that is not heard as written is said again (the other cut, then the next seed)
+and the best take is kept, a take heard as the other word of its sound pair counting as the worst; of two takes with the
+same score (the same to nine places: the last bit of a sum is no difference), the one that fewer recognisers write with
+wrong letters, and then the first. A line that is tried at the onset first can then have the cut after a pause with the
+seeds it has not had (above), which makes five takes at most where --tries is 3; --tries 1 is one take. Then --verify
 leaves out by itself (left_out_by_ear) every Guarani clip of one or two words that a learner hears on its own and that
 both recognisers hear with wrong letters, with the other word of its pair; the clips go to <out>/left-out/ for a
 listener, the rows leave <out>/manifest.json, and sound/silent.json's "keep" frees one once a person has heard it. It
 leaves out as well every slow take that is heard worse than the normal take of the same line (slow_takes_heard_worse:
-the letters each recogniser writes, spaces and marks aside, are further from the line, the two added up): a slow take
-is there to make a line easier to catch, and the slow clip of its listening item is then not put together (the
-screen says so on its «Más despacio» button). It
-flags, without leaving them out, the words of a sound pair with a mark (puso, tilde, acute) that no recogniser writes.
---takes <takes.json> says the same takes again without the recognisers and leaves the same rows out; it stops if a clip
-has no take in the file. A recogniser cannot tell whether a vowel is nasal, a puso is a glottal stop or a stress is
-right: sound/VOICE.md has what was measured for each sound the course teaches. The clips that must stay silent
-whatever a recogniser hears are named in sound/silent.json: they are not said, and <out>/manifest.json leaves them out,
-so the screens keep their written stand-in there.
+the letters each recogniser writes, spaces and marks aside, are further from the line, the two added up): a slow take is
+there to make a line easier to catch, and the slow clip of its listening item is then not put together (the screen says
+so on its «Más despacio» button). It flags, without leaving them out, the words of a sound pair with a mark (puso,
+tilde, acute) that no recogniser writes. --takes <takes.json> says the same takes again without the recognisers and
+leaves the same rows out; it stops if a clip has no take in the file. A recogniser cannot tell whether a vowel is nasal,
+a puso is a glottal stop or a stress is right: sound/VOICE.md has what was measured for each sound the course teaches.
+The clips that must stay silent whatever a recogniser hears are named in sound/silent.json: they are not said, and
+<out>/manifest.json leaves them out, so the screens keep their written stand-in there.
 
 The first draft of this tool could also drive a Piper voice. No Guarani Piper voice exists to test it with, so that
 path is gone (git history has it).
