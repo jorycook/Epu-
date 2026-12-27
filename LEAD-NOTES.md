@@ -1237,3 +1237,28 @@ make-sound.mjs and hear-sound.py as in the line. Before that, the 5-seed count f
   listener prefers it.
 - After the report: my sim_order.py goes into sound/trials/onset/ (arguments: the tool, then pairs of report
   folders) with four lines in its README and two sentences in VOICE.md, as my own commit on top of imp-V.
+
+## 09:52 UTC 27 Dec (clock read) — imp-V (b692838) MERGED INTO units-6-8 (6711e51); THE CHECK FOUND A LIST EFFECT; unit 7's voice run starts
+- Why now and not after the repairer's report: its batch (meas3) runs until about 10:50 and changes no code for
+  v/g/r/s; I read the whole code diff 6fe0b9b..b692838 of tools/make-tts.py (nothing wrong found; my sim_order.py
+  reproduces the loop's choices 195 of 195). If its last commits change code again: compare with its
+  scripts/same_code.py and say unit 7's v/g/r/s rows again if the choice logic differs.
+- NO REBASE of units-6-8 (a rebase would need a forced push of epua-wip/units, which is a backup branch I do not
+  rewrite): imp-V is MERGED into units-6-8, and merged again when the repairer has finished; epua-design then
+  fast-forwards to units-6-8.
+- FOUND by `python check/voice-test.py` in the merged tree (51 passed, 1 failed): with unit 7 in the list, two
+  recorded rows of week tests are no rows to say any more, because tools/sound-list.mjs lists the week tests after
+  every unit's days (and after the exam, the placement and Hablar), so a NEW unit's line with the same voice and
+  text stands first and owns the recording: a1u01t.19.l0 «Mba'épa reipota?» → a1u07d2.p1.x4.l0, and a1u06t.20.l0
+  «Rejútapa ko'ẽrõ?» → a1u07d4.p1.x4.l0. NOT a loss: make-tts.py --changed says «2 take over a clip that was under
+  another key» (the take passes, `recorded_as` keeps the old key; one such take is in the folder already,
+  a1u05d4.r1.l4). The audio of the two week-test questions stays the same take. I KEEP that design (the list is a
+  pure function of the course) and did NOT build «a recording stays with its row» (it would make the list depend on
+  the list before it). Only the check assumed the old key: fixed (11c1a90: it skips a line without a row of its own;
+  a1u06d5.p2.x0 seed 2, 1.6 dB, is its line now; 52 checks pass with the voice; plain python3 44).
+  TO SAY IN THE NOTES (VOICE.md, voz/README): the two takes that passed; the tester's finding about a1u06t.20.l0
+  is about the take now kept under a1u07d4.p1.x4.l0. WATCH with unit 8: a new unit's row can also take the
+  recording of an exam, placement or Hablar row (same mechanism; harmless, but look at the dry run's «take over»).
+- make-tts.py --changed --dry-run in the merged tree: «121 clips to say (F 103, M 14, N 4; 7 slow takes), 704 keep
+  the take they have, 2 take over a clip that was under another key; 134 rows left silent (40 by an earlier
+  --verify, the rest by silent.json)».
