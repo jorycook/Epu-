@@ -1395,3 +1395,18 @@ Usage at 11:46 UTC: ≈ 461 of ≈ 583 units (out 3.88 M, cw 12.72 M, cr 568.9 M
   over c87e27d's diff (my corrections hold new statements: the takes of okẽ, ñúme, angirũ, chemandu'a; the names of
   units 6-7; the studio's line numbers); (3) unit 8's writing workflow (args in the block of 12:16); (4) the audit of
   units 5-8; group P; the candidate «--redo keeps a recorded onset cut».
+
+## 27 Dec, 14:11 UTC — THE MACHINE RESTARTED WHEN MY TURN ENDED: FIVE SUITES RUN AGAIN
+
+- LESSON: when a turn ends and nothing harness-tracked is running, the machine is stopped after ~4 minutes and every
+  `nohup` job dies with it (flows.log's last write 13:28:47; `uptime` at 14:09 = 0 min; the disk is kept). A long job
+  that must outlive a turn is started with the Bash tool's run_in_background (harness-tracked), never with nohup.
+- Stream 2 had ended (platform, d1, d3, d4, content, lint, deep-holes 0; smoke = the false alarm). Stream 1 died in
+  flows, 74 minutes in; app-check, sound-test, platform-d5, platform-d6 never ran.
+- NOW: epua-design fast-forwarded to c87e27d and pushed (docs/ unchanged: the site is still build a8478825b9).
+  `bash land/run-rest.sh` runs as a background task of the harness (two streams: flows | app-check, sound-test, d5,
+  d6, smoke with the fixed tool) on dist-land = 4a3225b75e; results in land/suites/all2.log (6 exit lines expected,
+  ~80 min). A ping at ~15:05 UTC keeps my cache warm. Usage at 14:09: ~579.5 of ~582-584.
+- WHEN ALL SIX ARE 0: `cd epua-app && EPUA_BUILD_DATE=2026-12-27 node build.mjs`; `diff -rq docs epua-app/dist-land`
+  (must be empty); commit docs; push; Pages; `node check/live-test.js`; then notes and kit; canvas and tasks only if
+  the limit allows (else 3 Jan).
