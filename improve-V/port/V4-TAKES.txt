@@ -1,0 +1,57 @@
+Every tried take of the unvoiced short lines (V4), by the tool's own measure of the letters (right_letters: no spaces, acutes or tildes counted; the puso counted).
+independent = the first recogniser (ivan), large = the second (mms). Takes: tries 6 in all (three seeds where a line has two cuts).
+
+a1u01d2.s0a            «pytu» [default ways] closure: 1 takes, independent right 1, large right 1, both 1  | kept closure take 1
+a1u01d2.s0b            «pytũ» [default ways] closure: 2 takes, independent right 2, large right 2, both 2; pause: 2 takes, independent right 2, large right 1, both 1  | kept pause take 4
+a1u01d2.s1a            «oke» [default ways] pause: 1 takes, independent right 1, large right 1, both 1  | LEFT OUT
+a1u01d2.s1b            «okẽ» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u01d2.s2a            «tupa» [default ways] closure: 3 takes, independent right 0, large right 3, both 0; pause: 3 takes, independent right 0, large right 3, both 0  | kept closure take 1
+a1u01d2.s2b            «Tupã» [default ways] closure: 3 takes, independent right 0, large right 3, both 0; pause: 3 takes, independent right 1, large right 3, both 1  | kept closure take 5
+a1u01d2.s3a            «pyta» [default ways] closure: 1 takes, independent right 1, large right 1, both 1  | kept closure take 1
+a1u01d2.s3b            «pytã» [default ways] closure: 3 takes, independent right 3, large right 3, both 3; pause: 3 takes, independent right 3, large right 3, both 3  | kept pause take 2
+a1u01d2.w.angiru       «angirũ» [default ways] pause: 6 takes, independent right 1, large right 1, both 1  | kept pause take 4
+a1u01d3.p2.x1          «Che réra Moisés. Che Argentina-gua» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | kept pause take 2
+a1u01d3.r1.l5          «Ha'e Argentina-gua.» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | kept pause take 2
+a1u01d4.s0a            «mbo'y» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u01d4.s0a            «mbo'y» [--cut onset] onset: 6 takes, independent right 5, large right 0, both 0  | kept onset take 1
+a1u01d4.s0b            «mboy» [default ways] pause: 4 takes, independent right 1, large right 3, both 1  | LEFT OUT
+a1u01d4.s0b            «mboy» [--cut onset] onset: 6 takes, independent right 2, large right 0, both 0  | kept onset take 3
+a1u01d5.s1a            «porã» [default ways] closure: 3 takes, independent right 0, large right 2, both 0; pause: 3 takes, independent right 0, large right 0, both 0  | kept closure take 1
+a1u01d5.s1b            «póra» [default ways] closure: 3 takes, independent right 0, large right 3, both 0; pause: 3 takes, independent right 0, large right 3, both 0  | kept closure take 1
+a1u01d5.s2b            «térã» [default ways] closure: 3 takes, independent right 2, large right 3, both 2; pause: 3 takes, independent right 3, large right 3, both 3  | kept pause take 2
+a1u01d6.w.hee          «Héẽ» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u01d6.w.hee          «Héẽ» [--cut onset] onset: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u01d6.w.ikatupa      «Ikatúpa aike?» [default ways] pause: 4 takes, independent right 1, large right 1, both 1  | kept pause take 4
+a1u02d2.s0a            «ru» [default ways] onset: 3 takes, independent right 0, large right 1, both 0; pause: 3 takes, independent right 0, large right 0, both 0  | kept onset take 5
+a1u02d2.s0b            «vúrro» [default ways] onset: 3 takes, independent right 0, large right 0, both 0; pause: 3 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u02d2.s1a            «nde réra» [default ways] pause: 6 takes, independent right 6, large right 4, both 4  | kept pause take 3
+a1u02d2.s1b            «karréta» [default ways] closure: 3 takes, independent right 2, large right 2, both 2; pause: 3 takes, independent right 0, large right 3, both 0  | kept closure take 1
+a1u02d2.s2b            «arro» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u02d2.w.roho         «roho» [default ways] onset: 3 takes, independent right 0, large right 1, both 0; pause: 3 takes, independent right 0, large right 0, both 0  | kept onset take 1
+a1u02d2.w.roju         «roju» [default ways] onset: 3 takes, independent right 0, large right 0, both 0; pause: 3 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u02d3.s2a            «ñu» [default ways] pause: 4 takes, independent right 1, large right 3, both 1  | LEFT OUT
+a1u02d3.s2a            «ñu» [--cut onset] onset: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u02d3.s3a            «tetã» [default ways] closure: 3 takes, independent right 2, large right 3, both 2; pause: 3 takes, independent right 3, large right 3, both 3  | kept closure take 3
+a1u02d3.w.nume         «ñúme» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u02d3.w.nume         «ñúme» [--cut onset] onset: 6 takes, independent right 0, large right 4, both 0  | kept onset take 1
+a1u02d5.r1.l7          «Héẽ, ndahái.» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | kept pause take 3
+a1u02d5.s1b            «mante» [default ways] pause: 1 takes, independent right 1, large right 1, both 1  | kept pause take 1
+a1u03d1.p1.x3.l1       «Héẽ, chekane'õ ha chero'y.» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | kept pause take 3
+a1u03d1.s1a            «ro'y» [default ways] onset: 1 takes, independent right 0, large right 1, both 0; pause: 1 takes, independent right 1, large right 1, both 1  | LEFT OUT
+a1u03d1.w.roy          «chero'y» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u03d1.w.roy          «chero'y» [--cut onset] onset: 6 takes, independent right 4, large right 2, both 2  | kept onset take 2
+a1u03d2.w.chemandua    «chemandu'a» [default ways] pause: 6 takes, independent right 1, large right 1, both 1  | kept pause take 4
+a1u03d3.p1.x3          «Che ru chokokue ha che sy ñemuhára» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | kept pause take 3
+a1u03d3.s1b            «irũ» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u03d3.w.cheiru       «che irũ» [default ways] pause: 6 takes, independent right 0, large right 1, both 0  | kept pause take 4
+a1u03d3.w.nemuhara     «ñemuhára» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u03d3.w.nemuhara     «ñemuhára» [--cut onset] onset: 1 takes, independent right 1, large right 1, both 1  | kept onset take 1
+a1u03d5.p2.x3          «Aike mbo'ehaópe.» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u04d2.s0b            «ogakuéra» [default ways] pause: 6 takes, independent right 5, large right 0, both 0  | kept pause take 1
+a1u05d1.w.ndaipotai    «ndaipotái» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u05d1.w.ndaipotai    «ndaipotái» [--cut onset] onset: 1 takes, independent right 1, large right 1, both 1  | kept onset take 1
+a1u05d4.w.hiagui       «hi'ag̃ui» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u05d4.w.hiagui       «hi'ag̃ui» [--cut onset] onset: 6 takes, independent right 4, large right 0, both 0  | kept onset take 1
+a1u06d1.s1b            «aháta» [default ways] pause: 6 takes, independent right 0, large right 0, both 0  | LEFT OUT
+a1u06d5.w.vyaguasu     «vy'a guasu» [default ways] onset: 3 takes, independent right 3, large right 2, both 2; pause: 3 takes, independent right 0, large right 0, both 0  | kept onset take 1
+pl.3.l1                «Ag̃uahẽma che rógape. Ka'aru aháta» [default ways] pause: 3 takes, independent right 0, large right 0, both 0; closure: 3 takes, independent right 0, large right 0, both 0  | kept pause take 1

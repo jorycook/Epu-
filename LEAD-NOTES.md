@@ -1075,3 +1075,34 @@ adversarial verifier (workflow) on the repaired build → fixes → affected sui
 - ORDER AFTER: V merged into epua-design -> clips (`--changed`, then `--only … --cut onset` for the named rows) ->
   unit 7: lead's read, build, sound list, voice, page reading -> ONE landing (13 suites) for V's clips + unit 7 ->
   docs/, live-test, canvas -> unit 8 -> audit of units 5-8 -> P if the week holds it.
+
+## 02:42 UTC 27 Dec — V's CANDIDATES: THE LEAD'S DECISION (to carry out after the tester and the merge)
+Counted by the tool's own measure (right_letters) on every tried take of V4: improve-V/port/V4-TAKES.txt.
+STANDARD: (A) a word no rule names, left out by --verify alone -> a clip when the tool's own rule keeps it now and
+the MP3 ear test (hear-sound.py) passes. (B) a word named in silent.json 'texts' -> off the list only by the measure
+that freed kesu, kamby, peju on 10 Nov (why.texts: «heard right by the independent recogniser in 5, 4 and 5 takes of
+5»): with the new cut, the independent recogniser (ivan, the first) writes the right letters in >= 4 of the row's
+first 5 seeds. (C) a pair named by key stays as it is in this round.
+- (A) vy'a guasu a1u06d5.w.vyaguasu: default ways; onset 3 takes: independent 3, large 2; pause 0 of 3. -> CLIP:
+      --only a1u06d5.w.vyaguasu --redo --verify
+- (A) ndaipotái a1u05d1.w.ndaipotai: --cut onset take 1 both right (pause 0 of 6 both). -> CLIP (--cut onset).
+      Seeds 2-5 still to say for the record.
+- (A) hi'ag̃ui a1u05d4.w.hiagui, a1u05d6.w.hiagui: --cut onset 6 takes: independent 4 right, large 0 (writes
+      «hiagui», no puso); pause 0 of 6 both («he'angui»). The tool's rule keeps it. -> CLIP (--cut onset), if the
+      ear test passes.
+- (B) ñemuhára a1u03d3.w.nemuhara: --cut onset 1 take, both right (pause 0 of 6: «ñemohára»). Say seeds 2-5; if the
+      independent one is right in >= 4 of 5 -> take «ñemuhára» out of 'texts' (and say so in why.texts) -> CLIP.
+      Its sentence a1u03d3.p1.x3 stays silent by key (the voice says «ñemohára» inside it).
+- (B) chero'y: onset first five seeds: independent right in 3 (4 of 6), large 2 of 6, pause 0 of 6 -> STAYS on the
+      list (below the measure); its pair word ro'y stays with it. For the listener's list: the puso is written now.
+- (B) ñúme: onset: independent 0 of 6 («Jume»), large 4 of 6 -> STAYS (and ñu of its pair).
+- (B) roho 0 of 3, roju 0 of 3 (independent) -> STAY. angirũ, chemandu'a (pause, more tries): 1 of 6 -> STAY.
+- (C) the r pairs (ru: independent 0 of 3; rr never a trill) STAY. mbo'y / mboy STAY: with the onset cut both
+      recognisers write the puso of mbo'y in 12 of 12 hearings (0 of 12 after a pause, «mbohy»), but the large one
+      writes a vowel before it in 6 of 6 («ombo'y») and mboy is right for the independent one in 2 of 6 only.
+      Worth a line in VOICE.md («What a native speaker should listen to first»): a listener could free the pair.
+COMMAND at clip time (main tree, after imp-V is merged; --redo because a left-out take waits and would come back
+as it is): python3 tools/make-tts.py --out sound/A1/voz --verify --redo --only <keys> [--cut onset]; then
+make-sound.mjs and hear-sound.py as in the line. Before that, the 5-seed count for ñemuhára and ndaipotái:
+--manifest sound/A1/manifest.json --silent none --verify both --tries 1 --seed $((7919*k)) k=1..4 --cut onset
+--only a1u03d3.w.nemuhara a1u05d1.w.ndaipotai --out <scratch> (NOT while the tester runs).
