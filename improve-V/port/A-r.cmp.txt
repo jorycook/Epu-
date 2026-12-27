@@ -1,0 +1,1 @@
+15 rows the same (seed, take, length, every hearing, every tried take), 0 different; cuts (A, B): {('closure', 'onset'): 15}; left out: 2 | 2

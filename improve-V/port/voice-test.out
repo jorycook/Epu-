@@ -1,0 +1,23 @@
+the voice tool tools/make-tts.py
+== part 1: the cuts a row is tried with, the filler, a take's record (no model)
+  ok   the tool has the onset cut's tables and the functions that choose a row's cuts
+  ok   28 kinds of row are tried with the cuts they should, in order, with no --cut and with each one
+  ok   the onset cut is first for v, g, r, s, can be asked for ñ, m, n, h and ch too, and never for a letter that has a closure
+  ok   after either carrier, with its filler, the sound before a line is the line's own first vowel (nasal and accented vowels as their plain vowel)
+  ok   no filler where the first carrier ends in the line's vowel, and none for a line without a vowel
+  ok   a take read back from takes.json is said again the way its record says (a record without a cut: after a pause)
+  ok   hear-sound.py has a take said again with the cut of the take it replaces, the onset cut among them, and the line's slow take with it
+  ok   and it gives that cut to the voice tool as --cut
+  ok   --cut takes pause, closure and onset, nothing else, and only with --only
+== part 2: kept takes said again, and the onset cut (with the models)
+/tmp/claude-0/s/063964463969/scratchpad/venv-tts/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 243/762 [00:00<00:00, 2423.02it/s]Loading weights:  65%|██████▌   | 499/762 [00:00<00:00, 2490.56it/s]Loading weights: 100%|██████████| 762/762 [00:00<00:00, 3494.24it/s]
+  ok   6 kept takes are said again from their record (a word cut after a pause, a word run in, a line of three words or more, a slow take, a man's line moved in pitch; the folder has no take cut at the onset yet)
+  ok   and each is the kept clip, sample for sample
+  ok   a word that opens with each of r, g, s, v, cut at the onset: the cut is in the window looked in, the sound fades in from nothing, the clip holds the word and ends with it (where the cut fell, from the model's place for the first letter: roju +16 ms, guata +35 ms, sópa +8 ms, vosa +12 ms)
+  ok   with --cut onset a line is cut at the onset, and its slow take is the same take, with the same cut, said more slowly
+  ok   and both are said again from that record, sample for sample
+
+14 checks passed, 0 failed
+VOICE TEST PASS

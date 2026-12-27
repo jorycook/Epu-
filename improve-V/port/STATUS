@@ -22,3 +22,12 @@ V4a exit 0 18:35:04
 V4b keys: a1u01d4.s0a a1u01d4.s0b a1u01d6.w.hee a1u02d3.w.nume a1u02d3.s2a a1u03d1.w.roy a1u03d3.w.nemuhara a1u05d1.w.ndaipotai a1u05d4.w.hiagui
 V4b exit 0 18:36:09
 V4 done 18:36:09
+again: check start 02:18:32
+again: check exit 0 02:19:02
+again: dry run exit 0 02:19:02
+A2 start 02:19:02
+A2 exit 0 02:24:33
+B2 start 02:24:33
+B2 exit 0 02:35:55
+done 02:35:55
+again: done 02:35:58 | A (r rows): 15 rows the same (seed, take, length, every hearing, every tried take), 0 different; cuts (A, B): {('closure', 'onset'): 15}; left out: 2 | 2 | B before/after: clips of A: 706 the same sample for sample in B, 0 different, 0 missing in B | B after/voz: clips of A: 706 the same sample for sample in B, 0 different, 0 missing in B

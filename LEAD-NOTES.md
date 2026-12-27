@@ -1049,3 +1049,29 @@ adversarial verifier (workflow) on the repaired build → fixes → affected sui
   where the proofs are (improve-V/port/: STATUS, run-port.sh, run-v4.sh, cmp-report.py, v2-stats.py, B*.cmp.txt,
   V4-LIST.txt) and the one decision (FILLER_I «he'i» after the second carrier). Then merge imp-V into epua-design
   BEFORE unit 7 is voiced, make the clips the lead decides on (`--changed` + `--only … --cut onset`), land.
+- 18:39 UTC: the follow-up trig_01KcUeMCHW9xoXMETEDipZq1 is moved to 2026-12-27T02:10Z and reworded (V's tester
+  first, then units 7 and 8, then P). Kit = 595cc648d4e3. NOTHING IS RUNNING; the lead stops until the reset.
+
+## 02:38 UTC 27 Dec — THE WEEK HAS RESET; TWO WORKFLOWS RUN: UNIT 7's WRITING AND V's INDEPENDENT TESTER
+- The follow-up fired 02:10 UTC. usage-weeks.js shows a new row 2026-12-27 (the week's count starts again).
+- UNIT 7: Workflow task wlp3yv9fa, run wf_8504fe6f-af6, started ~02:13 UTC. Script wf/write-unit-6.js (= write-unit-5
+  with three sentences made general: the two units before are the models, REVIEW-NEEDED's sections from unit 5 on,
+  the forms of silent.json from a1u05 on). Args {unit: 7, repo: /home/user/epu-, wt: /home/user/epu-u6, branch:
+  units-6-8, backup: epua-wip/units, corpus: $SPR/corpus, scratch: $SPR} -> scratch folder $SPR/unit-07.
+  Before it: units-6-8 fast-forwarded 7852e24 -> d135f5d (= epua-design) and pushed to epua-wip/units.
+  If a restart kills it: Workflow({scriptPath: "$SPR/wf/write-unit-6.js", resumeFromRunId: "wf_8504fe6f-af6",
+  args: the same}). Unit 6's run took 7 agents and ~177 units.
+- GROUP V: imp-V = 6fe0b9b (pushed to epua-wip/imp4): + check/voice-test.py (part 1 without models: 9 checks; part
+  2 with them: 5; 14 pass; ~1 min 40 s; fails at its first check on the old tool), the choice of cuts moved into
+  module functions shape_of / ways_to_try / filler_of / way_of, README lists the check. After the move: the r rows
+  again = the trial (15, 0 different) and proof B again (706 the same before/after, 706 = sound/A1/voz);
+  `--dry-run`: every check passed; sound-list: nothing in the list changed. The builder's notes for the tester:
+  improve-V/PROGRESS.md. NOT run in the worktree: check/sound-test.js (no build tools there; it runs at landing).
+  Workflow task wqfev0cyu, run wf_8e7d1da1-164, started 02:37 UTC: wf/voice-v.js with skipBuild:true (tester, then
+  repairer if it finds anything). Resume: Workflow({scriptPath: "$SPR/wf/voice-v.js", resumeFromRunId:
+  "wf_8e7d1da1-164", args: the same}).
+- BESIDE THEM the lead may: read sound/silent.json's rules for V's candidates (V4-LIST.txt) and decide the clips;
+  NO voice run in sound/A1/voz and NO merge of imp-V before the tester and repairer have returned.
+- ORDER AFTER: V merged into epua-design -> clips (`--changed`, then `--only … --cut onset` for the named rows) ->
+  unit 7: lead's read, build, sound list, voice, page reading -> ONE landing (13 suites) for V's clips + unit 7 ->
+  docs/, live-test, canvas -> unit 8 -> audit of units 5-8 -> P if the week holds it.
