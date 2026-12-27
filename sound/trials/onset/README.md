@@ -18,6 +18,7 @@ on, so that they can be measured again with `tools/make-tts.py` itself. Nothing 
 | `first-sound.py` | reads reports, each under a name, and prints how each recogniser writes the first sound of the short lines that open with v, g, r, s, by the cut of the take: the consonant written, or the line written without it, a vowel before the word, the filler's own vowel |
 | `s-start.py` | reads reports, each under a name, and the clips beside them, and prints how long the s lasts at the start of a clip, how loud it is, and the clips that begin with a voiced piece, by the cut |
 | `one-take.py` | reads reports of one take a row and prints, by first letter, the takes no recogniser writes right and the takes both write right |
+| `shipped-loudness.py` | reads a report and what `tools/make-sound.mjs` printed when it levelled the run's clips into a scratch folder, and prints, by the cut, the kept clips and those that would ship more than 2 LU from the target; with the report of the same rows before, what each of those rows had then |
 | `second-carrier.py` | forces the onset cut after the second carrier, which no run has needed, on 16 words, two seeds each, and prints where each cut fell and what both recognisers wrote |
 
 The runs (two threads, as the trial: a different thread count gives other samples):
@@ -42,6 +43,15 @@ python3 $T/s-start.py before=/tmp/held-before/tts-report.json now=/tmp/held/tts-
 # the onset cut alone, six seeds
 python3 tools/make-tts.py --manifest $T/manifest-hard.json --respell $T/respell-try.json --silent none --out /tmp/hard --verify both --tries 6 --only 'soft*' --cut onset
 python3 tools/make-tts.py --manifest $T/manifest-r.json --respell $T/respell-try.json --silent none --out /tmp/r --verify both --tries 6 --only 'softr*' --cut onset
+# how loud the kept clips of a run would ship: the levelling's own account, written to a scratch folder, counted by cut
+node tools/make-sound.mjs /tmp/broad-t3 --manifest /tmp/broad-t3/manifest.json --out /tmp/broad-t3-sound --kind synthetic > /tmp/broad-t3-sound.txt
+python3 $T/shipped-loudness.py list=/tmp/broad-t3/tts-report.json=/tmp/broad-t3-sound.txt=<report before>
+# one take a row, each cut on its own, with two seeds: count with one-take.py
+python3 tools/make-tts.py $BROAD --out /tmp/one-pause --tries 1 --only 'b*' --cut pause
+python3 tools/make-tts.py $BROAD --out /tmp/one-onset --tries 1 --only 'b*' --cut onset
+python3 tools/make-tts.py $BROAD --out /tmp/one-pause2 --tries 1 --only 'b*' --cut pause --seed 7919
+python3 tools/make-tts.py $BROAD --out /tmp/one-onset2 --tries 1 --only 'b*' --cut onset --seed 7919
+python3 $T/one-take.py tools/make-tts.py pause=/tmp/one-pause/tts-report.json pause2=/tmp/one-pause2/tts-report.json onset=/tmp/one-onset/tts-report.json onset2=/tmp/one-onset2/tts-report.json
 # the second carrier, forced (about two minutes)
 python3 $T/second-carrier.py tools/make-tts.py
 ```
@@ -50,6 +60,15 @@ python3 $T/second-carrier.py tools/make-tts.py
 with v, g, r or s the takes it had before the onset cut was there: on 27 December 2026 the 58 rows of
 `manifest-held.json` came out with it as the tool of before the cut had said them, the same seed, take, length and
 hearings in every row and every take that was tried (`cmp-report.py`).
+
+The table of one take a row in `sound/VOICE.md` was counted on four reports that the trial's wrapper made on 13
+December. The tool makes them again with `--tries 1` and `--cut`, as above. On 27 December 2026 its two reports after a
+pause had all 238 rows as the trial's, and its two reports at the onset 228 of the 238 each, the same seed, length and
+hearings (`cmp-report.py`). The ten rows that differ are of the same kind with either seed. Nine are the rows of two
+sentences, which the wrapper cut sentence by sentence and which the tool does not cut at the onset. The tenth is a line
+that the voice says without a tap for its r, «Rejútapa chendive?» with the first seed and «Rejútapa ko'ẽrõ?» with the
+second, which the tool cuts after a pause. Counted on the tool's reports the table is the same but for ch at the onset,
+43 takes in place of 45: the row «Chevare'a. Akaru.», with either seed.
 
 The test that a line with r is put to before it is cut at the onset (`ONSET_FALL`, 3 dB) was read from the table
 `onset-fall.py` printed on 27 December 2026 from eleven reports of the tool as it was built on 26 December (commit
@@ -70,7 +89,7 @@ python3 $T/onset-fall.py tools/make-tts.py /tmp/broad-t3/tts-report.json /tmp/ha
 On 26 December 2026 the tool gave, with `--cut onset`, the same seed, take, length and hearings for all 36 and all 15
 rows as the trial's wrapper had on 13 December; and every one of the 706 recorded takes of `sound/A1/voz/takes.json`,
 said again by the tool before and after the change, came out the same sample for sample. On 27 December both were
-shown again with the tool as it is since that day (commit a83f214): the 36 and the 15 rows the same in every take, and
+shown again with the tool as it is since that day (commit b692838): the 36 and the 15 rows the same in every take, and
 the 706 takes the same samples as the clips of `sound/A1/voz`.
 
 The runs above were made again that day with the tool as it is, and `sound/VOICE.md` has what they gave. Against the

@@ -505,7 +505,7 @@ What it gives was measured with the tool itself and with the same seeds, on ever
 list and in the plan for units 6 to 8 that opens with a consonant other than p, t, k and j: 238 rows, 237 of them said
 by the Guarani voice (the other, «Siete.», goes to the Spanish voice, which this cut does not concern), and 41 of the
 237 open with r, g, s or v. «Before» is the tool without the onset cut, «now» the tool as it is since 27 December 2026
-(commit a83f214). `v2-stats.py` prints these figures from the two reports of a run, and `sound/trials/onset/README.md`
+(commit b692838). `v2-stats.py` prints these figures from the two reports of a run, and `sound/trials/onset/README.md`
 has the runs. Rows left out by `--verify both`, and rows that keep a take both recognisers hear right:
 
 | Opens with | Rows | Left out before, `--tries 3` | Left out now | A take both hear right, before | Now | Left out before, `--tries 2` | Left out now | A take both hear right, before | Now |
@@ -553,7 +553,19 @@ gives it an m in every one of 18 takes. The onset cut is the better of two poor 
 
 What it costs is what the run-in cut costs: the word is the end of the carrier's phrase. The kept one-word clips of the
 41 rows have a median pitch of 102 Hz and a median length of 0.47 s, against 130 Hz and 0.57 s before (three tries, the
-list's own seeds). Whether such a word sounds like a word said alone is for a native ear, as for the run-in cut.
+list's own seeds). Whether such a word sounds like a word said alone is for a native ear, as for the run-in cut. And
+such a word can trail off, as *tetãme* and *ko'ág̃a* did when they were run in («A word run in can trail off»), and its
+clip then ships quieter than the others. `tools/make-sound.mjs`, given the folders of the four runs of the table above
+and a scratch folder to write to, puts 12 of the 123 kept clips that are cut at the onset more than 2 LU under its
+target of −16 LUFS, at −18.1 to −19.6, and none of the 227 kept clips of the same runs that are cut after a pause
+(`shipped-loudness.py` counts what it printed, by the cut, and says what each such row had before). All twelve open with
+s or g: *sapatu* and *guasu* with each of the three sets of seeds, *sa'y*, *guãpa*, *guata*, *sako*, *sã* and *guahẽ*.
+Of the 214 clips that the tool before made of the list, and of the 48 that `--cut pause` makes of the 58 other lines,
+none is that far from the target. Ten of the twelve rows were kept before the cut, *sapatu* and *guasu* each time with a
+take after a pause that both recognisers wrote right: for such a word the onset cut gains no letter and the clip ships
+2.4 to 3.3 LU under the target. The levelling names every such clip when it runs. The remedy that the two run-in words
+got, the take of the same seed cut after a pause (`--cut pause` with `--only`), is there for these too, and whether to
+use it is decided clip by clip.
 
 **What the two recognisers do not settle.** A short clip is kept when one recogniser of the two writes its letters, and
 for these four letters it matters which one. `first-sound.py` counts how each writes the first sound in the four runs of
@@ -599,6 +611,8 @@ four reports of the trial of 13 December), and the takes in which both recognise
 | s | 20 | 5 | 13 |
 | v | 10 | 1 | 1 |
 
+The tool makes those four reports again with `--tries 1` and `--cut`; `sound/trials/onset/README.md` has the runs and
+the ten rows of each report at the onset that then differ, which change one figure of the table (ch, 43 for 45).
 `--cut onset` with `--only` says one particular short line that opens with ñ, m, n, h or ch with it. In the trial of 35
 lines (`manifest-cont.json`, six seeds, each cut on its own) either cut kept 28: the onset cut gained *vosa*, «vy'a
 guasu», *ñúme*, *ñemuhára* and *chero'y* and lost *vera*, *ñu*, *ha'eño*, *chipa* and *chemandu'a*, and of the 20 lines

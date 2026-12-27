@@ -107,12 +107,14 @@ cut off. Three cuts (Voice.say):
     such lines of the trial's list, three tries: 2 left out against 8 before, and 25 with a take both recognisers hear
     right against 13; the 196 other short lines of the list come out the same take for take. With two other sets of
     seeds, and on 58 such lines the cut was not fitted to, 12 rows are left out against 29, and no row that was kept
-    before is lost. The price is the run-in cut's, the word is lower and shorter (median 102 Hz and 0.47 s against 130
-    Hz and 0.57 s), and up to five takes are said where there were three. --cut onset (with --only) says a short line
-    that opens with ñ, m, n, h or ch with it too; it is no default for those letters (measured, one take with each of
-    two seeds: fewer takes that both recognisers write right for every one of them, 21 against 40 of 62 for mb, 33
-    against 43 of 62 for m, 45 against 55 of 82 for ch, 10 against 15 of 26 for ñ, and one or two fewer for h, nd and
-    n). sound/VOICE.md, «How a clip is said», has the tables.
+    before is lost. The price is the run-in cut's: the word is lower and shorter (median 102 Hz and 0.47 s against 130
+    Hz and 0.57 s), and it can trail off (12 of the 123 kept clips of those runs that are cut at the onset would ship
+    more than 2 LU under the levelling's target, all of words with s or g; tools/make-sound.mjs names such a clip, and
+    --cut pause with --only gives it the other cut). And up to five takes are said where there were three. --cut onset
+    (with --only) says a short line that opens with ñ, m, n, h or ch with it too; it is no default for those letters
+    (measured, one take with each of two seeds: fewer takes that both recognisers write right for every one of them, 21
+    against 40 of 62 for mb, 33 against 43 of 62 for m, 45 against 55 of 82 for ch, 10 against 15 of 26 for ñ, and one
+    or two fewer for h, nd and n). sound/VOICE.md, «How a clip is said», has the tables.
 A line of two words or fewer is said with the model's noise scale at 0.33 instead of 0.667 (measured: 145 single words
 go from 19.7 % to 17.8 % CER on the independent recogniser); the duration noise stays at 0.8. A slow take (a row with
 "slow", a key ending in .slow) is the normal take of the same line said again, with its seed, its cut and its pitch, at
