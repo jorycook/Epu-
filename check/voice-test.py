@@ -655,7 +655,9 @@ def part1_wave(M):
     ok(got == want, 'asked for at the onset, a line that opens with ñ, m, n, h or ch is cut there, and a line that opens with a vowel, with p or with l is cut after a pause', got)
 
 
-# lines of the course's list (key, which seed) in which the voice said no tap for the r when this was written: 27 December 2026
+# lines of the course's list (key, which seed) in which the voice said no tap for the r when this was written: 27 December 2026.
+# A line stays in the list only while no row before it says the same text with the same voice: when unit 7 was written,
+# a line of its day 4 took the recording of a1u06t.20.l0, and the check goes on to the next of these
 NO_TAP = (('a1u06t.20.l0', 1), ('a1u06t.20.l0', 2), ('a1u06d5.p2.x0', 1), ('a1u06d5.p2.x0', 0))
 
 
@@ -820,7 +822,10 @@ def part2(M, tool):
         own = M.load_respell(course[3])
         flat, seen = None, []
         for key, n in NO_TAP:
-            line = M.spoken(M.prepare(listed_rows[key]['text'], 'gn', own)[0]) if key in listed_rows else ''
+            row = listed_rows.get(key) or {}
+            if not row.get('order') or row.get('same') or row.get('parts'):
+                continue          # no row of its own to say any more: a row listed before it says the same line with the same voice and has its take now
+            line = M.spoken(M.prepare(row['text'], 'gn', own)[0])
             if line[:1] != 'r' or len(line.split()) > 2:
                 continue
             carrier = ' '.join(w for w in (M.CARRIER['gn'][0], M.filler_of(line, 0)) if w)
