@@ -1,0 +1,154 @@
+[
+ {
+  "id": "a1u07t.1", "kind": "choice", "area": "vocab", "label": "Elegí la palabra",
+  "q": "Rosa dice: «Quiero leche y pan.»\nRosa: Aipota kamby ha (   ).",
+  "options": ["mbeju", "kumanda", "mbujape", "avati"],
+  "answer": 3,
+  "explain": "Mbujape es «pan»: Aipota kamby ha mbujape, «quiero leche y pan». Mbeju empieza igual, con mb, pero es el mbeyú, la torta de almidón y queso. Kumanda es «poroto», y avati, «maíz»."
+ },
+ {
+  "id": "a1u07t.2", "kind": "choice", "area": "vocab", "label": "Qué significa",
+  "q": "Ana: Aipota _juky_ ha sevói.",
+  "options": ["azúcar", "pan", "maíz", "sal"],
+  "answer": 4,
+  "explain": "Juky es «sal»: Aipota juky ha sevói, «quiero sal y cebolla». «Azúcar» es asuka; «pan», mbujape; y «maíz», avati."
+ },
+ {
+  "id": "a1u07t.3", "kind": "choice", "area": "vocab", "label": "Qué significa",
+  "q": "Juan: Aikotevẽ _viru_.",
+  "options": ["bolsa", "plata", "ropa", "camisa"],
+  "answer": 2,
+  "explain": "Viru es «plata», «dinero»: Aikotevẽ viru, «necesito plata». «Bolsa» es vosa; «ropa», ao; y «camisa», kamisa."
+ },
+ {
+  "id": "a1u07t.4", "kind": "choice", "area": "vocab", "label": "Cómo se escribe",
+  "q": "Samanta anota lo que quiere comprar: _zapatos_. ¿Cómo se escribe en guaraní?",
+  "options": ["sapatu", "zapatu", "sapato", "zapato"],
+  "answer": 1,
+  "explain": "Se escribe sapatu. La z no es letra del guaraní: lo que el castellano escribe con z, acá va con s. Y termina en u, con el acento al final: sa-pa-TU. Zapatu y zapato llevan la z, y sapato, la o del castellano."
+ },
+ {
+  "id": "a1u07t.5", "kind": "choice", "area": "vocab", "label": "Cómo se escribe",
+  "q": "Ana escribe: «El domingo comemos _juntos_.» ¿Cómo se escribe «juntos» en guaraní?",
+  "options": ["onondive", "oñondive", "oñondibe", "oñodive"],
+  "answer": 2,
+  "explain": "Se escribe oñondive: adentro se ve ndive, con nd y con v. Onondive cambia la ñ por una n. Oñondibe lleva una b sola, que en guaraní no existe: la b va siempre dentro de mb. Y a oñodive le falta la n de nd."
+ },
+ {
+  "id": "a1u07t.6", "kind": "choice", "area": "vocab", "label": "Elegí la palabra",
+  "q": "Ana dice: «En la casa de mi abuela hay mucha comida.»\nAna: Che jarýi rógape oĩ heta (   ).",
+  "options": ["tembiapo", "ka'avo", "tembi'u", "yva"],
+  "answer": 3,
+  "explain": "Tembi'u es «comida»: tembi- más 'u, «lo que se come». Che jarýi rógape oĩ heta tembi'u: en la casa de mi abuela hay mucha comida. Tembiapo empieza igual, pero es «trabajo» (unidad 6). Ka'avo es «verdura», y yva, «fruta»."
+ },
+ {
+  "id": "a1u07t.7", "kind": "choice", "area": "grammar", "label": "Elegí la palabra", "point": "a1u07d1.p1",
+  "q": "Rosa dice: «Tomás está en la escuela.»\nRosa: Tomás (   ) mbo'ehaópe.",
+  "options": ["ha'e", "oho", "ou", "oĩ"],
+  "answer": 4,
+  "explain": "Para decir dónde está alguien va oĩ: Tomás oĩ mbo'ehaópe, «Tomás está en la escuela». Ha'e es el «es» que une dos nombres, como en Tomás ha'e che memby: no dice dónde. Oho es «va»: Tomás oho mbo'ehaópe sería «Tomás va a la escuela». Y ou es «viene»."
+ },
+ {
+  "id": "a1u07t.8", "kind": "choice", "area": "grammar", "label": "Elegí la frase", "point": "a1u07d1.p2",
+  "q": "En el puesto de Teresa _no hay pan_. ¿Cómo lo dice Teresa?",
+  "options": ["Noĩi mbujape.", "Ndaipóri mbujape.", "Ndaha'éi mbujape.", "Oĩ mbujape."],
+  "answer": 2,
+  "explain": "«No hay» es Ndaipóri, una palabra aparte, y va delante de la cosa: Ndaipóri mbujape. No se arma con el «no» de la unidad 2 sobre oĩ: «noĩi» no se dice. Ndaha'éi es «no es»: Ndaha'éi mbujape sería «no es pan». Y Oĩ mbujape dice lo contrario: «hay pan»."
+ },
+ {
+  "id": "a1u07t.9", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u07d2.p1",
+  "q": "(En el puesto de Teresa. Ana pide un kilo de queso.)\nAna: Aipota (   ).",
+  "options": ["peteĩ kílo kesu", "peteĩ kílo kesúgui", "peteĩ kesu kílo", "peteĩ kílo kesúpe"],
+  "answer": 1,
+  "explain": "Con una medida no hay «de»: el número, kílo y la cosa van uno detrás del otro, sin nada en el medio. Aipota peteĩ kílo kesu: «quiero un kilo de queso». El -gui de kesúgui es otro «de», el de «vengo de Itauguá»: acá no va. La medida va antes de la cosa, no después. Y -pe dice dónde o a quién, no de qué."
+ },
+ {
+  "id": "a1u07t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u07d3.p1",
+  "q": "Moisés dice: «Este jueves quiero ir a Caacupé.»\nMoisés: Ko jueves (   ) Ka'akupépe.",
+  "options": ["aipota aha", "ahákuri", "rehose", "ahase"],
+  "answer": 4,
+  "explain": "Para decir que querés hacer algo, un solo verbo con -se: aha + se, ahase, «quiero ir». Ko jueves ahase Ka'akupépe: este jueves quiero ir a Caacupé. Aipota va con una cosa, no con otro verbo: «aipota aha» no se dice. Ahákuri es «fui»: ya pasó. Y rehose lleva re-: es «querés ir», vos."
+ },
+ {
+  "id": "a1u07t.11", "kind": "choice", "area": "grammar", "label": "Cuál está bien escrita", "point": "a1u07d3.p2",
+  "q": "Moisés practica el «no» con -se y anota cuatro verbos. Solo uno está _bien escrito_. ¿Cuál?",
+  "options": ["ndahase", "ndohosei", "ndahaséi", "ndaikuaásei"],
+  "answer": 3,
+  "explain": "Ndahaséi, «no quiero ir», está bien: el «no» abraza el verbo y -se, nd + ahase + i, y se, que sigue siendo la sílaba fuerte, ya no es la última: por eso lleva tilde. A «ndahase» le falta la -i que cierra el «no». A «ndohosei» le falta la tilde: se escribe ndohoséi, «no quiere ir». Y «ndaikuaásei» la lleva en otra vocal: es ndaikuaaséi, «no quiero saber»."
+ },
+ {
+  "id": "a1u07t.12", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u07d4.p1",
+  "q": "Samanta dice: «Bailo con mi mamá.»\nSamanta: Ajeroky (   ).",
+  "options": ["che sy ndive", "ndive che sy", "che sýpe", "che sýgui"],
+  "answer": 1,
+  "explain": "Ndive va después de la persona, como palabra aparte: che sy ndive, «con mi mamá». Ajeroky che sy ndive: bailo con mi mamá. En castellano «con» va delante; en guaraní, ndive va detrás: «ndive che sy» no se dice. Che sýpe, con -pe, es «a mi mamá» (unidad 5), y che sýgui, con -gui, «de mi mamá» (unidad 2)."
+ },
+ {
+  "id": "a1u07t.13", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u07d4.p2",
+  "q": "Ana habla de Tania: «Genaro juega con ella.»\nAna: Genaro oñembosarái (   ).",
+  "options": ["che ndive", "hendive", "nde ndive", "ha'e ndive"],
+  "answer": 2,
+  "explain": "Con che, nde y ha'e, ndive se pega y es una sola palabra. Con ha'e, además, cambia: hendive, «con él» o «con ella». Genaro oñembosarái hendive: Genaro juega con ella. «Ha'e ndive», suelto, no se escribe: suelto va solo después de un nombre, como en Tania ndive. Las otras dos tampoco van sueltas, y son de otra persona: «conmigo» es chendive, y «con vos», nendive."
+ },
+ {
+  "id": "a1u07t.14", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u07d5.p1",
+  "q": "Vicente dice: «A la noche como carne y mandioca.»\nVicente: Pyhare (   ) so'o ha mandi'o.",
+  "options": ["akaru", "a'u", "ho'u", "ha'u"],
+  "answer": 4,
+  "explain": "Con la cosa que comés va ha'u: Pyhare ha'u so'o ha mandi'o, «a la noche como carne y mandioca». Akaru es «como», sin decir qué: no lleva la cosa detrás. 'U es un verbo raro: con «yo» es ha'u, con h, y «a'u» no se dice. Y ho'u es «come», de él o de ella: Vicente habla de él mismo."
+ },
+ {
+  "id": "a1u07t.15", "kind": "choice", "area": "reading", "label": "Texto corto",
+  "q": "¿Qué hay hoy en el puesto de Teresa?",
+  "passage": "Rosa: Maitei, Teresa. Oĩpa so'o ko árape?\nTeresa: Opáma. Oĩ pira, kesu ha mbujape.\nRosa: Aipota pira ha kesu. Ko sábado ajúta Samanta ndive.\nTeresa: Ha Tomás?\nRosa: Tomás ndohoséi: opytáta ógape.",
+  "options": ["Carne, queso y pan.", "Pescado, carne y pan.", "Pescado, queso y pan.", "Carne, pescado y queso."],
+  "short": ["Carne, queso, pan", "Pescado, carne, pan", "Pescado, queso, pan", "Carne, pescado, queso"],
+  "answer": 3,
+  "explain": "Teresa escribe Oĩ pira, kesu ha mbujape: «hay pescado, queso y pan». Oĩ dice lo que hay. La carne, so'o, es justo lo que no hay: Rosa pregunta Oĩpa so'o?, «¿hay carne?», y Teresa responde Opáma, «se acabó»."
+ },
+ {
+  "id": "a1u07t.16", "kind": "choice", "area": "reading", "label": "Buscar el dato",
+  "q": "¿Qué se acabó?",
+  "passage": "Rosa: Maitei, Teresa. Oĩpa so'o ko árape?\nTeresa: Opáma. Oĩ pira, kesu ha mbujape.\nRosa: Aipota pira ha kesu. Ko sábado ajúta Samanta ndive.\nTeresa: Ha Tomás?\nRosa: Tomás ndohoséi: opytáta ógape.",
+  "options": ["La carne.", "El pescado.", "El queso.", "El pan."],
+  "short": ["La carne", "El pescado", "El queso", "El pan"],
+  "answer": 1,
+  "explain": "Rosa pregunta Oĩpa so'o ko árape?, «¿hay carne hoy?», y Teresa responde Opáma: «se acabó». Es opa, «se acaba», con -ma, «ya»: había y se terminó. Lo que sí hay viene después de Oĩ: pira, kesu ha mbujape, «pescado, queso y pan»."
+ },
+ {
+  "id": "a1u07t.17", "kind": "choice", "area": "reading", "label": "Buscar el dato",
+  "q": "¿Quién va a venir con Rosa el sábado?",
+  "passage": "Rosa: Maitei, Teresa. Oĩpa so'o ko árape?\nTeresa: Opáma. Oĩ pira, kesu ha mbujape.\nRosa: Aipota pira ha kesu. Ko sábado ajúta Samanta ndive.\nTeresa: Ha Tomás?\nRosa: Tomás ndohoséi: opytáta ógape.",
+  "options": ["Tomás.", "Teresa.", "Nadie: va a venir sola.", "Samanta."],
+  "short": ["Tomás", "Teresa", "Nadie", "Samanta"],
+  "answer": 4,
+  "explain": "Rosa escribe Ko sábado ajúta Samanta ndive: «este sábado voy a venir con Samanta». Ndive va después de la persona. Tomás no viene: ndohoséi, «no quiere ir», y opytáta ógape, «se va a quedar en casa». Y Teresa es la que espera en el puesto."
+ },
+ {
+  "id": "a1u07t.18", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
+  "q": "(En el puesto de Teresa. Pediste pan.)\n¿Qué le respondés?",
+  "audio": [["F", "Ndaipóri mbujape. Mba'épa reipota?", "No hay pan. ¿Qué querés?"]],
+  "script": ["Teresa: Ndaipóri mbujape. Mba'épa reipota?"],
+  "options": ["Aipota mbujape.", "Aipota chipa.", "Che sy ndive."],
+  "answer": 2,
+  "explain": "Teresa dice Ndaipóri mbujape, «no hay pan», y pregunta Mba'épa reipota?: «¿qué querés?». Entonces pedís otra cosa: Aipota chipa, «quiero chipá». Aipota mbujape no sirve: pan es justo lo que no hay. Y Che sy ndive, «con mi mamá», responde con quién, no qué."
+ },
+ {
+  "id": "a1u07t.19", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
+  "q": "(Tania vive con Ana, su mamá. Moisés te pregunta por ella.)\n¿Qué le respondés?",
+  "audio": [["M", "Máva ndivepa oiko Tania?", "¿Con quién vive Tania?"]],
+  "script": ["Moisés: Máva ndivepa oiko Tania?"],
+  "options": ["Oiko Ana ndive.", "Oiko Itauguápe.", "Oiko porã."],
+  "answer": 1,
+  "explain": "Máva ndivepa oiko Tania? pregunta con quién vive Tania. La respuesta lleva ndive después de la persona: Oiko Ana ndive, «vive con Ana». Oiko Itauguápe, «vive en Itauguá», responde dónde. Y Oiko porã, «vive bien», responde cómo."
+ },
+ {
+  "id": "a1u07t.20", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
+  "q": "(En la mesa, con Ana.)\n¿Qué le respondés?",
+  "audio": [["F", "Mba'épa re'use?", "¿Qué querés comer?"]],
+  "script": ["Ana: Mba'épa re'use?"],
+  "options": ["Ahase távape.", "Ho'use mbeju.", "Ha'use mbeju."],
+  "answer": 3,
+  "explain": "Mba'épa re'use? pregunta qué querés comer: re'u con -se. Respondés con «yo»: Ha'use mbeju, «quiero comer mbeyú». Ho'use mbeju, con ho-, es de otra persona: «quiere comer mbeyú». Y Ahase távape, «quiero ir al pueblo», responde adónde querés ir."
+ }
+]
