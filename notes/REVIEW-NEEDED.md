@@ -1274,8 +1274,8 @@ should see. The figures are lines of those texts. Unit 7 has not been read again
   one line, «Yvypóra ho'use ho'okue.», and re'use two). akaruse, which the plan lists among the forms made by rule, is
   no longer in the unit.
 - Wrong by the person or by the sense, and in the texts: rehose 1 (a1u07d3.d2, a1u07t.10), ajapose 2 and ojapose 2
-  (a1u07d3.d4), ahákuri 4 (a1u07t.10), ndohói 14 (a1u07d6.d2), re'u 2 (a1u07d5.d1, a1u07t.14), Jakay'u 2 (a1u07d5.d4),
-  pe'u 2 (a1u07d5.d2, a1u07d5.d3), heterei 6 (a1u07d6.e1).
+  (a1u07d3.d4), ahákuri 4 (a1u07t.10), ndohói 14 (a1u07d6.d2), re'u 2 (a1u07d5.d1, a1u07d6.e2, a1u07t.14), Jakay'u 2
+  (a1u07d5.d4), pe'u 2 (a1u07d5.d2, a1u07d5.d3), heterei 6 (a1u07d6.e1).
 - Made up as wrong options, no line each. Day 1: Noĩi, oĩkuéra, azuka, asuca, azuca. Day 2: so'ógui, so'ópe,
   so'okuéra, ihepy, «ha'e hepy», «ndaha'éi hepy», ndahepy, nahepýi, the three orders of a1u07d2.e1, pacova, pakoba,
   pacoba. Day 3: ahasé, «ajogua-se», «ajeroky se», ohase, ndahasei, ndaikuaase, ndojapósei, «Aipota ajogua ao.». Day
