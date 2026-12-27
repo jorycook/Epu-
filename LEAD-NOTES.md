@@ -1203,3 +1203,37 @@ make-sound.mjs and hear-sound.py as in the line. Before that, the 5-seed count f
   different cuts) on the native listener's list. The alternative (pause first, onset second, both over three seeds)
   is a superset of takes and can only do as well by the recognisers; it costs new figures and a changed check.
 - USAGE 07:32: out 3.36 M, cw 11.4 M, cr 449 M = about 380 of ~583. 203 left.
+
+## 09:37 UTC 27 Dec (clock read) — V: THE ORDER OF CUTS IS DECIDED (onset first, as repaired); the repairer still measures (meas3)
+- The repairer went on after 07:32: 5691191 C5 (notes and figures counted again by scripts in sound/trials/onset),
+  b692838 C7 (its own slip in 7612cb2: `fall < ONSET_FALL.get(letter, 0.0)` asked EVERY letter for 0 dB, so --cut
+  onset on ñ/m/n/h/ch could refuse a cut whose fall is under zero; default v/g/s untouched in every run; now a
+  letter without a test is not measured; check 53 with the voice, 44 plain; 47 of 48 broken copies fail, the
+  control passes). It is saying every run again with the tool of b692838 (meas3/, batch-meas4.sh since 08:51),
+  then proofs A and B, C8 docs, closing checks, its report. STATUS: $SPR/improve-V/repair/logs/STATUS.
+- MY OWN COUNT, from the reports (no voice): $SPR/improve-V/lead/per_letter.py and sim_order.py
+  (outputs per-letter-meas2.txt, sim-order-meas2.txt). sim_order.py makes the repaired tool's own choice again in
+  195 of 195 rows before it is asked anything else.
+  * «pause first, onset second» (p1 o1 p2, then o2 p3 while a recogniser writes wrong letters) ENDS THE SAME for the
+    recognisers: 195 rows: left out 17 = 17, both right 112 / 111 (one row: «roju mbo'ehaógui», where a take with a
+    wrong first letter for one recogniser has the lower CER sum than a take both write with right letters but
+    without the acute), kept at the onset 131 / 107, takes 666 / 700. So the order only decides which of two right
+    takes is kept (24 rows of 195 would keep the take after a pause) and costs 5 % more takes.
+  * per letter, FIRST take, same row and seed (after a pause → at the onset; both recognisers right):
+      tuned 41 x 3: v 3 → 4 of 15, g 6 → 17 of 33, r 2 → 10 (of 45 / 39 cuts made), s 6 → 16 of 30
+      held-out 58:  v 2 → 0 of 13 (independent 2 → 6, large 5 → 0), g 4 → 9 of 13, r 4 → 1 (of 20 / 18),
+                    s 2 → 5 of 12 (independent 2 → 6, large 12 → 10)
+    So: g gains with both recognisers on rows it was not tuned on; s gains with the independent one and loses a
+    little with the large one; v splits the two; r shows NO first-take gain on held-out rows. The rows still END
+    better or the same for every letter (held-out: better v 4, g 5, r 2, s 2; worse 0; lost 0) because both cuts
+    get their seeds.
+- DECISION: the repaired tool stays as it is: onset first for v, g, r, s. Reasons: the ends are the same either way;
+  onset first is what was built, tested by an independent tester, repaired and measured; it says fewer takes; the
+  run-in cut for p/t/k/j is first on the same kind of evidence. NOT decided by ear: nobody has heard them. To go on
+  the native listener's list (VOICE.md) with the figures above: r and v at the onset; the short weak s; pitch and
+  length of onset takes; pair words with different cuts. CANDIDATES for a later voice round: (1) rank takes by the
+  number of recognisers that write wrong letters BEFORE the CER sum (today only on equal sums); (2) bring an onset
+  or run-in take of a word card towards the voice's own pitch, as dialogue lines are; (3) r pause-first if a
+  listener prefers it.
+- After the report: my sim_order.py goes into sound/trials/onset/ (arguments: the tool, then pairs of report
+  folders) with four lines in its README and two sentences in VOICE.md, as my own commit on top of imp-V.

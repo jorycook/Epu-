@@ -1,0 +1,80 @@
+==== tuned (41 rows x 3 seeds)
+ v: 15 rows
+    first take after a pause : independent right  4/15, large right  5/15, both  3, none  9 | writes the first letter: independent  4, large  5
+    first take at the onset  : independent right  8/15, large right  6/15, both  4, none  5 | writes the first letter: independent  8, large  9  (0 cuts not made)
+    row ends before  : left out  7, both right  3, one right  5, kept at the onset  0
+    row ends built   : left out  5, both right  6, one right  4, kept at the onset  8
+    row ends repaired: left out  5, both right  6, one right  4, kept at the onset  8
+    repaired against before: better 4, worse 0, lost 0
+ g: 33 rows
+    first take after a pause : independent right  8/33, large right 12/33, both  6, none 19 | writes the first letter: independent 12, large 15
+    first take at the onset  : independent right 23/33, large right 24/33, both 17, none  3 | writes the first letter: independent 28, large 27  (0 cuts not made)
+    row ends before  : left out  7, both right 15, one right 11, kept at the onset  0
+    row ends built   : left out  0, both right 21, one right 12, kept at the onset 31
+    row ends repaired: left out  0, both right 23, one right 10, kept at the onset 29
+    repaired against before: better 12, worse 0, lost 0
+ r: 45 rows
+    first take after a pause : independent right  5/45, large right 20/45, both  2, none 22 | writes the first letter: independent 13, large 29
+    first take at the onset  : independent right 12/39, large right 28/39, both 10, none  9 | writes the first letter: independent 15, large 33  (6 cuts not made)
+    row ends before  : left out 13, both right  8, one right 24, kept at the onset  0
+    row ends built   : left out  6, both right 14, one right 25, kept at the onset 32
+    row ends repaired: left out  4, both right 16, one right 25, kept at the onset 33
+    repaired against before: better 16, worse 0, lost 0
+ s: 30 rows
+    first take after a pause : independent right  6/30, large right 26/30, both  6, none  4 | writes the first letter: independent 29, large 29
+    first take at the onset  : independent right 24/30, large right 17/30, both 16, none  5 | writes the first letter: independent 30, large 24  (0 cuts not made)
+    row ends before  : left out  0, both right 11, one right 19, kept at the onset  0
+    row ends built   : left out  0, both right 22, one right  8, kept at the onset 22
+    row ends repaired: left out  0, both right 25, one right  5, kept at the onset 20
+    repaired against before: better 14, worse 0, lost 0
+==== held-out (58 rows)
+ v: 13 rows
+    first take after a pause : independent right  2/13, large right  5/13, both  2, none  8 | writes the first letter: independent  2, large  5
+    first take at the onset  : independent right  6/13, large right  0/13, both  0, none  7 | writes the first letter: independent  6, large  3  (0 cuts not made)
+    row ends before  : left out  3, both right  3, one right  7, kept at the onset  0
+    row ends built   : left out  3, both right  2, one right  8, kept at the onset  5
+    row ends repaired: left out  0, both right  4, one right  9, kept at the onset  6
+    repaired against before: better 4, worse 0, lost 0
+ g: 13 rows
+    first take after a pause : independent right  5/13, large right  5/13, both  4, none  7 | writes the first letter: independent  6, large  8
+    first take at the onset  : independent right 10/13, large right 10/13, both  9, none  2 | writes the first letter: independent 11, large 10  (0 cuts not made)
+    row ends before  : left out  4, both right  6, one right  3, kept at the onset  0
+    row ends built   : left out  2, both right 11, one right  0, kept at the onset 11
+    row ends repaired: left out  2, both right 11, one right  0, kept at the onset 11
+    repaired against before: better 5, worse 0, lost 0
+ r: 20 rows
+    first take after a pause : independent right  5/20, large right 13/20, both  4, none  6 | writes the first letter: independent  6, large 16
+    first take at the onset  : independent right  2/18, large right 11/18, both  1, none  6 | writes the first letter: independent  4, large 12  (2 cuts not made)
+    row ends before  : left out  3, both right  9, one right  8, kept at the onset  0
+    row ends built   : left out  4, both right  7, one right  9, kept at the onset  6
+    row ends repaired: left out  3, both right 11, one right  6, kept at the onset  5
+    repaired against before: better 2, worse 0, lost 0
+ s: 12 rows
+    first take after a pause : independent right  2/12, large right 12/12, both  2, none  0 | writes the first letter: independent  9, large 12
+    first take at the onset  : independent right  6/12, large right 10/12, both  5, none  1 | writes the first letter: independent 12, large 10  (0 cuts not made)
+    row ends before  : left out  0, both right  5, one right  7, kept at the onset  0
+    row ends built   : left out  0, both right  6, one right  6, kept at the onset 10
+    row ends repaired: left out  0, both right  7, one right  5, kept at the onset 11
+    repaired against before: better 2, worse 0, lost 0
+==== unit 7 + no clip (14 rows)
+ v: 4 rows
+    first take after a pause : independent right  0/4, large right  1/4, both  0, none  3 | writes the first letter: independent  0, large  2
+    first take at the onset  : independent right  3/4, large right  3/4, both  3, none  1 | writes the first letter: independent  4, large  3  (0 cuts not made)
+    row ends before  : left out  3, both right  0, one right  1, kept at the onset  0
+    row ends built   : left out  1, both right  3, one right  0, kept at the onset  3
+    row ends repaired: left out  1, both right  3, one right  0, kept at the onset  3
+    repaired against before: better 3, worse 0, lost 0
+ r: 7 rows
+    first take after a pause : independent right  1/7, large right  3/7, both  1, none  4 | writes the first letter: independent  1, large  4
+    first take at the onset  : independent right  0/6, large right  4/6, both  0, none  2 | writes the first letter: independent  0, large  5  (1 cuts not made)
+    row ends before  : left out  4, both right  3, one right  0, kept at the onset  0
+    row ends built   : left out  2, both right  1, one right  4, kept at the onset  3
+    row ends repaired: left out  2, both right  3, one right  2, kept at the onset  3
+    repaired against before: better 2, worse 0, lost 0
+ s: 3 rows
+    first take after a pause : independent right  0/3, large right  3/3, both  0, none  0 | writes the first letter: independent  3, large  3
+    first take at the onset  : independent right  2/3, large right  2/3, both  2, none  1 | writes the first letter: independent  3, large  3  (0 cuts not made)
+    row ends before  : left out  0, both right  1, one right  2, kept at the onset  0
+    row ends built   : left out  0, both right  2, one right  1, kept at the onset  2
+    row ends repaired: left out  0, both right  3, one right  0, kept at the onset  2
+    repaired against before: better 2, worse 0, lost 0
