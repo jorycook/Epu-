@@ -1193,15 +1193,17 @@ should see. The figures are lines of those texts. Unit 7 has not been read again
    Vicente»); «Con dos personas alcanza un solo ndive, al final del grupo» («che ru ha che sy ndive» has one line; the
    build a1u07d6.d6 asks for it); and, for nendive, «delante de una palabra nasal nde pierde la d, como en ne memby
    (unidad 4)». The card of hendive says «Con varios: hendivekuéra, «con ellos»» (60 lines).
-10. **«Máva ndivepa?»** (day 4). The texts write ndivepa without an accent (6 lines; ndivépa none), and so does the
-    unit: a row and two examples of a1u07d4.p2, the card, the build a1u07d4.d6, the listening of day 4 and the heard
-    line of a1u07t.19. The course's own rule would give «ndivépa»: a row of a1u03d5.p2 says that -pa does not take the
-    stress, which stays in the root, «y como esa vocal ya no es la última de la palabra, se escribe la tilde»
-    (ikatúpa); the texts have pevépa with it (7 lines) and rehepa without (12). No note of the day speaks of it, and
-    the solver expects a learner fresh from re'usépa and Itauguápe to ask. Which is right, and why? «Máva ndivepa ha'e
-    oiko?» is a line of cv as it stands (a1u07d4.p2.x3 and the build a1u07d4.d6). «Máva ndivepa reiko?»
-    (a1u07d4.p2.x4) and «Máva ndivepa oiko Tania?» (the heard line of a1u07t.19) are made on it by rule, and neither
-    is the answer of an item.
+10. **«Máva ndivépa?»** (day 4). The texts write ndivepa without an accent (6 lines; ndivépa none), and so did the
+    unit until 27 December 2026. It writes «ndivépa» now, by the course's own rule: the mistake of a1u01d5.p2
+    («Ikatupa aike?») and a row of a1u03d5.p2 say that -pa does not take the stress, which stays in the root, «y
+    como esa vocal ya no es la última de la palabra, se escribe la tilde» (ikatúpa). The solver expected a learner
+    fresh from re'usépa and Itauguápe to ask, and one who followed the rule wrote a word the unit did not have. The
+    texts have pevépa with the accent (7 lines) and rehepa without (12). A row of a1u07d4.p2, the card and the build
+    a1u07d4.d6 now say why the tilde is written; the phrase is also in two examples of that point, in the listening
+    of day 4 and in the heard line of a1u07t.19. Which does a teacher write? If it is «ndivepa», the accent comes
+    out of those places and the three notes with it. «Máva ndivépa ha'e oiko?» is a line of cv but for that accent
+    (a1u07d4.p2.x3 and the build a1u07d4.d6). «Máva ndivépa reiko?» (a1u07d4.p2.x4) and «Máva ndivépa oiko Tania?»
+    (the heard line of a1u07t.19) are made on it by rule, and neither is the answer of an item.
 11. **«Solo, sola»** (day 4). ha'eño is glossed «solo, sola (él, ella)» (31 lines), and its note says «Para «yo» se
     dice che año: Aiko che año, «vivo solo» o «vivo sola»». che año has 3 lines («aime che año», «aiko porãiterei niko
     che año»), none of them «Aiko che año»; the note's other sentence is «Che jarýi opyta ha'eño» (opyta ha'eño has 8
@@ -1263,9 +1265,11 @@ should see. The figures are lines of those texts. Unit 7 has not been read again
 
 ### Forms made by rule
 
-- **«Ndarekói viru.»**, **«Máva ndivepa reiko?»**, **«Máva ndivepa oiko Tania?»** and **«Aiko che año»** («Settle
+- **«Ndarekói viru.»**, **«Máva ndivépa reiko?»**, **«Máva ndivépa oiko Tania?»** and **«Aiko che año»** («Settle
   first», 2, 10 and 11): no line. The first three are the plan's and the fourth is in a note; none is the answer of an
   item.
+- **ndivépa**, with its accent, wherever the unit has it («Settle first», 10): the texts write ndivepa (6 lines), and
+  the accent is the lead's, by the rule the course teaches for -pa.
 - Regular forms with no line that stand only as wrong answers, with their meaning told: «Ha'u terere» (a1u07d5.d4),
   «Ha'u chipa guasu!» (a1u07d5.e1), «Ajoguáta ao.» and «Ajogua ao.» (a1u07d3.e1; ajoguáta has 1 line), che ra'ýpe
   (a1u07d4.d1), «Añemongeta Vicente-pe.» and «Añemongeta Vicente rógape.» (a1u07d4.e2), che sýgui (a1u07t.12),
@@ -1299,8 +1303,8 @@ Made from attested pieces and not found whole. Do they sound right?
 
 - The plan's own lines, which are what the learner repeats aloud. Of the fifty examples six stand whole in the texts:
   «Ndaipóri mba'eve.» (a1u07d1.p2.x3), «Mboýpa ovale ko kesu?» (a1u07d2.p1.x0), «Ajerokyse!» (a1u07d3.p1.x2),
-  «Ndahaséi amba'apo.» (a1u07d3.p2.x3), «Aháta nendive.» (a1u07d4.p2.x1) and «Máva ndivepa ha'e oiko?»
-  (a1u07d4.p2.x3), beside short turns («Mboýpa ovale?», «Mba'épa reipota?», «Rejútapa orendive?», «Ja'u terere.»).
+  «Ndahaséi amba'apo.» (a1u07d3.p2.x3), «Aháta nendive.» (a1u07d4.p2.x1) and «Máva ndivépa ha'e oiko?»
+  (a1u07d4.p2.x3; the texts' line has ndivepa), beside short turns («Mboýpa ovale?», «Mba'épa reipota?», «Rejútapa orendive?», «Ja'u terere.»).
   Every other example (a1u07d1.p1.x0 to a1u07d5.p2.x4), the lines of the two listenings (a1u07d2.r1, a1u07d4.r1), the
   four readings, the chat of the week test and its three heard questions with their replies (a1u07t.18 to 20) were
   composed by the plan from forms it counted. A teacher's ear on these comes first. The plan itself doubts «peteĩ kílo
@@ -1393,7 +1397,7 @@ Made from attested pieces and not found whole. Do they sound right?
   «ndahasei», so each shows four different verbs and asks which one is well written; in a1u07d2.d4 nahepýi stands
   where «ndahepyi» was meant. The pair «Ndahasei távape.» and «Ndahaséi távape.» is in the mistake of a1u07d3.p2.
 - Builds of two tiles, which are a coin toss: a1u07d1.d5 (Itaugua, pe), a1u07d1.d6 (opa, ma), a1u07d1.e3 (oĩ, pa),
-  a1u07d2.d5 (kílo, kumanda), a1u07d2.d6 (hepy, eterei), a1u07d4.d6 (máva, ndivepa) and a1u07d5.d6 (jaha, ja'u): seven
+  a1u07d2.d5 (kílo, kumanda), a1u07d2.d6 (hepy, eterei), a1u07d4.d6 (máva, ndivépa) and a1u07d5.d6 (jaha, ja'u): seven
   of the unit's eighteen, with unit 6's four. All three builds of day 1 are of two tiles, and the capital of Itaugua
   shows which goes first. The writers and the checkers looked for longer builds and found none they could stand
   behind: day 1's forms are whole words and every other order of its sentences is in the texts; the place of a time

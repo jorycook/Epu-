@@ -54,7 +54,7 @@
           { "pos": "Con che, nde y ha'e, ndive se pega y hace una sola palabra", "rule": "che + ndive → {chendive} · ha'e + ndive → {hendive}" },
           { "pos": "Con nde es nendive, con ne- y no con nde-: delante de una palabra nasal nde pierde la d, como en ne memby (unidad 4)", "rule": "nde + ndive → {nendive}" },
           { "pos": "Con ore, «nosotros, sin vos», también se pega. Y vas a ver ñanendive, con ñande, y penendive, con peẽ", "rule": "ore + ndive → {orendive}" },
-          { "pos": "Para preguntar con quién: máva, «quién», y ndive con la -pa", "rule": "{Máva ndivepa} ha'e oiko?" }
+          { "pos": "Para preguntar con quién: máva, «quién», y ndive con la -pa. La -pa no se lleva el acento: queda en la e de ndive y se escribe con tilde", "rule": "{Máva ndivépa} ha'e oiko?" }
         ],
         "examples": [
           {
@@ -73,14 +73,14 @@
             "parts": [["oĩ", "está"], ["hendive", "con él, con ella"]]
           },
           {
-            "gn": "{Máva ndivepa} ha'e oiko?",
+            "gn": "{Máva ndivépa} ha'e oiko?",
             "es": "¿Con quién vive él (o ella)?",
             "parts": [["máva", "quién"], ["ndive", "con"], ["-pa", "pregunta"], ["ha'e", "él, ella"], ["oiko", "vive"]]
           },
           {
-            "gn": "Rosa: {Máva ndivepa} reiko?\nMoisés: Aiko che angirũ {ndive}.",
+            "gn": "Rosa: {Máva ndivépa} reiko?\nMoisés: Aiko che angirũ {ndive}.",
             "es": "Rosa: ¿Con quién vivís?\nMoisés: Vivo con mi amigo.",
-            "parts": [["máva ndivepa", "¿con quién?"], ["reiko", "vivís"], ["aiko", "vivo"], ["che angirũ", "mi amigo"], ["ndive", "con"]]
+            "parts": [["máva ndivépa", "¿con quién?"], ["reiko", "vivís"], ["aiko", "vivo"], ["che angirũ", "mi amigo"], ["ndive", "con"]]
           }
         ],
         "watch": {
@@ -203,12 +203,12 @@
         "join": "sentence",
         "before": "(Rosa pregunta por Moisés, el médico nuevo.)\nRosa:",
         "after": "ha'e oiko?",
-        "tiles": ["máva", "ndivepa"],
+        "tiles": ["máva", "ndivépa"],
         "bank": [1, 0],
         "hint": "Ndive va después de máva, «quién», como después de cualquier persona. Y lleva la -pa de pregunta.",
-        "full": "(Rosa pregunta por Moisés, el médico nuevo.)\nRosa: {Máva ndivepa} ha'e oiko?",
+        "full": "(Rosa pregunta por Moisés, el médico nuevo.)\nRosa: {Máva ndivépa} ha'e oiko?",
         "es": "Rosa: ¿Con quién vive él?",
-        "explain": "Máva, «quién», y después ndive con la -pa de pregunta: Máva ndivepa, «¿con quién?». Ndive va detrás de máva como detrás de cualquier persona: che sy ndive, máva ndive. Ha'e oiko es «él vive»."
+        "explain": "Máva, «quién», y después ndive con la -pa de pregunta: Máva ndivépa, «¿con quién?». La -pa no se lleva el acento: queda en la e de ndive. Como esa e ya no es la última vocal, se escribe con tilde: ndivépa. Ndive va detrás de máva como detrás de cualquier persona: che sy ndive, máva ndive. Ha'e oiko es «él vive»."
       }
     ],
     "exam": [
@@ -268,7 +268,7 @@
       { "id": "chendive", "gn": "chendive", "es": "conmigo", "parts": [["che", "yo"], ["ndive", "con"]], "note": "Una sola palabra, con el golpe al final: che-ndi-VE." },
       { "id": "nendive", "gn": "nendive", "es": "con vos", "parts": [["ne", "vos: nde delante de nasal"], ["ndive", "con"]], "note": "Con ne-, no con nde-: delante de ndive, que es nasal, nde pierde la d, como en ne memby (unidad 4)." },
       { "id": "hendive", "gn": "hendive", "es": "con él, con ella", "note": "No es «ha'e ndive», sino hendive: una sola palabra, y la h suena. Con varios: hendivekuéra, «con ellos»." },
-      { "id": "mavandivepa", "gn": "Máva ndivepa?", "es": "¿Con quién?", "parts": [["máva", "quién"], ["ndive", "con"], ["-pa", "pregunta"]], "note": "Dos palabras: máva, «quién», y ndive con la -pa de pregunta." },
+      { "id": "mavandivepa", "gn": "Máva ndivépa?", "es": "¿Con quién?", "parts": [["máva", "quién"], ["ndive", "con"], ["-pa", "pregunta"]], "note": "Dos palabras: máva, «quién», y ndive con la -pa de pregunta. La -pa no se lleva el acento: por eso se escribe ndivépa, con tilde en la e." },
       { "id": "onondive", "gn": "oñondive", "es": "juntos", "note": "Juntos o juntas. Adentro se ve ndive. Jakarúta oñondive: vamos a comer juntos." },
       { "id": "haeno", "gn": "ha'eño", "es": "solo, sola (él, ella)", "parts": [["ha'e", "él, ella"], ["-ño", "solo"]], "note": "Che jarýi opyta ha'eño: mi abuela se queda sola. Para «yo» se dice che año: Aiko che año, «vivo solo» o «vivo sola»." },
       { "id": "chemena", "gn": "che ména", "es": "mi esposo", "parts": [["che", "mi"], ["ména", "esposo"]], "note": "La viste en la unidad 4, al lado de che rembireko, «mi esposa»." },
@@ -308,7 +308,7 @@
       ],
       "script": [
         "Narrador: Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?",
-        "Hombre: Rejútapa ko'ẽrõ? Máva ndivepa?",
+        "Hombre: Rejútapa ko'ẽrõ? Máva ndivépa?",
         "Mujer: Ajúta che memby ndive.",
         "Hombre: Ha Rosa?",
         "Mujer: Oúta Teresa ndive. Jakarúta oñondive.",
@@ -317,7 +317,7 @@
     },
     "audio": [
       ["N", "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?", "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?"],
-      ["M", "Rejútapa ko'ẽrõ? Máva ndivepa?", "¿Venís mañana? ¿Con quién?"],
+      ["M", "Rejútapa ko'ẽrõ? Máva ndivépa?", "¿Venís mañana? ¿Con quién?"],
       ["F", "Ajúta che memby ndive.", "Voy a venir con mi hijo."],
       ["M", "Ha Rosa?", "¿Y Rosa?"],
       ["F", "Oúta Teresa ndive. Jakarúta oñondive.", "Va a venir con Teresa. Vamos a comer juntos."],

@@ -136,11 +136,11 @@
  {
   "id": "a1u07t.19", "kind": "choice", "area": "listening", "label": "Respuesta rápida",
   "q": "(Tania vive con Ana, su mamá. Moisés te pregunta por ella.)\n¿Qué le respondés?",
-  "audio": [["M", "Máva ndivepa oiko Tania?", "¿Con quién vive Tania?"]],
-  "script": ["Moisés: Máva ndivepa oiko Tania?"],
+  "audio": [["M", "Máva ndivépa oiko Tania?", "¿Con quién vive Tania?"]],
+  "script": ["Moisés: Máva ndivépa oiko Tania?"],
   "options": ["Oiko Ana ndive.", "Oiko Itauguápe.", "Oiko porã."],
   "answer": 1,
-  "explain": "Máva ndivepa oiko Tania? pregunta con quién vive Tania. La respuesta lleva ndive después de la persona: Oiko Ana ndive, «vive con Ana». Oiko Itauguápe, «vive en Itauguá», responde dónde. Y Oiko porã, «vive bien», responde cómo."
+  "explain": "Máva ndivépa oiko Tania? pregunta con quién vive Tania. La respuesta lleva ndive después de la persona: Oiko Ana ndive, «vive con Ana». Oiko Itauguápe, «vive en Itauguá», responde dónde. Y Oiko porã, «vive bien», responde cómo."
  },
  {
   "id": "a1u07t.20", "kind": "choice", "area": "listening", "label": "Respuesta rápida",

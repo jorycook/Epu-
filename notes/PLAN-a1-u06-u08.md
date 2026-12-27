@@ -111,8 +111,8 @@ Written on 7 December for the three people who will write unit 6 «Ayer y mañan
 
 - **Ruling.** After a noun or a name ndive is a word of its own (1,339 lines): che sy ndive (2), che memby ndive, Rosa ndive. A name takes no hyphen before it, because ndive is a word and not an ending. It never changes for nasal words. With che, nde and ha'e it is joined and the form changes: chendive (14), nendive (19, with ne-), hendive (126). «che ndive», «nde ndive» and «ha'e ndive» are in no line. The others exist and go in one rule row: orendive (13), ñanendive (3), penendive (3).
 - **What may be a wrong option.** Only «che ndive», «nde ndive» and «ha'e ndive». «ore ndive» (2), «ne ndive» (1) and «ñande ndive» (1) are in the texts and are never offered as wrong.
-- **Asking.** «Máva ndivepa…?» (3 lines), with -pa on ndive: «Máva ndivepa ha'e oiko.» (cv), «…máva ndivepa oĩ» (2). With a verb in the second person («Máva ndivepa reiko?») the phrase is by rule: the frame is attested and the person is changed. It stands in one dialogue of unit 7 day 4 and in no line that an item is heard through; the heard lines keep the frame as the texts have it («Máva ndivepa?» alone, «Máva ndivepa oiko Tania?»).
-- **Taught:** noun + ndive; chendive, nendive, hendive; Máva ndivepa…?. **Note only:** the short -ndi that newspapers join to the noun (143 lines) and the spoken «ndie»; hendivekuéra. **Kept out:** rehe and -gui of company.
+- **Asking.** «Máva ndivepa…?» (3 lines), with -pa on ndive: «Máva ndivepa ha'e oiko.» (cv), «…máva ndivepa oĩ» (2). With a verb in the second person («Máva ndivepa reiko?») the phrase is by rule: the frame is attested and the person is changed. It stands in one dialogue of unit 7 day 4 and in no line that an item is heard through; the heard lines keep the frame as the texts have it («Máva ndivepa?» alone, «Máva ndivepa oiko Tania?»). **Ruling of 27 December 2026, made after the unit was written:** the unit writes «ndivépa». The texts' lines have no accent, but the course teaches in units 1 and 3 that -pa leaves the stress on the root and that the tilde is then written (Ikatúpa; «Ikatupa aike?» is the mistake of a1u01d5.p2), and a learner who follows that rule writes «ndivépa». Every line below that writes the phrase for a unit has the accent now; what this paragraph quotes from the texts keeps their spelling. A native teacher settles it (`notes/REVIEW-NEEDED.md`, unit 7, «Settle first», 10).
+- **Taught:** noun + ndive; chendive, nendive, hendive; Máva ndivépa…?. **Note only:** the short -ndi that newspapers join to the noun (143 lines) and the spoken «ndie»; hendivekuéra. **Kept out:** rehe and -gui of company.
 
 ### 1.9 Telling someone to do something: e-, pe-, and the four endings
 
@@ -676,14 +676,14 @@ Sound focus (fixed): «ndive, suelto o pegado: che sy ndive, chendive». Skill: 
 
 **Point 2.** Form: `chendive · nendive · hendive`, glossed «conmigo · con vos · con él, con ella».
 
-- Rule: «Con che, nde y ha'e, ndive se pega y hace una sola palabra: chendive, nendive (con ne-, no con nde-), hendive. Con nosotros, sin vos: orendive. Para preguntar: Máva ndivepa…?»
+- Rule: «Con che, nde y ha'e, ndive se pega y hace una sola palabra: chendive, nendive (con ne-, no con nde-), hendive. Con nosotros, sin vos: orendive. Para preguntar: Máva ndivépa…?»
 - Build from: chendive (14), nendive (19), hendive (126), orendive (13), «Máva ndivepa» (3); model lines «Rejútapa orendive.», «araka'eve ndahamo'ãi nendive», «Máva ndivepa ha'e oiko.» (cv).
 - Examples:
   1. «Rejútapa chendive?» = ¿Venís conmigo? **(say)**
   2. «Aháta nendive.» = Voy a ir con vos. **(say)**
   3. «Tania oĩ hendive.» = Tania está con él (o con ella).
-  4. «Máva ndivepa ha'e oiko?» = ¿Con quién vive él (o ella)? It is a line of cv as it stands.
-  5. A dialogue: Rosa asks «Máva ndivepa reiko?» and Moisés answers «Aiko che angirũ ndive.» The question is by rule in the second person: the frame is the one of example 4.
+  4. «Máva ndivépa ha'e oiko?» = ¿Con quién vive él (o ella)? It is a line of cv but for the accent of ndivépa (1.8).
+  5. A dialogue: Rosa asks «Máva ndivépa reiko?» and Moisés answers «Aiko che angirũ ndive.» The question is by rule in the second person: the frame is the one of example 4.
 - The mistake: the learner keeps the pronoun whole. Bad: «Rejútapa che ndive?» Good: «Rejútapa chendive?» These two go into `bad` and `good`. The same slip with ha'e, «Tania oĩ ha'e ndive.» for «Tania oĩ hendive.», is told in the note or asked in a drill item.
 - Fence: the only wrong options are «che ndive», «nde ndive» and «ha'e ndive», which no line has. «ore ndive», «ne ndive» and «ñande ndive» are in the texts and are never offered as wrong.
 
@@ -696,7 +696,7 @@ Sound focus (fixed): «ndive, suelto o pegado: che sy ndive, chendive». Skill: 
 | chendive | conmigo | 14 | che + ndive | yes |
 | nendive | con vos | 19 | ne + ndive | |
 | hendive | con él, con ella | 126 | none | |
-| Máva ndivepa? | ¿Con quién? | 3 | máva + ndive + -pa | |
+| Máva ndivépa? | ¿Con quién? | 3 | máva + ndive + -pa | |
 | oñondive | juntos | 118 | none | yes |
 | ha'eño | solo, sola (él, ella) | 31 | ha'e + -ño; note: «Para "yo": Aiko che año, "vivo solo, sola"» | yes |
 | che ména | mi esposo | 3 | che + ména (once in the text of unit 4) | yes |
@@ -706,7 +706,7 @@ Brothers and sisters are kept out of this day: their words depend on who speaks 
 
 Sound step. Letters: nd. Note: «Después de un nombre, ndive es una palabra aparte: che sy ndive. Con che, nde y ha'e se pega y es una sola palabra: chendive, nendive, hendive. Suelto o pegado, el golpe va siempre en VE.» Words to contrast, said as such (apart and joined): che sy ndive / chendive · nde ru ndive / nendive · Tania ndive / hendive. The third pair has Tania and not Rosa: the voice loses an r that opens what it says.
 
-**Skill item.** A listening: Santiago (man's voice) and his daughter Ana (woman's voice) on the telephone, about tomorrow's lunch. It might say: Santiago: «Rejútapa ko'ẽrõ? Máva ndivepa?» · Ana: «Ajúta che memby ndive.» · Santiago: «Ha Rosa?» · Ana: «Oúta Teresa ndive. Jakarúta oñondive.» Every verb beside ko'ẽrõ has -ta, and the line that opens with a re- form is the man's.
+**Skill item.** A listening: Santiago (man's voice) and his daughter Ana (woman's voice) on the telephone, about tomorrow's lunch. It might say: Santiago: «Rejútapa ko'ẽrõ? Máva ndivépa?» · Ana: «Ajúta che memby ndive.» · Santiago: «Ha Rosa?» · Ana: «Oúta Teresa ndive. Jakarúta oñondive.» Every verb beside ko'ẽrõ has -ta, and the line that opens with a re- form is the man's.
 
 **Leans on:** che, nde, ha'e (unit 1); the family (unit 4); che sýpe and chéve, ndéve, ichupe (unit 5 day 5); Rejútapa and ajúta (unit 6); Mávapa (unit 4).
 
@@ -794,7 +794,7 @@ Sound step. Letter: y. Note: «Y, sola, es una palabra: "agua". Está adentro de
 - **Three reading questions** on one chat of five lines between Rosa and Teresa: what there is at the stall today, what has run out («Opáma», asked as «¿Qué se acabó?»), with whom Rosa will come on Saturday.
 - **Three «respuesta rápida», heard,** each with three options:
   1. Said by Teresa. Scene: «En el puesto de Teresa. Pediste pan.» Line: «Ndaipóri mbujape. Mba'épa reipota?» = No hay pan. ¿Qué querés? Right answer: «Aipota chipa.» Wrong: «Aipota mbujape.» (there is none) and «Che sy ndive.» (it answers «con quién»). The line ends in a question, so «Néi.» or «Aguyje.» do not fit it.
-  2. Said by Moisés. Scene: «Tania vive con Ana, su mamá. Moisés te pregunta por ella.» Line: «Máva ndivepa oiko Tania?» = ¿Con quién vive Tania? Right answer: «Oiko Ana ndive.» Wrong: «Oiko Itauguápe.» (it answers «dónde») and «Oiko porã.» (it answers «cómo»). The line keeps the frame of the texts («Máva ndivepa ha'e oiko.», cv), with the name in the place of ha'e and after the verb; the second person («Máva ndivepa reiko?») is by rule and is kept out of what is heard.
+  2. Said by Moisés. Scene: «Tania vive con Ana, su mamá. Moisés te pregunta por ella.» Line: «Máva ndivépa oiko Tania?» = ¿Con quién vive Tania? Right answer: «Oiko Ana ndive.» Wrong: «Oiko Itauguápe.» (it answers «dónde») and «Oiko porã.» (it answers «cómo»). The line keeps the frame of the texts («Máva ndivépa ha'e oiko.», cv), with the name in the place of ha'e and after the verb; the second person («Máva ndivépa reiko?») is by rule and is kept out of what is heard.
   3. Said by Ana. Scene: «En la mesa, con Ana.» Line: «Mba'épa re'use?» = ¿Qué querés comer? Right answer: «Ha'use mbeju.» Wrong: «Ho'use mbeju.» (that is «él o ella quiere») and «Ahase távape.» (it answers «adónde querés ir»).
 
 ## 4. Unit 8 · «Pedir, mandar, prohibir»
@@ -1188,7 +1188,7 @@ There are 120 list words, eight a day. None is in a words list of units 1 to 5, 
 | chendive | conmigo | 14 | 7.4 |
 | nendive | con vos | 19 | 7.4 |
 | hendive | con él, con ella | 126 | 7.4 |
-| Máva ndivepa? | ¿Con quién? | 3 | 7.4 |
+| Máva ndivépa? | ¿Con quién? | 3 | 7.4 |
 | oñondive | juntos | 118 | 7.4 |
 | ha'eño | solo, sola (él, ella) | 31 | 7.4 |
 | che ména | mi esposo | 3 | 7.4 |
@@ -1286,7 +1286,7 @@ A form in the right-hand column may stand in an example or a reading and is neve
 | -na, -mi, -mína | eguerúna, eguapýna, eikéna, ehasána, ehaína, eha'arõna, jahána; ehechami, eremi, emañami, ejumi; ejapomína, eguerumína, eremína, ehaimína, eha'arõmína | eme'ẽna, ejúna, ehóna, erúna, ejumína, eme'ẽmi, eguerumi, eguapymi |
 | Ani | with rejepy'apy, rekyhyje, reheja, reñe'ẽ, reju, rejapo, repoko, resẽ, re'u; with nderesarái, ndepochy; with pejepy'apy, pepoko, pe'u; Aníke repyta, Aníke ndejapu | «Ani reho», «Ani reike», «Ani remombo», «Ani resapukái», «Ani pesẽ»; «Ani repyta» and «Ani ndejapu» without -ke |
 | Asking for a word, writing | «Mba'éichapa oje'e…?», «Oje'e…», «Upéicha oje'e.», ahai, ehai, ehaína, ehaimína | «Mba'éichapa ojehai?», «Upéicha ojehai.», «Ehaimína chéve.», ahaíta |
-| Phrases | «Máva ndivepa ha'e oiko?», «Rejútapa orendive?», «Ndahaséi amba'apo.», «Ejúpy jaterere.», «Jahápy ja'u terere.», «Peñembojápy jakaru.», «Ani reju ko'ẽrõ.», «Che rohayhu.» | «Máva ndivepa reiko?», «Ndarekói viru.», «Aiko che año.», «Ko'ẽrõ peve!», «ko'ẽrõ ka'aru» |
+| Phrases | «Máva ndivepa ha'e oiko?», «Rejútapa orendive?», «Ndahaséi amba'apo.», «Ejúpy jaterere.», «Jahápy ja'u terere.», «Peñembojápy jakaru.», «Ani reju ko'ẽrõ.», «Che rohayhu.» | «Máva ndivépa reiko?», «Ndarekói viru.», «Aiko che año.», «Ko'ẽrõ peve!», «ko'ẽrõ ka'aru» |
 
 The sentences of the examples, the readings and the frames of unit 8 day 1 are composed of forms the texts have; the «Phrases» row names only the phrases whose own make is in question. Persons that units 1 to 5 found missing stay out of keys here as well: rerambosa, rekay'u, repu'ã, ropu'ã, jajevy, japytu'u, ñañeno, peipota, reipytyvõ.
 
@@ -1345,7 +1345,7 @@ Each line is a form or a choice that the texts could not settle. The plan uses t
 15. **The names of the letters,** and where a dictionary puts a word with a puso.
 16. **Spellings:** aha'arõ or aha'ãrõ (the second has 7 lines, and 62 in the third person); ñemuhápe or ñemuháme; sópa or sopa.
 17. **Glosses to confirm:** pyharevete as «bien temprano»; ka'arupytũ as «a la tardecita»; hovy as «azul»; he and heterei as «rico, riquísimo»; so'o mbichy as «asado»; vy'a guasu as «fiesta»; che rogaygua as «mi familia»; opa and Opáma as «se termina, se acabó»; néi as «bueno, dale»; kumanda as «poroto»; pakova as «banana»; manduvi as «maní»; hepy as «caro».
-18. **Phrases the plan builds:** «Jaha jaguata!»; «Máva ndivepa reiko?» and «Máva ndivepa oiko Tania?» (the texts have «Máva ndivepa ha'e oiko.»); «Oĩpa ógape?» asked of a person; «peteĩ kílo so'o»; «Ore ro'u chipa guasu.»; «Peju, jakaru!»; «nde rembiapo»; «Che rohayhu» from a mother to a child at the foot of a note; the frames of unit 8 day 1 («Nde reju.», «Nde reho.», «Nde rejapo.», «Eho ógape.», «Ejapo chipa.»), through which a pair card is heard.
+18. **Phrases the plan builds:** «Jaha jaguata!»; «Máva ndivépa reiko?» and «Máva ndivépa oiko Tania?», with the accent that the course's rule for -pa gives (the texts have «Máva ndivepa ha'e oiko.»); «Oĩpa ógape?» asked of a person; «peteĩ kílo so'o»; «Ore ro'u chipa guasu.»; «Peju, jakaru!»; «nde rembiapo»; «Che rohayhu» from a mother to a child at the foot of a note; the frames of unit 8 day 1 («Nde reju.», «Nde reho.», «Nde rejapo.», «Eho ógape.», «Ejapo chipa.»), through which a pair card is heard.
 19. **Two things a learner needs at once and the texts do not give.** «Ko'ẽrõ peve!» as the farewell «hasta mañana» (the texts have ko'ẽrõ peve five times, always for something that lasts until tomorrow). And «Aiko che año» for «vivo solo, sola» (che año has three lines, cheaño one; ha'eño is only «él solo, ella sola»).
 20. **The v of borrowed words.** The sound focus of unit 7 day 2 is «Repaso: la v escribe la b y la v: sevói, ovale» (it was «La l: kílo, ovale» until 13 December; the reason is the voice, and `notes/REVIEW-NEEDED.md` asks a teacher about the l, which A1 now teaches nowhere as a sound of its own). Under it the plan tells the learner that what Spanish writes with b or v comes into Guarani with v (sevói, ovale, vosa, vaka, kavaju, ovecha) and that there is no b outside mb. One old word goes another way (mburika). Is the statement fair as a first rule?
 21. **Regular forms that no text has.** Two stand where a learner reads them: amopotĩta, «voy a limpiar» (the reading of unit 6 day 1), and ahaíta, «voy a escribir» («Ahaíta ndéve ko'ẽrõ.», an example of unit 8 day 5). The others are allowed in examples and are never asked for: they fill the right-hand column of the table in 5.3 (forms in -ta, with kuri, in -mo'ãi and in -se, commands and their endings, Ani with verbs that have no line). Is any of them odd to a speaker's ear?
@@ -1391,7 +1391,7 @@ Every voice matter that the earlier plan left open was settled by the lead on 13
     - O-17: unit 6 day 5 has guasu / jagua and guarani / Paraguái (the course writes Paraguái); its third pair is now gueteri / aguata, by the lead's decision (item 2).
     - O-20: the budget is in «How to read»; the check the critic asks the writers to run does not exist (item 16).
     - O-21: every heard price is «Diez mil.»; no new take is asked for (item 3).
-    - O-25, one step further: no line of a listening and no heard line of a week test has a form or a phrase that the plan marks «by rule». The heard test line of unit 7 on ndive keeps the third person of the texts («Máva ndivepa oiko Tania?»), not the second person of the first plan.
+    - O-25, one step further: no line of a listening and no heard line of a week test has a form or a phrase that the plan marks «by rule». The heard test line of unit 7 on ndive keeps the third person of the texts («Máva ndivépa oiko Tania?»), not the second person of the first plan.
     - O-27: «Ko'ẽrõ peve» is in the note of peve and on the teacher's list, not an example; guive and peve get a use in the reading of unit 6 day 5.
 26. **The six objections of the second check.** All six hold on their evidence, and the plan is changed for each:
     - V-1: the foci of unit 6 day 5 and unit 7 day 2 read as the syllabus now has them, and with them the pairs, the notes, the unit 7 review and the teacher's list (items 1 and 2). Every title and every focus of the fifteen days was compared again with `content/levels.json`.

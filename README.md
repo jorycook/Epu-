@@ -19,9 +19,9 @@ native speaker's check.
 | Folder | What it holds |
 |---|---|
 | `project/` | The canvas's files: 43 boards (`*.dc.html`), the index (`canvas.json`) and the shared scripts. `gn-course.js` is the course engine (the counterpart of Yaoki's `course.js`, as `window.gnCourse`); `gn-course-a1.js` … `gn-course-c2.js` are the six levels' data, made from `content/`; `gn-extra.js` holds the placement check, the A1 level exam, the reader's text and the typing and speaking lists; `gn-spell.js` is the spelling helper (the letters of the alphabet, the keys a word needs, why a typed letter is off); `gn-sound.js` is Yaoki's sound player under new names. |
-| `content/` | The course as data. `levels.json` is the syllabus of all six levels (52 units, the title of every study day and, for the units written, each day's sound focus). `a1/parts/` holds A1 units 1 to 6 day by day, each with its week test (`u01-d1.json` … `u06-test.json`); `a1/u01.json` … `a1/u06.json` are the units assembled from them; `extra/` holds the extras. |
+| `content/` | The course as data. `levels.json` is the syllabus of all six levels (52 units, the title of every study day and, for the units written, each day's sound focus). `a1/parts/` holds A1 units 1 to 7 day by day, each with its week test (`u01-d1.json` … `u07-test.json`); `a1/u01.json` … `a1/u07.json` are the units assembled from them; `extra/` holds the extras. |
 | `tools/` | `build-course.mjs` checks the content and writes the level files; `assemble-unit.mjs` merges a unit's day files; `lint-board.mjs` checks a board for the format rules that fail silently (and that it declares the brief's keyframes as the brief gives them: in the app one style sheet holds every board's); `smoke-boards.mjs` runs each board's logic against the engine and the data, the way the canvas and the prototype call it, without rendering, and once more on a day that is not written yet (a state no flow of the app reaches), where a line that names the day must not print its Guarani as plain text; `blind-export.mjs` exports every question without its answer for a blind solver; `sound-list.mjs`, `make-sound.mjs` and `make-tts.py` are the sound path (see Sound). |
-| `sound/` | The clip lists: `A1/manifest.json` (every clip the course needs, by key, with its text, voice, place and recording order; read by the tools and the studio) and `A1/lista.csv` (the same, for a spreadsheet). `A1/voz/` holds the synthetic voice's takes for A1 units 1 to 6: 706 clips as FLAC, the seed of each and what two speech recognisers heard of it, and in `left-out/` the 76 clips that stay silent, kept for a native listener (CC BY-NC 4.0, non-commercial; see Sound). `VOICE.md` is the record of that voice, `respell.json` how it is given Spanish names and numbers, `silent.json` what it must not say. A person's recordings will not live in the repository: `make-sound.mjs` turns either kind into `project/gn-sound-*.js`. |
+| `sound/` | The clip lists: `A1/manifest.json` (every clip the course needs, by key, with its text, voice, place and recording order; read by the tools and the studio) and `A1/lista.csv` (the same, for a spreadsheet). `A1/voz/` holds the synthetic voice's takes for A1 units 1 to 7: 823 clips as FLAC, the seed of each and what two speech recognisers heard of it, and in `left-out/` the 82 clips that stay silent, kept for a native listener (CC BY-NC 4.0, non-commercial; see Sound). `VOICE.md` is the record of that voice, `respell.json` how it is given Spanish names and numbers, `silent.json` what it must not say. A person's recordings will not live in the repository: `make-sound.mjs` turns either kind into `project/gn-sound-*.js`. |
 | `brief/` | The design brief the boards were built from: `BRIEF-core.md` (format, wiring, typefaces, tokens, engine, content shape), `BRIEF-design.md` (language, look, mascot, the verified Guarani glossary), `BOARDS.md` (every board's spec), `CONTENT-BRIEF.md` (how the lessons are written), the font link, and `mascot/` (Kaguare's final art: `SPEC.md`, `spec.json` with every SVG, and `sheet.png`). |
 | `notes/` | The research the design rests on. Y1 to Y5 map the Yaoki suite (plan and engine, the lesson loop, skills and tests, the satellites, platform and brand). G1 to G8 are the Guarani research, with a source and a confidence mark on every claim: sounds, spelling, fonts and keyboards; a verified grammar reference; learners and prior art; data, audio and licences; culture, naming and UI words; the CEFR and the level exam; the six-level syllabus; and G8, the second mascot (Kaguare: which anteater, its names, three slang screens). |
 | `epua-app/` | The installable app around the screens: `src/` (Yaoki's runtime, the shell, the first-visit page, the offline worker, the page and the manifest), `studio/` (the recording studio page), `build.mjs`, `fonts.py`, `fetch-fonts.sh` and `check/app-check.js`. |
@@ -214,7 +214,7 @@ downloaded for the page instead of downloading it again, a new build downloads o
 that is not this build's is never stored (it is asked for again, past every copy; if that fails the install waits).
 A sound file is stored the same way, the first time it is used or when the app names it to the worker: once, however
 many ask for it at the same moment, and from the browser's own copy when the page fetched it before the worker was in
-charge. The level's sound is megabytes (nine files, 6.2 MB as they are and 3.8 MB as a host sends them, for A1 today),
+charge. The level's sound is megabytes (ten files, 7.3 MB as they are and 4.5 MB as a host sends them, for A1 today),
 so the whole of it is never fetched behind the learner's back. Once there is a plan the app names three files to have
 ahead of time, for use without a connection (`gnCourse.soundAhead`): the unit in use, the unit after it, and the
 speaking game's (47 kB as sent), the practice that should work anywhere; when the learner moves on to a unit, the one
@@ -547,13 +547,16 @@ from zooming.
   review day and of a week test names its page (`point`, in the day files), read question by question against the
   pages, and nothing is guessed from a question's words. That reading is all that stands behind a `point`: the
   course's build checks that the page named exists, not that it is the right one, and the flows test compares the
-  built course with a list of questions placed by hand, three at least of every written unit (109 today: 20 of
+  built course with a list of questions placed by hand, three at least of every written unit (177 today: 20 of
   unit 5, two of whose points a second reading moved to the day's other page, «Ikatúpa aike?» and the answer to
   «Mávapepa…?»; and all 68 of unit 6, placed by two readers who saw the ten pages and the questions and not the
   page the lesson named, nor each other's reading. They agreed with the lesson on 65 and moved three: a question
   whose four options differ in the person only went from the page of «aháta» to the page of the persons, and two
   build questions of day 3, in which only the order of the pieces of a verb with -ta can go wrong, went to the pages
-  of day 1 that say how such a verb is put together). A question of a unit that does not name its pages yet is
+  of day 1 that say how such a verb is put together; and all 68 of unit 7, placed the same way on 27 December:
+  readers and lesson agreed on 66, a question on ko, pe, amo and umi that had named unit 4's page went to its day's
+  own page, which says ko and pe in that very question, and a build question that joins a place and -pe keeps the
+  page of unit 3 that teaches it, which the readers did not have). A question of a unit that does not name its pages yet is
   offered «Ver las reglas del día», the day's first page with no form claimed, and one of a review day or a week
   test, nothing. The page leads back to where the learner was, and looking a rule up studies nothing and moves
   nothing. The rest of it is read from the lessons that are already on the phone.
@@ -688,10 +691,10 @@ people speak today, Spanish loans included.
 ## What is written
 
 - **The syllabus of all six levels:** every unit and the title of every study day, so each level's week path exists;
-  days not written (A1 units 7 and 8 and the five other levels) show "En preparación", as Yaoki's 準備中.
-- **A1 units 1 to 6, in full:** six of the level's eight units. Each unit is five study days, the review day and a
-  20-question week test, 92 items; `node tools/build-course.mjs --check` counts 36 days written (the six review days
-  among them) and 552 items.
+  days not written (A1 unit 8 and the five other levels) show "En preparación", as Yaoki's 準備中.
+- **A1 units 1 to 7, in full:** seven of the level's eight units. Each unit is five study days, the review day and a
+  20-question week test, 92 items; `node tools/build-course.mjs --check` counts 42 days written (the seven review days
+  among them) and 644 items.
   - Unit 1, "Mba'éichapa · Saludos y sonidos": greetings and farewells; saying who (che, nde, and the two "nosotros",
     ñande and ore); che réra; questions with -pa; Aguyje and courtesy.
   - Unit 2, "¿Quién hace qué?": the person prefixes a-, re-, o-; ja-/ña-, ro- and pe- for the plural; -pe/-me, "en, a";
@@ -711,6 +714,12 @@ people speak today, Spanish loans included.
     going to do (ndahamo'ãi, ndoumo'ãi); and a message about the weekend, with one verb after another (aháta ajogua)
     and the invitation Rejútapa? Written on 21 December from the plan of units 6 to 8
     (`notes/PLAN-a1-u06-u08.md`).
+  - Unit 7, "En el mercado y en la mesa": oĩ and ndaipóri for what there is and what there is not (Oĩpa chipa?,
+    Ndaipóri, Opáma); the price, Mboýpa ovale ko kesu?, with the number in Spanish, as talk says it (Diez mil.), and
+    hepy and ndahepýi, "caro" and "no es caro"; -se for what one wants to do (ahase, ajapose, ajoguase; Mba'épa
+    rejapose?; ndahaséi); ndive, "con", a word of its own after a name (che sy ndive) and joined to che, nde and
+    ha'e (chendive, nendive, hendive); and the verb of eating and drinking, ha'u, re'u, ho'u, ja'u, ro'u, pe'u,
+    with tereré and the food of a Paraguayan table (Jaterere!). Written on 27 December from the same plan.
 
   The titles a learner reads (the week path, the day's heading, Progreso) say what the day lets you do or say, with the
   form after a colon where it helps to find the day again: "Decir quién hace qué: a-, re-, o-", "Decir que no: nd-…-i",
@@ -719,7 +728,7 @@ people speak today, Spanish loans included.
   where it explains it. A day's file carries the title of `content/levels.json` word for word: the build stops when
   they differ.
 
-  Every study day's sound step has a focus of its own, 30 in all: unit 1 covers the oral vowels, the nasal vowels, the
+  Every study day's sound step has a focus of its own, 35 in all: unit 1 covers the oral vowels, the nasal vowels, the
   y, the puso and typing the Guarani letters; units 2 to 4 cover j and h, the soft r, ch, ñ, g̃, v, k, the letters mb,
   nd, ng, nt, the u that always sounds, nasal harmony, the nasal tilde, and stress and the accent mark (where stress
   falls without a mark, with a suffix, on two vowels together, and when -kuéra takes it); unit 5 covers two vowels in
@@ -727,7 +736,10 @@ people speak today, Spanish loans included.
   mark shows, and goes back to nasal harmony under its own name, «Repaso»; unit 6 covers the stress that stays
   where it was when -ta or kuri is added (oúta, oúkuri), two nasal tildes in one word (ko'ẽrõ), the puso before a
   nasal vowel (ndahamo'ãi) and the g that is soft at the start of a word too, and opens with the accent mark before
-  a suffix, again as a «Repaso». Those two are the only foci that return to an earlier one.
+  a suffix, again as a «Repaso»; unit 7 covers the s that writes what Spanish writes with z and soft c (asuka,
+  sevói), the stress that -se takes (ahase, ndahaséi) and ndive loose and joined (che sy ndive, chendive), and goes
+  back twice, each time as a «Repaso»: to the v, which writes Spanish b and v (sevói, ovale), and to the y that is
+  a word of its own (y, ka'ay). Those four are the only foci that return to an earlier one.
 - **The extras:** a placement check (8 can-do statements and 6 questions), a reduced A1 level exam (all five parts, with
   sample answers and the rubric), an original reading text for the reader, 8 minimal pairs for the speaking game and a
   word list for the typing game.
@@ -750,13 +762,25 @@ decided their 22 issues, a blind solver whose 92 answers all matched the keys, a
 question (`a1u06d3.e3`: its three tiles also spelt a second real word; no blind solver has seen it as it is now).
 On 22 December two more readers, each alone, placed its 68 grammar questions on its ten pages without seeing the
 page each lesson named; a third judged the three on which they and the lessons differed, and those three now name
-the readers' page (see «A place to look things up»).
-No second reviewer and no cross-unit audit has read units 5 and 6 yet. The lessons are original. They still need a native teacher's review before they ship: the doubts the
+the readers' page (see «A place to look things up»). Unit 7 was written on 27 December from the same plan and the
+same way: two writers (days 1 to 3; days 4 and 5, the review day and the week test), two independent checkers, a
+fixer who took 16 of their 17 issues (the one left would ask for «che ndive» against «chendive», which the build
+cannot offer as two options: it compares options without their accents and spaces), a blind solver whose 92
+answers all matched the keys, and a resolver, who then changed eight questions: six so that none offers karu with
+a food after it as the wrong answer, since the unit's own texts say it so (`a1u07d5.c1`, `.d1`, `.d2`, `.e1`,
+`.e2` and `a1u07t.14`; `a1u07d5.d2` is a new question), one whose clue the solver had read as pointing at a wrong
+spelling (`a1u07d3.d1`) and one whose options opened with a capital inside a sentence (`a1u07d1.d2`). No blind
+solver has seen those eight as they are now. The same day two more readers, each alone, placed its 68 grammar
+questions on its ten pages; they and the lessons agreed on 66, and the two left are the two that named a page of
+an earlier unit, which the readers did not have (see «A place to look things up»). Last, the lead corrected one
+spelling by the course's own accent rule: «Máva ndivépa?», which the unit had written without its accent, as the
+texts at hand do; a teacher is asked which is right.
+No second reviewer and no cross-unit audit has read units 5 to 7 yet. The lessons are original. They still need a native teacher's review before they ship: the doubts the
 reviewers could not settle are listed in `notes/REVIEW-NEEDED.md`, unit by unit.
 
 ## Sound
 
-A1 units 1 to 6 and the extras have sound: 581 clips in nine files (`project/gn-sound-*.js`), 6.2 MB, 18.0 minutes.
+A1 units 1 to 7 and the extras have sound: 682 clips in ten files (`project/gn-sound-*.js`), 7.3 MB, 21.2 minutes.
 **The voice is synthetic**, a stand-in until a person records the course: Meta's MMS-TTS models for Guarani and for
 Spanish, one man's voice for every speaker (the man's lines are the same voice lower), under **CC BY-NC 4.0,
 non-commercial use only**. These clips may not ship in an app that is sold or carries advertising. Nobody has listened
@@ -764,18 +788,21 @@ to them: two speech recognisers heard every take back, and every clip again as t
 `sound/VOICE.md` is the record of what the voice renders, what it does not, and what a native speaker should hear
 first.
 
-675 of the 745 keys a screen can ask for have a clip, the eighteen «Escucha» questions of the week tests among them
-(fifteen since 13 December, unit 6's three since 22 December). One of their lines was written another way for the voice: in unit 5's test the father says «Che
+793 of the 868 keys a screen can ask for have a clip, the twenty-one «Escucha» questions of the week tests among them
+(fifteen since 13 December, unit 6's three since 22 December, unit 7's since 27 December). One of their lines was written another way for the voice: in unit 5's test the father says «Che
 rajy, mba'éichapa reiko?», the address first, because the voice says *rajy* at the end of a question as «raje» (a
-teacher is asked whether that order is natural, `notes/REVIEW-NEEDED.md`). The other 70 are silent on purpose,
+teacher is asked whether that order is natural, `notes/REVIEW-NEEDED.md`). The other 75 are silent on purpose,
 because the voice does not
 render what they teach or because a question would be unfair with it: the sound pairs that differ only by a nasal
-vowel, mbo'y / mboy, the pairs of «La r, siempre suave», tetã / tetãme, óga / ogakuéra, fifteen words and short clips
-that both recognisers hear wrong (unit 6 adds *vy'a guasu*), three examples of Teach in which both mishear a word
-that is silent on its own (one of them a dialogue), two examples of unit 6 that are written only, because their
-«sábado» and «domingo» have a d the voice cannot say (one of them a dialogue), two of the sixteen listening lessons
-(unit 1 day 3, unit 2 day 5), one of the placement's three listening items, and the slower version of every
-listening lesson but one. There, as on the canvas's
+vowel, mbo'y / mboy, the pairs of «La r, siempre suave», tetã / tetãme, óga / ogakuéra, seventeen words and short
+clips that both recognisers hear wrong (unit 7 adds *vosa*, *hũ*, *ha'eño* and, as the words that play of three
+sound pairs, *kurusu*, «Tania ndive» and *aháta*; four that were among them until 27 December have a clip since,
+cut another way: *ñemuhára*, *ndaipotái*, *hi'ag̃ui* and *vy'a guasu*), three examples of Teach in which both mishear
+a word that is silent on its own (one of them a dialogue), two examples of unit 6 that are written only, because
+their «sábado» and «domingo» have a d the voice cannot say (one of them a dialogue), an example of unit 7 that is
+written only, with the card of its word, because *kílo* has an l the voice cannot say dependably, two of the
+eighteen listening lessons (unit 1 day 3, unit 2 day 5), one of the placement's three listening items, and the
+slower version of every listening lesson but two. There, as on the canvas's
 other boards and in the levels that are not written, a sound control uses Yaoki's silent stand-in (it lights up for as
 long as the text would take to say) and says that the audio is not recorded yet. The path, for this voice and for a
 person's recordings:
@@ -805,7 +832,7 @@ node check/sound-test.js                           # the whole path in Chromium,
   same every time): the other word's row carries `"unused": true`. It stays in the list, and is recorded, because a pair
   needs both voices if its words, and with them the word that plays, ever change; the recordings no screen plays today
   come last in the recording order, after the slower takes, and say so in their place of use («hoy no suena»).
-  A1 units 1 to 6 and the extras come to 783 recordings for 1147 keys; 125 of the keys are unused, and 34 of the
+  A1 units 1 to 7 and the extras come to 905 recordings for 1331 keys; 143 of the keys are unused, and 37 of the
   recordings serve only those. The list keeps the day it was made while nothing in it changes, so making it again
   from the same course gives the same file.
 - **The studio.** `docs/estudio/` (source `epua-app/studio/index.html`) is a page in Spanish for a native speaker: it loads
@@ -856,7 +883,7 @@ node check/sound-test.js                           # the whole path in Chromium,
   pace (the placement check, a week test's question that is heard, the level exam, the model in Hablar, which counts
   as help) the learner starts it.
   *failed* (the file could not be fetched, or is not in 20 s after a control began to wait: the largest unit's file,
-  unit 6's, 0.77 MB as sent, takes 15.4 s at 400 kbit/s, the slowest line measured, where unit 1's took 9.5 s; 20 s
+  unit 6's, 0.77 MB as sent, takes 15.5 s at 400 kbit/s, the slowest line measured, where unit 1's took 9.5 s; 20 s
   covers down to about 310 kbit/s): the stand-in, with «No se pudo cargar el audio». A stand-in that has shown something (a transcript, a
   pair's word, a card of Hablar) stays for that item while the screen is open: nothing flips back under the learner
   when the file arrives late. *off* (the learner turned the voice off): the stand-in, with «Apagaste la voz sintética:
@@ -884,9 +911,10 @@ node check/sound-test.js                           # the whole path in Chromium,
   (`facebook/mms-tts-grn` for Guarani, `facebook/mms-tts-spa` for the narrator; a CPU is enough): each line after a
   carrier phrase that is cut off, every take heard back by two speech recognisers, the best of three kept (of up to
   five for a line of one or two words that opens with r, v, g or s, which is tried with a cut of its own first), and
-  what both hear wrong left out. The takes live in `sound/A1/voz` (706 clips as FLAC, 17.2 MB, with the seed of each and
-  what was heard; 76 more in `left-out/`, every recording that stays silent, kept for a native listener; the three
-  lines of unit 6's two written-only examples were never said and have no clip). They cannot
+  what both hear wrong left out. The takes live in `sound/A1/voz` (823 clips as FLAC, 19.9 MB, with the seed of each and
+  what was heard; 82 more in `left-out/`, every recording that stays silent, kept for a native listener; the three
+  lines of unit 6's two written-only examples, and unit 7's written-only example and its word, were never said and
+  have no clip). They cannot
   be made again sample for sample on another machine, so that folder is kept and added to: `--verify --changed` says
   only what a change of the content touches.
   `tools/hear-sound.py` then applies the same ear to what ships: it decodes every clip of the sound files, cuts the
@@ -902,12 +930,15 @@ node check/sound-test.js                           # the whole path in Chromium,
   November); of the week tests' fifteen lines it said one again, and two more were said again by hand, each with a
   seed chosen by what both recognisers wrote of its MP3 (13 December); unit 6's clips passed it as they were made,
   and three lines of its second listening lesson were then said again by hand, the same way, because both
-  recognisers wrote «che raháta» for the «che aháta» its answer turns on (22 December). None of the 303 clips of one
-  or two words is heard wrong, and the 43 of the 624 Guarani lines that
+  recognisers wrote «che raháta» for the «che aháta» its answer turns on (22 December); of unit 7's clips it
+  silenced one word, *vosa*, after twelve seeds, and said one example again, and three lines were then said again
+  by hand: the test's «Máva ndivépa oiko Tania?», the question of one listening lesson and the narrator's opening
+  of the other (27 December). None of the 361 clips of one
+  or two words is heard wrong, and the 50 of the 736 Guarani lines that
   still are stand in `sound/VOICE.md`, laid out for a native listener to go through with the studio page (`python3 tools/hear-sound.py sound/A1/voz --list` prints them).
   Run with nothing changed, the whole line says nothing, hears nothing, loads no model and leaves every file of
   `sound/` and `project/` byte for byte as it was (17 November: 576 files, 6 minutes 10 seconds, all but two seconds
-  of it `make-sound.mjs` encoding every clip again; 22 November, with unit 5: 713 files, 5 minutes 54 seconds; 13 December, with the week tests' clips: 727 files, 6 minutes 52 seconds); with one text changed, one clip is said and one of the seven
+  of it `make-sound.mjs` encoding every clip again; 22 November, with unit 5: 713 files, 5 minutes 54 seconds; 13 December, with the week tests' clips: 727 files, 6 minutes 52 seconds; 22 December, with unit 6: 858 files, 10 minutes 33 seconds; 27 December, with unit 7: 998 files, 8 minutes 2 seconds); with one text changed, one clip is said and one of the seven
   sound files is written anew (16 November).
   `sound/respell.json` is how the voice is given Spanish names and numbers, `sound/silent.json` what it must not say
   and why. A listener's verdict goes into `silent.json`, and the same line applies it: a clip that is freed there comes

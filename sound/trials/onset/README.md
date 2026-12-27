@@ -19,6 +19,7 @@ on, so that they can be measured again with `tools/make-tts.py` itself. Nothing 
 | `s-start.py` | reads reports, each under a name, and the clips beside them, and prints how long the s lasts at the start of a clip, how loud it is, and the clips that begin with a voiced piece, by the cut |
 | `one-take.py` | reads reports of one take a row and prints, by first letter, the takes no recogniser writes right and the takes both write right |
 | `shipped-loudness.py` | reads a report and what `tools/make-sound.mjs` printed when it levelled the run's clips into a scratch folder, and prints, by the cut, the kept clips and those that would ship more than 2 LU from the target; with the report of the same rows before, what each of those rows had then |
+| `order-sim.py` | reads pairs of reports of the same rows and seeds, one made with `--cut pause` and one by the tool as it is, and prints by first letter how the rows would end with the onset tried first and with the pause tried first: rows left out, rows both recognisers write right, rows one writes right, takes said. It applies the tool's own rules to takes that are in the reports and runs no voice |
 | `second-carrier.py` | forces the onset cut after the second carrier, which no run has needed, on 16 words, two seeds each, and prints where each cut fell and what both recognisers wrote |
 
 The runs (two threads, as the trial: a different thread count gives other samples):
@@ -103,3 +104,52 @@ take tried after a pause, and four keep another: «so'o mbichy» as with three t
 take had no tap and was written «Eeju tapa chendive», and which now keeps the onset take of its second seed, «reju tapa
 chendive»; and *ndahepýi* and *morotĩ*, two rows that are not tried at the onset, whose two takes have the same score
 and which now keep the one both recognisers write right.
+
+**Which cut first (27 December 2026).** The tool tries the onset first for a short line that opens with v, g, r or s.
+Whether the cut after a pause should go first was asked of the reports that the test and the repair of that day had
+made, without a new take: for each list a report with `--cut pause --tries 3` (the tool as it was before the cut, take
+for take) and the report of the tool as it is, the same rows and seeds. They are the broad list's 41 rows with their
+own seeds and with `--seed 1000` and `--seed 2000`, the 58 held-out rows, and 14 rows that had no report before: unit
+7's short lines and six words that had no clip.
+
+```
+python3 $T/order-sim.py tools/make-tts.py "tuned=<pause 1>=<now 1>" "tuned=<pause 2>=<now 2>" "tuned=<pause 3>=<now 3>" \
+        "held-out=<pause>=<now>" "unit 7 + no clip=<pause>=<now>" "unit 7 + no clip=<pause>=<now>"
+```
+
+```
+==== tuned (41 rows x 3 seeds)
+ v onset first: rows 15 | left out  5 | both right  6 | one right  4 | kept at the onset  8 | takes  54 | rows that asked for a take not in the reports 0
+ v pause first: rows 15 | left out  5 | both right  6 | one right  4 | kept at the onset  4 | takes  56 | rows that asked for a take not in the reports 9
+ g onset first: rows 33 | left out  0 | both right 23 | one right 10 | kept at the onset 29 | takes 101 | rows that asked for a take not in the reports 0
+ g pause first: rows 33 | left out  0 | both right 23 | one right 10 | kept at the onset 23 | takes 107 | rows that asked for a take not in the reports 10
+ r onset first: rows 45 | left out  4 | both right 16 | one right 25 | kept at the onset 33 | takes 184 | rows that asked for a take not in the reports 0
+ r pause first: rows 45 | left out  4 | both right 15 | one right 26 | kept at the onset 29 | takes 190 | rows that asked for a take not in the reports 30 | ends differ: ["roju mbo'ehaógui o1:0->p2:1"]
+ s onset first: rows 30 | left out  0 | both right 25 | one right  5 | kept at the onset 20 | takes  79 | rows that asked for a take not in the reports 0
+ s pause first: rows 30 | left out  0 | both right 25 | one right  5 | kept at the onset 16 | takes  89 | rows that asked for a take not in the reports 5
+==== held-out (58 rows)
+ v onset first: rows 13 | left out  0 | both right  4 | one right  9 | kept at the onset  6 | takes  57 | rows that asked for a take not in the reports 0
+ v pause first: rows 13 | left out  0 | both right  4 | one right  9 | kept at the onset  6 | takes  56 | rows that asked for a take not in the reports 9
+ g onset first: rows 13 | left out  2 | both right 11 | one right  0 | kept at the onset 11 | takes  27 | rows that asked for a take not in the reports 0
+ g pause first: rows 13 | left out  2 | both right 11 | one right  0 | kept at the onset  8 | takes  34 | rows that asked for a take not in the reports 2
+ r onset first: rows 20 | left out  3 | both right 11 | one right  6 | kept at the onset  5 | takes  78 | rows that asked for a take not in the reports 0
+ r pause first: rows 20 | left out  3 | both right 11 | one right  6 | kept at the onset  5 | takes  76 | rows that asked for a take not in the reports 9
+ s onset first: rows 12 | left out  0 | both right  7 | one right  5 | kept at the onset 11 | takes  40 | rows that asked for a take not in the reports 0
+ s pause first: rows 12 | left out  0 | both right  7 | one right  5 | kept at the onset  8 | takes  43 | rows that asked for a take not in the reports 5
+==== unit 7 + no clip (14 rows)
+ v onset first: rows  4 | left out  1 | both right  3 | one right  0 | kept at the onset  3 | takes  10 | rows that asked for a take not in the reports 0
+ v pause first: rows  4 | left out  1 | both right  3 | one right  0 | kept at the onset  3 | takes  12 | rows that asked for a take not in the reports 1
+ r onset first: rows  7 | left out  2 | both right  3 | one right  2 | kept at the onset  3 | takes  27 | rows that asked for a take not in the reports 0
+ r pause first: rows  7 | left out  2 | both right  3 | one right  2 | kept at the onset  3 | takes  27 | rows that asked for a take not in the reports 4
+ s onset first: rows  3 | left out  0 | both right  3 | one right  0 | kept at the onset  2 | takes   9 | rows that asked for a take not in the reports 0
+ s pause first: rows  3 | left out  0 | both right  3 | one right  0 | kept at the onset  2 | takes  10 | rows that asked for a take not in the reports 0
+rows where the simulation of the repaired tool differs from its report: 0 | rows with a pair key: 4
+```
+
+For every letter, in every group, as many rows are left out, as many are written right by both recognisers and as
+many by one, whichever cut goes first, but for one run of «roju mbo'ehaógui», which ends right for both with the
+onset first and for one with the pause first. The onset first says fewer takes: 418 against 442 on the tuned list. So
+the order stays. What the figures cannot say: with the pause first a row asks, in 84 of the 195 runs, for a take that
+neither report holds (an onset take with a later seed), and the simulation then gives it the best of the takes that
+are there; the last line is the check that the same rules, applied to the same takes in the tool's own order, give
+the take the tool kept, for every row.

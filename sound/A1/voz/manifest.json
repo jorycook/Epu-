@@ -1,6 +1,6 @@
 {
  "level": "A1",
- "made": "2026-12-22",
+ "made": "2026-12-27",
  "about": "Every clip the course needs: key (what the screens ask gn-sound.js for), voice (F the woman, the main voice; M the man; N the narrator, in Spanish), text, es, lang, where, file (the unit file make-sound.mjs puts it in), order (the suggested recording order; none for a row with \"same\", said already under that key, for a row with \"parts\", put together from those keys, and for the tone; the slower takes come after the rest, and the recordings no screen plays today last of all), unused (true on a key no screen asks for today: of the two words of a sound pair the Words step plays one, always the same, and the other word is the unused one. It stays in the list, and is recorded, because a pair needs both voices if its words, and with them the word that plays, ever change; its recording comes last in the order unless a key in use shares it through \"same\"). Rights: the clips next to this list are the synthetic voice's, made with Meta AI's MMS-TTS models: CC BY-NC 4.0, non-commercial use only, with attribution (voices.json in this folder has the models and the notice; sound/VOICE.md, «The models and the licence»). They are not under CC BY 4.0, the licence the studio's recordings by a person are to have.",
  "voices": {
   "F": "mujer, voz principal: palabras, ejemplos, pares y carteles",
@@ -14,23 +14,24 @@
   "gn-sound-a1-u04.js",
   "gn-sound-a1-u05.js",
   "gn-sound-a1-u06.js",
+  "gn-sound-a1-u07.js",
   "gn-sound-pl.js",
   "gn-sound-a1-x.js",
   "gn-sound-sp.js"
  ],
  "count": {
-  "rows": 1147,
-  "toRecord": 783,
-  "slow": 63,
+  "rows": 1331,
+  "toRecord": 905,
+  "slow": 70,
   "byVoice": {
-   "F": 652,
-   "M": 98,
-   "N": 33
+   "F": 756,
+   "M": 112,
+   "N": 37
   },
-  "composed": 95,
-  "same": 268,
-  "unused": 125,
-  "toRecordUnused": 34
+  "composed": 112,
+  "same": 313,
+  "unused": 143,
+  "toRecordUnused": 37
  },
  "clips": [
   {
@@ -215,7 +216,7 @@
    "where": "U1 D1 · par 2, palabra b (Las vocales orales) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 847
+   "order": 976
   },
   {
    "key": "a1u01d1.s2a",
@@ -257,7 +258,7 @@
    "where": "U1 D1 · par 4, palabra b (Las vocales orales) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 848
+   "order": 977
   },
   {
    "key": "a1u01d1.r1.l0",
@@ -366,7 +367,7 @@
    "slow": true,
    "where": "U1 D1 · escucha «Respuesta rápida» · línea 2 de 8, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 784
+   "order": 906
   },
   {
    "key": "a1u01d1.r1.l5.slow",
@@ -377,7 +378,7 @@
    "slow": true,
    "where": "U1 D1 · escucha «Respuesta rápida» · línea 6 de 8, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 786
+   "order": 908
   },
   {
    "key": "a1u01d1.r1.l7.slow",
@@ -388,7 +389,7 @@
    "slow": true,
    "where": "U1 D1 · escucha «Respuesta rápida» · línea 8 de 8, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 787
+   "order": 909
   },
   {
    "key": "a1u01d2.p1.x0",
@@ -680,7 +681,7 @@
    "where": "U1 D3 · par 2, palabra a (La y, sexta vocal) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 850
+   "order": 979
   },
   {
    "key": "a1u01d3.s1b",
@@ -732,7 +733,7 @@
    "where": "U1 D3 · par 4, palabra b (La y, sexta vocal) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 851
+   "order": 980
   },
   {
    "key": "a1u01d3.r1.l0",
@@ -981,10 +982,10 @@
    "text": "sevói",
    "es": "cebolla",
    "lang": "gn",
-   "where": "U1 D4 · par 3, palabra b (El puso (')) · hoy no suena: la lección reproduce la otra palabra del par",
+   "where": "U1 D4 · par 3, palabra b (El puso ('))",
    "file": "gn-sound-a1-u01.js",
    "unused": true,
-   "order": 852
+   "order": 103
   },
   {
    "key": "a1u01d4.r1.l0",
@@ -1082,7 +1083,7 @@
    "slow": true,
    "where": "U1 D4 · escucha «Comprensión de puntos clave» · línea 2 de 7, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 792
+   "order": 914
   },
   {
    "key": "a1u01d4.r1.l2.slow",
@@ -1093,7 +1094,7 @@
    "slow": true,
    "where": "U1 D4 · escucha «Comprensión de puntos clave» · línea 3 de 7, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 793
+   "order": 915
   },
   {
    "key": "a1u01d4.r1.l5.slow",
@@ -1104,7 +1105,7 @@
    "slow": true,
    "where": "U1 D4 · escucha «Comprensión de puntos clave» · línea 6 de 7, versión lenta",
    "file": "gn-sound-a1-u01.js",
-   "order": 796
+   "order": 918
   },
   {
    "key": "a1u01d5.p1.x0",
@@ -1702,7 +1703,7 @@
    "slow": true,
    "where": "U2 D1 · escucha «Respuesta rápida» · línea 2 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 797
+   "order": 919
   },
   {
    "key": "a1u02d1.r1.l3.slow",
@@ -1713,7 +1714,7 @@
    "slow": true,
    "where": "U2 D1 · escucha «Respuesta rápida» · línea 4 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 798
+   "order": 920
   },
   {
    "key": "a1u02d1.r1.l5.slow",
@@ -1724,7 +1725,7 @@
    "slow": true,
    "where": "U2 D1 · escucha «Respuesta rápida» · línea 6 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 799
+   "order": 921
   },
   {
    "key": "a1u02d1.r1.l7.slow",
@@ -1735,7 +1736,7 @@
    "slow": true,
    "where": "U2 D1 · escucha «Respuesta rápida» · línea 8 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 800
+   "order": 922
   },
   {
    "key": "a1u02d1.r1.slow",
@@ -2098,7 +2099,7 @@
    "where": "U2 D3 · par 2, palabra a (La tilde con sufijo: ógape, kotýpe) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u02.js",
    "unused": true,
-   "order": 856
+   "order": 984
   },
   {
    "key": "a1u02d3.s1b",
@@ -2184,7 +2185,7 @@
    "slow": true,
    "where": "U2 D3 · escucha «Comprensión de puntos clave» · línea 2 de 5, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 801
+   "order": 923
   },
   {
    "key": "a1u02d4.p1.x0",
@@ -2644,7 +2645,7 @@
    "where": "U2 D5 · par 3, palabra a (Las letras mb, nd, ng, nt) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u02.js",
    "unused": true,
-   "order": 858
+   "order": 986
   },
   {
    "key": "a1u02d5.s2b",
@@ -2735,7 +2736,7 @@
    "slow": true,
    "where": "U2 D5 · escucha «Respuesta rápida» · línea 6 de 8, versión lenta",
    "file": "gn-sound-a1-u02.js",
-   "order": 806
+   "order": 928
   },
   {
    "key": "a1u02d6.w.jaha",
@@ -3060,7 +3061,7 @@
    "where": "U3 D1 · par 1, palabra a (La ch: che, chepochy) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 859
+   "order": 987
   },
   {
    "key": "a1u03d1.s0b",
@@ -3081,7 +3082,7 @@
    "where": "U3 D1 · par 3, palabra a (La ch: che, chepochy) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 861
+   "order": 989
   },
   {
    "key": "a1u03d1.s2b",
@@ -3156,7 +3157,7 @@
    "slow": true,
    "where": "U3 D1 · escucha «Comprensión de puntos clave» · línea 2 de 4, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 808
+   "order": 930
   },
   {
    "key": "a1u03d1.r1.l2.slow",
@@ -3167,7 +3168,7 @@
    "slow": true,
    "where": "U3 D1 · escucha «Comprensión de puntos clave» · línea 3 de 4, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 809
+   "order": 931
   },
   {
    "key": "a1u03d2.p1.x0",
@@ -3380,7 +3381,7 @@
    "where": "U3 D2 · par 3, palabra b (Sin marca, el acento va al final: ajahu, akyhyje) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 862
+   "order": 990
   },
   {
    "key": "a1u03d3.p1.x0",
@@ -3505,6 +3506,16 @@
    "order": 313
   },
   {
+   "key": "a1u03d3.w.nemuhara",
+   "voice": "F",
+   "text": "ñemuhára",
+   "es": "vendedor, vendedora",
+   "lang": "gn",
+   "where": "U3 D3 · palabra 4 de la escena «La fiesta de San Juan del barrio»",
+   "file": "gn-sound-a1-u03.js",
+   "order": 314
+  },
+  {
    "key": "a1u03d3.w.mitarusu",
    "voice": "F",
    "text": "mitãrusu",
@@ -3574,7 +3585,7 @@
    "where": "U3 D3 · par 3, palabra a (La ñ, sin ~ al lado: kuña, ñemuhára) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 864
+   "order": 992
   },
   {
    "key": "a1u03d3.s2b",
@@ -3660,7 +3671,7 @@
    "slow": true,
    "where": "U3 D3 · escucha «Comprensión de puntos clave» · línea 3 de 5, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 812
+   "order": 934
   },
   {
    "key": "a1u03d3.r1.l4.slow",
@@ -3671,7 +3682,7 @@
    "slow": true,
    "where": "U3 D3 · escucha «Comprensión de puntos clave» · línea 5 de 5, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 814
+   "order": 936
   },
   {
    "key": "a1u03d4.p1.x0.l0",
@@ -4176,7 +4187,7 @@
    "where": "U3 D5 · par 1, palabra a (La tilde nasal (~) también es tilde) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 865
+   "order": 993
   },
   {
    "key": "a1u03d5.s0b",
@@ -4197,7 +4208,7 @@
    "where": "U3 D5 · par 2, palabra a (La tilde nasal (~) también es tilde) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 866
+   "order": 994
   },
   {
    "key": "a1u03d5.s1b",
@@ -4228,7 +4239,7 @@
    "where": "U3 D5 · par 3, palabra b (La tilde nasal (~) también es tilde) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u03.js",
    "unused": true,
-   "order": 867
+   "order": 995
   },
   {
    "key": "a1u03d5.r1.l0",
@@ -4293,7 +4304,7 @@
    "slow": true,
    "where": "U3 D5 · escucha «Buscar el dato» · línea 3 de 4, versión lenta",
    "file": "gn-sound-a1-u03.js",
-   "order": 816
+   "order": 938
   },
   {
    "key": "a1u03d6.w.kaneo",
@@ -4649,7 +4660,7 @@
    "where": "U4 D1 · par 2, palabra a (La tilde en dos vocales juntas: jarýi, ramói) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u04.js",
    "unused": true,
-   "order": 868
+   "order": 996
   },
   {
    "key": "a1u04d1.s1b",
@@ -4670,7 +4681,7 @@
    "where": "U4 D1 · par 3, palabra a (La tilde en dos vocales juntas: jarýi, ramói) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u04.js",
    "unused": true,
-   "order": 869
+   "order": 997
   },
   {
    "key": "a1u04d1.s2b",
@@ -4800,7 +4811,7 @@
    "slow": true,
    "where": "U4 D1 · escucha «Comprensión de puntos clave» · línea 3 de 9, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 818
+   "order": 940
   },
   {
    "key": "a1u04d1.r1.l5.slow",
@@ -4811,7 +4822,7 @@
    "slow": true,
    "where": "U4 D1 · escucha «Comprensión de puntos clave» · línea 6 de 9, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 820
+   "order": 942
   },
   {
    "key": "a1u04d2.p1.x0",
@@ -5013,7 +5024,7 @@
    "where": "U4 D2 · par 3, palabra b (El acento se mueve: ogakuéra) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u04.js",
    "unused": true,
-   "order": 871
+   "order": 999
   },
   {
    "key": "a1u04d2.s3a",
@@ -5323,7 +5334,7 @@
    "slow": true,
    "where": "U4 D3 · escucha «Comprensión de puntos clave» · línea 3 de 6, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 824
+   "order": 946
   },
   {
    "key": "a1u04d3.r1.l3.slow",
@@ -5334,7 +5345,7 @@
    "slow": true,
    "where": "U4 D3 · escucha «Comprensión de puntos clave» · línea 4 de 6, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 825
+   "order": 947
   },
   {
    "key": "a1u04d3.r1.l4.slow",
@@ -5345,7 +5356,7 @@
    "slow": true,
    "where": "U4 D3 · escucha «Comprensión de puntos clave» · línea 5 de 6, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 826
+   "order": 948
   },
   {
    "key": "a1u04d4.p1.x0.l0",
@@ -6032,7 +6043,7 @@
    "slow": true,
    "where": "U4 D5 · escucha «Comprensión de puntos clave» · línea 2 de 7, versión lenta",
    "file": "gn-sound-a1-u04.js",
-   "order": 827
+   "order": 949
   },
   {
    "key": "a1u04d5.r1.l4.slow",
@@ -6391,6 +6402,16 @@
    "where": "U5 D1 · palabra 4 de la escena «Mate al amanecer, en la cocina de Ana»",
    "file": "gn-sound-a1-u05.js",
    "order": 506
+  },
+  {
+   "key": "a1u05d1.w.ndaipotai",
+   "voice": "F",
+   "text": "ndaipotái",
+   "es": "no quiero",
+   "lang": "gn",
+   "where": "U5 D1 · palabra 5 de la escena «Mate al amanecer, en la cocina de Ana»",
+   "file": "gn-sound-a1-u05.js",
+   "order": 507
   },
   {
    "key": "a1u05d1.w.aiporu",
@@ -6875,7 +6896,7 @@
    "slow": true,
    "where": "U5 D2 · escucha «Comprensión de puntos clave» · línea 3 de 6, versión lenta",
    "file": "gn-sound-a1-u05.js",
-   "order": 832
+   "order": 954
   },
   {
    "key": "a1u05d2.r1.l3.slow",
@@ -6886,7 +6907,7 @@
    "slow": true,
    "where": "U5 D2 · escucha «Comprensión de puntos clave» · línea 4 de 6, versión lenta",
    "file": "gn-sound-a1-u05.js",
-   "order": 833
+   "order": 955
   },
   {
    "key": "a1u05d3.p1.x0.l0",
@@ -7427,6 +7448,16 @@
    "order": 582
   },
   {
+   "key": "a1u05d4.w.hiagui",
+   "voice": "F",
+   "text": "hi'ag̃ui",
+   "es": "está cerca",
+   "lang": "gn",
+   "where": "U5 D4 · palabra 4 de la escena «En el centro de Itauguá, frente a la iglesia»",
+   "file": "gn-sound-a1-u05.js",
+   "order": 583
+  },
+  {
    "key": "a1u05d4.w.tupao",
    "voice": "F",
    "text": "tupão",
@@ -7506,7 +7537,7 @@
    "where": "U5 D4 · par 2, palabra b (Dos vocales, dos sílabas: moõ, oĩ) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u05.js",
    "unused": true,
-   "order": 872
+   "order": 1000
   },
   {
    "key": "a1u05d4.s2a",
@@ -7614,7 +7645,7 @@
    "slow": true,
    "where": "U5 D4 · escucha «Comprensión de puntos clave» · línea 3 de 6, versión lenta",
    "file": "gn-sound-a1-u05.js",
-   "order": 836
+   "order": 958
   },
   {
    "key": "a1u05d4.r1.l4.slow",
@@ -7625,7 +7656,7 @@
    "slow": true,
    "where": "U5 D4 · escucha «Comprensión de puntos clave» · línea 5 de 6, versión lenta",
    "file": "gn-sound-a1-u05.js",
-   "order": 838
+   "order": 960
   },
   {
    "key": "a1u05d5.p1.x0",
@@ -7858,7 +7889,7 @@
    "where": "U5 D5 · par 1, palabra a (Repaso: la armonía nasal: che sýpe, mitãme) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u05.js",
    "unused": true,
-   "order": 873
+   "order": 1001
   },
   {
    "key": "a1u05d5.s0b",
@@ -7879,7 +7910,7 @@
    "where": "U5 D5 · par 2, palabra a (Repaso: la armonía nasal: che sýpe, mitãme) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u05.js",
    "unused": true,
-   "order": 874
+   "order": 1002
   },
   {
    "key": "a1u05d5.s1b",
@@ -7900,7 +7931,7 @@
    "where": "U5 D5 · par 3, palabra a (Repaso: la armonía nasal: che sýpe, mitãme) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u05.js",
    "unused": true,
-   "order": 875
+   "order": 1003
   },
   {
    "key": "a1u05d5.s2b",
@@ -7971,6 +8002,16 @@
    "where": "U5 D6 · palabra 6 de la escena «El jueves de Ana, de la mañana a la noche»",
    "file": "gn-sound-a1-u05.js",
    "same": "a1u05d4.w.arakaepa"
+  },
+  {
+   "key": "a1u05d6.w.hiagui",
+   "voice": "F",
+   "text": "hi'ag̃ui",
+   "es": "está cerca",
+   "lang": "gn",
+   "where": "U5 D6 · palabra 7 de la escena «El jueves de Ana, de la mañana a la noche»",
+   "file": "gn-sound-a1-u05.js",
+   "same": "a1u05d4.w.hiagui"
   },
   {
    "key": "a1u05d6.w.ahenoi",
@@ -8596,7 +8637,7 @@
    "where": "U6 D2 · par 1, palabra a (El final dice cuándo: oúta, oúkuri) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u06.js",
    "unused": true,
-   "order": 877
+   "order": 1004
   },
   {
    "key": "a1u06d2.s0b",
@@ -8627,7 +8668,7 @@
    "where": "U6 D2 · par 2, palabra b (El final dice cuándo: oúta, oúkuri) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u06.js",
    "unused": true,
-   "order": 878
+   "order": 1005
   },
   {
    "key": "a1u06d2.s2b",
@@ -8724,7 +8765,7 @@
    "slow": true,
    "where": "U6 D2 · escucha «Comprensión de puntos clave» · línea 2 de 6, versión lenta",
    "file": "gn-sound-a1-u06.js",
-   "order": 839
+   "order": 961
   },
   {
    "key": "a1u06d2.r1.l3.slow",
@@ -8735,7 +8776,7 @@
    "slow": true,
    "where": "U6 D2 · escucha «Comprensión de puntos clave» · línea 4 de 6, versión lenta",
    "file": "gn-sound-a1-u06.js",
-   "order": 841
+   "order": 963
   },
   {
    "key": "a1u06d2.r1.l4.slow",
@@ -8746,7 +8787,7 @@
    "slow": true,
    "where": "U6 D2 · escucha «Comprensión de puntos clave» · línea 5 de 6, versión lenta",
    "file": "gn-sound-a1-u06.js",
-   "order": 842
+   "order": 964
   },
   {
    "key": "a1u06d3.p1.x0",
@@ -9033,7 +9074,7 @@
    "where": "U6 D3 · par 3, palabra b (Dos ~ en una palabra: ko'ẽrõ) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u06.js",
    "unused": true,
-   "order": 879
+   "order": 1006
   },
   {
    "key": "a1u06d4.p1.x0",
@@ -9407,7 +9448,7 @@
    "slow": true,
    "where": "U6 D4 · escucha «Comprensión de puntos clave» · línea 4 de 6, versión lenta",
    "file": "gn-sound-a1-u06.js",
-   "order": 845
+   "order": 967
   },
   {
    "key": "a1u06d4.r1.l4.slow",
@@ -9418,7 +9459,7 @@
    "slow": true,
    "where": "U6 D4 · escucha «Comprensión de puntos clave» · línea 5 de 6, versión lenta",
    "file": "gn-sound-a1-u06.js",
-   "order": 846
+   "order": 968
   },
   {
    "key": "a1u06d5.p1.x0",
@@ -9583,6 +9624,16 @@
    "order": 749
   },
   {
+   "key": "a1u06d5.w.vyaguasu",
+   "voice": "F",
+   "text": "vy'a guasu",
+   "es": "fiesta",
+   "lang": "gn",
+   "where": "U6 D5 · palabra 7 de la escena «Ana arregla el domingo por mensaje»",
+   "file": "gn-sound-a1-u06.js",
+   "order": 750
+  },
+  {
    "key": "a1u06d5.w.soombichy",
    "voice": "F",
    "text": "so'o mbichy",
@@ -9611,7 +9662,7 @@
    "where": "U6 D5 · par 1, palabra b (La g, suave también al empezar: guasu, gueteri) · hoy no suena: la lección reproduce la otra palabra del par",
    "file": "gn-sound-a1-u06.js",
    "unused": true,
-   "order": 880
+   "order": 1007
   },
   {
    "key": "a1u06d5.s1a",
@@ -9830,6 +9881,1685 @@
    "same": "a1u02d1.s2a"
   },
   {
+   "key": "a1u07d1.p1.x0",
+   "voice": "F",
+   "text": "Oĩpa mbujape?",
+   "es": "¿Hay pan?",
+   "lang": "gn",
+   "where": "U7 D1 · punto 1, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 754
+  },
+  {
+   "key": "a1u07d1.p1.x1",
+   "voice": "F",
+   "text": "Oĩ heta yva.",
+   "es": "Hay mucha fruta.",
+   "lang": "gn",
+   "where": "U7 D1 · punto 1, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 755
+  },
+  {
+   "key": "a1u07d1.p1.x2",
+   "voice": "F",
+   "text": "Che sy oĩ távape.",
+   "es": "Mi mamá está en el pueblo.",
+   "lang": "gn",
+   "where": "U7 D1 · punto 1, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 756
+  },
+  {
+   "key": "a1u07d1.p1.x3",
+   "voice": "F",
+   "text": "Oĩ gueteri chipa.",
+   "es": "Todavía hay chipá.",
+   "lang": "gn",
+   "where": "U7 D1 · punto 1, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 757
+  },
+  {
+   "key": "a1u07d1.p1.x4.l0",
+   "voice": "M",
+   "text": "Oĩpa sevói?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D1 · punto 1, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 758
+  },
+  {
+   "key": "a1u07d1.p1.x4.l1",
+   "voice": "F",
+   "text": "Oĩ. Oĩ avei juky.",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D1 · punto 1, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 759
+  },
+  {
+   "key": "a1u07d1.p1.x4",
+   "parts": [
+    "a1u07d1.p1.x4.l0",
+    "a1u07d1.p1.x4.l1"
+   ],
+   "voice": "M+F",
+   "text": "Oĩpa sevói? / Oĩ. Oĩ avei juky.",
+   "es": "",
+   "where": "U7 D1 · punto 1, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d1.p2.x0",
+   "voice": "F",
+   "text": "Ndaipóri mbujape.",
+   "es": "No hay pan.",
+   "lang": "gn",
+   "where": "U7 D1 · punto 2, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 760
+  },
+  {
+   "key": "a1u07d1.p2.x1",
+   "voice": "F",
+   "text": "Ndaipóri juky ógape.",
+   "es": "No hay sal en casa.",
+   "lang": "gn",
+   "where": "U7 D1 · punto 2, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 761
+  },
+  {
+   "key": "a1u07d1.p2.x2",
+   "voice": "F",
+   "text": "Ko'ápe ndaipóri avati.",
+   "es": "Acá no hay maíz.",
+   "lang": "gn",
+   "where": "U7 D1 · punto 2, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 762
+  },
+  {
+   "key": "a1u07d1.p2.x3",
+   "voice": "F",
+   "text": "Ndaipóri mba'eve.",
+   "es": "No hay nada.",
+   "lang": "gn",
+   "where": "U7 D1 · punto 2, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 763
+  },
+  {
+   "key": "a1u07d1.p2.x4.l0",
+   "voice": "M",
+   "text": "Oĩpa chipa?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D1 · punto 2, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 764
+  },
+  {
+   "key": "a1u07d1.p2.x4.l1",
+   "voice": "F",
+   "text": "Opáma. Oĩ mbujape.",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D1 · punto 2, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 765
+  },
+  {
+   "key": "a1u07d1.p2.x4",
+   "parts": [
+    "a1u07d1.p2.x4.l0",
+    "a1u07d1.p2.x4.l1"
+   ],
+   "voice": "M+F",
+   "text": "Oĩpa chipa? / Opáma. Oĩ mbujape.",
+   "es": "",
+   "where": "U7 D1 · punto 2, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d1.w.asuka",
+   "voice": "F",
+   "text": "asuka",
+   "es": "azúcar",
+   "lang": "gn",
+   "where": "U7 D1 · palabra 1 de la escena «El puesto de Teresa, en el mercado de Itauguá»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 766
+  },
+  {
+   "key": "a1u07d1.w.sevoi",
+   "voice": "F",
+   "text": "sevói",
+   "es": "cebolla",
+   "lang": "gn",
+   "where": "U7 D1 · palabra 2 de la escena «El puesto de Teresa, en el mercado de Itauguá»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d4.s2b"
+  },
+  {
+   "key": "a1u07d1.w.kumanda",
+   "voice": "F",
+   "text": "kumanda",
+   "es": "poroto",
+   "lang": "gn",
+   "where": "U7 D1 · palabra 3 de la escena «El puesto de Teresa, en el mercado de Itauguá»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 767
+  },
+  {
+   "key": "a1u07d1.w.juky",
+   "voice": "F",
+   "text": "juky",
+   "es": "sal",
+   "lang": "gn",
+   "where": "U7 D1 · palabra 4 de la escena «El puesto de Teresa, en el mercado de Itauguá»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 768
+  },
+  {
+   "key": "a1u07d1.w.mbujape",
+   "voice": "F",
+   "text": "mbujape",
+   "es": "pan",
+   "lang": "gn",
+   "where": "U7 D1 · palabra 5 de la escena «El puesto de Teresa, en el mercado de Itauguá»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 769
+  },
+  {
+   "key": "a1u07d1.w.avati",
+   "voice": "F",
+   "text": "avati",
+   "es": "maíz",
+   "lang": "gn",
+   "where": "U7 D1 · palabra 6 de la escena «El puesto de Teresa, en el mercado de Itauguá»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 770
+  },
+  {
+   "key": "a1u07d1.w.yva",
+   "voice": "F",
+   "text": "yva",
+   "es": "fruta",
+   "lang": "gn",
+   "where": "U7 D1 · palabra 7 de la escena «El puesto de Teresa, en el mercado de Itauguá»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 771
+  },
+  {
+   "key": "a1u07d1.w.kaavo",
+   "voice": "F",
+   "text": "ka'avo",
+   "es": "verdura",
+   "lang": "gn",
+   "where": "U7 D1 · palabra 8 de la escena «El puesto de Teresa, en el mercado de Itauguá»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 772
+  },
+  {
+   "key": "a1u07d1.s0a",
+   "voice": "F",
+   "text": "asuka",
+   "es": "azúcar",
+   "lang": "gn",
+   "where": "U7 D1 · par 1, palabra a (La s escribe la z y la c: asuka, sevói)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u07d1.w.asuka"
+  },
+  {
+   "key": "a1u07d1.s0b",
+   "voice": "F",
+   "text": "sevói",
+   "es": "cebolla",
+   "lang": "gn",
+   "where": "U7 D1 · par 1, palabra b (La s escribe la z y la c: asuka, sevói)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d4.s2b"
+  },
+  {
+   "key": "a1u07d2.p1.x0",
+   "voice": "F",
+   "text": "Mboýpa ovale ko kesu?",
+   "es": "¿Cuánto cuesta este queso?",
+   "lang": "gn",
+   "where": "U7 D2 · punto 1, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d4.p2.x3"
+  },
+  {
+   "key": "a1u07d2.p1.x1",
+   "voice": "F",
+   "text": "Mboýpa ovale pe vosa?",
+   "es": "¿Cuánto cuesta esa bolsa?",
+   "lang": "gn",
+   "where": "U7 D2 · punto 1, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 775
+  },
+  {
+   "key": "a1u07d2.p1.x2",
+   "voice": "F",
+   "text": "Aipota mbohapy pakova.",
+   "es": "Quiero tres bananas.",
+   "lang": "gn",
+   "where": "U7 D2 · punto 1, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 776
+  },
+  {
+   "key": "a1u07d2.p1.x4.l0",
+   "voice": "M",
+   "text": "Mba'épa reipota?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D2 · punto 1, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 778
+  },
+  {
+   "key": "a1u07d2.p1.x4.l1",
+   "voice": "F",
+   "text": "Aipota mokõi kesu. Mboýpa ovale?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D2 · punto 1, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 779
+  },
+  {
+   "key": "a1u07d2.p1.x4",
+   "parts": [
+    "a1u07d2.p1.x4.l0",
+    "a1u07d2.p1.x4.l1"
+   ],
+   "voice": "M+F",
+   "text": "Mba'épa reipota? / Aipota mokõi kesu. Mboýpa ovale?",
+   "es": "",
+   "where": "U7 D2 · punto 1, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d2.p2.x0",
+   "voice": "F",
+   "text": "Ko kesu hepy.",
+   "es": "Este queso es caro.",
+   "lang": "gn",
+   "where": "U7 D2 · punto 2, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 780
+  },
+  {
+   "key": "a1u07d2.p2.x1",
+   "voice": "F",
+   "text": "Hepyeterei!",
+   "es": "¡Carísimo!",
+   "lang": "gn",
+   "where": "U7 D2 · punto 2, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 781
+  },
+  {
+   "key": "a1u07d2.p2.x2",
+   "voice": "F",
+   "text": "Ndahepýi.",
+   "es": "No es caro.",
+   "lang": "gn",
+   "where": "U7 D2 · punto 2, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 782
+  },
+  {
+   "key": "a1u07d2.p2.x3",
+   "voice": "F",
+   "text": "Ndarekói viru.",
+   "es": "No tengo plata.",
+   "lang": "gn",
+   "where": "U7 D2 · punto 2, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 783
+  },
+  {
+   "key": "a1u07d2.p2.x4.l0",
+   "voice": "M",
+   "text": "Diez mil.",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D2 · punto 2, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d4.r1.l5"
+  },
+  {
+   "key": "a1u07d2.p2.x4.l1",
+   "voice": "F",
+   "text": "Ndahepýi. Aipota mokõi.",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D2 · punto 2, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 784
+  },
+  {
+   "key": "a1u07d2.p2.x4",
+   "parts": [
+    "a1u01d4.r1.l5",
+    "a1u07d2.p2.x4.l1"
+   ],
+   "voice": "M+F",
+   "text": "Diez mil. / Ndahepýi. Aipota mokõi.",
+   "es": "",
+   "where": "U7 D2 · punto 2, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d2.w.viru",
+   "voice": "F",
+   "text": "viru",
+   "es": "dinero, plata",
+   "lang": "gn",
+   "where": "U7 D2 · palabra 2 de la escena «Las compras de Rosa para el domingo»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 786
+  },
+  {
+   "key": "a1u07d2.w.hepy",
+   "voice": "F",
+   "text": "hepy",
+   "es": "caro",
+   "lang": "gn",
+   "where": "U7 D2 · palabra 3 de la escena «Las compras de Rosa para el domingo»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 787
+  },
+  {
+   "key": "a1u07d2.w.pira",
+   "voice": "F",
+   "text": "pira",
+   "es": "pescado",
+   "lang": "gn",
+   "where": "U7 D2 · palabra 5 de la escena «Las compras de Rosa para el domingo»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d1.s1a"
+  },
+  {
+   "key": "a1u07d2.w.kure",
+   "voice": "F",
+   "text": "kure",
+   "es": "cerdo, chancho",
+   "lang": "gn",
+   "where": "U7 D2 · palabra 6 de la escena «Las compras de Rosa para el domingo»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 789
+  },
+  {
+   "key": "a1u07d2.w.ryguasurupia",
+   "voice": "F",
+   "text": "ryguasu rupi'a",
+   "es": "huevo",
+   "lang": "gn",
+   "where": "U7 D2 · palabra 7 de la escena «Las compras de Rosa para el domingo»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 790
+  },
+  {
+   "key": "a1u07d2.w.pakova",
+   "voice": "F",
+   "text": "pakova",
+   "es": "banana",
+   "lang": "gn",
+   "where": "U7 D2 · palabra 8 de la escena «Las compras de Rosa para el domingo»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 791
+  },
+  {
+   "key": "a1u07d2.s0a",
+   "voice": "F",
+   "text": "sevói",
+   "es": "cebolla",
+   "lang": "gn",
+   "where": "U7 D2 · par 1, palabra a (Repaso: la v escribe la b y la v: sevói, ovale)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u01d4.s2b"
+  },
+  {
+   "key": "a1u07d2.s0b",
+   "voice": "F",
+   "text": "ovale",
+   "es": "cuesta, vale",
+   "lang": "gn",
+   "where": "U7 D2 · par 1, palabra b (Repaso: la v escribe la b y la v: sevói, ovale)",
+   "file": "gn-sound-a1-u07.js",
+   "order": 792
+  },
+  {
+   "key": "a1u07d2.s1a",
+   "voice": "F",
+   "text": "vaka",
+   "es": "vaca",
+   "lang": "gn",
+   "where": "U7 D2 · par 2, palabra a (Repaso: la v escribe la b y la v: sevói, ovale)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u04d3.w.vaka"
+  },
+  {
+   "key": "a1u07d2.s1b",
+   "voice": "F",
+   "text": "kavaju",
+   "es": "caballo",
+   "lang": "gn",
+   "where": "U7 D2 · par 2, palabra b (Repaso: la v escribe la b y la v: sevói, ovale)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u04d3.w.kavaju"
+  },
+  {
+   "key": "a1u07d2.s2a",
+   "voice": "F",
+   "text": "viru",
+   "es": "plata",
+   "lang": "gn",
+   "where": "U7 D2 · par 3, palabra a (Repaso: la v escribe la b y la v: sevói, ovale)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u07d2.w.viru"
+  },
+  {
+   "key": "a1u07d2.s2b",
+   "voice": "F",
+   "text": "pakova",
+   "es": "banana",
+   "lang": "gn",
+   "where": "U7 D2 · par 3, palabra b (Repaso: la v escribe la b y la v: sevói, ovale)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d2.w.pakova"
+  },
+  {
+   "key": "a1u07d2.r1.l0",
+   "voice": "N",
+   "text": "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?",
+   "es": "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?",
+   "lang": "es",
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 1 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 793
+  },
+  {
+   "key": "a1u07d2.r1.l1",
+   "voice": "F",
+   "text": "Mboýpa ovale pe pira?",
+   "es": "¿Cuánto cuesta ese pescado?",
+   "lang": "gn",
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 2 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 794
+  },
+  {
+   "key": "a1u07d2.r1.l2",
+   "voice": "M",
+   "text": "Diez mil.",
+   "es": "Diez mil.",
+   "lang": "gn",
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 3 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d4.r1.l5"
+  },
+  {
+   "key": "a1u07d2.r1.l3",
+   "voice": "F",
+   "text": "Ko pira hepyeterei!",
+   "es": "¡Este pescado es carísimo!",
+   "lang": "gn",
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 4 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 795
+  },
+  {
+   "key": "a1u07d2.r1.l4",
+   "voice": "M",
+   "text": "Ndahepýi! Ko pira ituicha.",
+   "es": "¡No es caro! Este pescado es grande.",
+   "lang": "gn",
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 5 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 796
+  },
+  {
+   "key": "a1u07d2.r1.l5",
+   "voice": "N",
+   "text": "¿Qué dice Rosa del pescado?",
+   "es": "¿Qué dice Rosa del pescado?",
+   "lang": "es",
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 6 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 797
+  },
+  {
+   "key": "a1u07d2.r1",
+   "parts": [
+    "a1u07d2.r1.l0",
+    "a1u07d2.r1.l1",
+    "a1u01d4.r1.l5",
+    "a1u07d2.r1.l3",
+    "a1u07d2.r1.l4",
+    "a1u07d2.r1.l5"
+   ],
+   "voice": "N+F+M",
+   "text": "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado? / Mboýpa ovale pe pira? / Diez mil. / Ko pira hepyeterei! / Ndahepýi! Ko pira ituicha. / ¿Qué dice Rosa del pescado?",
+   "es": "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado? / ¿Cuánto cuesta ese pescado? / Diez mil. / ¡Este pescado es carísimo! / ¡No es caro! Este pescado es grande. / ¿Qué dice Rosa del pescado?",
+   "where": "U7 D2 · escucha «Comprensión de puntos clave»",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d2.r1.l1.slow",
+   "voice": "F",
+   "text": "Mboýpa ovale pe pira?",
+   "es": "¿Cuánto cuesta ese pescado?",
+   "lang": "gn",
+   "slow": true,
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 2 de 6, versión lenta",
+   "file": "gn-sound-a1-u07.js",
+   "order": 969
+  },
+  {
+   "key": "a1u07d2.r1.l2.slow",
+   "voice": "M",
+   "text": "Diez mil.",
+   "es": "Diez mil.",
+   "lang": "gn",
+   "slow": true,
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 3 de 6, versión lenta",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d4.r1.l5.slow"
+  },
+  {
+   "key": "a1u07d2.r1.l3.slow",
+   "voice": "F",
+   "text": "Ko pira hepyeterei!",
+   "es": "¡Este pescado es carísimo!",
+   "lang": "gn",
+   "slow": true,
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 4 de 6, versión lenta",
+   "file": "gn-sound-a1-u07.js",
+   "order": 970
+  },
+  {
+   "key": "a1u07d2.r1.l4.slow",
+   "voice": "M",
+   "text": "Ndahepýi! Ko pira ituicha.",
+   "es": "¡No es caro! Este pescado es grande.",
+   "lang": "gn",
+   "slow": true,
+   "where": "U7 D2 · escucha «Comprensión de puntos clave» · línea 5 de 6, versión lenta",
+   "file": "gn-sound-a1-u07.js",
+   "order": 971
+  },
+  {
+   "key": "a1u07d2.r1.slow",
+   "parts": [
+    "a1u07d2.r1.l0",
+    "a1u07d2.r1.l1.slow",
+    "a1u01d4.r1.l5.slow",
+    "a1u07d2.r1.l3.slow",
+    "a1u07d2.r1.l4.slow",
+    "a1u07d2.r1.l5"
+   ],
+   "slow": true,
+   "voice": "N+F+M",
+   "text": "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado? / Mboýpa ovale pe pira? / Diez mil. / Ko pira hepyeterei! / Ndahepýi! Ko pira ituicha. / ¿Qué dice Rosa del pescado?",
+   "es": "",
+   "where": "U7 D2 · escucha «Comprensión de puntos clave», versión lenta",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d3.p1.x0",
+   "voice": "F",
+   "text": "Ahase távape.",
+   "es": "Quiero ir al pueblo.",
+   "lang": "gn",
+   "where": "U7 D3 · punto 1, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 801
+  },
+  {
+   "key": "a1u07d3.p1.x1",
+   "voice": "F",
+   "text": "Ajoguase peteĩ kamisa.",
+   "es": "Quiero comprar una camisa.",
+   "lang": "gn",
+   "where": "U7 D3 · punto 1, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 802
+  },
+  {
+   "key": "a1u07d3.p1.x2",
+   "voice": "F",
+   "text": "Ajerokyse!",
+   "es": "¡Quiero bailar!",
+   "lang": "gn",
+   "where": "U7 D3 · punto 1, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 803
+  },
+  {
+   "key": "a1u07d3.p1.x3",
+   "voice": "F",
+   "text": "Ahechase pe ao po'i.",
+   "es": "Quiero ver ese ao po'i.",
+   "lang": "gn",
+   "where": "U7 D3 · punto 1, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 804
+  },
+  {
+   "key": "a1u07d3.p1.x4.l0",
+   "voice": "M",
+   "text": "Mba'épa rejapose ko jueves?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D3 · punto 1, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 805
+  },
+  {
+   "key": "a1u07d3.p1.x4.l1",
+   "voice": "F",
+   "text": "Ahase távape.",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D3 · punto 1, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d3.p1.x0"
+  },
+  {
+   "key": "a1u07d3.p1.x4",
+   "parts": [
+    "a1u07d3.p1.x4.l0",
+    "a1u07d3.p1.x0"
+   ],
+   "voice": "M+F",
+   "text": "Mba'épa rejapose ko jueves? / Ahase távape.",
+   "es": "",
+   "where": "U7 D3 · punto 1, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d3.p2.x0",
+   "voice": "F",
+   "text": "Mba'épa rejapose ko pyhare?",
+   "es": "¿Qué querés hacer esta noche?",
+   "lang": "gn",
+   "where": "U7 D3 · punto 2, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 806
+  },
+  {
+   "key": "a1u07d3.p2.x1",
+   "voice": "F",
+   "text": "Ndahaséi távape.",
+   "es": "No quiero ir al pueblo.",
+   "lang": "gn",
+   "where": "U7 D3 · punto 2, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 807
+  },
+  {
+   "key": "a1u07d3.p2.x2",
+   "voice": "F",
+   "text": "Tomás ndohoséi mbo'ehaópe.",
+   "es": "Tomás no quiere ir a la escuela.",
+   "lang": "gn",
+   "where": "U7 D3 · punto 2, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 808
+  },
+  {
+   "key": "a1u07d3.p2.x3",
+   "voice": "F",
+   "text": "Ndahaséi amba'apo.",
+   "es": "No quiero ir a trabajar.",
+   "lang": "gn",
+   "where": "U7 D3 · punto 2, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 809
+  },
+  {
+   "key": "a1u07d3.p2.x4.l0",
+   "voice": "F",
+   "text": "Jaha távape!",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D3 · punto 2, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 810
+  },
+  {
+   "key": "a1u07d3.p2.x4.l1",
+   "voice": "M",
+   "text": "Ndahaséi. Chekane'õ.",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D3 · punto 2, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 811
+  },
+  {
+   "key": "a1u07d3.p2.x4",
+   "parts": [
+    "a1u07d3.p2.x4.l0",
+    "a1u07d3.p2.x4.l1"
+   ],
+   "voice": "F+M",
+   "text": "Jaha távape! / Ndahaséi. Chekane'õ.",
+   "es": "",
+   "where": "U7 D3 · punto 2, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d3.w.ao",
+   "voice": "F",
+   "text": "ao",
+   "es": "ropa",
+   "lang": "gn",
+   "where": "U7 D3 · palabra 1 de la escena «El puesto de ropa de la feria»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 812
+  },
+  {
+   "key": "a1u07d3.w.sapatu",
+   "voice": "F",
+   "text": "sapatu",
+   "es": "zapato",
+   "lang": "gn",
+   "where": "U7 D3 · palabra 2 de la escena «El puesto de ropa de la feria»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 773
+  },
+  {
+   "key": "a1u07d3.w.kamisa",
+   "voice": "F",
+   "text": "kamisa",
+   "es": "camisa",
+   "lang": "gn",
+   "where": "U7 D3 · palabra 3 de la escena «El puesto de ropa de la feria»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 813
+  },
+  {
+   "key": "a1u07d3.w.aopoi",
+   "voice": "F",
+   "text": "ao po'i",
+   "es": "ao po'i (la camisa bordada)",
+   "lang": "gn",
+   "where": "U7 D3 · palabra 4 de la escena «El puesto de ropa de la feria»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 814
+  },
+  {
+   "key": "a1u07d3.w.moroti",
+   "voice": "F",
+   "text": "morotĩ",
+   "es": "blanco",
+   "lang": "gn",
+   "where": "U7 D3 · palabra 5 de la escena «El puesto de ropa de la feria»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 815
+  },
+  {
+   "key": "a1u07d3.w.hovy",
+   "voice": "F",
+   "text": "hovy",
+   "es": "azul",
+   "lang": "gn",
+   "where": "U7 D3 · palabra 7 de la escena «El puesto de ropa de la feria»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 817
+  },
+  {
+   "key": "a1u07d3.w.sayju",
+   "voice": "F",
+   "text": "sa'yju",
+   "es": "amarillo",
+   "lang": "gn",
+   "where": "U7 D3 · palabra 8 de la escena «El puesto de ropa de la feria»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 818
+  },
+  {
+   "key": "a1u07d3.s1a",
+   "voice": "F",
+   "text": "ahase",
+   "es": "quiero ir",
+   "lang": "gn",
+   "where": "U7 D3 · par 2, palabra a (La sílaba fuerte es se: ahase, ndahaséi)",
+   "file": "gn-sound-a1-u07.js",
+   "order": 819
+  },
+  {
+   "key": "a1u07d3.s1b",
+   "voice": "F",
+   "text": "ndahaséi",
+   "es": "no quiero ir",
+   "lang": "gn",
+   "where": "U7 D3 · par 2, palabra b (La sílaba fuerte es se: ahase, ndahaséi) · hoy no suena: la lección reproduce la otra palabra del par",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "order": 1008
+  },
+  {
+   "key": "a1u07d3.s2a",
+   "voice": "F",
+   "text": "ajapóta",
+   "es": "voy a hacer",
+   "lang": "gn",
+   "where": "U7 D3 · par 3, palabra a (La sílaba fuerte es se: ahase, ndahaséi)",
+   "file": "gn-sound-a1-u07.js",
+   "order": 821
+  },
+  {
+   "key": "a1u07d3.s2b",
+   "voice": "F",
+   "text": "ajapose",
+   "es": "quiero hacer",
+   "lang": "gn",
+   "where": "U7 D3 · par 3, palabra b (La sílaba fuerte es se: ahase, ndahaséi) · hoy no suena: la lección reproduce la otra palabra del par",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "order": 1009
+  },
+  {
+   "key": "a1u07d4.p1.x0",
+   "voice": "F",
+   "text": "Aiko che sy ndive.",
+   "es": "Vivo con mi mamá.",
+   "lang": "gn",
+   "where": "U7 D4 · punto 1, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 823
+  },
+  {
+   "key": "a1u07d4.p1.x1",
+   "voice": "F",
+   "text": "Aha távape che memby ndive.",
+   "es": "Voy al pueblo con mi hijo.",
+   "lang": "gn",
+   "where": "U7 D4 · punto 1, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 824
+  },
+  {
+   "key": "a1u07d4.p1.x2",
+   "voice": "F",
+   "text": "Akaru che rogaygua ndive.",
+   "es": "Como con mi familia.",
+   "lang": "gn",
+   "where": "U7 D4 · punto 1, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 825
+  },
+  {
+   "key": "a1u07d4.p1.x3",
+   "voice": "F",
+   "text": "Amba'apo Rosa ndive.",
+   "es": "Trabajo con Rosa.",
+   "lang": "gn",
+   "where": "U7 D4 · punto 1, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 826
+  },
+  {
+   "key": "a1u07d4.p1.x4.l0",
+   "voice": "M",
+   "text": "Rejútapa ko'ẽrõ?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D4 · punto 1, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 827
+  },
+  {
+   "key": "a1u07d4.p1.x4.l1",
+   "voice": "F",
+   "text": "Ajúta che memby ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D4 · punto 1, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 828
+  },
+  {
+   "key": "a1u07d4.p1.x4",
+   "parts": [
+    "a1u07d4.p1.x4.l0",
+    "a1u07d4.p1.x4.l1"
+   ],
+   "voice": "M+F",
+   "text": "Rejútapa ko'ẽrõ? / Ajúta che memby ndive.",
+   "es": "",
+   "where": "U7 D4 · punto 1, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d4.p2.x0",
+   "voice": "F",
+   "text": "Rejútapa chendive?",
+   "es": "¿Venís conmigo?",
+   "lang": "gn",
+   "where": "U7 D4 · punto 2, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 829
+  },
+  {
+   "key": "a1u07d4.p2.x1",
+   "voice": "F",
+   "text": "Aháta nendive.",
+   "es": "Voy a ir con vos.",
+   "lang": "gn",
+   "where": "U7 D4 · punto 2, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 830
+  },
+  {
+   "key": "a1u07d4.p2.x2",
+   "voice": "F",
+   "text": "Tania oĩ hendive.",
+   "es": "Tania está con él (o con ella).",
+   "lang": "gn",
+   "where": "U7 D4 · punto 2, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 831
+  },
+  {
+   "key": "a1u07d4.p2.x3",
+   "voice": "F",
+   "text": "Máva ndivépa ha'e oiko?",
+   "es": "¿Con quién vive él (o ella)?",
+   "lang": "gn",
+   "where": "U7 D4 · punto 2, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 832
+  },
+  {
+   "key": "a1u07d4.p2.x4.l0",
+   "voice": "F",
+   "text": "Máva ndivépa reiko?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D4 · punto 2, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 833
+  },
+  {
+   "key": "a1u07d4.p2.x4.l1",
+   "voice": "M",
+   "text": "Aiko che angirũ ndive.",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D4 · punto 2, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 834
+  },
+  {
+   "key": "a1u07d4.p2.x4",
+   "parts": [
+    "a1u07d4.p2.x4.l0",
+    "a1u07d4.p2.x4.l1"
+   ],
+   "voice": "F+M",
+   "text": "Máva ndivépa reiko? / Aiko che angirũ ndive.",
+   "es": "",
+   "where": "U7 D4 · punto 2, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d4.w.chendive",
+   "voice": "F",
+   "text": "chendive",
+   "es": "conmigo",
+   "lang": "gn",
+   "where": "U7 D4 · palabra 1 de la escena «Quién viene con quién a lo de doña Ramona»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 835
+  },
+  {
+   "key": "a1u07d4.w.nendive",
+   "voice": "F",
+   "text": "nendive",
+   "es": "con vos",
+   "lang": "gn",
+   "where": "U7 D4 · palabra 2 de la escena «Quién viene con quién a lo de doña Ramona»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 836
+  },
+  {
+   "key": "a1u07d4.w.hendive",
+   "voice": "F",
+   "text": "hendive",
+   "es": "con él, con ella",
+   "lang": "gn",
+   "where": "U7 D4 · palabra 3 de la escena «Quién viene con quién a lo de doña Ramona»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 837
+  },
+  {
+   "key": "a1u07d4.w.mavandivepa",
+   "voice": "F",
+   "text": "Máva ndivépa?",
+   "es": "¿Con quién?",
+   "lang": "gn",
+   "where": "U7 D4 · palabra 4 de la escena «Quién viene con quién a lo de doña Ramona»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 838
+  },
+  {
+   "key": "a1u07d4.w.onondive",
+   "voice": "F",
+   "text": "oñondive",
+   "es": "juntos",
+   "lang": "gn",
+   "where": "U7 D4 · palabra 5 de la escena «Quién viene con quién a lo de doña Ramona»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 839
+  },
+  {
+   "key": "a1u07d4.w.chemena",
+   "voice": "F",
+   "text": "che ména",
+   "es": "mi esposo",
+   "lang": "gn",
+   "where": "U7 D4 · palabra 7 de la escena «Quién viene con quién a lo de doña Ramona»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 841
+  },
+  {
+   "key": "a1u07d4.w.cherogaygua",
+   "voice": "F",
+   "text": "che rogaygua",
+   "es": "mi familia, los de mi casa",
+   "lang": "gn",
+   "where": "U7 D4 · palabra 8 de la escena «Quién viene con quién a lo de doña Ramona»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 842
+  },
+  {
+   "key": "a1u07d4.s0a",
+   "voice": "F",
+   "text": "che sy ndive",
+   "es": "con mi mamá",
+   "lang": "gn",
+   "where": "U7 D4 · par 1, palabra a (ndive, suelto o pegado: che sy ndive, chendive) · hoy no suena: la lección reproduce la otra palabra del par",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "order": 1010
+  },
+  {
+   "key": "a1u07d4.s0b",
+   "voice": "F",
+   "text": "chendive",
+   "es": "conmigo",
+   "lang": "gn",
+   "where": "U7 D4 · par 1, palabra b (ndive, suelto o pegado: che sy ndive, chendive)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d4.w.chendive"
+  },
+  {
+   "key": "a1u07d4.s1a",
+   "voice": "F",
+   "text": "nde ru ndive",
+   "es": "con tu papá",
+   "lang": "gn",
+   "where": "U7 D4 · par 2, palabra a (ndive, suelto o pegado: che sy ndive, chendive) · hoy no suena: la lección reproduce la otra palabra del par",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "order": 1011
+  },
+  {
+   "key": "a1u07d4.s1b",
+   "voice": "F",
+   "text": "nendive",
+   "es": "con vos",
+   "lang": "gn",
+   "where": "U7 D4 · par 2, palabra b (ndive, suelto o pegado: che sy ndive, chendive)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d4.w.nendive"
+  },
+  {
+   "key": "a1u07d4.r1.l0",
+   "voice": "N",
+   "text": "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?",
+   "es": "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?",
+   "lang": "es",
+   "where": "U7 D4 · escucha «Comprensión de puntos clave» · línea 1 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 846
+  },
+  {
+   "key": "a1u07d4.r1.l1",
+   "voice": "M",
+   "text": "Rejútapa ko'ẽrõ? Máva ndivépa?",
+   "es": "¿Venís mañana? ¿Con quién?",
+   "lang": "gn",
+   "where": "U7 D4 · escucha «Comprensión de puntos clave» · línea 2 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 847
+  },
+  {
+   "key": "a1u07d4.r1.l2",
+   "voice": "F",
+   "text": "Ajúta che memby ndive.",
+   "es": "Voy a venir con mi hijo.",
+   "lang": "gn",
+   "where": "U7 D4 · escucha «Comprensión de puntos clave» · línea 3 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d4.p1.x4.l1"
+  },
+  {
+   "key": "a1u07d4.r1.l3",
+   "voice": "M",
+   "text": "Ha Rosa?",
+   "es": "¿Y Rosa?",
+   "lang": "gn",
+   "where": "U7 D4 · escucha «Comprensión de puntos clave» · línea 4 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 848
+  },
+  {
+   "key": "a1u07d4.r1.l4",
+   "voice": "F",
+   "text": "Oúta Teresa ndive. Jakarúta oñondive.",
+   "es": "Va a venir con Teresa. Vamos a comer juntos.",
+   "lang": "gn",
+   "where": "U7 D4 · escucha «Comprensión de puntos clave» · línea 5 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 849
+  },
+  {
+   "key": "a1u07d4.r1.l5",
+   "voice": "N",
+   "text": "¿Con quién va a venir Rosa?",
+   "es": "¿Con quién va a venir Rosa?",
+   "lang": "es",
+   "where": "U7 D4 · escucha «Comprensión de puntos clave» · línea 6 de 6",
+   "file": "gn-sound-a1-u07.js",
+   "order": 850
+  },
+  {
+   "key": "a1u07d4.r1",
+   "parts": [
+    "a1u07d4.r1.l0",
+    "a1u07d4.r1.l1",
+    "a1u07d4.p1.x4.l1",
+    "a1u07d4.r1.l3",
+    "a1u07d4.r1.l4",
+    "a1u07d4.r1.l5"
+   ],
+   "voice": "N+M+F",
+   "text": "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa? / Rejútapa ko'ẽrõ? Máva ndivépa? / Ajúta che memby ndive. / Ha Rosa? / Oúta Teresa ndive. Jakarúta oñondive. / ¿Con quién va a venir Rosa?",
+   "es": "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa? / ¿Venís mañana? ¿Con quién? / Voy a venir con mi hijo. / ¿Y Rosa? / Va a venir con Teresa. Vamos a comer juntos. / ¿Con quién va a venir Rosa?",
+   "where": "U7 D4 · escucha «Comprensión de puntos clave»",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d4.r1.l2.slow",
+   "voice": "F",
+   "text": "Ajúta che memby ndive.",
+   "es": "Voy a venir con mi hijo.",
+   "lang": "gn",
+   "slow": true,
+   "where": "U7 D4 · escucha «Comprensión de puntos clave» · línea 3 de 6, versión lenta",
+   "file": "gn-sound-a1-u07.js",
+   "order": 973
+  },
+  {
+   "key": "a1u07d4.r1.l3.slow",
+   "voice": "M",
+   "text": "Ha Rosa?",
+   "es": "¿Y Rosa?",
+   "lang": "gn",
+   "slow": true,
+   "where": "U7 D4 · escucha «Comprensión de puntos clave» · línea 4 de 6, versión lenta",
+   "file": "gn-sound-a1-u07.js",
+   "order": 974
+  },
+  {
+   "key": "a1u07d5.p1.x0",
+   "voice": "F",
+   "text": "Ha'u chipa pyhareve.",
+   "es": "Como chipá a la mañana.",
+   "lang": "gn",
+   "where": "U7 D5 · punto 1, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 855
+  },
+  {
+   "key": "a1u07d5.p1.x1",
+   "voice": "F",
+   "text": "Mba'épa re'u?",
+   "es": "¿Qué comés?",
+   "lang": "gn",
+   "where": "U7 D5 · punto 1, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 856
+  },
+  {
+   "key": "a1u07d5.p1.x2",
+   "voice": "F",
+   "text": "Ha'use mbeju.",
+   "es": "Quiero comer mbeyú.",
+   "lang": "gn",
+   "where": "U7 D5 · punto 1, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 857
+  },
+  {
+   "key": "a1u07d5.p1.x3",
+   "voice": "F",
+   "text": "Tania ho'u sópa.",
+   "es": "Tania come sopa paraguaya.",
+   "lang": "gn",
+   "where": "U7 D5 · punto 1, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 858
+  },
+  {
+   "key": "a1u07d5.p1.x4.l0",
+   "voice": "M",
+   "text": "Re'usépa chipa guasu?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D5 · punto 1, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 859
+  },
+  {
+   "key": "a1u07d5.p1.x4.l1",
+   "voice": "F",
+   "text": "Ha'use. Heterei!",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D5 · punto 1, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 860
+  },
+  {
+   "key": "a1u07d5.p1.x4",
+   "parts": [
+    "a1u07d5.p1.x4.l0",
+    "a1u07d5.p1.x4.l1"
+   ],
+   "voice": "M+F",
+   "text": "Re'usépa chipa guasu? / Ha'use. Heterei!",
+   "es": "",
+   "where": "U7 D5 · punto 1, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d5.p2.x0",
+   "voice": "F",
+   "text": "Jaterere!",
+   "es": "¡Tomemos tereré!",
+   "lang": "gn",
+   "where": "U7 D5 · punto 2, ejemplo 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 861
+  },
+  {
+   "key": "a1u07d5.p2.x1",
+   "voice": "F",
+   "text": "Ja'u mbeju!",
+   "es": "¡Comamos mbeyú!",
+   "lang": "gn",
+   "where": "U7 D5 · punto 2, ejemplo 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 862
+  },
+  {
+   "key": "a1u07d5.p2.x2",
+   "voice": "F",
+   "text": "Ore ro'u chipa guasu.",
+   "es": "Nosotros comemos chipa guasú (sin vos).",
+   "lang": "gn",
+   "where": "U7 D5 · punto 2, ejemplo 3",
+   "file": "gn-sound-a1-u07.js",
+   "order": 863
+  },
+  {
+   "key": "a1u07d5.p2.x3",
+   "voice": "F",
+   "text": "Jaha ja'u terere.",
+   "es": "Vamos a tomar tereré.",
+   "lang": "gn",
+   "where": "U7 D5 · punto 2, ejemplo 4",
+   "file": "gn-sound-a1-u07.js",
+   "order": 864
+  },
+  {
+   "key": "a1u07d5.p2.x4.l0",
+   "voice": "F",
+   "text": "Jaterere!",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D5 · punto 2, ejemplo 5 (diálogo) · línea 1 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d5.p2.x0"
+  },
+  {
+   "key": "a1u07d5.p2.x4.l1",
+   "voice": "M",
+   "text": "Jaha. Oĩpa y ho'ysã?",
+   "es": "",
+   "lang": "gn",
+   "where": "U7 D5 · punto 2, ejemplo 5 (diálogo) · línea 2 de 2",
+   "file": "gn-sound-a1-u07.js",
+   "order": 865
+  },
+  {
+   "key": "a1u07d5.p2.x4",
+   "parts": [
+    "a1u07d5.p2.x0",
+    "a1u07d5.p2.x4.l1"
+   ],
+   "voice": "F+M",
+   "text": "Jaterere! / Jaha. Oĩpa y ho'ysã?",
+   "es": "",
+   "where": "U7 D5 · punto 2, ejemplo 5 (diálogo)",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07d5.w.tembiu",
+   "voice": "F",
+   "text": "tembi'u",
+   "es": "comida",
+   "lang": "gn",
+   "where": "U7 D5 · palabra 1 de la escena «La mesa del domingo y la ronda de tereré»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 866
+  },
+  {
+   "key": "a1u07d5.w.mbeju",
+   "voice": "F",
+   "text": "mbeju",
+   "es": "mbeyú",
+   "lang": "gn",
+   "where": "U7 D5 · palabra 2 de la escena «La mesa del domingo y la ronda de tereré»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 867
+  },
+  {
+   "key": "a1u07d5.w.chipaguasu",
+   "voice": "F",
+   "text": "chipa guasu",
+   "es": "chipa guasú",
+   "lang": "gn",
+   "where": "U7 D5 · palabra 3 de la escena «La mesa del domingo y la ronda de tereré»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 868
+  },
+  {
+   "key": "a1u07d5.w.sopa",
+   "voice": "F",
+   "text": "sópa",
+   "es": "sopa paraguaya",
+   "lang": "gn",
+   "where": "U7 D5 · palabra 4 de la escena «La mesa del domingo y la ronda de tereré»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 869
+  },
+  {
+   "key": "a1u07d5.w.guampa",
+   "voice": "F",
+   "text": "guampa",
+   "es": "guampa",
+   "lang": "gn",
+   "where": "U7 D5 · palabra 5 de la escena «La mesa del domingo y la ronda de tereré»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 870
+  },
+  {
+   "key": "a1u07d5.w.pohanana",
+   "voice": "F",
+   "text": "pohã ñana",
+   "es": "yuyos, remedio de yuyos",
+   "lang": "gn",
+   "where": "U7 D5 · palabra 6 de la escena «La mesa del domingo y la ronda de tereré»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 871
+  },
+  {
+   "key": "a1u07d5.w.he",
+   "voice": "F",
+   "text": "he",
+   "es": "rico, sabroso",
+   "lang": "gn",
+   "where": "U7 D5 · palabra 7 de la escena «La mesa del domingo y la ronda de tereré»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 872
+  },
+  {
+   "key": "a1u07d5.w.hoysa",
+   "voice": "F",
+   "text": "ho'ysã",
+   "es": "frío, fresco",
+   "lang": "gn",
+   "where": "U7 D5 · palabra 8 de la escena «La mesa del domingo y la ronda de tereré»",
+   "file": "gn-sound-a1-u07.js",
+   "order": 873
+  },
+  {
+   "key": "a1u07d5.s0a",
+   "voice": "F",
+   "text": "ka'a",
+   "es": "yerba",
+   "lang": "gn",
+   "where": "U7 D5 · par 1, palabra a (Repaso: la y sola es una palabra: y, ka'ay)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d1.s0a"
+  },
+  {
+   "key": "a1u07d5.s0b",
+   "voice": "F",
+   "text": "ka'ay",
+   "es": "mate",
+   "lang": "gn",
+   "where": "U7 D5 · par 1, palabra b (Repaso: la y sola es una palabra: y, ka'ay)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u01d5.w.kaay"
+  },
+  {
+   "key": "a1u07d5.s1a",
+   "voice": "F",
+   "text": "Aipota y.",
+   "es": "quiero agua",
+   "lang": "gn",
+   "where": "U7 D5 · par 2, palabra a (Repaso: la y sola es una palabra: y, ka'ay) · hoy no suena: la lección reproduce la otra palabra del par",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "order": 1012
+  },
+  {
+   "key": "a1u07d5.s1b",
+   "voice": "F",
+   "text": "Aipota ka'ay.",
+   "es": "quiero mate",
+   "lang": "gn",
+   "where": "U7 D5 · par 2, palabra b (Repaso: la y sola es una palabra: y, ka'ay)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u05d1.p1.x3"
+  },
+  {
+   "key": "a1u07d6.w.mbujape",
+   "voice": "F",
+   "text": "mbujape",
+   "es": "pan",
+   "lang": "gn",
+   "where": "U7 D6 · palabra 1 de la escena «La semana de Ana: del mercado a la mesa»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d1.w.mbujape"
+  },
+  {
+   "key": "a1u07d6.w.juky",
+   "voice": "F",
+   "text": "juky",
+   "es": "sal",
+   "lang": "gn",
+   "where": "U7 D6 · palabra 2 de la escena «La semana de Ana: del mercado a la mesa»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d1.w.juky"
+  },
+  {
+   "key": "a1u07d6.w.hepy",
+   "voice": "F",
+   "text": "hepy",
+   "es": "caro",
+   "lang": "gn",
+   "where": "U7 D6 · palabra 3 de la escena «La semana de Ana: del mercado a la mesa»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d2.w.hepy"
+  },
+  {
+   "key": "a1u07d6.w.pakova",
+   "voice": "F",
+   "text": "pakova",
+   "es": "banana",
+   "lang": "gn",
+   "where": "U7 D6 · palabra 4 de la escena «La semana de Ana: del mercado a la mesa»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d2.w.pakova"
+  },
+  {
+   "key": "a1u07d6.w.moroti",
+   "voice": "F",
+   "text": "morotĩ",
+   "es": "blanco",
+   "lang": "gn",
+   "where": "U7 D6 · palabra 5 de la escena «La semana de Ana: del mercado a la mesa»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d3.w.moroti"
+  },
+  {
+   "key": "a1u07d6.w.sayju",
+   "voice": "F",
+   "text": "sa'yju",
+   "es": "amarillo",
+   "lang": "gn",
+   "where": "U7 D6 · palabra 6 de la escena «La semana de Ana: del mercado a la mesa»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d3.w.sayju"
+  },
+  {
+   "key": "a1u07d6.w.onondive",
+   "voice": "F",
+   "text": "oñondive",
+   "es": "juntos",
+   "lang": "gn",
+   "where": "U7 D6 · palabra 7 de la escena «La semana de Ana: del mercado a la mesa»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d4.w.onondive"
+  },
+  {
+   "key": "a1u07d6.w.tembiu",
+   "voice": "F",
+   "text": "tembi'u",
+   "es": "comida",
+   "lang": "gn",
+   "where": "U7 D6 · palabra 8 de la escena «La semana de Ana: del mercado a la mesa»",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d5.w.tembiu"
+  },
+  {
+   "key": "a1u07d6.s0a",
+   "voice": "F",
+   "text": "asuka",
+   "es": "azúcar",
+   "lang": "gn",
+   "where": "U7 D6 · par 1, palabra a (Repaso: la s, la v, la sílaba se, ndive y la y)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u07d1.w.asuka"
+  },
+  {
+   "key": "a1u07d6.s0b",
+   "voice": "F",
+   "text": "sevói",
+   "es": "cebolla",
+   "lang": "gn",
+   "where": "U7 D6 · par 1, palabra b (Repaso: la s, la v, la sílaba se, ndive y la y)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d4.s2b"
+  },
+  {
+   "key": "a1u07d6.s1a",
+   "voice": "F",
+   "text": "viru",
+   "es": "plata",
+   "lang": "gn",
+   "where": "U7 D6 · par 2, palabra a (Repaso: la s, la v, la sílaba se, ndive y la y)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u07d2.w.viru"
+  },
+  {
+   "key": "a1u07d6.s1b",
+   "voice": "F",
+   "text": "pakova",
+   "es": "banana",
+   "lang": "gn",
+   "where": "U7 D6 · par 2, palabra b (Repaso: la s, la v, la sílaba se, ndive y la y)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d2.w.pakova"
+  },
+  {
+   "key": "a1u07d6.s3a",
+   "voice": "F",
+   "text": "che sy ndive",
+   "es": "con mi mamá",
+   "lang": "gn",
+   "where": "U7 D6 · par 4, palabra a (Repaso: la s, la v, la sílaba se, ndive y la y)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u07d4.s0a"
+  },
+  {
+   "key": "a1u07d6.s3b",
+   "voice": "F",
+   "text": "chendive",
+   "es": "conmigo",
+   "lang": "gn",
+   "where": "U7 D6 · par 4, palabra b (Repaso: la s, la v, la sílaba se, ndive y la y)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u07d4.w.chendive"
+  },
+  {
+   "key": "a1u07d6.s4a",
+   "voice": "F",
+   "text": "ka'a",
+   "es": "yerba",
+   "lang": "gn",
+   "where": "U7 D6 · par 5, palabra a (Repaso: la s, la v, la sílaba se, ndive y la y)",
+   "file": "gn-sound-a1-u07.js",
+   "same": "a1u01d1.s0a"
+  },
+  {
+   "key": "a1u07d6.s4b",
+   "voice": "F",
+   "text": "ka'ay",
+   "es": "mate",
+   "lang": "gn",
+   "where": "U7 D6 · par 5, palabra b (Repaso: la s, la v, la sílaba se, ndive y la y)",
+   "file": "gn-sound-a1-u07.js",
+   "unused": true,
+   "same": "a1u01d5.w.kaay"
+  },
+  {
    "key": "pl.1.l0",
    "voice": "F",
    "text": "Mba'éichapa reiko?",
@@ -9858,7 +11588,7 @@
    "lang": "gn",
    "where": "Ubicación · pregunta 3 · línea 1 de 2",
    "file": "gn-sound-pl.js",
-   "order": 754
+   "order": 875
   },
   {
    "key": "pl.5.l0",
@@ -9868,7 +11598,7 @@
    "lang": "gn",
    "where": "Ubicación · pregunta 5 · línea 1 de 3",
    "file": "gn-sound-pl.js",
-   "order": 756
+   "order": 877
   },
   {
    "key": "pl.5.l1",
@@ -9878,7 +11608,7 @@
    "lang": "gn",
    "where": "Ubicación · pregunta 5 · línea 2 de 3",
    "file": "gn-sound-pl.js",
-   "order": 757
+   "order": 878
   },
   {
    "key": "pl.5.l2",
@@ -9888,7 +11618,7 @@
    "lang": "gn",
    "where": "Ubicación · pregunta 5 · línea 3 de 3",
    "file": "gn-sound-pl.js",
-   "order": 758
+   "order": 879
   },
   {
    "key": "pl.5",
@@ -9911,7 +11641,7 @@
    "lang": "es",
    "where": "Examen A1 · escucha 1 · línea 1 de 3",
    "file": "gn-sound-a1-x.js",
-   "order": 759
+   "order": 880
   },
   {
    "key": "a1x.4.l1",
@@ -9931,7 +11661,7 @@
    "lang": "gn",
    "where": "Examen A1 · escucha 1 · línea 3 de 3",
    "file": "gn-sound-a1-x.js",
-   "order": 760
+   "order": 881
   },
   {
    "key": "a1x.4",
@@ -9954,7 +11684,7 @@
    "lang": "es",
    "where": "Examen A1 · escucha 2 · línea 1 de 3",
    "file": "gn-sound-a1-x.js",
-   "order": 761
+   "order": 882
   },
   {
    "key": "a1x.5.l1",
@@ -9974,7 +11704,7 @@
    "lang": "gn",
    "where": "Examen A1 · escucha 2 · línea 3 de 3",
    "file": "gn-sound-a1-x.js",
-   "order": 762
+   "order": 883
   },
   {
    "key": "a1x.5",
@@ -10006,7 +11736,7 @@
    "lang": "gn",
    "where": "Hablá · par 4, palabra a (puso)",
    "file": "gn-sound-sp.js",
-   "order": 763
+   "order": 884
   },
   {
    "key": "p3.1",
@@ -10016,7 +11746,7 @@
    "lang": "gn",
    "where": "Hablá · par 4, palabra b (puso)",
    "file": "gn-sound-sp.js",
-   "order": 764
+   "order": 885
   },
   {
    "key": "p5.0",
@@ -10106,7 +11836,7 @@
    "lang": "gn",
    "where": "Hablá · cartel 3",
    "file": "gn-sound-sp.js",
-   "order": 765
+   "order": 886
   },
   {
    "key": "s3",
@@ -10126,7 +11856,7 @@
    "lang": "gn",
    "where": "Hablá · cartel 5",
    "file": "gn-sound-sp.js",
-   "order": 766
+   "order": 887
   },
   {
    "key": "s5",
@@ -10136,7 +11866,7 @@
    "lang": "gn",
    "where": "Hablá · cartel 6",
    "file": "gn-sound-sp.js",
-   "order": 767
+   "order": 888
   },
   {
    "key": "a1u01t.18.l0",
@@ -10146,7 +11876,7 @@
    "lang": "gn",
    "where": "U1 · prueba de la semana · pregunta 18 · línea 1 de 1",
    "file": "gn-sound-a1-u01.js",
-   "order": 768
+   "order": 889
   },
   {
    "key": "a1u01t.18",
@@ -10167,12 +11897,12 @@
    "lang": "gn",
    "where": "U1 · prueba de la semana · pregunta 19 · línea 1 de 1",
    "file": "gn-sound-a1-u01.js",
-   "order": 769
+   "same": "a1u07d2.p1.x4.l0"
   },
   {
    "key": "a1u01t.19",
    "parts": [
-    "a1u01t.19.l0"
+    "a1u07d2.p1.x4.l0"
    ],
    "voice": "M",
    "text": "Mba'épa reipota?",
@@ -10188,7 +11918,7 @@
    "lang": "gn",
    "where": "U1 · prueba de la semana · pregunta 20 · línea 1 de 1",
    "file": "gn-sound-a1-u01.js",
-   "order": 770
+   "order": 890
   },
   {
    "key": "a1u01t.20",
@@ -10230,7 +11960,7 @@
    "lang": "gn",
    "where": "U2 · prueba de la semana · pregunta 19 · línea 1 de 1",
    "file": "gn-sound-a1-u02.js",
-   "order": 771
+   "order": 891
   },
   {
    "key": "a1u02t.19",
@@ -10251,7 +11981,7 @@
    "lang": "gn",
    "where": "U2 · prueba de la semana · pregunta 20 · línea 1 de 1",
    "file": "gn-sound-a1-u02.js",
-   "order": 772
+   "order": 892
   },
   {
    "key": "a1u02t.20",
@@ -10272,7 +12002,7 @@
    "lang": "gn",
    "where": "U3 · prueba de la semana · pregunta 18 · línea 1 de 1",
    "file": "gn-sound-a1-u03.js",
-   "order": 773
+   "order": 893
   },
   {
    "key": "a1u03t.18",
@@ -10293,7 +12023,7 @@
    "lang": "gn",
    "where": "U3 · prueba de la semana · pregunta 19 · línea 1 de 1",
    "file": "gn-sound-a1-u03.js",
-   "order": 774
+   "order": 894
   },
   {
    "key": "a1u03t.19",
@@ -10314,7 +12044,7 @@
    "lang": "gn",
    "where": "U3 · prueba de la semana · pregunta 20 · línea 1 de 1",
    "file": "gn-sound-a1-u03.js",
-   "order": 775
+   "order": 895
   },
   {
    "key": "a1u03t.20",
@@ -10335,7 +12065,7 @@
    "lang": "gn",
    "where": "U4 · prueba de la semana · pregunta 18 · línea 1 de 1",
    "file": "gn-sound-a1-u04.js",
-   "order": 776
+   "order": 896
   },
   {
    "key": "a1u04t.18",
@@ -10356,7 +12086,7 @@
    "lang": "gn",
    "where": "U4 · prueba de la semana · pregunta 19 · línea 1 de 1",
    "file": "gn-sound-a1-u04.js",
-   "order": 777
+   "order": 897
   },
   {
    "key": "a1u04t.19",
@@ -10398,7 +12128,7 @@
    "lang": "gn",
    "where": "U5 · prueba de la semana · pregunta 18 · línea 1 de 1",
    "file": "gn-sound-a1-u05.js",
-   "order": 778
+   "order": 898
   },
   {
    "key": "a1u05t.18",
@@ -10419,7 +12149,7 @@
    "lang": "gn",
    "where": "U5 · prueba de la semana · pregunta 19 · línea 1 de 1",
    "file": "gn-sound-a1-u05.js",
-   "order": 779
+   "order": 899
   },
   {
    "key": "a1u05t.19",
@@ -10440,7 +12170,7 @@
    "lang": "gn",
    "where": "U5 · prueba de la semana · pregunta 20 · línea 1 de 1",
    "file": "gn-sound-a1-u05.js",
-   "order": 780
+   "order": 900
   },
   {
    "key": "a1u05t.20",
@@ -10461,7 +12191,7 @@
    "lang": "gn",
    "where": "U6 · prueba de la semana · pregunta 18 · línea 1 de 1",
    "file": "gn-sound-a1-u06.js",
-   "order": 781
+   "order": 901
   },
   {
    "key": "a1u06t.18",
@@ -10482,7 +12212,7 @@
    "lang": "gn",
    "where": "U6 · prueba de la semana · pregunta 19 · línea 1 de 1",
    "file": "gn-sound-a1-u06.js",
-   "order": 782
+   "order": 902
   },
   {
    "key": "a1u06t.19",
@@ -10503,18 +12233,81 @@
    "lang": "gn",
    "where": "U6 · prueba de la semana · pregunta 20 · línea 1 de 1",
    "file": "gn-sound-a1-u06.js",
-   "order": 783
+   "same": "a1u07d4.p1.x4.l0"
   },
   {
    "key": "a1u06t.20",
    "parts": [
-    "a1u06t.20.l0"
+    "a1u07d4.p1.x4.l0"
    ],
    "voice": "M",
    "text": "Rejútapa ko'ẽrõ?",
    "es": "¿Venís mañana?",
    "where": "U6 · prueba de la semana · pregunta 20",
    "file": "gn-sound-a1-u06.js"
+  },
+  {
+   "key": "a1u07t.18.l0",
+   "voice": "F",
+   "text": "Ndaipóri mbujape. Mba'épa reipota?",
+   "es": "No hay pan. ¿Qué querés?",
+   "lang": "gn",
+   "where": "U7 · prueba de la semana · pregunta 18 · línea 1 de 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 903
+  },
+  {
+   "key": "a1u07t.18",
+   "parts": [
+    "a1u07t.18.l0"
+   ],
+   "voice": "F",
+   "text": "Ndaipóri mbujape. Mba'épa reipota?",
+   "es": "No hay pan. ¿Qué querés?",
+   "where": "U7 · prueba de la semana · pregunta 18",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07t.19.l0",
+   "voice": "M",
+   "text": "Máva ndivépa oiko Tania?",
+   "es": "¿Con quién vive Tania?",
+   "lang": "gn",
+   "where": "U7 · prueba de la semana · pregunta 19 · línea 1 de 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 904
+  },
+  {
+   "key": "a1u07t.19",
+   "parts": [
+    "a1u07t.19.l0"
+   ],
+   "voice": "M",
+   "text": "Máva ndivépa oiko Tania?",
+   "es": "¿Con quién vive Tania?",
+   "where": "U7 · prueba de la semana · pregunta 19",
+   "file": "gn-sound-a1-u07.js"
+  },
+  {
+   "key": "a1u07t.20.l0",
+   "voice": "F",
+   "text": "Mba'épa re'use?",
+   "es": "¿Qué querés comer?",
+   "lang": "gn",
+   "where": "U7 · prueba de la semana · pregunta 20 · línea 1 de 1",
+   "file": "gn-sound-a1-u07.js",
+   "order": 905
+  },
+  {
+   "key": "a1u07t.20",
+   "parts": [
+    "a1u07t.20.l0"
+   ],
+   "voice": "F",
+   "text": "Mba'épa re'use?",
+   "es": "¿Qué querés comer?",
+   "where": "U7 · prueba de la semana · pregunta 20",
+   "file": "gn-sound-a1-u07.js"
   }
  ],
  "silent": {
@@ -10584,7 +12377,6 @@
   "a1u03d1.r1.l3.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «jaha oi tere'e» / «jaha oĩ tere'e», 1 + 1 letters off, against «jaha oi terere» / «jaha oĩ terere», 0 + 0",
   "a1u03d2.w.chemandua": "its text is named in silent.json",
   "a1u03d3.p1.x3": "named in silent.json",
-  "a1u03d3.w.nemuhara": "its text is named in silent.json",
   "a1u03d3.w.cheiru": "named in silent.json",
   "a1u03d3.s1b": "left out by --verify: heard with wrong letters by every recogniser: «iiru» / «iro»",
   "a1u03d3.r1.l1.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «ha echesyvisentea emboehára» / «ha'e che sývisénte ha'e mbo'ehára», 4 + 0 letters off, against «ha 'echesyvisentea embo'ehára» / «ha'e che syvisénte ha'e mbo'ehára», 2 + 0",
@@ -10604,13 +12396,10 @@
   "a1u04d5.r1.l5.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «mokói ke su 'aguje» / «mokõi jesús águy jee», 2 + 3 letters off, against «mokõi kesu aguyje» / «mokõi jesús aguyje», 0 + 2",
   "a1u04d6.s1a": "named in silent.json",
   "a1u04d6.s1b": "named in silent.json",
-  "a1u05d1.w.ndaipotai": "left out by --verify: heard with wrong letters by every recogniser: «ndaipotáe» / «ndaipotáe»",
   "a1u05d2.r1.l1.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «pyhareve apu'ã ha a ambosa» / «pyhareve apu'ã ha aambosa», 1 + 1 letters off, against «pyhareve apu'ã ha arambosa» / «pyhareve apu'ã ha arambosa», 0 + 0",
   "a1u05d2.r1.l4.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «pyharéiche kaneoha añeno» / «pyhare che kane'õ ha añeno», 2 + 0 letters off, against «pyharéiche kane'oha añeno» / «pyhare che kane'õ ha añeno», 1 + 0",
-  "a1u05d4.w.hiagui": "left out by --verify: heard with wrong letters by every recogniser: «hi 'angui» / «hi'angui»",
   "a1u05d4.r1.l1.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «moóvo pa'ópuipa jemuháa» / «moõpa opyta ñemoha», 8 + 1 letters off, against «movopa opyta jemuhã» / «moõpa opyta ñemuha», 2 + 0",
   "a1u05d4.r1.l3.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «aguje a nde áraka'épa reho mboeha uupe» / «aguuje ha nde ara ka'épa reho mbo'ehaúpe», 5 + 2 letters off, against «avuje a nde araka'épa reho mbo'ehaúpe» / «aguje ha nde araka'épa reho mbo'ehaópe», 4 + 1",
-  "a1u05d6.w.hiagui": "left out by --verify: heard with wrong letters by every recogniser: «he 'angui» / «he'angui»",
   "a1u06d1.s1b": "left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»",
   "a1u06d2.s2a": "left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»",
   "a1u06d2.r1.l2.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «ahakuri távape ajuhúche angirume» / «ahakuri távape ajuhu che anhirúume», 0 + 2 letters off, against «ahákuri távape ajuhúche angirúme» / «ahakuri távape ajuhu che angirúme», 0 + 0",
@@ -10619,8 +12408,22 @@
   "a1u06d5.p1.x3": "named in silent.json",
   "a1u06d5.p1.x4.l0": "named in silent.json",
   "a1u06d5.p1.x4.l1": "named in silent.json",
-  "a1u06d5.w.vyaguasu": "left out by --verify: heard with wrong letters by every recogniser: «mby'aguasu» / «mby'a guasu»",
   "a1u06d6.s0b": "left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»",
+  "a1u07d1.s1a": "left out by --verify: the other word of its pair, «kurusu», was left out",
+  "a1u07d1.s1b": "left out by --verify: heard with wrong letters by every recogniser: «purusu» / «purusu»",
+  "a1u07d2.p1.x3": "named in silent.json",
+  "a1u07d2.w.kilo": "named in silent.json",
+  "a1u07d2.w.vosa": "named in silent.json",
+  "a1u07d3.w.hu": "left out by --verify: heard with wrong letters by every recogniser: «yu» / «ku»",
+  "a1u07d3.s0a": "left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»",
+  "a1u07d3.s0b": "left out by --verify: the other word of its pair, «aháta», was left out",
+  "a1u07d4.w.haeno": "left out by --verify: heard with wrong letters by every recogniser: «ha 'eiño» / «ha'ino»",
+  "a1u07d4.s2a": "left out by --verify: heard with wrong letters by every recogniser: «tañi'andive» / «táñi andive»",
+  "a1u07d4.s2b": "left out by --verify: the other word of its pair, «Tania ndive», was left out",
+  "a1u07d4.r1.l1.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «reju tapako'ẽvo áva ndipépa» / «reju tapa ko'ẽvõ máva ndivépa», 3 + 1 letters off, against «reju tapako'ẽro máva ndivépa» / «rejútapa ko'ẽrõ máva ndivépa», 0 + 0",
+  "a1u07d4.r1.l4.slow": "left out by --verify: the slow take is heard worse than the normal take of the same line: «o tateresa ndiveakaruta oñondive» / «oúta teresa ndive jakarúta oño ndive», 2 + 0 letters off, against «ou tatéresa ndiveakarúta oñondive» / «oúta teresa ndive jakarúta oñondive», 1 + 0",
+  "a1u07d6.s2a": "left out by --verify: heard with wrong letters by every recogniser: «ahasa» / «aháza»",
+  "a1u07d6.s2b": "left out by --verify: the other word of its pair, «aháta», was left out",
   "pl.3.l1": "named in silent.json",
   "p0.0": "a pair of the contrast «nasal»",
   "p0.1": "a pair of the contrast «nasal»",
@@ -10649,6 +12452,7 @@
   "a1u06d2.r1.slow": "put together from a line that stays silent",
   "a1u06d4.r1.slow": "put together from a line that stays silent",
   "a1u06d5.p1.x4": "put together from a line that stays silent",
+  "a1u07d4.r1.slow": "put together from a line that stays silent",
   "pl.3": "put together from a line that stays silent"
  }
 }

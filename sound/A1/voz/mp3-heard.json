@@ -1,5 +1,5 @@
 {
- "made": "2026-12-22",
+ "made": "2026-12-27",
  "about": "What each recogniser hears in the app's MP3 of every line (tools/hear-sound.py): a clip of one recording whole, a clip put together from lines cut at its cues. heard: for each recogniser what it wrote in three hearings: padded, trimmed, bare (the clip as it ships with 150 ms of silence round it; without its air; as it ships and nothing round it). wrong: for each hearing, the recognisers whose letters are not the line's. heard_wrong: every recogniser wrong in two hearings of the three or more. fails: why the clip may not ship as it is (short, a word silent.json names, a form its lesson calls wrong); a row with fails is a line of a listening item that a person has not ruled on, or is named under \"keep\". tried: the seeds it was said again with, none of which passed (it is not said again while its MP3 is this one). sha: the SHA-1 of the MP3 that was heard; a line whose MP3 is the same is not heard again.",
  "recognisers": {
   "ivan": "ivangtorre/wav2vec2-xlsr-300m-guarani",
@@ -534,7 +534,8 @@
    "row": "a1u01d1.s1a",
    "recording": "a1u01d1.s1a",
    "keys": [
-    "a1u01d1.s1a"
+    "a1u01d1.s1a",
+    "a1u07d2.w.pira"
    ],
    "voice": "F",
    "lang": "gn",
@@ -2286,7 +2287,8 @@
    "row": "a1u01d4.p2.x3",
    "recording": "a1u01d4.p2.x3",
    "keys": [
-    "a1u01d4.p2.x3"
+    "a1u01d4.p2.x3",
+    "a1u07d2.p1.x0"
    ],
    "voice": "F",
    "lang": "gn",
@@ -2479,7 +2481,9 @@
    "row": "a1u01d4.w.kaa",
    "recording": "a1u01d1.s0a",
    "keys": [
-    "a1u01d4.w.kaa"
+    "a1u01d4.w.kaa",
+    "a1u07d5.s0a",
+    "a1u07d6.s4a"
    ],
    "voice": "F",
    "lang": "gn",
@@ -9018,6 +9022,41 @@
    ]
   },
   {
+   "id": "a1u03d3.w.nemuhara",
+   "key": "a1u03d3.w.nemuhara",
+   "line": null,
+   "row": "a1u03d3.w.nemuhara",
+   "recording": "a1u03d3.w.nemuhara",
+   "keys": [
+    "a1u03d3.w.nemuhara"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ñemuhára",
+   "said": "ñemuhára",
+   "sha": "16fc7e90c12f44c7341e66a4f44a4acdb7a401d7",
+   "from": 0,
+   "to": 995,
+   "heard": {
+    "ivan": [
+     "ñemuhára.",
+     "ñemuhára.",
+     "ñemuhára."
+    ],
+    "mms": [
+     "ñemuhára",
+     "ñemuhára",
+     "ñemuhára"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
    "id": "a1u03d3.w.mitarusu",
    "key": "a1u03d3.w.mitarusu",
    "line": null,
@@ -12631,7 +12670,8 @@
    "recording": "a1u04d3.w.kavaju",
    "keys": [
     "a1u04d3.w.kavaju",
-    "a1u04d3.s0b"
+    "a1u04d3.s0b",
+    "a1u07d2.s1b"
    ],
    "voice": "F",
    "lang": "gn",
@@ -14876,7 +14916,8 @@
    "row": "a1u05d1.p1.x3",
    "recording": "a1u05d1.p1.x3",
    "keys": [
-    "a1u05d1.p1.x3"
+    "a1u05d1.p1.x3",
+    "a1u07d5.s1b"
    ],
    "voice": "F",
    "lang": "gn",
@@ -15353,6 +15394,45 @@
     [],
     [],
     []
+   ]
+  },
+  {
+   "id": "a1u05d1.w.ndaipotai",
+   "key": "a1u05d1.w.ndaipotai",
+   "line": null,
+   "row": "a1u05d1.w.ndaipotai",
+   "recording": "a1u05d1.w.ndaipotai",
+   "keys": [
+    "a1u05d1.w.ndaipotai"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ndaipotái",
+   "said": "ndaipotái",
+   "sha": "a46b02dbccaee30aa33ab3bb9dbd2a2fd7d8e007",
+   "from": 0,
+   "to": 935,
+   "heard": {
+    "ivan": [
+     "Ndaipotái.",
+     "Ndaipotái.",
+     "Ndaipotái."
+    ],
+    "mms": [
+     "ndaipotái",
+     "jondaipotái",
+     "jondaipotái"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ]
    ]
   },
   {
@@ -17980,6 +18060,48 @@
     [],
     [],
     []
+   ]
+  },
+  {
+   "id": "a1u05d4.w.hiagui",
+   "key": "a1u05d4.w.hiagui",
+   "line": null,
+   "row": "a1u05d4.w.hiagui",
+   "recording": "a1u05d4.w.hiagui",
+   "keys": [
+    "a1u05d4.w.hiagui",
+    "a1u05d6.w.hiagui"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "hi'ag̃ui",
+   "said": "hi'aguĩ",
+   "sha": "cb4c8d3586d9bf42f7c4ca9286489b76b2bf9fe4",
+   "from": 0,
+   "to": 790,
+   "heard": {
+    "ivan": [
+     "hi'agui.",
+     "hi'agui",
+     "hi'agui"
+    ],
+    "mms": [
+     "hiágui",
+     "hiagui",
+     "hiagui"
+    ]
+   },
+   "wrong": [
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ]
    ]
   },
   {
@@ -23534,6 +23656,43 @@
    ]
   },
   {
+   "id": "a1u06d5.w.vyaguasu",
+   "key": "a1u06d5.w.vyaguasu",
+   "line": null,
+   "row": "a1u06d5.w.vyaguasu",
+   "recording": "a1u06d5.w.vyaguasu",
+   "keys": [
+    "a1u06d5.w.vyaguasu"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "vy'a guasu",
+   "said": "vy'a guasu",
+   "sha": "a01ba4e00cdf4e7f43fa80e0d57c155b4f2fe6f2",
+   "from": 0,
+   "to": 1083,
+   "heard": {
+    "ivan": [
+     "Vy'aguasu.",
+     "Vy'aguasu.",
+     "Vy'aguasu."
+    ],
+    "mms": [
+     "vy'a guasu",
+     "yvy'a guasu",
+     "vy'a guasu"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    []
+   ]
+  },
+  {
    "id": "a1u06d5.w.soombichy",
    "key": "a1u06d5.w.soombichy",
    "line": null,
@@ -23611,6 +23770,4255 @@
      "mms"
     ],
     []
+   ]
+  },
+  {
+   "id": "a1u07d1.p1.x0",
+   "key": "a1u07d1.p1.x0",
+   "line": null,
+   "row": "a1u07d1.p1.x0",
+   "recording": "a1u07d1.p1.x0",
+   "keys": [
+    "a1u07d1.p1.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Oĩpa mbujape?",
+   "said": "oĩpa mbujape",
+   "sha": "25105a7ca6716e73156adf834e615a27e807840e",
+   "from": 0,
+   "to": 1346,
+   "heard": {
+    "ivan": [
+     "Oípa mbujape.",
+     "Oípa mbujape.",
+     "Oíipa mbujape."
+    ],
+    "mms": [
+     "oĩpa mbujape",
+     "oĩpa mbujape",
+     "oĩpa mbujape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d1.p1.x1",
+   "key": "a1u07d1.p1.x1",
+   "line": null,
+   "row": "a1u07d1.p1.x1",
+   "recording": "a1u07d1.p1.x1",
+   "keys": [
+    "a1u07d1.p1.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Oĩ heta yva.",
+   "said": "oĩ heta yva",
+   "sha": "6383e5f5d898d6e7db3a45094ea18383d33fa7aa",
+   "from": 0,
+   "to": 1510,
+   "heard": {
+    "ivan": [
+     "Oĩ heta yva.",
+     "Oĩ heta yva.",
+     "Oĩ heta yva."
+    ],
+    "mms": [
+     "oĩ heta ýva",
+     "oĩ heta ýva",
+     "oĩ heta ýva"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p1.x2",
+   "key": "a1u07d1.p1.x2",
+   "line": null,
+   "row": "a1u07d1.p1.x2",
+   "recording": "a1u07d1.p1.x2",
+   "keys": [
+    "a1u07d1.p1.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Che sy oĩ távape.",
+   "said": "che sy oĩ távape",
+   "sha": "5c78f7ec8240419ed77466a889b51ee69dd79d60",
+   "from": 0,
+   "to": 1684,
+   "heard": {
+    "ivan": [
+     "Chesy oi távape.",
+     "Chesy oĩ távape.",
+     "Chesy oĩ távape"
+    ],
+    "mms": [
+     "che sy oĩ távape",
+     "che sy oĩ távape",
+     "che sy oĩ távape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p1.x3",
+   "key": "a1u07d1.p1.x3",
+   "line": null,
+   "row": "a1u07d1.p1.x3",
+   "recording": "a1u07d1.p1.x3",
+   "keys": [
+    "a1u07d1.p1.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Oĩ gueteri chipa.",
+   "said": "oĩ gueteri chipa",
+   "sha": "6b1107b4254cef435a80866355e410e2a278dad3",
+   "from": 0,
+   "to": 1315,
+   "heard": {
+    "ivan": [
+     "Oĩ guete richipa.",
+     "Oĩ gueterichipa.",
+     "Oĩ gueterichipa."
+    ],
+    "mms": [
+     "oĩ gueteri chipa",
+     "oĩ gueteri chipa",
+     "oĩ gueteri chipa"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p1.x4#1",
+   "key": "a1u07d1.p1.x4",
+   "line": 1,
+   "row": "a1u07d1.p1.x4.l0",
+   "recording": "a1u07d1.p1.x4.l0",
+   "keys": [
+    "a1u07d1.p1.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Oĩpa sevói?",
+   "said": "oĩpa sevói",
+   "sha": "7e4e50f656c1fc366f4548c1483e6da8903e0450",
+   "from": 0,
+   "to": 1190,
+   "heard": {
+    "ivan": [
+     "Oĩpasevói.",
+     "Oĩpasevói.",
+     "Oĩpase vói."
+    ],
+    "mms": [
+     "oĩpase vói",
+     "oĩpase vói",
+     "oĩpasevói"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p1.x4#2",
+   "key": "a1u07d1.p1.x4",
+   "line": 2,
+   "row": "a1u07d1.p1.x4.l1",
+   "recording": "a1u07d1.p1.x4.l1",
+   "keys": [
+    "a1u07d1.p1.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Oĩ. Oĩ avei juky.",
+   "said": "oĩ oĩ avei juky",
+   "sha": "7e4e50f656c1fc366f4548c1483e6da8903e0450",
+   "from": 1440,
+   "to": 3588,
+   "heard": {
+    "ivan": [
+     "Oĩ hĩ avéi juky.",
+     "Oĩ avéi juky.",
+     "Oĩĩ ave i juky."
+    ],
+    "mms": [
+     "oĩ oĩ aveijuky",
+     "oĩ oĩ aveijuky",
+     "oĩ oĩ aveijuky"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d1.p2.x0",
+   "key": "a1u07d1.p2.x0",
+   "line": null,
+   "row": "a1u07d1.p2.x0",
+   "recording": "a1u07d1.p2.x0",
+   "keys": [
+    "a1u07d1.p2.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ndaipóri mbujape.",
+   "said": "ndaipóri mbujape",
+   "sha": "245bd5d835d59f542adb58df0c250ffd22894adb",
+   "from": 0,
+   "to": 1315,
+   "heard": {
+    "ivan": [
+     "Ndaipóri mbujape.",
+     "Ndaipóri mbujape.",
+     "Ndaipóri mbujape."
+    ],
+    "mms": [
+     "ndaipóri mbujape",
+     "ndaipóri mbujape",
+     "ndaipóri mbujape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p2.x1",
+   "key": "a1u07d1.p2.x1",
+   "line": null,
+   "row": "a1u07d1.p2.x1",
+   "recording": "a1u07d1.p2.x1",
+   "keys": [
+    "a1u07d1.p2.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ndaipóri juky ógape.",
+   "said": "ndaipóri juky ógape",
+   "sha": "de3785ba704f70232ecb5245a041eb7824974d19",
+   "from": 0,
+   "to": 1720,
+   "heard": {
+    "ivan": [
+     "Ndaiporijuky ogape.",
+     "Ndaiporijuky ogape.",
+     "Ndaiporijuky ogape."
+    ],
+    "mms": [
+     "ndaipórijuky ógape",
+     "ndaiporijuky ógape",
+     "ndaiporijuky ógape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p2.x2",
+   "key": "a1u07d1.p2.x2",
+   "line": null,
+   "row": "a1u07d1.p2.x2",
+   "recording": "a1u07d1.p2.x2",
+   "keys": [
+    "a1u07d1.p2.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ko'ápe ndaipóri avati.",
+   "said": "ko'ápe ndaipóri avati",
+   "sha": "5c01ac667d6611e6b8a702566d40f41b6dabca1c",
+   "from": 0,
+   "to": 2150,
+   "heard": {
+    "ivan": [
+     "Ko'ápe ndaipóri avati",
+     "Ko'ápe ndaipóri avati",
+     "Ko'ápe ndaipóri avati"
+    ],
+    "mms": [
+     "ko'ápe ndaipóri avati",
+     "ko'ápe ndaipóri avati",
+     "ko'ápe ndaipóri avati"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p2.x3",
+   "key": "a1u07d1.p2.x3",
+   "line": null,
+   "row": "a1u07d1.p2.x3",
+   "recording": "a1u07d1.p2.x3",
+   "keys": [
+    "a1u07d1.p2.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ndaipóri mba'eve.",
+   "said": "ndaipóri mba'eve",
+   "sha": "88822bc2d88fdf4eb91252e4c10331f10bb5e03e",
+   "from": 0,
+   "to": 1299,
+   "heard": {
+    "ivan": [
+     "Ndaipóri mbaʼeve.",
+     "Ndaipórimbaʼeve.",
+     "Ndaipóri mbaʼeve."
+    ],
+    "mms": [
+     "ndaipóri mbaʼeve",
+     "ndaipóri mbaʼeve",
+     "ndaipóri mbaʼeve"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p2.x4#1",
+   "key": "a1u07d1.p2.x4",
+   "line": 1,
+   "row": "a1u07d1.p2.x4.l0",
+   "recording": "a1u07d1.p2.x4.l0",
+   "keys": [
+    "a1u07d1.p2.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Oĩpa chipa?",
+   "said": "oĩpa chipa",
+   "sha": "8dd1a03c9c014039a254f6b23b96a3acfab409a2",
+   "from": 0,
+   "to": 1134,
+   "heard": {
+    "ivan": [
+     "Oĩpa chipa.",
+     "Oĩpa chipa.",
+     "Oĩpa chipa."
+    ],
+    "mms": [
+     "oĩ pa chipa",
+     "oĩpachipa",
+     "oipachipa"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.p2.x4#2",
+   "key": "a1u07d1.p2.x4",
+   "line": 2,
+   "row": "a1u07d1.p2.x4.l1",
+   "recording": "a1u07d1.p2.x4.l1",
+   "keys": [
+    "a1u07d1.p2.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Opáma. Oĩ mbujape.",
+   "said": "opáma oĩ mbujape",
+   "sha": "8dd1a03c9c014039a254f6b23b96a3acfab409a2",
+   "from": 1384,
+   "to": 3669,
+   "heard": {
+    "ivan": [
+     "Opama i mbujape.",
+     "Opama i mbu jape.",
+     "Opama i mbu jape."
+    ],
+    "mms": [
+     "opáma oĩ mbujape",
+     "opáma oĩ mbujape",
+     "opáma oĩ mbujape"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d1.w.asuka",
+   "key": "a1u07d1.w.asuka",
+   "line": null,
+   "row": "a1u07d1.w.asuka",
+   "recording": "a1u07d1.w.asuka",
+   "keys": [
+    "a1u07d1.w.asuka"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "asuka",
+   "said": "asuka",
+   "sha": "2a46bfbfa85593009d2620e7ca04b926385b58a7",
+   "from": 0,
+   "to": 895,
+   "heard": {
+    "ivan": [
+     "Asuka.",
+     "Asuka.",
+     "Asuka."
+    ],
+    "mms": [
+     "asuka",
+     "asuka",
+     "asuca"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.w.sevoi",
+   "key": "a1u07d1.w.sevoi",
+   "line": null,
+   "row": "a1u07d1.w.sevoi",
+   "recording": "a1u01d4.s2b",
+   "keys": [
+    "a1u07d1.w.sevoi",
+    "a1u07d1.s0b",
+    "a1u07d6.s0b"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "sevói",
+   "said": "sevói",
+   "sha": "17453b8aa29ad4e540183aa88ab18816260d0d78",
+   "from": 0,
+   "to": 804,
+   "heard": {
+    "ivan": [
+     "Che voi.",
+     "Sevoi.",
+     "Cevoi."
+    ],
+    "mms": [
+     "sevoi",
+     "sevoi",
+     "sevói"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d1.w.kumanda",
+   "key": "a1u07d1.w.kumanda",
+   "line": null,
+   "row": "a1u07d1.w.kumanda",
+   "recording": "a1u07d1.w.kumanda",
+   "keys": [
+    "a1u07d1.w.kumanda"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "kumanda",
+   "said": "kumanda",
+   "sha": "bf26486db0d20c5186db14a91c88310fd6562448",
+   "from": 0,
+   "to": 740,
+   "heard": {
+    "ivan": [
+     "Kumanda.",
+     "Ku manda.",
+     "Ku manda."
+    ],
+    "mms": [
+     "kumanda",
+     "ekumanda",
+     "kumanda"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.w.juky",
+   "key": "a1u07d1.w.juky",
+   "line": null,
+   "row": "a1u07d1.w.juky",
+   "recording": "a1u07d1.w.juky",
+   "keys": [
+    "a1u07d1.w.juky",
+    "a1u07d6.w.juky"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "juky",
+   "said": "juky",
+   "sha": "fe47232b6b4a06f4900e2d17ee1214ef87e192cc",
+   "from": 0,
+   "to": 864,
+   "heard": {
+    "ivan": [
+     "Juky.",
+     "Juky.",
+     "Juky."
+    ],
+    "mms": [
+     "juky",
+     "yuky",
+     "juky"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.w.mbujape",
+   "key": "a1u07d1.w.mbujape",
+   "line": null,
+   "row": "a1u07d1.w.mbujape",
+   "recording": "a1u07d1.w.mbujape",
+   "keys": [
+    "a1u07d1.w.mbujape",
+    "a1u07d6.w.mbujape"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "mbujape",
+   "said": "mbujape",
+   "sha": "837bf731a2dc21444a2cdef4fcc8bacbcbfb1504",
+   "from": 0,
+   "to": 920,
+   "heard": {
+    "ivan": [
+     "Mbujape.",
+     "Mbujape.",
+     "Mbujape."
+    ],
+    "mms": [
+     "mbujape",
+     "mbujape",
+     "mbujape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.w.avati",
+   "key": "a1u07d1.w.avati",
+   "line": null,
+   "row": "a1u07d1.w.avati",
+   "recording": "a1u07d1.w.avati",
+   "keys": [
+    "a1u07d1.w.avati"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "avati",
+   "said": "avati",
+   "sha": "12d3c37730bebb782500d18814156b3658a6ecbb",
+   "from": 0,
+   "to": 735,
+   "heard": {
+    "ivan": [
+     "avati",
+     "avati",
+     "avati"
+    ],
+    "mms": [
+     "abati",
+     "abati",
+     "abati"
+    ]
+   },
+   "wrong": [
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d1.w.yva",
+   "key": "a1u07d1.w.yva",
+   "line": null,
+   "row": "a1u07d1.w.yva",
+   "recording": "a1u07d1.w.yva",
+   "keys": [
+    "a1u07d1.w.yva"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "yva",
+   "said": "yva",
+   "sha": "7e70cc73c072ced05bbe201a6c5b967b0ef7be2b",
+   "from": 0,
+   "to": 620,
+   "heard": {
+    "ivan": [
+     "Yva.",
+     "Yva.",
+     "Yva."
+    ],
+    "mms": [
+     "yva",
+     "yva",
+     "yva"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d1.w.kaavo",
+   "key": "a1u07d1.w.kaavo",
+   "line": null,
+   "row": "a1u07d1.w.kaavo",
+   "recording": "a1u07d1.w.kaavo",
+   "keys": [
+    "a1u07d1.w.kaavo"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ka'avo",
+   "said": "ka'avo",
+   "sha": "6c2942e44dbed169b766f9e1dda0f4c0cf66f491",
+   "from": 0,
+   "to": 705,
+   "heard": {
+    "ivan": [
+     "Ka'avo.",
+     "Ka'avo.",
+     "Ka'avo."
+    ],
+    "mms": [
+     "ka'avo",
+     "ka'avo",
+     "ika'avo"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    [
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d2.p1.x1",
+   "key": "a1u07d2.p1.x1",
+   "line": null,
+   "row": "a1u07d2.p1.x1",
+   "recording": "a1u07d2.p1.x1",
+   "keys": [
+    "a1u07d2.p1.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Mboýpa ovale pe vosa?",
+   "said": "mboýpa ovale pe vosa",
+   "sha": "4aa76598bf63f4b1ab00885ab58997476441f118",
+   "from": 0,
+   "to": 1795,
+   "heard": {
+    "ivan": [
+     "Mboy pa ova epevosaa.",
+     "Mboy pa ova nepevosaha.",
+     "Mboy pa ova nepevosaha."
+    ],
+    "mms": [
+     "mboúpa ovarẽpevosa",
+     "mboúpa ovarẽpe vosa",
+     "mboúpa ovarépe vosa"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ],
+   "heard_wrong": true
+  },
+  {
+   "id": "a1u07d2.p1.x2",
+   "key": "a1u07d2.p1.x2",
+   "line": null,
+   "row": "a1u07d2.p1.x2",
+   "recording": "a1u07d2.p1.x2",
+   "keys": [
+    "a1u07d2.p1.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Aipota mbohapy pakova.",
+   "said": "aipota mbohapy pakova",
+   "sha": "1a740ffb3eabb4d18661443f60e5a89284832f46",
+   "from": 0,
+   "to": 1865,
+   "heard": {
+    "ivan": [
+     "Aipota mbohapýpa ovaa",
+     "Aipota mbohapýpa ovaa",
+     "Aipota mbohapýpa ovaa"
+    ],
+    "mms": [
+     "aipota mbohapý pakova",
+     "aipota mbohapý pakova",
+     "aipota mbohapy pakova"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d2.p1.x4#1",
+   "key": "a1u07d2.p1.x4",
+   "line": 1,
+   "row": "a1u07d2.p1.x4.l0",
+   "recording": "a1u07d2.p1.x4.l0",
+   "keys": [
+    "a1u07d2.p1.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Mba'épa reipota?",
+   "said": "mba'épa reipota",
+   "sha": "7e0a0dd11426e0e3b2150a6b07baab85e303ada4",
+   "from": 0,
+   "to": 1295,
+   "heard": {
+    "ivan": [
+     "Mba'épa reipota.",
+     "Mba'épa reipota.",
+     "Mba'épa reipota."
+    ],
+    "mms": [
+     "mba'épa reipota",
+     "mba'épa reipota",
+     "mba'épa reipota"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.p1.x4#2",
+   "key": "a1u07d2.p1.x4",
+   "line": 2,
+   "row": "a1u07d2.p1.x4.l1",
+   "recording": "a1u07d2.p1.x4.l1",
+   "keys": [
+    "a1u07d2.p1.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Aipota mokõi kesu. Mboýpa ovale?",
+   "said": "aipota mokõi kesu mboýpa ovale",
+   "sha": "7e0a0dd11426e0e3b2150a6b07baab85e303ada4",
+   "from": 1545,
+   "to": 4668,
+   "heard": {
+    "ivan": [
+     "Aipotamokõi kesuboypa ovale.",
+     "Aipotamokõi kesumboýpa ovave.",
+     "Aipotamokõi kesumboypa ovave."
+    ],
+    "mms": [
+     "aipota mokõi kesu mboýpa ovave",
+     "aipota mokõi kesu mboýpa ovave",
+     "aipota mokõi kesu mboýpa ovare"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ],
+   "heard_wrong": true
+  },
+  {
+   "id": "a1u07d2.p2.x0",
+   "key": "a1u07d2.p2.x0",
+   "line": null,
+   "row": "a1u07d2.p2.x0",
+   "recording": "a1u07d2.p2.x0",
+   "keys": [
+    "a1u07d2.p2.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ko kesu hepy.",
+   "said": "ko kesu hepy",
+   "sha": "a81597b50d72cc57ed555fcd22095eaf28a09d97",
+   "from": 0,
+   "to": 1190,
+   "heard": {
+    "ivan": [
+     "Kokesu hepy.",
+     "Kokesu hepy.",
+     "Kokesu hepy."
+    ],
+    "mms": [
+     "ko jesús hepy",
+     "kokesús hepy",
+     "piko kesús hepy"
+    ]
+   },
+   "wrong": [
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d2.p2.x1",
+   "key": "a1u07d2.p2.x1",
+   "line": null,
+   "row": "a1u07d2.p2.x1",
+   "recording": "a1u07d2.p2.x1",
+   "keys": [
+    "a1u07d2.p2.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Hepyeterei!",
+   "said": "hepyeterei",
+   "sha": "24de9b83565179bfbe63d3ba1f9e34549336b6a8",
+   "from": 0,
+   "to": 1082,
+   "heard": {
+    "ivan": [
+     "Hepyeterei.",
+     "Hepyeterei.",
+     "Hepyeterei."
+    ],
+    "mms": [
+     "hepyeterei",
+     "hepyeterei",
+     "hepyeterei"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.p2.x2",
+   "key": "a1u07d2.p2.x2",
+   "line": null,
+   "row": "a1u07d2.p2.x2",
+   "recording": "a1u07d2.p2.x2",
+   "keys": [
+    "a1u07d2.p2.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ndahepýi.",
+   "said": "ndahepýi",
+   "sha": "f669cc3498bd663317a0133b8b50ad392da3c4d3",
+   "from": 0,
+   "to": 905,
+   "heard": {
+    "ivan": [
+     "Ndahepýi.",
+     "Ndahepýi.",
+     "Ndahepýi."
+    ],
+    "mms": [
+     "ndahepýi",
+     "ndahepýi",
+     "ndahepýi"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.p2.x3",
+   "key": "a1u07d2.p2.x3",
+   "line": null,
+   "row": "a1u07d2.p2.x3",
+   "recording": "a1u07d2.p2.x3",
+   "keys": [
+    "a1u07d2.p2.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ndarekói viru.",
+   "said": "ndarekói viru",
+   "sha": "9f342f1abd31db2e244285bb1016793ef718dd49",
+   "from": 0,
+   "to": 1205,
+   "heard": {
+    "ivan": [
+     "Ndarekói viru.",
+     "Ndarekói viru.",
+     "Ndarekói viru."
+    ],
+    "mms": [
+     "ndarekói viru",
+     "ndarekói viru",
+     "ndarekói viru"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.p2.x4#1",
+   "key": "a1u07d2.p2.x4",
+   "line": 1,
+   "row": "a1u07d2.p2.x4.l0",
+   "recording": "a1u01d4.r1.l5",
+   "keys": [
+    "a1u07d2.p2.x4"
+   ],
+   "voice": "M",
+   "lang": "es",
+   "kind": "dialogue",
+   "text": "Diez mil.",
+   "said": "diez mil",
+   "sha": "9fab2316cee21733af77afbbdf4634ad1bcd7d88",
+   "from": 0,
+   "to": 985,
+   "heard": {
+    "mms": [
+     "diez mil",
+     "diez mil",
+     "diez mil"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.p2.x4#2",
+   "key": "a1u07d2.p2.x4",
+   "line": 2,
+   "row": "a1u07d2.p2.x4.l1",
+   "recording": "a1u07d2.p2.x4.l1",
+   "keys": [
+    "a1u07d2.p2.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Ndahepýi. Aipota mokõi.",
+   "said": "ndahepýi aipota mokõi",
+   "sha": "9fab2316cee21733af77afbbdf4634ad1bcd7d88",
+   "from": 1235,
+   "to": 3590,
+   "heard": {
+    "ivan": [
+     "Ndahepýiipota mokõi.",
+     "Ndahepýiipota mokõi.",
+     "Ndahepýiaipota mokói."
+    ],
+    "mms": [
+     "ndahetýi aipota mokõi",
+     "ndahepýi aipota mokõi",
+     "ndahepýi aipota mokõi"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.w.viru",
+   "key": "a1u07d2.w.viru",
+   "line": null,
+   "row": "a1u07d2.w.viru",
+   "recording": "a1u07d2.w.viru",
+   "keys": [
+    "a1u07d2.w.viru"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "viru",
+   "said": "viru",
+   "sha": "1a4db59997b315ee985cf0863f35c42b901ba4a8",
+   "from": 0,
+   "to": 645,
+   "heard": {
+    "ivan": [
+     "Viru.",
+     "Viru.",
+     "Viru."
+    ],
+    "mms": [
+     "viru",
+     "viru",
+     "viru"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.w.hepy",
+   "key": "a1u07d2.w.hepy",
+   "line": null,
+   "row": "a1u07d2.w.hepy",
+   "recording": "a1u07d2.w.hepy",
+   "keys": [
+    "a1u07d2.w.hepy",
+    "a1u07d6.w.hepy"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "hepy",
+   "said": "hepy",
+   "sha": "10535d1f36ba81b3fd53df0031a4a2eb788f8491",
+   "from": 0,
+   "to": 789,
+   "heard": {
+    "ivan": [
+     "Hepy.",
+     "Hepy.",
+     "Hepy."
+    ],
+    "mms": [
+     "hepy",
+     "hepy",
+     "hepy"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.w.kure",
+   "key": "a1u07d2.w.kure",
+   "line": null,
+   "row": "a1u07d2.w.kure",
+   "recording": "a1u07d2.w.kure",
+   "keys": [
+    "a1u07d2.w.kure"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "kure",
+   "said": "kure",
+   "sha": "f4f74ae0418cf4c1abbdb619367b1276636897e2",
+   "from": 0,
+   "to": 575,
+   "heard": {
+    "ivan": [
+     "Kure.",
+     "Kure.",
+     "Kure."
+    ],
+    "mms": [
+     "kure",
+     "kure",
+     "kure"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.w.ryguasurupia",
+   "key": "a1u07d2.w.ryguasurupia",
+   "line": null,
+   "row": "a1u07d2.w.ryguasurupia",
+   "recording": "a1u07d2.w.ryguasurupia",
+   "keys": [
+    "a1u07d2.w.ryguasurupia"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ryguasu rupi'a",
+   "said": "ryguasu rupi'a",
+   "sha": "6e73151e2076fec17605c781be743f271d63b8ee",
+   "from": 0,
+   "to": 1270,
+   "heard": {
+    "ivan": [
+     "Pyguasu rupi'a.",
+     "Pyyguasu rupi'a.",
+     "Pyyguasu rupi'a."
+    ],
+    "mms": [
+     "ryguasu rupi'a",
+     "ryguasu rupi'a",
+     "ry guasu rupi'a"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d2.w.pakova",
+   "key": "a1u07d2.w.pakova",
+   "line": null,
+   "row": "a1u07d2.w.pakova",
+   "recording": "a1u07d2.w.pakova",
+   "keys": [
+    "a1u07d2.w.pakova",
+    "a1u07d2.s2b",
+    "a1u07d6.w.pakova",
+    "a1u07d6.s1b"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "pakova",
+   "said": "pakova",
+   "sha": "6bc813419133bcc4f4c8ae095bca73c2fd18e1b9",
+   "from": 0,
+   "to": 746,
+   "heard": {
+    "ivan": [
+     "Makova.",
+     "Makova.",
+     "Makova."
+    ],
+    "mms": [
+     "pacova",
+     "pacova",
+     "pacova"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d2.s0b",
+   "key": "a1u07d2.s0b",
+   "line": null,
+   "row": "a1u07d2.s0b",
+   "recording": "a1u07d2.s0b",
+   "keys": [
+    "a1u07d2.s0b"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ovale",
+   "said": "ovale",
+   "sha": "0e5024b41f7449f40c68665ac6e14dc108c65203",
+   "from": 0,
+   "to": 875,
+   "heard": {
+    "ivan": [
+     "Ovaye.",
+     "Ovale.",
+     "Ovale,."
+    ],
+    "mms": [
+     "ovale",
+     "ovale",
+     "ovale"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.r1#1",
+   "key": "a1u07d2.r1",
+   "line": 1,
+   "row": "a1u07d2.r1.l0",
+   "recording": "a1u07d2.r1.l0",
+   "keys": [
+    "a1u07d2.r1"
+   ],
+   "voice": "N",
+   "lang": "es",
+   "kind": "item",
+   "text": "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?",
+   "said": "en el mercado rosa pregunta el precio de un pescado qué dice rosa del pescado",
+   "sha": "27e4577e9984432bbbf9e45b93f0bad07e1b71be",
+   "from": 0,
+   "to": 6040,
+   "heard": {
+    "mms": [
+     "en el mercado rosa pregunta el precio de un pescado qué dice rosa del pescado",
+     "en el mercado rosa pregunta el precio de un pescado qué dice rosa del pescado",
+     "en el mercado rosa pregunta el precio de un pescado qué dice rosa del pescado"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.r1#2",
+   "key": "a1u07d2.r1",
+   "line": 2,
+   "row": "a1u07d2.r1.l1",
+   "recording": "a1u07d2.r1.l1",
+   "keys": [
+    "a1u07d2.r1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mboýpa ovale pe pira?",
+   "said": "mboýpa ovale pe pira",
+   "sha": "27e4577e9984432bbbf9e45b93f0bad07e1b71be",
+   "from": 6290,
+   "to": 8195,
+   "heard": {
+    "ivan": [
+     "Mboy pa ova nepepira.",
+     "Mboy pa ova neẽpepiraa.",
+     "Mboy pa ova neẽpepiraa."
+    ],
+    "mms": [
+     "mboýpa ovalépe pira",
+     "mboýpa ovalépe pira",
+     "mboýpa ovalépe pira"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d2.r1#3",
+   "key": "a1u07d2.r1",
+   "line": 3,
+   "row": "a1u07d2.r1.l2",
+   "recording": "a1u01d4.r1.l5",
+   "keys": [
+    "a1u07d2.r1"
+   ],
+   "voice": "M",
+   "lang": "es",
+   "kind": "item",
+   "text": "Diez mil.",
+   "said": "diez mil",
+   "sha": "27e4577e9984432bbbf9e45b93f0bad07e1b71be",
+   "from": 8445,
+   "to": 9430,
+   "heard": {
+    "mms": [
+     "diez mil",
+     "diez mil",
+     "diez mil"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.r1#4",
+   "key": "a1u07d2.r1",
+   "line": 4,
+   "row": "a1u07d2.r1.l3",
+   "recording": "a1u07d2.r1.l3",
+   "keys": [
+    "a1u07d2.r1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ko pira hepyeterei!",
+   "said": "ko pira hepyeterei",
+   "sha": "27e4577e9984432bbbf9e45b93f0bad07e1b71be",
+   "from": 9680,
+   "to": 11181,
+   "heard": {
+    "ivan": [
+     "Kopira hepyeterei.",
+     "Kopira hepyeterei.",
+     "Kopira hepyeterei."
+    ],
+    "mms": [
+     "kopira hepy eterei",
+     "kopira hepyetevei",
+     "kopira hepyeterei"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.r1#5",
+   "key": "a1u07d2.r1",
+   "line": 5,
+   "row": "a1u07d2.r1.l4",
+   "recording": "a1u07d2.r1.l4",
+   "keys": [
+    "a1u07d2.r1"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ndahepýi! Ko pira ituicha.",
+   "said": "ndahepýi ko pira ituicha",
+   "sha": "27e4577e9984432bbbf9e45b93f0bad07e1b71be",
+   "from": 11431,
+   "to": 13696,
+   "heard": {
+    "ivan": [
+     "Ndahepýi  opira ituicha.",
+     "Ndahepýi opira ituicha.",
+     "Ndahepýi opira ituicha."
+    ],
+    "mms": [
+     "ndahepýi kopira ituicha",
+     "ndahepýi kopira ituicha",
+     "ndahepýi kopira ituicha"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d2.r1#6",
+   "key": "a1u07d2.r1",
+   "line": 6,
+   "row": "a1u07d2.r1.l5",
+   "recording": "a1u07d2.r1.l5",
+   "keys": [
+    "a1u07d2.r1"
+   ],
+   "voice": "N",
+   "lang": "es",
+   "kind": "item",
+   "text": "¿Qué dice Rosa del pescado?",
+   "said": "qué dice rosa del pescado",
+   "sha": "27e4577e9984432bbbf9e45b93f0bad07e1b71be",
+   "from": 13946,
+   "to": 15741,
+   "heard": {
+    "mms": [
+     "qué dice rosa del pescado",
+     "qué dice rosa del pescado",
+     "qué dice rosa del pescado"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.r1.slow#1",
+   "key": "a1u07d2.r1.slow",
+   "line": 1,
+   "row": "a1u07d2.r1.l0",
+   "recording": "a1u07d2.r1.l0",
+   "keys": [
+    "a1u07d2.r1.slow"
+   ],
+   "voice": "N",
+   "lang": "es",
+   "kind": "item",
+   "text": "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?",
+   "said": "en el mercado rosa pregunta el precio de un pescado qué dice rosa del pescado",
+   "sha": "a1cb0ca7a9d20784337e48de4b848fcba0afa6fc",
+   "from": 0,
+   "to": 6040,
+   "heard": {
+    "mms": [
+     "en el mercado rosa pregunta el precio de un pescado qué dice rosa del pescado",
+     "en el mercado rosa pregunta el precio de un pescado qué dice rosa del pescado",
+     "en el mercado rosa pregunta el precio de un pescado qué dice rosa del pescado"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.r1.slow#2",
+   "key": "a1u07d2.r1.slow",
+   "line": 2,
+   "row": "a1u07d2.r1.l1.slow",
+   "recording": "a1u07d2.r1.l1.slow",
+   "keys": [
+    "a1u07d2.r1.slow"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mboýpa ovale pe pira?",
+   "said": "mboýpa ovale pe pira",
+   "sha": "a1cb0ca7a9d20784337e48de4b848fcba0afa6fc",
+   "from": 6290,
+   "to": 8550,
+   "slow": true,
+   "heard": {
+    "ivan": [
+     "Ymboypa ova lepepira.",
+     "Ymboypa ova lepepira.",
+     "Ymboypa ova lepepira."
+    ],
+    "mms": [
+     "mboýpa ovalépe pirã",
+     "mboýpa ovalépe pirã",
+     "mboýpa ovalépe pira"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d2.r1.slow#3",
+   "key": "a1u07d2.r1.slow",
+   "line": 3,
+   "row": "a1u07d2.r1.l2.slow",
+   "recording": "a1u01d4.r1.l5.slow",
+   "keys": [
+    "a1u07d2.r1.slow"
+   ],
+   "voice": "M",
+   "lang": "es",
+   "kind": "item",
+   "text": "Diez mil.",
+   "said": "diez mil",
+   "sha": "a1cb0ca7a9d20784337e48de4b848fcba0afa6fc",
+   "from": 8800,
+   "to": 9955,
+   "slow": true,
+   "heard": {
+    "mms": [
+     "diez mil",
+     "diez mil",
+     "diez mil"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.r1.slow#4",
+   "key": "a1u07d2.r1.slow",
+   "line": 4,
+   "row": "a1u07d2.r1.l3.slow",
+   "recording": "a1u07d2.r1.l3.slow",
+   "keys": [
+    "a1u07d2.r1.slow"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ko pira hepyeterei!",
+   "said": "ko pira hepyeterei",
+   "sha": "a1cb0ca7a9d20784337e48de4b848fcba0afa6fc",
+   "from": 10205,
+   "to": 11986,
+   "slow": true,
+   "heard": {
+    "ivan": [
+     "Kopira hepyeterei.",
+     "Kopira hepyeterei.",
+     "Kopira hepyeterei."
+    ],
+    "mms": [
+     "kopira hepy eterei",
+     "kopira hepy eterei",
+     "kopira hepy eterei"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d2.r1.slow#5",
+   "key": "a1u07d2.r1.slow",
+   "line": 5,
+   "row": "a1u07d2.r1.l4.slow",
+   "recording": "a1u07d2.r1.l4.slow",
+   "keys": [
+    "a1u07d2.r1.slow"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ndahepýi! Ko pira ituicha.",
+   "said": "ndahepýi ko pira ituicha",
+   "sha": "a1cb0ca7a9d20784337e48de4b848fcba0afa6fc",
+   "from": 12236,
+   "to": 14926,
+   "slow": true,
+   "heard": {
+    "ivan": [
+     "Ndahepýi opira ituicha.",
+     "Ndahepýi opira ituicha.",
+     "Ndahepýi opira ituicha."
+    ],
+    "mms": [
+     "ndahetýi ko pira ituicha",
+     "ndahepýi ko pira ituicha",
+     "ndahetýi ko pira ituicha"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ],
+   "heard_wrong": true
+  },
+  {
+   "id": "a1u07d2.r1.slow#6",
+   "key": "a1u07d2.r1.slow",
+   "line": 6,
+   "row": "a1u07d2.r1.l5",
+   "recording": "a1u07d2.r1.l5",
+   "keys": [
+    "a1u07d2.r1.slow"
+   ],
+   "voice": "N",
+   "lang": "es",
+   "kind": "item",
+   "text": "¿Qué dice Rosa del pescado?",
+   "said": "qué dice rosa del pescado",
+   "sha": "a1cb0ca7a9d20784337e48de4b848fcba0afa6fc",
+   "from": 15176,
+   "to": 16971,
+   "heard": {
+    "mms": [
+     "qué dice rosa del pescado",
+     "qué dice rosa del pescado",
+     "qué dice rosa del pescado"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.p1.x0",
+   "key": "a1u07d3.p1.x0",
+   "line": null,
+   "row": "a1u07d3.p1.x0",
+   "recording": "a1u07d3.p1.x0",
+   "keys": [
+    "a1u07d3.p1.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ahase távape.",
+   "said": "ahase távape",
+   "sha": "f727e2f8b42a78fd91e26f105b017544473d68a0",
+   "from": 0,
+   "to": 1252,
+   "heard": {
+    "ivan": [
+     "Ahase távape.",
+     "Ahase távape.",
+     "Ahase távape."
+    ],
+    "mms": [
+     "ahase távape",
+     "ahase távape",
+     "ahase távape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.p1.x1",
+   "key": "a1u07d3.p1.x1",
+   "line": null,
+   "row": "a1u07d3.p1.x1",
+   "recording": "a1u07d3.p1.x1",
+   "keys": [
+    "a1u07d3.p1.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ajoguase peteĩ kamisa.",
+   "said": "ajoguase peteĩ kamisa",
+   "sha": "2273cf5090473a644a05a7d0ec6778afe0a7fe59",
+   "from": 0,
+   "to": 1915,
+   "heard": {
+    "ivan": [
+     "Ajoguase peteĩ kamicha.",
+     "Ajoguase peteĩ kamicha.",
+     "Ajoguase peteĩ kamicha."
+    ],
+    "mms": [
+     "ajoguase peteĩ kamísa",
+     "ajoguase peteĩ kamísa",
+     "ajoguase peteĩ kamísa"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.p1.x2",
+   "key": "a1u07d3.p1.x2",
+   "line": null,
+   "row": "a1u07d3.p1.x2",
+   "recording": "a1u07d3.p1.x2",
+   "keys": [
+    "a1u07d3.p1.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ajerokyse!",
+   "said": "ajerokyse",
+   "sha": "5f8c30e597f520c2ca9cbb8b8daefdee6473c5cc",
+   "from": 0,
+   "to": 1095,
+   "heard": {
+    "ivan": [
+     "Ajerokyse.",
+     "Ajerokyse.",
+     "Ajerokyse."
+    ],
+    "mms": [
+     "ajerokyse",
+     "ajero kyse",
+     "ajero kryse"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    [
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.p1.x3",
+   "key": "a1u07d3.p1.x3",
+   "line": null,
+   "row": "a1u07d3.p1.x3",
+   "recording": "a1u07d3.p1.x3",
+   "keys": [
+    "a1u07d3.p1.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ahechase pe ao po'i.",
+   "said": "ahechase pe ao po'i",
+   "sha": "bb006dab75a749954b57a92ebd612ed414a2b7d0",
+   "from": 0,
+   "to": 1805,
+   "heard": {
+    "ivan": [
+     "Aichasepe Ha opo'i.",
+     "Aichasepe Ha opo'i.",
+     "Áichasepe a opo'i."
+    ],
+    "mms": [
+     "ahechase pe ao po'i",
+     "ahechase pe ao po'i",
+     "aechase pe ao po'i"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.p1.x4#1",
+   "key": "a1u07d3.p1.x4",
+   "line": 1,
+   "row": "a1u07d3.p1.x4.l0",
+   "recording": "a1u07d3.p1.x4.l0",
+   "keys": [
+    "a1u07d3.p1.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Mba'épa rejapose ko jueves?",
+   "said": "mba'épa rejapose ko huéves",
+   "sha": "41d98e8fbab14a7c80e4791ec1a97f559e96f672",
+   "from": 0,
+   "to": 2110,
+   "heard": {
+    "ivan": [
+     "Mba'épa rejaposeko hu eve.",
+     "Mba'épa reijaposeko hu eve.",
+     "Mba'épa rejaposekohu eve."
+    ],
+    "mms": [
+     "mba'épa rejapose ko juéves",
+     "mba'épa rejapose ko juéves",
+     "mba'épa rejaposeko juéves"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.p1.x4#2",
+   "key": "a1u07d3.p1.x4",
+   "line": 2,
+   "row": "a1u07d3.p1.x4.l1",
+   "recording": "a1u07d3.p1.x0",
+   "keys": [
+    "a1u07d3.p1.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Ahase távape.",
+   "said": "ahase távape",
+   "sha": "41d98e8fbab14a7c80e4791ec1a97f559e96f672",
+   "from": 2360,
+   "to": 3612,
+   "heard": {
+    "ivan": [
+     "Ahase távape.",
+     "Ahase távape.",
+     "Ahase távape."
+    ],
+    "mms": [
+     "ahase távape",
+     "ahase távape",
+     "ahase távape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.p2.x0",
+   "key": "a1u07d3.p2.x0",
+   "line": null,
+   "row": "a1u07d3.p2.x0",
+   "recording": "a1u07d3.p2.x0",
+   "keys": [
+    "a1u07d3.p2.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Mba'épa rejapose ko pyhare?",
+   "said": "mba'épa rejapose ko pyhare",
+   "sha": "a632022212713603c27d30f9f80c925409c83363",
+   "from": 0,
+   "to": 1940,
+   "heard": {
+    "ivan": [
+     "Mba'épa rejaposéko pyhare.",
+     "Mba'épa rejaposéko pyhare.",
+     "Mba'épa rejaposéko pyhare."
+    ],
+    "mms": [
+     "mba'épa rejapose ko pyhare",
+     "mba'épa rejapose ko pyhare",
+     "mba'épa rejapose ko pyhare"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.p2.x1",
+   "key": "a1u07d3.p2.x1",
+   "line": null,
+   "row": "a1u07d3.p2.x1",
+   "recording": "a1u07d3.p2.x1",
+   "keys": [
+    "a1u07d3.p2.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ndahaséi távape.",
+   "said": "ndahaséi távape",
+   "sha": "c6073e32defa81e82cbf0bb45bf81cc6a2c65ecb",
+   "from": 0,
+   "to": 1395,
+   "heard": {
+    "ivan": [
+     "Ndahaséi távape.",
+     "Ndahaséi távape.",
+     "Ndahasai távape."
+    ],
+    "mms": [
+     "ndahaséi távape",
+     "ndahaséi távape",
+     "ndahaséi távape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.p2.x2",
+   "key": "a1u07d3.p2.x2",
+   "line": null,
+   "row": "a1u07d3.p2.x2",
+   "recording": "a1u07d3.p2.x2",
+   "keys": [
+    "a1u07d3.p2.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Tomás ndohoséi mbo'ehaópe.",
+   "said": "tomás ndohoséi mbo'ehaópe",
+   "sha": "a655c68c0f2049d39eeaccdab165714e3f1cbcb5",
+   "from": 0,
+   "to": 1975,
+   "heard": {
+    "ivan": [
+     "Toma s ndohoséi mboʼehaópe.",
+     "Nomas ndohoséi mboʼehaópe.",
+     "Toma s ndohoséi mboʼehaópe."
+    ],
+    "mms": [
+     "tomás ndohoséi mbo'ehaópe",
+     "tomás ndohoséi mbo'ehaópe",
+     "tomás ndohoséi mbo'ehaópe"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "ivan"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.p2.x3",
+   "key": "a1u07d3.p2.x3",
+   "line": null,
+   "row": "a1u07d3.p2.x3",
+   "recording": "a1u07d3.p2.x3",
+   "keys": [
+    "a1u07d3.p2.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ndahaséi amba'apo.",
+   "said": "ndahaséi amba'apo",
+   "sha": "103cffe50e644ff2998352d4397ef9cbc84984a9",
+   "from": 0,
+   "to": 1575,
+   "heard": {
+    "ivan": [
+     "Ndahaséi ambaʼapo.",
+     "Ndahaséi ambaʼapo.",
+     "Ndahaséi ambaʼapo."
+    ],
+    "mms": [
+     "ndahaséi amba'apo",
+     "ndahaséi amba'apo",
+     "ndahaséi amba'apo"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.p2.x4#1",
+   "key": "a1u07d3.p2.x4",
+   "line": 1,
+   "row": "a1u07d3.p2.x4.l0",
+   "recording": "a1u07d3.p2.x4.l0",
+   "keys": [
+    "a1u07d3.p2.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Jaha távape!",
+   "said": "jaha távape",
+   "sha": "fd879aeded1d141ec97bac1cae36d07e734a9a63",
+   "from": 0,
+   "to": 1085,
+   "heard": {
+    "ivan": [
+     "Jaha távape.",
+     "Jaha távape.",
+     "Jaha távape."
+    ],
+    "mms": [
+     "jaha távape",
+     "jaha távape",
+     "jaha távape"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.p2.x4#2",
+   "key": "a1u07d3.p2.x4",
+   "line": 2,
+   "row": "a1u07d3.p2.x4.l1",
+   "recording": "a1u07d3.p2.x4.l1",
+   "keys": [
+    "a1u07d3.p2.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Ndahaséi. Chekane'õ.",
+   "said": "ndahaséi chekane'õ",
+   "sha": "fd879aeded1d141ec97bac1cae36d07e734a9a63",
+   "from": 1335,
+   "to": 3442,
+   "heard": {
+    "ivan": [
+     "Ndahaséihekane'o.",
+     "Ndahaséihekaneʼo.",
+     "Ndahaséihekanre'o."
+    ],
+    "mms": [
+     "ndahaséi che kane'õ",
+     "ndahaséi che kane'o",
+     "ndahaséi che kane'o"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.w.ao",
+   "key": "a1u07d3.w.ao",
+   "line": null,
+   "row": "a1u07d3.w.ao",
+   "recording": "a1u07d3.w.ao",
+   "keys": [
+    "a1u07d3.w.ao"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ao",
+   "said": "ao",
+   "sha": "415cf210a3d40f1548e3b0b39ca5d85a7cbf89f4",
+   "from": 0,
+   "to": 585,
+   "heard": {
+    "ivan": [
+     "Avo.",
+     "Avo",
+     "Avo"
+    ],
+    "mms": [
+     "ao",
+     "ao",
+     "ao"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.w.sapatu",
+   "key": "a1u07d3.w.sapatu",
+   "line": null,
+   "row": "a1u07d3.w.sapatu",
+   "recording": "a1u07d3.w.sapatu",
+   "keys": [
+    "a1u07d3.w.sapatu"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "sapatu",
+   "said": "sapatu",
+   "sha": "a4348cd81606977e30e74f2c01af3d212b0a10c6",
+   "from": 0,
+   "to": 790,
+   "heard": {
+    "ivan": [
+     "Sapatu.",
+     "Sapatu.",
+     "Sapatu."
+    ],
+    "mms": [
+     "sapatu",
+     "sapatu",
+     "sapatu"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.w.kamisa",
+   "key": "a1u07d3.w.kamisa",
+   "line": null,
+   "row": "a1u07d3.w.kamisa",
+   "recording": "a1u07d3.w.kamisa",
+   "keys": [
+    "a1u07d3.w.kamisa"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "kamisa",
+   "said": "kamisa",
+   "sha": "f1384ca2559d20eb716dd7b782d8ab6e4954bd53",
+   "from": 0,
+   "to": 805,
+   "heard": {
+    "ivan": [
+     "Kamisa.",
+     "Kamisa.",
+     "Kamisa."
+    ],
+    "mms": [
+     "camisa",
+     "camisa",
+     "kamisa"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.w.aopoi",
+   "key": "a1u07d3.w.aopoi",
+   "line": null,
+   "row": "a1u07d3.w.aopoi",
+   "recording": "a1u07d3.w.aopoi",
+   "keys": [
+    "a1u07d3.w.aopoi"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ao po'i",
+   "said": "ao po'i",
+   "sha": "0ee8159832158720d7dd00b7dc85cf74d0987f95",
+   "from": 0,
+   "to": 950,
+   "heard": {
+    "ivan": [
+     "A po'i.",
+     "A o po'i.",
+     "A o po'i."
+    ],
+    "mms": [
+     "ao po'i",
+     "ao po'i",
+     "aopo'i"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.w.moroti",
+   "key": "a1u07d3.w.moroti",
+   "line": null,
+   "row": "a1u07d3.w.moroti",
+   "recording": "a1u07d3.w.moroti",
+   "keys": [
+    "a1u07d3.w.moroti",
+    "a1u07d6.w.moroti"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "morotĩ",
+   "said": "morotĩ",
+   "sha": "6988328e6f06818784a074d5977597dd12e8398b",
+   "from": 0,
+   "to": 866,
+   "heard": {
+    "ivan": [
+     "Morotĩ.",
+     "Morotĩ",
+     "Morotĩ"
+    ],
+    "mms": [
+     "morotĩ",
+     "morotĩ",
+     "morotĩ"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.w.hovy",
+   "key": "a1u07d3.w.hovy",
+   "line": null,
+   "row": "a1u07d3.w.hovy",
+   "recording": "a1u07d3.w.hovy",
+   "keys": [
+    "a1u07d3.w.hovy"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "hovy",
+   "said": "hovy",
+   "sha": "d038fe0ba3d617122e2539569f30ffe37bbb831c",
+   "from": 0,
+   "to": 770,
+   "heard": {
+    "ivan": [
+     "Hovy.",
+     "Hovy.",
+     "Hopy."
+    ],
+    "mms": [
+     "hovu",
+     "hobl",
+     "hovl"
+    ]
+   },
+   "wrong": [
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.w.sayju",
+   "key": "a1u07d3.w.sayju",
+   "line": null,
+   "row": "a1u07d3.w.sayju",
+   "recording": "a1u07d3.w.sayju",
+   "keys": [
+    "a1u07d3.w.sayju",
+    "a1u07d6.w.sayju"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "sa'yju",
+   "said": "sa'yju",
+   "sha": "d08bd6d48b05177a1f055c07a3af820d038e430d",
+   "from": 0,
+   "to": 900,
+   "heard": {
+    "ivan": [
+     "Sa'yju.",
+     "Sa'yju.",
+     "Ssa'yju."
+    ],
+    "mms": [
+     "sa'yju",
+     "sa'yju",
+     "sa'yju"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d3.s1a",
+   "key": "a1u07d3.s1a",
+   "line": null,
+   "row": "a1u07d3.s1a",
+   "recording": "a1u07d3.s1a",
+   "keys": [
+    "a1u07d3.s1a"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ahase",
+   "said": "ahase",
+   "sha": "5855b4b62d8683a3c40fe9b1f625082936dbe7a9",
+   "from": 0,
+   "to": 905,
+   "heard": {
+    "ivan": [
+     "Ahase.",
+     "Ahase.",
+     "Ahase."
+    ],
+    "mms": [
+     "ahase",
+     "ahase",
+     "ahase"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d3.s2a",
+   "key": "a1u07d3.s2a",
+   "line": null,
+   "row": "a1u07d3.s2a",
+   "recording": "a1u07d3.s2a",
+   "keys": [
+    "a1u07d3.s2a"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ajapóta",
+   "said": "ajapóta",
+   "sha": "2c5c4bce2f2b5e52603c0e7294efadbcca745a88",
+   "from": 0,
+   "to": 925,
+   "heard": {
+    "ivan": [
+     "Ajapóta.",
+     "Ajapóta.",
+     "Ajapóta."
+    ],
+    "mms": [
+     "ajapóta",
+     "ajapóta",
+     "ajapóta"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p1.x0",
+   "key": "a1u07d4.p1.x0",
+   "line": null,
+   "row": "a1u07d4.p1.x0",
+   "recording": "a1u07d4.p1.x0",
+   "keys": [
+    "a1u07d4.p1.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Aiko che sy ndive.",
+   "said": "aiko che sy ndive",
+   "sha": "62a0a66ed4ff12bb3ec5b117ec8721cc45bc7524",
+   "from": 0,
+   "to": 1470,
+   "heard": {
+    "ivan": [
+     "Aiko chesy ndive",
+     "Aiko chesy ndive",
+     "Aiko chesy ndive"
+    ],
+    "mms": [
+     "aiko che sy ndive",
+     "aiko che sy ndive",
+     "aiko che sy ndive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p1.x1",
+   "key": "a1u07d4.p1.x1",
+   "line": null,
+   "row": "a1u07d4.p1.x1",
+   "recording": "a1u07d4.p1.x1",
+   "keys": [
+    "a1u07d4.p1.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Aha távape che memby ndive.",
+   "said": "aha távape che memby ndive",
+   "sha": "3b95c0a6d137d10fee09064626cbbdbbb6ca9eb0",
+   "from": 0,
+   "to": 2095,
+   "heard": {
+    "ivan": [
+     "Aha távape cheme mby ndive",
+     "Aha távape cheme mby ndive",
+     "Aha távape cheme mbyndive"
+    ],
+    "mms": [
+     "ahatávape che memby ndive",
+     "ahatávape che memby ndive",
+     "ahatávape che memby ndive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p1.x2",
+   "key": "a1u07d4.p1.x2",
+   "line": null,
+   "row": "a1u07d4.p1.x2",
+   "recording": "a1u07d4.p1.x2",
+   "keys": [
+    "a1u07d4.p1.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Akaru che rogaygua ndive.",
+   "said": "akaru che rogaygua ndive",
+   "sha": "ee4f5c8a60035670da0b529b417128fcc2c4848c",
+   "from": 0,
+   "to": 1820,
+   "heard": {
+    "ivan": [
+     "Akaru che rogaigua ndive.",
+     "Akaruche rogaigua ndive.",
+     "Akaru che rogaigua ndive."
+    ],
+    "mms": [
+     "akaru che rogaigua ndive",
+     "akaru che rogaigua ndive",
+     "akaru che rogaigua ndive"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ],
+   "heard_wrong": true
+  },
+  {
+   "id": "a1u07d4.p1.x3",
+   "key": "a1u07d4.p1.x3",
+   "line": null,
+   "row": "a1u07d4.p1.x3",
+   "recording": "a1u07d4.p1.x3",
+   "keys": [
+    "a1u07d4.p1.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Amba'apo Rosa ndive.",
+   "said": "amba'apo rósa ndive",
+   "sha": "19255406addb5391903566530461c3d758ddaffb",
+   "from": 0,
+   "to": 1675,
+   "heard": {
+    "ivan": [
+     "amba'aporosa ndive.",
+     "amba'aporosa ndive",
+     "amba'aporosa ndive."
+    ],
+    "mms": [
+     "amba'aporósa ndive",
+     "amba'aporósa ndive",
+     "amba'aporósa ndive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p1.x4#1",
+   "key": "a1u07d4.p1.x4",
+   "line": 1,
+   "row": "a1u07d4.p1.x4.l0",
+   "recording": "a1u07d4.p1.x4.l0",
+   "keys": [
+    "a1u07d4.p1.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Rejútapa ko'ẽrõ?",
+   "said": "rejútapa ko'ẽrõ",
+   "sha": "b93b0a101772be5d8897995e09786b36715bdf2c",
+   "from": 0,
+   "to": 1525,
+   "heard": {
+    "ivan": [
+     "Reju tapa ko'ẽrõ.",
+     "Leju tapa ko'ẽrõ.",
+     "Reju tapa ko'ẽrõ."
+    ],
+    "mms": [
+     "rejútapa ko'érõ",
+     "rejútapa ko'érõ",
+     "rejútapa ko'érõ"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "ivan"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p1.x4#2",
+   "key": "a1u07d4.p1.x4",
+   "line": 2,
+   "row": "a1u07d4.p1.x4.l1",
+   "recording": "a1u07d4.p1.x4.l1",
+   "keys": [
+    "a1u07d4.p1.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Ajúta che memby ndive.",
+   "said": "ajúta che memby ndive",
+   "sha": "b93b0a101772be5d8897995e09786b36715bdf2c",
+   "from": 1775,
+   "to": 3460,
+   "heard": {
+    "ivan": [
+     "Ajuta che memby ndive.",
+     "Ajuta che memby ndive",
+     "Ajuta che memby ndive"
+    ],
+    "mms": [
+     "ajúta che memby ndive",
+     "ajúta che memby ndive",
+     "ajúta che memby ndive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p2.x0",
+   "key": "a1u07d4.p2.x0",
+   "line": null,
+   "row": "a1u07d4.p2.x0",
+   "recording": "a1u07d4.p2.x0",
+   "keys": [
+    "a1u07d4.p2.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Rejútapa chendive?",
+   "said": "rejútapa chendive",
+   "sha": "fe41efb37abd9d14f03f8c24eb6b0dffdd8c811d",
+   "from": 0,
+   "to": 1625,
+   "heard": {
+    "ivan": [
+     "reju tapa chendive.",
+     "reju tapa chendive",
+     "reju tapa chendive"
+    ],
+    "mms": [
+     "rejútapa che ndive",
+     "rejútapa che ndive",
+     "rejútapa chendive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p2.x1",
+   "key": "a1u07d4.p2.x1",
+   "line": null,
+   "row": "a1u07d4.p2.x1",
+   "recording": "a1u07d4.p2.x1",
+   "keys": [
+    "a1u07d4.p2.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Aháta nendive.",
+   "said": "aháta nendive",
+   "sha": "4e03947a51e4684aa239187221dc160dd40269af",
+   "from": 0,
+   "to": 1285,
+   "heard": {
+    "ivan": [
+     "Ahata nendive.",
+     "Aha ta nendive.",
+     "Ahata nendive"
+    ],
+    "mms": [
+     "aháta ne ndive",
+     "aháta ne ndive",
+     "aháta ne ndive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p2.x2",
+   "key": "a1u07d4.p2.x2",
+   "line": null,
+   "row": "a1u07d4.p2.x2",
+   "recording": "a1u07d4.p2.x2",
+   "keys": [
+    "a1u07d4.p2.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Tania oĩ hendive.",
+   "said": "tánia oĩ hendive",
+   "sha": "f40ecea9dcb250d303153aa533b4e97b1a68d61a",
+   "from": 0,
+   "to": 1466,
+   "heard": {
+    "ivan": [
+     "Tañiaoĩ hendive.",
+     "Tañia oĩ hendive.",
+     "ta ñia oĩ hendive."
+    ],
+    "mms": [
+     "taña oĩ hendive",
+     "taña oĩ hendive",
+     "táña oĩ hendive"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ],
+   "heard_wrong": true
+  },
+  {
+   "id": "a1u07d4.p2.x3",
+   "key": "a1u07d4.p2.x3",
+   "line": null,
+   "row": "a1u07d4.p2.x3",
+   "recording": "a1u07d4.p2.x3",
+   "keys": [
+    "a1u07d4.p2.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Máva ndivépa ha'e oiko?",
+   "said": "máva ndivépa ha'e oiko",
+   "sha": "4dfb9a72c8ab37de0520cd2a15574f70817eeb77",
+   "from": 0,
+   "to": 1843,
+   "heard": {
+    "ivan": [
+     "Máava ndivépa ha'e oiko.",
+     "Mava ndivépa hae oiko.",
+     "Mava ndivépa ha'e oiko."
+    ],
+    "mms": [
+     "máva ndivépa ha'e oiko",
+     "máva ndivépa ha'e oiko",
+     "máva ndivépa ha'e oiko"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.p2.x4#1",
+   "key": "a1u07d4.p2.x4",
+   "line": 1,
+   "row": "a1u07d4.p2.x4.l0",
+   "recording": "a1u07d4.p2.x4.l0",
+   "keys": [
+    "a1u07d4.p2.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Máva ndivépa reiko?",
+   "said": "máva ndivépa reiko",
+   "sha": "f95d45b348d61ca5d8404acd825e8b07206d2edc",
+   "from": 0,
+   "to": 1475,
+   "heard": {
+    "ivan": [
+     "Mava ndivepa reiko.",
+     "Mava ndivépa reiko.",
+     "Mava ndivépa raeiko."
+    ],
+    "mms": [
+     "mavandivépareiko",
+     "mabandibéparaiko",
+     "máva ndivépa reiko"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d4.p2.x4#2",
+   "key": "a1u07d4.p2.x4",
+   "line": 2,
+   "row": "a1u07d4.p2.x4.l1",
+   "recording": "a1u07d4.p2.x4.l1",
+   "keys": [
+    "a1u07d4.p2.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Aiko che angirũ ndive.",
+   "said": "aiko che angirũ ndive",
+   "sha": "f95d45b348d61ca5d8404acd825e8b07206d2edc",
+   "from": 1725,
+   "to": 3705,
+   "heard": {
+    "ivan": [
+     "Aiko che angiru ndive.",
+     "Aikóche angiru ndive.",
+     "Aikóche angiru ndive."
+    ],
+    "mms": [
+     "aiko che angiru ndive",
+     "haikoche angiru ndive",
+     "aikoche angiru ndive"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.w.chendive",
+   "key": "a1u07d4.w.chendive",
+   "line": null,
+   "row": "a1u07d4.w.chendive",
+   "recording": "a1u07d4.w.chendive",
+   "keys": [
+    "a1u07d4.w.chendive",
+    "a1u07d4.s0b",
+    "a1u07d6.s3b"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "chendive",
+   "said": "chendive",
+   "sha": "4799aedb099d9ef8910b26d5e1254c3e68131f55",
+   "from": 0,
+   "to": 855,
+   "heard": {
+    "ivan": [
+     "Chendive.",
+     "Chendive.",
+     "Chendive"
+    ],
+    "mms": [
+     "chendive",
+     "chendive",
+     "chendive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.w.nendive",
+   "key": "a1u07d4.w.nendive",
+   "line": null,
+   "row": "a1u07d4.w.nendive",
+   "recording": "a1u07d4.w.nendive",
+   "keys": [
+    "a1u07d4.w.nendive",
+    "a1u07d4.s1b"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "nendive",
+   "said": "nendive",
+   "sha": "beabe76de7b29ea76bf16a89b08b9c142dd6efc5",
+   "from": 0,
+   "to": 815,
+   "heard": {
+    "ivan": [
+     "Nendive.",
+     "Nendive.",
+     "Nendive."
+    ],
+    "mms": [
+     "nendive",
+     "nendive",
+     "nendive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.w.hendive",
+   "key": "a1u07d4.w.hendive",
+   "line": null,
+   "row": "a1u07d4.w.hendive",
+   "recording": "a1u07d4.w.hendive",
+   "keys": [
+    "a1u07d4.w.hendive"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "hendive",
+   "said": "hendive",
+   "sha": "bf1568e1b741fad854fc641d27e9b20e7bb9a7d0",
+   "from": 0,
+   "to": 860,
+   "heard": {
+    "ivan": [
+     "Hendire.",
+     "Hendive",
+     "hendive"
+    ],
+    "mms": [
+     "hendive",
+     "hendive",
+     "hendive"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.w.mavandivepa",
+   "key": "a1u07d4.w.mavandivepa",
+   "line": null,
+   "row": "a1u07d4.w.mavandivepa",
+   "recording": "a1u07d4.w.mavandivepa",
+   "keys": [
+    "a1u07d4.w.mavandivepa"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "Máva ndivépa?",
+   "said": "máva ndivépa",
+   "sha": "e3ca8035fa83fcfc248a430fc5223777011d5576",
+   "from": 0,
+   "to": 1140,
+   "heard": {
+    "ivan": [
+     "Mava ndivépa",
+     "Mava ndivépa",
+     "Mava ndivépa"
+    ],
+    "mms": [
+     "máva ndivépa",
+     "mábandibepa",
+     "mávandibépa"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d4.w.onondive",
+   "key": "a1u07d4.w.onondive",
+   "line": null,
+   "row": "a1u07d4.w.onondive",
+   "recording": "a1u07d4.w.onondive",
+   "keys": [
+    "a1u07d4.w.onondive",
+    "a1u07d6.w.onondive"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "oñondive",
+   "said": "oñondive",
+   "sha": "5a4b8e656ea399078308685218bb867e67fe414e",
+   "from": 0,
+   "to": 970,
+   "heard": {
+    "ivan": [
+     "oñondive.",
+     "oñondive",
+     "oñondive."
+    ],
+    "mms": [
+     "oñondive",
+     "poñondive",
+     "oñondive"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "mms"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.w.chemena",
+   "key": "a1u07d4.w.chemena",
+   "line": null,
+   "row": "a1u07d4.w.chemena",
+   "recording": "a1u07d4.w.chemena",
+   "keys": [
+    "a1u07d4.w.chemena"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "che ména",
+   "said": "che ména",
+   "sha": "c771c8843b724df4b7386fcdb60984627f86f954",
+   "from": 0,
+   "to": 930,
+   "heard": {
+    "ivan": [
+     "Cheména.",
+     "Cheména.",
+     "Chemérna."
+    ],
+    "mms": [
+     "che ména",
+     "cheména",
+     "cheména"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d4.w.cherogaygua",
+   "key": "a1u07d4.w.cherogaygua",
+   "line": null,
+   "row": "a1u07d4.w.cherogaygua",
+   "recording": "a1u07d4.w.cherogaygua",
+   "keys": [
+    "a1u07d4.w.cherogaygua"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "che rogaygua",
+   "said": "che rogaygua",
+   "sha": "27a42f6d940330c42417fe07a42603e00956c22d",
+   "from": 0,
+   "to": 1036,
+   "heard": {
+    "ivan": [
+     "Che rogaygua.",
+     "Che rogaygua.",
+     "Che rogaygua."
+    ],
+    "mms": [
+     "che rogaygua",
+     "che rogaygua",
+     "che rogaygua"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.r1#1",
+   "key": "a1u07d4.r1",
+   "line": 1,
+   "row": "a1u07d4.r1.l0",
+   "recording": "a1u07d4.r1.l0",
+   "keys": [
+    "a1u07d4.r1"
+   ],
+   "voice": "N",
+   "lang": "es",
+   "kind": "item",
+   "text": "Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?",
+   "said": "por teléfono santiago prepara el almuerzo de mañana y llama a ana su hija con quién va a venir rosa",
+   "sha": "78ecce3ae16c8002a53c221ad05b71d32f6e47ba",
+   "from": 0,
+   "to": 8700,
+   "heard": {
+    "mms": [
+     "por teléfono santiago prepara el almuerzo de mañana y llama a ana su hija con quién va a venir rosa",
+     "porteléfono santiago prepara el almuerzo de mañana y llama a ana su hija con quién va a venir rosa",
+     "pteléfono santiago prepara el almuerzo de mañana y llama a ana su hija con quién va a venir rosa"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    [
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d4.r1#2",
+   "key": "a1u07d4.r1",
+   "line": 2,
+   "row": "a1u07d4.r1.l1",
+   "recording": "a1u07d4.r1.l1",
+   "keys": [
+    "a1u07d4.r1"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Rejútapa ko'ẽrõ? Máva ndivépa?",
+   "said": "rejútapa ko'ẽrõ máva ndivépa",
+   "sha": "78ecce3ae16c8002a53c221ad05b71d32f6e47ba",
+   "from": 8950,
+   "to": 11820,
+   "heard": {
+    "ivan": [
+     "Reju tapako'ẽro máva ndivépa.",
+     "Reju tapako'ẽro áva ndivépa.",
+     "Reju tapako'ẽro áva ndivépa."
+    ],
+    "mms": [
+     "rejútapa ko'ẽrõ máva ndivépa",
+     "rejútapa ko'ẽrõ máva ndivépa",
+     "rejútapa ko'ẽrõ máva ndivépa"
+    ]
+   },
+   "wrong": [
+    [],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d4.r1#3",
+   "key": "a1u07d4.r1",
+   "line": 3,
+   "row": "a1u07d4.r1.l2",
+   "recording": "a1u07d4.p1.x4.l1",
+   "keys": [
+    "a1u07d4.r1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ajúta che memby ndive.",
+   "said": "ajúta che memby ndive",
+   "sha": "78ecce3ae16c8002a53c221ad05b71d32f6e47ba",
+   "from": 12070,
+   "to": 13755,
+   "heard": {
+    "ivan": [
+     "Ajuta che memby ndive.",
+     "Aju ta che memby ndive.",
+     "Ajuta che memby ndive."
+    ],
+    "mms": [
+     "ajúta che memby ndive",
+     "ajúta che memby ndive",
+     "ajúta che memby ndive"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.r1#4",
+   "key": "a1u07d4.r1",
+   "line": 4,
+   "row": "a1u07d4.r1.l3",
+   "recording": "a1u07d4.r1.l3",
+   "keys": [
+    "a1u07d4.r1"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ha Rosa?",
+   "said": "ha rósa",
+   "sha": "78ecce3ae16c8002a53c221ad05b71d32f6e47ba",
+   "from": 14005,
+   "to": 14805,
+   "heard": {
+    "ivan": [
+     "Harósa.",
+     "Harósa.",
+     "Ha rosa."
+    ],
+    "mms": [
+     "harosa",
+     "harosa",
+     "harosa"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d4.r1#5",
+   "key": "a1u07d4.r1",
+   "line": 5,
+   "row": "a1u07d4.r1.l4",
+   "recording": "a1u07d4.r1.l4",
+   "keys": [
+    "a1u07d4.r1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Oúta Teresa ndive. Jakarúta oñondive.",
+   "said": "oúta terésa ndive jakarúta oñondive",
+   "sha": "78ecce3ae16c8002a53c221ad05b71d32f6e47ba",
+   "from": 15055,
+   "to": 18536,
+   "heard": {
+    "ivan": [
+     "O tatéresa ndiveakarúta oñondive.",
+     "Ou tatéresa ndiveakarúta oñondive.",
+     "O tatéresa ndivejakarúta oñondivée."
+    ],
+    "mms": [
+     "oúta teresa ndive jakarúta oñondive",
+     "oúta teresa ndive jakarúta oñondive",
+     "oúta teresa ndive jakarúta oñondive"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d4.r1#6",
+   "key": "a1u07d4.r1",
+   "line": 6,
+   "row": "a1u07d4.r1.l5",
+   "recording": "a1u07d4.r1.l5",
+   "keys": [
+    "a1u07d4.r1"
+   ],
+   "voice": "N",
+   "lang": "es",
+   "kind": "item",
+   "text": "¿Con quién va a venir Rosa?",
+   "said": "con quién va a venir rosa",
+   "sha": "78ecce3ae16c8002a53c221ad05b71d32f6e47ba",
+   "from": 18786,
+   "to": 20651,
+   "heard": {
+    "mms": [
+     "con quién va a venir rosa",
+     "con quién va a venir rosa",
+     "con quién va a venir rosa"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.p1.x0",
+   "key": "a1u07d5.p1.x0",
+   "line": null,
+   "row": "a1u07d5.p1.x0",
+   "recording": "a1u07d5.p1.x0",
+   "keys": [
+    "a1u07d5.p1.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ha'u chipa pyhareve.",
+   "said": "ha'u chipa pyhareve",
+   "sha": "2eed7a47d8f6c69e3eb60909139b1be64d0ec63d",
+   "from": 0,
+   "to": 1755,
+   "heard": {
+    "ivan": [
+     "Ha uchipa pyhareve.",
+     "Ha uchipa pyhareve.",
+     "Ha uchipa pyhareve."
+    ],
+    "mms": [
+     "ha'u chipa pyhareve",
+     "ha'u chipa pyhareve",
+     "ha'u chipa pyhareve"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d5.p1.x1",
+   "key": "a1u07d5.p1.x1",
+   "line": null,
+   "row": "a1u07d5.p1.x1",
+   "recording": "a1u07d5.p1.x1",
+   "keys": [
+    "a1u07d5.p1.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Mba'épa re'u?",
+   "said": "mba'épa re'u",
+   "sha": "3e544d05f5f805d486ed0cbd192567470de8bbd1",
+   "from": 0,
+   "to": 1202,
+   "heard": {
+    "ivan": [
+     "Mba'épa re'u.",
+     "Mba'épa re'u.",
+     "Mba'épa re'u."
+    ],
+    "mms": [
+     "mba'épa re'u",
+     "mba'épa re'u",
+     "mba'épa re'u"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.p1.x2",
+   "key": "a1u07d5.p1.x2",
+   "line": null,
+   "row": "a1u07d5.p1.x2",
+   "recording": "a1u07d5.p1.x2",
+   "keys": [
+    "a1u07d5.p1.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ha'use mbeju.",
+   "said": "ha'use mbeju",
+   "sha": "e943542d21044767776096199da22e62d662ce1e",
+   "from": 0,
+   "to": 1360,
+   "heard": {
+    "ivan": [
+     "Ha ose mbeju.",
+     "Ha ose mbeju.",
+     "Ha ose mbeju."
+    ],
+    "mms": [
+     "ha'use mbeju",
+     "ha'use mbeju",
+     "ha use mbeju"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d5.p1.x3",
+   "key": "a1u07d5.p1.x3",
+   "line": null,
+   "row": "a1u07d5.p1.x3",
+   "recording": "a1u07d5.p1.x3",
+   "keys": [
+    "a1u07d5.p1.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Tania ho'u sópa.",
+   "said": "tánia ho'u sópa",
+   "sha": "a84c25cfc73db9ad8c51e23ff1f48738e2c07249",
+   "from": 0,
+   "to": 1285,
+   "heard": {
+    "ivan": [
+     "Taña ho'usópa.",
+     "Tañia ho'usópa.",
+     "Taña ho'usópa."
+    ],
+    "mms": [
+     "tania ho'usópa",
+     "tánia ho'usópa",
+     "tánia ho'usópa"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d5.p1.x4#1",
+   "key": "a1u07d5.p1.x4",
+   "line": 1,
+   "row": "a1u07d5.p1.x4.l0",
+   "recording": "a1u07d5.p1.x4.l0",
+   "keys": [
+    "a1u07d5.p1.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Re'usépa chipa guasu?",
+   "said": "re'usépa chipa guasu",
+   "sha": "e0a2cebb2294254fe6255630c89bf5964a7cb183",
+   "from": 0,
+   "to": 1913,
+   "heard": {
+    "ivan": [
+     "Nde'usépa chipa guasu.",
+     "Nde'usépa chipa guasu.",
+     "Nde'usépa chipa guasu."
+    ],
+    "mms": [
+     "re'usépa chipa guasu",
+     "re'usépa chipa guasu",
+     "re'usépa chipa guasu"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d5.p1.x4#2",
+   "key": "a1u07d5.p1.x4",
+   "line": 2,
+   "row": "a1u07d5.p1.x4.l1",
+   "recording": "a1u07d5.p1.x4.l1",
+   "keys": [
+    "a1u07d5.p1.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Ha'use. Heterei!",
+   "said": "ha'use heterei",
+   "sha": "e0a2cebb2294254fe6255630c89bf5964a7cb183",
+   "from": 2163,
+   "to": 4178,
+   "heard": {
+    "ivan": [
+     "Ha uche heterei.",
+     "Ha uche heterei.",
+     "Ha uche heterei."
+    ],
+    "mms": [
+     "ha use -heterei",
+     "ha use -heterei",
+     "ha use -heterei"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ],
+   "heard_wrong": true
+  },
+  {
+   "id": "a1u07d5.p2.x0",
+   "key": "a1u07d5.p2.x0",
+   "line": null,
+   "row": "a1u07d5.p2.x0",
+   "recording": "a1u07d5.p2.x0",
+   "keys": [
+    "a1u07d5.p2.x0"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Jaterere!",
+   "said": "jaterere",
+   "sha": "ce7bcdadb0d252fe16c117bec5d4c9aa938be777",
+   "from": 0,
+   "to": 993,
+   "heard": {
+    "ivan": [
+     "Jaterere.",
+     "Jaterere.",
+     "Jaterere."
+    ],
+    "mms": [
+     "jaterere",
+     "jaterere",
+     "jaterere"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.p2.x1",
+   "key": "a1u07d5.p2.x1",
+   "line": null,
+   "row": "a1u07d5.p2.x1",
+   "recording": "a1u07d5.p2.x1",
+   "keys": [
+    "a1u07d5.p2.x1"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ja'u mbeju!",
+   "said": "ja'u mbeju",
+   "sha": "51d1aa51af66df803b229778021ecd2f78d0ca81",
+   "from": 0,
+   "to": 986,
+   "heard": {
+    "ivan": [
+     "Ja'u mbeju.",
+     "Ja'u mbeju.",
+     "Ja'u mbeju."
+    ],
+    "mms": [
+     "ja'umbelu",
+     "ja'umbelu",
+     "jla'umbelu"
+    ]
+   },
+   "wrong": [
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d5.p2.x2",
+   "key": "a1u07d5.p2.x2",
+   "line": null,
+   "row": "a1u07d5.p2.x2",
+   "recording": "a1u07d5.p2.x2",
+   "keys": [
+    "a1u07d5.p2.x2"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Ore ro'u chipa guasu.",
+   "said": "ore ro'u chipa guasu",
+   "sha": "e5ea56f24372e6b3d8edc11d415d1386615880b6",
+   "from": 0,
+   "to": 1675,
+   "heard": {
+    "ivan": [
+     "Orero'u chipa guasu.",
+     "Orero'u chipa guasu.",
+     "Orero'u chipa guasu."
+    ],
+    "mms": [
+     "ore ro'u chípa guasu",
+     "ore ro'u chípa guasu",
+     "ore ro'u chípa guasu"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.p2.x3",
+   "key": "a1u07d5.p2.x3",
+   "line": null,
+   "row": "a1u07d5.p2.x3",
+   "recording": "a1u07d5.p2.x3",
+   "keys": [
+    "a1u07d5.p2.x3"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "example",
+   "text": "Jaha ja'u terere.",
+   "said": "jaha ja'u terere",
+   "sha": "2042f5e12262bbdd59da6879a9a1741f15f6c913",
+   "from": 0,
+   "to": 1919,
+   "heard": {
+    "ivan": [
+     "Jaha ja'u terere.",
+     "Jaha ja'u terere.",
+     "Jaha ja'u terere."
+    ],
+    "mms": [
+     "jaha ja'u terere",
+     "jaha ja'u terere",
+     "jaha ja'u terere"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.p2.x4#1",
+   "key": "a1u07d5.p2.x4",
+   "line": 1,
+   "row": "a1u07d5.p2.x4.l0",
+   "recording": "a1u07d5.p2.x0",
+   "keys": [
+    "a1u07d5.p2.x4"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Jaterere!",
+   "said": "jaterere",
+   "sha": "d7864ed196fad998dcd432fc956b17d59c003482",
+   "from": 0,
+   "to": 993,
+   "heard": {
+    "ivan": [
+     "Jaterere.",
+     "Jaterere.",
+     "Jaterere."
+    ],
+    "mms": [
+     "jaterere",
+     "jaterere",
+     "jaterere"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.p2.x4#2",
+   "key": "a1u07d5.p2.x4",
+   "line": 2,
+   "row": "a1u07d5.p2.x4.l1",
+   "recording": "a1u07d5.p2.x4.l1",
+   "keys": [
+    "a1u07d5.p2.x4"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "dialogue",
+   "text": "Jaha. Oĩpa y ho'ysã?",
+   "said": "jaha oĩpa y ho'ysã",
+   "sha": "d7864ed196fad998dcd432fc956b17d59c003482",
+   "from": 1243,
+   "to": 3719,
+   "heard": {
+    "ivan": [
+     "Jaha ĩ pa'y ho'ysa.",
+     "Jaha ĩ pay ho'ysa.",
+     "Jaha ĩ pa'y ho'ysa."
+    ],
+    "mms": [
+     "jaha oĩ pa'y ho'ysa",
+     "jaha oĩ pa'y ho'ysa",
+     "jaha oĩ pa'y ho'ysa"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ],
+    [
+     "ivan",
+     "mms"
+    ]
+   ],
+   "heard_wrong": true
+  },
+  {
+   "id": "a1u07d5.w.tembiu",
+   "key": "a1u07d5.w.tembiu",
+   "line": null,
+   "row": "a1u07d5.w.tembiu",
+   "recording": "a1u07d5.w.tembiu",
+   "keys": [
+    "a1u07d5.w.tembiu",
+    "a1u07d6.w.tembiu"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "tembi'u",
+   "said": "tembi'u",
+   "sha": "093d075df5a21c263f7b99fb51a422b28c5148cf",
+   "from": 0,
+   "to": 805,
+   "heard": {
+    "ivan": [
+     "tembi'u.",
+     "tembi'u.",
+     "tembi'u."
+    ],
+    "mms": [
+     "tembi'u",
+     "tembi'u",
+     "tembi'u"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.w.mbeju",
+   "key": "a1u07d5.w.mbeju",
+   "line": null,
+   "row": "a1u07d5.w.mbeju",
+   "recording": "a1u07d5.w.mbeju",
+   "keys": [
+    "a1u07d5.w.mbeju"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "mbeju",
+   "said": "mbeju",
+   "sha": "be1510c9de6b287492929e280c0b9edc5c002df2",
+   "from": 0,
+   "to": 764,
+   "heard": {
+    "ivan": [
+     "Mbeju.",
+     "Mbeju.",
+     "Mbeju."
+    ],
+    "mms": [
+     "bedu",
+     "mbedu",
+     "mbedu"
+    ]
+   },
+   "wrong": [
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d5.w.chipaguasu",
+   "key": "a1u07d5.w.chipaguasu",
+   "line": null,
+   "row": "a1u07d5.w.chipaguasu",
+   "recording": "a1u07d5.w.chipaguasu",
+   "keys": [
+    "a1u07d5.w.chipaguasu"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "chipa guasu",
+   "said": "chipa guasu",
+   "sha": "97c949d41d0c35672e2c1c4daa7041769bee0864",
+   "from": 0,
+   "to": 1170,
+   "heard": {
+    "ivan": [
+     "Chipa guasu.",
+     "Chipa guasu",
+     "Chipa guasu"
+    ],
+    "mms": [
+     "chipa guasu",
+     "chipa guasu",
+     "chipa guasu"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.w.sopa",
+   "key": "a1u07d5.w.sopa",
+   "line": null,
+   "row": "a1u07d5.w.sopa",
+   "recording": "a1u07d5.w.sopa",
+   "keys": [
+    "a1u07d5.w.sopa"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "sópa",
+   "said": "sópa",
+   "sha": "da64f0e67f14c83b3f0d02f892c6a92ef97dcf9d",
+   "from": 0,
+   "to": 690,
+   "heard": {
+    "ivan": [
+     "Sopa.",
+     "Sopa.",
+     "Sopa."
+    ],
+    "mms": [
+     "sopa",
+     "sopa",
+     "sopa"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.w.guampa",
+   "key": "a1u07d5.w.guampa",
+   "line": null,
+   "row": "a1u07d5.w.guampa",
+   "recording": "a1u07d5.w.guampa",
+   "keys": [
+    "a1u07d5.w.guampa"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "guampa",
+   "said": "guampa",
+   "sha": "b3f7f60a14088dc714cceafd6bf5c77c28db31ea",
+   "from": 0,
+   "to": 685,
+   "heard": {
+    "ivan": [
+     "Guampa.",
+     "Guampa.",
+     "Guampa."
+    ],
+    "mms": [
+     "guanpa",
+     "guanpa",
+     "guampa"
+    ]
+   },
+   "wrong": [
+    [
+     "mms"
+    ],
+    [
+     "mms"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.w.pohanana",
+   "key": "a1u07d5.w.pohanana",
+   "line": null,
+   "row": "a1u07d5.w.pohanana",
+   "recording": "a1u07d5.w.pohanana",
+   "keys": [
+    "a1u07d5.w.pohanana"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "pohã ñana",
+   "said": "pohã ñana",
+   "sha": "0cbdaf4db6963b54fa1d9f676b1079e8b10264f7",
+   "from": 0,
+   "to": 890,
+   "heard": {
+    "ivan": [
+     "Ioha ñana.",
+     "Uoha ñana.",
+     "Uoha ñana."
+    ],
+    "mms": [
+     "poha ñana",
+     "poha ñana",
+     "poha ñana"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07d5.w.he",
+   "key": "a1u07d5.w.he",
+   "line": null,
+   "row": "a1u07d5.w.he",
+   "recording": "a1u07d5.w.he",
+   "keys": [
+    "a1u07d5.w.he"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "he",
+   "said": "he",
+   "sha": "3e76f4308b04823779a3832c0153d1b1a6eee0d9",
+   "from": 0,
+   "to": 597,
+   "heard": {
+    "ivan": [
+     "He.",
+     "He",
+     "He"
+    ],
+    "mms": [
+     "hé",
+     "hé",
+     "hé"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "id": "a1u07d5.w.hoysa",
+   "key": "a1u07d5.w.hoysa",
+   "line": null,
+   "row": "a1u07d5.w.hoysa",
+   "recording": "a1u07d5.w.hoysa",
+   "keys": [
+    "a1u07d5.w.hoysa"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "word",
+   "text": "ho'ysã",
+   "said": "ho'ysã",
+   "sha": "e881647b26e69e6780297f2d07823057bbe2d2e5",
+   "from": 0,
+   "to": 986,
+   "heard": {
+    "ivan": [
+     "Ho'ychaa.",
+     "Ho'ycha.",
+     "Ho'ychaa."
+    ],
+    "mms": [
+     "ho'ysa",
+     "ho'ysa",
+     "ho'ysa"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
    ]
   },
   {
@@ -24235,7 +28643,7 @@
    "key": "a1u01t.19",
    "line": 1,
    "row": "a1u01t.19.l0",
-   "recording": "a1u01t.19.l0",
+   "recording": "a1u07d2.p1.x4.l0",
    "keys": [
     "a1u01t.19"
    ],
@@ -24830,7 +29238,7 @@
    "key": "a1u06t.20",
    "line": 1,
    "row": "a1u06t.20.l0",
-   "recording": "a1u06t.20.l0",
+   "recording": "a1u07d4.p1.x4.l0",
    "keys": [
     "a1u06t.20"
    ],
@@ -24860,6 +29268,125 @@
      "ivan"
     ],
     []
+   ]
+  },
+  {
+   "id": "a1u07t.18#1",
+   "key": "a1u07t.18",
+   "line": 1,
+   "row": "a1u07t.18.l0",
+   "recording": "a1u07t.18.l0",
+   "keys": [
+    "a1u07t.18"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Ndaipóri mbujape. Mba'épa reipota?",
+   "said": "ndaipóri mbujape mba'épa reipota",
+   "sha": "74db6cffd33480979a92245c254e9057dc69bf21",
+   "from": 0,
+   "to": 2910,
+   "heard": {
+    "ivan": [
+     "Ndaipóri mbujape ba'épa reipota.",
+     "Ndaipóri mbujape ba'épa reipota.",
+     "Ndaipórimbujape ba'épa reipota."
+    ],
+    "mms": [
+     "ndaipóri mbujape mba'épa reipota",
+     "ndaipóri mbujape mba'épa reipota",
+     "ndaipóri mbujape mba'épa reipota"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07t.19#1",
+   "key": "a1u07t.19",
+   "line": 1,
+   "row": "a1u07t.19.l0",
+   "recording": "a1u07t.19.l0",
+   "keys": [
+    "a1u07t.19"
+   ],
+   "voice": "M",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Máva ndivépa oiko Tania?",
+   "said": "máva ndivépa oiko tánia",
+   "sha": "0798d57b615d1e74322031647f8d36640c0d4045",
+   "from": 0,
+   "to": 2075,
+   "heard": {
+    "ivan": [
+     "Mava ndivépa oikótania",
+     "Mava ndivepa oikótania",
+     "Máava ndivepa oikótania"
+    ],
+    "mms": [
+     "máva ndivépa oiko tania",
+     "máva ndivépa oiko tánia",
+     "máva ndivépa oiko tánia"
+    ]
+   },
+   "wrong": [
+    [],
+    [],
+    [
+     "ivan"
+    ]
+   ]
+  },
+  {
+   "id": "a1u07t.20#1",
+   "key": "a1u07t.20",
+   "line": 1,
+   "row": "a1u07t.20.l0",
+   "recording": "a1u07t.20.l0",
+   "keys": [
+    "a1u07t.20"
+   ],
+   "voice": "F",
+   "lang": "gn",
+   "kind": "item",
+   "text": "Mba'épa re'use?",
+   "said": "mba'épa re'use",
+   "sha": "5543e8db7bc50417b19dd7886122b4861103299e",
+   "from": 0,
+   "to": 1305,
+   "heard": {
+    "ivan": [
+     "Mba'épa re'uchee.",
+     "Mba'épa re'ushe.",
+     "Mba'épa re'usee."
+    ],
+    "mms": [
+     "mba'épa re'use",
+     "mba'épa re'use",
+     "mba'épa re'use"
+    ]
+   },
+   "wrong": [
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ],
+    [
+     "ivan"
+    ]
    ]
   }
  ]
