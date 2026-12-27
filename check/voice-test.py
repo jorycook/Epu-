@@ -5,24 +5,35 @@ usage: python3 check/voice-test.py [--tool <a make-tts.py>]      (from the repos
 
 Part 1 needs no model and no torch and takes a second: which cuts a row's seeds are tried with and in which order,
 with and without each --cut; the numbers of the onset cut against the table of sound/VOICE.md; the filler word of the
-onset cut; a take's record written to takes.json and read back with its cut; the cut that tools/hear-sound.py passes
-when it has a take said again; what --cut accepts. Where numpy is at hand it goes on with the tool's own Voice on a
-made-up wave in place of the model's (made_up_voice): a line that opens with r is cut at the onset where the level
-falls and after a pause where the voice says no tap, and a take said again from its record is cut as the record says.
-Then the tool's own run, main(), with that voice and two stand-in recognisers that write what the check tells them
-(Runs): which takes of a row are said under --verify, in which order, when the row has had enough and which take is
-kept; that the cut after a pause gets the seeds it has not had; --tries 1 and 2, --cut, a row without --verify; and
+onset cut; a take's record written to takes.json and read back with its cut; what --cut accepts; and
+tools/hear-sound.py's say_again, run with the voice tool's own run replaced by a list, so that the check reads the
+arguments it would have been given. Where numpy is at hand it goes on with the tool's own Voice on a made-up wave in
+place of the model's (made_up_voice): the text the voice is given, carrier and filler and line, after the first
+carrier and after the second; where the cut falls for each letter the cut is made at, how the sound comes in there,
+and that the quietest place is not looked for before the middle of the vowel before the line; that a line which opens
+with r is cut at the onset where the level falls and after a pause where the voice says no tap; and that a take said
+again from its record is cut as the record says. Then the tool's own run, main(), with that voice and two stand-in
+recognisers that write what the check tells them (Runs): which takes of a row are said under --verify, in which
+order, when the row has had enough and which take is kept; that the cut after a pause gets the seeds it has not had;
+--tries 1 and 2, --cut, a row without --verify; a line and its slow take said again from the record of a run; and
 what a run prints of its onset cuts: those of its own takes, made after which carrier, and those it could not make.
 
 Part 2 runs where the voice's cache is (HF_HOME set with the Guarani model in it, torch, numpy and soundfile at
-hand); otherwise it says so in one line and the check stands on part 1. About two minutes. It says again a handful
-of the kept takes of sound/A1/voz, one of each kind (a word cut after a pause, a word run in, a line, a slow take
-with its line, a man's line, a take cut at the onset once the folder has one), and they must be the kept clips sample
-for sample when this machine computes as the takes were made (takes.json, «with»); it says four words of the trial's
-lists with the onset cut and looks at where each cut falls; it says one line and its slow take with --cut onset
-and then again from the record that run wrote: both must be cut at the onset and come out the same sample for sample;
-and it asks for a line of the course in which the voice says no tap with --cut onset: the take must be cut after a
-pause and recorded so.
+hand); otherwise it says so in one line and the check stands on part 1. Under a minute on a free machine. It says
+again a handful of the kept takes of sound/A1/voz, one of each kind (a word cut after a pause, a word run in, a line,
+a slow take with its line, a man's line, a take cut at the onset once the folder has one), and they must be the kept
+clips sample for sample when this machine computes as the takes were made (takes.json, «with»); it says four words of
+the trial's lists with the onset cut, works out by its own arithmetic on the uncut utterance where the quietest 10 ms
+of the stretch the notes describe are, and requires the tool's cut there; it says one line, its slow take and a word
+that opens with ñ with --cut onset and then again from the record that run wrote: the three must be cut at the onset
+and come out the same sample for sample; it gives the tool's run the model's own voice and two stand-in recognisers
+that write every take wrong, and requires the takes of a short line in the order the notes give; and it asks for a
+line of the course in which the voice says no tap with --cut onset: the take must be cut after a pause and recorded
+so.
+
+The check was tried on copies of the tool with one thing broken in each (the filler left out, the cut at another
+place of the stretch, the test of the level taken away or widened, the pause's other seeds taken away, the count kept
+from run to run, and so on): part 1 fails on every one of them.
 
 Rows are kinds, not people: plain words written here, and lines read from the course's own lists.
 Exit 0 when every check passed, 1 otherwise.
@@ -180,8 +191,19 @@ def part1(M, H, hear_path):
             passed[cut] = (given, keys, slow_here)
         want = {c: (c if c in ('pause', 'closure', 'onset') else None, ['w.one', 'w.one.slow'], ['w.one.slow']) for c in passed}
         ok(passed == want, 'hear-sound.py has a take said again with the cut of the take it replaces, the onset cut among them, and the line\'s slow take with it', passed)
-        with open(hear_path, encoding='utf-8') as f:
-            ok("(['--cut', cut] if cut else [])" in f.read(), 'and it gives that cut to the voice tool as --cut')
+        runs, real = [], H.tts.main
+        H.tts.main = lambda argv: runs.append(list(argv)) or 0
+        try:
+            for cut in ('pause', 'closure', 'onset', None):
+                H.say_again(os.path.join(tmp, 'voz'), ['w.one', 'w.one.slow'], cut, 2, {'list': os.path.join(tmp, 'list.json'), 'silent': 'none', 'respell': os.path.join(ROOT, 'sound', 'respell.json')})
+        finally:
+            H.tts.main = real
+        asked = []
+        for argv in runs:
+            a = M.parse_args(argv)
+            asked.append((a.cut, a.only, a.seed, a.tries, bool(a.verify), a.redo, a.out))
+        want = [(cut or '', ['w.one', 'w.one.slow'], 2 * 7919, 1, True, True, os.path.join(tmp, 'voz')) for cut in ('pause', 'closure', 'onset', None)]
+        ok(asked == want, 'and say_again runs the voice tool with that cut as --cut (none for a take without one), for the recording and its slow take, one take of the seed asked for, under --verify', asked)
 
     def parses(argv):
         try:
@@ -210,14 +232,14 @@ def made_up_voice(M, np):
     nothing. At a lower rate everything is longer. What a check can ask of a seed:
       fall[seed] = x    the consonants without a closure are as loud as the vowels but for those 10 ms, x dB lower:
                         a tap the model hardly said, or did not say;
-      early (seeds)     10 ms of silence nearly lie in every vowel that ends a word, 25 to 15 ms before the next word
-                        (the model's place for the next letter is late);
+      gap (seeds)       10 ms of silence lie in the first half of every vowel that ends a word, from 5 ms after its
+                        start: quieter than anything in the consonant after it;
       cramped (seeds)   after the first carrier the alignment gives no room to look in: the vowel that ends a word is
                         placed after the next word's first letter.
     `texts` keeps every text the voice was given, `said` every take asked of it."""
     class MadeUp(M.Voice):
         def __init__(self):
-            self.lang, self.fall, self.early, self.cramped, self.texts, self.said = 'gn', {}, set(), set(), [], []
+            self.lang, self.fall, self.gap, self.cramped, self.texts, self.said = 'gn', {}, set(), set(), [], []
 
         def run(self, text, seed, rate=1.0, noise=None):
             self.texts.append(text)
@@ -228,8 +250,8 @@ def made_up_voice(M, np):
                 start = len(levels)
                 if ch in M.VOWELS:
                     part = [0.0] * long(16)
-                    if seed in self.early and text[i + 1:i + 2] == ' ':
-                        part[-5:-3] = [30.0, 30.0]
+                    if seed in self.gap and text[i + 1:i + 2] == ' ':
+                        part[1:3] = [None, None]
                 elif ch == ' ':
                     part = []
                 elif ch == '—':
@@ -303,32 +325,46 @@ def plain_samples(np):
 
 
 class Runs:
-    """The tool's own run, main(), in this process, with the made-up voice for the model and two stand-in recognisers:
-    which takes of a row it asks for, in which order, which it keeps and what it writes down."""
-    def __init__(self, M, np, tmp):
+    """The tool's own run, main(), in this process, with two stand-in recognisers, and with the made-up voice for the
+    model or, given `voice`, with the model's own: which takes of a row it asks for, in which order, which it keeps
+    and what it writes down."""
+    def __init__(self, M, np, tmp, voice=None, respell=None):
         self.M, self.np, self.tmp, self.n = M, np, tmp, 0
-        self.voice = made_up_voice(M, np)
-        self.respell = os.path.join(ROOT, 'sound', 'respell.json')
+        self.made_up = voice is None
+        self.voice = voice or made_up_voice(M, np)
+        self.respell = respell or os.path.join(ROOT, 'sound', 'respell.json')
 
     def __enter__(self):
-        M = self.M
-        self.real = (M.load_voice, M.load_recognisers, M.made_with, sys.modules.get('soundfile'))
-        M.load_voice = lambda lang: self.voice
+        M, voice = self.M, self.voice
+        self.real = (M.load_voice, M.load_recognisers, M.made_with)
+        M.load_voice = lambda lang: voice
         M.load_recognisers = lambda which: dict(self.ears)
-        M.made_with = lambda: {'torch': 'none: the made-up voice of check/voice-test.py', 'transformers': 'none', 'threads': 0}
-        try:
-            import soundfile          # noqa: F401
-            self.stand_in = False
-        except ImportError:
-            sys.modules['soundfile'] = plain_samples(self.np)
-            self.stand_in = True
+        self.stand_in = False
+        if self.made_up:
+            M.made_with = lambda: {'torch': 'none: the made-up voice of check/voice-test.py', 'transformers': 'none', 'threads': 0}
+            try:
+                import soundfile          # noqa: F401
+            except ImportError:
+                sys.modules['soundfile'] = plain_samples(self.np)
+                self.stand_in = True
+        else:          # the model's own voice, told to remember the take it said last as the made-up one does
+            model_say = voice.say
+
+            def say(sentences, seed, rate=1.0, **more):
+                voice.said.append((seed, more.get('way', 'pause'), rate, bool(more.get('again'))))
+                wave = model_say(sentences, seed, rate, **more)
+                voice.last = (seed, next((c for c in ('onset', 'closure') if c in (more.get('cuts') or [])), 'pause'))
+                return wave
+            voice.say, voice.said, voice.texts = say, [], []
         return self
 
     def __exit__(self, *exc):
         M = self.M
-        M.load_voice, M.load_recognisers, M.made_with = self.real[:3]
+        M.load_voice, M.load_recognisers, M.made_with = self.real
         if self.stand_in:
             del sys.modules['soundfile']
+        if not self.made_up:
+            del self.voice.say, self.voice.said, self.voice.texts
 
     def seeds(self, key, base=0):
         """the row's own seeds → which seed each is: 1 for its first"""
@@ -427,6 +463,8 @@ def part1_takes(M):
         ok(heard == [O1], 'with --tries 1 one take is said and no other (tools/hear-sound.py asks for its takes one at a time)', heard)
         got = [takes('roho', args=['--cut', cut])[0] for cut in (O, P)]
         ok(got == [[O1, O2, O3], [P1, P2, P3]], 'with --cut onset or --cut pause a line has that cut alone, three seeds', got)
+        got = [takes(text, args=['--cut', O])[0] for text in ('ñu', 'heta', 'che róga', 'porã', 'oke')]
+        ok(got == [[O1, O2, O3]] * 3 + [[(1, C), P1, (2, C)], [P1, P2, P3]], 'with --cut onset a short line that opens with ñ, h or ch has the onset cut alone, and a line that cannot have it keeps its usual takes', got)
         heard, kept, asked = takes('roho', fall={2: 0.0})
         ok((heard, asked) == ([O1, P1, P2, P3], [O1, P1, O2, P3]), 'a seed with which the voice says no tap counts as the take after a pause it becomes, and the voice is not asked for that take twice', (heard, asked))
         heard, kept, asked = takes('roho', fall={1: 0.0})
@@ -438,6 +476,18 @@ def part1_takes(M):
         got = runs.run([('check.row', 'roho')], ['--only', 'check.row'])
         ok(got['exit'] == 0 and [t[:2] for t in got['asked']] == [O1] and got['takes'].get('check.row', {}).get('cut') == O,
            'without --verify the line is said once, cut at the onset, and its record says so', (got['exit'], got['asked'], got['takes'].get('check.row')))
+
+        # a take that the record says was cut at the onset is said again so, also where a new take would not be cut there
+        made = runs.run([('check.row', 'roho'), ('check.row.slow', 'roho')], ['--only', 'check.row', 'check.row.slow'])
+        runs.voice.fall = {seed: 0.0 for seed in runs.seeds('check.row')}
+        again = runs.run([('check.row', 'roho'), ('check.row.slow', 'roho')], ['--takes', os.path.join(made['out'], 'takes.json')])
+        fresh = runs.run([('check.row', 'roho')], ['--only', 'check.row'])
+        runs.voice.fall = {}
+        cuts = lambda got: {k: (c.get('cut'), c.get('rate')) for k, c in got['takes'].items()}
+        ok(cuts(made) == cuts(again) == {'check.row': (O, 1.0), 'check.row.slow': (O, M.SLOW[0])} and again['asked'] == [(1, O, 1.0, True), (1, O, M.SLOW[0], True)]
+           and cuts(fresh) == {'check.row': (P, 1.0)},
+           'a line and its slow take that the record says were cut at the onset are said again from the record cut at the onset, also when the level would not let a new take be cut there '
+           '(the same seed said afresh is then cut after a pause)', {'made': cuts(made), 'again': cuts(again), 'asked': again['asked'], 'afresh': cuts(fresh)})
 
         # what a run says of its onset cuts: its own, and those of the takes it tried
         told = lambda got: [line.strip() for line in got['printed'].split('\n') if 'onset cut' in line]
@@ -476,20 +526,22 @@ def part1_wave(M):
     voice = made_up_voice(M, np)
     noise = M.NOISE_WORD
 
-    def onset(words, seed, **more):
+    def onset(words, seed, rate=1.0, **more):
         """the tool's onset cut on the made-up wave → how far the cut lies from the place of the first letter, in ms;
         None when the tool makes no cut; a word when it cannot be asked"""
         try:
-            piece = voice.at_onset(words, seed, 1.0, noise, **more)
+            piece = voice.at_onset(words, seed, rate, noise, **more)
         except TypeError as err:
             return f'not possible ({err})'
         return None if piece is None else (piece[1] - piece[3][0][1]) * 1000 // M.RATE
 
     # a tap that is hardly there: before an r the cut needs a fall of the level, and without one the take is cut after a pause
     voice.fall = {11: 3.5, 12: 2.5, 13: 0.0}
+    voice.texts = []
     got = {x: onset('roho', seed) for seed, x in voice.fall.items()}
     ok(got == {3.5: 10, 2.5: None, 0.0: None}, 'before an r the onset cut is made where the level falls by 3.5 dB, at its quietest 10 ms, and not made where it falls by '
        '2.5 dB or not at all (the model said no tap: the quietest place would be an instant of a steady vowel)', f'the cut, in ms from the place of the r, by the fall in dB: {got}')
+    ok(voice.texts == ["ha upéi he'i ko roho"] * 3, 'and a take without a tap is not said again after the second carrier (the same filler stands before the r there): it is left to the cut after a pause', voice.texts)
     cuts, pause_cuts = [], []
     line = voice.say([['roho']], 12, way='onset', cuts=cuts)
     same = bool(np.array_equal(line, voice.say([['roho']], 12, way='pause', cuts=pause_cuts)))
@@ -505,6 +557,64 @@ def part1_wave(M):
     voice.fall = {21: 0.5}
     got = {words[0]: onset(words, 21) for words in ('guata', "sa'i", 'vosa', 'ñu', 'mante', 'nahániri', 'heta', 'che')}
     ok(all(v == 10 for v in got.values()), 'the other letters are not put to that test (a nasal or an h hardly lowers the level, and for g, s and v it was not shown to tell): their cut is made', got)
+    voice.fall = {}
+
+    # what the voice is given: the carrier, the filler that ends in the line's first vowel, the line; after the first carrier and after the second
+    first, second = "ha upéi he'i", "upéi he'i chupe"
+    fillers = {'rakã': 'upéva', 'reju': 'pe', 'rire': '', "ro'y": 'ko', 'ru': 'aju', 'ryguasu': 'oguapy', 'rãi': 'upéva', 'réra': 'pe'}
+    voice.cramped = {7}
+    got, want = {}, {}
+    for word, filler in fillers.items():
+        voice.texts = []
+        cut = onset(word, 5)
+        got[word] = [list(voice.texts), cut]
+        voice.texts = []
+        cut = onset(word, 7)
+        got[word] += [list(voice.texts), cut]
+        one = ' '.join(x for x in (first, filler, word) if x)
+        want[word] = [[one], 10, [one, ' '.join((second, filler or "he'i", word))], 10]
+    voice.cramped = set()
+    ok(got == want, 'the voice is given the carrier, the filler word that ends in the line\'s own first vowel, and the line («ha upéi he\'i ko ro\'y», no filler before «rire»); where the first carrier '
+       'gives no room it is given the second carrier with the filler too («upéi he\'i chupe he\'i rire»), and the cut is made there', {w: got[w] for w in got if got[w] != want[w]})
+
+    # where the cut falls and how the sound comes in, for every letter the cut is made at
+    notes = numbers_in_the_notes()
+    words = {'v': 'vosa', 'r': 'roho', 'g': 'guata', 's': "sa'i", 'h': 'heta', 'c': 'che', 'ñ': 'ñu', 'm': 'mante', 'n': 'nahániri'}
+    wrong = []
+    for letter, word in words.items():
+        piece = voice.at_onset(word, 3, 1.0, noise)
+        raw, spans = voice.run(voice.texts[-1], 3, 1.0, noise)
+        if piece is None or isinstance(notes, str):
+            wrong.append(f'{word}: ' + ('no cut' if piece is None else notes))
+            continue
+        cut, a, b, marks = piece
+        n = round(notes['windows'][letter][2] * M.RATE)
+        quarter = n // 4
+        level = lambda x: float(np.sqrt((x.astype('float64') ** 2).mean()))
+        start, end = level(cut[a:a + quarter]) / level(raw[a:a + quarter]), level(cut[a + n - quarter:a + n]) / level(raw[a + n - quarter:a + n])
+        facts = {'the cut is at the consonant\'s quietest 10 ms': (a - marks[0][1]) * 1000 // M.RATE == 10,
+                 'the sound comes in from nothing': abs(float(cut[a])) < 1e-6 and start < 0.25,
+                 'it is nearly at its full level at the end of the fade the notes give': 0.75 < end <= 1.0,
+                 'from there on it is the model\'s own sound': bool(np.array_equal(cut[a + n:], raw[a + n:])),
+                 'the clip ends where the word ends': a < b <= len(cut) and marks[-1][2] <= b + 0.02 * M.RATE}
+        wrong += [f'{word}: not so: {what} (cut {(a - marks[0][1]) * 1000 // M.RATE} ms from the letter\'s place, level in the first quarter of the fade {start:.2f}, in the last {end:.2f})' for what, true in facts.items() if not true]
+    ok(not wrong, 'for each of v, r, g, s, h, ch, ñ, m, n: the cut is at the quietest 10 ms of the consonant, the sound fades in from nothing over the length the notes give for the letter, and the rest is the model\'s own', ' | '.join(wrong))
+
+    # the quietest place is not looked for before the middle of the vowel before the line
+    voice.gap = {4}
+    got = (onset('guata', 4), onset('guata', 4, rate=2.0))          # said twice as fast every sound is half as long, the consonant's quietest 10 ms begin 5 ms in
+    voice.gap = set()
+    ok(got == (10, 5), 'a moment of silence in the first half of the vowel before the line, quieter than the consonant, is not where the cut goes: the quietest place is looked for from the middle of that vowel on '
+       '(a vowel of 80 ms, and one of 40 ms that lies whole inside the 40 ms looked in before a g)', f'the cut, in ms from the place of the g: {got}')
+
+    # which lines are cut at the onset when that is the way asked for
+    got = {}
+    for line in ('ñu', 'mante', 'nahániri', 'heta', 'che róga', 'oke', 'porã', 'lája'):
+        cuts = []
+        voice.say([[line]], 3, way=O, cuts=cuts)
+        got[line] = cuts[0]
+    want = {'ñu': O, 'mante': O, 'nahániri': O, 'heta': O, 'che róga': O, 'oke': P, 'porã': P, 'lája': P}
+    ok(got == want, 'asked for at the onset, a line that opens with ñ, m, n, h or ch is cut there, and a line that opens with a vowel, with p or with l is cut after a pause', got)
 
 
 # lines of the course's list (key, which seed) in which the voice said no tap for the r when this was written: 27 December 2026
@@ -610,7 +720,12 @@ def part2(M, tool):
                 continue
             wave, a, b, spans = piece
             place = spans[0][1]                                    # where the model puts the line's first letter
+            carrier = ' '.join(w for w in (M.CARRIER['gn'][0], M.filler_of(line, 0)) if w)
+            raw, raw_spans = voice.run(f'{carrier} {line}', M.seed_of(row['key']), 1.0, M.NOISE_WORD)          # the same utterance, uncut
+            lowest, fall = quietest(M, np, notes, raw, raw_spans, len(carrier))
             facts = {
+                'the cut is at the quietest 10 ms of the stretch the notes say is looked in (the check\'s own arithmetic on the uncut utterance)': a == lowest,
+                'the level falls there by what the notes ask before an r': fall >= notes['fall'].get(letter, 0.0),
                 'the cut is within the window looked in': place - int(before * M.RATE) - 80 <= a <= place + int(after * M.RATE) + 80,
                 'the sound starts from nothing at the cut': abs(float(wave[a])) < 1e-4,
                 'and has faded in after the fade\'s length': float(np.abs(wave[a:a + int(fade * M.RATE) + 400]).max()) > 0.01,
@@ -620,28 +735,46 @@ def part2(M, tool):
             }
             seen.append(f'{line} {(a - place) * 1000 // M.RATE:+d} ms')
             wrong += [f'«{line}»: not so: {what}' for what, true in facts.items() if not true]
-        ok(not wrong, 'a word that opens with each of r, g, s, v, cut at the onset: the cut is in the window looked in, the sound fades in from nothing, the clip holds the word and ends with it (where the cut fell, from the model\'s place for the first letter: ' + ', '.join(seen) + ')', ' | '.join(wrong))
+        ok(not wrong, 'a word that opens with each of r, g, s, v, cut at the onset: the cut is at the quietest 10 ms of the stretch looked in, the sound fades in from nothing, the clip holds the word and ends with it (where the cut fell, from the model\'s place for the first letter: ' + ', '.join(seen) + ')', ' | '.join(wrong))
 
         # --cut onset through the tool, a line and its slow take; then both again from the record that run wrote
-        row = next(r for r in rows if r['voice'] == 'F' and len(r['text'].split()) == 1 and M.spoken(M.prepare(r['text'], 'gn', respell)[0])[:1] == 'r')
+        first_letter = lambda r: M.spoken(M.prepare(r['text'], 'gn', respell)[0])[:1]
+        row = next(r for r in rows if r['voice'] == 'F' and len(r['text'].split()) == 1 and first_letter(r) == 'r')
+        nasal = next(r for r in rows if r['voice'] == 'F' and len(r['text'].split()) == 1 and first_letter(r) == 'ñ')
         listed = os.path.join(tmp, 'list.json')
         with open(listed, 'w', encoding='utf-8') as f:
-            json.dump({'level': 'A1', 'made': 'a check', 'voices': {}, 'files': [row['file']], 'count': 2,
-                       'clips': [dict(row, key='check.one', order=1), dict(row, key='check.one.slow', order=2, slow=True)]}, f, ensure_ascii=False)
+            json.dump({'level': 'A1', 'made': 'a check', 'voices': {}, 'files': [row['file']], 'count': 3,
+                       'clips': [dict(row, key='check.one', order=1), dict(row, key='check.one.slow', order=2, slow=True), dict(nasal, key='check.two', order=3)]}, f, ensure_ascii=False)
         common = ['--manifest', listed, '--respell', os.path.join(trial, 'respell-try.json'), '--silent', 'none']
         first, again = os.path.join(tmp, 'first'), os.path.join(tmp, 'again')
-        code = run_tool(tool, common + ['--out', first, '--only', 'check.one', 'check.one.slow', '--cut', 'onset'], os.path.join(tmp, 'first.log'))
+        code = run_tool(tool, common + ['--out', first, '--only', 'check.one', 'check.one.slow', 'check.two', '--cut', 'onset'], os.path.join(tmp, 'first.log'))
         record = {}
         if code == 0:
             with open(os.path.join(first, 'takes.json'), encoding='utf-8') as f:
                 record = {c['key']: c for c in json.load(f)['clips']}
         one, slow = record.get('check.one', {}), record.get('check.one.slow', {})
+        ok(record.get('check.two', {}).get('cut') == 'onset', f'with --cut onset a word that opens with ñ («{nasal["text"]}») is cut at the onset, and its record says so', record.get('check.two'))
         if ok(code == 0 and one.get('cut') == 'onset' and slow.get('cut') == 'onset' and slow.get('seed') == one.get('seed') and (slow.get('rate') or 1) < 1,
               'with --cut onset a line is cut at the onset, and its slow take is the same take, with the same cut, said more slowly',
               {'exit': code, 'line': {k: one.get(k) for k in ('cut', 'seed', 'rate')}, 'slow': {k: slow.get(k) for k in ('cut', 'seed', 'rate', 'slow_ratio')}}):
             code = run_tool(tool, common + ['--takes', os.path.join(first, 'takes.json'), '--out', again], os.path.join(tmp, 'again.log'))
-            other = [k for k in ('check.one', 'check.one.slow') if not same_clip(sf, np, os.path.join(first, k + '.flac'), os.path.join(again, k + '.flac'))]
-            ok(code == 0 and not other, 'and both are said again from that record, sample for sample', f'exit {code}; differ: {other}')
+            other = [k for k in ('check.one', 'check.one.slow', 'check.two') if not same_clip(sf, np, os.path.join(first, k + '.flac'), os.path.join(again, k + '.flac'))]
+            ok(code == 0 and not other, 'and the three are said again from that record, sample for sample', f'exit {code}; differ: {other}')
+
+        # (3) the order of a row's takes with the model's own voice: the tool's run in this process, two stand-in recognisers that write every take wrong
+        line = M.spoken(M.prepare(row['text'], 'gn', respell)[0])
+        with Runs(M, np, tmp, voice, os.path.join(trial, 'respell-try.json')) as runs:
+            cut_made = [voice.at_onset(line, seed, 1.0, M.NOISE_WORD) is not None for seed in runs.seeds('check.real')]
+            got = runs.run([('check.real', row['text'])], ['--verify', 'both', '--only', 'check.real'])
+        want = []
+        for n in range(3):                       # onset and pause with each seed until three takes are said; an onset cut that cannot be made is that seed's take after a pause
+            for cut in (O if cut_made[n] else P, P):
+                if (n + 1, cut) not in want and len(want) < 3:
+                    want.append((n + 1, cut))
+        want += [(n + 1, P) for n in range(3) if (n + 1, P) not in want]          # then the pause with the seeds it has not had
+        heard = got['rows'].get('check.real', {}).get('heard_in_order')
+        ok(got['exit'] == 0 and heard == want, f'with the model\'s own voice and two stand-in recognisers that write every take wrong, «{line}» has its takes in the order the notes give: ' + ', '.join(f'{cut} {n}' for n, cut in want),
+           (got['exit'], heard))
 
         # a line of the course in which the voice says no tap: asked for at the onset, it is cut after a pause and recorded so
         with open(course[1], encoding='utf-8') as f:
