@@ -120,7 +120,7 @@
         "area": "grammar",
         "label": "Cuál está bien escrita",
         "point": "p1",
-        "q": "Samanta anota cuatro cosas que quiere hacer. ^-se va pegado y sí se lleva el acento^. Solo una está _bien escrita_. ¿Cuál?",
+        "q": "Samanta anota cuatro cosas que quiere hacer. ^-se va pegado, y la sílaba fuerte es la última^. Solo una está _bien escrita_. ¿Cuál?",
         "options": ["ahasé", "ajogua-se", "ajapose", "ajeroky se"],
         "answer": 3,
         "why": [

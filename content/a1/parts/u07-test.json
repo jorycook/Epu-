@@ -93,9 +93,9 @@
  {
   "id": "a1u07t.14", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u07d5.p1",
   "q": "Vicente dice: «A la noche como carne y mandioca.»\nVicente: Pyhare (   ) so'o ha mandi'o.",
-  "options": ["akaru", "a'u", "ho'u", "ha'u"],
+  "options": ["re'u", "a'u", "ho'u", "ha'u"],
   "answer": 4,
-  "explain": "Con la cosa que comés va ha'u: Pyhare ha'u so'o ha mandi'o, «a la noche como carne y mandioca». Akaru es «como», sin decir qué: no lleva la cosa detrás. 'U es un verbo raro: con «yo» es ha'u, con h, y «a'u» no se dice. Y ho'u es «come», de él o de ella: Vicente habla de él mismo."
+  "explain": "Con «yo», 'u es un verbo raro: es ha'u, con h, y «a'u» no se dice. Pyhare ha'u so'o ha mandi'o: «a la noche como carne y mandioca». Re'u es «comés», vos, y ho'u es «come», de él o de ella: Vicente habla de él mismo."
  },
  {
   "id": "a1u07t.15", "kind": "choice", "area": "reading", "label": "Texto corto",

@@ -137,7 +137,7 @@
         "label": "Elegí la forma",
         "point": "p2",
         "q": "(Teresa le avisa a Ana: «Hoy ^no hay^ cebolla.»)\nTeresa: Ko árape (   ) sevói.",
-        "options": ["Noĩi", "Ndaha'éi", "Nahániri", "Ndaipóri"],
+        "options": ["noĩi", "ndaha'éi", "nahániri", "ndaipóri"],
         "answer": 4,
         "why": [
           "Noĩi sale de armar el «no» de la unidad 2 sobre oĩ. No se dice: «no hay» es una palabra aparte.",
