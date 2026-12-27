@@ -9,6 +9,9 @@ onset cut; a take's record written to takes.json and read back with its cut; the
 when it has a take said again; what --cut accepts. Where numpy is at hand it goes on with the tool's own Voice on a
 made-up wave in place of the model's (made_up_voice): a line that opens with r is cut at the onset where the level
 falls and after a pause where the voice says no tap, and a take said again from its record is cut as the record says.
+Then the tool's own run, main(), with that voice and two stand-in recognisers that write what the check tells them
+(Runs): which takes of a row are said under --verify, in which order, when the row has had enough and which take is
+kept; that the cut after a pause gets the seeds it has not had; --tries 1 and 2, --cut, a row without --verify.
 
 Part 2 runs where the voice's cache is (HF_HOME set with the Guarani model in it, torch, numpy and soundfile at
 hand); otherwise it says so in one line and the check stands on part 1. About two minutes. It says again a handful
@@ -252,8 +255,184 @@ def made_up_voice(M, np):
 
         def say(self, sentences, seed, rate=1.0, **more):
             self.said.append((seed, more.get('way', 'pause'), rate, bool(more.get('again'))))
-            return M.Voice.say(self, sentences, seed, rate, **more)
+            wave = M.Voice.say(self, sentences, seed, rate, **more)
+            self.last = (seed, next((c for c in ('onset', 'closure') if c in (more.get('cuts') or [])), 'pause'))          # the take a recogniser is given next
+            return wave
     return MadeUp()
+
+
+class Ear:
+    """A stand-in for a recogniser. For the take the made-up voice said last it writes what the check told it to:
+    `told` is {(seed, cut): text}; for any other take it writes `else_`."""
+    def __init__(self, voice, told, else_):
+        self.voice, self.told, self.else_ = voice, told, else_
+
+    def can(self, lang):
+        return True
+
+    def hear(self, x, lang='gn', pad=0.15):
+        return self.told.get(self.voice.last, self.else_)
+
+
+def plain_samples(np):
+    """A stand-in for the soundfile library where this Python has none: what the tool writes as a clip is kept as its
+    16-bit samples and read back as such. Enough for the tool's run with the made-up voice; no check of a real clip uses it."""
+    import types
+
+    def write(file, x, rate, **how):
+        x = np.asarray(x)
+        raw = (x if x.dtype == np.int16 else np.round(np.clip(x, -1, 1) * 32767).astype(np.int16)).tobytes()
+        if hasattr(file, 'write'):
+            file.write(raw)
+        else:
+            with open(file, 'wb') as f:
+                f.write(raw)
+
+    def read(file, dtype='float32'):
+        if hasattr(file, 'read'):
+            raw = file.read()
+        else:
+            with open(file, 'rb') as f:
+                raw = f.read()
+        x = np.frombuffer(raw, dtype=np.int16)
+        return (x.copy() if dtype == 'int16' else (x / 32768).astype(dtype)), 16000
+    module = types.ModuleType('soundfile')
+    module.write, module.read = write, read
+    return module
+
+
+class Runs:
+    """The tool's own run, main(), in this process, with the made-up voice for the model and two stand-in recognisers:
+    which takes of a row it asks for, in which order, which it keeps and what it writes down."""
+    def __init__(self, M, np, tmp):
+        self.M, self.np, self.tmp, self.n = M, np, tmp, 0
+        self.voice = made_up_voice(M, np)
+        self.respell = os.path.join(ROOT, 'sound', 'respell.json')
+
+    def __enter__(self):
+        M = self.M
+        self.real = (M.load_voice, M.load_recognisers, M.made_with, sys.modules.get('soundfile'))
+        M.load_voice = lambda lang: self.voice
+        M.load_recognisers = lambda which: dict(self.ears)
+        M.made_with = lambda: {'torch': 'none: the made-up voice of check/voice-test.py', 'transformers': 'none', 'threads': 0}
+        try:
+            import soundfile          # noqa: F401
+            self.stand_in = False
+        except ImportError:
+            sys.modules['soundfile'] = plain_samples(self.np)
+            self.stand_in = True
+        return self
+
+    def __exit__(self, *exc):
+        M = self.M
+        M.load_voice, M.load_recognisers, M.made_with = self.real[:3]
+        if self.stand_in:
+            del sys.modules['soundfile']
+
+    def seeds(self, key, base=0):
+        """the row's own seeds → which seed each is: 1 for its first"""
+        return {self.M.seed_of(key, base, n): n + 1 for n in range(12)}
+
+    def run(self, rows, args, told=None, else_=None, out=None, ears=2):
+        """One run of the tool on rows (key, text) of a list made here. `told`: {key: {(which seed, cut): what the two
+        recognisers write of that take}}; of any other take both write `else_[key]`, or the line without its first
+        letter → {'exit', 'printed', 'asked': the takes asked of the voice as (which seed, way, rate, again), 'rows':
+        the report's rows by key, 'takes': the folder's record by key, 'out'}"""
+        import contextlib
+        import io
+        M = self.M
+        self.n += 1
+        out = out or os.path.join(self.tmp, f'run{self.n}')
+        listed = os.path.join(self.tmp, f'list{self.n}.json')
+        with open(listed, 'w', encoding='utf-8') as f:
+            json.dump({'level': 'A1', 'made': 'a check', 'voices': {}, 'files': ['check.js'], 'count': len(rows),
+                       'clips': [dict({'key': key, 'voice': 'F', 'text': text, 'es': '', 'lang': 'gn', 'where': 'a check', 'file': 'check.js', 'order': i + 1}, **({'slow': True} if key.endswith('.slow') else {}))
+                                 for i, (key, text) in enumerate(rows)]}, f, ensure_ascii=False)
+        base = int(args[args.index('--seed') + 1]) if '--seed' in args else 0
+        number, wrote = {}, [{}, {}]
+        for key, text in rows:
+            mine = self.seeds(key[:-len('.slow')] if key.endswith('.slow') else key, base)
+            number.update(mine)
+            said = M.spoken(M.prepare(text, 'gn', M.load_respell(self.respell))[0])
+            for (n, cut), heard in ((told or {}).get(key) or {}).items():
+                seed = next(sd for sd, k in mine.items() if k == n)
+                for ear, text_heard in zip(wrote, heard if isinstance(heard, tuple) else (heard, heard)):
+                    ear[(seed, cut)] = text_heard
+            self.else_ = (else_ or {}).get(key, said[1:])
+        self.ears = {name: Ear(self.voice, wrote[i], self.else_) for i, name in list(enumerate(('ivan', 'mms')))[:ears]}
+        self.voice.said, self.voice.texts = [], []
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed), contextlib.redirect_stderr(printed):
+            try:
+                code = M.main(['--manifest', listed, '--respell', self.respell, '--silent', 'none', '--out', out] + list(args))
+            except SystemExit as err:
+                code = err.code
+            except Exception as err:  # noqa: BLE001 — a tool that cannot do what is asked: the check says so
+                code = f'{type(err).__name__}: {err}'
+        got = {'exit': code, 'printed': printed.getvalue(), 'out': out, 'rows': {}, 'takes': {},
+               'asked': [(number.get(seed, seed), way, rate, again) for seed, way, rate, again in self.voice.said]}
+        for name, into in (('tts-report.json', 'rows'), ('takes.json', 'takes')):
+            if os.path.exists(os.path.join(out, name)):
+                with open(os.path.join(out, name), encoding='utf-8') as f:
+                    got[into] = {c['key']: c for c in json.load(f)['clips']}
+        for row in got['rows'].values():
+            row['heard_in_order'] = [(number.get(t['seed'], t['seed']), t['cut']) for t in row.get('tried') or []]
+            row['kept'] = (number.get(row.get('seed'), row.get('seed')), row.get('cut'), row.get('take'))
+        return got
+
+
+def part1_takes(M):
+    print('== part 1, the takes of a row: the tool\'s own run with the made-up voice and stand-in recognisers (numpy, no model)')
+    try:
+        import numpy as np
+    except ImportError:
+        print('  skipped: this Python has no numpy')
+        return
+    with tempfile.TemporaryDirectory() as tmp, Runs(M, np, tmp) as runs:
+        if runs.stand_in:
+            print('  ..   this Python has no soundfile: the clips of this part are kept as plain samples by a stand-in for it')
+        verify = ['--verify', 'both']
+
+        def takes(text, told=None, args=(), key='check.row', fall=None, else_=None):
+            """one row through --verify → (the takes heard, in order, as (which seed, cut); the take kept as (which
+            seed, cut, its number among the takes); the takes asked of the voice as (which seed, way))"""
+            runs.voice.fall = {seed: fall[n] for seed, n in runs.seeds(key).items() if n in (fall or {})}
+            got = runs.run([(key, text)], verify + ['--only', key] + list(args), {key: told or {}}, {key: else_} if else_ else None)
+            row = got['rows'].get(key)
+            if got['exit'] != 0 or row is None:
+                return f'the run ended with {got["exit"]}: ' + got['printed'].strip().split('\n')[-1][:200], None, None
+            return row['heard_in_order'], row['kept'], [t[:2] for t in got['asked']]
+
+        # the order of a row's takes, and when it ends
+        O1, P1, O2, P2, O3, P3 = (1, O), (1, P), (2, O), (2, P), (3, O), (3, P)
+        heard, kept, asked = takes('roho')
+        ok(heard == [O1, P1, O2, P2, P3], 'a short line that opens with r, when no recogniser writes any take right: onset and pause with the first seed, onset with the second, '
+           'and then the cut after a pause with the seeds it has not had, the second and the third (every take the line had before the onset cut was there is still tried)', heard)
+        heard, kept, asked = takes('roho', {P2: 'roho'})
+        ok((heard, kept) == ([O1, P1, O2, P2], (2, P, 4)), 'a line whose one good take is the second seed cut after a pause (kept before the onset cut was there) is kept with that take', (heard, kept))
+        heard, kept, asked = takes('roho', {O2: ('róho', 'rohó')})
+        ok((heard, kept) == ([O1, P1, O2], (2, O, 3)), 'when both recognisers write the letters of one of the three takes, no other take is said', (heard, kept))
+        heard, kept, asked = takes('roho', {O2: ('roho', 'oho')})
+        ok(heard == [O1, P1, O2, P2, P3] and kept == (2, O, 3), 'when one recogniser alone writes a take right, the cut after a pause still gets its other seeds, and the better take stays', (heard, kept))
+        heard, kept, asked = takes('roho', {O1: 'roho'})
+        ok((heard, kept) == ([O1], (1, O, 1)), 'a first take that both write exactly is the only one', (heard, kept))
+        heard, kept, asked = takes('roho', args=['--tries', '2'])
+        ok(heard == [O1, P1, P2], 'with --tries 2: onset and pause with the first seed, then the pause with the second', heard)
+        heard, kept, asked = takes('roho', args=['--tries', '1'])
+        ok(heard == [O1], 'with --tries 1 one take is said and no other (tools/hear-sound.py asks for its takes one at a time)', heard)
+        got = [takes('roho', args=['--cut', cut])[0] for cut in (O, P)]
+        ok(got == [[O1, O2, O3], [P1, P2, P3]], 'with --cut onset or --cut pause a line has that cut alone, three seeds', got)
+        heard, kept, asked = takes('roho', fall={2: 0.0})
+        ok((heard, asked) == ([O1, P1, P2, P3], [O1, P1, O2, P3]), 'a seed with which the voice says no tap counts as the take after a pause it becomes, and the voice is not asked for that take twice', (heard, asked))
+        heard, kept, asked = takes('roho', fall={1: 0.0})
+        ok((heard, asked) == ([P1, O2, P2, P3], [O1, O2, P2, P3]), 'the same when it is the first seed', (heard, asked))
+        got = {text: takes(text)[0] for text in ('porã', 'oke', 'ñu', 'roho ko távape', 'kesu ha so\'o')}
+        want = {'porã': [(1, C), P1, (2, C)], 'oke': [P1, P2, P3], 'ñu': [P1, P2, P3], 'roho ko távape': [P1, P2, P3], 'kesu ha so\'o': [P1, (1, C), P2]}
+        ok(got == want, 'the other kinds of line have the takes they had: a word run in, a word that opens with a vowel or with ñ, a line of three words', {k: v for k, v in got.items() if v != want[k]})
+        runs.voice.fall = {}
+        got = runs.run([('check.row', 'roho')], ['--only', 'check.row'])
+        ok(got['exit'] == 0 and [t[:2] for t in got['asked']] == [O1] and got['takes'].get('check.row', {}).get('cut') == O,
+           'without --verify the line is said once, cut at the onset, and its record says so', (got['exit'], got['asked'], got['takes'].get('check.row')))
 
 
 def part1_wave(M):
@@ -478,6 +657,7 @@ def main():
     part1(M, H, hear)
     if all(hasattr(M, n) for n in ('ways_to_try', 'ONSET')):
         part1_wave(M)
+        part1_takes(M)
         part2(M, tool)
     print(f'\n{counts["ok"]} checks passed, {counts["fail"]} failed')
     print('VOICE TEST ' + ('PASS' if not counts['fail'] else 'FAIL'))

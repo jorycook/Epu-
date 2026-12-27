@@ -100,7 +100,11 @@ cut off. Three cuts (Voice.say):
     Where the voice says no tap for an r the level does not fall, the quietest 5 ms are an instant of a steady vowel and
     there is nothing to cut at: a line that opens with r is cut at the onset only where the level at the cut lies 3 dB
     under the loudest 10 ms on both sides, and otherwise after a pause, with the same seed, and recorded so
-    (ONSET_FALL). Tried first for these lines, seed by seed, and after a pause second. Measured with this tool on 42 such lines, three tries: 2 left out against
+    (ONSET_FALL). Tried first for these lines, seed by seed, and after a pause second; when the tries are used up
+    (three: onset and pause with the first seed, onset with the second) and a recogniser still writes wrong letters in
+    the best take, the cut after a pause gets the seeds it has not had (the second and the third): every take the
+    line had before this cut was there is still tried, unless both recognisers already write the letters of one.
+    Measured with this tool on 42 such lines, three tries: 2 left out against
     8, and 24 with a take both recognisers hear right against 13; the 196 other short lines of the sample come out the
     same take for take. The price is the run-in cut's: the word is lower and shorter (median 101 Hz and 0.47 s against
     130 Hz and 0.58 s). --cut onset (with --only) says a short line that opens with ñ, m, n, h or ch with it too; it is
@@ -124,7 +128,8 @@ character error rate (CER) against the text that was said:
   mms   facebook/mms-1b-all, adapter grn (3.9 GB, about 5 GB of memory): from the same project and data as the voice,
         so it flatters it (6.5 % on the same real speech). Spanish lines are judged by its spa adapter alone.
 With --tries N (3 under --verify), a clip that is not heard as written is said again (the other cut, then the next
-seed) and the best take is kept, a take heard as the other word of its sound pair counting as the worst. Then --verify
+seed) and the best take is kept, a take heard as the other word of its sound pair counting as the worst. A line that
+is tried at the onset first can have up to half as many takes again, cut after a pause (above); --tries 1 is one take. Then --verify
 leaves out by itself (left_out_by_ear) every Guarani clip of one or two words that a learner hears on its own and that
 both recognisers hear with wrong letters, with the other word of its pair; the clips go to <out>/left-out/ for a
 listener, the rows leave <out>/manifest.json, and sound/silent.json's "keep" frees one once a person has heard it. It
@@ -1162,7 +1167,8 @@ def parse_args(argv=None):
     p.add_argument('--verify', nargs='?', const='auto', default='', choices=['auto', 'both', 'ivan', 'mms'],
                    help='send every clip back through the recognisers in the cache (both by default), keep the best of --tries takes, leave out '
                         'the short clips both hear wrong, and write tts-report.csv and .json')
-    p.add_argument('--tries', type=int, default=0, help='with --verify: how many seeds to try for a clip that is not heard as written (default 3)')
+    p.add_argument('--tries', type=int, default=0, help='with --verify: how many takes to try for a clip that is not heard as written (default 3); a short line that '
+                                                         'is tried at the onset first then has the cut after a pause with the seeds it has not had')
     p.add_argument('--takes', default='', help='the takes.json (or tts-report.json) of an earlier run: its seeds are used again and what it left out stays out, '
                                                'so the same clips come out without the recognisers')
     p.add_argument('--seed', type=int, default=0, help='added to every clip\'s own seed: another number, another take of everything')
@@ -1502,7 +1508,7 @@ def main(argv=None):
         else:
             if lang not in engines:
                 engines[lang] = load_voice(lang)
-            base_body = None
+            base_body, pause_too = None, []
             if given:
                 takes_to_try = [(given['clips'][key]['seed'], way_of(given['clips'][key]), given['clips'][key].get('rate') or (SLOW[0] if slow else 1.0))]
             elif base:
@@ -1521,13 +1527,25 @@ def main(argv=None):
                 own = [seed_of(base_key or key, a.seed, n) for n in range(tries + 2)]
                 ways = ways_to_try(opens, short, a.cut)
                 takes_to_try = [(sd, way, SLOW[0] if slow else 1.0) for sd in own for way in ways]
+                # A line that is tried at the onset first has had the cut after a pause with half of its seeds when its
+                # tries are used up (onset 1, pause 1, onset 2), and before the onset cut was there it had it with all
+                # of them: a line whose one good take was pause 2 or pause 3 would be lost. So, for as long as a
+                # recogniser writes wrong letters in the best take, the cut after a pause then gets the seeds of those
+                # tries that it has not had. Not with --tries 1, which asks for one take (tools/hear-sound.py).
+                if ways == ['onset', 'pause'] and tries > 1:
+                    pause_too = [(sd, 'pause', SLOW[0] if slow else 1.0) for sd in own[:tries]]
             again = bool(given or base)          # the take a record names (--takes, the slow take of a line): cut the way the record says
             tried = set()
             n = -1
             tried_takes = []
-            for seed, way, rate in takes_to_try:
-                if best is not None and (best.get('too_fast') is False or (n + 1 >= tries and not best.get('too_fast'))):
-                    break                        # a slow take that is slow enough; or the takes --tries allows (the extra ones are for a cut that was not clean)
+            for i, (seed, way, rate) in enumerate(takes_to_try + pause_too):
+                if i >= len(takes_to_try):
+                    if best is None or not best['letters_wrong']:
+                        break                    # both recognisers write the line's letters (or nothing could be said, or nothing heard)
+                elif best is not None and (best.get('too_fast') is False or (n + 1 >= tries and not best.get('too_fast'))):
+                    continue                     # a slow take that is slow enough; or the takes --tries allows (the extra ones are for a cut that was not clean)
+                if (seed, way, rate) in tried:
+                    continue                     # this seed's take after a pause is there: its other cut was asked for and could not be made
                 cuts, marks = [], []
                 try:
                     raw = engines[lang].say(sentences, seed, rate, way=way, cuts=cuts, marks=marks, again=again)

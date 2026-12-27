@@ -434,7 +434,7 @@ run-in word sounds like a word said alone is on the listener's list.
 model opens it badly: the recognisers wrote *vosa* «mosa», *viru* «miru», *gueteri* «mueteri», *guata* «guasa» and
 «yguasa», *guampa* «yguampa», *ryguasu* «ndayguasu», *ro'y* «loy», *roho* «yoho» and «loho», *sa'i* «ssa'i». A line of
 one or two words that opens with one of these four letters is therefore tried a third way first, seed by seed, and
-after a pause second. The line is said right after the carrier, with no dash, and between the carrier and the line
+after a pause second («Takes and seeds» has the order of the takes). The line is said right after the carrier, with no dash, and between the carrier and the line
 stands a filler word that ends in the line's own first vowel: a «upéva», e «pe», o «ko», u «aju», y «oguapy», and none
 for i, because «ha upéi he'i» ends in i itself (a nasal or accented vowel counts as its plain vowel). *roho* is said as
 «ha upéi he'i ko roho», *reju* as «ha upéi he'i pe reju». The cut is at the quietest 5 ms near the place the model's
@@ -576,9 +576,15 @@ the 47 are heard worse, 18 as well and 7 better (14.9 % and 6.6 % against 12.5 %
 same 46 Guarani lines); each of the 47 has the seed of its normal take, and no lesson gained or lost a slower version.
 
 **Takes and seeds.** Each clip's first seed is the CRC-32 of its key. With `--verify` a clip that is not heard as
-written is said again, up to three takes in all (for a line that opens with p, t, k or j: the other cut with the same
-seed, then the next seed), and the best take is kept; a take heard as the other word of its sound pair counts as the
-worst. Every take that was heard is in `tts-report.json`, and the seed and the cut of the one that was kept are in
+written is said again, up to three takes in all (for a line that opens with p, t, k or j, and for a line of one or two
+words that opens with v, g, r or s: the other cut with the same seed, then the next seed), and the best take is kept;
+a take heard as the other word of its sound pair counts as the worst. A line that is tried at the onset first has had
+the cut after a pause with one seed only when its three takes are said (onset and pause with the first seed, onset
+with the second), where it had it with all three before the onset cut was there. So when a recogniser still writes
+wrong letters in the best of the three, the cut after a pause is said with the second seed and with the third as
+well: five takes at most, and every take the line had before is still tried unless both recognisers already write
+the letters of one. With `--tries 2` the takes are onset and pause with the first seed and then the pause with the
+second; `--tries 1` is one take and no other, which is how `tools/hear-sound.py` asks for a take again. Every take that was heard is in `tts-report.json`, and the seed and the cut of the one that was kept are in
 `takes.json`, also for a clip that a later run finds in the folder and does not say again. `--takes` says the same takes
 again without the recognisers: 131 clips of the final folder made again that way (every slow take, 26 run-in takes, the
 man's lines with their own pitch) came out the same files, byte for byte. On another machine, or with another thread
