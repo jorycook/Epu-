@@ -1585,7 +1585,10 @@ def main(argv=None):
                 # The best take: the lowest score; of two with the same score, the one that fewer recognisers write with
                 # wrong letters (the score is CERs added up, and there a missing acute weighs as much as a wrong first
                 # letter: «Tejú tapa chendive» and «reju tapa chendive» were equal for «Rejútapa chendive?»); then the first.
-                if best is None or (take['score'], len(take['letters_wrong'])) < (best['score'], len(best['letters_wrong'])):
+                # The scores are compared to nine places: the CERs of a line are fractions of one length, and two sums
+                # that are the same fraction can differ in the last bit (2/5 + 1/5 is 0.6000000000000001, 3/5 + 0/5 is
+                # 0.6: for «ramói» that bit chose the fourth take over the first, each written wrong by one recogniser).
+                if best is None or (round(take['score'], 9), len(take['letters_wrong'])) < (round(best['score'], 9), len(best['letters_wrong'])):
                     best = take
                 if take['score'] == 0 and not base_body:
                     break

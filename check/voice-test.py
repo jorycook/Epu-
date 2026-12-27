@@ -449,6 +449,15 @@ def part1_takes(M):
         heard, kept, asked = takes('roho', {O1: ('roho', 'loho'), P1: ('róho', 'roho')})
         ok((heard, kept) == ([O1, P1, O2], (1, P, 2)), 'of two takes with the same score (one letter off in each: a wrong first letter for one recogniser in the first, a missing acute in the second) '
            'the one that fewer recognisers write with wrong letters is kept, and the row has then had enough', (heard, kept))
+        # scores that are the same fraction and not the same floating-point number: 2/5 + 1/5 gives 0.6000000000000001, 3/5 + 0/5 gives 0.6
+        two_and_one, three_and_none, both_right = ('tamoi', 'ramoi'), ('ndamoi', 'ramói'), ('ra moi', 'ramoi')
+        sums = [sum(M.cer('ramói', h)[0] / M.cer('ramói', h)[1] for h in pair) for pair in (two_and_one, three_and_none, both_right)]
+        ok(sums[0] == sums[2] != sums[1] and abs(sums[0] - sums[1]) < 1e-9, 'the made-up hearings of the next two checks add up to three letters of five each, and the sums differ in their last bit as floating-point numbers', sums)
+        heard, kept, asked = takes('ramói', {O1: two_and_one, P2: three_and_none})
+        ok((heard, kept) == ([O1, P1, O2, P2, P3], (1, O, 1)), 'two takes whose error rates add up to the same (two letters and one of five in the first, three and none in the later one), each written wrong by one recogniser, '
+           'are equal, and the first is kept: the last bit of a floating-point sum does not choose the take', (heard, kept))
+        heard, kept, asked = takes('ramói', {O1: three_and_none, P1: both_right})
+        ok((heard, kept) == ([O1, P1, O2], (1, P, 2)), 'and of two such takes the one that both recognisers write with the right letters is kept, though its sum is the larger by that last bit', (heard, kept))
         heard, kept, asked = takes('roho', {P2: 'roho'})
         ok((heard, kept) == ([O1, P1, O2, P2], (2, P, 4)), 'a line whose one good take is the second seed cut after a pause (kept before the onset cut was there) is kept with that take', (heard, kept))
         heard, kept, asked = takes('roho', {O2: ('róho', 'rohó')})
