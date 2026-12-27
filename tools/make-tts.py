@@ -725,6 +725,42 @@ def rubberband(x, semitones):
     return y
 
 
+def filler_of(words, nth=0):
+    """the word that stands between the nth carrier and a line cut at its onset: it ends in the line's own first vowel
+    ('' when the carrier ends in that vowel itself, or the line has no vowel)"""
+    first = next((PLAIN_VOWEL.get(ch, ch) for ch in words if PLAIN_VOWEL.get(ch, ch) in 'aeiouy'), '')
+    return FILLER.get(first, '') or (FILLER_I[nth] if first == 'i' else '')
+
+
+def shape_of(sentences, lang):
+    """a row as the voice is given it → (short: one Guarani sentence of one or two words; opens: the first letter of each
+    of its sentences, [] for a Spanish row)"""
+    short = lang == 'gn' and len(sentences) == 1 and len(spoken(sentences).split()) <= 2
+    return short, ([' '.join(sn)[0] for sn in sentences] if lang == 'gn' else [])
+
+
+def ways_to_try(opens, short, cut=''):
+    """the cuts each seed of a row is tried with, in order. `opens`: the first letter of each of its sentences as the voice
+    is given them ([] for a Spanish row); `short`: one Guarani sentence of one or two words; `cut`: --cut.
+    A line that opens with p, t, k or j can be cut two ways: the run-in cut first for a line of one or two words (measured
+    on those: both recognisers hear wrong letters in 13 takes of 156, against 31 after a pause), second for a longer one.
+    A line of one or two words that opens with v, g, r or s is tried with the onset cut first and after a pause second
+    (measured on those: no recogniser right in 12 takes of 82, against 38 after a pause). --cut names the one cut to
+    try where the line has it: 'onset' for any short line that opens with a letter of ONSET; a line that does not have
+    the cut asked for keeps its usual ways."""
+    ways = ['pause'] if not any(c in RUN_IN for c in opens) else (['closure', 'pause'] if short and opens[0] in RUN_IN else ['pause', 'closure'])
+    if short and opens[0] in ONSET_FIRST:
+        ways = ['onset', 'pause']
+    if cut == 'onset':
+        return ['onset'] if short and opens[0] in ONSET else ways
+    return [way for way in ways if way == cut] or ways if cut else ways
+
+
+def way_of(take):
+    """how a recorded take was cut → the way to say it again"""
+    return take.get('cut') if take.get('cut') in ('closure', 'onset') else 'pause'
+
+
 class Voice:
     """One MMS-TTS model (VITS, through transformers) with a hook on its duration predictor: every utterance comes with
     the model's own alignment, which is what the carrier is cut off with and what the pauses are set by."""
@@ -831,9 +867,8 @@ class Voice:
         is kept of it is heard as a vowel («iroho», «oroho»). Measured in sound/VOICE.md, «The onset cut»."""
         np = np_()
         before, after, fade = ONSET[words[0]]
-        first = next((PLAIN_VOWEL.get(ch, ch) for ch in words if PLAIN_VOWEL.get(ch, ch) in 'aeiouy'), '')
         for nth, carrier in enumerate(CARRIER[self.lang][:2]):
-            filler = FILLER.get(first, '') or (FILLER_I[nth] if first == 'i' else '')
+            filler = filler_of(words, nth)
             if filler:
                 carrier = carrier + ' ' + filler
             wave, spans = self.run(f'{carrier} {words}', seed, rate, noise)
@@ -1397,10 +1432,6 @@ def main(argv=None):
         return {'heard': heard, 'cer': rates, 'as_partner': wrong, 'letters_wrong': off, 'score': sum(rates.values()) + len(wrong) + (1 if all_off else 0),
                 'partner': other['text'] if other else ''}
 
-    def way_of(take):
-        """how a recorded take was cut → the way to say it again"""
-        return take.get('cut') if take.get('cut') in ('closure', 'onset') else 'pause'
-
     def normal_take(key):
         """for a slow take: the key of the take at the normal rate it is the slow version of, and that take's row (this
         run's, or the folder's from an earlier run: its seed, its cut, its pitch) or None when there is none"""
@@ -1425,7 +1456,7 @@ def main(argv=None):
         path = clip(key)
         slow = is_slow(r)
         said = said_of[key]
-        short = lang == 'gn' and len(sentences) == 1 and len(said.split()) <= 2
+        short, opens = shape_of(sentences, lang)
         placed = key in in_two_voices and r['voice'] in TOWARDS and VOICES[r['voice']]['lang'] == lang and len(said.split()) >= 3 and r['voice'] not in own_pitch
         base_key, base = normal_take(key) if slow else (None, None)
         best, last = None, ''
@@ -1452,20 +1483,10 @@ def main(argv=None):
                 base_body = body(normal_marks)
                 takes_to_try = [(base['seed'], way_of(base), rate) for rate in SLOW]
             else:
-                # Each seed is another take. A line that opens with p, t, k or j can also be cut two ways (Voice.say): both
-                # are tried with a seed before the next seed, the run-in cut first for a line of one or two words (measured
-                # on those: both recognisers hear wrong letters in 13 takes of 156, against 31 after a pause). A line of
-                # one or two words that opens with v, g, r or s is tried with the onset cut first and after a pause second
-                # (measured on those: no recogniser right in 12 takes of 82, against 38 after a pause).
+                # Each seed is another take, and a line that can be cut two ways (ways_to_try) is tried both ways with a
+                # seed before the next seed.
                 own = [seed_of(base_key or key, a.seed, n) for n in range(tries + 2)]
-                opens = [' '.join(sn)[0] for sn in sentences] if lang == 'gn' else []
-                ways = ['pause'] if not any(c in RUN_IN for c in opens) else (['closure', 'pause'] if short and opens[0] in RUN_IN else ['pause', 'closure'])
-                if short and opens[0] in ONSET_FIRST:
-                    ways = ['onset', 'pause']
-                if a.cut == 'onset':
-                    ways = ['onset'] if short and opens[0] in ONSET else ways          # the onset cut alone, for a short line it can serve
-                elif a.cut:
-                    ways = [way for way in ways if way == a.cut] or ways          # the one cut asked for, where the line has it
+                ways = ways_to_try(opens, short, a.cut)
                 takes_to_try = [(sd, way, SLOW[0] if slow else 1.0) for sd in own for way in ways]
             tried = set()
             n = -1
