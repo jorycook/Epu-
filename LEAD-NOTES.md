@@ -1178,3 +1178,28 @@ make-sound.mjs and hear-sound.py as in the line. Before that, the 5-seed count f
   into epua-design → rebase units-6-8 on it → unit 7's voice run in /home/user/epu-u6 (quiet machine) + V's candidate
   clips → notes → page reading (STEPS.md) → PAGES → dist-land → 13 suites → docs → push → live-test → canvas.
   Unit 8's writing only after that, with what the week leaves (it resumes from its journal after the reset).
+
+## 07:32 UTC 27 Dec (clock read) — UNIT 7's PAGES ARE PLACED (workflow wf_fe11ce39-1f9, 3 agents, 368 k tokens, 22 min); V's REPAIRER MEASURES
+- Page reading: readers and lesson agree on 66 of 68 ($SPR/unit-07/w4/table.json, result.json). The other two named a
+  page of an earlier unit, which the readers' folder did not hold. MY RULING after reading both pages against the
+  brief: a1u07d2.d3 (ko/amo/umi/pe) → its day's own p1 (changed in content/a1/parts/u07-d2.json; the sound list is
+  what it was); a1u07d1.d5 (Itaugua + pe) KEEPS a1u03d5.p2 (the brief's own example; precedent a1u04d3.d5).
+  check/flows-test.js has the 68 entries with their comment (PAGES now 177 entries); the brief says «in unit 7 one».
+  Commit b979232 on units-6-8, backed up (epua-wip/units = b979232). ONLY=W is still to run on a build with unit 7.
+- units-6-8 = b979232 = ac9f139 + 4b632d9 (voice lists) + 8785dd2 (blind export) + b979232 (pages).
+  `git merge-tree --write-tree imp-V units-6-8` is clean (exit 0) with imp-V at a83f214.
+- V's repairer (still running; imp-V = a83f214, backed up as epua-wip/imp4): 7612cb2 C1 quiet test (r only,
+  ONSET_FALL 3 dB), 33330d7 C2 the pause gets its other seeds back, 1b0fc00 C2b tie-break by the number of
+  recognisers that write wrong letters (changes what a --redo keeps in 13 of 782 rows; none is said again), b1b10a0
+  C3 count per run, dcd730c C4 the check (46 broken copies all fail), a83f214 C6 scores compared to nine places.
+  Its held-out table (tool b1b10a0): 58 rows: left out 10 before / 9 as built / 5 repaired; both right 23 / 26 / 33;
+  lost 0 / 4 / 0; worse 0 / 8 / 0; takes 153 / 148 / 203. Unit 7's 8 rows: out 2 / 0 / 0; both right 3 / 4 / 7.
+  It also ran node check/sound-test.js in the worktree: 103 ok.
+- THE ORDER OF CUTS, my thinking so far (decide on the repairer's per-letter table): the run-in cut is already tried
+  FIRST for short p/t/k/j lines on the same kind of evidence, and its takes are lower and shorter too (93 in the
+  folder), so «onset first» has a precedent; with the repair no held-out row is worse or lost. If r and v show no
+  loss per letter, ACCEPT the repaired tool as it is and put the suspicions (v: the filler's vowel written by the
+  large recogniser in 11 of 50 onset takes; s: a weaker, shorter hiss; g: part of the closure cut; pair words with
+  different cuts) on the native listener's list. The alternative (pause first, onset second, both over three seeds)
+  is a superset of takes and can only do as well by the recognisers; it costs new figures and a changed check.
+- USAGE 07:32: out 3.36 M, cw 11.4 M, cr 449 M = about 380 of ~583. 203 left.
