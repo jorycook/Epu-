@@ -2769,6 +2769,657 @@
      ]
     ]
    }
+  },
+  "5": {
+   "title": "Tereré y comida paraguaya",
+   "mission": "a1u07d5.p2.x0",
+   "grammar": {
+    "points": [
+     {
+      "id": "a1u07d5.p1",
+      "form": "ha'u · re'u · ho'u",
+      "gloss": "como, tomo · comés, tomás · come, toma",
+      "connect": [
+       {
+        "pos": "'u es comer o tomar ALGO. Es un verbo raro: con «yo» es ha'u y con «él» o «ella» es ho'u, los dos con h",
+        "rule": "{ha}'u · {re}'u · {ho}'u"
+       },
+       {
+        "pos": "Akaru (unidad 2) es comer sin decir qué. Ha'u pide la cosa",
+        "rule": "{Akaru} ógape. · {Ha'u} chipa."
+       },
+       {
+        "pos": "Con -se (día 3), «quiero comer» o «quiero tomar». Para preguntar, la -pa va después de -se",
+        "rule": "ha'u + se → {ha'use} · re'u + se + pa → {re'usépa}?"
+       },
+       {
+        "pos": "Con el «no» de la unidad 2, «no como» es nda'úi: ahí la h no está",
+        "rule": "{nda'úi} · {Nda'úi} so'o."
+       }
+      ],
+      "examples": [
+       {
+        "gn": "{Ha'u} chipa pyhareve.",
+        "es": "Como chipá a la mañana.",
+        "parts": [
+         [
+          "ha'u",
+          "como, tomo"
+         ],
+         [
+          "chipa",
+          "chipá"
+         ],
+         [
+          "pyhareve",
+          "a la mañana"
+         ]
+        ]
+       },
+       {
+        "gn": "Mba'épa {re'u}?",
+        "es": "¿Qué comés?",
+        "parts": [
+         [
+          "mba'épa",
+          "¿qué?"
+         ],
+         [
+          "re'u",
+          "comés, tomás"
+         ]
+        ]
+       },
+       {
+        "gn": "{Ha'u}se mbeju.",
+        "es": "Quiero comer mbeyú.",
+        "parts": [
+         [
+          "ha'u",
+          "como"
+         ],
+         [
+          "-se",
+          "querer"
+         ],
+         [
+          "mbeju",
+          "mbeyú"
+         ]
+        ]
+       },
+       {
+        "gn": "Tania {ho'u} sópa.",
+        "es": "Tania come sopa paraguaya.",
+        "parts": [
+         [
+          "ho'u",
+          "come, toma"
+         ],
+         [
+          "sópa",
+          "sopa paraguaya"
+         ]
+        ]
+       },
+       {
+        "gn": "Moisés: {Re'u}sépa chipa guasu?\nAna: {Ha'u}se. Heterei!",
+        "es": "Moisés: ¿Querés comer chipa guasú?\nAna: Quiero. ¡Es riquísimo!",
+        "parts": [
+         [
+          "re'u",
+          "comés"
+         ],
+         [
+          "-se",
+          "querer"
+         ],
+         [
+          "-pa",
+          "pregunta"
+         ],
+         [
+          "chipa guasu",
+          "chipa guasú"
+         ],
+         [
+          "ha'use",
+          "quiero comer"
+         ],
+         [
+          "heterei",
+          "riquísimo"
+         ]
+        ]
+       }
+      ],
+      "watch": {
+       "note": "Los otros verbos llevan a- con «yo», y uno arma a'u. Pero 'u es raro: es ha'u, con h. El otro tropiezo es Akaru chipa: akaru no lleva la cosa detrás; con la cosa va ha'u. En la mesa vas a oír He'u!: «comé», «tomá».",
+       "bad": "A'u chipa.",
+       "good": "Ha'u chipa."
+      }
+     },
+     {
+      "id": "a1u07d5.p2",
+      "form": "ja'u · ro'u · pe'u · Jaterere!",
+      "gloss": "comemos (vos y yo) · comemos (sin vos) · ustedes comen · ¡tomemos tereré!",
+      "connect": [
+       {
+        "pos": "Con «nosotros» y con «ustedes» el verbo vuelve a ser regular: la persona de siempre, sin h",
+        "rule": "{ja}'u · {ro}'u · {pe}'u"
+       },
+       {
+        "pos": "Para invitar a comer o a tomar algo: Ja'u y la cosa",
+        "rule": "{Ja'u} mbeju! · {Ja'u} chipa guasu!"
+       },
+       {
+        "pos": "El tereré tiene su propio verbo. Con ja- invita; con -se dice las ganas",
+        "rule": "{Jaterere}! · A{terere}se."
+       },
+       {
+        "pos": "También se dice con 'u. Y con Jaha delante, cada verbo lleva su ja- (unidad 6)",
+        "rule": "{Ja'u} terere. · Jaha {ja'u} terere."
+       }
+      ],
+      "examples": [
+       {
+        "gn": "{Jaterere}!",
+        "es": "¡Tomemos tereré!",
+        "parts": [
+         [
+          "ja-",
+          "vos y yo"
+         ],
+         [
+          "terere",
+          "tereré"
+         ]
+        ]
+       },
+       {
+        "gn": "{Ja'u} mbeju!",
+        "es": "¡Comamos mbeyú!",
+        "parts": [
+         [
+          "ja'u",
+          "comemos, vos y yo"
+         ],
+         [
+          "mbeju",
+          "mbeyú"
+         ]
+        ]
+       },
+       {
+        "gn": "Ore {ro'u} chipa guasu.",
+        "es": "Nosotros comemos chipa guasú (sin vos).",
+        "parts": [
+         [
+          "ore",
+          "nosotros, sin vos"
+         ],
+         [
+          "ro'u",
+          "comemos"
+         ],
+         [
+          "chipa guasu",
+          "chipa guasú"
+         ]
+        ]
+       },
+       {
+        "gn": "Jaha {ja'u} terere.",
+        "es": "Vamos a tomar tereré.",
+        "parts": [
+         [
+          "jaha",
+          "vamos"
+         ],
+         [
+          "ja'u",
+          "tomamos, vos y yo"
+         ],
+         [
+          "terere",
+          "tereré"
+         ]
+        ]
+       },
+       {
+        "gn": "Ana: {Jaterere}!\nMoisés: Jaha. Oĩpa y ho'ysã?",
+        "es": "Ana: ¡Tomemos tereré!\nMoisés: Vamos. ¿Hay agua fría?",
+        "parts": [
+         [
+          "jaterere",
+          "tomemos tereré"
+         ],
+         [
+          "jaha",
+          "vamos"
+         ],
+         [
+          "oĩpa",
+          "¿hay?"
+         ],
+         [
+          "y",
+          "agua"
+         ],
+         [
+          "ho'ysã",
+          "fría, fresca"
+         ]
+        ]
+       }
+      ],
+      "watch": {
+       "note": "La ha- de ha'u es solo de «yo», y uno la lleva a «nosotros». Con ja- el verbo es regular: ja'u. Y fijate: el castellano tiene «comer» y «tomar»; el guaraní usa 'u para los dos: ja'u mbeju, ja'u terere.",
+       "bad": "Jaha'u terere.",
+       "good": "Ja'u terere."
+      }
+     }
+    ],
+    "compare": {
+     "intro": "Tres verbos de la mesa: uno come sin decir qué, otro pide la cosa y el tercero ya trae el mate adentro.",
+     "forms": [
+      {
+       "form": "akaru",
+       "tag": "como, sin decir qué (unidad 2)",
+       "mark": "dot",
+       "gn": "{Akaru} ógape.",
+       "es": "Como en casa."
+      },
+      {
+       "form": "ha'u",
+       "tag": "como o tomo algo",
+       "mark": "dot",
+       "gn": "{Ha'u} chipa ógape.",
+       "es": "Como chipá en casa."
+      },
+      {
+       "form": "akay'u",
+       "tag": "tomo mate (unidad 5)",
+       "mark": "dot",
+       "gn": "{Akay'u} ógape.",
+       "es": "Tomo mate en casa."
+      }
+     ],
+     "check": {
+      "id": "a1u07d5.c1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p1",
+      "q": "Juan dice qué come: «Como ^mandioca^.»\nJuan: (   ) mandi'o.",
+      "options": [
+       "Akaru",
+       "Akay'u",
+       "Ha'u"
+      ],
+      "answer": 3,
+      "why": [
+       "Akaru es «como», sin decir qué. Con la cosa, mandi'o, va ha'u.",
+       "Akay'u es «tomo mate» (unidad 5): ya trae la bebida adentro.",
+       "Ha'u va con la cosa que comés: Ha'u mandi'o, «como mandioca»."
+      ]
+     }
+    },
+    "drill": [
+     {
+      "id": "a1u07d5.d1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p1",
+      "q": "Rosa habla de ^Tomás^, su hijo: come mucho queso.\nRosa: Tomás (   ) heta kesu.",
+      "options": [
+       "ha'u",
+       "o'u",
+       "okaru",
+       "ho'u"
+      ],
+      "answer": 4,
+      "why": [
+       "Ha'u es «como», yo. Rosa habla de Tomás.",
+       "Los otros verbos llevan o-, pero 'u es raro: con él o ella es ho'u, con h.",
+       "Okaru es «come», sin decir qué. Con la cosa, heta kesu, va ho'u.",
+       "Con él o ella, ho'u: Tomás ho'u heta kesu, «Tomás come mucho queso»."
+      ]
+     },
+     {
+      "id": "a1u07d5.d2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p1",
+      "q": "Tania no toma mate. Dice: «A la mañana ^tomo leche^.»\nTania: Pyhareve (   ) kamby.",
+      "options": [
+       "ha'u",
+       "akay'u",
+       "ho'u",
+       "jaterere"
+      ],
+      "answer": 1,
+      "why": [
+       "'U es comer y también tomar: Pyhareve ha'u kamby, «a la mañana tomo leche».",
+       "Akay'u ya trae el mate adentro: es «tomo mate» (unidad 5). Con otra bebida va ha'u.",
+       "Ho'u es «toma», él o ella. Tania habla de ella misma: ha'u.",
+       "Jaterere es «tomemos tereré»: sirve solo para el tereré, y con «vos y yo»."
+      ]
+     },
+     {
+      "id": "a1u07d5.d3",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p2",
+      "q": "Ana y Rosa almuerzan juntas. Ana le cuenta a Moisés, que no está con ellas: «^Nosotras^ comemos asado.»\nAna: Ore (   ) so'o mbichy.",
+      "options": [
+       "roha'u",
+       "ja'u",
+       "ro'u",
+       "pe'u"
+      ],
+      "answer": 3,
+      "why": [
+       "La ha- de ha'u es solo de «yo». Con ore el verbo es regular: ro'u.",
+       "Ja'u es «comemos», vos y yo. Ana dice ore: Moisés no come con ellas.",
+       "Con ore, ro-: Ore ro'u so'o mbichy, «nosotras comemos asado».",
+       "Pe'u es «ustedes comen». Ana habla de ella y de Rosa: ore."
+      ]
+     },
+     {
+      "id": "a1u07d5.d4",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p2",
+      "q": "Hace calor, y Ana invita a Moisés: «¡^Tomemos tereré^!»\nAna: (   )!",
+      "options": [
+       "Jaha'u terere",
+       "Jaterere",
+       "Ha'u terere",
+       "Jakay'u"
+      ],
+      "answer": 2,
+      "why": [
+       "La ha- de ha'u es solo de «yo»: con «vos y yo» es ja'u, no jaha'u.",
+       "El tereré tiene su propio verbo, y con ja- invita: Jaterere!, «¡tomemos tereré!».",
+       "Ha'u terere es «tomo tereré», yo: así Ana no invita a nadie.",
+       "Jakay'u es «tomemos mate» (unidad 5): el mate va caliente, y Ana ofrece tereré."
+      ]
+     },
+     {
+      "id": "a1u07d5.d5",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "p1",
+      "join": "word",
+      "before": "(En la mesa, Samanta dice que no come cebolla.)\nSamanta: ",
+      "after": " sevói.",
+      "tiles": [
+       "nd",
+       "a",
+       "'u",
+       "i"
+      ],
+      "bank": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "hint": "El «no» abraza al verbo: nd- al principio y -i al final. Adentro va a-, «yo», sin la h.",
+      "full": "(En la mesa, Samanta dice que no come cebolla.)\nSamanta: {Nd}a'ú{i} sevói.",
+      "es": "Samanta: No como cebolla.",
+      "explain": "nd- + a- («yo») + 'u + -i = nda'úi, «no como». Con el «no», la h de ha'u no está. La u sigue siendo la vocal fuerte y, como ya no es la última, lleva tilde: ú."
+     },
+     {
+      "id": "a1u07d5.d6",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la oración",
+      "point": "p2",
+      "join": "sentence",
+      "before": "(Después del almuerzo, Ana invita a Moisés al patio.)\nAna: Upéi",
+      "after": "terere korapýpe.",
+      "tiles": [
+       "jaha",
+       "ja'u"
+      ],
+      "bank": [
+       1,
+       0
+      ],
+      "hint": "Primero jaha, que invita. Al lado, el verbo de tomar, también con ja-.",
+      "full": "(Después del almuerzo, Ana invita a Moisés al patio.)\nAna: Upéi {jaha ja'u} terere korapýpe.",
+      "es": "Ana: Después vamos a tomar tereré al patio.",
+      "explain": "Jaha va primero, y al lado va ja'u, con el mismo ja-, «vos y yo». Con «nosotros» el verbo es regular: ja'u, sin la ha- de «yo». Terere, lo que se toma, va después de ja'u."
+     }
+    ],
+    "exam": [
+     {
+      "id": "a1u07d5.e1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la frase",
+      "point": "p2",
+      "q": "En la mesa, doña Ramona invita a todos: «¡_Comamos_ chipa guasú!» ¿Cómo lo dice en guaraní?",
+      "options": [
+       "Jakaru chipa guasu!",
+       "Jaha'u chipa guasu!",
+       "Ha'u chipa guasu!",
+       "Ja'u chipa guasu!"
+      ],
+      "answer": 4,
+      "explain": "Para invitar a comer algo, ja'u y la cosa: Ja'u chipa guasu!, «¡comamos chipa guasú!». Con «nosotros» el verbo es regular, sin la ha- de «yo»: por eso no es jaha'u. Jakaru es «comamos», pero sin decir qué: no lleva la cosa detrás. Y Ha'u chipa guasu es «como chipa guasú», yo: así no invita a nadie."
+     },
+     {
+      "id": "a1u07d5.e2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la frase",
+      "point": "p1",
+      "q": "Moisés mira la sopa paraguaya y dice: «_Quiero comer_ sopa.» ¿Cómo lo dice en guaraní?",
+      "options": [
+       "Ha'use sópa.",
+       "Ha'u sópa.",
+       "Aipota ha'u sópa.",
+       "Ha'úta sópa."
+      ],
+      "answer": 1,
+      "explain": "Ha'u con -se (día 3): Ha'use sópa, «quiero comer sopa». Aipota va con una cosa, no con otro verbo: por eso no sirve Aipota ha'u. Ha'u sópa, sin -se, es «como sopa». Y Ha'úta sópa es «voy a comer sopa»: el plan, no las ganas."
+     },
+     {
+      "id": "a1u07d5.e3",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "p1",
+      "join": "word",
+      "before": "(Santiago le ofrece asado a Moisés.)\nSantiago: ",
+      "after": " so'o mbichy?",
+      "tiles": [
+       "re",
+       "'u",
+       "se",
+       "pa"
+      ],
+      "bank": [
+       3,
+       1,
+       0,
+       2
+      ],
+      "full": "(Santiago le ofrece asado a Moisés.)\nSantiago: Re'usépa so'o mbichy?",
+      "es": "Santiago: ¿Querés comer asado?",
+      "explain": "re- («vos») + 'u + -se («querer») + -pa (pregunta) = re'usépa, «¿querés comer?». La -pa va al final, después de -se. Y se sigue siendo la sílaba fuerte: como ya no es la última, lleva tilde, sé."
+     }
+    ]
+   },
+   "words": {
+    "es": "La mesa del domingo y la ronda de tereré",
+    "intro": "Domingo, en lo de doña Ramona. Primero la mesa, con la comida de las fiestas; después, la ronda de tereré en el patio. Tocá cada palabra.",
+    "sound": {
+     "focus": "Repaso: la y sola es una palabra: y, ka'ay",
+     "letters": [
+      "y"
+     ],
+     "note": "Y, sola, es una palabra: «agua». Está adentro de ka'ay, que es ka'a más y, «agua de yerba», y de akay'u; no es la «y» del castellano, que en guaraní se dice ha. El segundo par va en una frase corta, Aipota…, «quiero…», para que la y sola se oiga bien.",
+     "pairs": [
+      [
+       "ka'a",
+       "yerba",
+       "ka'ay",
+       "mate"
+      ],
+      [
+       "Aipota y.",
+       "quiero agua",
+       "Aipota ka'ay.",
+       "quiero mate"
+      ]
+     ]
+    },
+    "words": [
+     {
+      "id": "tembiu",
+      "gn": "tembi'u",
+      "es": "comida",
+      "parts": [
+       [
+        "tembi-",
+        "lo que se"
+       ],
+       [
+        "'u",
+        "comer"
+       ]
+      ],
+      "note": "«Lo que se come»: adentro está el 'u de hoy. Ndaipóri tembi'u: no hay comida."
+     },
+     {
+      "id": "mbeju",
+      "gn": "mbeju",
+      "es": "mbeyú",
+      "note": "La torta de almidón y queso, hecha en la sartén. Empieza con mb y no lleva tilde: mbe-JU."
+     },
+     {
+      "id": "chipaguasu",
+      "gn": "chipa guasu",
+      "es": "chipa guasú",
+      "parts": [
+       [
+        "chipa",
+        "chipá"
+       ],
+       [
+        "guasu",
+        "grande"
+       ]
+      ],
+      "note": "Dos palabras. Es una torta de choclo fresco, al horno."
+     },
+     {
+      "id": "sopa",
+      "gn": "sópa",
+      "es": "sopa paraguaya",
+      "note": "No es un caldo: es una torta de harina de maíz, queso y cebolla. Lleva tilde: SÓ-pa."
+     },
+     {
+      "id": "guampa",
+      "gn": "guampa",
+      "es": "guampa",
+      "note": "El vaso del tereré y del mate, de cuerno o de madera. En castellano se dice igual."
+     },
+     {
+      "id": "pohanana",
+      "gn": "pohã ñana",
+      "es": "yuyos, remedio de yuyos",
+      "parts": [
+       [
+        "pohã",
+        "remedio"
+       ],
+       [
+        "ñana",
+        "yuyo"
+       ]
+      ],
+      "note": "Los yuyos frescos que se machacan y van al agua del tereré."
+     },
+     {
+      "id": "he",
+      "gn": "he",
+      "es": "rico, sabroso",
+      "note": "Heterei!: «¡riquísimo!». No lo confundas con hepy, «caro» (día 2)."
+     },
+     {
+      "id": "hoysa",
+      "gn": "ho'ysã",
+      "es": "frío, fresco",
+      "note": "Y ho'ysã: «agua fría». También vas a oír hoy'u, «toma agua»: adentro está la y."
+     }
+    ],
+    "spell": [
+     "tembiu",
+     "mbeju",
+     "pohanana",
+     "hoysa"
+    ],
+    "check": {
+     "id": "a1u07d5.k1",
+     "kind": "choice",
+     "area": "vocab",
+     "label": "Elegí la palabra",
+     "q": "Moisés prueba el mbeyú y dice que está _riquísimo_. ¿Qué dice?",
+     "options": [
+      "Hepyeterei!",
+      "Heterei!",
+      "Ho'ysã!",
+      "Hasy!"
+     ],
+     "answer": 2,
+     "explain": "Heterei! es «¡riquísimo!»: adentro está he, «rico». Hepyeterei! se parece, pero lleva hepy, «caro»: es «¡carísimo!» (día 2). Ho'ysã es «frío», y hasy, «le duele» o «está enfermo» (unidad 3)."
+    }
+   },
+   "skill": {
+    "kind": "reading",
+    "es": "Un mensaje de Ana a Moisés",
+    "ask": "¿Qué van a hacer después de comer?",
+    "seconds": 60,
+    "passage": "Mba'éichapa, Moisés?\nKo domingo ja'u chipa guasu ha sópa che jarýi rógape.\n^Upéi jaterere korapýpe^: oĩ y ho'ysã ha pohã ñana.\nRe'usépa mbeju? Heterei!\nRejútapa orendive?\nAna",
+    "strategy": "Upéi, «después» (unidad 5), ordena el mensaje: primero la comida, después lo otro. Buscá upéi y leé qué viene detrás.",
+    "item": {
+     "id": "a1u07d5.r1",
+     "kind": "choice",
+     "area": "reading",
+     "label": "Buscar el dato",
+     "q": "¿Qué van a hacer después de comer?",
+     "options": [
+      "Tomar mate en la cocina.",
+      "Comer mbeyú en el patio.",
+      "Tomar tereré en el patio.",
+      "Ir a la casa de la abuela."
+     ],
+     "short": [
+      "Mate en la cocina",
+      "Mbeyú en el patio",
+      "Tereré en el patio",
+      "Ir a lo de la abuela"
+     ],
+     "answer": 3,
+     "why": [
+      "El mensaje no habla de mate ni de la cocina: después de comer viene jaterere, «tomamos tereré», y es korapýpe, «en el patio».",
+      "El mbeyú es parte de la comida: Re'usépa mbeju?, «¿querés comer mbeyú?». En el patio se toma tereré.",
+      "Ana escribe Upéi jaterere korapýpe: «después tomamos tereré en el patio».",
+      "En la casa de la abuela ya están: ahí comen, che jarýi rógape. Después pasan al patio."
+     ],
+     "explain": "Upéi es «después». Primero la comida, Ko domingo ja'u chipa guasu ha sópa che jarýi rógape: «este domingo comemos chipa guasú y sopa paraguaya en la casa de mi abuela». Y enseguida, Upéi jaterere korapýpe: «después tomamos tereré en el patio», con agua fría y yuyos, y ho'ysã ha pohã ñana."
+    }
+   }
   }
  },
  "test": []
