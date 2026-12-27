@@ -1,0 +1,1807 @@
+A1: 862 clips to say (F 717, M 108, N 37; 68 slow takes), 81 rows left silent (0 of them by an earlier --verify, the rest by silent.json); Guarani facebook/mms-tts-grn, Spanish facebook/mms-tts-spa; CC BY-NC 4.0 (Meta MMS-TTS: non-commercial use only; Pratap et al. 2023)
+     1  a1u01d1.p1.x0.l0           [F] Mba'éichapa, Juan?
+        says: mba'éichapa , huan      (Juan → huan)
+     2  a1u01d1.p1.x0.l1           [M] Iporã, ha nde?
+        says: iporã , ha nde
+     3  a1u01d1.p1.x1              [F] Mba'éichapa reiko, Ana?
+        says: mba'éichapa reiko , ãna      (Ana → ãna)
+     4  a1u01d1.p2.x0              [F] Jajotopáta, Rosa.
+        says: jajotopáta , rósa      (Rosa → rósa)
+     5  a1u01d1.p2.x1              [F] Jajotopáta ko ka'aru.
+        says: jajotopáta ko ka'aru
+     6  a1u01d1.w.maitei           [F] Maitei
+        says: maitei
+     7  a1u01d1.w.mbaeichapa       [F] Mba'éichapa?
+        says: mba'éichapa
+     8  a1u01d1.w.ipora            [F] Iporã
+        says: iporã
+     9  a1u01d1.w.jajotopata       [F] Jajotopáta
+        says: jajotopáta
+    10  a1u01d1.w.pyhareve         [F] pyhareve
+        says: pyhareve
+    11  a1u01d1.w.kaaru            [F] ka'aru
+        says: ka'aru
+    12  a1u01d1.w.jaryi            [F] jarýi
+        says: jarýi
+    13  a1u01d1.w.karai            [F] karai
+        says: karai
+    14  a1u01d1.s0a                [F] ka'a
+        says: ka'a
+    15  a1u01d1.s0b                [F] ka'i
+        says: ka'i
+    16  a1u01d1.s1a                [F] pira
+        says: pira
+    18  a1u01d1.s2b                [F] piru
+        says: piru
+    19  a1u01d1.s3a                [F] po
+        says: po
+    21  a1u01d1.r1.l0              [N] En la parada del colectivo. ¿Qué responde el hombre?
+        says: en la parada del colectivo . qué responde el hombre
+    22  a1u01d1.r1.l1              [F] Mba'éichapa reiko?
+        says: mba'éichapa reiko
+    23  a1u01d1.r1.l2              [N] 1
+        says: uno
+    24  a1u01d1.r1.l4              [N] 2
+        says: dos
+    25  a1u01d1.r1.l5              [M] Jajotopáta ko ka'aru.
+        says: jajotopáta ko ka'aru
+    26  a1u01d1.r1.l6              [N] 3
+        says: tres
+    27  a1u01d1.r1.l7              [M] Iporã, ha che?
+        says: iporã , ha che
+    32  a1u01d2.p1.x0              [F] Che añe'ẽ guaraníme.
+        says: che añe'ẽ guaraníme
+    33  a1u01d2.p1.x1              [F] Iporã, ha nde?
+        says: iporã , ha nde
+    34  a1u01d2.p1.x2              [F] Ha'e oñe'ẽ guaraníme.
+        says: ha'e oñe'ẽ guaraníme
+    35  a1u01d2.p2.x0              [F] Ñande ñañe'ẽ guaraníme.
+        says: ñande ñañe'ẽ guaraníme
+    36  a1u01d2.p2.x1              [F] Ore roñe'ẽ guaraníme.
+        says: ore roñe'ẽ guaraníme
+    37  a1u01d2.p2.x2              [F] Peẽ peñe'ẽ guaraníme.
+        says: peẽ peñe'ẽ guaraníme
+    38  a1u01d2.p2.x3              [F] Ha'ekuéra oñe'ẽ guaraníme.
+        says: ha'ekuéra oñe'ẽ guaraníme
+    39  a1u01d2.w.chesy            [F] che sy
+        says: che sy
+    40  a1u01d2.w.cheru            [F] che ru
+        says: che ru
+    41  a1u01d2.w.mita             [F] mitã
+        says: mitã
+    42  a1u01d2.w.kunatai          [F] kuñataĩ
+        says: kuñataĩ
+    43  a1u01d2.w.kuna             [F] kuña
+        says: kuña
+    44  a1u01d2.w.kuimbae          [F] kuimba'e
+        says: kuimba'e
+    48  a1u05d1.s1a                [F] oke
+        says: oke
+    54  a1u01d3.p1.x0              [F] Mba'éichapa? Che réra Ana.
+        says: mba'éichapa . che réra ãna      (Ana → ãna)
+    55  a1u01d3.p1.x1              [F] Mba'éichapa nde réra?
+        says: mba'éichapa nde réra
+    56  a1u01d3.p1.x2              [F] Mbo'ehára héra Rosa.
+        says: mbo'ehára héra rósa      (Rosa → rósa)
+    57  a1u01d3.p2.x0              [F] Che Paraguaigua.
+        says: che paraguaigua
+    59  a1u01d3.p2.x2              [F] Mbo'ehára héra Rosa. Ha'e Paraguaigua.
+        says: mbo'ehára héra rósa . ha'e paraguaigua      (Rosa → rósa)
+    60  a1u01d3.w.tera             [F] téra
+        says: téra
+    61  a1u01d3.w.mboehara         [F] mbo'ehára
+        says: mbo'ehára
+    62  a1u01d3.w.temimboe         [F] temimbo'e
+        says: temimbo'e
+    63  a1u01d3.w.pyahu            [F] pyahu
+        says: pyahu
+    64  a1u01d3.w.mboehao          [F] mbo'ehao
+        says: mbo'ehao
+    65  a1u01d3.w.mboepy           [F] mbo'epy
+        says: mbo'epy
+    66  a1u01d3.w.aranduka         [F] aranduka
+        says: aranduka
+    67  a1u01d3.w.neeryru          [F] ñe'ẽryru
+        says: ñe'ẽryru
+    68  a1u01d3.s0a                [F] ita
+        says: ita
+    69  a1u01d3.s0b                [F] yta
+        says: yta
+    71  a1u01d3.s1b                [F] sa'y
+        says: sa'y
+    72  a1u01d3.s2a                [F] yvytu
+        says: yvytu
+    73  a1u01d3.s2b                [F] yvyty
+        says: yvyty
+    74  a1u01d3.s3a                [F] hendu
+        says: hendu
+    76  a1u01d3.r1.l0              [N] Primer día de clase de guaraní. La profesora habla de ella y de una alumna nueva.
+        says: primer día de clase de guaraní . la profesora habla de ella y de una alumna nueva
+    77  a1u01d3.r1.l1              [N] ¿Qué dato de la alumna nueva es correcto?
+        says: qué dato de la alumna nueva es correcto
+    78  a1u01d3.r1.l2              [F] Mba'éichapa? Che réra Susana.
+        says: mba'éichapa . che réra susána      (Susana → susána)
+    79  a1u01d3.r1.l4              [F] Temimbo'e pyahu héra Karina.
+        says: temimbo'e pyahu héra karína      (Karina → karína)
+    85  a1u01d4.p1.x0              [F] Reñe'ẽpa guaraníme? Héẽ, michĩmi.
+        says: reñe'ẽpa guaraníme . héẽ , michĩmi
+    86  a1u01d4.p1.x1              [F] Ikatúpa aike? Héẽ, ikatu.
+        says: ikatúpa aike . héẽ , ikatu
+    87  a1u01d4.p1.x2              [F] Ndépa Juan? Nahániri, che Casimiro.
+        says: ndépa huan . nahániri , che kasimíro      (Juan → huan; Casimiro → kasimíro)
+    88  a1u01d4.p2.x0              [F] Mba'épa reipota?
+        says: mba'épa reipota
+    89  a1u01d4.p2.x1              [F] Mávapa ha'e?
+        says: mávapa ha'e
+    90  a1u01d4.p2.x2              [F] Moõpa reiko?
+        says: moõpa reiko
+    91  a1u01d4.p2.x3              [F] Mboýpa ovale ko kesu?
+        says: mboýpa ovale ko kesu
+    92  a1u01d4.w.chipa            [F] chipa
+        says: chipa
+    93  a1u01d4.w.kesu             [F] kesu
+        says: kesu
+    94  a1u01d4.w.soo              [F] so'o
+        says: so'o
+    95  a1u01d4.w.mandio           [F] mandi'o
+        says: mandi'o
+    96  a1u01d4.w.hee              [F] he'ẽ
+        says: he'ẽ
+    97  a1u01d4.w.oipa             [F] Oĩpa chipa?
+        says: oĩpa chipa
+    98  a1u01d4.w.mboypa           [F] Mboýpa ovale?
+        says: mboýpa ovale
+   101  a1u01d4.s1b                [F] kái
+        says: kái
+   102  a1u01d4.s2a                [F] sevo'i
+        says: sevo'i
+   103  a1u01d4.s2b                [F] sevói
+        says: sevói
+   104  a1u01d4.r1.l0              [N] En un puesto del mercado. ¿Qué hay en el puesto?
+        says: en un puesto del mercado . qué hay en el puesto
+   105  a1u01d4.r1.l1              [M] Mba'éichapa? Mba'épa reipota?
+        says: mba'éichapa . mba'épa reipota
+   106  a1u01d4.r1.l2              [F] Iporã. Oĩpa chipa?
+        says: iporã . oĩpa chipa
+   107  a1u01d4.r1.l3              [M] Nahániri. Oĩ kesu ha mandi'o.
+        says: nahániri . oĩ kesu ha mandi'o
+   108  a1u01d4.r1.l5              [M] Diez mil.
+        says: diez mil      (a Spanish number: said by the Spanish voice, unshifted)
+   109  a1u01d4.r1.l6              [N] ¿Qué hay en el puesto?
+        says: qué hay en el puesto
+   115  a1u01d5.p1.x0              [F] Aguyje ndéve, Sara.
+        says: aguyje ndéve , sára      (Sara → sára)
+   116  a1u01d5.p1.x1              [F] Nahániri, aguyje.
+        says: nahániri , aguyje
+   117  a1u01d5.p1.x2              [F] Aguyjevete peẽme.
+        says: aguyjevete peẽme
+   118  a1u01d5.p2.x0              [F] Ikatúpa aporandumi ndéve peteĩ mba'e?
+        says: ikatúpa aporandumi ndéve peteĩ mba'e
+   119  a1u01d5.p2.x1              [F] Cheñyrõmi, ña Ramona.
+        says: cheñyrõmi , ña ramõna      (Ramona → ramõna)
+   120  a1u01d5.p2.x2              [F] Eike, Sara. Tereg̃uahẽ porãite.
+        says: eike , sára . tereguahẽ porãite      (Sara → sára; Tereg̃uahẽ → tereguahẽ)
+   121  a1u01d5.w.oga              [F] óga
+        says: óga
+   122  a1u01d5.w.tereguahe        [F] Tereg̃uahẽ porãite
+        says: tereguahẽ porãite      (Tereg̃uahẽ → tereguahẽ)
+   123  a1u01d5.w.terere           [F] terere
+        says: terere
+   124  a1u01d5.w.kaay             [F] ka'ay
+        says: ka'ay
+   125  a1u01d5.w.avanee           [F] avañe'ẽ
+        says: avañe'ẽ
+   126  a1u01d5.w.cheniromi        [F] Cheñyrõmi
+        says: cheñyrõmi
+   132  a1u01d6.w.aguyje           [F] Aguyje
+        says: aguyje
+   133  a1u02d1.p1.x0              [F] Che apurahéi.
+        says: che apurahéi
+   134  a1u02d1.p1.x1              [F] Nde remba'apo heta.
+        says: nde remba'apo heta
+   135  a1u02d1.p1.x2              [F] Ha'e ojeroky.
+        says: ha'e ojeroky
+   136  a1u02d1.p1.x3.l0           [F] Mávapa okaru?
+        says: mávapa okaru
+   137  a1u02d1.p1.x3.l1           [F] Che akaru.
+        says: che akaru
+   138  a1u02d1.p2.x0              [F] Rosa ou ko pyhareve.
+        says: rósa ou ko pyhareve      (Rosa → rósa)
+   139  a1u02d1.p2.x1              [F] Rejúpa ko pyhare?
+        says: rejúpa ko pyhare
+   140  a1u02d1.p2.x2              [F] Vicente oho ko ka'aru, ha che aha ko pyhare.
+        says: visénte oho ko ka'aru , ha che aha ko pyhare      (Vicente → visénte)
+   141  a1u02d1.p2.x3.l0           [M] Mávapa ou?
+        says: mávapa ou
+   142  a1u02d1.p2.x3.l1           [F] Ou che sy.
+        says: ou che sy
+   143  a1u02d1.w.ajapo            [F] ajapo
+        says: ajapo
+   144  a1u02d1.w.ajeroky          [F] ajeroky
+        says: ajeroky
+   145  a1u02d1.w.aju              [F] aju
+        says: aju
+   146  a1u02d1.w.aha              [F] aha
+        says: aha
+   147  a1u02d1.w.ahendu           [F] ahendu
+        says: ahendu
+   148  a1u02d1.w.apurahei         [F] apurahéi
+        says: apurahéi
+   149  a1u02d1.w.ambaapo          [F] amba'apo
+        says: amba'apo
+   150  a1u02d1.w.akaru            [F] akaru
+        says: akaru
+   151  a1u02d1.s2a                [F] jagua
+        says: jagua
+   152  a1u02d1.s2b                [F] heta
+        says: heta
+   153  a1u02d1.r1.l0              [N] En el patio. ¿Qué responde Vicente?
+        says: en el patio . qué responde vicente
+   154  a1u02d1.r1.l1              [F] Mba'épa rejapo, Vicente?
+        says: mba'épa rejapo , visénte      (Vicente → visénte)
+   155  a1u02d1.r1.l3              [M] Amba'apo.
+        says: amba'apo
+   156  a1u02d1.r1.l5              [M] Remba'apo.
+        says: remba'apo
+   157  a1u02d1.r1.l7              [M] Omba'apo.
+        says: omba'apo
+   162  a1u02d2.p1.x0              [F] Ñande jakaru ko ka'aru.
+        says: ñande jakaru ko ka'aru
+   163  a1u02d2.p1.x1              [F] Ñañe'ẽ guaraníme.
+        says: ñañe'ẽ guaraníme
+   164  a1u02d2.p1.x2              [F] Ore romba'apo ko pyhareve.
+        says: ore romba'apo ko pyhareve
+   165  a1u02d2.p1.x3              [F] Ore roju ko ka'aru ha roho ko pyhare.
+        says: ore roju ko ka'aru ha roho ko pyhare
+   166  a1u02d2.p2.x0              [F] Peẽ pepurahéi.
+        says: peẽ pepurahéi
+   167  a1u02d2.p2.x1              [F] Peẽ pejeroky ko pyhare.
+        says: peẽ pejeroky ko pyhare
+   168  a1u02d2.p2.x2              [F] Ha'ekuéra omba'apo heta.
+        says: ha'ekuéra omba'apo heta
+   169  a1u02d2.p2.x3              [F] Moõpa peho?
+        says: moõpa peho
+   170  a1u02d2.w.jaha             [F] Jaha!
+        says: jaha
+   171  a1u02d2.w.jakaru           [F] jakaru
+        says: jakaru
+   172  a1u02d2.w.nanee            [F] ñañe'ẽ
+        says: ñañe'ẽ
+   173  a1u02d2.w.nambaapo         [F] ñamba'apo
+        says: ñamba'apo
+   176  a1u02d2.w.peju             [F] peju
+        says: peju
+   177  a1u02d2.w.pekaru           [F] pekaru
+        says: pekaru
+   183  a1u02d3.p1.x0              [F] Che amba'apo mbo'ehaópe.
+        says: che amba'apo mbo'ehaópe
+   184  a1u02d3.p1.x1              [F] Aha che jarýi rógape.
+        says: aha che jarýi rógape
+   185  a1u02d3.p1.x2              [F] Che ru oĩ kotýpe.
+        says: che ru oĩ kotýpe
+   186  a1u02d3.p1.x3.l0           [F] Moõpa remba'apo, Juan?
+        says: moõpa remba'apo , huan      (Juan → huan)
+   187  a1u02d3.p1.x3.l1           [M] Kokuépe.
+        says: kokuépe
+   188  a1u02d3.p2.x0              [F] Añe'ẽ guaraníme.
+        says: añe'ẽ guaraníme
+   189  a1u02d3.p2.x1              [F] Ha'ekuéra omba'apo ñúme.
+        says: ha'ekuéra omba'apo ñúme
+   190  a1u02d3.p2.x2              [F] Vicente oho Ñembýpe, ha Rosa oho ñúme.
+        says: visénte oho ñembýpe , ha rósa oho ñúme      (Vicente → visénte; Rosa → rósa)
+   191  a1u02d3.p2.x3              [F] Che sy omba'apo ko tetãme, Paraguáipe.
+        says: che sy omba'apo ko tetãme , paraguáipe
+   192  a1u02d3.w.tavape           [F] távape
+        says: távape
+   193  a1u02d3.w.kokuepe          [F] kokuépe
+        says: kokuépe
+   194  a1u02d3.w.kaaguype         [F] ka'aguýpe
+        says: ka'aguýpe
+   196  a1u02d3.w.kotype           [F] kotýpe
+        says: kotýpe
+   197  a1u02d3.w.ysyrype          [F] ysyrýpe
+        says: ysyrýpe
+   198  a1u02d3.w.tetame           [F] tetãme
+        says: tetãme
+   199  a1u02d3.w.koape            [F] ko'ápe
+        says: ko'ápe
+   200  a1u02d3.s0b                [F] ógape
+        says: ógape
+   202  a1u02d3.s2a                [F] ñu
+        says: ñu
+   204  a1u02d3.r1.l0              [N] En la ronda de tereré, Rosa habla con un vecino. ¿Dónde trabaja el vecino?
+        says: en la ronda de tereré , rosa habla con un vecino . dónde trabaja el vecino
+   205  a1u02d3.r1.l1              [F] Moõpa remba'apo?
+        says: moõpa remba'apo
+   206  a1u02d3.r1.l2              [M] Amba'apo kokuépe. Ha nde?
+        says: amba'apo kokuépe . ha nde
+   207  a1u02d3.r1.l3              [F] Che amba'apo mbo'ehaópe, Itauguápe.
+        says: che amba'apo mbo'ehaópe , itauguápe
+   208  a1u02d3.r1.l4              [N] ¿Dónde trabaja el vecino?
+        says: dónde trabaja el vecino
+   212  a1u02d4.p1.x0              [F] Che aju Itakuruvígui.
+        says: che aju itakuruvígui
+   213  a1u02d4.p1.x1              [F] Chipa osẽ tatakuágui.
+        says: chipa osẽ tatakuágui
+   214  a1u02d4.p1.x2              [F] Rosa ou Paraguaýgui.
+        says: rósa ou paraguaýgui      (Rosa → rósa)
+   215  a1u02d4.p1.x3              [F] Vicente osẽ mbo'ehaógui ko ka'aru.
+        says: visénte osẽ mbo'ehaógui ko ka'aru      (Vicente → visénte)
+   216  a1u02d4.p2.x0              [F] Moõguipa ou?
+        says: moõguipa ou
+   217  a1u02d4.p2.x1.l0           [M] Moõguipa reju, Ana?
+        says: moõguipa reju , ãna      (Ana → ãna)
+   218  a1u02d4.p2.x1.l1           [F] Aju Itauguágui.
+        says: aju itauguágui
+   219  a1u02d4.p2.x2.l0           [F] Moõguipa osẽ ko chipa?
+        says: moõguipa osẽ ko chipa
+   220  a1u02d4.p2.x2.l1           [F] Tatakuágui.
+        says: tatakuágui
+   221  a1u02d4.p2.x3.l0           [F] Moõguipa peju?
+        says: moõguipa peju
+   222  a1u02d4.p2.x3.l1           [M] Roju mbo'ehaógui.
+        says: roju mbo'ehaógui
+   223  a1u02d4.w.mooguipa         [F] Moõguipa reju?
+        says: moõguipa reju
+   224  a1u02d4.w.paraguaygui      [F] Paraguaýgui
+        says: paraguaýgui
+   225  a1u02d4.w.ose              [F] osẽ
+        says: osẽ
+   226  a1u02d4.w.itauguagui       [F] Itauguágui
+        says: itauguágui
+   227  a1u02d4.w.itakuruvigui     [F] Itakuruvígui
+        says: itakuruvígui
+   228  a1u02d4.w.tatakuagui       [F] tatakuágui
+        says: tatakuágui
+   229  a1u02d4.w.nanduti          [F] ñanduti
+        says: ñanduti
+   230  a1u02d4.w.kokuegui         [F] kokuégui
+        says: kokuégui
+   231  a1u02d5.p1.x0              [F] Ko pyhareve ndahái.
+        says: ko pyhareve ndahái
+   232  a1u02d5.p1.x1              [F] Che sy ndohói mbo'ehaópe.
+        says: che sy ndohói mbo'ehaópe
+   233  a1u02d5.p1.x2              [F] Ndajapói mba'eve.
+        says: ndajapói mba'eve
+   234  a1u02d5.p1.x3              [F] Vicente ndoúi ko ka'aru: oky.
+        says: visénte ndoúi ko ka'aru . oky      (Vicente → visénte)
+   235  a1u02d5.p2.x0              [F] Che nañe'ẽi guaraníme.
+        says: che nañe'ẽi guaraníme
+   236  a1u02d5.p2.x1              [F] Ha'e nohendúi ha noñe'ẽi.
+        says: ha'e nohendúi ha noñe'ẽi
+   237  a1u02d5.p2.x2              [F] Namba'apói ko pyhare.
+        says: namba'apói ko pyhare
+   238  a1u02d5.p2.x3              [F] Che ru nosẽi ógagui: oky.
+        says: che ru nosẽi ógagui . oky
+   239  a1u02d5.w.ama              [F] ama
+        says: ama
+   240  a1u02d5.w.oky              [F] oky
+        says: oky
+   241  a1u02d5.w.ndaikuaai        [F] ndaikuaái
+        says: ndaikuaái
+   242  a1u02d5.w.ndahai           [F] ndahái
+        says: ndahái
+   243  a1u02d5.w.mbaeve           [F] mba'eve
+        says: mba'eve
+   244  a1u02d5.w.ndaipori         [F] Ndaipóri
+        says: ndaipóri
+   245  a1u02d5.w.mbarakaja        [F] mbarakaja
+        says: mbarakaja
+   246  a1u02d5.w.aguyjemante      [F] Aguyje mante
+        says: aguyje mante
+   249  a1u02d5.r1.l0              [N] Llueve. ¿Qué responde Vicente?
+        says: llueve . qué responde vicente
+   250  a1u02d5.r1.l1              [F] Rehópa mbo'ehaópe ko ka'aru, Vicente?
+        says: rehópa mbo'ehaópe ko ka'aru , visénte      (Vicente → visénte)
+   251  a1u02d5.r1.l3              [M] Nahániri, ndahái. Oky.
+        says: nahániri , ndahái . oky
+   252  a1u02d5.r1.l5              [M] Nahániri, aha.
+        says: nahániri , aha
+   258  a1u03d1.p1.x0              [M] Chekane'õ.
+        says: chekane'õ
+   259  a1u03d1.p1.x1              [F] Chevare'a ha chey'uhéi.
+        says: chevare'a ha chey'uhéi
+   260  a1u03d1.p1.x2              [F] Ndepochy, Juan.
+        says: ndepochy , huan      (Juan → huan)
+   261  a1u03d1.p1.x3.l0           [F] Nekane'õ, Vicente.
+        says: nekane'õ , visénte      (Vicente → visénte)
+   263  a1u03d1.p2.x0              [F] Che sy ikane'õ.
+        says: che sy ikane'õ
+   264  a1u03d1.p2.x1              [F] Ana ipochy.
+        says: ãna ipochy      (Ana → ãna)
+   265  a1u03d1.p2.x2              [F] Mitã ivare'a.
+        says: mitã ivare'a
+   266  a1u03d1.p2.x3              [F] Che ru hasy.
+        says: che ru hasy
+   267  a1u03d1.w.kaneo            [F] chekane'õ
+        says: chekane'õ
+   268  a1u03d1.w.varea            [F] chevare'a
+        says: chevare'a
+   269  a1u03d1.w.yuhei            [F] chey'uhéi
+        says: chey'uhéi
+   271  a1u03d1.w.haku             [F] haku
+        says: haku
+   272  a1u03d1.w.pochy            [F] chepochy
+        says: chepochy
+   273  a1u03d1.w.kaigue           [F] chekaigue
+        says: chekaigue
+   274  a1u03d1.w.akarasy          [F] cheakãrasy
+        says: cheakãrasy
+   278  a1u03d1.r1.l0              [N] Termina el partido. ¿Qué le pasa al hombre?
+        says: termina el partido . qué le pasa al hombre
+   279  a1u03d1.r1.l1              [F] Mba'éichapa reiko, Vicente?
+        says: mba'éichapa reiko , visénte      (Vicente → visénte)
+   280  a1u03d1.r1.l2              [M] Chekane'õ ha chey'uhéi.
+        says: chekane'õ ha chey'uhéi
+   281  a1u03d1.r1.l3              [F] Jaha, oĩ terere.
+        says: jaha , oĩ terere
+   285  a1u03d2.p1.x0              [F] Apu'ã ha ajahu.
+        says: apu'ã ha ajahu
+   286  a1u03d2.p1.x1              [F] Akaru ha ake.
+        says: akaru ha ake
+   287  a1u03d2.p1.x2              [F] Che sy opurahéi ha che ru ojeroky.
+        says: che sy opurahéi ha che ru ojeroky
+   288  a1u03d2.p1.x3              [F] Ko'ág̃a amba'apo.
+        says: ko'ágã amba'apo      (Ko'ág̃a → ko'ágã)
+   289  a1u03d2.p2.x0              [F] Chevare'a. Akaru.
+        says: chevare'a . akaru
+   290  a1u03d2.p2.x1              [F] Avy'a, Ana.
+        says: avy'a , ãna      (Ana → ãna)
+   291  a1u03d2.p2.x2              [F] Akyhyje.
+        says: akyhyje
+   292  a1u03d2.p2.x3              [F] Chemandu'a, Vicente.
+        says: chemandu'a , visénte      (Vicente → visénte)
+   293  a1u03d2.w.apua             [F] apu'ã
+        says: apu'ã
+   294  a1u03d2.w.ajahu            [F] ajahu
+        says: ajahu
+   295  a1u03d2.w.avya             [F] avy'a
+        says: avy'a
+   296  a1u03d2.w.akyhyje          [F] akyhyje
+        says: akyhyje
+   298  a1u03d2.w.aime             [F] aime
+        says: aime
+   299  a1u03d2.w.koaga            [F] ko'ág̃a
+        says: ko'ágã      (ko'ág̃a → ko'ágã)
+   300  a1u03d2.w.ake              [F] ake
+        says: ake
+   302  a1u03d3.p1.x0              [F] Che mbo'ehára.
+        says: che mbo'ehára
+   303  a1u03d3.p1.x1              [F] Nde temimbo'e pyahu.
+        says: nde temimbo'e pyahu
+   304  a1u03d3.p1.x2              [F] Ha'e pohanohára.
+        says: ha'e pohanohára
+   306  a1u03d3.p2.x0              [F] Ana ha'e che sy.
+        says: ãna ha'e che sy      (Ana → ãna)
+   307  a1u03d3.p2.x1.l0           [M] Mávapa ha'e?
+        says: mávapa ha'e
+   308  a1u03d3.p2.x1.l1           [F] Ha'e che angirũ.
+        says: ha'e che angirũ
+   309  a1u03d3.p2.x2              [F] Ndaha'éi che sy, ha'e che jarýi.
+        says: ndaha'éi che sy , ha'e che jarýi
+   310  a1u03d3.p2.x3              [F] Vicente ndaha'éi mbo'ehára, ha'e pohanohára.
+        says: visénte ndaha'éi mbo'ehára , ha'e pohanohára      (Vicente → visénte)
+   311  a1u03d3.w.pohanohara       [F] pohanohára
+        says: pohanohára
+   312  a1u03d3.w.mbaapohara       [F] mba'apohára
+        says: mba'apohára
+   313  a1u03d3.w.chokokue         [F] chokokue
+        says: chokokue
+   315  a1u03d3.w.mitarusu         [F] mitãrusu
+        says: mitãrusu
+   316  a1u03d3.w.mitakuna         [F] mitãkuña
+        says: mitãkuña
+   317  a1u03d3.w.kunakarai        [F] kuñakarai
+        says: kuñakarai
+   321  a1u03d3.s2b                [F] ñe'ẽ
+        says: ñe'ẽ
+   322  a1u03d3.r1.l0              [N] En la fiesta de San Juan. Ana presenta a dos personas. ¿Qué es Moisés?
+        says: en la fiesta de san juan . ana presenta a dos personas . qué es moisés
+   323  a1u03d3.r1.l1              [F] Ha'e che sy, Vicente. Ha'e mbo'ehára.
+        says: ha'e che sy , visénte . ha'e mbo'ehára      (Vicente → visénte)
+   324  a1u03d3.r1.l2              [M] Mba'éichapa, kuñakarai?
+        says: mba'éichapa , kuñakarai
+   325  a1u03d3.r1.l3              [F] Ha Moisés ha'e che irũ. Ha'e pohanohára.
+        says: ha moisés ha'e che irũ . ha'e pohanohára
+   326  a1u03d3.r1.l4              [M] Maitei, Moisés.
+        says: maitei , moisés
+   331  a1u03d4.p1.x0.l0           [F] Ndépa pohanohára?
+        says: ndépa pohanohára
+   332  a1u03d4.p1.x0.l1           [M] Héẽ, che pohanohára.
+        says: héẽ , che pohanohára
+   333  a1u03d4.p1.x1              [F] Ikane'õpa nde ru?
+        says: ikane'õpa nde ru
+   334  a1u03d4.p1.x2              [F] Og̃uahẽpa Ana?
+        says: oguahẽpa ãna      (Og̃uahẽpa → oguahẽpa; Ana → ãna)
+   335  a1u03d4.p2.x0.l0           [M] Nde piko mbo'ehára?
+        says: nde piko mbo'ehára
+   336  a1u03d4.p2.x0.l1           [F] Héẽ, che mbo'ehára.
+        says: héẽ , che mbo'ehára
+   337  a1u03d4.p2.x1.l0           [F] Og̃uahẽ pohanohára.
+        says: oguahẽ pohanohára      (Og̃uahẽ → oguahẽ)
+   338  a1u03d4.p2.x1.l1           [M] Añetépa?
+        says: añetépa
+   339  a1u03d4.p2.x1.l2           [F] Héẽ, upéicha.
+        says: héẽ , upéicha
+   340  a1u03d4.p2.x2.l0           [F] Nekane'õpa?
+        says: nekane'õpa
+   341  a1u03d4.p2.x2.l1           [M] Nahániri, nachekane'õi. Chevare'a.
+        says: nahániri , nachekane'õi . chevare'a
+   342  a1u03d4.p2.x3.l0           [M] Og̃uahẽ piko Ana?
+        says: oguahẽ piko ãna      (Og̃uahẽ → oguahẽ; Ana → ãna)
+   343  a1u03d4.p2.x3.l1           [F] Héẽ, og̃uahẽ ko'ág̃a.
+        says: héẽ , oguahẽ ko'ágã      (og̃uahẽ → oguahẽ; ko'ág̃a → ko'ágã)
+   344  a1u03d4.w.oguahe           [F] og̃uahẽ
+        says: oguahẽ      (og̃uahẽ → oguahẽ)
+   345  a1u03d4.w.agaite           [F] ag̃aite
+        says: agãite      (ag̃aite → agãite)
+   346  a1u03d4.w.anete            [F] añete
+        says: añete
+   347  a1u03d4.w.upeicha          [F] upéicha
+        says: upéicha
+   348  a1u03d4.w.ndahaei          [F] ndaha'éi
+        says: ndaha'éi
+   349  a1u03d4.w.ndaikatui        [F] ndaikatúi
+        says: ndaikatúi
+   350  a1u03d4.w.nachemandua      [F] nachemandu'ái
+        says: nachemandu'ái
+   351  a1u03d5.p1.x0              [F] Jagua okaru.
+        says: jagua okaru
+   352  a1u03d5.p1.x1              [F] Karai Juan ipochy.
+        says: karai huan ipochy      (Juan → huan)
+   353  a1u03d5.p1.x2              [F] Che róga ituicha.
+        says: che róga ituicha
+   354  a1u03d5.p1.x3              [F] Purahéi iporã.
+        says: purahéi iporã
+   355  a1u03d5.p2.x0              [F] Aha Itauguápe.
+        says: aha itauguápe
+   356  a1u03d5.p2.x1              [F] Aju Paraguáigui.
+        says: aju paraguáigui
+   357  a1u03d5.p2.x2              [F] Reikuaápa Ypakarai?
+        says: reikuaápa ypakarai
+   359  a1u03d5.w.paraguai         [F] Paraguái
+        says: paraguái
+   360  a1u03d5.w.kaakupe          [F] Ka'akupe
+        says: ka'akupe
+   361  a1u03d5.w.ypakarai         [F] Ypakarai
+        says: ypakarai
+   362  a1u03d5.w.itaugua          [F] Itaugua
+        says: itaugua
+   363  a1u03d5.w.tovati           [F] Tovatĩ
+        says: tovatĩ
+   364  a1u03d5.w.jaguarete        [F] jaguarete
+        says: jaguarete
+   366  a1u03d5.s0b                [F] ikatúpa
+        says: ikatúpa
+   368  a1u03d5.s1b                [F] oĩpa
+        says: oĩpa
+   370  a1u03d5.r1.l0              [N] En la terminal. ¿Adónde va la mujer?
+        says: en la terminal . adónde va la mujer
+   371  a1u03d5.r1.l1              [F] Aju Itauguágui. Ko'ág̃a aha Ka'akupépe.
+        says: aju itauguágui . ko'ágã aha ka'akupépe      (Ko'ág̃a → ko'ágã)
+   372  a1u03d5.r1.l2              [M] Ha che aha Ypakaraípe.
+        says: ha che aha ypakaraípe
+   373  a1u03d5.r1.l3              [N] ¿Adónde va la mujer?
+        says: adónde va la mujer
+   376  a1u04d1.p1.x0              [F] Che róga iporã.
+        says: che róga iporã
+   377  a1u04d1.p1.x1              [F] Ha'e che ra'y.
+        says: ha'e che ra'y
+   378  a1u04d1.p1.x3              [F] Che sy ha che ru oñe'ẽ guaraníme.
+        says: che sy ha che ru oñe'ẽ guaraníme
+   379  a1u04d1.p2.x0              [F] Mba'éichapa héra nde ru?
+        says: mba'éichapa héra nde ru
+   380  a1u04d1.p2.x1              [F] Moõpa nde róga?
+        says: moõpa nde róga
+   381  a1u04d1.p2.x2              [F] Mba'éichapa héra ne memby?
+        says: mba'éichapa héra ne memby
+   382  a1u04d1.p2.x3              [F] Mba'éichapa héra ne ramói?
+        says: mba'éichapa héra ne ramói
+   383  a1u04d1.w.memby            [F] che memby
+        says: che memby
+   384  a1u04d1.w.ray              [F] che ra'y
+        says: che ra'y
+   385  a1u04d1.w.rajy             [F] che rajy
+        says: che rajy
+   386  a1u04d1.w.jaryi            [F] che jarýi
+        says: che jarýi
+   387  a1u04d1.w.ramoi            [F] che ramói
+        says: che ramói
+   388  a1u04d1.w.rembireko        [F] che rembireko
+        says: che rembireko
+   391  a1u04d1.r1.l0              [N] Ana le muestra a Juan la foto de su familia. ¿Cómo se llama el abuelo de Ana?
+        says: ana le muestra a juan la foto de su familia . cómo se llama el abuelo de ana
+   392  a1u04d1.r1.l1              [F] Ha'e che sy.
+        says: ha'e che sy
+   393  a1u04d1.r1.l2              [F] Ha'e che ru, héra Santiago.
+        says: ha'e che ru , héra santiágo      (Santiago → santiágo)
+   394  a1u04d1.r1.l3              [N] Juan señala a un señor de la foto.
+        says: juan señala a un señor de la foto
+   395  a1u04d1.r1.l5              [F] Che ramói, héra Casimiro.
+        says: che ramói , héra kasimíro      (Casimiro → kasimíro)
+   396  a1u04d1.r1.l6              [M] Mba'éichapa héra ne memby?
+        says: mba'éichapa héra ne memby
+   397  a1u04d1.r1.l7              [F] Héra Genaro.
+        says: héra henáro      (Genaro → henáro)
+   398  a1u04d1.r1.l8              [N] ¿Cómo se llama el abuelo de Ana?
+        says: cómo se llama el abuelo de ana
+   405  a1u04d2.p1.x0              [F] Jaguakuéra oyta.
+        says: jaguakuéra oyta
+   406  a1u04d2.p1.x1              [F] Guyrakuéra opurahéi.
+        says: guyrakuéra opurahéi
+   407  a1u04d2.p1.x2              [F] Ne membykuéra moõpa oĩ?
+        says: ne membykuéra moõpa oĩ
+   408  a1u04d2.p1.x3              [F] Mbo'eharakuéra oñe'ẽ guaraníme.
+        says: mbo'eharakuéra oñe'ẽ guaraníme
+   409  a1u04d2.p2.x0              [F] Mitãnguéra oho mbo'ehaópe.
+        says: mitãnguéra oho mbo'ehaópe
+   410  a1u04d2.p2.x1              [F] Kuñanguéra opurahéi.
+        says: kuñanguéra opurahéi
+   411  a1u04d2.p2.x2              [F] Che angirũnguéra Paraguaigua.
+        says: che angirũnguéra paraguaigua
+   412  a1u04d2.p2.x3              [F] Mitãnguéra okaru korapýpe.
+        says: mitãnguéra okaru korapýpe
+   413  a1u04d2.w.mitanguera       [F] mitãnguéra
+        says: mitãnguéra
+   414  a1u04d2.w.mboeharakuera    [F] mbo'eharakuéra
+        says: mbo'eharakuéra
+   415  a1u04d2.w.jaguakuera       [F] jaguakuéra
+        says: jaguakuéra
+   416  a1u04d2.w.guyrakuera       [F] guyrakuéra
+        says: guyrakuéra
+   417  a1u04d2.w.mymbakuera       [F] mymbakuéra
+        says: mymbakuéra
+   418  a1u04d2.w.korapy           [F] korapy
+        says: korapy
+   420  a1u04d2.s1a                [F] túva
+        says: túva
+   421  a1u04d2.s1b                [F] tuvakuéra
+        says: tuvakuéra
+   422  a1u04d2.s2a                [F] ha'e
+        says: ha'e
+   424  a1u04d3.p1.x0              [F] Ko vaka ivare'a.
+        says: ko vaka ivare'a
+   425  a1u04d3.p1.x1              [F] Pe mitã iporã.
+        says: pe mitã iporã
+   426  a1u04d3.p1.x2              [F] Amo óga ituicha.
+        says: amo óga ituicha
+   427  a1u04d3.p1.x3              [F] Pe karai ha'e che ru.
+        says: pe karai ha'e che ru
+   428  a1u04d3.p2.x0              [F] Umi kavaju oĩ korapýpe.
+        says: umi kavaju oĩ korapýpe
+   429  a1u04d3.p2.x1              [F] Umi jagua oyta.
+        says: umi jagua oyta
+   430  a1u04d3.p2.x2              [F] Ko'ã óga ituicha.
+        says: ko'ã óga ituicha
+   431  a1u04d3.p2.x3              [F] Umi mitã oho mbo'ehaópe.
+        says: umi mitã oho mbo'ehaópe
+   432  a1u04d3.w.ryguasu          [F] ryguasu
+        says: ryguasu
+   433  a1u04d3.w.kavaju           [F] kavaju
+        says: kavaju
+   434  a1u04d3.w.vaka             [F] vaka
+        says: vaka
+   435  a1u04d3.w.yvyra            [F] yvyra
+        says: yvyra
+   436  a1u04d3.w.apyka            [F] apyka
+        says: apyka
+   437  a1u04d3.w.korapype         [F] korapýpe
+        says: korapýpe
+   438  a1u04d3.r1.l0              [N] En el patio de la casa de Juan. Rosa habla de los animales. ¿Qué animal está lejos de los dos?
+        says: en el patio de la casa de juan . rosa habla de los animales . qué animal está lejos de los dos
+   439  a1u04d3.r1.l1              [F] Pe jagua iporã, Juan.
+        says: pe jagua iporã , huan      (Juan → huan)
+   440  a1u04d3.r1.l2              [M] Héẽ. Ha amo kavaju ituicha.
+        says: héẽ . ha amo kavaju ituicha
+   441  a1u04d3.r1.l3              [F] Ha ko mbarakaja?
+        says: ha ko mbarakaja
+   442  a1u04d3.r1.l4              [M] Che rajy mbarakaja.
+        says: che rajy mbarakaja
+   443  a1u04d3.r1.l5              [N] ¿Qué animal está lejos de los dos?
+        says: qué animal está lejos de los dos
+   448  a1u04d4.p1.x0.l1           [M] Ha'e che rembireko.
+        says: ha'e che rembireko
+   449  a1u04d4.p1.x1              [F] Mávapa pe karai?
+        says: mávapa pe karai
+   450  a1u04d4.p1.x2.l0           [M] Mávapa ko mitã?
+        says: mávapa ko mitã
+   451  a1u04d4.p1.x2.l1           [F] Che memby.
+        says: che memby
+   452  a1u04d4.p1.x3.l0           [F] Mávapa amo kuñataĩ?
+        says: mávapa amo kuñataĩ
+   453  a1u04d4.p1.x3.l1           [M] Ha'e che rajy.
+        says: ha'e che rajy
+   454  a1u04d4.p2.x0              [F] Mba'épa he'ise «jarýi»?
+        says: mba'épa he'ise jarýi
+   455  a1u04d4.p2.x1              [F] Mba'épa jajapo ko ka'aru?
+        says: mba'épa jajapo ko ka'aru
+   456  a1u04d4.p2.x2.l0           [M] Mba'épa rejapo ko pyhare?
+        says: mba'épa rejapo ko pyhare
+   457  a1u04d4.p2.x3              [F] Mba'épa oĩ korapýpe?
+        says: mba'épa oĩ korapýpe
+   458  a1u04d4.w.mavapa           [F] Mávapa?
+        says: mávapa
+   459  a1u04d4.w.mbaepa           [F] Mba'épa?
+        says: mba'épa
+   460  a1u04d4.w.mbaepaheise      [F] Mba'épa he'ise?
+        says: mba'épa he'ise
+   461  a1u04d4.w.mbaerepa         [F] Mba'érepa?
+        says: mba'érepa
+   462  a1u04d4.w.kariay           [F] karia'y
+        says: karia'y
+   463  a1u04d4.s1b                [F] kokue
+        says: kokue
+   464  a1u04d4.s3b                [F] ógagui
+        says: ógagui
+   465  a1u04d5.p1.x0              [F] Mokõi kuña omba'apo.
+        says: mokõi kuña omba'apo
+   466  a1u04d5.p1.x1              [F] Ha'e oguereko mokõi ary.
+        says: ha'e oguereko mokõi ary
+   467  a1u04d5.p1.x2              [F] Jareko peteĩ jagua.
+        says: jareko peteĩ jagua
+   468  a1u04d5.p1.x3              [F] Areko mbohapy memby.
+        says: areko mbohapy memby
+   469  a1u04d5.p2.x1.l0           [F] Mboy arýpa rereko?
+        says: mboy arýpa rereko
+   470  a1u04d5.p2.x1.l1           [M] Treinta.
+        says: treinta      (a Spanish number: said by the Spanish voice, unshifted)
+   471  a1u04d5.p2.x2              [F] Che ramói oguereko ochenta ary.
+        says: che ramói oguereko ochénta ary      (ochenta → ochénta)
+   472  a1u04d5.p2.x3              [F] Oguereko pa ary.
+        says: oguereko pa ary
+   473  a1u04d5.w.petei            [F] peteĩ
+        says: peteĩ
+   474  a1u04d5.w.mokoi            [F] mokõi
+        says: mokõi
+   475  a1u04d5.w.mbohapy          [F] mbohapy
+        says: mbohapy
+   476  a1u04d5.w.irundy           [F] irundy
+        says: irundy
+   477  a1u04d5.w.kamby            [F] kamby
+        says: kamby
+   478  a1u04d5.r1.l0              [N] En la despensa. ¿Cuántos quesos lleva Rosa y cuánto cuesta el queso?
+        says: en la despensa . cuántos quesos lleva rosa y cuánto cuesta el queso
+   479  a1u04d5.r1.l1              [F] Mba'éichapa? Oĩpa kesu?
+        says: mba'éichapa . oĩpa kesu
+   480  a1u04d5.r1.l2              [M] Héẽ, oĩ.
+        says: héẽ , oĩ
+   481  a1u04d5.r1.l5              [F] Mokõi kesu, aguyje.
+        says: mokõi kesu , aguyje
+   482  a1u04d5.r1.l6              [N] ¿Cuántos quesos lleva Rosa y cuánto cuesta el queso?
+        says: cuántos quesos lleva rosa y cuánto cuesta el queso
+   487  a1u04d6.w.koa              [F] ko'ã
+        says: ko'ã
+   488  a1u04d6.w.umi              [F] umi
+        says: umi
+   489  a1u05d1.p1.x0.l0           [M] Mba'éichapa reiko, Ana?
+        says: mba'éichapa reiko , ãna      (Ana → ãna)
+   490  a1u05d1.p1.x0.l1           [F] Aiko porã.
+        says: aiko porã
+   491  a1u05d1.p1.x1              [F] Aiko Itauguápe.
+        says: aiko itauguápe
+   492  a1u05d1.p1.x2.l0           [M] Reikuaápa Ka'akupe?
+        says: reikuaápa ka'akupe
+   493  a1u05d1.p1.x2.l1           [F] Héẽ, aikuaa.
+        says: héẽ , aikuaa
+   494  a1u05d1.p1.x3              [F] Aipota ka'ay.
+        says: aipota ka'ay
+   495  a1u05d1.p1.x4              [F] Che ru oiko Itauguápe ha omba'apo Paraguaýpe.
+        says: che ru oiko itauguápe ha omba'apo paraguaýpe
+   496  a1u05d1.p1.x5              [F] Ndaipotái kamby.
+        says: ndaipotái kamby
+   497  a1u05d1.p2.x0              [F] Ore roiko Itauguápe.
+        says: ore roiko itauguápe
+   498  a1u05d1.p2.x1              [F] Ñande jaikuaa Ka'akupe.
+        says: ñande jaikuaa ka'akupe
+   499  a1u05d1.p2.x2              [F] Peikuaápa Itaugua?
+        says: peikuaápa itaugua
+   500  a1u05d1.p2.x3              [F] Ñaikotevẽ kamby.
+        says: ñaikotevẽ kamby
+   501  a1u05d1.p2.x4              [F] Che membykuéra oiporu ko aranduka.
+        says: che membykuéra oiporu ko aranduka
+   502  a1u05d1.p2.x5              [F] Naikotevẽi mba'eve.
+        says: naikotevẽi mba'eve
+   503  a1u05d1.w.aiko             [F] aiko
+        says: aiko
+   504  a1u05d1.w.aikopora         [F] Aiko porã
+        says: aiko porã
+   505  a1u05d1.w.aikuaa           [F] aikuaa
+        says: aikuaa
+   506  a1u05d1.w.aipota           [F] aipota
+        says: aipota
+   507  a1u05d1.w.ndaipotai        [F] ndaipotái
+        says: ndaipotái
+   508  a1u05d1.w.aiporu           [F] aiporu
+        says: aiporu
+   509  a1u05d1.w.aipytyvo         [F] aipytyvõ
+        says: aipytyvõ
+   510  a1u05d1.w.aikoteve         [F] aikotevẽ
+        says: aikotevẽ
+   511  a1u05d1.s0b                [F] aike
+        says: aike
+   512  a1u05d1.s1b                [F] oike
+        says: oike
+   513  a1u05d1.s2b                [F] oiko
+        says: oiko
+   514  a1u05d2.p1.x0              [F] Ára ha ára apu'ã ha akay'u.
+        says: ára ha ára apu'ã ha akay'u
+   515  a1u05d2.p1.x1              [F] Che membykuéra opu'ã ha orambosa.
+        says: che membykuéra opu'ã ha orambosa
+   516  a1u05d2.p1.x2              [F] Ñapu'ã ha jakay'u.
+        says: ñapu'ã ha jakay'u
+   517  a1u05d2.p1.x3              [F] Ore rorambosa ha roho mbo'ehaópe.
+        says: ore rorambosa ha roho mbo'ehaópe
+   518  a1u05d2.p1.x4              [F] Che ru ojevy pyhare.
+        says: che ru ojevy pyhare
+   519  a1u05d2.p1.x5              [F] Che sy okay'u ha che arambosa.
+        says: che sy okay'u ha che arambosa
+   520  a1u05d2.p2.x0              [F] Pyhareve amba'apo mbo'ehaópe.
+        says: pyhareve amba'apo mbo'ehaópe
+   521  a1u05d2.p2.x1              [F] Asaje ajevy ógape ha apytu'u.
+        says: asaje ajevy ógape ha apytu'u
+   522  a1u05d2.p2.x2              [F] Apu'ã, upéi akay'u.
+        says: apu'ã , upéi akay'u
+   523  a1u05d2.p2.x3              [F] Akaru ha upéi ake.
+        says: akaru ha upéi ake
+   524  a1u05d2.p2.x4              [F] Ka'aru aha távape.
+        says: ka'aru aha távape
+   525  a1u05d2.p2.x5              [F] Pyhare añeno ha ake.
+        says: pyhare añeno ha ake
+   526  a1u05d2.w.arahaara         [F] ára ha ára
+        says: ára ha ára
+   527  a1u05d2.w.upei             [F] upéi
+        says: upéi
+   528  a1u05d2.w.asaje            [F] asaje
+        says: asaje
+   529  a1u05d2.w.arambosa         [F] arambosa
+        says: arambosa
+   530  a1u05d2.w.akayu            [F] akay'u
+        says: akay'u
+   531  a1u05d2.w.ajevy            [F] ajevy
+        says: ajevy
+   532  a1u05d2.w.apytuu           [F] apytu'u
+        says: apytu'u
+   533  a1u05d2.w.aneno            [F] añeno
+        says: añeno
+   534  a1u05d2.r1.l0              [N] Ana cuenta su día. ¿Qué hace a la siesta?
+        says: ana cuenta su día . qué hace a la siesta
+   535  a1u05d2.r1.l1              [F] Pyhareve apu'ã ha arambosa.
+        says: pyhareve apu'ã ha arambosa
+   536  a1u05d2.r1.l2              [F] Upéi aha mbo'ehaópe.
+        says: upéi aha mbo'ehaópe
+   537  a1u05d2.r1.l3              [F] Asaje ajevy ógape.
+        says: asaje ajevy ógape
+   538  a1u05d2.r1.l4              [F] Pyhare chekane'õ ha añeno.
+        says: pyhare chekane'õ ha añeno
+   539  a1u05d2.r1.l5              [N] ¿Qué hace Ana a la siesta?
+        says: qué hace ana a la siesta
+   544  a1u05d3.p1.x0.l0           [M] Mba'e aravópa reho mbo'ehaópe?
+        says: mba'e aravópa reho mbo'ehaópe
+   545  a1u05d3.p1.x0.l1           [F] Siete.
+        says: siete      (a Spanish number: said by the Spanish voice, unshifted)
+   546  a1u05d3.p1.x1.l0           [M] Mba'e aravópa rekaru?
+        says: mba'e aravópa rekaru
+   547  a1u05d3.p1.x1.l1           [F] Doce.
+        says: doce      (a Spanish number: said by the Spanish voice, unshifted)
+   548  a1u05d3.p1.x2              [F] Asaje apytu'u peteĩ aravo.
+        says: asaje apytu'u peteĩ aravo
+   549  a1u05d3.p1.x3              [F] Aguata mokõi aravo.
+        says: aguata mokõi aravo
+   550  a1u05d3.p1.x4              [F] Ajahu po aravo'i.
+        says: ajahu po aravo'i
+   551  a1u05d3.p2.x0              [F] Ko jueves aha távape.
+        says: ko huéves aha távape      (jueves → huéves)
+   552  a1u05d3.p2.x1              [F] Ko jueves ka'aru aguata távape.
+        says: ko huéves ka'aru aguata távape      (jueves → huéves)
+   553  a1u05d3.p2.x2              [F] Jueves pyhareve amba'apo mbo'ehaópe.
+        says: huéves pyhareve amba'apo mbo'ehaópe      (Jueves → huéves)
+   554  a1u05d3.p2.x3              [F] Ko arapokõindy amba'apo heta.
+        says: ko arapokõindy amba'apo heta
+   555  a1u05d3.p2.x4              [F] Arete jave ndahái mbo'ehaópe.
+        says: arete jave ndahái mbo'ehaópe
+   556  a1u05d3.w.aravo            [F] aravo
+        says: aravo
+   557  a1u05d3.w.aravoi           [F] aravo'i
+        says: aravo'i
+   558  a1u05d3.w.arapokoindy      [F] arapokõindy
+        says: arapokõindy
+   559  a1u05d3.w.mbaearavopa      [F] Mba'e aravópa?
+        says: mba'e aravópa
+   560  a1u05d3.w.kojueves         [F] ko jueves
+        says: ko huéves      (jueves → huéves)
+   561  a1u05d3.w.asajepyte        [F] asajepyte
+        says: asajepyte
+   562  a1u05d3.w.pyharepyte       [F] pyharepyte
+        says: pyharepyte
+   563  a1u05d3.w.arete            [F] arete
+        says: arete
+   564  a1u05d3.s0a                [F] ára
+        says: ára
+   565  a1u05d3.s3a                [F] pyhare
+        says: pyhare
+   566  a1u05d4.p1.x0.l0           [M] Moõpa opyta ñemuha?
+        says: moõpa opyta ñemuha
+   567  a1u05d4.p1.x0.l1           [F] Upépe. Hi'ag̃ui.
+        says: upépe . hi'aguĩ      (Hi'ag̃ui → hi'aguĩ)
+   568  a1u05d4.p1.x1              [F] Moõpa opyta tupão? Hi'ag̃ui ko'águi.
+        says: moõpa opyta tupão . hi'aguĩ ko'águi      (Hi'ag̃ui → hi'aguĩ)
+   569  a1u05d4.p1.x2.l0           [M] Moõpa oĩ ne membykuéra?
+        says: moõpa oĩ ne membykuéra
+   570  a1u05d4.p1.x2.l1           [F] Oĩ ógape.
+        says: oĩ ógape
+   571  a1u05d4.p1.x3              [F] Moõpa oĩ che aranduka?
+        says: moõpa oĩ che aranduka
+   572  a1u05d4.p1.x4              [F] Che róga opyta Itauguápe.
+        says: che róga opyta itauguápe
+   573  a1u05d4.p2.x0              [F] Araka'épa reho mbo'ehaópe?
+        says: araka'épa reho mbo'ehaópe
+   574  a1u05d4.p2.x1.l0           [M] Araka'épa og̃uahẽ nde ru?
+        says: araka'épa oguahẽ nde ru      (og̃uahẽ → oguahẽ)
+   575  a1u05d4.p2.x1.l1           [F] Pyhare.
+        says: pyhare
+   576  a1u05d4.p2.x2.l0           [M] Araka'épa rekaru?
+        says: araka'épa rekaru
+   577  a1u05d4.p2.x2.l1           [F] Asajepyte.
+        says: asajepyte
+   578  a1u05d4.p2.x3.l0           [M] Araka'épa repytu'u?
+        says: araka'épa repytu'u
+   579  a1u05d4.p2.x3.l1           [F] Asaje.
+        says: asaje
+   580  a1u05d4.w.arakaepa         [F] Araka'épa?
+        says: araka'épa
+   581  a1u05d4.w.upepe            [F] upépe
+        says: upépe
+   582  a1u05d4.w.mombyry          [F] mombyry
+        says: mombyry
+   583  a1u05d4.w.hiagui           [F] hi'ag̃ui
+        says: hi'aguĩ      (hi'ag̃ui → hi'aguĩ)
+   584  a1u05d4.w.tupao            [F] tupão
+        says: tupão
+   585  a1u05d4.w.tape             [F] tape
+        says: tape
+   586  a1u05d4.w.nemuha           [F] ñemuha
+        says: ñemuha
+   587  a1u05d4.w.opyta            [F] opyta
+        says: opyta
+   589  a1u05d4.r1.l0              [N] En la plaza de Itauguá, frente a la iglesia. Moisés le pregunta a Ana. ¿Dónde queda el negocio?
+        says: en la plaza de itauguá , frente a la iglesia . moisés le pregunta a ana . dónde queda el negocio
+   590  a1u05d4.r1.l3              [M] Aguyje. Ha nde, araka'épa reho mbo'ehaópe?
+        says: aguyje . ha nde , araka'épa reho mbo'ehaópe
+   591  a1u05d4.r1.l4              [F] Pyhareve, ára ha ára.
+        says: pyhareve , ára ha ára
+   592  a1u05d4.r1.l5              [N] ¿Dónde queda el negocio?
+        says: dónde queda el negocio
+   597  a1u05d5.p1.x0              [F] Aipytyvõ che sýpe.
+        says: aipytyvõ che sýpe
+   598  a1u05d5.p1.x1              [F] Ahenói che jarýipe.
+        says: ahenói che jarýipe
+   599  a1u05d5.p1.x2              [F] Ame'ẽ chipa mitãme.
+        says: ame'ẽ chipa mitãme
+   600  a1u05d5.p1.x3              [F] Aporandu che angirũme.
+        says: aporandu che angirũme
+   601  a1u05d5.p1.x4              [F] Amomaitei che sy ha che rúpe.
+        says: amomaitei che sy ha che rúpe
+   602  a1u05d5.p1.x5              [F] Ahecha mitãnguérape korapýpe.
+        says: ahecha mitãnguérape korapýpe
+   603  a1u05d5.p2.x0              [F] Che sy ome'ẽ chéve ka'ay.
+        says: che sy ome'ẽ chéve ka'ay
+   604  a1u05d5.p2.x1              [F] Ame'ẽ ndéve ko aranduka.
+        says: ame'ẽ ndéve ko aranduka
+   605  a1u05d5.p2.x2              [F] Aipytyvõ ichupe.
+        says: aipytyvõ ichupe
+   606  a1u05d5.p2.x3              [F] Ame'ẽ ichupe chipa.
+        says: ame'ẽ ichupe chipa
+   607  a1u05d5.p2.x4              [F] Moisés oporandu chéve.
+        says: moisés oporandu chéve
+   608  a1u05d5.p2.x5.l0           [M] Mávapepa rehenói?
+        says: mávapepa rehenói
+   609  a1u05d5.p2.x5.l1           [F] Che jarýipe.
+        says: che jarýipe
+   610  a1u05d5.w.ahecha           [F] ahecha
+        says: ahecha
+   611  a1u05d5.w.ahenoi           [F] ahenói
+        says: ahenói
+   612  a1u05d5.w.amee             [F] ame'ẽ
+        says: ame'ẽ
+   613  a1u05d5.w.amomaitei        [F] amomaitei
+        says: amomaitei
+   614  a1u05d5.w.aporandu         [F] aporandu
+        says: aporandu
+   615  a1u05d5.w.cheve            [F] chéve
+        says: chéve
+   616  a1u05d5.w.ichupe           [F] ichupe
+        says: ichupe
+   617  a1u05d5.w.mavapepa         [F] Mávapepa?
+        says: mávapepa
+   619  a1u05d5.s0b                [F] mitãme
+        says: mitãme
+   621  a1u05d5.s1b                [F] che angirũme
+        says: che angirũme
+   623  a1u05d5.s2b                [F] kuñáme
+        says: kuñáme
+   624  a1u06d1.p1.x0              [F] Ko ka'aru aháta távape.
+        says: ko ka'aru aháta távape
+   625  a1u06d1.p1.x1              [F] Ko pyhare akarúta ógape.
+        says: ko pyhare akarúta ógape
+   626  a1u06d1.p1.x2              [F] Upéi ajapóta chipa.
+        says: upéi ajapóta chipa
+   627  a1u06d1.p1.x3              [F] Ag̃aite ajúta.
+        says: agãite ajúta      (Ag̃aite → agãite)
+   628  a1u06d1.p1.x4.l0           [F] Mba'épa rejapo, Ana?
+        says: mba'épa rejapo , ãna      (Ana → ãna)
+   629  a1u06d1.p1.x4.l1           [F] Amba'apo. Upéi apytu'úta.
+        says: amba'apo . upéi apytu'úta
+   630  a1u06d1.p2.x0              [F] Mba'épa rejapóta ko pyhare?
+        says: mba'épa rejapóta ko pyhare
+   631  a1u06d1.p2.x1              [F] Rehótapa távape ko jueves?
+        says: rehótapa távape ko huéves      (jueves → huéves)
+   632  a1u06d1.p2.x2              [F] Che ru oúta ko ka'aru.
+        says: che ru oúta ko ka'aru
+   633  a1u06d1.p2.x3              [F] Upéi jaháta ógape.
+        says: upéi jaháta ógape
+   634  a1u06d1.p2.x4.l0           [F] Mba'épa jajapóta ko jueves?
+        says: mba'épa jajapóta ko huéves      (jueves → huéves)
+   635  a1u06d1.p2.x4.l1           [F] Jajapóta chipa.
+        says: jajapóta chipa
+   636  a1u06d1.w.ajogua           [F] ajogua
+        says: ajogua
+   637  a1u06d1.w.amopoti          [F] amopotĩ
+        says: amopotĩ
+   638  a1u06d1.w.amana            [F] amaña
+        says: amaña
+   639  a1u06d1.w.ajohei           [F] ajohéi
+        says: ajohéi
+   640  a1u06d1.w.anembosarai      [F] añembosarái
+        says: añembosarái
+   641  a1u06d1.w.anemoarandu      [F] añemoarandu
+        says: añemoarandu
+   642  a1u06d1.w.ahaaro           [F] aha'arõ
+        says: aha'arõ
+   643  a1u06d1.w.tembiapo         [F] tembiapo
+        says: tembiapo
+   644  a1u06d1.s0b                [F] akarúta
+        says: akarúta
+   645  a1u06d1.s1b                [F] aháta
+        says: aháta
+   646  a1u06d1.s2b                [F] og̃uahẽta
+        says: oguahẽta      (og̃uahẽta → oguahẽta)
+   647  a1u06d2.p1.x0              [F] Ko pyhareve ahákuri távape.
+        says: ko pyhareve ahákuri távape
+   648  a1u06d2.p1.x1              [F] Che sy oúkuri ko pyhareve.
+        says: che sy oúkuri ko pyhareve
+   649  a1u06d2.p1.x2              [F] Tania ohókuri mbo'ehaópe.
+        says: tánia ohókuri mbo'ehaópe      (Tania → tánia)
+   650  a1u06d2.p1.x3              [F] Ore rohókuri Ka'akupépe.
+        says: ore rohókuri ka'akupépe
+   651  a1u06d2.p1.x4.l0           [F] Og̃uahẽpa nde ru?
+        says: oguahẽpa nde ru      (Og̃uahẽpa → oguahẽpa)
+   652  a1u06d2.p1.x4.l1           [F] Og̃uahẽkuri ko pyhareve.
+        says: oguahẽkuri ko pyhareve      (Og̃uahẽkuri → oguahẽkuri)
+   653  a1u06d2.p2.x0              [F] Mba'épa rejapo ko pyhareve?
+        says: mba'épa rejapo ko pyhareve
+   654  a1u06d2.p2.x1              [F] Ko pyhareve amba'apo ógape.
+        says: ko pyhareve amba'apo ógape
+   655  a1u06d2.p2.x2              [F] Moõpa reho ko ka'aru?
+        says: moõpa reho ko ka'aru
+   656  a1u06d2.p2.x3              [F] Ko pyhareve ajuhu che angirũme távape.
+        says: ko pyhareve ajuhu che angirũme távape
+   657  a1u06d2.p2.x4.l1           [M] Ahákuri távape. Ajogua chipa.
+        says: ahákuri távape . ajogua chipa
+   658  a1u06d2.w.ajuhu            [F] ajuhu
+        says: ajuhu
+   659  a1u06d2.w.amombeu          [F] amombe'u
+        says: amombe'u
+   660  a1u06d2.w.ahasa            [F] ahasa
+        says: ahasa
+   661  a1u06d2.w.anemongeta       [F] añemongeta
+        says: añemongeta
+   662  a1u06d2.w.anepyru          [F] añepyrũ
+        says: añepyrũ
+   663  a1u06d2.w.hoa              [F] ho'a
+        says: ho'a
+   664  a1u06d2.w.opa              [F] opa
+        says: opa
+   665  a1u06d2.w.mbaepaoiko       [F] Mba'épa oiko?
+        says: mba'épa oiko
+   667  a1u06d2.s0b                [F] oúkuri
+        says: oúkuri
+   668  a1u06d2.s1a                [F] ohóta
+        says: ohóta
+   670  a1u06d2.s2b                [F] ahákuri
+        says: ahákuri
+   671  a1u06d2.r1.l0              [N] De noche, en la puerta de la casa de Rosa. Rosa le pregunta a Moisés por su día y por Vicente. ¿Adónde fue Vicente?
+        says: de noche , en la puerta de la casa de rosa . rosa le pregunta a moisés por su día y por vicente . adónde fue vicente
+   672  a1u06d2.r1.l2              [M] Ahákuri távape. Ajuhu che angirũme.
+        says: ahákuri távape . ajuhu che angirũme
+   673  a1u06d2.r1.l3              [F] Ha Vicente? Oĩpa ógape?
+        says: ha visénte . oĩpa ógape      (Vicente → visénte)
+   674  a1u06d2.r1.l4              [M] Nahániri. Ohókuri Paraguaýpe.
+        says: nahániri . ohókuri paraguaýpe
+   675  a1u06d2.r1.l5              [N] ¿Adónde fue Vicente?
+        says: adónde fue vicente
+   680  a1u06d3.p1.x0              [F] Kuehe aha távape.
+        says: kuehe aha távape
+   681  a1u06d3.p1.x1              [F] Ko'ẽrõ aháta Paraguaýpe.
+        says: ko'ẽrõ aháta paraguaýpe
+   682  a1u06d3.p1.x2              [F] Ko árape amba'apo ógape.
+        says: ko árape amba'apo ógape
+   683  a1u06d3.p1.x3              [F] Che sy oúkuri kuehe.
+        says: che sy oúkuri kuehe
+   684  a1u06d3.p1.x4.l0           [M] Rehótapa Paraguaýpe ko'ẽrõ?
+        says: rehótapa paraguaýpe ko'ẽrõ
+   685  a1u06d3.p1.x4.l1           [F] Nahániri, ko'ẽrõ aháta Ka'akupépe.
+        says: nahániri , ko'ẽrõ aháta ka'akupépe
+   686  a1u06d3.p2.x0              [F] Araka'épa oúta nde sy?
+        says: araka'épa oúta nde sy
+   687  a1u06d3.p2.x1              [F] Ange pyhare aha távape.
+        says: ange pyhare aha távape
+   688  a1u06d3.p2.x2              [F] Kuehe ka'aru amba'apo kokuépe.
+        says: kuehe ka'aru amba'apo kokuépe
+   689  a1u06d3.p2.x3              [F] Ko'ẽrõ pyhareve aháta távape.
+        says: ko'ẽrõ pyhareve aháta távape
+   690  a1u06d3.p2.x4.l0           [F] Araka'épa jaháta Ka'akupépe?
+        says: araka'épa jaháta ka'akupépe
+   691  a1u06d3.p2.x4.l1           [F] Ko'ẽrõ pyhareve.
+        says: ko'ẽrõ pyhareve
+   692  a1u06d3.w.kuehe            [F] kuehe
+        says: kuehe
+   693  a1u06d3.w.koarape          [F] ko árape
+        says: ko árape
+   694  a1u06d3.w.koero            [F] ko'ẽrõ
+        says: ko'ẽrõ
+   695  a1u06d3.w.angepyhare       [F] ange pyhare
+        says: ange pyhare
+   696  a1u06d3.w.koe              [F] ko'ẽ
+        says: ko'ẽ
+   697  a1u06d3.w.pyharevete       [F] pyharevete
+        says: pyharevete
+   698  a1u06d3.w.kaarupytu        [F] ka'arupytũ
+        says: ka'arupytũ
+   699  a1u06d3.w.akointe          [F] akóinte
+        says: akóinte
+   700  a1u06d3.s1b                [F] peteĩteĩ
+        says: peteĩteĩ
+   702  a1u06d4.p1.x0              [F] Ko'ẽrõ ndahamo'ãi távape.
+        says: ko'ẽrõ ndahamo'ãi távape
+   703  a1u06d4.p1.x1              [F] Ko pyhare ndajapomo'ãi mba'eve.
+        says: ko pyhare ndajapomo'ãi mba'eve
+   704  a1u06d4.p1.x2              [F] Araka'eve ndahamo'ãi upépe.
+        says: araka'eve ndahamo'ãi upépe
+   705  a1u06d4.p1.x3              [F] Ko jueves ndahamo'ãi mbo'ehaópe: apytáta ógape.
+        says: ko huéves ndahamo'ãi mbo'ehaópe . apytáta ógape      (jueves → huéves)
+   706  a1u06d4.p1.x4.l0           [M] Rehótapa távape ko'ẽrõ?
+        says: rehótapa távape ko'ẽrõ
+   707  a1u06d4.p1.x4.l1           [F] Nahániri, ndahamo'ãi. Amba'apóta.
+        says: nahániri , ndahamo'ãi . amba'apóta
+   708  a1u06d4.p2.x0              [F] Ko'ẽrõ ndaikatumo'ãi.
+        says: ko'ẽrõ ndaikatumo'ãi
+   709  a1u06d4.p2.x1              [F] Che sy ndoumo'ãi ko'ẽrõ.
+        says: che sy ndoumo'ãi ko'ẽrõ
+   710  a1u06d4.p2.x2              [F] Tania ndohomo'ãi mbo'ehaópe: hasy.
+        says: tánia ndohomo'ãi mbo'ehaópe . hasy      (Tania → tánia)
+   711  a1u06d4.p2.x3              [F] Che ru nomba'apomo'ãi ko'ẽrõ.
+        says: che ru nomba'apomo'ãi ko'ẽrõ
+   712  a1u06d4.p2.x4.l0           [M] Ha Vicente?
+        says: ha visénte      (Vicente → visénte)
+   713  a1u06d4.p2.x4.l1           [F] Ndoumo'ãi. Omba'apóta.
+        says: ndoumo'ãi . omba'apóta
+   714  a1u06d4.w.ndaikatumoai     [F] ndaikatumo'ãi
+        says: ndaikatumo'ãi
+   715  a1u06d4.w.arakaeve         [F] araka'eve
+        says: araka'eve
+   716  a1u06d4.w.upevare          [F] upévare
+        says: upévare
+   717  a1u06d4.w.avei             [F] avei
+        says: avei
+   718  a1u06d4.w.arai             [F] arai
+        says: arai
+   719  a1u06d4.w.kuarahy          [F] kuarahy
+        says: kuarahy
+   720  a1u06d4.w.aravai           [F] ára vai
+        says: ára vai
+   721  a1u06d4.s0b                [F] ndahamo'ãi
+        says: ndahamo'ãi
+   722  a1u06d4.r1.l0              [N] Lunes. Vicente iba a visitar a Ana mañana, y la llama por teléfono. ¿Quién va a ir a la casa de quién?
+        says: lunes . vicente iba a visitar a ana mañana , y la llama por teléfono . quién va a ir a la casa de quién
+   723  a1u06d4.r1.l1              [M] Ko'ẽrõ ndahamo'ãi nde rógape, Ana. Amba'apóta.
+        says: ko'ẽrõ ndahamo'ãi nde rógape , ãna . amba'apóta      (Ana → ãna)
+   724  a1u06d4.r1.l2              [F] Ha ko jueves?
+        says: ha ko huéves      (jueves → huéves)
+   725  a1u06d4.r1.l3              [M] Ko jueves ndaikatumo'ãi avei.
+        says: ko huéves ndaikatumo'ãi avei      (jueves → huéves)
+   726  a1u06d4.r1.l4              [F] Upévare che aháta nde rógape.
+        says: upévare che aháta nde rógape
+   727  a1u06d4.r1.l5              [N] ¿Quién va a ir a la casa de quién?
+        says: quién va a ir a la casa de quién
+   732  a1u06d5.p1.x0              [F] Aháta ajahu.
+        says: aháta ajahu
+   733  a1u06d5.p1.x1              [F] Ko'ẽrõ aháta ajogua so'o.
+        says: ko'ẽrõ aháta ajogua so'o
+   734  a1u06d5.p1.x2              [F] Ko'ẽrõ jaháta jaguata.
+        says: ko'ẽrõ jaháta jaguata
+   738  a1u06d5.p2.x0              [F] Rejútapa ko'ẽrõ?
+        says: rejútapa ko'ẽrõ
+   739  a1u06d5.p2.x1              [F] Jaha jaguata!
+        says: jaha jaguata
+   740  a1u06d5.p2.x2              [F] Ajúta pyhareve.
+        says: ajúta pyhareve
+   741  a1u06d5.p2.x3              [F] Jaha jakaru távape!
+        says: jaha jakaru távape
+   742  a1u06d5.p2.x4.l0           [M] Ko'ẽrõ jajapóta so'o mbichy. Rejútapa?
+        says: ko'ẽrõ jajapóta so'o mbichy . rejútapa
+   743  a1u06d5.p2.x4.l1           [F] Ajúta. Aguyje!
+        says: ajúta . aguyje
+   744  a1u06d5.w.guasu            [F] guasu
+        says: guasu
+   745  a1u06d5.w.jeguata          [F] jeguata
+        says: jeguata
+   746  a1u06d5.w.aguapy           [F] aguapy
+        says: aguapy
+   747  a1u06d5.w.guive            [F] guive
+        says: guive
+   748  a1u06d5.w.peve             [F] peve
+        says: peve
+   749  a1u06d5.w.gueteri          [F] gueteri
+        says: gueteri
+   750  a1u06d5.w.vyaguasu         [F] vy'a guasu
+        says: vy'a guasu
+   751  a1u06d5.w.soombichy        [F] so'o mbichy
+        says: so'o mbichy
+   753  a1u06d5.s2a                [F] guarani
+        says: guarani
+   754  a1u07d1.p1.x0              [F] Oĩpa mbujape?
+        says: oĩpa mbujape
+   755  a1u07d1.p1.x1              [F] Oĩ heta yva.
+        says: oĩ heta yva
+   756  a1u07d1.p1.x2              [F] Che sy oĩ távape.
+        says: che sy oĩ távape
+   757  a1u07d1.p1.x3              [F] Oĩ gueteri chipa.
+        says: oĩ gueteri chipa
+   758  a1u07d1.p1.x4.l0           [M] Oĩpa sevói?
+        says: oĩpa sevói
+   759  a1u07d1.p1.x4.l1           [F] Oĩ. Oĩ avei juky.
+        says: oĩ . oĩ avei juky
+   760  a1u07d1.p2.x0              [F] Ndaipóri mbujape.
+        says: ndaipóri mbujape
+   761  a1u07d1.p2.x1              [F] Ndaipóri juky ógape.
+        says: ndaipóri juky ógape
+   762  a1u07d1.p2.x2              [F] Ko'ápe ndaipóri avati.
+        says: ko'ápe ndaipóri avati
+   763  a1u07d1.p2.x3              [F] Ndaipóri mba'eve.
+        says: ndaipóri mba'eve
+   764  a1u07d1.p2.x4.l0           [M] Oĩpa chipa?
+        says: oĩpa chipa
+   765  a1u07d1.p2.x4.l1           [F] Opáma. Oĩ mbujape.
+        says: opáma . oĩ mbujape
+   766  a1u07d1.w.asuka            [F] asuka
+        says: asuka
+   767  a1u07d1.w.kumanda          [F] kumanda
+        says: kumanda
+   768  a1u07d1.w.juky             [F] juky
+        says: juky
+   769  a1u07d1.w.mbujape          [F] mbujape
+        says: mbujape
+   770  a1u07d1.w.avati            [F] avati
+        says: avati
+   771  a1u07d1.w.yva              [F] yva
+        says: yva
+   772  a1u07d1.w.kaavo            [F] ka'avo
+        says: ka'avo
+   773  a1u07d1.s1a                [F] sapatu
+        says: sapatu
+   774  a1u07d1.s1b                [F] kurusu
+        says: kurusu
+   775  a1u07d2.p1.x1              [F] Mboýpa ovale pe vosa?
+        says: mboýpa ovale pe vosa
+   776  a1u07d2.p1.x2              [F] Aipota mbohapy pakova.
+        says: aipota mbohapy pakova
+   778  a1u07d2.p1.x4.l0           [M] Mba'épa reipota?
+        says: mba'épa reipota
+   779  a1u07d2.p1.x4.l1           [F] Aipota mokõi kesu. Mboýpa ovale?
+        says: aipota mokõi kesu . mboýpa ovale
+   780  a1u07d2.p2.x0              [F] Ko kesu hepy.
+        says: ko kesu hepy
+   781  a1u07d2.p2.x1              [F] Hepyeterei!
+        says: hepyeterei
+   782  a1u07d2.p2.x2              [F] Ndahepýi.
+        says: ndahepýi
+   783  a1u07d2.p2.x3              [F] Ndarekói viru.
+        says: ndarekói viru
+   784  a1u07d2.p2.x4.l1           [F] Ndahepýi. Aipota mokõi.
+        says: ndahepýi . aipota mokõi
+   786  a1u07d2.w.viru             [F] viru
+        says: viru
+   787  a1u07d2.w.hepy             [F] hepy
+        says: hepy
+   788  a1u07d2.w.vosa             [F] vosa
+        says: vosa
+   789  a1u07d2.w.kure             [F] kure
+        says: kure
+   790  a1u07d2.w.ryguasurupia     [F] ryguasu rupi'a
+        says: ryguasu rupi'a
+   791  a1u07d2.w.pakova           [F] pakova
+        says: pakova
+   792  a1u07d2.s0b                [F] ovale
+        says: ovale
+   793  a1u07d2.r1.l0              [N] En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?
+        says: en el mercado . rosa pregunta el precio de un pescado . qué dice rosa del pescado
+   794  a1u07d2.r1.l1              [F] Mboýpa ovale pe pira?
+        says: mboýpa ovale pe pira
+   795  a1u07d2.r1.l3              [F] Ko pira hepyeterei!
+        says: ko pira hepyeterei
+   796  a1u07d2.r1.l4              [M] Ndahepýi! Ko pira ituicha.
+        says: ndahepýi . ko pira ituicha
+   797  a1u07d2.r1.l5              [N] ¿Qué dice Rosa del pescado?
+        says: qué dice rosa del pescado
+   801  a1u07d3.p1.x0              [F] Ahase távape.
+        says: ahase távape
+   802  a1u07d3.p1.x1              [F] Ajoguase peteĩ kamisa.
+        says: ajoguase peteĩ kamisa
+   803  a1u07d3.p1.x2              [F] Ajerokyse!
+        says: ajerokyse
+   804  a1u07d3.p1.x3              [F] Ahechase pe ao po'i.
+        says: ahechase pe ao po'i
+   805  a1u07d3.p1.x4.l0           [M] Mba'épa rejapose ko jueves?
+        says: mba'épa rejapose ko huéves      (jueves → huéves)
+   806  a1u07d3.p2.x0              [F] Mba'épa rejapose ko pyhare?
+        says: mba'épa rejapose ko pyhare
+   807  a1u07d3.p2.x1              [F] Ndahaséi távape.
+        says: ndahaséi távape
+   808  a1u07d3.p2.x2              [F] Tomás ndohoséi mbo'ehaópe.
+        says: tomás ndohoséi mbo'ehaópe
+   809  a1u07d3.p2.x3              [F] Ndahaséi amba'apo.
+        says: ndahaséi amba'apo
+   810  a1u07d3.p2.x4.l0           [F] Jaha távape!
+        says: jaha távape
+   811  a1u07d3.p2.x4.l1           [M] Ndahaséi. Chekane'õ.
+        says: ndahaséi . chekane'õ
+   812  a1u07d3.w.ao               [F] ao
+        says: ao
+   813  a1u07d3.w.kamisa           [F] kamisa
+        says: kamisa
+   814  a1u07d3.w.aopoi            [F] ao po'i
+        says: ao po'i
+   815  a1u07d3.w.moroti           [F] morotĩ
+        says: morotĩ
+   816  a1u07d3.w.hu               [F] hũ
+        says: hũ
+   817  a1u07d3.w.hovy             [F] hovy
+        says: hovy
+   818  a1u07d3.w.sayju            [F] sa'yju
+        says: sa'yju
+   819  a1u07d3.s0b                [F] ahase
+        says: ahase
+   821  a1u07d3.s2a                [F] ajapóta
+        says: ajapóta
+   823  a1u07d4.p1.x0              [F] Aiko che sy ndive.
+        says: aiko che sy ndive
+   824  a1u07d4.p1.x1              [F] Aha távape che memby ndive.
+        says: aha távape che memby ndive
+   825  a1u07d4.p1.x2              [F] Akaru che rogaygua ndive.
+        says: akaru che rogaygua ndive
+   826  a1u07d4.p1.x3              [F] Amba'apo Rosa ndive.
+        says: amba'apo rósa ndive      (Rosa → rósa)
+   827  a1u07d4.p1.x4.l0           [M] Rejútapa ko'ẽrõ?
+        says: rejútapa ko'ẽrõ
+   828  a1u07d4.p1.x4.l1           [F] Ajúta che memby ndive.
+        says: ajúta che memby ndive
+   829  a1u07d4.p2.x0              [F] Rejútapa chendive?
+        says: rejútapa chendive
+   830  a1u07d4.p2.x1              [F] Aháta nendive.
+        says: aháta nendive
+   831  a1u07d4.p2.x2              [F] Tania oĩ hendive.
+        says: tánia oĩ hendive      (Tania → tánia)
+   832  a1u07d4.p2.x3              [F] Máva ndivepa ha'e oiko?
+        says: máva ndivepa ha'e oiko
+   833  a1u07d4.p2.x4.l0           [F] Máva ndivepa reiko?
+        says: máva ndivepa reiko
+   834  a1u07d4.p2.x4.l1           [M] Aiko che angirũ ndive.
+        says: aiko che angirũ ndive
+   835  a1u07d4.w.chendive         [F] chendive
+        says: chendive
+   836  a1u07d4.w.nendive          [F] nendive
+        says: nendive
+   837  a1u07d4.w.hendive          [F] hendive
+        says: hendive
+   838  a1u07d4.w.mavandivepa      [F] Máva ndivepa?
+        says: máva ndivepa
+   839  a1u07d4.w.onondive         [F] oñondive
+        says: oñondive
+   840  a1u07d4.w.haeno            [F] ha'eño
+        says: ha'eño
+   841  a1u07d4.w.chemena          [F] che ména
+        says: che ména
+   842  a1u07d4.w.cherogaygua      [F] che rogaygua
+        says: che rogaygua
+   845  a1u07d4.s2a                [F] Tania ndive
+        says: tánia ndive      (Tania → tánia)
+   846  a1u07d4.r1.l0              [N] Por teléfono. Santiago prepara el almuerzo de mañana y llama a Ana, su hija. ¿Con quién va a venir Rosa?
+        says: por teléfono . santiago prepara el almuerzo de mañana y llama a ana , su hija . con quién va a venir rosa
+   847  a1u07d4.r1.l1              [M] Rejútapa ko'ẽrõ? Máva ndivepa?
+        says: rejútapa ko'ẽrõ . máva ndivepa
+   848  a1u07d4.r1.l3              [M] Ha Rosa?
+        says: ha rósa      (Rosa → rósa)
+   849  a1u07d4.r1.l4              [F] Oúta Teresa ndive. Jakarúta oñondive.
+        says: oúta terésa ndive . jakarúta oñondive      (Teresa → terésa)
+   850  a1u07d4.r1.l5              [N] ¿Con quién va a venir Rosa?
+        says: con quién va a venir rosa
+   855  a1u07d5.p1.x0              [F] Ha'u chipa pyhareve.
+        says: ha'u chipa pyhareve
+   856  a1u07d5.p1.x1              [F] Mba'épa re'u?
+        says: mba'épa re'u
+   857  a1u07d5.p1.x2              [F] Ha'use mbeju.
+        says: ha'use mbeju
+   858  a1u07d5.p1.x3              [F] Tania ho'u sópa.
+        says: tánia ho'u sópa      (Tania → tánia)
+   859  a1u07d5.p1.x4.l0           [M] Re'usépa chipa guasu?
+        says: re'usépa chipa guasu
+   860  a1u07d5.p1.x4.l1           [F] Ha'use. Heterei!
+        says: ha'use . heterei
+   861  a1u07d5.p2.x0              [F] Jaterere!
+        says: jaterere
+   862  a1u07d5.p2.x1              [F] Ja'u mbeju!
+        says: ja'u mbeju
+   863  a1u07d5.p2.x2              [F] Ore ro'u chipa guasu.
+        says: ore ro'u chipa guasu
+   864  a1u07d5.p2.x3              [F] Jaha ja'u terere.
+        says: jaha ja'u terere
+   865  a1u07d5.p2.x4.l1           [M] Jaha. Oĩpa y ho'ysã?
+        says: jaha . oĩpa y ho'ysã
+   866  a1u07d5.w.tembiu           [F] tembi'u
+        says: tembi'u
+   867  a1u07d5.w.mbeju            [F] mbeju
+        says: mbeju
+   868  a1u07d5.w.chipaguasu       [F] chipa guasu
+        says: chipa guasu
+   869  a1u07d5.w.sopa             [F] sópa
+        says: sópa
+   870  a1u07d5.w.guampa           [F] guampa
+        says: guampa
+   871  a1u07d5.w.pohanana         [F] pohã ñana
+        says: pohã ñana
+   872  a1u07d5.w.he               [F] he
+        says: he
+   873  a1u07d5.w.hoysa            [F] ho'ysã
+        says: ho'ysã
+   875  pl.3.l0                    [F] Moõpa reime ko'ág̃a?
+        says: moõpa reime ko'ágã      (ko'ág̃a → ko'ágã)
+   877  pl.5.l0                    [M] Ko árape ndahái amba'apo, che sy hasýgui.
+        says: ko árape ndahái amba'apo , che sy hasýgui
+   878  pl.5.l1                    [M] Apytáta hendive.
+        says: apytáta hendive
+   879  pl.5.l2                    [M] Ko'ẽrõ amba'apo jeýta.
+        says: ko'ẽrõ amba'apo jeýta
+   880  a1x.4.l0                   [N] En la feria. ¿Qué pide el hombre?
+        says: en la feria . qué pide el hombre
+   881  a1x.4.l2                   [M] Mbohapy chipa ha peteĩ kesu, aguyje.
+        says: mbohapy chipa ha peteĩ kesu , aguyje
+   882  a1x.5.l0                   [N] Dos personas se conocen. ¿Con quién vive el hombre?
+        says: dos personas se conocen . con quién vive el hombre
+   883  a1x.5.l2                   [M] Aiko távape, che sy ha che ru ndive.
+        says: aiko távape , che sy ha che ru ndive
+   884  p3.0                       [F] po'i
+        says: po'i
+   885  p3.1                       [F] poi
+        says: poi
+   886  s2                         [F] Che réra Ana.
+        says: che réra ãna      (Ana → ãna)
+   887  s4                         [F] Aguyjevete.
+        says: aguyjevete
+   888  s5                         [F] Jajotopáta.
+        says: jajotopáta
+   889  a1u01t.18.l0               [F] Jajotopáta, Juan.
+        says: jajotopáta , huan      (Juan → huan)
+   890  a1u01t.20.l0               [F] Oĩpa mandi'o?
+        says: oĩpa mandi'o
+   891  a1u02t.19.l0               [F] Moõguipa reju, Juan?
+        says: moõguipa reju , huan      (Juan → huan)
+   892  a1u02t.20.l0               [F] Rejúpa ko pyhare, Ana?
+        says: rejúpa ko pyhare , ãna      (Ana → ãna)
+   893  a1u03t.18.l0               [F] Ndepochýpa, Juan?
+        says: ndepochýpa , huan      (Juan → huan)
+   894  a1u03t.19.l0               [F] Ndépa chokokue, Juan?
+        says: ndépa chokokue , huan      (Juan → huan)
+   895  a1u03t.20.l0               [M] Ha'épa nde ru?
+        says: ha'épa nde ru
+   896  a1u04t.18.l0               [M] Mávapa pe kuña?
+        says: mávapa pe kuña
+   897  a1u04t.19.l0               [F] Mboýpa ovale ko kamby?
+        says: mboýpa ovale ko kamby
+   898  a1u05t.18.l0               [M] Che rajy, mba'éichapa reiko?
+        says: che rajy , mba'éichapa reiko
+   899  a1u05t.19.l0               [M] Mba'e aravópa oho mbo'ehaópe ne membykuéra?
+        says: mba'e aravópa oho mbo'ehaópe ne membykuéra
+   900  a1u05t.20.l0               [F] Mávapepa rehecha?
+        says: mávapepa rehecha
+   901  a1u06t.18.l0               [F] Mba'épa rejapóta ko'ẽrõ?
+        says: mba'épa rejapóta ko'ẽrõ
+   902  a1u06t.19.l0               [F] Moõpa reho ko pyhareve?
+        says: moõpa reho ko pyhareve
+   903  a1u07t.18.l0               [F] Ndaipóri mbujape. Mba'épa reipota?
+        says: ndaipóri mbujape . mba'épa reipota
+   904  a1u07t.19.l0               [M] Máva ndivepa oiko Tania?
+        says: máva ndivepa oiko tánia      (Tania → tánia)
+   905  a1u07t.20.l0               [F] Mba'épa re'use?
+        says: mba'épa re'use
+   906  a1u01d1.r1.l1.slow         [F slow] Mba'éichapa reiko?
+        says: mba'éichapa reiko
+   907  a1u01d1.r1.l3.slow         [M slow] Iporã, ha nde?
+        says: iporã , ha nde
+   908  a1u01d1.r1.l5.slow         [M slow] Jajotopáta ko ka'aru.
+        says: jajotopáta ko ka'aru
+   909  a1u01d1.r1.l7.slow         [M slow] Iporã, ha che?
+        says: iporã , ha che
+   910  a1u01d3.r1.l2.slow         [F slow] Mba'éichapa? Che réra Susana.
+        says: mba'éichapa . che réra susána      (Susana → susána)
+   911  a1u01d3.r1.l3.slow         [F slow] Che Paraguaigua.
+        says: che paraguaigua
+   912  a1u01d3.r1.l4.slow         [F slow] Temimbo'e pyahu héra Karina.
+        says: temimbo'e pyahu héra karína      (Karina → karína)
+   914  a1u01d4.r1.l1.slow         [M slow] Mba'éichapa? Mba'épa reipota?
+        says: mba'éichapa . mba'épa reipota
+   915  a1u01d4.r1.l2.slow         [F slow] Iporã. Oĩpa chipa?
+        says: iporã . oĩpa chipa
+   916  a1u01d4.r1.l3.slow         [M slow] Nahániri. Oĩ kesu ha mandi'o.
+        says: nahániri . oĩ kesu ha mandi'o
+   917  a1u01d4.r1.l4.slow         [F slow] Mboýpa ovale ko kesu?
+        says: mboýpa ovale ko kesu
+   918  a1u01d4.r1.l5.slow         [M slow] Diez mil.
+        says: diez mil      (a Spanish number: said by the Spanish voice, unshifted)
+   919  a1u02d1.r1.l1.slow         [F slow] Mba'épa rejapo, Vicente?
+        says: mba'épa rejapo , visénte      (Vicente → visénte)
+   920  a1u02d1.r1.l3.slow         [M slow] Amba'apo.
+        says: amba'apo
+   921  a1u02d1.r1.l5.slow         [M slow] Remba'apo.
+        says: remba'apo
+   922  a1u02d1.r1.l7.slow         [M slow] Omba'apo.
+        says: omba'apo
+   923  a1u02d3.r1.l1.slow         [F slow] Moõpa remba'apo?
+        says: moõpa remba'apo
+   924  a1u02d3.r1.l2.slow         [M slow] Amba'apo kokuépe. Ha nde?
+        says: amba'apo kokuépe . ha nde
+   925  a1u02d3.r1.l3.slow         [F slow] Che amba'apo mbo'ehaópe, Itauguápe.
+        says: che amba'apo mbo'ehaópe , itauguápe
+   926  a1u02d5.r1.l1.slow         [F slow] Rehópa mbo'ehaópe ko ka'aru, Vicente?
+        says: rehópa mbo'ehaópe ko ka'aru , visénte      (Vicente → visénte)
+   927  a1u02d5.r1.l3.slow         [M slow] Nahániri, ndahái. Oky.
+        says: nahániri , ndahái . oky
+   928  a1u02d5.r1.l5.slow         [M slow] Nahániri, aha.
+        says: nahániri , aha
+   930  a1u03d1.r1.l1.slow         [F slow] Mba'éichapa reiko, Vicente?
+        says: mba'éichapa reiko , visénte      (Vicente → visénte)
+   931  a1u03d1.r1.l2.slow         [M slow] Chekane'õ ha chey'uhéi.
+        says: chekane'õ ha chey'uhéi
+   932  a1u03d1.r1.l3.slow         [F slow] Jaha, oĩ terere.
+        says: jaha , oĩ terere
+   933  a1u03d3.r1.l1.slow         [F slow] Ha'e che sy, Vicente. Ha'e mbo'ehára.
+        says: ha'e che sy , visénte . ha'e mbo'ehára      (Vicente → visénte)
+   934  a1u03d3.r1.l2.slow         [M slow] Mba'éichapa, kuñakarai?
+        says: mba'éichapa , kuñakarai
+   935  a1u03d3.r1.l3.slow         [F slow] Ha Moisés ha'e che irũ. Ha'e pohanohára.
+        says: ha moisés ha'e che irũ . ha'e pohanohára
+   936  a1u03d3.r1.l4.slow         [M slow] Maitei, Moisés.
+        says: maitei , moisés
+   937  a1u03d5.r1.l1.slow         [F slow] Aju Itauguágui. Ko'ág̃a aha Ka'akupépe.
+        says: aju itauguágui . ko'ágã aha ka'akupépe      (Ko'ág̃a → ko'ágã)
+   938  a1u03d5.r1.l2.slow         [M slow] Ha che aha Ypakaraípe.
+        says: ha che aha ypakaraípe
+   939  a1u04d1.r1.l1.slow         [F slow] Ha'e che sy.
+        says: ha'e che sy
+   940  a1u04d1.r1.l2.slow         [F slow] Ha'e che ru, héra Santiago.
+        says: ha'e che ru , héra santiágo      (Santiago → santiágo)
+   941  a1u04d1.r1.l4.slow         [M slow] Mávapa ha'e?
+        says: mávapa ha'e
+   942  a1u04d1.r1.l5.slow         [F slow] Che ramói, héra Casimiro.
+        says: che ramói , héra kasimíro      (Casimiro → kasimíro)
+   943  a1u04d1.r1.l6.slow         [M slow] Mba'éichapa héra ne memby?
+        says: mba'éichapa héra ne memby
+   944  a1u04d1.r1.l7.slow         [F slow] Héra Genaro.
+        says: héra henáro      (Genaro → henáro)
+   945  a1u04d3.r1.l1.slow         [F slow] Pe jagua iporã, Juan.
+        says: pe jagua iporã , huan      (Juan → huan)
+   946  a1u04d3.r1.l2.slow         [M slow] Héẽ. Ha amo kavaju ituicha.
+        says: héẽ . ha amo kavaju ituicha
+   947  a1u04d3.r1.l3.slow         [F slow] Ha ko mbarakaja?
+        says: ha ko mbarakaja
+   948  a1u04d3.r1.l4.slow         [M slow] Che rajy mbarakaja.
+        says: che rajy mbarakaja
+   949  a1u04d5.r1.l1.slow         [F slow] Mba'éichapa? Oĩpa kesu?
+        says: mba'éichapa . oĩpa kesu
+   950  a1u04d5.r1.l2.slow         [M slow] Héẽ, oĩ.
+        says: héẽ , oĩ
+   951  a1u04d5.r1.l3.slow         [F slow] Mboýpa ovale?
+        says: mboýpa ovale
+   952  a1u04d5.r1.l5.slow         [F slow] Mokõi kesu, aguyje.
+        says: mokõi kesu , aguyje
+   953  a1u05d2.r1.l1.slow         [F slow] Pyhareve apu'ã ha arambosa.
+        says: pyhareve apu'ã ha arambosa
+   954  a1u05d2.r1.l2.slow         [F slow] Upéi aha mbo'ehaópe.
+        says: upéi aha mbo'ehaópe
+   955  a1u05d2.r1.l3.slow         [F slow] Asaje ajevy ógape.
+        says: asaje ajevy ógape
+   956  a1u05d2.r1.l4.slow         [F slow] Pyhare chekane'õ ha añeno.
+        says: pyhare chekane'õ ha añeno
+   957  a1u05d4.r1.l1.slow         [M slow] Moõpa opyta ñemuha?
+        says: moõpa opyta ñemuha
+   958  a1u05d4.r1.l2.slow         [F slow] Upépe. Hi'ag̃ui.
+        says: upépe . hi'aguĩ      (Hi'ag̃ui → hi'aguĩ)
+   959  a1u05d4.r1.l3.slow         [M slow] Aguyje. Ha nde, araka'épa reho mbo'ehaópe?
+        says: aguyje . ha nde , araka'épa reho mbo'ehaópe
+   960  a1u05d4.r1.l4.slow         [F slow] Pyhareve, ára ha ára.
+        says: pyhareve , ára ha ára
+   961  a1u06d2.r1.l1.slow         [F slow] Mba'épa rejapo ko pyhareve?
+        says: mba'épa rejapo ko pyhareve
+   962  a1u06d2.r1.l2.slow         [M slow] Ahákuri távape. Ajuhu che angirũme.
+        says: ahákuri távape . ajuhu che angirũme
+   963  a1u06d2.r1.l3.slow         [F slow] Ha Vicente? Oĩpa ógape?
+        says: ha visénte . oĩpa ógape      (Vicente → visénte)
+   964  a1u06d2.r1.l4.slow         [M slow] Nahániri. Ohókuri Paraguaýpe.
+        says: nahániri . ohókuri paraguaýpe
+   965  a1u06d4.r1.l1.slow         [M slow] Ko'ẽrõ ndahamo'ãi nde rógape, Ana. Amba'apóta.
+        says: ko'ẽrõ ndahamo'ãi nde rógape , ãna . amba'apóta      (Ana → ãna)
+   966  a1u06d4.r1.l2.slow         [F slow] Ha ko jueves?
+        says: ha ko huéves      (jueves → huéves)
+   967  a1u06d4.r1.l3.slow         [M slow] Ko jueves ndaikatumo'ãi avei.
+        says: ko huéves ndaikatumo'ãi avei      (jueves → huéves)
+   968  a1u06d4.r1.l4.slow         [F slow] Upévare che aháta nde rógape.
+        says: upévare che aháta nde rógape
+   969  a1u07d2.r1.l1.slow         [F slow] Mboýpa ovale pe pira?
+        says: mboýpa ovale pe pira
+   970  a1u07d2.r1.l3.slow         [F slow] Ko pira hepyeterei!
+        says: ko pira hepyeterei
+   971  a1u07d2.r1.l4.slow         [M slow] Ndahepýi! Ko pira ituicha.
+        says: ndahepýi . ko pira ituicha
+   972  a1u07d4.r1.l1.slow         [M slow] Rejútapa ko'ẽrõ? Máva ndivepa?
+        says: rejútapa ko'ẽrõ . máva ndivepa
+   973  a1u07d4.r1.l2.slow         [F slow] Ajúta che memby ndive.
+        says: ajúta che memby ndive
+   974  a1u07d4.r1.l3.slow         [M slow] Ha Rosa?
+        says: ha rósa      (Rosa → rósa)
+   975  a1u07d4.r1.l4.slow         [F slow] Oúta Teresa ndive. Jakarúta oñondive.
+        says: oúta terésa ndive . jakarúta oñondive      (Teresa → terésa)
+   976  a1u01d1.s1b                [F] pire
+        says: pire
+   977  a1u01d1.s3b                [F] py
+        says: py
+   979  a1u01d3.s1a                [F] sa'i
+        says: sa'i
+   980  a1u01d3.s3b                [F] hendy
+        says: hendy
+   984  a1u02d3.s1a                [F] koty
+        says: koty
+   985  a1u02d5.s1b                [F] mante
+        says: mante
+   986  a1u02d5.s2a                [F] mba'e
+        says: mba'e
+   987  a1u03d1.s0a                [F] pochy
+        says: pochy
+   988  a1u03d1.s1a                [F] ro'y
+        says: ro'y
+   989  a1u03d1.s2a                [F] y'uhéi
+        says: y'uhéi
+   990  a1u03d2.s2b                [F] nahániri
+        says: nahániri
+   991  a1u03d3.s1b                [F] irũ
+        says: irũ
+   992  a1u03d3.s2a                [F] ñande
+        says: ñande
+   993  a1u03d5.s0a                [F] ikatu
+        says: ikatu
+   994  a1u03d5.s1a                [F] oĩ
+        says: oĩ
+   995  a1u03d5.s2b                [F] Tovatĩme
+        says: tovatĩme
+   996  a1u04d1.s1a                [F] ahai
+        says: ahai
+   997  a1u04d1.s2a                [F] ramói
+        says: ramói
+   999  a1u04d2.s2b                [F] ha'ekuéra
+        says: ha'ekuéra
+  1000  a1u05d4.s1b                [F] moõ
+        says: moõ
+  1001  a1u05d5.s0a                [F] che sýpe
+        says: che sýpe
+  1002  a1u05d5.s1a                [F] che rúpe
+        says: che rúpe
+  1003  a1u05d5.s2a                [F] che jarýipe
+        says: che jarýipe
+  1004  a1u06d2.s0a                [F] oúta
+        says: oúta
+  1005  a1u06d2.s1b                [F] ohókuri
+        says: ohókuri
+  1006  a1u06d3.s2b                [F] ñe'ẽkõi
+        says: ñe'ẽkõi
+  1007  a1u06d5.s0b                [F] aguata
+        says: aguata
+  1008  a1u07d3.s1b                [F] ndahaséi
+        says: ndahaséi
+  1009  a1u07d3.s2b                [F] ajapose
+        says: ajapose
+  1010  a1u07d4.s0a                [F] che sy ndive
+        says: che sy ndive
+  1011  a1u07d4.s1a                [F] nde ru ndive
+        says: nde ru ndive
+  1012  a1u07d5.s1a                [F] Aipota y.
+        says: aipota y
+  silent a1u01d2.w.angiru           angirũ  (its text is named in silent.json)
+  silent a1u01d2.s0a                pytu  (a pair of the contrast «nasal»)
+  silent a1u01d2.s0b                pytũ  (a pair of the contrast «nasal»)
+  silent a1u01d2.s1a                oke  (a pair of the contrast «nasal»)
+  silent a1u01d2.s1b                okẽ  (its text is named in silent.json)
+  silent a1u01d2.s2a                tupa  (a pair of the contrast «nasal»)
+  silent a1u01d2.s2b                Tupã  (a pair of the contrast «nasal»)
+  silent a1u01d2.s3a                pyta  (a pair of the contrast «nasal»)
+  silent a1u01d2.s3b                pytã  (a pair of the contrast «nasal»)
+  silent a1u01d3.p2.x1              Che réra Moisés. Che Argentina-gua.  (named in silent.json)
+  silent a1u01d3.r1.l5              Ha'e Argentina-gua.  (named in silent.json)
+  silent a1u01d3.r1                 Primer día de clase de guaraní. La profesora habla de ella y de una alumna nueva. / ¿Qué dato de la alumna nueva es correcto? / Mba'éichapa? Che réra Susana. / Che Paraguaigua. / Temimbo'e pyahu héra Karina. / Ha'e Argentina-gua. / ¿Qué dato de la alumna nueva es correcto?  (put together from a line that stays silent)
+  silent a1u01d3.r1.l5.slow         Ha'e Argentina-gua.  (named in silent.json)
+  silent a1u01d3.r1.slow            Primer día de clase de guaraní. La profesora habla de ella y de una alumna nueva. / ¿Qué dato de la alumna nueva es correcto? / Mba'éichapa? Che réra Susana. / Che Paraguaigua. / Temimbo'e pyahu héra Karina. / Ha'e Argentina-gua. / ¿Qué dato de la alumna nueva es correcto?  (put together from a line that stays silent)
+  silent a1u01d4.s0a                mbo'y  (named in silent.json)
+  silent a1u01d4.s0b                mboy  (named in silent.json)
+  silent a1u01d5.w.oke              okẽ  (its text is named in silent.json)
+  silent a1u01d5.w.angiru           angirũ  (its text is named in silent.json)
+  silent a1u01d5.s0a                okẽ  (its text is named in silent.json)
+  silent a1u01d5.s0b                oke  (a pair of the contrast «nasal»)
+  silent a1u01d5.s1a                porã  (a pair of the contrast «nasal»)
+  silent a1u01d5.s1b                póra  (a pair of the contrast «nasal»)
+  silent a1u01d5.s2a                téra  (a pair of the contrast «nasal»)
+  silent a1u01d5.s2b                térã  (a pair of the contrast «nasal»)
+  silent a1u01d6.w.ikatupa          Ikatúpa aike?  (named in silent.json)
+  silent a1u01d6.w.hee              Héẽ  (named in silent.json)
+  silent a1u01d6.s0a                pyta  (a pair of the contrast «nasal»)
+  silent a1u01d6.s0b                pytã  (a pair of the contrast «nasal»)
+  silent a1u02d2.w.roju             roju  (its text is named in silent.json)
+  silent a1u02d2.w.roho             roho  (its text is named in silent.json)
+  silent a1u02d2.s0a                ru  (named in silent.json)
+  silent a1u02d2.s0b                vúrro  (named in silent.json)
+  silent a1u02d2.s1a                nde réra  (named in silent.json)
+  silent a1u02d2.s1b                karréta  (named in silent.json)
+  silent a1u02d2.s2a                roju  (named in silent.json)
+  silent a1u02d2.s2b                arro  (named in silent.json)
+  silent a1u02d3.w.nume             ñúme  (its text is named in silent.json)
+  silent a1u02d3.s2b                ñúme  (its text is named in silent.json)
+  silent a1u02d3.s3a                tetã  (named in silent.json)
+  silent a1u02d3.s3b                tetãme  (named in silent.json)
+  silent a1u02d4.s0a                tupa  (a pair of the contrast «nasal»)
+  silent a1u02d4.s0b                Tupã  (a pair of the contrast «nasal»)
+  silent a1u02d4.s1a                pytu  (a pair of the contrast «nasal»)
+  silent a1u02d4.s1b                pytũ  (a pair of the contrast «nasal»)
+  silent a1u02d5.s1a                angirũ  (its text is named in silent.json)
+  silent a1u02d5.r1.l7              Héẽ, ndahái.  (named in silent.json)
+  silent a1u02d5.r1                 Llueve. ¿Qué responde Vicente? / Rehópa mbo'ehaópe ko ka'aru, Vicente? / 1 / Nahániri, ndahái. Oky. / 2 / Nahániri, aha. / 3 / Héẽ, ndahái.  (put together from a line that stays silent)
+  silent a1u02d5.r1.l7.slow         Héẽ, ndahái.  (named in silent.json)
+  silent a1u02d5.r1.slow            Llueve. ¿Qué responde Vicente? / Rehópa mbo'ehaópe ko ka'aru, Vicente? / 1 / Nahániri, ndahái. Oky. / 2 / Nahániri, aha. / 3 / Héẽ, ndahái.  (put together from a line that stays silent)
+  silent a1u02d6.s1a                ru  (named in silent.json)
+  silent a1u02d6.s1b                vúrro  (named in silent.json)
+  silent a1u03d1.p1.x3.l1           Héẽ, chekane'õ ha chero'y.  (named in silent.json)
+  silent a1u03d1.p1.x3              Nekane'õ, Vicente. / Héẽ, chekane'õ ha chero'y.  (put together from a line that stays silent)
+  silent a1u03d1.w.roy              chero'y  (its text is named in silent.json)
+  silent a1u03d1.s1b                chero'y  (its text is named in silent.json)
+  silent a1u03d2.w.chemandua        chemandu'a  (its text is named in silent.json)
+  silent a1u03d3.p1.x3              Che ru chokokue ha che sy ñemuhára.  (named in silent.json)
+  silent a1u03d3.w.nemuhara         ñemuhára  (its text is named in silent.json)
+  silent a1u03d3.w.cheiru           che irũ  (named in silent.json)
+  silent a1u03d5.p2.x3              Aike mbo'ehaópe.  (named in silent.json)
+  silent a1u04d2.s0a                óga  (named in silent.json)
+  silent a1u04d2.s0b                ogakuéra  (named in silent.json)
+  silent a1u04d4.w.angiru           angirũ  (its text is named in silent.json)
+  silent a1u04d6.s1a                óga  (named in silent.json)
+  silent a1u04d6.s1b                ogakuéra  (named in silent.json)
+  silent a1u06d5.p1.x3              Che sy oúta okaru ko domingo.  (named in silent.json)
+  silent a1u06d5.p1.x4.l0           Mba'épa rejapóta ko sábado?  (named in silent.json)
+  silent a1u06d5.p1.x4.l1           Aháta ajogua so'o. Ko domingo jajapóta so'o mbichy.  (named in silent.json)
+  silent a1u06d5.p1.x4              Mba'épa rejapóta ko sábado? / Aháta ajogua so'o. Ko domingo jajapóta so'o mbichy.  (put together from a line that stays silent)
+  silent a1u07d2.p1.x3              Aipota mokõi kílo mandi'o.  (named in silent.json)
+  silent a1u07d2.w.kilo             kílo  (named in silent.json)
+  silent pl.3.l1                    Ag̃uahẽma che rógape. Ka'aru aháta mbo'ehaópe.  (named in silent.json)
+  silent pl.3                       Moõpa reime ko'ág̃a? / Ag̃uahẽma che rógape. Ka'aru aháta mbo'ehaópe.  (put together from a line that stays silent)
+  silent p0.0                       pyta  (a pair of the contrast «nasal»)
+  silent p0.1                       pytã  (a pair of the contrast «nasal»)
+  silent p1.0                       pytu  (a pair of the contrast «nasal»)
+  silent p1.1                       pytũ  (a pair of the contrast «nasal»)
+  silent p2.0                       téra  (a pair of the contrast «nasal»)
+  silent p2.1                       térã  (a pair of the contrast «nasal»)
+  silent p4.0                       mbo'y  (named in silent.json)
+  silent p4.1                       mboy  (named in silent.json)
+dry run: every check passed; no model loaded, nothing written.

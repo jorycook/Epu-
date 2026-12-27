@@ -1,0 +1,105 @@
+====================================================================================================
+d2 | Preguntar y entender los precios | mission: a1u07d2.p1.x0
+ POINT a1u07d2.p1 form='Mboýpa ovale ko kesu?' gloss='¿cuánto cuesta este queso?'
+   connect: [{'pos': 'Mboýpa ovale y la cosa: la pregunta de la unidad 1. Si ya se sabe de qué se habla, alcanza con la pregunta sola', 'rule': '{Mboýpa ovale} ko kesu? · {Mboýpa ovale}?'}, {'pos': 'Con ko y pe (unidad 4) señalás cuál: ko, lo que tenés cerca; pe, lo que está cerca de quien te escucha', 'rule': 'Mboýpa ovale {ko} kesu? · Mboýpa ovale {pe} vosa?'}, {'pos': 'Para pedir una cantidad: aipota (unidad 5) y el número guaraní delante de la cosa', 'rule': 'Aipota {mbohapy} pakova. · Aipota {mokõi} kesu.'}, {'pos': 'Con una medida como kílo no hay «de»: el número, kílo y la cosa, uno detrás del otro', 'rule': "{peteĩ kílo} so'o · {mokõi kílo} mandi'o"}]
+   x0: {"gn": "{Mboýpa ovale} ko kesu?", "es": "¿Cuánto cuesta este queso?", "parts": [["mboýpa", "¿cuánto?"], ["ovale", "cuesta"], ["ko", "este"], ["kesu", "queso"]]}
+   x1: {"gn": "{Mboýpa ovale} pe vosa?", "es": "¿Cuánto cuesta esa bolsa?", "parts": [["mboýpa", "¿cuánto?"], ["ovale", "cuesta"], ["pe", "esa"], ["vosa", "bolsa"]]}
+   x2: {"gn": "Aipota {mbohapy} pakova.", "es": "Quiero tres bananas.", "parts": [["aipota", "quiero"], ["mbohapy", "tres"], ["pakova", "banana"]]}
+   x3: {"gn": "Aipota {mokõi kílo} mandi'o.", "es": "Quiero dos kilos de mandioca.", "parts": [["aipota", "quiero"], ["mokõi", "dos"], ["kílo", "kilo"], ["mandi'o", "mandioca"]]}
+   x4: {"gn": "Vendedor: Mba'épa reipota?\nRosa: Aipota {mokõi} kesu. {Mboýpa ovale}?", "es": "Vendedor: ¿Qué querés?\nRosa: Quiero dos quesos. ¿Cuánto cuestan?", "parts": [["mba'épa", "¿qué?"], ["reipota", "querés"], ["aipota", "quiero"], ["mokõi", "dos"], ["kesu", "queso"], ["mboýpa", "¿cuánto?"], ["ovale", "cuesta, cuestan"]]}
+   watch: {"note": "El castellano dice «un kilo de carne», y uno busca ese «de». En guaraní no va nada entre la medida y la cosa. El -gui de la unidad 2 es otro «de»: el de «vengo de Itauguá».", "bad": "peteĩ kílo so'ógui", "good": "peteĩ kílo so'o"}
+ POINT a1u07d2.p2 form='Diez mil. · Hepy · Ndahepýi' gloss='el precio, en castellano · es caro · no es caro'
+   connect: [{'pos': 'El precio se dice con el número en castellano, solo, como en las unidades 1 y 4', 'rule': 'Mboýpa ovale? {Diez mil}.'}, {'pos': "Para opinar: hepy, «caro» y también «es caro», sin ha'e. No lleva i- delante: ya empieza con su h, como hasy (unidad 3)", 'rule': 'Ko kesu {hepy}. · {Hepy}.'}, {'pos': "Con -eterei pegado, «muy»: es de la familia del -iterei de chekane'õiterei (unidad 3)", 'rule': 'hepy + eterei → {Hepyeterei}!'}, {'pos': '«No es caro»: el «no» de dos partes alrededor de hepy, en una sola palabra. La tilde aparece en la y. Así se dice también «barato»', 'rule': 'nda + hepy + i → {Ndahepýi}.'}]
+   x0: {"gn": "Ko kesu {hepy}.", "es": "Este queso es caro.", "parts": [["ko", "este"], ["kesu", "queso"], ["hepy", "caro, es caro"]]}
+   x1: {"gn": "{Hepyeterei}!", "es": "¡Carísimo!", "parts": [["hepy", "caro"], ["-eterei", "muy"]]}
+   x2: {"gn": "{Ndahepýi}.", "es": "No es caro.", "parts": [["nda-", "no"], ["hepy", "caro"], ["-i", "no"]]}
+   x3: {"gn": "{Ndarekói} viru.", "es": "No tengo plata.", "parts": [["nd-", "no"], ["areko", "tengo"], ["-i", "no"], ["viru", "plata, dinero"]]}
+   x4: {"gn": "Vendedor: Diez mil.\nAna: {Ndahepýi}. Aipota mokõi.", "es": "Vendedor: Diez mil.\nAna: No es caro. Quiero dos.", "parts": [["nda-", "no"], ["hepy", "caro"], ["-i", "no"], ["aipota", "quiero"], ["mokõi", "dos"]]}
+   watch: {"note": "Para «no es caro» uno busca ndaha'éi, el «no es» de la unidad 3. Pero ndaha'éi va con un nombre: Ndaha'éi che sy. Una cualidad se niega ella misma: Ndahepýi. Y otra cosa: el número en castellano del vendedor no es pasarse al castellano. La charla sigue en guaraní.", "bad": "Ndaha'éi hepy.", "good": "Ndahepýi."}
+ COMPARE {"intro": "Tres momentos de una compra: preguntar si hay, preguntar el precio y opinar.", "forms": [{"form": "Oĩpa kesu?", "tag": "¿hay queso? (día 1)", "mark": "dot", "gn": "{Oĩpa} kesu?", "es": "¿Hay queso?"}, {"form": "Mboýpa ovale?", "tag": "¿cuánto cuesta?", "mark": "dot", "gn": "{Mboýpa ovale} ko kesu?", "es": "¿Cuánto cuesta este queso?"}, {"form": "Hepy", "tag": "es caro: tu opinión", "mark": "dot", "gn": "Ko kesu {hepy}.", "es": "Este queso es caro."}], "check": {"id": "a1u07d2.c1", "kind": "choice", "area": "grammar", "label": "Elegí la frase", "point": "p1", "q": "(Rosa señala un queso del puesto y quiere saber ^el precio^.)\nRosa: (   )", "options": ["Oĩpa kesu?", "Ko kesu hepy.", "Mboýpa ovale?"], "answer": 3, "why": ["Oĩpa kesu? pregunta si hay queso (día 1). Rosa ya lo tiene delante: quiere saber el precio.", "Ko kesu hepy es una opinión: «este queso es caro». Rosa todavía no sabe cuánto cuesta.", "Mboýpa ovale? pregunta el precio. Rosa señala el queso, así que alcanza con la pregunta sola."]}}
+ DRILL
+   [a1u07d2.d1] choice pt=p1 area=grammar
+     q: (Rosa pide ^un kilo de carne^.)
+Rosa: Aipota peteĩ kílo (   ).
+     label: Elegí la forma
+       1. so'ógui   // -gui es el «de» de «vengo de Itauguá» (unidad 2): dice de dónde se viene o se sale. Entre la medida y la cosa el guaraní no pone nada.
+      *2. so'o   // El número, kílo y la cosa, uno detrás del otro y sin «de»: peteĩ kílo so'o, «un kilo de carne».
+       3. so'ópe   // -pe va con un lugar (unidad 2) o con una persona, la que ves o llamás (unidad 5). La carne que pedís no lleva nada: después de kílo la cosa va sola.
+       4. so'okuéra   // -kuéra es el plural, y acá la cantidad ya está dicha con peteĩ kílo: la cosa va sola, como después de un número (unidad 4).
+   [a1u07d2.d2] choice pt=p2 area=grammar
+     q: (Rosa pregunta el precio de un chancho y le parece ^caro^.)
+Rosa: Pe kure (   ).
+     label: Elegí la forma
+       1. ihepy   // Hepy no lleva i- delante: ya empieza con su h, como hasy (unidad 3).
+       2. ha'e hepy   // Ha'e une dos nombres y no va delante de una cualidad (unidad 3). Hepy solo ya dice «es caro».
+      *3. hepy   // Hepy solo, sin ha'e y sin i-: Pe kure hepy, «ese chancho es caro».
+       4. ndahepýi   // Ndahepýi es lo contrario: «no es caro». A Rosa el precio le parece caro.
+   [a1u07d2.d3] choice pt=a1u04d3.p1 area=grammar
+     q: (Rosa le habla al vendedor y señala el pan que él ^tiene en la mano^.)
+Rosa: Mboýpa ovale (   ) mbujape?
+     label: Elegí la palabra
+       1. ko   // Ko es «este»: lo que está cerca de quien habla. El pan lo tiene el vendedor, el que escucha.
+       2. amo   // Amo es «aquel»: lo que está lejos de los dos. El pan está en la mano del vendedor.
+       3. umi   // Umi es para varias cosas: «esos, aquellos». Rosa pregunta por un solo pan.
+      *4. pe   // El pan está cerca del vendedor, el que escucha: pe mbujape, «ese pan». Mboýpa ovale pe mbujape?, «¿cuánto cuesta ese pan?».
+   [a1u07d2.d4] choice pt=p2 area=grammar
+     q: (Ana mira el pescado del puesto: ^no es caro^.)
+Ana: Ko pira (   ).
+     label: Elegí la forma
+      *1. ndahepýi   // El «no» de dos partes alrededor de hepy, en una sola palabra: nda + hepy + i, ndahepýi, «no es caro».
+       2. ndaha'éi hepy   // Ndaha'éi es el «no es» que va con un nombre: Ndaha'éi che sy (unidad 3). Una cualidad como hepy se niega ella misma.
+       3. ndahepy   // Falta la -i del final: el «no» de la unidad 2 tiene dos partes, una delante y otra detrás.
+       4. nahepýi   // Na- va con las palabras nasales, como en nachekane'õi (unidad 3). Hepy es oral: lleva nda-.
+   [a1u07d2.d5] build pt=p1 area=grammar
+     es: Ana: Quiero dos kilos de porotos.
+     before: (Ana compra porotos en el puesto de Teresa: dos kilos.)
+Ana: Aipota mokõi
+     after: .
+     full: (Ana compra porotos en el puesto de Teresa: dos kilos.)
+Ana: Aipota mokõi {kílo} kumanda.
+     hint: Primero la medida y después la cosa. Sin «de».
+     label: Armá la oración
+     tiles: ['kílo', 'kumanda'] bank=[1, 0]
+     explain: El número, la medida y la cosa, uno detrás del otro: mokõi kílo kumanda, «dos kilos de porotos». Entre kílo y kumanda no va nada: el guaraní no pone «de».
+   [a1u07d2.d6] build pt=p2 area=grammar
+     es: Rosa: ¡Carísimo!
+     before: (El vendedor pide muchísimo por una bolsa chica.)
+Rosa: 
+     after: !
+     full: (El vendedor pide muchísimo por una bolsa chica.)
+Rosa: Hepy{eterei}!
+     hint: Primero la palabra para «caro» y, pegado, el final que dice «muy».
+     label: Armá la palabra
+     tiles: ['hepy', 'eterei'] bank=[1, 0]
+     explain: Hepy, «caro», y -eterei, «muy», pegado: Hepyeterei, «carísimo». Es de la familia del -iterei de chekane'õiterei, «muy cansado» (unidad 3). Se escribe sin tilde.
+ EXAM
+   [a1u07d2.e1] choice pt=p1 area=grammar
+     q: Rosa pide _dos kilos de pescado_. ¿Cómo lo dice?
+     label: Elegí la frase
+      *1. Aipota mokõi kílo pira.
+       2. Aipota kílo mokõi pira.
+       3. Aipota mokõi pira kílo.
+       4. Aipota mokõi kílo pirakuéra.
+     explain: El número va justo delante de la medida, y la cosa va sola, sin «de»: Aipota mokõi kílo pira, «quiero dos kilos de pescado». En kílo mokõi pira y en mokõi pira kílo el número no queda delante de kílo. Y pirakuéra lleva el plural, que acá sobra: la cantidad ya está dicha con mokõi kílo.
+   [a1u07d2.e2] choice pt=p2 area=grammar
+     q: (Rosa pregunta por un queso. El precio le parece barato y lleva tres.)
+Vendedor: Diez mil.
+Rosa: (   ) Aipota mbohapy.
+     label: Elegí la respuesta
+       1. Hepy.
+      *2. Ndahepýi.
+       3. Hepyeterei!
+       4. Ndaipóri.
+     explain: «Barato» se dice Ndahepýi, «no es caro»: el «no» de dos partes alrededor de hepy. Hepy, «es caro», y Hepyeterei, «carísimo», dicen lo contrario de lo que piensa Rosa. Ndaipóri es «no hay» (día 1): no opina sobre el precio.
+   [a1u07d2.e3] build pt=p2 area=grammar
+     es: Rosa: Esta fruta no es cara.
+     before: (Rosa mira la fruta del puesto de Teresa: es barata.)
+Rosa: Ko yva 
+     after: .
+     full: (Rosa mira la fruta del puesto de Teresa: es barata.)
+Rosa: Ko yva ndahepýi.
+     label: Armá la palabra
+     tiles: ['nda', 'hepy', 'i'] bank=[2, 0, 1]
+     explain: nda- (la primera parte del «no») + hepy («caro») + -i (la otra parte) = ndahepýi, «no es caro». La -i no se lleva el acento: sigue en la y de hepy, que ya no es la última vocal, y por eso se escribe ý. Así se dice también «barato».
+ WORDS {"es": "Las compras de Rosa para el domingo", "intro": "Sábado a la mañana, en el mercado. Rosa compra para el almuerzo del domingo y, antes de pagar, pregunta cada precio. Tocá cada palabra.", "sound": {"focus": "Repaso: la v escribe la b y la v: sevói, ovale", "letters": ["v"], "note": "En guaraní no hay b sola: la b va siempre dentro de mb. Lo que el castellano escribe con b o con v, acá va con v: cebolla, sevói; vale, ovale; bolsa, vosa. Suena como en la unidad 4: el labio de abajo roza los dientes. Los pares de hoy son palabras para contrastar.", "pairs": [["sevói", "cebolla", "ovale", "cuesta, vale"], ["vaka", "vaca", "kavaju", "caballo"], ["viru", "plata", "pakova", "banana"]]}, "words": [{"id": "kilo", "gn": "kílo", "es": "kilo", "note": "Del castellano. Lleva tilde porque el acento no va al final: KÍ-lo. Va entre el número y la cosa, sin «de»: mokõi kílo mandi'o."}, {"id": "viru", "gn": "viru", "es": "dinero, plata", "note": "En la calle también se dice pláta. Ndarekói viru: no tengo plata."}, {"id": "hepy", "gn": "hepy", "es": "caro", "note": "También es «es caro»: Ko kesu hepy. La h suena, y al final va la y guaraní: he-PY."}, {"id": "vosa", "gn": "vosa", "es": "bolsa", "note": "Del castellano «bolsa»: v por la b, y sin la l. Mboýpa ovale pe vosa?"}, {"id": "pira", "gn": "pira", "es": "pescado", "note": "Es el pez y también el pescado que se come. La viste en un par de la unidad 1."}, {"id": "kure", "gn": "kure", "es": "cerdo, chancho", "note": "Sin tilde: el acento va al final, ku-RE."}, {"id": "ryguasurupia", "gn": "ryguasu rupi'a", "es": "huevo", "parts": [["ryguasu", "gallina"], ["rupi'a", "huevo"]], "note": "Dos palabras: el huevo de la gallina. Ryguasu es de la unidad 4, y rupi'a lleva el puso entre la i y la a."}, {"id": "pakova", "gn": "pakova", "es": "banana", "note": "Con k y con v. Aipota mbohapy pakova: quiero tres bananas."}], "spell": ["hepy", "kure", "ryguasurupia", "pakova"], "check": {"id": "a1u07d2.k1", "kind": "choice", "area": "vocab", "label": "Cómo se escribe", "q": "Rosa anota en su lista: _banana_. ¿Cómo se escribe en guaraní?", "options": ["pacova", "pakoba", "pacoba", "pakova"], "answer": 4, "explain": "Se escribe pakova: con k, porque la c va solo dentro de la ch, y con v, porque en guaraní no hay b sola: la b va siempre dentro de mb. Pacova usa la c, pakoba usa la b, y pacoba, las dos."}}
+ SKILL {"kind": "listening", "es": "Comprensión de puntos clave", "situation": "En el mercado. Rosa pregunta el precio de un pescado, y ella y el vendedor no opinan lo mismo.", "ask": "¿Qué dice Rosa del pescado?", "item": {"id": "a1u07d2.r1", "kind": "choice", "area": "listening", "label": "Qué escuchaste", "q": "¿Qué dice Rosa del pescado?", "options": ["Que no es caro.", "Que es carísimo.", "Que es grande."], "short": ["No es caro", "Carísimo", "Grande"], "printed": true, "answer": 2, "why": ["Ndahepýi, «no es caro», lo dice el vendedor, no Rosa: es su respuesta.", "Rosa dice Ko pira hepyeterei: «este pescado es carísimo». Hepyeterei es hepy, «caro», con -eterei, «muy».", "Ko pira ituicha, «este pescado es grande», también lo dice el vendedor, para defender su precio."], "script": ["Narrador: En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?", "Mujer: Mboýpa ovale pe pira?", "Hombre: Diez mil.", "Mujer: Ko pira hepyeterei!", "Hombre: Ndahepýi! Ko pira ituicha.", "Narrador: ¿Qué dice Rosa del pescado?"]}, "audio": [["N", "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?", "En el mercado. Rosa pregunta el precio de un pescado. ¿Qué dice Rosa del pescado?"], ["F", "Mboýpa ovale pe pira?", "¿Cuánto cuesta ese pescado?"], ["M", "Diez mil.", "Diez mil."], ["F", "Ko pira hepyeterei!", "¡Este pescado es carísimo!"], ["M", "Ndahepýi! Ko pira ituicha.", "¡No es caro! Este pescado es grande."], ["N", "¿Qué dice Rosa del pescado?", "¿Qué dice Rosa del pescado?"]]}

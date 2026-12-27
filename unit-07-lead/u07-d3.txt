@@ -1,0 +1,102 @@
+====================================================================================================
+d3 | Decir qué querés hacer: ahase | mission: a1u07d3.p1.x1
+ POINT a1u07d3.p1 form='ahase · ajapose · ajoguase' gloss='quiero ir · quiero hacer · quiero comprar'
+   connect: [{'pos': 'Para decir que querés hacer algo, pegá -se al final del verbo. Es la forma que quedó pendiente en la unidad 5', 'rule': 'aha + se → aha{se} · ajapo + se → ajapo{se}'}, {'pos': '-se sí se lleva el acento: ahaSE. Como la sílaba fuerte es la última, no se escribe tilde. Es al revés de -ta (unidad 6)', 'rule': 'aha{se} · ajogua{se} / ahá{ta} · ajoguá{ta}'}, {'pos': 'La persona va delante, como siempre. Con ir, la raíz cambia igual que en aha, reho, oho (unidad 2)', 'rule': '{a}hase · {re}hose · {o}hose'}, {'pos': 'Con una cosa seguís diciendo aipota (unidad 5). Con algo para hacer, el verbo y -se', 'rule': '{Aipota} chipa. · Ajogua{se} chipa.'}]
+   x0: {"gn": "Aha{se} távape.", "es": "Quiero ir al pueblo.", "parts": [["aha", "voy"], ["-se", "querer"], ["távape", "al pueblo"]]}
+   x1: {"gn": "Ajogua{se} peteĩ kamisa.", "es": "Quiero comprar una camisa.", "parts": [["ajogua", "compro"], ["-se", "querer"], ["peteĩ", "una"], ["kamisa", "camisa"]]}
+   x2: {"gn": "Ajeroky{se}!", "es": "¡Quiero bailar!", "parts": [["ajeroky", "bailo"], ["-se", "querer"]]}
+   x3: {"gn": "Ahecha{se} pe ao po'i.", "es": "Quiero ver ese ao po'i.", "parts": [["ahecha", "veo"], ["-se", "querer"], ["pe", "ese"], ["ao po'i", "ao po'i, la camisa bordada"]]}
+   x4: {"gn": "Tomás: Mba'épa rejapo{se} ko jueves?\nSamanta: Aha{se} távape.", "es": "Tomás: ¿Qué querés hacer este jueves?\nSamanta: Quiero ir al pueblo.", "parts": [["mba'épa", "¿qué?"], ["rejapo", "hacés"], ["-se", "querer"], ["ko jueves", "este jueves"], ["aha", "voy"], ["távape", "al pueblo"]]}
+   watch: {"note": "El castellano dice «quiero ir» con dos verbos, y uno prueba con aipota. Pero aipota va con una cosa, como avisamos en la unidad 5. Para algo que querés hacer, un solo verbo con -se.", "bad": "Aipota aha távape.", "good": "Ahase távape."}
+ POINT a1u07d3.p2 form="Mba'épa rejapose? · ndahaséi" gloss='¿qué querés hacer? · no quiero ir'
+   connect: [{'pos': "Para preguntar qué quiere hacer el otro: Mba'épa y el verbo con re- y -se", 'rule': "Mba'épa {rejapose}? · Mba'épa {rejapose} ko pyhare?"}, {'pos': 'El «no» de la unidad 2 abraza todo, el verbo y -se, en una sola palabra', 'rule': 'nd + ahase + i → {nd}ahasé{i}'}, {'pos': 'La sílaba fuerte sigue siendo se: ndahaSÉi. Como ya no es la última vocal, ahora sí se escribe la tilde, como en apurahéi', 'rule': 'aha{se} → ndaha{sé}i · oho{se} → ndoho{sé}i'}, {'pos': 'Si no querés ir a hacer algo, el segundo verbo va al lado, con su misma persona, como en aháta ajogua (unidad 6)', 'rule': "Ndahaséi {amba'apo}."}]
+   x0: {"gn": "Mba'épa {rejapose} ko pyhare?", "es": "¿Qué querés hacer esta noche?", "parts": [["mba'épa", "¿qué?"], ["rejapo", "hacés"], ["-se", "querer"], ["ko pyhare", "esta noche"]]}
+   x1: {"gn": "{Nd}ahasé{i} távape.", "es": "No quiero ir al pueblo.", "parts": [["nd-", "no"], ["aha", "voy"], ["-se", "querer"], ["-i", "no"], ["távape", "al pueblo"]]}
+   x2: {"gn": "Tomás {nd}ohosé{i} mbo'ehaópe.", "es": "Tomás no quiere ir a la escuela.", "parts": [["nd-", "no"], ["oho", "va"], ["-se", "querer"], ["-i", "no"], ["mbo'ehaópe", "a la escuela"]]}
+   x3: {"gn": "{Nd}ahasé{i} amba'apo.", "es": "No quiero ir a trabajar.", "parts": [["nd-", "no"], ["aha", "voy"], ["-se", "querer"], ["-i", "no"], ["amba'apo", "trabajo"]]}
+   x4: {"gn": "Rosa: Jaha távape!\nTomás: {Nd}ahasé{i}. Chekane'õ.", "es": "Rosa: ¡Vamos al pueblo!\nTomás: No quiero ir. Estoy cansado.", "parts": [["jaha", "vamos"], ["távape", "al pueblo"], ["nd-", "no"], ["aha", "voy"], ["-se", "querer"], ["-i", "no"], ["chekane'õ", "estoy cansado"]]}
+   watch: {"note": "Ahase va sin tilde, y uno escribe el «no» igual. Pero con la -i del final, se ya no es la última vocal: sin la tilde, la palabra se leería con el acento en la i.", "bad": "Ndahasei távape.", "good": "Ndahaséi távape."}
+ COMPARE {"intro": "Tres formas para no confundir: querer una cosa, querer hacer algo y tener el plan de hacerlo.", "forms": [{"form": "aipota", "tag": "quiero una cosa (unidad 5)", "mark": "dot", "gn": "{Aipota} peteĩ kamisa.", "es": "Quiero una camisa."}, {"form": "ahase", "tag": "quiero ir: quiero hacer algo", "mark": "dot", "gn": "Aha{se} távape.", "es": "Quiero ir al pueblo."}, {"form": "aháta", "tag": "voy a ir: es el plan (unidad 6)", "mark": "dot", "gn": "Ahá{ta} távape.", "es": "Voy a ir al pueblo."}], "check": {"id": "a1u07d3.c1", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "p1", "q": "Samanta dice: «^Quiero ir^ al pueblo.» ¿Cómo lo dice en guaraní?\nSamanta: (   ) távape.", "options": ["Aipota", "Ahase", "Aháta"], "answer": 2, "why": ["Aipota es «quiero», pero va con una cosa: Aipota peteĩ kamisa. Para querer hacer algo va el verbo con -se.", "Aha, «voy», con -se: Ahase távape, «quiero ir al pueblo».", "Aháta es «voy a ir»: el plan ya decidido (unidad 6). Samanta dice que quiere ir."]}}
+ DRILL
+   [a1u07d3.d1] choice pt=p1 area=grammar
+     q: Samanta anota cuatro cosas que quiere hacer. ^-se va pegado, y la sílaba fuerte es la última^. Solo una está _bien escrita_. ¿Cuál?
+     label: Cuál está bien escrita
+       1. ahasé   // Ahasé tiene una tilde de más. La sílaba fuerte ya es la última, y ahí no se escribe: ahase.
+       2. ajogua-se   // El guion es para un nombre en castellano, como Ramona-pe (unidad 5). Con un verbo guaraní, -se va pegado y sin guion: ajoguase.
+      *3. ajapose   // Ajapose, «quiero hacer»: -se pegado al verbo y sin tilde, porque la sílaba fuerte es la última.
+       4. ajeroky se   // -se va pegado al verbo, en una sola palabra: ajerokyse.
+   [a1u07d3.d2] choice pt=p1 area=grammar
+     q: (Rosa habla de ^Tomás^: quiere ir a Asunción.)
+Rosa: Tomás (   ) Paraguaýpe.
+     label: Elegí la forma
+       1. ahase   // Ahase lleva a-: «quiero ir», yo. Rosa habla de Tomás.
+       2. ohase   // Con o-, la raíz de ir es ho: oho (unidad 2). Por eso es ohose, no ohase.
+       3. rehose   // Rehose lleva re-: «querés ir», vos. Rosa habla de Tomás, no con él.
+      *4. ohose   // Oho, «va», con -se: Tomás ohose Paraguaýpe, «Tomás quiere ir a Asunción».
+   [a1u07d3.d3] choice pt=p2 area=grammar
+     q: Rosa anota cuatro verbos con el «no» y con -se. ^La sílaba fuerte sigue siendo se, y ahora lleva tilde^. Solo uno está _bien escrito_. ¿Cuál?
+     label: Cuál está bien escrita
+       1. ndahasei   // Falta la tilde: con la -i del final, se ya no es la última vocal, y su acento se escribe. Es ndahaséi.
+      *2. ndohoséi   // Ndohoséi, «no quiere ir»: el «no» abraza a ohose, y la tilde va en se, la sílaba fuerte.
+       3. ndaikuaase   // Falta la -i del final: el «no» tiene dos partes. Es ndaikuaaséi, «no quiero saber».
+       4. ndojapósei   // La tilde está en otra sílaba: la fuerte es se, no po. Es ndojaposéi, «no quiere hacer».
+   [a1u07d3.d4] choice pt=p2 area=grammar
+     q: Rosa le pregunta a Samanta: «¿Qué ^querés hacer^ esta noche?»
+Rosa: Mba'épa (   ) ko pyhare?
+     label: Elegí la pregunta
+      *1. rejapose   // Re-, «vos», y -se: Mba'épa rejapose ko pyhare?, «¿qué querés hacer esta noche?».
+       2. rejapóta   // Rejapóta es «vas a hacer»: pregunta por el plan (unidad 6), no por las ganas.
+       3. ajapose   // Ajapose lleva a-: «quiero hacer», yo. Rosa le pregunta a Samanta.
+       4. ojapose   // Ojapose lleva o-: «quiere hacer», él o ella. Rosa le habla a Samanta: va re-.
+   [a1u07d3.d5] build pt=p1 area=grammar
+     es: Samanta: Quiero comprar esa camisa.
+     before: (En el puesto de ropa, Samanta señala una camisa.)
+Samanta: 
+     after:  pe kamisa.
+     full: (En el puesto de ropa, Samanta señala una camisa.)
+Samanta: {A}jogua{se} pe kamisa.
+     hint: Primero la persona, después el verbo y, al final, -se.
+     label: Armá la palabra
+     tiles: ['a', 'jogua', 'se'] bank=[2, 0, 1]
+     explain: a- («yo») + jogua («comprar») + -se («querer») = ajoguase, «quiero comprar». -se va al final y se lleva el acento: por eso la palabra no lleva tilde. Pe kamisa, «esa camisa», es lo que Samanta quiere comprar.
+   [a1u07d3.d6] build pt=p2 area=grammar
+     es: Tomás: No quiero ir al pueblo.
+     before: (Rosa invita a Tomás al pueblo. Él está cansado.)
+Tomás: 
+     after:  távape.
+     full: (Rosa invita a Tomás al pueblo. Él está cansado.)
+Tomás: {Nd}ahasé{i} távape.
+     hint: El «no» abraza todo: nd- al principio, -i al final, y -se queda adentro.
+     label: Armá la palabra
+     tiles: ['nd', 'aha', 'se', 'i'] bank=[2, 3, 0, 1]
+     explain: nd- + aha («voy») + -se («querer») + -i = ndahaséi, «no quiero ir». El «no» abraza todo, el verbo y -se. La sílaba fuerte sigue siendo se y, como ya no es la última vocal, se escribe la tilde: é.
+ EXAM
+   [a1u07d3.e1] choice pt=p1 area=grammar
+     q: En la feria, Samanta dice: «_Quiero comprar_ ropa.» ¿Cómo lo dice en guaraní?
+     label: Elegí la frase
+       1. Aipota ajogua ao.
+       2. Ajoguáta ao.
+       3. Ajogua ao.
+      *4. Ajoguase ao.
+     explain: Para algo que querés hacer, el verbo con -se: ajogua + se, Ajoguase ao, «quiero comprar ropa». Aipota va con una cosa, no con otro verbo: por eso no sirve Aipota ajogua. Ajoguáta ao es «voy a comprar ropa»: el plan, no las ganas. Y Ajogua ao, sin nada, es «compro ropa».
+   [a1u07d3.e2] choice pt=p2 area=grammar
+     q: Rosa le escribe a Ana: Tomás _ndojaposéi_ mba'eve.
+¿Qué le cuenta Rosa?
+     label: Qué significa
+      *1. Que Tomás no quiere hacer nada.
+       2. Que Tomás no va a hacer nada.
+       3. Que Tomás no hace nada.
+       4. Que Rosa no quiere hacer nada.
+     explain: Ndojaposéi es ojapose, «quiere hacer», con el «no» alrededor: «no quiere hacer». Con mba'eve, «nada»: Tomás no quiere hacer nada. «No va a hacer nada» sería ndojapomo'ãi mba'eve (unidad 6), y «no hace nada», ndojapói mba'eve, sin -se. Y lleva o-: habla de Tomás, no de Rosa.
+   [a1u07d3.e3] build pt=p2 area=grammar
+     es: Ana: Mi papá no quiere ir al pueblo.
+     before: (Llueve, y el papá de Ana se queda en casa.)
+Ana: Che ru 
+     after:  távape.
+     full: (Llueve, y el papá de Ana se queda en casa.)
+Ana: Che ru ndohoséi távape.
+     label: Armá la palabra
+     tiles: ['nd', 'oho', 'se', 'i'] bank=[1, 3, 2, 0]
+     explain: nd- + oho («va») + -se («querer») + -i = ndohoséi, «no quiere ir». El «no» abraza todo, el verbo y -se, y la tilde va en se, la sílaba fuerte. Che ru lleva o-: con a- sería ndahaséi, «no quiero ir».
+ WORDS {"es": "El puesto de ropa de la feria", "intro": "En la feria, Samanta mira el puesto de ropa: camisas, zapatos y un ao po'i. En guaraní el color va después de la cosa: kamisa morotĩ. Tocá cada palabra.", "sound": {"focus": "La sílaba fuerte es se: ahase, ndahaséi", "letters": ["se", "é"], "note": "-se es al revés de -ta y kuri: sí se lleva el acento. Ahase suena ahaSE y no lleva tilde porque la fuerte es la última. Cuando el no agrega la -i, se sigue siendo la fuerte y entonces se escribe: ndahaSÉi, como apurahéi.", "pairs": [["aháta", "voy a ir", "ahase", "quiero ir"], ["ahase", "quiero ir", "ndahaséi", "no quiero ir"], ["ajapóta", "voy a hacer", "ajapose", "quiero hacer"]]}, "words": [{"id": "ao", "gn": "ao", "es": "ropa", "note": "La ropa en general, y también la tela. Dos vocales, dos sílabas: a-O."}, {"id": "sapatu", "gn": "sapatu", "es": "zapato", "note": "Del castellano «zapato», con s: la z no es letra del guaraní (día 1). El acento va al final: sa-pa-TU."}, {"id": "kamisa", "gn": "kamisa", "es": "camisa", "note": "Del castellano «camisa», con k. El acento va al final: ka-mi-SA."}, {"id": "aopoi", "gn": "ao po'i", "es": "ao po'i (la camisa bordada)", "parts": [["ao", "ropa"], ["po'i", "fino"]], "note": "«Ropa fina»: la tela bordada a mano y la camisa que se hace con ella. En castellano se dice igual."}, {"id": "moroti", "gn": "morotĩ", "es": "blanco", "note": "Con la ~ en la i del final: mo-ro-TĨ. El color va después de la cosa: kamisa morotĩ, «camisa blanca»."}, {"id": "hu", "gn": "hũ", "es": "negro", "note": "Una sola sílaba: la h suena y la u es nasal. Sapatu hũ: zapatos negros."}, {"id": "hovy", "gn": "hovy", "es": "azul", "note": "La h suena, y al final va la y guaraní: ho-VY. Ao hovy: ropa azul."}, {"id": "sayju", "gn": "sa'yju", "es": "amarillo", "parts": [["sa'y", "color"], ["ju", "amarillo"]], "note": "Con puso entre la a y la y. Adentro está sa'y, «color»."}], "spell": ["aopoi", "moroti", "hu", "sayju"], "check": {"id": "a1u07d3.k1", "kind": "choice", "area": "vocab", "label": "Elegí la palabra", "q": "Samanta busca zapatos _negros_. ¿Cómo se dice «negro» en guaraní?", "options": ["morotĩ", "hovy", "hũ", "sa'yju"], "answer": 3, "explain": "Negro es hũ: sapatu hũ, «zapatos negros», con el color después de la cosa. Morotĩ es «blanco», hovy es «azul» y sa'yju, «amarillo»."}}
+ SKILL {"kind": "reading", "es": "Un chat antes de la fiesta", "ask": "¿Quién no quiere ir al pueblo?", "seconds": 60, "passage": "Rosa: Mba'épa rejapose ko sábado?\nSamanta: Ahase távape.\nSamanta: Ajoguase peteĩ kamisa morotĩ ha sapatu hũ.\nRosa: ^Che ndahaséi távape^: chekane'õ. Tomás ohose.\nSamanta: Ha ko pyhare ajerokyse!", "strategy": "Tres personas y un mismo verbo, ir. Buscá quién lo dice con -se, «quiere ir», y quién lo dice con nd- delante y -séi al final: «no quiere ir».", "item": {"id": "a1u07d3.r1", "kind": "choice", "area": "reading", "label": "Buscar el dato", "q": "¿Quién no quiere ir al pueblo?", "options": ["Samanta.", "Rosa.", "Tomás.", "Rosa y Tomás."], "short": ["Samanta", "Rosa", "Tomás", "Rosa y Tomás"], "answer": 2, "why": ["Samanta sí quiere: escribe Ahase távape, «quiero ir al pueblo», y cuenta qué quiere comprar.", "Rosa escribe Che ndahaséi távape: chekane'õ, «yo no quiero ir al pueblo: estoy cansada».", "De Tomás, Rosa escribe Tomás ohose: «Tomás quiere ir». Ohose va sin el «no».", "Rosa no quiere ir, pero Tomás sí: Tomás ohose, «Tomás quiere ir»."], "explain": "El verbo ir aparece tres veces con -se. Samanta escribe Ahase távape, «quiero ir al pueblo». Rosa responde Che ndahaséi távape, «yo no quiero ir al pueblo», con nd- delante y -i detrás, y dice por qué: chekane'õ, «estoy cansada». Y agrega Tomás ohose: «Tomás quiere ir». La única que no quiere es Rosa."}}

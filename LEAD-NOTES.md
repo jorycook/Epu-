@@ -1131,3 +1131,50 @@ make-sound.mjs and hear-sound.py as in the line. Before that, the 5-seed count f
     lines, s 10, 237 lines); three sentences of VOICE.md and one of the tool's header do not hold; check/voice-test.py
     passes on 9 of 16 broken copies of the tool (it does not look at the filler, the window, the parameters).
 - A fallback check-in is scheduled for 05:13 UTC (trig_01Y8abxfsNoHVpNzsfpr3qdf).
+
+## 07:05 UTC 27 Dec (clock read) — UNIT 7 IS WRITTEN (workflow wf_8504fe6f-af6 ended 06:59, 7 agents, no error); V's REPAIRER STILL RUNS
+- Both workflows were alive at 05:13; usage then 234. USAGE at 07:00: out 3.03 M, cw 10.6 M, cr 414 M = about 349 of ~583
+  (115 units in 106 minutes with three agents). 234 left until 3 Jan 02:00 UTC.
+- UNIT 7 «En el mercado y en la mesa»: branch units-6-8 in /home/user/epu-u6, the resolver's last commit ac9f139, then
+  MINE: 4b632d9 (voice lists: silent.json keys a1u07d2.p1.x3 + a1u07d2.w.kilo, 43 form entries → 268; respell.json
+  guampa, note PROVISIONAL until voiced) and 8785dd2 (tools/blind-export.mjs writes label / underlined / marked).
+  Backed up: epua-wip/units = 8785dd2. Results dumped: $SPR/unit-07/lead/{writeA,writeB,check-0,check-1,fixed,solved,
+  resolved}.md, the days as text u07-d1..d6.txt, u07-test.txt.
+- 92 items (74 choice, 18 build), week test 20 (3 heard: a1u07t.18 to 20). Blind solve 92 of 92. 17 checker issues,
+  16 taken. AFTER the blind solve the resolver changed EIGHT items (a1u07d1.d2, d3.d1, d5.c1, d5.d1, d5.d2 [new
+  question], d5.e1, d5.e2, t.14): karu with a food is no longer offered as wrong anywhere (the texts have it: 4 lines
+  + 6 with rehe; plan rulings 1.12/1.13 carry dated lines). Not solved blind again.
+- MY READ (all six days: rules, examples, watches, compares, every item, words, skills; the test's 20): nothing false
+  found. RULINGS on «for the lead»:
+  1. karu: ACCEPTED (a course must not refuse what the texts have). Unit 8's writers read ruling 1.13.
+  2. The eight changed items: I read each; every key is the one answer (seven only swap a wrong option for another
+     person of 'u; d5.d2 is re'u against ha'u/ho'u/pe'u; d5.c1 Ha'u kamby against Akaru/Akay'u). ACCEPTED without a
+     second blind solve for now; they go to the cross-unit AUDIT of units 5 to 8 with the export that now has labels.
+  3. vosa: the plan left its card without audio (said alone it was «mosa» 12 of 12). NOT named in silent.json: the
+     tester of V saw vosa, viru and sapatu written right by both recognisers at the first take with the onset cut.
+     The voice tool decides at the voice run; no item hears through the card (not a pair word, not a word to spell).
+  4. «Diez mil.» goes to the Spanish voice by respell.json's rule (a line of number words, one marked voice es); the
+     list has it as M gn rows a1u07d2.p2.x4.l0, a1u07d2.r1.l2 (+ .slow): look at them in the run's report.
+  5. The fixer's b-B3 (chendive never the right answer) and the writers' accent pairs: tools/build-course.mjs line 93
+     refuses choice options that are equal after fold() (acutes, spaces, punctuation removed), so «che ndive» /
+     chendive and ndahasei / ndahaséi cannot be options of one item. The app compares a choice by its place, not by
+     text (C.fold is for typed answers). CANDIDATE for next week: an item may say that its options differ by marks
+     (opt-in field), then the audit rewrites a1u07t.13, a1u07d3.d3, a1u07t.11, a1u07d2.d4. Not done now.
+  6. Open points left for the teacher (asuka tile of a1u07d6.d5; seven two-tile builds; ka'avo mostly «planta»; ko and
+     pe in day 2's listening; ajúta … ndohoséi in the test's reading; ja'u … orendive): ACCEPTED as recorded in
+     notes/REVIEW-NEEDED.md (section «A1 unit 7», 17 things to settle first).
+- Dry run on the units branch (build-course, sound-list, make-tts --dry-run; generated files put back): A1 1331 rows,
+  184 of unit 7 (F 144, M 19, N 4 said; 17 put together); «862 clips to say … 81 rows left silent», every check
+  passed. With --changed only the new ones are said.
+- V's TESTER REPORTED (journal of wf_8e7d1da1-164; my copy $SPR/improve-V/lead/tester.md): no high finding; all 706
+  clips safe. V-T1 medium (at_onset cuts where the level never falls: half the cuts of «Rejútapa…» lose the r),
+  V-T2 medium (with three tries the pause gets one seed where it had three: 19 of 195 rows heard worse, 6 lost),
+  V-T3 low (ONSET_MADE adds up runs), V-T4 low (the check passes on 9 broken copies), 8 wrong figures/sentences.
+  THE REPAIRER (agent a6bc38cbd34167703, since 05:52) has committed C1 (a «nothing quiet here» test, r only), C2
+  (the pause gets its other seeds back while a recogniser writes the best take wrong), C2b (tie-break), C3 (count per
+  run), C4 (the check: 44 broken copies all fail); it is at the final measurements and the notes
+  ($SPR/improve-V/repair/PROGRESS.md).
+- NEXT: V's report → my decision on the default letters (g and s hold on held-out rows; r and v do not) → merge imp-V
+  into epua-design → rebase units-6-8 on it → unit 7's voice run in /home/user/epu-u6 (quiet machine) + V's candidate
+  clips → notes → page reading (STEPS.md) → PAGES → dist-land → 13 suites → docs → push → live-test → canvas.
+  Unit 8's writing only after that, with what the week leaves (it resumes from its journal after the reset).
