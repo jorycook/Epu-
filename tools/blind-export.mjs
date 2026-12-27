@@ -1,5 +1,7 @@
 // Export every question of the built course without its answer, for a blind solver (Yaoki's blind check).
-// Writes build/blind/questions.json and build/blind/keys.json. Usage: node tools/blind-export.mjs
+// Writes blind/questions.json and blind/keys.json (an ignored folder). Usage: node tools/blind-export.mjs
+// A question carries what its screen shows: the heading («Qué significa», «Elegí la forma»), the words the screen
+// underlines and the ones it marks; without them a solver cannot tell what some questions ask.
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
@@ -12,16 +14,19 @@ ctx.window.window = ctx.window;
 for (const f of ['gn-course-a1.js', 'gn-extra.js']) vm.runInContext(fs.readFileSync(path.join(P, f), 'utf8'), ctx);
 const W = ctx.window;
 const plain = (s) => String(s ?? '').replace(/\[([^|\]]*)\|[^\]]*\]/g, '$1').replace(/[{}_^]/g, '');
+// what the screen shows besides the words: the heading over the question, and what it underlines (_…_) or marks (^…^)
+const spans = (s, re) => { const out = [...String(s ?? '').matchAll(re)].map((m) => plain(m[1])); return out.length ? out : undefined; };
+const shown = (it) => ({ label: it.label || undefined, underlined: spans([it.q, it.passage].filter(Boolean).join('\n'), /_([^_]+)_/g), marked: spans([it.q, it.passage, it.before].filter(Boolean).join('\n'), /\^([^^]+)\^/g) });
 const items = [];
 const keys = {};
 function add(it, context) {
   if (!it || !it.id) return;
   if (it.kind === 'choice') {
-    items.push({ id: it.id, kind: 'choice', context, passage: it.passage ? plain(it.passage) : undefined, script: it.script ? it.script.map(plain) : undefined, q: plain(it.q), options: it.options.map(plain) });
+    items.push({ id: it.id, kind: 'choice', context, ...shown(it), passage: it.passage ? plain(it.passage) : undefined, script: it.script ? it.script.map(plain) : undefined, q: plain(it.q), options: it.options.map(plain) });
     keys[it.id] = it.answer;
   } else if (it.kind === 'build') {
     const order = it.bank.map((b) => plain(it.tiles[b]));
-    items.push({ id: it.id, kind: 'build', context, join: it.join, es: it.es, before: plain(it.before || ''), after: plain(it.after || ''), tiles_shuffled: order });
+    items.push({ id: it.id, kind: 'build', context, ...shown(it), join: it.join, es: it.es, before: plain(it.before || ''), after: plain(it.after || ''), tiles_shuffled: order });
     keys[it.id] = it.tiles.map(plain);
   } else if (it.kind === 'spell') {
     items.push({ id: it.id, kind: 'spell', context, prompt: it.prompt });
