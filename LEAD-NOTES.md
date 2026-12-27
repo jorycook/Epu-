@@ -1410,3 +1410,24 @@ Usage at 11:46 UTC: ≈ 461 of ≈ 583 units (out 3.88 M, cw 12.72 M, cr 568.9 M
 - WHEN ALL SIX ARE 0: `cd epua-app && EPUA_BUILD_DATE=2026-12-27 node build.mjs`; `diff -rq docs epua-app/dist-land`
   (must be empty); commit docs; push; Pages; `node check/live-test.js`; then notes and kit; canvas and tasks only if
   the limit allows (else 3 Jan).
+
+## 27 Dec, 15:32 UTC — UNIT 7 IS LIVE (docs = build 4a3225b75e, commit 5f1b4e1); WHAT IS LEFT FOR 3 JAN
+
+- usage at 15:32 UTC:  {"msgs":3205,"out":4825927,"cw":15312305,"cr":729716016,"inp":6416}
+- All thirteen suites passed on build 4a3225b75e: platform, d1, d3, d4, content, lint, deep-holes in the first run;
+  app-check, sound-test, d5, d6, smoke (fixed tool) and flows (1492 checks, 78 min) in the rerun (land/suites/all2.log).
+  `node build.mjs` on c87e27d gave the same 49 files as dist-land (diff -rq empty); docs committed as 5f1b4e1, pushed
+  15:30 UTC; Pages deployment success; `node check/live-test.js`: 20 checks passed («42 days written, 7 whole units of
+  A1»), log land/live-u7.log. epua-design = origin = 5f1b4e1, clean. units-6-8 / epua-wip/units = c87e27d (behind by
+  the docs commit only: `git -C /home/user/epu-u6 merge --ff-only epua-design` before unit 8).
+- A background Bash task of the harness (run_in_background) kept the machine up for 78 minutes with no turn open.
+- FOR 3 JAN, in this order:
+  0. the canvas (artifact TysCAZdWadFE5kHVbAhYnY, Version 28, is one unit behind): guide(pages), get_artifact,
+     list_files, publish_files with project/gn-sound-a1-u07.js (new) and the changed gn-course-a1.js, gn-course.js,
+     gn-sound-index.js, gn-sound-a1-u03.js, -u05.js, -u06.js (check `git diff --stat 7852e24..5f1b4e1 -- project/`);
+     tasks #5 (unit 7 live; unit 8 next) and #6 (done).
+  1. the proof run with checksums after the `why` wording changes (unit-07/same-run.sh), then amend «Tried on 27
+     December» in sound/VOICE.md.
+  2. ONE independent reader over c87e27d's corrections (budget ~28 units).
+  3. unit 8's writing workflow (args in the block of 12:16; ~180-200 units; writers one after the other).
+  4. the audit of units 5-8; group P; the candidate «--redo keeps a recorded onset cut».

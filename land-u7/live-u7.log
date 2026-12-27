@@ -1,0 +1,26 @@
+the public site at https://jorycook.github.io/Epu-/, against docs/ (a save of form 2)
+  ok   every file of docs/ is served as it is in the repository (49 files, byte for byte)
+       (the same address in small letters, https://jorycook.github.io/epu-/, answers 404)
+  ok   the README names no address of the site that is not found
+  ok   the site answers, and the app is ready 709 ms after the address was asked for
+  ok   the page carries the mark of the build in docs/ (26356a1717)
+  ok   a first visit in Safari on an iPhone shows the install page
+  ok   the offline worker is registered for the site's own folder (https://jorycook.github.io/Epu-/)
+  ok   «Seguir en el navegador» opens the goal screen
+  ok   its first step leads to the second
+  ok   the first thread woven, «Empezar» opens the week path
+  ok   the progress is saved under epua.v1:/Epu-/, in form 2, with its plan
+  ok   and once more beside it, to the letter (the copy that the builds of November 2026 do not know)
+       (the course on the site: 42 days written, 7 whole units of A1)
+  ok   the first day opens
+  ok   and its first lesson
+  ok   a tap on «Escuchar el ejemplo 1» plays a clip (assets/gn-sound-a1-u01.js)
+  ok   the lesson screen has no error and no unfilled hole
+  ok   with the network cut, the app opens again from what the worker put by, on the week path of the saved progress
+  ok   the lesson opens offline
+  ok   and its listen button plays the clip, the sound file answered by the worker
+  ok   nothing failed while offline
+  ok   no console error, console warning, page error or failed request in the whole visit
+
+20 checks passed, 0 failed
+LIVE TEST PASS
