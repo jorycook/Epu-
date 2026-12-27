@@ -4,16 +4,21 @@
 usage: python3 check/voice-test.py [--tool <a make-tts.py>]      (from the repository's root or anywhere)
 
 Part 1 needs no model and no torch and takes a second: which cuts a row's seeds are tried with and in which order,
-with and without each --cut; the filler word of the onset cut; a take's record written to takes.json and read back
-with its cut; the cut that tools/hear-sound.py passes when it has a take said again; what --cut accepts.
+with and without each --cut; the numbers of the onset cut against the table of sound/VOICE.md; the filler word of the
+onset cut; a take's record written to takes.json and read back with its cut; the cut that tools/hear-sound.py passes
+when it has a take said again; what --cut accepts. Where numpy is at hand it goes on with the tool's own Voice on a
+made-up wave in place of the model's (made_up_voice): a line that opens with r is cut at the onset where the level
+falls and after a pause where the voice says no tap, and a take said again from its record is cut as the record says.
 
 Part 2 runs where the voice's cache is (HF_HOME set with the Guarani model in it, torch, numpy and soundfile at
 hand); otherwise it says so in one line and the check stands on part 1. About two minutes. It says again a handful
 of the kept takes of sound/A1/voz, one of each kind (a word cut after a pause, a word run in, a line, a slow take
 with its line, a man's line, a take cut at the onset once the folder has one), and they must be the kept clips sample
 for sample when this machine computes as the takes were made (takes.json, «with»); it says four words of the trial's
-lists with the onset cut and looks at where each cut falls; and it says one line and its slow take with --cut onset
-and then again from the record that run wrote: both must be cut at the onset and come out the same sample for sample.
+lists with the onset cut and looks at where each cut falls; it says one line and its slow take with --cut onset
+and then again from the record that run wrote: both must be cut at the onset and come out the same sample for sample;
+and it asks for a line of the course in which the voice says no tap with --cut onset: the take must be cut after a
+pause and recorded so.
 
 Rows are kinds, not people: plain words written here, and lines read from the course's own lists.
 Exit 0 when every check passed, 1 otherwise.
@@ -22,6 +27,7 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -78,6 +84,39 @@ ROWS = [
 ]
 
 
+def numbers_in_the_notes():
+    """The onset cut's numbers as sound/VOICE.md gives them: the table whose first column is «Opens with» and whose
+    last is «The level must fall by», and the sentence that says within how many ms of the cut the loudest 10 ms are
+    taken → {'windows': {first letter: (before, after, fade), seconds}, 'fall': {first letter: dB},
+    'within': (before, after), seconds}, or a sentence that says what was not found."""
+    with open(os.path.join(ROOT, 'sound', 'VOICE.md'), encoding='utf-8') as f:
+        text = f.read()
+    lines = text.split('\n')
+    head = next((i for i, line in enumerate(lines) if line.startswith('| Opens with |') and line.rstrip().endswith('| The level must fall by |')), None)
+    if head is None:
+        return 'sound/VOICE.md has no table from «Opens with» to «The level must fall by»'
+    windows, fall = {}, {}
+    for line in lines[head + 2:]:
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if not line.startswith('|') or len(cells) != 5:
+            break
+        seconds = [re.fullmatch(r'(\d+) ms', c) for c in cells[1:4]]
+        if not all(seconds):
+            return f'a row of the table does not give three lengths in ms: {line}'
+        for letter in cells[0].split('(')[0].split(','):
+            letter = letter.strip()[:1]          # ch is the tool's c
+            windows[letter] = tuple(int(m.group(1)) / 1000 for m in seconds)
+            m = re.fullmatch(r'(\d+(?:\.\d+)?) dB', cells[4])
+            if m:
+                fall[letter] = float(m.group(1))
+            elif cells[4] != 'no test':
+                return f'a row of the table gives neither a fall in dB nor «no test»: {line}'
+    within = re.search(r'under the loudest 10 ms of the\s+(\d+) ms before it and of the\s+(\d+) ms after it', text)
+    if not within:
+        return 'sound/VOICE.md does not say within how many ms before and after the cut the loudest 10 ms are taken'
+    return {'windows': windows, 'fall': fall, 'within': (int(within.group(1)) / 1000, int(within.group(2)) / 1000)}
+
+
 def part1(M, H, hear_path):
     print('== part 1: the cuts a row is tried with, the filler, a take\'s record (no model)')
     need = [n for n in ('shape_of', 'ways_to_try', 'filler_of', 'way_of', 'ONSET', 'ONSET_FIRST') if not hasattr(M, n)]
@@ -94,6 +133,11 @@ def part1(M, H, hear_path):
     ok(not wrong, f'{len(ROWS)} kinds of row are tried with the cuts they should, in order, with no --cut and with each one', ' | '.join(wrong))
     ok(set(M.ONSET_FIRST) == set('vgrs') and set(M.ONSET) == set('vgrsñmnhc') and not set(M.ONSET) & set(M.RUN_IN),
        'the onset cut is first for v, g, r, s, can be asked for ñ, m, n, h and ch too, and never for a letter that has a closure', (M.ONSET_FIRST, sorted(M.ONSET), sorted(M.RUN_IN)))
+
+    notes = numbers_in_the_notes()
+    told = notes if isinstance(notes, str) else {'windows': dict(M.ONSET), 'fall': dict(getattr(M, 'ONSET_FALL', {})), 'within': tuple(getattr(M, 'FALL_WITHIN', ()))}
+    ok(told == notes, 'the numbers of the onset cut in the tool are the ones the voice notes give in their table: where the quietest place is looked for, the fade-in, and how far the level must fall before an r',
+       told if isinstance(told, str) else {k: (told[k], notes[k]) for k in told if told[k] != notes[k]})
 
     plain = lambda ch: M.PLAIN_VOWEL.get(ch, ch)
     last_vowel = lambda s: next(plain(ch) for ch in reversed(s) if plain(ch) in 'aeiouy')
@@ -149,6 +193,129 @@ def part1(M, H, hear_path):
     ok(got == ['pause', 'closure', 'onset', 'refused', 'refused'], '--cut takes pause, closure and onset, nothing else, and only with --only', got)
 
 
+# ---------- a voice without a model ----------
+STEP = 80          # samples: the 5 ms of the tool's level frames
+DEEP = (3, 8, 20, 20, 14, 10, 10, 10, 10, 10, 10, 10, 8, 6, 4, 2)          # a made-up consonant, dB under its vowels per 5 ms: quietest from 10 to 20 ms in
+
+
+def made_up_voice(M, np):
+    """The tool's own Voice with a made-up wave in place of the model's: every cut is the tool's, and the check knows
+    where it must fall. A vowel is a 100 Hz tone of 80 ms, as loud as its seed says. p, t and k are 60 ms of silence
+    and a burst, a j the same with a weak hum for the silence. Any other consonant is the tone made quieter as DEEP
+    says: its quietest 10 ms begin 10 ms after its start. A puso is 40 ms of silence, the dash 240 ms, a space
+    nothing. At a lower rate everything is longer. What a check can ask of a seed:
+      fall[seed] = x    the consonants without a closure are as loud as the vowels but for those 10 ms, x dB lower:
+                        a tap the model hardly said, or did not say;
+      early (seeds)     10 ms of silence nearly lie in every vowel that ends a word, 25 to 15 ms before the next word
+                        (the model's place for the next letter is late);
+      cramped (seeds)   after the first carrier the alignment gives no room to look in: the vowel that ends a word is
+                        placed after the next word's first letter.
+    `texts` keeps every text the voice was given, `said` every take asked of it."""
+    class MadeUp(M.Voice):
+        def __init__(self):
+            self.lang, self.fall, self.early, self.cramped, self.texts, self.said = 'gn', {}, set(), set(), [], []
+
+        def run(self, text, seed, rate=1.0, noise=None):
+            self.texts.append(text)
+            loud = 0.30 + 0.02 * (seed % 10)
+            long = lambda steps: max(1, round(steps / rate))
+            levels, spans = [], []          # dB under `loud` for every 5 ms (None: silence), and each symbol's place
+            for i, ch in enumerate(text):
+                start = len(levels)
+                if ch in M.VOWELS:
+                    part = [0.0] * long(16)
+                    if seed in self.early and text[i + 1:i + 2] == ' ':
+                        part[-5:-3] = [30.0, 30.0]
+                elif ch == ' ':
+                    part = []
+                elif ch == '—':
+                    part = [None] * long(48)
+                elif ch == "'":
+                    part = [None] * long(8)
+                elif ch in M.RUN_IN:
+                    part = [26.0 if ch == 'j' else None] * long(12) + [0.0] * long(4)
+                else:
+                    n = long(16)
+                    part = [float(DEEP[k * 16 // n]) for k in range(n)]
+                    if seed in self.fall:
+                        part = [float(self.fall[seed]) if v == 20 else 0.0 for v in part]
+                levels += part
+                spans.append([ch, start * STEP, len(levels) * STEP])
+            if seed in self.cramped and '—' not in text and text.startswith(M.CARRIER['gn'][0] + ' '):
+                for i, ch in enumerate(text):
+                    if ch in M.VOWELS and text[i + 1:i + 2] == ' ':
+                        spans[i][1] += int(0.3 * M.RATE)
+                        spans[i][2] += int(0.3 * M.RATE)
+            amp = np.repeat(np.array([0.0 if v is None else loud * 10 ** (-v / 20) for v in levels]), STEP)
+            wave = (amp * np.sin(2 * np.pi * np.arange(len(amp)) / 160)).astype('float32')
+            return wave, [(ch, a, min(b, len(wave))) for ch, a, b in spans]
+
+        def say(self, sentences, seed, rate=1.0, **more):
+            self.said.append((seed, more.get('way', 'pause'), rate, bool(more.get('again'))))
+            return M.Voice.say(self, sentences, seed, rate, **more)
+    return MadeUp()
+
+
+def part1_wave(M):
+    print('== part 1, on a made-up wave: where the tool cuts (numpy, no model)')
+    try:
+        import numpy as np
+    except ImportError:
+        print('  skipped: this Python has no numpy')
+        return
+    voice = made_up_voice(M, np)
+    noise = M.NOISE_WORD
+
+    def onset(words, seed, **more):
+        """the tool's onset cut on the made-up wave → how far the cut lies from the place of the first letter, in ms;
+        None when the tool makes no cut; a word when it cannot be asked"""
+        try:
+            piece = voice.at_onset(words, seed, 1.0, noise, **more)
+        except TypeError as err:
+            return f'not possible ({err})'
+        return None if piece is None else (piece[1] - piece[3][0][1]) * 1000 // M.RATE
+
+    # a tap that is hardly there: before an r the cut needs a fall of the level, and without one the take is cut after a pause
+    voice.fall = {11: 3.5, 12: 2.5, 13: 0.0}
+    got = {x: onset('roho', seed) for seed, x in voice.fall.items()}
+    ok(got == {3.5: 10, 2.5: None, 0.0: None}, 'before an r the onset cut is made where the level falls by 3.5 dB, at its quietest 10 ms, and not made where it falls by '
+       '2.5 dB or not at all (the model said no tap: the quietest place would be an instant of a steady vowel)', f'the cut, in ms from the place of the r, by the fall in dB: {got}')
+    cuts, pause_cuts = [], []
+    line = voice.say([['roho']], 12, way='onset', cuts=cuts)
+    same = bool(np.array_equal(line, voice.say([['roho']], 12, way='pause', cuts=pause_cuts)))
+    ok(cuts == ['pause'] and same, 'a line whose r the voice does not say is then cut after a pause, with the same seed, and the tool is told so (the record says «pause»)',
+       f'cut: {cuts}; the take is the one cut after a pause: {same}')
+    cuts = []
+    try:
+        voice.say([['roho']], 12, way='onset', cuts=cuts, again=True)
+    except TypeError as err:
+        cuts = [f'not possible ({err})']
+    got = (onset('roho', 12, again=True), cuts)
+    ok(got == (10, ['onset']), 'a take that a record says was cut at the onset is said again cut there, whatever the level (--takes, the slow take of a line)', got)
+    voice.fall = {21: 0.5}
+    got = {words[0]: onset(words, 21) for words in ('guata', "sa'i", 'vosa', 'ñu', 'mante', 'nahániri', 'heta', 'che')}
+    ok(all(v == 10 for v in got.values()), 'the other letters are not put to that test (a nasal or an h hardly lowers the level, and for g, s and v it was not shown to tell): their cut is made', got)
+
+
+# lines of the course's list (key, which seed) in which the voice said no tap for the r when this was written: 27 December 2026
+NO_TAP = (('a1u06t.20.l0', 1), ('a1u06t.20.l0', 2), ('a1u06d5.p2.x0', 1), ('a1u06d5.p2.x0', 0))
+
+
+def quietest(M, np, notes, wave, spans, d):
+    """The check's own arithmetic on an utterance said for the onset cut (`d`: the place in the text of the space before
+    the line), with the numbers of the voice notes → (where the cut must fall, in samples; how far the level falls
+    there, in dB): the quietest 10 ms from so far before the place of the first letter, but not before the middle of
+    the vowel before it, to so far after it; the fall against the loudest 10 ms on either side of the cut."""
+    before, after, fade = notes['windows'][spans[d + 1][0]]
+    e = M.level_db(wave)
+    place, middle = spans[d + 1][1], (spans[d - 1][1] + spans[d - 1][2]) // 2
+    lo, hi = max(middle, place - round(before * M.RATE)) // 80, min(len(e) - 1, (place + round(after * M.RATE)) // 80)
+    c = lo + int(np.argmin(e[lo:hi + 1]))
+    left, right = (round(x * M.RATE) // 80 for x in notes['within'])
+    fall = float(min(e[max(0, c - left):c].max(), e[c + 1:c + 1 + right].max()) - e[c])
+    return max(middle, c * 80), fall
+
+
 def run_tool(tool, args, log):
     with open(log, 'w', encoding='utf-8') as out:          # a run prints progress bars by the thousand
         return subprocess.run([sys.executable, tool] + args, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT).returncode
@@ -176,7 +343,12 @@ def part2(M, tool):
     if not cache or (model and not os.path.isdir(model)):
         print('  skipped: HF_HOME is not set, or the Guarani model is not in it (sound/VOICE.md, «How to make the clips again»)')
         return
+    notes = numbers_in_the_notes()
+    if isinstance(notes, str):
+        print(f'  skipped: {notes} (part 1 has said so)')
+        return
     voz = os.path.join(ROOT, 'sound', 'A1', 'voz')
+    course = ['--manifest', os.path.join(ROOT, 'sound', 'A1', 'manifest.json'), '--respell', os.path.join(ROOT, 'sound', 'respell.json'), '--silent', os.path.join(ROOT, 'sound', 'silent.json')]
     with open(os.path.join(voz, 'takes.json'), encoding='utf-8') as f:
         takes = json.load(f)
     clips = takes['clips']
@@ -198,7 +370,7 @@ def part2(M, tool):
     voice = M.load_voice('gn')                 # sets the thread count the tool computes with
     here = M.made_with()
     with tempfile.TemporaryDirectory() as tmp:
-        code = run_tool(tool, ['--takes', os.path.join(voz, 'takes.json'), '--only'] + keys + ['--out', os.path.join(tmp, 'kept')], os.path.join(tmp, 'kept.log'))
+        code = run_tool(tool, course + ['--takes', os.path.join(voz, 'takes.json'), '--only'] + keys + ['--out', os.path.join(tmp, 'kept')], os.path.join(tmp, 'kept.log'))
         if ok(code == 0, f'{len(keys)} kept takes are said again from their record ({", ".join(k for k in chosen)}' + ('' if 'a take cut at the onset' in chosen else '; the folder has no take cut at the onset yet') + ')', f'the tool ended with {code}'):
             other = [k for k in keys if not same_clip(sf, np, os.path.join(tmp, 'kept', k + '.flac'), os.path.join(voz, k + '.flac'))]
             if here == takes.get('with'):
@@ -261,6 +433,39 @@ def part2(M, tool):
             other = [k for k in ('check.one', 'check.one.slow') if not same_clip(sf, np, os.path.join(first, k + '.flac'), os.path.join(again, k + '.flac'))]
             ok(code == 0 and not other, 'and both are said again from that record, sample for sample', f'exit {code}; differ: {other}')
 
+        # a line of the course in which the voice says no tap: asked for at the onset, it is cut after a pause and recorded so
+        with open(course[1], encoding='utf-8') as f:
+            listed_rows = {r['key']: r for r in json.load(f)['clips']}
+        own = M.load_respell(course[3])
+        flat, seen = None, []
+        for key, n in NO_TAP:
+            line = M.spoken(M.prepare(listed_rows[key]['text'], 'gn', own)[0]) if key in listed_rows else ''
+            if line[:1] != 'r' or len(line.split()) > 2:
+                continue
+            carrier = ' '.join(w for w in (M.CARRIER['gn'][0], M.filler_of(line, 0)) if w)
+            wave, spans = voice.run(f'{carrier} {line}', M.seed_of(key, 0, n), 1.0, M.NOISE_WORD)
+            fall = quietest(M, np, notes, wave, spans, len(carrier))[1]
+            seen.append(f'{key} seed {n + 1}: {fall:.1f} dB')
+            if fall < notes['fall']['r'] - 0.5:
+                flat = (key, n)
+                break
+        if flat is None:
+            print(f'  ..   on this machine none of the takes this check knows is without a tap ({"; ".join(seen) or "the lines are gone from the list"}): the cut after a pause in its place is shown on the made-up wave only')
+        else:
+            key, n = flat
+            out = os.path.join(tmp, 'no-tap')
+            code = run_tool(tool, course + ['--out', out, '--only', key, '--seed', str(7919 * n), '--tries', '1', '--cut', 'onset'], os.path.join(tmp, 'no-tap.log'))
+            record = {}
+            if code == 0:
+                with open(os.path.join(out, 'takes.json'), encoding='utf-8') as f:
+                    record = next((c for c in json.load(f)['clips'] if c['key'] == key), {})
+            if ok(code == 0 and record.get('cut') == 'pause' and record.get('seed') == M.seed_of(key, 0, n),
+                  f'a line of the course in which the voice says no tap ({seen[-1]}: the level hardly falls where the r should be), asked for with --cut onset as hear-sound.py asks for a take again, is cut after a pause with that seed and recorded so',
+                  {'exit': code, 'cut': record.get('cut'), 'seed': record.get('seed'), 'the seed asked for': M.seed_of(key, 0, n)}):
+                kept = next((c for c in clips if c['key'] == key), {})
+                if (kept.get('seed'), kept.get('cut')) == (record['seed'], 'pause') and here == takes.get('with'):
+                    ok(same_clip(sf, np, os.path.join(out, key + '.flac'), os.path.join(voz, key + '.flac')), 'and it is the clip the folder has of that line, sample for sample (the folder\'s take is that seed, cut after a pause)')
+
 
 def main():
     p = argparse.ArgumentParser(description='checks of tools/make-tts.py')
@@ -271,7 +476,8 @@ def main():
     M, H = load(tool, 'make_tts_checked'), load(hear, 'hear_sound_checked')
     print(f'the voice tool {os.path.relpath(tool, ROOT)}')
     part1(M, H, hear)
-    if all(hasattr(M, n) for n in ('ways_to_try', 'ONSET', 'ONSET_MADE')):
+    if all(hasattr(M, n) for n in ('ways_to_try', 'ONSET')):
+        part1_wave(M)
         part2(M, tool)
     print(f'\n{counts["ok"]} checks passed, {counts["fail"]} failed')
     print('VOICE TEST ' + ('PASS' if not counts['fail'] else 'FAIL'))

@@ -1,0 +1,592 @@
+{
+ "level": "A1",
+ "made": "2026-12-27",
+ "about": "held-out short lines in v, g, r, s (a tester's list)",
+ "voices": {},
+ "files": [
+  "gn-sound-try.js"
+ ],
+ "count": 58,
+ "clips": [
+  {
+   "key": "hr01.f",
+   "voice": "F",
+   "text": "Reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 1
+  },
+  {
+   "key": "hr01.m",
+   "voice": "M",
+   "text": "Reju.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 2
+  },
+  {
+   "key": "hr02.f",
+   "voice": "F",
+   "text": "Rejútapa?",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 3
+  },
+  {
+   "key": "hr03.f",
+   "voice": "F",
+   "text": "Rohayhu.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 4
+  },
+  {
+   "key": "hr03.m",
+   "voice": "M",
+   "text": "Rohayhu.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 5
+  },
+  {
+   "key": "hr04.f",
+   "voice": "F",
+   "text": "Reju ko'ápe.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 6
+  },
+  {
+   "key": "hr05.f",
+   "voice": "F",
+   "text": "Rehótapa távape?",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 7
+  },
+  {
+   "key": "hr05.m",
+   "voice": "M",
+   "text": "Rehótapa távape?",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 8
+  },
+  {
+   "key": "hr06.f",
+   "voice": "F",
+   "text": "Rejútapa orendive?",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 9
+  },
+  {
+   "key": "hr07.f",
+   "voice": "F",
+   "text": "réra",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 10
+  },
+  {
+   "key": "hr08.f",
+   "voice": "F",
+   "text": "róga",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 11
+  },
+  {
+   "key": "hr09.f",
+   "voice": "F",
+   "text": "rasy",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 12
+  },
+  {
+   "key": "hr10.f",
+   "voice": "F",
+   "text": "rupi",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 13
+  },
+  {
+   "key": "hr11.f",
+   "voice": "F",
+   "text": "rire",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 14
+  },
+  {
+   "key": "hr12.f",
+   "voice": "F",
+   "text": "reko",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 15
+  },
+  {
+   "key": "hr13.f",
+   "voice": "F",
+   "text": "Rehóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 16
+  },
+  {
+   "key": "hr13.m",
+   "voice": "M",
+   "text": "Rehóta.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 17
+  },
+  {
+   "key": "hr14.f",
+   "voice": "F",
+   "text": "rembireko",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 18
+  },
+  {
+   "key": "hr15.f",
+   "voice": "F",
+   "text": "Reguata.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 19
+  },
+  {
+   "key": "hr15.m",
+   "voice": "M",
+   "text": "Reguata.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 20
+  },
+  {
+   "key": "hg01.f",
+   "voice": "F",
+   "text": "guapy",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 21
+  },
+  {
+   "key": "hg02.f",
+   "voice": "F",
+   "text": "guýpe",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 22
+  },
+  {
+   "key": "hg03.f",
+   "voice": "F",
+   "text": "guyra",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 23
+  },
+  {
+   "key": "hg04.f",
+   "voice": "F",
+   "text": "guahẽ",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 24
+  },
+  {
+   "key": "hg05.f",
+   "voice": "F",
+   "text": "gueru",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 25
+  },
+  {
+   "key": "hg06.f",
+   "voice": "F",
+   "text": "guereko",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 26
+  },
+  {
+   "key": "hg07.f",
+   "voice": "F",
+   "text": "gua'u",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 27
+  },
+  {
+   "key": "hg08.f",
+   "voice": "F",
+   "text": "guasuete",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 28
+  },
+  {
+   "key": "hg09.f",
+   "voice": "F",
+   "text": "guejy",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 29
+  },
+  {
+   "key": "hg10.f",
+   "voice": "F",
+   "text": "guive rire",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 30
+  },
+  {
+   "key": "hg11.f",
+   "voice": "F",
+   "text": "Guata mbegue.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 31
+  },
+  {
+   "key": "hg11.m",
+   "voice": "M",
+   "text": "Guata mbegue.",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 32
+  },
+  {
+   "key": "hg12.f",
+   "voice": "F",
+   "text": "guyrami",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 33
+  },
+  {
+   "key": "hs01.f",
+   "voice": "F",
+   "text": "sy",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 34
+  },
+  {
+   "key": "hs02.f",
+   "voice": "F",
+   "text": "sái",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 35
+  },
+  {
+   "key": "hs03.f",
+   "voice": "F",
+   "text": "sapy'a",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 36
+  },
+  {
+   "key": "hs04.f",
+   "voice": "F",
+   "text": "sã",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 37
+  },
+  {
+   "key": "hs05.f",
+   "voice": "F",
+   "text": "sapukái",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 38
+  },
+  {
+   "key": "hs06.f",
+   "voice": "F",
+   "text": "saite",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 39
+  },
+  {
+   "key": "hs07.f",
+   "voice": "F",
+   "text": "sako",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 40
+  },
+  {
+   "key": "hs08.f",
+   "voice": "F",
+   "text": "syva",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 41
+  },
+  {
+   "key": "hs09.f",
+   "voice": "F",
+   "text": "su'u",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 42
+  },
+  {
+   "key": "hs10.f",
+   "voice": "F",
+   "text": "sarambi",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 43
+  },
+  {
+   "key": "hs11.f",
+   "voice": "F",
+   "text": "soja",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 44
+  },
+  {
+   "key": "hs12.f",
+   "voice": "F",
+   "text": "sy porã",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 45
+  },
+  {
+   "key": "hv01.f",
+   "voice": "F",
+   "text": "vy'a",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 46
+  },
+  {
+   "key": "hv02.f",
+   "voice": "F",
+   "text": "vai",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 47
+  },
+  {
+   "key": "hv03.f",
+   "voice": "F",
+   "text": "voi",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 48
+  },
+  {
+   "key": "hv04.f",
+   "voice": "F",
+   "text": "vera",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 49
+  },
+  {
+   "key": "hv05.f",
+   "voice": "F",
+   "text": "veve",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 50
+  },
+  {
+   "key": "hv06.f",
+   "voice": "F",
+   "text": "vevúi",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 51
+  },
+  {
+   "key": "hv07.f",
+   "voice": "F",
+   "text": "vare'a",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 52
+  },
+  {
+   "key": "hv08.f",
+   "voice": "F",
+   "text": "vai eterei",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 53
+  },
+  {
+   "key": "hv09.f",
+   "voice": "F",
+   "text": "vokói",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 54
+  },
+  {
+   "key": "hv10.f",
+   "voice": "F",
+   "text": "vyro",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 55
+  },
+  {
+   "key": "hv11.f",
+   "voice": "F",
+   "text": "Vy'apavẽ!",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 56
+  },
+  {
+   "key": "hv11.m",
+   "voice": "M",
+   "text": "Vy'apavẽ!",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 57
+  },
+  {
+   "key": "hv12.f",
+   "voice": "F",
+   "text": "vaka kesu",
+   "es": "",
+   "lang": "gn",
+   "where": "held out",
+   "file": "gn-sound-try.js",
+   "order": 58
+  }
+ ]
+}

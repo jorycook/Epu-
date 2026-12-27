@@ -438,11 +438,50 @@ after a pause second. The line is said right after the carrier, with no dash, an
 stands a filler word that ends in the line's own first vowel: a «upéva», e «pe», o «ko», u «aju», y «oguapy», and none
 for i, because «ha upéi he'i» ends in i itself (a nasal or accented vowel counts as its plain vowel). *roho* is said as
 «ha upéi he'i ko roho», *reju* as «ha upéi he'i pe reju». The cut is at the quietest 5 ms near the place the model's
-own alignment gives the line's first letter: looked for from 30 ms before that place (40 for g, 20 for s), but not
-earlier than the middle of the vowel before it, to 20 ms after it (30 for r, 40 for g, 15 for s). From the cut the sound
-fades in over 15 ms (v), 10 ms (s) or 5 ms (g, r). Nothing of the vowel before the word is kept. What was tried and
-dropped: no filler (one take of each of 237 short lines: no recogniser writes the line's letters in 69, against 54
-after a pause); keeping 8, 15 or 30 ms of the vowel before a tap (both recognisers then write it: «iroho», «oroho»);
+own alignment gives the line's first letter. They are looked for from a little before that place, but not earlier than
+the middle of the vowel before it, to a little after it, and from the cut the sound fades in. The cut is meant to keep
+nothing of the vowel before the word, because what is kept of it is heard as a vowel. The numbers, by the line's first
+letter, are the tool's `ONSET` and `ONSET_FALL`, and `check/voice-test.py` compares the tool with this table:
+
+| Opens with | Looked for from, before the letter's place | To, after it | The sound fades in over | The level must fall by |
+|---|---|---|---|---|
+| v | 30 ms | 20 ms | 15 ms | no test |
+| r | 30 ms | 30 ms | 5 ms | 3 dB |
+| g | 40 ms | 40 ms | 5 ms | no test |
+| s | 20 ms | 15 ms | 10 ms | no test |
+| h, ch (with `--cut onset` only) | 20 ms | 15 ms | 10 ms | no test |
+| ñ, m, n (with `--cut onset` only) | 20 ms | 15 ms | 15 ms | no test |
+
+**An r the voice does not say.** A tap shows as a fall of the level between two vowels, and in some takes the voice
+says none: «pe rejútapa ko'ẽrõ» comes out as «pe ejútapa ko'ẽrõ», and the level stays within a decibel or two from the
+filler's vowel into the word. The quietest 5 ms are then an instant of a steady vowel. The cut as it was built on 26
+December was made there all the same: it fell up to 28 ms before the place of the r, the clip opened in full voice on
+a piece of the filler's vowel, without its r, and the take used up one of the line's tries. Since 27 December a line
+that opens with r is cut at the onset only where the level at the cut lies 3 dB or more under the loudest 10 ms of the
+80 ms before it and of the 120 ms after it; a take that does not pass is cut after a pause, with the same seed, and its
+record says «pause», as for a p, t, k or j that shows no closure. The measure leaves the model's own places for the two
+vowels aside, because they can lie beside the sound. A take that is said again from its record (`--takes`, the slow
+take of a line) is not put to the test: it is cut the way its record says. The 3 dB were read from the takes
+themselves. `sound/trials/onset/onset-fall.py` said again every take cut at the onset in eleven reports of the tool as
+it was built (commit 6fe0b9b, which cut every take; `sound/trials/onset/README.md` lists the runs) and measured the
+fall at each cut: 676 takes that both recognisers had heard, 289 of them of lines that open with r.
+
+| The level falls by | Takes with r | The independent recogniser writes the r | The large one writes it | Both write the line's letters | Kept by `--verify` |
+|---|---|---|---|---|---|
+| less than 3 dB | 20 | 0 | 4 | 0 | 0 |
+| 3 to 4 dB | 2 | 0 | 2 | 0 | 0 |
+| 4 to 6 dB | 15 | 6 | 11 | 5 | 8 |
+| 6 to 10 dB | 69 | 19 | 41 | 5 | 15 |
+| 10 dB or more | 183 | 40 | 112 | 26 | 45 |
+
+Eighteen of the 20 takes under 3 dB are of the three lines that begin with *Rejútapa*, one is of «Reikuaápa
+Ka'akupe?» and one of *rupi*. The other letters are not put to the test, because the fall does not tell their takes
+apart. A nasal or an h hardly lowers the level: 9 of the 115 takes with ñ, m, n, h or ch fall by less than 3 dB, the
+independent recogniser writes the first letter of 6 of them, and one was kept (*mbo'y*, 1.2 dB, written «mbo'y» and
+«ombo'y»). Of the 272 takes with g, s or v one falls by less than 3 dB (*vy'apavẽ*, 2.8 dB).
+
+What was tried and dropped: no filler (one take of each of 237 short lines: no recogniser writes the line's letters
+in 69, against 54 after a pause); keeping 8, 15 or 30 ms of the vowel before a tap (both recognisers then write it: «iroho», «oroho»);
 cutting at the model's own place for the letter, or 10 and 20 ms before it, instead of the quietest point (35 lines
 that open with v, s, ñ, h, ch, m, mb, nd, six seeds: 29, 19 and 13 kept, against 28 with the quietest point, and no v
 line with a take both hear right). In the 361 onset cuts of the runs below the first carrier always gave room for the
