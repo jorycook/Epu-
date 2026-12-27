@@ -21,7 +21,7 @@ native speaker's check.
 | `project/` | The canvas's files: 43 boards (`*.dc.html`), the index (`canvas.json`) and the shared scripts. `gn-course.js` is the course engine (the counterpart of Yaoki's `course.js`, as `window.gnCourse`); `gn-course-a1.js` … `gn-course-c2.js` are the six levels' data, made from `content/`; `gn-extra.js` holds the placement check, the A1 level exam, the reader's text and the typing and speaking lists; `gn-spell.js` is the spelling helper (the letters of the alphabet, the keys a word needs, why a typed letter is off); `gn-sound.js` is Yaoki's sound player under new names. |
 | `content/` | The course as data. `levels.json` is the syllabus of all six levels (52 units, the title of every study day and, for the units written, each day's sound focus). `a1/parts/` holds A1 units 1 to 7 day by day, each with its week test (`u01-d1.json` … `u07-test.json`); `a1/u01.json` … `a1/u07.json` are the units assembled from them; `extra/` holds the extras. |
 | `tools/` | `build-course.mjs` checks the content and writes the level files; `assemble-unit.mjs` merges a unit's day files; `lint-board.mjs` checks a board for the format rules that fail silently (and that it declares the brief's keyframes as the brief gives them: in the app one style sheet holds every board's); `smoke-boards.mjs` runs each board's logic against the engine and the data, the way the canvas and the prototype call it, without rendering, and once more on a day that is not written yet (a state no flow of the app reaches), where a line that names the day must not print its Guarani as plain text; `blind-export.mjs` exports every question without its answer for a blind solver; `sound-list.mjs`, `make-sound.mjs` and `make-tts.py` are the sound path (see Sound). |
-| `sound/` | The clip lists: `A1/manifest.json` (every clip the course needs, by key, with its text, voice, place and recording order; read by the tools and the studio) and `A1/lista.csv` (the same, for a spreadsheet). `A1/voz/` holds the synthetic voice's takes for A1 units 1 to 7: 823 clips as FLAC, the seed of each and what two speech recognisers heard of it, and in `left-out/` the 82 clips that stay silent, kept for a native listener (CC BY-NC 4.0, non-commercial; see Sound). `VOICE.md` is the record of that voice, `respell.json` how it is given Spanish names and numbers, `silent.json` what it must not say. A person's recordings will not live in the repository: `make-sound.mjs` turns either kind into `project/gn-sound-*.js`. |
+| `sound/` | The clip lists: `A1/manifest.json` (every clip the course needs, by key, with its text, voice, place and recording order; read by the tools and the studio) and `A1/lista.csv` (the same, for a spreadsheet). `A1/voz/` holds the synthetic voice's takes for A1 units 1 to 7: 823 clips as FLAC, the seed of each and what two speech recognisers heard of it, and in `left-out/` 82 clips kept for a native listener, every recording that stays silent (CC BY-NC 4.0, non-commercial; see Sound). `VOICE.md` is the record of that voice, `respell.json` how it is given Spanish names and numbers, `silent.json` what it must not say. A person's recordings will not live in the repository: `make-sound.mjs` turns either kind into `project/gn-sound-*.js`. |
 | `brief/` | The design brief the boards were built from: `BRIEF-core.md` (format, wiring, typefaces, tokens, engine, content shape), `BRIEF-design.md` (language, look, mascot, the verified Guarani glossary), `BOARDS.md` (every board's spec), `CONTENT-BRIEF.md` (how the lessons are written), the font link, and `mascot/` (Kaguare's final art: `SPEC.md`, `spec.json` with every SVG, and `sheet.png`). |
 | `notes/` | The research the design rests on. Y1 to Y5 map the Yaoki suite (plan and engine, the lesson loop, skills and tests, the satellites, platform and brand). G1 to G8 are the Guarani research, with a source and a confidence mark on every claim: sounds, spelling, fonts and keyboards; a verified grammar reference; learners and prior art; data, audio and licences; culture, naming and UI words; the CEFR and the level exam; the six-level syllabus; and G8, the second mascot (Kaguare: which anteater, its names, three slang screens). |
 | `epua-app/` | The installable app around the screens: `src/` (Yaoki's runtime, the shell, the first-visit page, the offline worker, the page and the manifest), `studio/` (the recording studio page), `build.mjs`, `fonts.py`, `fetch-fonts.sh` and `check/app-check.js`. |
@@ -574,8 +574,8 @@ its start and count them as days behind). The door is one step from the screen t
   arrow, «Cancelar» and the system's back lead back there in one press, with nothing saved (the first-run questions
   are not walked through again).
 - **The plan reckons with what is written.** While a level is written in part, the plan is laid out over its
-  written sessions only: the goal screen says so («5 de 8 unidades escritas · 35 sesiones», «Entra lo escrito, una
-  sesión por día. Las otras 3 unidades se abren cuando estén escritas.»), the week path asks for as many sessions a
+  written sessions only: the goal screen says so («7 de 8 unidades escritas · 49 sesiones», «Entra lo escrito, una
+  sesión por día. La otra unidad se abre cuando esté escrita.»), the week path asks for as many sessions a
   day as those need, and a learner who has done everything written reads «Al día con lo escrito» on Progreso,
   whatever the date, with no offer to make the plan again (the week path's chip then says «al día» where it would
   say «fecha pasada»). The numbers are counted from the course (`gnCourse.written`), so a level written whole says
@@ -637,7 +637,7 @@ its start and count them as days behind). The door is one step from the screen t
   rounded up to a minute: «2 audios · cerca de 1 min» with the recorded clips), or its clock when it will be read
   from its transcript («hasta 20 min»), and the oral part what its task allows («hasta 1 min»); the card and the
   briefing give the sum rounded up to 5 minutes («hasta 55 min»). While the level's last unit is not written, the
-  tab says how many are («Lo ideal: después de la unidad 8. Hoy hay 5 escritas.»). Before it, each half of a level
+  tab says how many are («Lo ideal: después de la unidad 8. Hoy hay 7 escritas.»). Before it, each half of a level
   has a mini exam: 20 of that half's week-test questions (6 words, 8 grammar, 3 reading, 3 listening, as many from each
   unit) on a 20-minute clock, open once the last of those week tests is done. A1's first one exists (units 1 to 4);
   where the written path ends, the week path's card and Progreso's next step name it while it is open and not taken.
@@ -797,8 +797,9 @@ render what they teach or because a question would be unfair with it: the sound 
 vowel, mbo'y / mboy, the pairs of «La r, siempre suave», tetã / tetãme, óga / ogakuéra, seventeen words and short
 clips that both recognisers hear wrong (unit 7 adds *vosa*, *hũ*, *ha'eño* and, as the words that play of three
 sound pairs, *kurusu*, «Tania ndive» and *aháta*; four that were among them until 27 December have a clip since,
-cut another way: *ñemuhára*, *ndaipotái*, *hi'ag̃ui* and *vy'a guasu*), three examples of Teach in which both mishear
-a word that is silent on its own (one of them a dialogue), two examples of unit 6 that are written only, because
+cut another way: *ñemuhára*, *ndaipotái*, *hi'ag̃ui* and *vy'a guasu*), two examples of Teach in which both mishear
+a word that is silent on its own (one of them a dialogue), a third in which both still write «ñemohára» for
+*ñemuhára*, which only its own clip, cut at the onset, says right, two examples of unit 6 that are written only, because
 their «sábado» and «domingo» have a d the voice cannot say (one of them a dialogue), an example of unit 7 that is
 written only, with the card of its word, because *kílo* has an l the voice cannot say dependably, two of the
 eighteen listening lessons (unit 1 day 3, unit 2 day 5), one of the placement's three listening items, and the
@@ -849,8 +850,9 @@ node check/sound-test.js                           # the whole path in Chromium,
   what the MP3 encoder takes off again allowed for (LAME turns everything down by 0.45 dB at this bit rate; the tool
   measures it). Where that gain would carry a take's highest peaks over the ceiling, those peaks alone are turned
   down for a moment, by 3 dB at the most; a take that would need more stays quieter, and the run ends with the
-  loudness of every clip as decoded from its MP3 and names what lands more than 2 LU from the target (none of the
-  synthetic voice's clips does: `sound/VOICE.md`, «The sound files»). It pads 80 ms before and 150 ms
+  loudness of every clip as decoded from its MP3 and names what lands more than 2 LU from the target (one of the
+  synthetic voice's clips does since 27 December, *sapatu*, a word of unit 7, at 2.9 LU under it: `sound/VOICE.md`,
+  «The sound files» and «27 December: unit 7»). It pads 80 ms before and 150 ms
   after, encodes mono MP3 at 32 kb/s and 24 kHz (what Safari on iOS decodes for Web Audio; Opus it does not) and writes
   `project/gn-sound-a1-u01.js` (one file per unit), `gn-sound-pl.js`, `gn-sound-a1-x.js` and `gn-sound-sp.js`, each
   registering `window.__gnClips[key] = { ms, kind: 'human' | 'synthetic', voice, b }` (`ms` the length of the decoded
@@ -883,7 +885,8 @@ node check/sound-test.js                           # the whole path in Chromium,
   pace (the placement check, a week test's question that is heard, the level exam, the model in Hablar, which counts
   as help) the learner starts it.
   *failed* (the file could not be fetched, or is not in 20 s after a control began to wait: the largest unit's file,
-  unit 6's, 0.77 MB as sent, takes 15.5 s at 400 kbit/s, the slowest line measured, where unit 1's took 9.5 s; 20 s
+  unit 6's, 0.77 MB as sent, is 15.5 s of sending at 400 kbit/s, the slowest line measured, where unit 1's 0.45 MB
+  took 9.5 s on 17 November, 9.1 s of them the sending; 20 s
   covers down to about 310 kbit/s): the stand-in, with «No se pudo cargar el audio». A stand-in that has shown something (a transcript, a
   pair's word, a card of Hablar) stays for that item while the screen is open: nothing flips back under the learner
   when the file arrives late. *off* (the learner turned the voice off): the stand-in, with «Apagaste la voz sintética:
@@ -912,7 +915,9 @@ node check/sound-test.js                           # the whole path in Chromium,
   carrier phrase that is cut off, every take heard back by two speech recognisers, the best of three kept (of up to
   five for a line of one or two words that opens with r, v, g or s, which is tried with a cut of its own first), and
   what both hear wrong left out. The takes live in `sound/A1/voz` (823 clips as FLAC, 19.9 MB, with the seed of each and
-  what was heard; 82 more in `left-out/`, every recording that stays silent, kept for a native listener; the three
+  what was heard; 82 more in `left-out/`, every recording that stays silent, kept for a native listener (two of them, unit 7's
+  *sapatu* and *ahase*, are takes that also play under another key: there they are silent as words of a sound pair
+  whose other word is); the three
   lines of unit 6's two written-only examples, and unit 7's written-only example and its word, were never said and
   have no clip). They cannot
   be made again sample for sample on another machine, so that folder is kept and added to: `--verify --changed` says
@@ -935,7 +940,7 @@ node check/sound-test.js                           # the whole path in Chromium,
   by hand: the test's «Máva ndivépa oiko Tania?», the question of one listening lesson and the narrator's opening
   of the other (27 December). None of the 361 clips of one
   or two words is heard wrong, and the 50 of the 736 Guarani lines that
-  still are stand in `sound/VOICE.md`, laid out for a native listener to go through with the studio page (`python3 tools/hear-sound.py sound/A1/voz --list` prints them).
+  still are stand in `sound/VOICE.md`: 49 laid out for a native listener to go through with the studio page (`python3 tools/hear-sound.py sound/A1/voz --list` prints them), and one, a line of a slower version, named in the day's part and in the listener's item 23.
   Run with nothing changed, the whole line says nothing, hears nothing, loads no model and leaves every file of
   `sound/` and `project/` byte for byte as it was (17 November: 576 files, 6 minutes 10 seconds, all but two seconds
   of it `make-sound.mjs` encoding every clip again; 22 November, with unit 5: 713 files, 5 minutes 54 seconds; 13 December, with the week tests' clips: 727 files, 6 minutes 52 seconds; 22 December, with unit 6: 858 files, 10 minutes 33 seconds; 27 December, with unit 7: 998 files, 8 minutes 2 seconds); with one text changed, one clip is said and one of the seven

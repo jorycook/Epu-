@@ -85,7 +85,7 @@ alone has no sound index: every key is *none* there, and the designed wording st
   una sesión por día, y queda la última semana para repasar y rendir el examen de nivel."; when it does not fit, Yaoki's
   pair "Meter todo" / "Una por día" with the note). While the level is written in part the box counts what is
   written (`gnCourse.written`: the plan is laid out over the written sessions) and says how much of the level that
-  is: "5 de 8 unidades escritas · 35 sesiones"; "Una sesión por día, a tu ritmo: unas 5 semanas para las 5 unidades
+  is (the examples are of the day five units were written): "5 de 8 unidades escritas · 35 sesiones"; "Una sesión por día, a tu ritmo: unas 5 semanas para las 5 unidades
   escritas."; with a date that holds them one a day, "Entra lo escrito, una sesión por día. Las otras 3 unidades se
   abren cuando estén escritas." ("La otra unidad se abre cuando esté escrita." when one is left); when it does not,
   the same pair with its notes on the written count ("35 sesiones en 13 días: hasta 3 por día. Es mucho: probá una
@@ -961,7 +961,7 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   cargando el audio…" and no sum on the card, and with no clips its own clock ("hasta 20 min", the sum then "hasta
   75 min"); the oral part what its task allows ("hasta 1 min"); the card's line is their sum rounded up to 5 minutes.
   In each row the number is drawn large between its words. Under the rows, while the level's last unit is not
-  written: "Lo ideal: después de la unidad 8." in bold, then "Hoy hay 5 escritas. Lo entregado queda guardado."
+  written: "Lo ideal: después de la unidad 8." in bold, then "Hoy hay 5 escritas. Lo entregado queda guardado." (with five written)
   (units counted as Progreso counts them); with the level written to its end: "Lo ideal: en la última semana,
   después de la unidad 8. Lo entregado queda guardado." A sitting put aside shows "EN CURSO", five segments, "3 de
   5 partes entregadas. Seguí hasta el domingo 13 de diciembre." and "Seguir con la parte 4"; with a first part left

@@ -78,7 +78,11 @@ for (const f of files.sort()) {
   runs.push({ label: 'app:sample', state: SAMPLE_JS });
   runs.push({ label: 'app:unwritten day', state: SAMPLE_JS, unwritten: true });
   // the holes that print text (not an attribute's value), by their dotted path; a loop's own items are left out
-  const textHoles = [...new Set([...markup.replace(/<[^>]*>/g, '\n').matchAll(/\{\{\s*([A-Za-z_$][\w$]*(?:\.[\w$]+)*)\s*\}\}/g)].map((x) => x[1]))].filter((h) => !loopVars.has(h.split('.')[0]) && !['true', 'false', 'null', '$index'].includes(h));
+  const holesOf = (html) => [...new Set([...html.replace(/<[^>]*>/g, '\n').matchAll(/\{\{\s*([A-Za-z_$][\w$]*(?:\.[\w$]+)*)\s*\}\}/g)].map((x) => x[1]))].filter((h) => !loopVars.has(h.split('.')[0]) && !['true', 'false', 'null', '$index'].includes(h));
+  const textHoles = holesOf(markup);
+  // those of them that stand somewhere outside an element marked lang="gn": a hole printed only inside such an element
+  // is Guarani said to be Guarani, whatever its word (Escribir's own sample word can be a word of the title: «peteĩ»)
+  const unmarkedHoles = new Set(holesOf(markup.replace(/<([a-z][\w-]*)\b[^>]*\slang="gn"[^>]*>[\s\S]*?<\/\1>/g, '\n')));
   // moment props: every other board that imports this one with literal attributes (view="result", demo="6", …)
   const stem = f.replace(/\.dc\.html$/, '');
   for (const g of fs.readdirSync(P).filter((x) => x.endsWith('.dc.html') && x !== f)) {
@@ -109,8 +113,8 @@ for (const f of files.sort()) {
       ctx.__props = props;
       const out = vm.runInContext(`${m[2]}\n;(function(){ const c = new Component(__props); if (c.componentDidMount) { try { c.componentDidMount(); } catch (e) { throw new Error('componentDidMount: ' + e.message); } } const v = c.renderVals(); return { keys: Object.keys(v || {}), v }; })()`, ctx, { filename: f, timeout: 3000 });
       const missing = [...holes].filter((h) => !out.keys.includes(h));
-      /* on the unwritten day: a text hole whose string holds a word of the title that can only be Guarani */
-      const plain = day ? textHoles.filter((h) => { const v = get(out.v, h.split('.')); return typeof v === 'string' && day.gn.some((w) => v.includes(w)); }) : [];
+      /* on the unwritten day: a text hole outside every lang="gn" element whose string holds a word of the title that can only be Guarani */
+      const plain = day ? textHoles.filter((h) => { const v = get(out.v, h.split('.')); return unmarkedHoles.has(h) && typeof v === 'string' && day.gn.some((w) => v.includes(w)); }) : [];
       if (missing.length) { console.log(`${f} [${run.label}]: holes not returned by renderVals: ${missing.join(', ')}`); bad++; }
       else if (plain.length) { console.log(`${f} [${run.label}]: Guarani printed as plain text, with no lang="gn" (${day.id}, «${day.title}»): ${plain.map((h) => '{{ ' + h + ' }} = ' + JSON.stringify(get(out.v, h.split('.')))).join('; ')}`); bad++; }
       else console.log(`${f} [${run.label}]: ok (${out.keys.length} values)`);
