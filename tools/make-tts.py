@@ -224,7 +224,11 @@ ONSET_FIRST = 'vgrs'
 # r and the large one writes it in 4 («ejútapa ko'ẽrõ» for «rejútapa ko'ẽrõ»), no take is written right by both and none
 # was kept; of the 15 that fall by 4 to 6 dB both write 5 right and 8 were kept. The other letters have no such test: a
 # nasal or an h hardly lowers the level (9 takes of 115 fall by less than 3 dB, and the independent recogniser writes
-# the first letter of 6 of them), and of 272 takes with g, s or v one does. sound/VOICE.md, «The onset cut», has the table.
+# the first letter of 6 of them), and of 272 takes with g, s or v one does. For them the fall is not measured at all:
+# after a first sound without voice the level can stay under that of the cut for longer than those 120 ms, and the
+# measure then comes out under zero, which says nothing about the cut (3 of 187 takes with ñ, m, n, h or ch, one take
+# a row of the trial's list with --cut onset: by 6.6 and 5.8 dB in the two takes of «ha rósa», by 2.6 dB in «che»).
+# sound/VOICE.md, «The onset cut», has the table.
 ONSET_FALL = {'r': 3.0}
 FALL_WITHIN = (0.080, 0.120)
 # the word that stands between the carrier and the line: it ends in the line's own first vowel. The first carrier ends
@@ -919,7 +923,8 @@ class Voice:
             if hi - lo < 2:
                 continue
             a = max((va + vb) // 2, (lo + int(np.argmin(e[lo:hi + 1]))) * 80)
-            if not again and fall_at(e, a // 80) < ONSET_FALL.get(words[0], 0.0):
+            need = ONSET_FALL.get(words[0])        # None: this letter is not put to the test, whatever the measure says (it can be under zero)
+            if need is not None and not again and fall_at(e, a // 80) < need:
                 return None                        # no tap to cut at: the take is cut after a pause (the other carrier has the same filler before the r)
             wave = wave.copy()
             n = min(int(fade * RATE), len(wave) - a)

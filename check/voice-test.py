@@ -235,11 +235,13 @@ def made_up_voice(M, np):
       gap (seeds)       10 ms of silence lie in the first half of every vowel that ends a word, from 5 ms after its
                         start: quieter than anything in the consonant after it;
       cramped (seeds)   after the first carrier the alignment gives no room to look in: the vowel that ends a word is
-                        placed after the next word's first letter.
+                        placed after the next word's first letter;
+      fading (seeds)    a consonant without a closure is 200 ms long and grows quieter all the way, 2 dB every 5 ms: an h
+                        the voice says long, after which nothing within 120 ms is as loud as the place of the cut.
     `texts` keeps every text the voice was given, `said` every take asked of it."""
     class MadeUp(M.Voice):
         def __init__(self):
-            self.lang, self.fall, self.gap, self.cramped, self.texts, self.said = 'gn', {}, set(), set(), [], []
+            self.lang, self.fall, self.gap, self.cramped, self.fading, self.texts, self.said = 'gn', {}, set(), set(), set(), [], []
 
         def run(self, text, seed, rate=1.0, noise=None):
             self.texts.append(text)
@@ -265,6 +267,8 @@ def made_up_voice(M, np):
                     part = [float(DEEP[k * 16 // n]) for k in range(n)]
                     if seed in self.fall:
                         part = [float(self.fall[seed]) if v == 20 else 0.0 for v in part]
+                    if seed in self.fading:
+                        part = [2.0 * (k + 1) for k in range(long(40))]
                 levels += part
                 spans.append([ch, start * STEP, len(levels) * STEP])
             if seed in self.cramped and '—' not in text and text.startswith(M.CARRIER['gn'][0] + ' '):
@@ -295,6 +299,19 @@ class Ear:
 
     def hear(self, x, lang='gn', pad=0.15):
         return self.told.get(self.voice.last, self.else_)
+
+
+def fall_of(voice, M, words, seed):
+    """the tool's own measure of the fall (fall_at) at the place where its onset cut of this take lies, or would lie: the
+    quietest 5 ms of the stretch the tool looks in, on the made-up wave"""
+    carrier = M.CARRIER['gn'][0] + (' ' + M.filler_of(words) if M.filler_of(words) else '')
+    wave, spans = voice.run(f'{carrier} {words}', seed)
+    d = len(carrier)
+    s0, va, vb = spans[d + 1][1], spans[d - 1][1], spans[d - 1][2]
+    before, after, fade = M.ONSET[words[0]]
+    e = M.level_db(wave)
+    lo, hi = max((va + vb) // 2, s0 - int(before * M.RATE)) // STEP, min(len(e) - 1, (s0 + int(after * M.RATE)) // STEP)
+    return M.fall_at(e, max((va + vb) // 2, (lo + int(e[lo:hi + 1].argmin())) * STEP) // STEP)
 
 
 def plain_samples(np):
@@ -567,6 +584,18 @@ def part1_wave(M):
     got = {words[0]: onset(words, 21) for words in ('guata', "sa'i", 'vosa', 'ñu', 'mante', 'nahániri', 'heta', 'che')}
     ok(all(v == 10 for v in got.values()), 'the other letters are not put to that test (a nasal or an h hardly lowers the level, and for g, s and v it was not shown to tell): their cut is made', got)
     voice.fall = {}
+    # a first sound without voice can stay quieter than the place of the cut for longer than the tool looks: the measure
+    # of the fall is then under zero. With the real voice: three takes of 187 with ñ, m, n, h or ch, two of a line with h
+    # and one of a word with ch (sound/trials/onset/onset-fall.py on one take a row of the trial's list with --cut onset)
+    voice.fading = {31}
+    want = {words: round(M.ONSET[words[0]][1] * 1000) for words in ('heta', 'che', "sa'i", 'vosa', 'guata', 'ñu', 'mante', 'nahániri')}
+    got = {words: onset(words, 31) for words in want}
+    falls = sorted(round(fall_of(voice, M, words, 31), 1) for words in want)
+    ok(got == want and falls[-1] < 0, 'nor are they where the measure of the fall comes out under zero, a first sound that grows quieter for longer than the tool looks after the cut: '
+       'the cut is made at the quietest 5 ms of the stretch, which are its last', f'the cut, in ms from the place of the first letter: {got}; wanted {want}; the falls measured there, dB: {falls}')
+    got = onset('roho', 31)
+    ok(got is None, 'and a line with r whose level never comes back up is not cut at the onset: the test of the r holds there too', got)
+    voice.fading = set()
 
     # what the voice is given: the carrier, the filler that ends in the line's first vowel, the line; after the first carrier and after the second
     first, second = "ha upéi he'i", "upéi he'i chupe"

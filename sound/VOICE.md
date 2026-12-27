@@ -476,11 +476,16 @@ fall at each cut: 676 takes that both recognisers had heard, 289 of them of line
 | 6 to 10 dB | 69 | 19 | 41 | 5 | 15 |
 | 10 dB or more | 183 | 40 | 112 | 26 | 45 |
 
-Eighteen of the 20 takes under 3 dB are of the three lines that begin with *Rejútapa*, one is of «Reikuaápa
-Ka'akupe?» and one of *rupi*. The other letters are not put to the test, because the fall does not tell their takes
-apart. A nasal or an h hardly lowers the level: 9 of the 115 takes with ñ, m, n, h or ch fall by less than 3 dB, the
-independent recogniser writes the first letter of 6 of them, and one was kept (*mbo'y*, 1.2 dB, written «mbo'y» and
-«ombo'y»). Of the 272 takes with g, s or v one falls by less than 3 dB (*vy'apavẽ*, 2.8 dB).
+Eighteen of the 20 takes under 3 dB are of the three lines that begin with *Rejútapa*, one is of «Reikuaápa Ka'akupe?»
+and one of *rupi*. The other letters are not put to the test, because the fall does not tell their takes apart. A nasal
+or an h hardly lowers the level: 9 of the 115 takes with ñ, m, n, h or ch fall by less than 3 dB, the independent
+recogniser writes the first letter of 6 of them, and one was kept (*mbo'y*, 1.2 dB, written «mbo'y» and «ombo'y»). Of
+the 272 takes with g, s or v one falls by less than 3 dB (*vy'apavẽ*, 2.8 dB). For a letter that has no test the fall is
+not measured at all, and it would say nothing: after a first sound without voice the level can stay under that of the
+cut for longer than the 120 ms the measure looks at, and the fall then comes out under zero. One take of each row of the
+trial's list, said with `--cut onset`, has three such takes among its 187 of lines that open with ñ, m, n, h or ch: the
+two of «Ha Rosa?» (−6.6 and −5.8 dB) and *che* (−2.6 dB). They are cut at the onset like any other (`onset-fall.py` on
+that report names them).
 
 What was tried and dropped: no filler (one take of each of 237 short lines: no recogniser writes the line's letters in
 69, against 54 after a pause and 44 with the filler; `one-take.py`, which like every script named below is in
