@@ -229,7 +229,6 @@ FALL_WITHIN = (0.080, 0.120)
 FILLER = {'a': 'upéva', 'e': 'pe', 'o': 'ko', 'u': 'aju', 'y': 'oguapy'}
 FILLER_I = ('', "he'i")
 PLAIN_VOWEL = {'á': 'a', 'ã': 'a', 'é': 'e', 'ẽ': 'e', 'í': 'i', 'ĩ': 'i', 'ó': 'o', 'õ': 'o', 'ú': 'u', 'ũ': 'u', 'ý': 'y', 'ỹ': 'y'}
-ONSET_MADE = []                            # the carrier (0, 1) of every onset cut of this run, for the last line it prints
 NOISE_WORD = 0.33                          # the model's noise_scale for a line of one or two words (its default, 0.667, for the rest)
 RECOGNISERS = {'ivan': 'ivangtorre/wav2vec2-xlsr-300m-guarani', 'mms': 'facebook/mms-1b-all'}
 
@@ -890,7 +889,7 @@ class Voice:
             return wave, a, b, spans[d + 1:]
         return None
 
-    def at_onset(self, words, seed, rate, noise, again=False):
+    def at_onset(self, words, seed, rate, noise, again=False, carriers=None):
         """One sentence that opens with a letter of ONSET, said right after the carrier and a filler word that ends in
         the sentence's own first vowel, without a dash and without a pause, and cut at the quietest 5 ms near the place
         the model's alignment gives its first letter (not earlier than the middle of the vowel before it), with a short
@@ -899,7 +898,8 @@ class Voice:
         vowel, and a cut there keeps a piece of the filler's vowel and loses the r). Whatever is kept of the vowel
         before is heard as a vowel («iroho», «oroho»), so the cut is meant to keep none of it; where the level falls it
         lies in the fall. `again`: the take is said again from its record, which says it was cut at the onset: the cut
-        is made where it was, whatever the level. Measured in sound/VOICE.md, «The onset cut»."""
+        is made where it was, whatever the level. `carriers`, a list, receives which carrier the cut was made after
+        (0, or 1 when the first gave no room). Measured in sound/VOICE.md, «The onset cut»."""
         np = np_()
         before, after, fade = ONSET[words[0]]
         for nth, carrier in enumerate(CARRIER[self.lang][:2]):
@@ -922,11 +922,12 @@ class Voice:
             n = min(int(fade * RATE), len(wave) - a)
             wave[a:a + n] *= (np.sin(np.linspace(0, np.pi / 2, n)) ** 2).astype('float32')
             b = a + trim_ends(wave[a:])[1]
-            ONSET_MADE.append(nth)
+            if carriers is not None:
+                carriers.append(nth)
             return wave, a, b, spans[d + 1:]
         return None
 
-    def say(self, sentences, seed, rate=1.0, noise='auto', marks=None, way='pause', cuts=None, again=False):
+    def say(self, sentences, seed, rate=1.0, noise='auto', marks=None, way='pause', cuts=None, again=False, carriers=None):
         """The sentences of one row → samples. Each sentence is one utterance after a carrier: cut off at the pause
         the model makes for the dash or, with way 'closure' and for a sentence that opens with p, t, k or j, in the closure
         of that consonant (after_vowel), or, with way 'onset' and for a sentence that opens with a letter of ONSET, at the
@@ -934,8 +935,9 @@ class Voice:
         tap) is cut after a pause. The sentences are PAUSE['stop'] apart. A comma makes no pause (measured: a pause
         inside a sentence costs more than it gives, the voice starts badly after each one). `marks`, a list, receives
         where each symbol sits in the result: (symbol, start sample, end sample); `cuts`, a list, how each sentence
-        was cut: 'closure', 'onset' or 'pause'. `again`: the take is said again from its record (--takes, the slow take
-        of a line): an onset cut the record names is made where it was, without the test a new take is put to."""
+        was cut: 'closure', 'onset' or 'pause'; `carriers`, a list, after which carrier each onset cut was made (0 or 1).
+        `again`: the take is said again from its record (--takes, the slow take of a line): an onset cut the record
+        names is made where it was, without the test a new take is put to."""
         np = np_()
         out, at = [], 0
         for n, phrases in enumerate(sentences):
@@ -945,7 +947,7 @@ class Voice:
             if way == 'closure' and words[0] in RUN_IN:
                 piece = self.after_vowel(words, seed + n, rate, use)
             elif way == 'onset' and words[0] in ONSET:
-                piece = self.at_onset(words, seed + n, rate, use, again)
+                piece = self.at_onset(words, seed + n, rate, use, again, carriers)
             if cuts is not None:
                 cuts.append(way if piece else 'pause')
             wave, a, b, spans = piece or self.after_pause(words, seed + n, rate, use)
@@ -1492,6 +1494,7 @@ def main(argv=None):
         return (marks[-1][1] - marks[0][1]) / RATE if len(marks) > 1 else 0.0
 
     report, made, failed, skipped = [], 0, [], 0
+    onset_cuts, not_made = [], 0          # of the takes this run tried: after which carrier each onset cut was made (0, 1); the takes asked for at the onset and cut after a pause
     for r, lang, sentences, notes in plan:
         key = r['key']
         path = clip(key)
@@ -1548,13 +1551,15 @@ def main(argv=None):
                     continue                     # a slow take that is slow enough; or the takes --tries allows (the extra ones are for a cut that was not clean)
                 if (seed, way, rate) in tried:
                     continue                     # this seed's take after a pause is there: its other cut was asked for and could not be made
-                cuts, marks = [], []
+                cuts, marks, carriers = [], [], []
                 try:
-                    raw = engines[lang].say(sentences, seed, rate, way=way, cuts=cuts, marks=marks, again=again)
+                    raw = engines[lang].say(sentences, seed, rate, way=way, cuts=cuts, marks=marks, again=again, carriers=carriers)
                 except ValueError as err:        # no clear pause after any carrier: the next take
                     last = str(err)
                     continue
                 cut = next((c for c in ('onset', 'closure') if c in cuts), 'pause')
+                onset_cuts += carriers
+                not_made += way == 'onset' and cut == 'pause'
                 if (seed, cut, rate) in tried:
                     continue                     # the consonant showed no closure (or the onset cut had no room, or no tap to cut at): this is the take after a pause again
                 tried.add((seed, cut, rate))
@@ -1622,8 +1627,11 @@ def main(argv=None):
 
     # what the recognisers leave out: short clips heard wrong by both, slow takes heard worse than the line itself; and
     # what they flag: pair words whose taught mark neither writes
-    if ONSET_MADE:
-        print(f'  onset cuts made: {len(ONSET_MADE)}, {sum(ONSET_MADE)} of them after the second carrier', flush=True)
+    if onset_cuts:
+        print(f'  onset cuts made: {len(onset_cuts)}, {sum(onset_cuts)} of them after the second carrier', flush=True)
+    if not_made:
+        print(f'  onset cuts not made: {not_made} take{"s" if not_made != 1 else ""} asked for at the onset {"were" if not_made != 1 else "was"} cut after a pause '
+              '(the voice said no tap for the r, or the alignment gave no room)', flush=True)
     names = list(recognisers)
     left, stays, flags = left_out_by_ear(manifest, report, names, rules) if recognisers else ({}, [], [])
     if recognisers:

@@ -11,7 +11,8 @@ made-up wave in place of the model's (made_up_voice): a line that opens with r i
 falls and after a pause where the voice says no tap, and a take said again from its record is cut as the record says.
 Then the tool's own run, main(), with that voice and two stand-in recognisers that write what the check tells them
 (Runs): which takes of a row are said under --verify, in which order, when the row has had enough and which take is
-kept; that the cut after a pause gets the seeds it has not had; --tries 1 and 2, --cut, a row without --verify.
+kept; that the cut after a pause gets the seeds it has not had; --tries 1 and 2, --cut, a row without --verify; and
+what a run prints of its onset cuts: those of its own takes, made after which carrier, and those it could not make.
 
 Part 2 runs where the voice's cache is (HF_HOME set with the Guarani model in it, torch, numpy and soundfile at
 hand); otherwise it says so in one line and the check stands on part 1. About two minutes. It says again a handful
@@ -438,6 +439,32 @@ def part1_takes(M):
         ok(got['exit'] == 0 and [t[:2] for t in got['asked']] == [O1] and got['takes'].get('check.row', {}).get('cut') == O,
            'without --verify the line is said once, cut at the onset, and its record says so', (got['exit'], got['asked'], got['takes'].get('check.row')))
 
+        # what a run says of its onset cuts: its own, and those of the takes it tried
+        told = lambda got: [line.strip() for line in got['printed'].split('\n') if 'onset cut' in line]
+        first = told(runs.run([('check.row', 'roho')], verify + ['--only', 'check.row']))
+        vowel = told(runs.run([('check.vowel', 'oke')], verify + ['--only', 'check.vowel']))
+        again = told(runs.run([('check.row', 'roho')], verify + ['--only', 'check.row']))
+        ok(first == again == ['onset cuts made: 2, 0 of them after the second carrier'] and vowel == [],
+           'a run counts the onset cuts of its own takes: two for a line whose five takes are all heard wrong, none for a word that opens with a vowel, two again for the first line '
+           '(tools/hear-sound.py runs the tool many times in one process)', {'the line': first, 'a vowel': vowel, 'the line again': again})
+        got = runs.run([('check.row', 'roho'), ('check.row.slow', 'roho')], ['--only', 'check.row', 'check.row.slow'])
+        ok(told(got) == ['onset cuts made: 2, 0 of them after the second carrier'] and [t[1:] for t in got['asked']] == [(O, 1.0, False), (O, 1.0, True), (O, M.SLOW[0], True)],
+           'a line and its slow take: two cuts are counted, the line\'s and the slow take\'s (the normal take said once more to measure the slow one against is no take of the run)',
+           (told(got), got['asked']))
+        runs.voice.cramped = set(runs.seeds('check.row'))
+        got = runs.run([('check.row', 'roho')], ['--only', 'check.row'])
+        runs.voice.cramped = set()
+        both = [M.CARRIER['gn'][0] + ' ko roho', M.CARRIER['gn'][1] + ' ko roho']
+        ok(told(got) == ['onset cuts made: 1, 1 of them after the second carrier'] and runs.voice.texts == both and got['takes'].get('check.row', {}).get('cut') == O,
+           'when the alignment gives no room after the first carrier the line is said after the second, with its filler, cut at the onset there, and the run says so', (told(got), runs.voice.texts))
+        runs.voice.fall = {seed: 0.0 for seed in runs.seeds('check.row')}
+        got = runs.run([('check.row', 'roho')], verify + ['--only', 'check.row'])
+        runs.voice.fall = {}
+        ok(told(got) == ['onset cuts not made: 3 takes asked for at the onset were cut after a pause (the voice said no tap for the r, or the alignment gave no room)']
+           and got['rows'].get('check.row', {}).get('heard_in_order') == [P1, P2, P3],
+           'a line in which the voice says no tap with any seed has its three takes after a pause, as before the onset cut was there, and the run says that three onset cuts were not made',
+           (told(got), got['rows'].get('check.row', {}).get('heard_in_order')))
+
 
 def part1_wave(M):
     print('== part 1, on a made-up wave: where the tool cuts (numpy, no model)')
@@ -576,8 +603,8 @@ def part2(M, tool):
                 continue
             line = M.spoken(M.prepare(row['text'], 'gn', respell)[0])
             before, after, fade = M.ONSET[letter]
-            made = len(M.ONSET_MADE)
-            piece = voice.at_onset(line, M.seed_of(row['key']), 1.0, M.NOISE_WORD)
+            carriers = []
+            piece = voice.at_onset(line, M.seed_of(row['key']), 1.0, M.NOISE_WORD, carriers=carriers)
             if piece is None:
                 wrong.append(f'«{line}»: no cut was made')
                 continue
@@ -589,7 +616,7 @@ def part2(M, tool):
                 'and has faded in after the fade\'s length': float(np.abs(wave[a:a + int(fade * M.RATE) + 400]).max()) > 0.01,
                 'the clip ends with the word (no later than 0.3 s after its last letter)': a < b <= spans[-1][2] + int(0.3 * M.RATE),
                 'the clip holds the whole word from its first letter on': b - a >= (spans[-1][1] - place),
-                'the first carrier gave room for it': M.ONSET_MADE[made:] == [0],
+                'the first carrier gave room for it': carriers == [0],
             }
             seen.append(f'{line} {(a - place) * 1000 // M.RATE:+d} ms')
             wrong += [f'«{line}»: not so: {what}' for what, true in facts.items() if not true]
