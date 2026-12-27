@@ -577,23 +577,28 @@ same 46 Guarani lines); each of the 47 has the seed of its normal take, and no l
 
 **Takes and seeds.** Each clip's first seed is the CRC-32 of its key. With `--verify` a clip that is not heard as
 written is said again, up to three takes in all (for a line that opens with p, t, k or j, and for a line of one or two
-words that opens with v, g, r or s: the other cut with the same seed, then the next seed), and the best take is kept;
-a take heard as the other word of its sound pair counts as the worst. A line that is tried at the onset first has had
-the cut after a pause with one seed only when its three takes are said (onset and pause with the first seed, onset
-with the second), where it had it with all three before the onset cut was there. So when a recogniser still writes
-wrong letters in the best of the three, the cut after a pause is said with the second seed and with the third as
-well: five takes at most, and every take the line had before is still tried unless both recognisers already write
-the letters of one. With `--tries 2` the takes are onset and pause with the first seed and then the pause with the
-second; `--tries 1` is one take and no other, which is how `tools/hear-sound.py` asks for a take again. Every take that was heard is in `tts-report.json`, and the seed and the cut of the one that was kept are in
-`takes.json`, also for a clip that a later run finds in the folder and does not say again. `--takes` says the same takes
-again without the recognisers: 131 clips of the final folder made again that way (every slow take, 26 run-in takes, the
-man's lines with their own pitch) came out the same files, byte for byte. On another machine, or with another thread
-count, the samples differ («How to make the clips again»). The same held on 10 November: the 45 clips of the run came
-out the same files in three runs that day (a trial of the names check and two runs here), and 13 clips of
-`sound/A1/voz` said again from its `takes.json` (words, run-in words, the man's lines, slow takes, the narrator, the
-Spanish number, the two lines with their own seeds) were the same FLAC files, byte for byte. And six days later, on 16
-November, after the machine had been restarted: the same 13 keys said again from `takes.json` were the same files once
-more, and the ten words of the nasal pairs came out the same files in two runs.
+words that opens with v, g, r or s: the other cut with the same seed, then the next seed), and the best take is kept; a
+take heard as the other word of its sound pair counts as the worst. The best take is the one with the lowest score, the
+two recognisers' error rates added up. Since 27 December 2026, of two takes with the same score the one that fewer
+recognisers write with wrong letters is kept, and only then the first: the error rate counts a missing acute as much as
+a wrong first letter, so for «Rejútapa chendive?» the first take, written «Tejú tapa chendive» by the independent
+recogniser, stood level with the third, written «reju tapa chendive», and was kept. A line that is tried at the onset
+first has had the cut after a pause with one seed only when its three takes are said (onset and pause with the first
+seed, onset with the second), where it had it with all three before the onset cut was there. So when a recogniser still
+writes wrong letters in the best of the three, the cut after a pause is said with the second seed and with the third as
+well: five takes at most, and every take the line had before is still tried unless both recognisers already write the
+letters of one. With `--tries 2` the takes are onset and pause with the first seed and then the pause with the second;
+`--tries 1` is one take and no other, which is how `tools/hear-sound.py` asks for a take again. Every take that was
+heard is in `tts-report.json`, and the seed and the cut of the one that was kept are in `takes.json`, also for a clip
+that a later run finds in the folder and does not say again. `--takes` says the same takes again without the
+recognisers: 131 clips of the final folder made again that way (every slow take, 26 run-in takes, the man's lines with
+their own pitch) came out the same files, byte for byte. On another machine, or with another thread count, the samples
+differ («How to make the clips again»). The same held on 10 November: the 45 clips of the run came out the same files in
+three runs that day (a trial of the names check and two runs here), and 13 clips of `sound/A1/voz` said again from its
+`takes.json` (words, run-in words, the man's lines, slow takes, the narrator, the Spanish number, the two lines with
+their own seeds) were the same FLAC files, byte for byte. And six days later, on 16 November, after the machine had been
+restarted: the same 13 keys said again from `takes.json` were the same files once more, and the ten words of the nasal
+pairs came out the same files in two runs.
 
 **A take belongs to a text, not to a key.** When the content changes, a row can move without its text changing (a line
 more in a dialogue, an example renumbered). A clip of the folder whose own row is silent now, is gone, or says another

@@ -128,7 +128,8 @@ character error rate (CER) against the text that was said:
   mms   facebook/mms-1b-all, adapter grn (3.9 GB, about 5 GB of memory): from the same project and data as the voice,
         so it flatters it (6.5 % on the same real speech). Spanish lines are judged by its spa adapter alone.
 With --tries N (3 under --verify), a clip that is not heard as written is said again (the other cut, then the next
-seed) and the best take is kept, a take heard as the other word of its sound pair counting as the worst. A line that
+seed) and the best take is kept, a take heard as the other word of its sound pair counting as the worst; of two takes
+with the same score, the one that fewer recognisers write with wrong letters, and then the first. A line that
 is tried at the onset first can have up to half as many takes again, cut after a pause (above); --tries 1 is one take. Then --verify
 leaves out by itself (left_out_by_ear) every Guarani clip of one or two words that a learner hears on its own and that
 both recognisers hear with wrong letters, with the other word of its pair; the clips go to <out>/left-out/ for a
@@ -1452,9 +1453,10 @@ def main(argv=None):
     done = {}          # key → this run's row of the report: its seed and its length are what a slow take is made from
 
     def judge(x, lang, said, key, short, text=''):
-        """what each recogniser hears, its CER, and a score: the CERs added up, plus one for each recogniser that
-        hears the other word of the clip's pair instead, plus one when the clip is short and every recogniser hears
-        wrong letters (such a take is left out in the end: another one may do better)"""
+        """what each recogniser hears, its CER, which of them write wrong letters (letters_wrong), and a score: the
+        CERs added up, plus one for each recogniser that hears the other word of the clip's pair instead, plus one
+        when the clip is short and every recogniser hears wrong letters (such a take is left out in the end: another
+        one may do better)"""
         other = by_key.get(partner_key(key) or '')
         target = spoken(prepare(other['text'], 'gn', respell)[0]) if other else None
         heard, rates, wrong, off = {}, {}, [], []
@@ -1575,7 +1577,10 @@ def main(argv=None):
                     take['score'] = -take['ratio']          # the slowest that was tried, if none is slow enough
                 tried_takes.append(dict({'seed': seed, 'cut': cut, 'rate': rate, 'semitones': semitones, 'seconds': round(len(x) / RATE, 2)},
                                         **{f'heard_{k}': v for k, v in take['heard'].items()}, **{f'cer_{k}': round(v, 3) for k, v in take['cer'].items()}))
-                if best is None or take['score'] < best['score']:
+                # The best take: the lowest score; of two with the same score, the one that fewer recognisers write with
+                # wrong letters (the score is CERs added up, and there a missing acute weighs as much as a wrong first
+                # letter: «Tejú tapa chendive» and «reju tapa chendive» were equal for «Rejútapa chendive?»); then the first.
+                if best is None or (take['score'], len(take['letters_wrong'])) < (best['score'], len(best['letters_wrong'])):
                     best = take
                 if take['score'] == 0 and not base_body:
                     break

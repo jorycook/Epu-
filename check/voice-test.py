@@ -408,6 +408,10 @@ def part1_takes(M):
         heard, kept, asked = takes('roho')
         ok(heard == [O1, P1, O2, P2, P3], 'a short line that opens with r, when no recogniser writes any take right: onset and pause with the first seed, onset with the second, '
            'and then the cut after a pause with the seeds it has not had, the second and the third (every take the line had before the onset cut was there is still tried)', heard)
+        ok(kept == (1, O, 1), 'and of takes that are heard equally badly the first is kept', kept)
+        heard, kept, asked = takes('roho', {O1: ('roho', 'loho'), P1: ('róho', 'roho')})
+        ok((heard, kept) == ([O1, P1, O2], (1, P, 2)), 'of two takes with the same score (one letter off in each: a wrong first letter for one recogniser in the first, a missing acute in the second) '
+           'the one that fewer recognisers write with wrong letters is kept, and the row has then had enough', (heard, kept))
         heard, kept, asked = takes('roho', {P2: 'roho'})
         ok((heard, kept) == ([O1, P1, O2, P2], (2, P, 4)), 'a line whose one good take is the second seed cut after a pause (kept before the onset cut was there) is kept with that take', (heard, kept))
         heard, kept, asked = takes('roho', {O2: ('róho', 'rohó')})
