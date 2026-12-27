@@ -22,7 +22,9 @@
   "a1u03d1.p1.x3.l1",
   "a1u03d3.p1.x3",
   "a1u06d5.p1.x3",
-  "a1u06d5.p1.x4.l?"
+  "a1u06d5.p1.x4.l?",
+  "a1u07d2.p1.x3",
+  "a1u07d2.w.kilo"
  ],
  "texts": [
   "okẽ",
@@ -61,6 +63,7 @@
   "a1u03d1.p1.x3.l1": "«Héẽ, chekane'õ ha chero'y.»: in the app's MP3, word «héẽ» (a1u03d1.p1.x3#2: ivan: «héicheka ne'o ha che ru'y» / «héicheka nde'o ha che ru'y» / «héicheka nde'o ha che ro'y» | mms: «he che kane'õ ha che ro'y» / «he che kane'õ ha che ro'y» / «he che kane'õ ha che ro'y»). Said again with 12 seeds (tools/hear-sound.py, 2026-11-17), and no take passed: 0: a1u03d1.p1.x3#2: word «héẽ»; 1: a1u03d1.p1.x3#2: word «chero'y», word «héẽ»; 2: a1u03d1.p1.x3#2: word «héẽ»; 3: a1u03d1.p1.x3#2: word «chero'y», word «héẽ»; 4 to 7: a1u03d1.p1.x3#2: word «héẽ»; 8: a1u03d1.p1.x3#2: word «chero'y», word «héẽ»; 9 to 11: a1u03d1.p1.x3#2: word «héẽ». The take waits in left-out/.",
   "a1u03d3.p1.x3": "«Che ru chokokue ha che sy ñemuhára.»: in the app's MP3, word «ñemuhára» (a1u03d3.p1.x3: ivan: «cheru chokokue a chesy ñemohára» / «cheru chokokue a chesy ñemohára» / «cheru chokokue a chesy ñemohára» | mms: «che ru chokokue ha che sy ñemohára» / «che ru chokokue ha che sy ñemohára» / «che ru chokokue ha che sy ñemohára»). Said again with 12 seeds (tools/hear-sound.py, 2026-11-17), and no take passed: 0 to 10: a1u03d3.p1.x3: word «ñemuhára»; 11: heard worse as a whole than the take it replaces: 14 letters off, against 9. The take waits in left-out/.",
   "a1u06d5.p1.x3, a1u06d5.p1.x4.l?": "«Che sy oúta okaru ko domingo.» and the exchange «Mba'épa rejapóta ko sábado?» / «Aháta ajogua so'o. Ko domingo jajapóta so'o mbichy.», two examples of unit 6 day 5: «sábado» and «domingo» carry a bare d, which this voice does not say (sound/VOICE.md), and the days of the week stay in Spanish (unit 5's ruling). The plan of units 6 to 8 marks both examples «written only»: they are in no phrase of the round, no mission, no listening line and no heard line of a test, and are named here before any take was made, by rule and not by ear.",
+  "a1u07d2.p1.x3, a1u07d2.w.kilo": "«Aipota mokõi kílo mandi'o.», example 4 of unit 7 day 2, point 1, and the card of kílo in that day's words: this voice has no dependable l (it fails at the start of a word, between vowels and at the end; sound/VOICE.md, «How the text is prepared»). The plan of units 6 to 8 marks the example «written only» and the card without audio: kílo is in no phrase of the round, no mission, no listening line, no heard line of a test, no pair and no word to spell, and both are named here before any take was made, by rule and not by ear.",
   "by": "the verification of 2026-11-10 and the fix round that followed it (sound/VOICE.md); the 'nasal' rule is the first round's; the three lines of listening items (a1u01d3.r1.l5, a1u02d5.r1.l7, pl.3.l1) were named when the whole course was said, the same day. 'words', 'forms' and what tools/hear-sound.py adds: the fixes after the review of 16 November (17 November)."
  },
  "forms": {
@@ -2068,6 +2071,448 @@
     "Aju. Aguyje!"
    ],
    "point": "a- with -ta in the answer, not re- nor o-"
+  },
+  "a1u07d1.p1.x0": {
+   "says": "Oĩpa mbujape?",
+   "not": [
+    "Oĩ mbujape?"
+   ],
+   "point": "the -pa of the question on oĩ: not the bare oĩ, which says that there is"
+  },
+  "a1u07d1.p1.x2": {
+   "says": "Che sy oĩ távape.",
+   "not": [
+    "Che sy ha'e távape.",
+    "Che sy ndaipóri távape."
+   ],
+   "point": "oĩ for where somebody is, not ha'e (the lesson's «Che sy ha'e távape.») nor ndaipóri"
+  },
+  "a1u07d1.p1.x4.l0": {
+   "says": "Oĩpa sevói?",
+   "not": [
+    "Oĩ sevói?"
+   ],
+   "point": "the -pa of the question on oĩ: not the bare oĩ, which says that there is"
+  },
+  "a1u07d1.p1.x4.l1": {
+   "says": "Oĩ. Oĩ avei juky.",
+   "not": [
+    "Oĩpa. Oĩ avei juky.",
+    "Ha'e. Oĩ avei juky.",
+    "Opáma. Oĩ avei juky."
+   ],
+   "point": "the bare oĩ for yes, without -pa; not ha'e nor opáma"
+  },
+  "a1u07d1.p2.x0": {
+   "says": "Ndaipóri mbujape.",
+   "not": [
+    "Noĩi mbujape.",
+    "Ndaha'éi mbujape.",
+    "Nahániri mbujape.",
+    "Oĩ mbujape."
+   ],
+   "point": "ndaipóri, one word, for «no hay»: not the made-up «Noĩi» (the lesson's «Noĩi mbujape.»), nor ndaha'éi, nahániri or oĩ"
+  },
+  "a1u07d1.p2.x1": {
+   "says": "Ndaipóri juky ógape.",
+   "not": [
+    "Noĩi juky ógape.",
+    "Ndaha'éi juky ógape.",
+    "Nahániri juky ógape.",
+    "Oĩ juky ógape."
+   ],
+   "point": "ndaipóri, one word, for «no hay»: not the made-up «Noĩi» (the lesson's «Noĩi mbujape.»), nor ndaha'éi, nahániri or oĩ"
+  },
+  "a1u07d1.p2.x2": {
+   "says": "Ko'ápe ndaipóri avati.",
+   "not": [
+    "Ko'ápe noĩi avati.",
+    "Ko'ápe ndaha'éi avati.",
+    "Ko'ápe nahániri avati.",
+    "Ko'ápe oĩ avati."
+   ],
+   "point": "ndaipóri, one word, for «no hay»: not the made-up «Noĩi» (the lesson's «Noĩi mbujape.»), nor ndaha'éi, nahániri or oĩ"
+  },
+  "a1u07d1.p2.x3": {
+   "says": "Ndaipóri mba'eve.",
+   "not": [
+    "Noĩi mba'eve.",
+    "Ndaha'éi mba'eve.",
+    "Ndaipóri mba'épa.",
+    "Ndaipóri heta.",
+    "Ndaipóri avei."
+   ],
+   "point": "ndaipóri, not the made-up «Noĩi» nor ndaha'éi; and mba'eve, «nada», not mba'épa, heta nor avei"
+  },
+  "a1u07d1.p2.x4.l1": {
+   "says": "Opáma. Oĩ mbujape.",
+   "not": [
+    "Opa. Oĩ mbujape.",
+    "Oĩ gueteri. Oĩ mbujape.",
+    "Ndaha'éi. Oĩ mbujape.",
+    "Oĩ heta. Oĩ mbujape."
+   ],
+   "point": "opáma whole, opa with -ma and the stress on the a before it; not opa alone, nor another answer (oĩ gueteri, ndaha'éi, oĩ heta)",
+   "acute": [
+    "opáma"
+   ]
+  },
+  "a1u07d2.p1.x0": {
+   "says": "Mboýpa ovale ko kesu?",
+   "not": [
+    "Mboýpa ovale pe kesu?",
+    "Mboýpa ovale amo kesu?",
+    "Mboýpa ovale umi kesu?"
+   ],
+   "point": "ko, for what the speaker has near; not pe, amo nor umi"
+  },
+  "a1u07d2.p1.x1": {
+   "says": "Mboýpa ovale pe vosa?",
+   "not": [
+    "Mboýpa ovale ko vosa?",
+    "Mboýpa ovale amo vosa?",
+    "Mboýpa ovale umi vosa?"
+   ],
+   "point": "pe, for what the listener has near; not ko, amo nor umi"
+  },
+  "a1u07d2.p2.x0": {
+   "says": "Ko kesu hepy.",
+   "not": [
+    "Ko kesu ihepy.",
+    "Ko kesu ha'e hepy.",
+    "Ko kesu ndahepýi."
+   ],
+   "point": "hepy alone for «es caro»: no i- before it and no ha'e (the day's «ihepy», «ha'e hepy»); not ndahepýi"
+  },
+  "a1u07d2.p2.x1": {
+   "says": "Hepyeterei!",
+   "not": [
+    "Hepy!",
+    "Heterei!"
+   ],
+   "point": "hepy and -eterei in one word, whole: not hepy alone, and not heterei, «riquísimo» (day 5)"
+  },
+  "a1u07d2.p2.x2": {
+   "says": "Ndahepýi.",
+   "not": [
+    "Ndaha'éi hepy.",
+    "Ndahepy.",
+    "Nahepýi.",
+    "Hepy."
+   ],
+   "point": "nda-…-i round hepy, in one word, the stress on the y: not the lesson's «Ndaha'éi hepy.», not ndahepy nor nahepýi, and not hepy",
+   "acute": [
+    "ndahepýi"
+   ]
+  },
+  "a1u07d2.p2.x3": {
+   "says": "Ndarekói viru.",
+   "not": [
+    "Ndareko viru.",
+    "Areko viru."
+   ],
+   "point": "nd-…-i round areko, in one word, as the page takes it apart: not without its final -i, and not areko"
+  },
+  "a1u07d2.p2.x4.l1": {
+   "says": "Ndahepýi. Aipota mokõi.",
+   "not": [
+    "Ndaha'éi hepy. Aipota mokõi.",
+    "Ndahepy. Aipota mokõi.",
+    "Nahepýi. Aipota mokõi.",
+    "Hepy. Aipota mokõi.",
+    "Hepyeterei! Aipota mokõi.",
+    "Ndaipóri. Aipota mokõi."
+   ],
+   "point": "nda-…-i round hepy, in one word, the stress on the y: not the lesson's «Ndaha'éi hepy.», not ndahepy nor nahepýi, and not hepy, hepyeterei or ndaipóri",
+   "acute": [
+    "ndahepýi"
+   ]
+  },
+  "a1u07d3.p1.x0": {
+   "says": "Ahase távape.",
+   "not": [
+    "Aipota aha távape.",
+    "Aha távape.",
+    "Aháta távape.",
+    "Aipota távape.",
+    "Rehose távape.",
+    "Ohose távape.",
+    "Ohase távape."
+   ],
+   "point": "-se on the verb, in one word: not aipota with a second verb (the lesson's «Aipota aha távape.»), not the verb alone and not -ta; a- for che"
+  },
+  "a1u07d3.p1.x1": {
+   "says": "Ajoguase peteĩ kamisa.",
+   "not": [
+    "Aipota ajogua peteĩ kamisa.",
+    "Ajogua peteĩ kamisa.",
+    "Ajoguáta peteĩ kamisa.",
+    "Rejoguase peteĩ kamisa.",
+    "Ojoguase peteĩ kamisa."
+   ],
+   "point": "-se on the verb, in one word: not aipota with a second verb (the lesson's «Aipota aha távape.»), not the verb alone and not -ta; a- for che"
+  },
+  "a1u07d3.p1.x2": {
+   "says": "Ajerokyse!",
+   "not": [
+    "Aipota ajeroky!",
+    "Ajeroky!",
+    "Ajerokýta!",
+    "Rejerokyse!",
+    "Ojerokyse!"
+   ],
+   "point": "-se on the verb, in one word: not aipota with a second verb (the lesson's «Aipota aha távape.»), not the verb alone and not -ta; a- for che"
+  },
+  "a1u07d3.p1.x3": {
+   "says": "Ahechase pe ao po'i.",
+   "not": [
+    "Aipota ahecha pe ao po'i.",
+    "Ahecha pe ao po'i.",
+    "Ahecháta pe ao po'i.",
+    "Rehechase pe ao po'i.",
+    "Ohechase pe ao po'i."
+   ],
+   "point": "-se on the verb, in one word: not aipota with a second verb (the lesson's «Aipota aha távape.»), not the verb alone and not -ta; a- for che"
+  },
+  "a1u07d3.p1.x4.l0": {
+   "says": "Mba'épa rejapose ko jueves?",
+   "not": [
+    "Mba'épa rejapo ko jueves?",
+    "Mba'épa rejapóta ko jueves?",
+    "Mba'épa ajapose ko jueves?",
+    "Mba'épa ojapose ko jueves?"
+   ],
+   "point": "re- for nde with -se, in the question with Mba'épa; not the verb alone, not -ta, and not a- nor o-"
+  },
+  "a1u07d3.p1.x4.l1": {
+   "says": "Ahase távape.",
+   "not": [
+    "Aipota aha távape.",
+    "Aha távape.",
+    "Aháta távape.",
+    "Aipota távape.",
+    "Rehose távape.",
+    "Ohose távape.",
+    "Ohase távape."
+   ],
+   "point": "-se on the verb, in one word: not aipota with a second verb (the lesson's «Aipota aha távape.»), not the verb alone and not -ta; a- for che"
+  },
+  "a1u07d3.p2.x0": {
+   "says": "Mba'épa rejapose ko pyhare?",
+   "not": [
+    "Mba'épa rejapo ko pyhare?",
+    "Mba'épa rejapóta ko pyhare?",
+    "Mba'épa ajapose ko pyhare?",
+    "Mba'épa ojapose ko pyhare?"
+   ],
+   "point": "re- for nde with -se, in the question with Mba'épa; not the verb alone, not -ta, and not a- nor o-"
+  },
+  "a1u07d3.p2.x1": {
+   "says": "Ndahaséi távape.",
+   "not": [
+    "Ndahase távape.",
+    "Ahase távape.",
+    "Ndahái távape.",
+    "Ndohoséi távape."
+   ],
+   "point": "nd-…-i round the verb and -se, in one word, the stress still on se (the lesson's «Ndahasei»): not without its final -i, not ndahái, the plain no; a- for che",
+   "acute": [
+    "ndahaséi"
+   ]
+  },
+  "a1u07d3.p2.x2": {
+   "says": "Tomás ndohoséi mbo'ehaópe.",
+   "not": [
+    "Tomás ndohose mbo'ehaópe.",
+    "Tomás ohose mbo'ehaópe.",
+    "Tomás ndohói mbo'ehaópe.",
+    "Tomás ndahaséi mbo'ehaópe."
+   ],
+   "point": "nd-…-i round the verb and -se, in one word, the stress still on se (the lesson's «Ndahasei»): not without its final -i, not ndohói, the plain no; o- for Tomás",
+   "acute": [
+    "ndohoséi"
+   ]
+  },
+  "a1u07d3.p2.x3": {
+   "says": "Ndahaséi amba'apo.",
+   "not": [
+    "Ndahase amba'apo.",
+    "Ahase amba'apo.",
+    "Ndahái amba'apo.",
+    "Ndohoséi amba'apo.",
+    "Ndahaséi mba'apo.",
+    "Ndahaséi omba'apo."
+   ],
+   "point": "nd-…-i round the verb and -se, in one word, the stress still on se (the lesson's «Ndahasei»): not without its final -i, not ndahái, the plain no; a- for che, and the second verb with its own a-",
+   "acute": [
+    "ndahaséi"
+   ]
+  },
+  "a1u07d3.p2.x4.l1": {
+   "says": "Ndahaséi. Chekane'õ.",
+   "not": [
+    "Ndahase. Chekane'õ.",
+    "Ahase. Chekane'õ.",
+    "Ndahái. Chekane'õ.",
+    "Ndohoséi. Chekane'õ."
+   ],
+   "point": "nd-…-i round the verb and -se, in one word, the stress still on se (the lesson's «Ndahasei»): not without its final -i, not ndahái, the plain no; a- for che",
+   "acute": [
+    "ndahaséi"
+   ]
+  },
+  "a1u07d4.p2.x0": {
+   "says": "Rejútapa chendive?",
+   "not": [
+    "Rejútapa nendive?",
+    "Rejútapa hendive?",
+    "Rejútapa orendive?"
+   ],
+   "point": "chendive, che and ndive in one word (the lesson's «che ndive» sounds the same); not nendive, hendive nor orendive"
+  },
+  "a1u07d4.p2.x1": {
+   "says": "Aháta nendive.",
+   "not": [
+    "Aháta nde ndive.",
+    "Aháta chendive.",
+    "Aháta hendive.",
+    "Aháta ndéve."
+   ],
+   "point": "nendive, with ne- and in one word: not «nde ndive»; not chendive, hendive nor ndéve"
+  },
+  "a1u07d4.p2.x2": {
+   "says": "Tania oĩ hendive.",
+   "not": [
+    "Tania oĩ ha'e ndive.",
+    "Tania oĩ nendive.",
+    "Tania oĩ chendive.",
+    "Tania oĩ ichupe."
+   ],
+   "point": "hendive, in one word: not «ha'e ndive»; not nendive, chendive nor ichupe"
+  },
+  "a1u07d4.p2.x3": {
+   "says": "Máva ndivepa ha'e oiko?",
+   "not": [
+    "Máva ndive ha'e oiko?",
+    "Mávapa ndive ha'e oiko?"
+   ],
+   "point": "-pa on ndive, after máva: not left out, and not on máva"
+  },
+  "a1u07d4.p2.x4.l0": {
+   "says": "Máva ndivepa reiko?",
+   "not": [
+    "Máva ndive reiko?",
+    "Mávapa ndive reiko?"
+   ],
+   "point": "-pa on ndive, after máva: not left out, and not on máva"
+  },
+  "a1u07d5.p1.x0": {
+   "says": "Ha'u chipa pyhareve.",
+   "not": [
+    "A'u chipa pyhareve.",
+    "Re'u chipa pyhareve.",
+    "Ho'u chipa pyhareve.",
+    "Ja'u chipa pyhareve."
+   ],
+   "point": "ha'u with its h, for che (the lesson's «A'u chipa.»); not re'u, ho'u nor ja'u"
+  },
+  "a1u07d5.p1.x1": {
+   "says": "Mba'épa re'u?",
+   "not": [
+    "Mba'épa ha'u?",
+    "Mba'épa ho'u?",
+    "Mba'épa pe'u?"
+   ],
+   "point": "re'u for nde, without h; not ha'u, ho'u nor pe'u"
+  },
+  "a1u07d5.p1.x2": {
+   "says": "Ha'use mbeju.",
+   "not": [
+    "A'use mbeju.",
+    "Re'use mbeju.",
+    "Ho'use mbeju.",
+    "Ha'u mbeju."
+   ],
+   "point": "ha'u with its h and -se, in one word (the day's «A'use»); not re'use nor ho'use, and not without -se"
+  },
+  "a1u07d5.p1.x3": {
+   "says": "Tania ho'u sópa.",
+   "not": [
+    "Tania o'u sópa.",
+    "Tania ha'u sópa.",
+    "Tania re'u sópa."
+   ],
+   "point": "ho'u with its h, for her (the day's «o'u»); not ha'u nor re'u"
+  },
+  "a1u07d5.p1.x4.l0": {
+   "says": "Re'usépa chipa guasu?",
+   "not": [
+    "Re'upase chipa guasu?",
+    "Re'use chipa guasu?",
+    "Re'úpa chipa guasu?",
+    "Ha'usépa chipa guasu?",
+    "Ho'usépa chipa guasu?"
+   ],
+   "point": "re- + 'u + -se + -pa, in that order and whole, the stress on se; not ha'u- nor ho'u-",
+   "acute": [
+    "re'usépa"
+   ]
+  },
+  "a1u07d5.p1.x4.l1": {
+   "says": "Ha'use. Heterei!",
+   "not": [
+    "A'use. Heterei!",
+    "Re'use. Heterei!",
+    "Ho'use. Heterei!",
+    "Ha'u. Heterei!"
+   ],
+   "point": "ha'u with its h and -se, in one word (the day's «A'use»); not re'use nor ho'use, and not without -se"
+  },
+  "a1u07d5.p2.x0": {
+   "says": "Jaterere!",
+   "not": [
+    "Jaha'u terere!",
+    "Ha'u terere!",
+    "Jakay'u!"
+   ],
+   "point": "jaterere, the tereré's own verb with ja-: not the lesson's «Jaha'u terere», not ha'u terere, and not jakay'u, the mate"
+  },
+  "a1u07d5.p2.x1": {
+   "says": "Ja'u mbeju!",
+   "not": [
+    "Jaha'u mbeju!",
+    "Ro'u mbeju!",
+    "Ha'u mbeju!"
+   ],
+   "point": "ja'u, regular, without the ha- of ha'u (the lesson's «Jaha'u»); not ro'u nor ha'u"
+  },
+  "a1u07d5.p2.x2": {
+   "says": "Ore ro'u chipa guasu.",
+   "not": [
+    "Ore roha'u chipa guasu.",
+    "Ore ja'u chipa guasu.",
+    "Ore pe'u chipa guasu."
+   ],
+   "point": "ro'u for ore, without ha- (the day's «roha'u»); not ja'u nor pe'u"
+  },
+  "a1u07d5.p2.x3": {
+   "says": "Jaha ja'u terere.",
+   "not": [
+    "Jaha'u terere.",
+    "Jaha jaha'u terere.",
+    "Jaha ha'u terere.",
+    "Ja'u terere."
+   ],
+   "point": "two verbs, each with its ja-, and ja'u without ha-: not the lesson's «Jaha'u terere.», and not ja'u terere alone"
+  },
+  "a1u07d5.p2.x4.l0": {
+   "says": "Jaterere!",
+   "not": [
+    "Jaha'u terere!",
+    "Ha'u terere!",
+    "Jakay'u!"
+   ],
+   "point": "jaterere, the tereré's own verb with ja-: not the lesson's «Jaha'u terere», not ha'u terere, and not jakay'u, the mate"
   }
  }
 }
