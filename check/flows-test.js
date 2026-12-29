@@ -134,10 +134,10 @@
 //      screen). On every study day of that level whose title quotes Guarani (the days and the pieces of their titles
 //      are read from the page's course; with no such day the part fails), and on each of the five boards: the page
 //      says «En preparación» and one line of it reads as the board's sentence with the title in it; every text node
-//      of the page that holds a Guarani piece of the title has Guarani as its nearest lang (gn, or a tag that begins
-//      gn-), and the Spanish of the line has not; and no aria-label holds the title's Guarani. This is the check of
-//      the pages: tools/smoke-boards.mjs reads the boards' markup without drawing it, and leaves a loop's own holes
-//      out. (ONLY=M runs this part alone, in under a minute.)
+//      of the page that holds a Guarani piece of the title is Guarani to the browser (its own :lang(gn), which goes
+//      by the nearest lang above), and the Spanish of the line is not; and no aria-label holds the title's Guarani.
+//      This is the check of the pages: tools/smoke-boards.mjs reads the boards' markup without drawing it, and
+//      leaves a loop's own holes out. (ONLY=M runs this part alone, in under a minute.)
 //   W  finding your way, and words: the week path's arrows (a week ahead, locked, every day with its name; a week
 //      behind, its stamps a way back into its days; «Hoy», which leads to the week of the day that is next; the
 //      Camino tab; the level's last week); a sealed day looked at again, from the map or a stamp, moves nothing,
@@ -7161,8 +7161,9 @@ async function partM(browser) {
   if (!check(defined.length === 0, `the five boards are in the page: ${BOARDS.filter((b) => b.routed).map((b) => b.name).join(', ')} as the build made them, Build from project/Build.dc.html`, defined)) { await ctx.close(); return; }
   /* One board stood on one day, and what the page then holds. The view is the engine's own for a learner of that
      level who has done nothing, with the day put in as the session in use (sid, session, day, unit, prog), as
-     tools/smoke-boards.mjs does it. The language of a text node is that of its nearest ancestor with a lang
-     attribute, and it is Guarani when that value, in lower case, is gn or begins with gn- */
+     tools/smoke-boards.mjs does it. Whether a text node is Guarani is asked of the browser itself: :lang(gn) of the
+     element it stands in (the nearest ancestor with a lang attribute decides, and its value must be gn, or gn and
+     subtags after a dash). That ancestor is read too, to say where a piece stands when it is not in Guarani */
   const stand = (b, d) => page.evaluate(async ({ name, says, line, id, title, gn }) => {
     const C = window.gnCourse;
     const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
@@ -7176,8 +7177,7 @@ async function partM(browser) {
     window.YK.mount(name, props, stage);
     /* drawn, and still: the page as it stands once two looks at it, 45 ms apart, find the same */
     for (let k = 0, was = null; k < 30; k++) { await new Promise((r) => setTimeout(r, 45)); const now = stage.innerHTML; if (now === was) break; was = now; }
-    const isGn = (el) => { const v = el ? String(el.getAttribute('lang') || '').toLowerCase() : ''; return v === 'gn' || v.indexOf('gn-') === 0; };
-    const where = (node) => { const el = node.parentElement; const near = el ? el.closest('[lang]') : null; const chain = []; for (let a = el; a && a !== stage && chain.length < 4; a = a.parentElement) chain.push(a.localName + (a.hasAttribute('lang') ? '[lang="' + a.getAttribute('lang') + '"]' : '')); return { gn: isGn(near), lang: near ? near.getAttribute('lang') : null, on: near ? near.localName : null, chain: chain.join(' < ') }; };
+    const where = (node) => { const el = node.parentElement; const near = el ? el.closest('[lang]') : null; const chain = []; for (let a = el; a && a !== stage && chain.length < 4; a = a.parentElement) chain.push(a.localName + (a.hasAttribute('lang') ? '[lang="' + a.getAttribute('lang') + '"]' : '')); return { gn: !!el && el.matches(':lang(gn)'), lang: near ? near.getAttribute('lang') : null, on: near ? near.localName : null, chain: chain.join(' < ') }; };
     const texts = (root) => { const out = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue) out.push(n); return out; };
     /* every text node of the page that holds a Guarani piece of the title: inside Guarani, or not */
     const held = {};
@@ -7238,7 +7238,7 @@ async function partM(browser) {
     const what = b.name + (b.routed ? '' : ' (the canvas\'s board)') + ', on each of the ' + days.length + ' days';
     const pieces = days.reduce((a, d) => a + gnOf(d).length, 0);
     check(bad.state.length === 0, `${what}: the page says «${b.says}», with no logic error, and one line of it reads as the board's sentence with the day's title in it (${b.line[0] || b.line[1] ? 'the title where the dots stand: ' + JSON.stringify(b.line[0] + '…' + b.line[1]) : 'the heading, which is the title alone'})`, bad.state.slice(0, 3));
-    check(bad.loose.length === 0 && nodes >= pieces, `${what}: every text node of the page that holds a Guarani piece of the day's title has Guarani as its nearest lang (gn, or a tag that begins gn-), and each of the ${pieces} pieces is printed in one at least`, bad.loose.length ? bad.loose.slice(0, 4) : { nodes, pieces });
+    check(bad.loose.length === 0 && nodes >= pieces, `${what}: every text node of the page that holds a Guarani piece of the day's title is Guarani to the browser (:lang(gn), by the nearest lang above it), and each of the ${pieces} pieces is printed in one at least`, bad.loose.length ? bad.loose.slice(0, 4) : { nodes, pieces });
     check(bad.state.length === 0 && bad.line.length === 0, `${what}: the line is the title's pieces in order, the Guarani ones inside lang="gn" and the Spanish of the line outside it`, bad.line.slice(0, 2));
     check(bad.labels.length === 0, `${what}: no aria-label, nor any other attribute that a screen reader reads out and that cannot say its language, holds the title's Guarani`, bad.labels.slice(0, 4));
   }
