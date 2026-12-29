@@ -63,10 +63,12 @@ fails such a board rather than guess under which `lang` a hole is printed. The r
 `check/lang-bench.json`: some hundreds of pieces of markup (`check/lang-forms.mjs`), each with the elements Chromium
 builds from it and what the app's runtime draws. `smoke-boards.mjs` compares the reading's answers with that file on
 every plain run, with no browser. `check/lang-bench.mjs` draws the pieces again in Chromium, tries every tag of the
-list in every place the list allows, and compares the 43 boards hole by hole with the elements Chromium builds. A tag
-that a board comes to use is one word in the list, and that script says whether its rule holds. The static run stands
-on one day and does not see a loop's own holes, which is how the line that names a day in preparation is drawn: those
-pages are checked in the built app by part M of `check/flows-test.js` (`ONLY=M`, under a minute).
+list in every place the list allows and every kind of value a hole can be given (the app prints a list of strings one
+after the other, and the check reads it so), and compares the 43 boards hole by hole with the elements Chromium
+builds. A tag that a board comes to use is one word in the list, and that script says whether its rule holds. The
+static run stands on one day and does not see a loop's own holes, which is how the line that names a day in
+preparation is drawn: those pages are checked in the built app by part M of `check/flows-test.js` (`ONLY=M`, under a
+minute).
 
 ## The app
 
