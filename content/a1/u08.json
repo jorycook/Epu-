@@ -4020,5 +4020,362 @@
    }
   }
  },
- "test": []
+ "test": [
+  {
+   "id": "a1u08t.1",
+   "kind": "choice",
+   "area": "vocab",
+   "label": "Elegí la palabra",
+   "q": "En la clase, Susana le pide a Karina que _escriba_ la fecha. ¿Qué palabra usa?",
+   "options": [
+    "emoñe'ẽ",
+    "ehai",
+    "embohovái",
+    "eiporavo"
+   ],
+   "answer": 2,
+   "explain": "Ehai es «escribí (vos)»: e-, la orden, y hai, «escribir». Emoñe'ẽ es «leé»; embohovái, «respondé»; y eiporavo, «elegí (vos)»."
+  },
+  {
+   "id": "a1u08t.2",
+   "kind": "choice",
+   "area": "vocab",
+   "label": "Elegí la palabra",
+   "q": "Santiago apura a Tania: «Vení rápido.»\nSantiago: Eju (   ), Tania!",
+   "options": [
+    "mbeguekatu",
+    "sapy'ami",
+    "okápe",
+    "pya'e"
+   ],
+   "answer": 4,
+   "explain": "Pya'e es «rápido»: Eju pya'e, Tania!, «¡vení rápido, Tania!». Mbeguekatu es lo contrario, «despacio». Sapy'ami es «un ratito», y okápe, «afuera»."
+  },
+  {
+   "id": "a1u08t.3",
+   "kind": "choice",
+   "area": "vocab",
+   "label": "Qué significa",
+   "q": "Moisés: Eñe'ẽ _mbeguekatu_, Teresa.",
+   "options": [
+    "despacio",
+    "rápido",
+    "otra vez",
+    "afuera"
+   ],
+   "answer": 1,
+   "explain": "Mbeguekatu es «despacio»: Eñe'ẽ mbeguekatu, Teresa, «hablá despacio, Teresa». «Rápido» es pya'e; «otra vez», jey; y «afuera», okápe."
+  },
+  {
+   "id": "a1u08t.4",
+   "kind": "choice",
+   "area": "vocab",
+   "label": "Cómo se escribe",
+   "q": "Tania anota: «sacar la _basura_». ¿Cómo se escribe «basura» en guaraní?",
+   "options": [
+    "ity",
+    "yti",
+    "yty",
+    "iti"
+   ],
+   "answer": 3,
+   "explain": "Se escribe yty, con la y guaraní, la sexta vocal, las dos veces: y-TY. La i es otra vocal: «ity», «yti» e «iti» cambian una y o las dos."
+  },
+  {
+   "id": "a1u08t.5",
+   "kind": "choice",
+   "area": "vocab",
+   "label": "Qué significa",
+   "q": "Rosa: Epyta _sapy'ami_, Ana.",
+   "options": [
+    "otra vez",
+    "un ratito",
+    "afuera",
+    "a la noche"
+   ],
+   "answer": 2,
+   "explain": "Sapy'ami es «un ratito», «un momento»: Epyta sapy'ami, Ana, «quedate un ratito, Ana». Adentro va -mi, que achica. «Otra vez» es jey; «afuera», okápe; y «a la noche», pyhare."
+  },
+  {
+   "id": "a1u08t.6",
+   "kind": "choice",
+   "area": "vocab",
+   "label": "Qué significa",
+   "q": "Tomás omoñe'ẽ peteĩ _marandu_.",
+   "options": [
+    "una carta",
+    "un libro",
+    "una palabra",
+    "un mensaje"
+   ],
+   "answer": 4,
+   "explain": "Marandu es «mensaje» o «aviso»: Tomás omoñe'ẽ peteĩ marandu, «Tomás lee un mensaje». «Carta» es kuatiañe'ẽ; «libro», aranduka; y «palabra», ñe'ẽ."
+  },
+  {
+   "id": "a1u08t.7",
+   "kind": "choice",
+   "area": "grammar",
+   "label": "Elegí la forma",
+   "point": "a1u08d1.p1",
+   "q": "Ana va al mercado y le dice a Tania: «Vení conmigo.»\nAna: (   ) chendive, Tania.",
+   "options": [
+    "Reju",
+    "Peju",
+    "Eju",
+    "Oju"
+   ],
+   "answer": 3,
+   "explain": "Para decirle a una persona que haga algo, el verbo empieza con e- en lugar de re-: Eju chendive, «vení conmigo». Reju chendive cuenta: «venís conmigo». Peju es para varias personas: «vengan». Y «oju» no se dice: «viene» es ou."
+  },
+  {
+   "id": "a1u08t.8",
+   "kind": "choice",
+   "area": "grammar",
+   "label": "Elegí la forma",
+   "point": "a1u08d1.p2",
+   "q": "La comida está lista. Rosa llama a Samanta y a Tomás: «¡Vengan a la mesa!»\nRosa: Samanta, Tomás, (   ) mesápe!",
+   "options": [
+    "eju",
+    "ou",
+    "ejukuéra",
+    "peju"
+   ],
+   "answer": 4,
+   "explain": "A varias personas se les habla con pe-: Peju mesápe!, «¡vengan a la mesa!». Es la misma forma de «ustedes vienen»: lo dice la situación. Eju es para una sola persona. Ou cuenta: «viene» o «vienen». Y la orden no lleva -kuéra: «ejukuéra» no se dice."
+  },
+  {
+   "id": "a1u08t.9",
+   "kind": "choice",
+   "area": "grammar",
+   "label": "Cuál está bien escrita",
+   "point": "a1u08d2.p1",
+   "q": "Samanta copia cuatro órdenes con -ke. Solo una está _bien escrita_. ¿Cuál?",
+   "options": [
+    "ke eju",
+    "eñangarekoke",
+    "ejúke",
+    "evy'aké"
+   ],
+   "answer": 3,
+   "explain": "-ke va pegada al final del verbo, nunca adelante: «ke eju» no se dice. Y no se lleva el acento: el golpe queda donde estaba, y por eso se escribe la tilde. Ejúke, «vení, te digo», está bien. A «eñangarekoke» le falta la tilde: es eñangarekóke. Y en «evy'aké» la tilde está sobre -ke: es evy'áke."
+  },
+  {
+   "id": "a1u08t.10",
+   "kind": "choice",
+   "area": "grammar",
+   "label": "Elegí la forma",
+   "point": "a1u08d2.p2",
+   "q": "Vicente y Juan van a la cancha, y Juan todavía busca sus zapatos. Vicente lo apura: «¡Vamos, dale!»\nVicente: (   ), Juan!",
+   "options": [
+    "Ejúpy",
+    "Jahána",
+    "Ehóke",
+    "Jahápy"
+   ],
+   "answer": 4,
+   "explain": "Jaha es «vamos», y -py apura: es «dale». Jahápy!, «¡vamos, dale!». -py no se lleva el acento: el golpe queda en ha, y por eso la tilde. Ejúpy es «vení, dale»: se lo decís a una persona, sin incluirte. Ehóke es «andá ya»: manda a una persona, y el que habla no va. Y Jahána lleva -na: es «vamos, por favor»."
+  },
+  {
+   "id": "a1u08t.11",
+   "kind": "choice",
+   "area": "grammar",
+   "label": "Elegí la frase",
+   "point": "a1u08d3.p1",
+   "q": "Juan tiene que salir esta noche. Le avisa a Moisés: _No vengas esta noche_. ¿Cómo lo dice?",
+   "options": [
+    "Ani reju ko pyhare.",
+    "Nderejúi ko pyhare.",
+    "Reju ani ko pyhare.",
+    "Ani rejúi ko pyhare."
+   ],
+   "answer": 1,
+   "explain": "Para prohibir va Ani delante, y el verbo queda con re-, como cuando contás: Ani reju ko pyhare, «no vengas esta noche». Nderejúi, con el «no» de la unidad 2, solo cuenta: «no venís». Ani va delante del verbo, no detrás. Y con Ani no se agrega la -i del «no»: «Ani rejúi» mezcla las dos cosas."
+  },
+  {
+   "id": "a1u08t.12",
+   "kind": "choice",
+   "area": "grammar",
+   "label": "Elegí la forma",
+   "point": "a1u08d3.p2",
+   "q": "Tomás rompió un plato y Rosa lo mira seria. Él le pide: «No te enojes, mamá.»\nTomás: (   ), che sy!",
+   "options": [
+    "Ani repochy",
+    "Ani ndepochy",
+    "Ani nderepochy",
+    "Ndepochy"
+   ],
+   "answer": 2,
+   "explain": "Pochy es un estado, de los de che-: «estás enojada» es ndepochy, con nde- y no con re-. Después de Ani sigue igual: Ani ndepochy, «no te enojes». «Ani repochy» le pone re-, que es de los verbos como reju. «Ani nderepochy» junta las dos cosas. Y Ndepochy solo, sin Ani, cuenta: «estás enojada»."
+  },
+  {
+   "id": "a1u08t.13",
+   "kind": "choice",
+   "area": "grammar",
+   "label": "Elegí la forma",
+   "point": "a1u08d4.p1",
+   "q": "En el desayuno, Teresa le pide a Vicente: «Traé leche, por favor.»\nTeresa: (   ) kamby, Vicente.",
+   "options": [
+    "Agueru",
+    "Regueru",
+    "Eguerúna",
+    "Eguapýna"
+   ],
+   "answer": 3,
+   "explain": "-na vuelve la orden un pedido: es el «por favor». Eguerúna kamby, «traé leche, por favor». -na no se lleva el acento: el golpe queda en ru, y por eso la tilde. Agueru lleva a-, de «yo»: es «traigo». Regueru cuenta: «traés». Y Eguapýna también pide por favor, pero es de otro verbo: «sentate, por favor»."
+  },
+  {
+   "id": "a1u08t.14",
+   "kind": "choice",
+   "area": "grammar",
+   "label": "Cuál está bien escrita",
+   "point": "a1u08d4.p2",
+   "q": "Tania anota cuatro pedidos con -mi. Solo uno está _bien escrito_. ¿Cuál?",
+   "options": [
+    "ejapomína",
+    "eremí",
+    "eguerumina",
+    "ehechaminá"
+   ],
+   "answer": 1,
+   "explain": "-mi se lleva el acento. Cuando cierra la palabra no se escribe nada: es eremi, sin tilde. Cuando después viene -na, mi sigue siendo la sílaba fuerte y ya no es la última: ahí se escribe la tilde. Ejapomína, «hacé, por favor», está bien. A «eguerumina» le falta: es eguerumína. Y en «ehechaminá» la tilde está sobre -na, que no se lleva el acento: es ehechamína."
+  },
+  {
+   "id": "a1u08t.15",
+   "kind": "choice",
+   "area": "reading",
+   "label": "Texto corto",
+   "q": "¿Qué tiene que hacer primero Genaro?",
+   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+   "options": [
+    "Ir a la casa de su abuelo.",
+    "Comprar pan.",
+    "Ir a Caacupé.",
+    "Buscar su libro."
+   ],
+   "short": [
+    "Ir a lo del abuelo",
+    "Comprar pan",
+    "Ir a Caacupé",
+    "Buscar su libro"
+   ],
+   "answer": 2,
+   "explain": "Ana escribe Ejogua mbujape ha upéi eho nde ramói rógape: «comprá pan y después andá a la casa de tu abuelo». Upéi es «después»: lo primero es el pan. A Caacupé va Ana, no Genaro: Aha Ka'akupépe, «voy a Caacupé». Y del libro la nota dice otra cosa: que no lo deje en casa."
+  },
+  {
+   "id": "a1u08t.16",
+   "kind": "choice",
+   "area": "reading",
+   "label": "Buscar el dato",
+   "q": "¿Qué no tiene que hacer Genaro?",
+   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+   "options": [
+    "Comprar pan.",
+    "Salir de noche.",
+    "Ir a la casa de su abuelo.",
+    "Dejar su libro en casa."
+   ],
+   "short": [
+    "Comprar pan",
+    "Salir de noche",
+    "Ir a lo del abuelo",
+    "Dejar el libro en casa"
+   ],
+   "answer": 4,
+   "explain": "Lo que no hay que hacer va con Ani: Ani reheja nde aranduka ógape, «no dejes tu libro en casa». Heja es «dejar». Comprar pan e ir a la casa del abuelo es justo lo que Ana le pide, con e-: ejogua, eho. Y de salir de noche la nota no dice nada: la que vuelve a la noche es Ana."
+  },
+  {
+   "id": "a1u08t.17",
+   "kind": "choice",
+   "area": "reading",
+   "label": "Buscar el dato",
+   "q": "¿Cuándo vuelve Ana?",
+   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+   "options": [
+    "Esta noche.",
+    "Esta tarde.",
+    "Mañana.",
+    "Al mediodía."
+   ],
+   "short": [
+    "Esta noche",
+    "Esta tarde",
+    "Mañana",
+    "Al mediodía"
+   ],
+   "answer": 1,
+   "explain": "Ana escribe Ajúta ko pyhare: «voy a venir esta noche». Ko pyhare es «esta noche». «Esta tarde» sería ko ka'aru; «mañana», ko'ẽrõ; y «al mediodía», asajepyte."
+  },
+  {
+   "id": "a1u08t.18",
+   "kind": "choice",
+   "area": "listening",
+   "label": "Respuesta rápida",
+   "q": "(Llegás a la casa de Ana.)\n¿Qué le respondés?",
+   "audio": [
+    [
+     "F",
+     "Eju ko'ápe. Eguapýna.",
+     "Vení acá. Sentate, por favor."
+    ]
+   ],
+   "script": [
+    "Ana: Eju ko'ápe. Eguapýna."
+   ],
+   "options": [
+    "Ndaipóri.",
+    "Ko'ẽrõ.",
+    "Aguyje."
+   ],
+   "answer": 3,
+   "explain": "Ana dice Eju ko'ápe. Eguapýna: «vení acá. Sentate, por favor». Te invita a sentarte, y lo que va es agradecer: Aguyje, «gracias». Ndaipóri es «no hay», y Ko'ẽrõ, «mañana»: responden otras preguntas."
+  },
+  {
+   "id": "a1u08t.19",
+   "kind": "choice",
+   "area": "listening",
+   "label": "Respuesta rápida",
+   "q": "(Rosa ceba tereré en el patio y te ve pasar.)\n¿Qué le respondés?",
+   "audio": [
+    [
+     "F",
+     "Ejúpy jaterere.",
+     "Vení, dale, tomemos tereré."
+    ]
+   ],
+   "script": [
+    "Rosa: Ejúpy jaterere."
+   ],
+   "options": [
+    "Néi, jaha.",
+    "Opáma.",
+    "Ani rejepy'apy."
+   ],
+   "answer": 1,
+   "explain": "Rosa dice Ejúpy jaterere: «vení, dale, tomemos tereré». A una invitación se le dice que sí con Néi, jaha: «bueno, vamos». Opáma es «se acabó», y Ani rejepy'apy, «no te preocupes»: no responden a la invitación."
+  },
+  {
+   "id": "a1u08t.20",
+   "kind": "choice",
+   "area": "listening",
+   "label": "Respuesta rápida",
+   "q": "(En la mesa, con Casimiro.)\n¿Qué le respondés?",
+   "audio": [
+    [
+     "M",
+     "Eguerumína chéve juky.",
+     "Traeme la sal, por favor."
+    ]
+   ],
+   "script": [
+    "Casimiro: Eguerumína chéve juky."
+   ],
+   "options": [
+    "Aguyje.",
+    "Ag̃aite.",
+    "Jaha!"
+   ],
+   "answer": 2,
+   "explain": "Casimiro dice Eguerumína chéve juky: «traeme la sal, por favor». Te pide algo, y respondés que ya va: Ag̃aite, «enseguida». Aguyje, «gracias», lo dice el que recibe: le toca a él. Y Jaha! es «¡vamos!»."
+  }
+ ]
 }
