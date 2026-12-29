@@ -2306,7 +2306,7 @@ async function fontsUsed(page, cdp, facts) {
         const drills = [];
         ready.filter((s) => s.unit === 1 && s.kind !== 'test').forEach((s) => (C.day(s.id).grammar.drill || []).forEach((x) => { const it = typeof x === 'string' ? C.item(x) : x; if (it && it.kind === 'choice' && drills.length < 12) drills.push({ src: it.id, wrong: C.plain(it.options[it.answer % it.options.length]) }); }));
         const reviews = ready.filter((s) => s.kind === 'review');
-        return { grammar: C.area('grammar').es, three: C.units().slice(0, 3).map((u) => ({ days: ready.filter((s) => s.unit === u.n && s.kind !== 'test').map((s) => s.id), test: (ready.filter((s) => s.unit === u.n && s.kind === 'test')[0] || {}).id, grammar: (u.test || []).filter((x) => ((typeof x === 'string' ? C.item(x) : x) || {}).area === 'grammar').length })), drills, week1: ready.filter((s) => s.unit === 1 && s.kind !== 'test').map((s) => s.id), all: ready.filter((s) => s.kind !== 'test').map((s) => s.id), tests: ready.filter((s) => s.kind === 'test').map((s) => s.id), last: ready.reduce((m, s) => Math.max(m, s.unit), 0), lastReview: reviews.length ? reviews[reviews.length - 1].id : '', mini: (C.minis('A1')[0] || {}).ready === true };
+        return { grammar: C.area('grammar').es, three: C.units().slice(0, 3).map((u) => ({ days: ready.filter((s) => s.unit === u.n && s.kind !== 'test').map((s) => s.id), test: (ready.filter((s) => s.unit === u.n && s.kind === 'test')[0] || {}).id, grammar: (u.test || []).filter((x) => ((typeof x === 'string' ? C.item(x) : x) || {}).area === 'grammar').length })), drills, week1: ready.filter((s) => s.unit === 1 && s.kind !== 'test').map((s) => s.id), all: ready.filter((s) => s.kind !== 'test').map((s) => s.id), tests: ready.filter((s) => s.kind === 'test').map((s) => s.id), last: ready.reduce((m, s) => Math.max(m, s.unit), 0), lastReview: reviews.length ? reviews[reviews.length - 1].id : '', mini: (C.minis('A1')[0] || {}).ready === true, minis: C.minis('A1').filter((x) => x.ready).map((x) => x.id) };
       });
       const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - 864e5 });
       const fill = (ids) => { const d = {}; ids.forEach((id) => { d[id] = FULL; }); return d; };
@@ -2330,13 +2330,23 @@ async function fontsUsed(page, cdp, facts) {
         const over = list.scrollHeight - list.clientHeight;
         return under.length || over > pad ? `the list is ${over} px longer than its ${list.clientHeight} px` + (under.length ? ', below the fold: ' + under.join(', ') : '') : '';
       };
+      /* the four doors of the card where the written path ends (the notebook and the three practice sections, in one
+         row): each word of each door on one line, and inside its door */
       const tileFits = () => {
-        const tile = document.querySelector('#gn-stage [aria-labelledby="mientras-tanto"] a[href="Notebook.dc.html"]');
-        const words = tile && tile.querySelector('span');
-        if (!words) return 'no Cuaderno tile found';
-        const k = tile.getBoundingClientRect().height / 44;
-        const h = words.getBoundingClientRect().height / k;
-        return h > 28.5 ? `the tile's text is ${h.toFixed(1)} px tall in its 44-px tile: three lines («${words.innerText.replace(/\s+/g, ' / ')}»)` : '';
+        const tiles = [...document.querySelectorAll('#gn-stage [role="group"][aria-label="Mientras tanto"] a')];
+        if (tiles.length !== 4 || tiles[0].getAttribute('href') !== 'Notebook.dc.html') return 'the four doors of the card were not found (' + tiles.length + ')';
+        const wrong = [];
+        tiles.forEach((tile) => {
+          const box = tile.getBoundingClientRect();
+          const k = box.height / tile.offsetHeight;
+          [...tile.querySelectorAll('span')].forEach((sp) => {
+            const r = sp.getBoundingClientRect();
+            const px = parseFloat(getComputedStyle(sp).fontSize);
+            if (r.height / k > px * 1.5) wrong.push(`«${sp.innerText.replace(/\s+/g, ' / ')}» takes ${(r.height / k).toFixed(1)} px at ${px} px: more than a line`);
+            if (r.left < box.left + 2 * k - 0.5 || r.right > box.right - 2 * k + 0.5) wrong.push(`«${sp.innerText}» is ${(r.width / k).toFixed(1)} px wide in a door of ${(box.width / k).toFixed(1)} px`);
+          });
+        });
+        return wrong.join('; ');
       };
       const WEAK = Object.assign({}, BACK, { tests: { a1u01t: Object.assign(result('a1u01t'), { score: 14, areas: { vocab: { right: 3, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 1, of: 3 } } }) } });
       const LATE = Object.assign({}, WEAK, { plan: { start: day(-80), target: day(-3), pace: 'fit', minutes: 15 } });
@@ -2356,6 +2366,9 @@ async function fontsUsed(page, cdp, facts) {
       const grewOver = 7 * (more.last - 1);
       const GREW1 = more.last > 2 ? Object.assign({}, WEAK, { plan: { start: day(-7), target: day(grewOver), pace: 'fit', minutes: 15, more: [[grewOver, day(0)]] } }) : null;
       const GREW2 = more.last > 2 ? Object.assign({}, WEAK, { plan: { start: day(-9), target: day(4), pace: 'fit', minutes: 15, more: [[7, day(0)]] } }) : null;
+      /* the card where the written path ends, at rest: every mini exam that is open taken (with the mission of a
+         day sealed today it is looked at further down, with the other states of the mission's row) */
+      const REST = Object.assign({}, END, { tests: Object.assign({}, tests, ...more.minis.map((id) => ({ [id]: result(id) }))) });
       const cases = [
         ['Main', 'back after days', BACK, '¡Volviste!'],
         ['Notebook', 'back after days', BACK, 'Hay 12 esperando'],
@@ -2367,7 +2380,8 @@ async function fontsUsed(page, cdp, facts) {
         ...(ATTEST ? [['Progress', 'behind the plan, a weak area, the week test next', ATTEST, 'A la prueba', listFits]] : []),
         ...(GRAM ? [['Progress', 'behind the plan, a weak area whose step takes four lines', GRAM, more.grammar + ': ' + half.right + ' de ' + half.of + ', bajo la línea', listFits]] : []),
         ['Goal', 'a plan that exists', BACK, 'Guardar el plan'],
-        ['Main', 'the end of the written path', END, 'MIENTRAS TANTO'],
+        ['Main', 'the end of the written path' + (more.mini ? ', the mini exam open' : ''), END, `SEMANA ${more.last} · COMPLETA`, tileFits],
+        ...(more.mini ? [['Main', 'the end of the written path, at rest', REST, `SEMANA ${more.last} · COMPLETA`, tileFits]] : []),
         ['Main', 'the end of the written path, a review of two figures', LONG, more.drills.length + ' hoy', tileFits],
         ['Today', 'a sealed day', Object.assign({}, END, { cur: more.lastReview }), '¿Un rato más?'],
       ].concat(more.mini ? [['Progress', 'the mini exam as the next step', END, 'Sigue: Mini examen 1'], ['ExamTab', 'the mini exam open', END, '20 preguntas de las semanas'], ['Exam', 'the mini exam under way', Object.assign({}, END, { set: 'mini1' }), 'MINI EXAMEN 1']] : []);
@@ -2381,7 +2395,7 @@ async function fontsUsed(page, cdp, facts) {
         if (fits) { const wrong = await page.evaluate(fits); ok(!wrong, `${scr} (${label}): what it shows should fit`, wrong); }
         if (said && fresh) seenNew += 1;
       }
-      note(`${seenNew} more states looked at: a learner back after days and behind the plan (with a weak area, and past the date), one on time whose level grew past the date, and one at the end of the written path (with a long review)`);
+      note(`${seenNew} more states looked at: a learner back after days and behind the plan (with a weak area, and past the date), one on time whose level grew past the date, and one at the end of the written path (the mini exam open, at rest, with a long review)`);
     }
     /* the states that finding one's way and the words asked back add (see wayStates), looked at like the others; each
        must be a state not seen before */
@@ -2475,7 +2489,7 @@ async function fontsUsed(page, cdp, facts) {
           return { id: s.id, unit: s.unit, day: s.day, kind: s.kind, drill: d.grammar.drill.map(item), exam: d.grammar.exam.map(item), says: says.length, sayLong: says.reduce((n, x) => Math.max(n, C.plain(x.gn).length + C.plain(x.es).length), 0), mission: m ? C.plain(m.gn).length + C.plain(m.es).length : 0, spell: (d.words && d.words.spell ? d.words.spell : []).length, before: before.filter((x) => x.kind !== 'test').map((x) => x.id), tests: before.filter((x) => x.kind === 'test').map((x) => x.id) };
         });
         const units = C.units().map((u) => u.n).filter((n) => all.filter((s) => s.unit === n).every((s) => s.ready));
-        return { days, of: C.units().length, units: units.map((n) => ({ n, last: all.filter((s) => s.unit === n && s.kind === 'review')[0].id, test: all.filter((s) => s.unit === n && s.kind === 'test')[0].id })) };
+        return { days, of: C.units().length, minis: C.minis('A1').filter((x) => x.ready).map((x) => ({ id: x.id, n: x.n })), units: units.map((n) => ({ n, last: all.filter((s) => s.unit === n && s.kind === 'review')[0].id, test: all.filter((s) => s.unit === n && s.kind === 'test')[0].id })) };
       });
       const result = (id) => ({ id, score: 18, of: 20, used: 700, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - 864e5 });
       const SAID = { g: 3, k: 1, r: 1, say: 1 };
@@ -2638,22 +2652,12 @@ async function fontsUsed(page, cdp, facts) {
         await seeState('Today', `the mission's phrase copied, ${told.id}`, hook('Today', sealedNow(told)), [hand('copy'), tapOn(whole('Copiar'), 300)], 'Copiada', footFits);
       }
 
-      /* the week path with the mission's row: the callout keeps its floor, 4 px above the week-test node */
-      const gapFits = () => {
-        const node = document.querySelector('#gn-stage a[href="WeekTest.dc.html"][aria-label^="Día 7"]');
-        const path = node && node.parentElement;
-        const card = path && [...path.children].find((el) => el.tagName === 'DIV' && el.style.left === '150px' && el.style.width === '224px');
-        if (!node || !card) return 'no callout or no week-test node found';
-        const k = path.getBoundingClientRect().height / path.offsetHeight;
-        const gap = (node.getBoundingClientRect().top - card.getBoundingClientRect().bottom) / k;
-        const top = (card.getBoundingClientRect().top - path.getBoundingClientRect().top) / k;
-        return gap < 3.95 || top < -0.5 ? `the callout starts at ${top.toFixed(1)} and ends ${gap.toFixed(1)} px above the week-test node (4 are kept)` : '';
-      };
-      /* …and where the callout opens a day or a test, the mission's door is 44 px and every day of the week on show
-         keeps its name beside the taller callout: on the path, at the callout's foot, or as the callout's own title,
-         and no label is drawn under it. (The card where the written path ends names the days it has room for, with
-         the row as without it: its floor alone is measured.) */
-      const namedFits = () => {
+      /* the week path with the mission's row: the callout keeps its floor, 4 px above the week-test node, the
+         mission's door is 44 px, and every day of the week on show keeps its name beside the taller callout: on the
+         path, at the callout's foot, or as the callout's own title, and no label is drawn under it. The card where
+         the written path ends is measured the same way (`true` for it): there the mission's row is drawn only
+         where it costs no day its name, so the door is measured when it is there, and the names either way */
+      const namedFits = (ends) => {
         const C = window.gnCourse;
         const node = document.querySelector('#gn-stage a[href="WeekTest.dc.html"][aria-label^="Día 7"]');
         const path = node && node.parentElement;
@@ -2666,7 +2670,7 @@ async function fontsUsed(page, cdp, facts) {
         if (gap < 3.95 || top < -0.5) return `the callout starts at ${top.toFixed(1)} and ends ${gap.toFixed(1)} px above the week-test node (4 are kept)`;
         const door = card.querySelector('a[aria-label^="Misión de hoy"]');
         const d = door && door.getBoundingClientRect();
-        if (!door || d.width / k < 43.5 || d.height / k < 43.5 || d.left < c.left || d.right > c.right) return 'the mission\'s door is missing, under 44 px or outside the callout';
+        if ((!door && !ends) || (door && (d.width / k < 43.5 || d.height / k < 43.5 || d.left < c.left || d.right > c.right))) return 'the mission\'s door is missing, under 44 px or outside the callout';
         const week = /Semana (\d+) de \d+/.exec(document.querySelector('#gn-stage').textContent || '');
         if (!week) return 'the path does not say which week it shows';
         const text = path.innerText.replace(/\s+/g, ' ');
@@ -2682,10 +2686,23 @@ async function fontsUsed(page, cdp, facts) {
         await seeState('Main', `the mission, and a review due, ${mid.id}`, hook('Main', onPath(sealedNow(mid, { m: due }))), [], 'Misión de hoy', namedFits);
         const lastOf = W.units.length ? byId(W.units[0].last) : null;
         if (lastOf) await seeState('Main', `the mission, the week test next, ${lastOf.id}`, hook('Main', onPath(sealedNow(lastOf))), [], 'Misión de hoy', namedFits);
+        /* where the written path ends the card has no button: the mission's row is drawn where it costs no day its
+           name, and where it would (the gold tile of a mini exam that is open takes its room, today) the day's own
+           page keeps the mission. Both are looked at: every mini exam taken, and the first one open; what each
+           says is asked of the page first, and each must keep the floor and name every day */
         const end = W.days[W.days.length - 1];
         const st = onPath(sealedNow(end));
         W.units.forEach((u) => { st.tests[u.test] = result(u.test); });
-        await seeState('Main', `the mission at the end of the written path, ${end.id}`, hook('Main', st), [], 'Misión de hoy', gapFits);
+        const atRest = Object.assign({}, st, { tests: Object.assign({}, st.tests, ...W.minis.map((m) => ({ [m.id]: result(m.id) }))) });
+        const endUnit = Math.max(...W.days.map((d) => d.unit));
+        const drawnIn = async (sample) => { await page.goto(L.base + hook('Main', sample)); await ready(page, 250); return (await stageText(page)).includes('Misión de hoy'); };
+        const endFits = '(' + namedFits.toString() + ')(true)';
+        const restDrawn = await drawnIn(atRest);
+        await seeState('Main', `the mission at the end of the written path, ${end.id}` + (restDrawn ? '' : ' (its row has no room: the day\'s page keeps it)'), hook('Main', atRest), [], restDrawn ? 'Misión de hoy' : `SEMANA ${endUnit} · COMPLETA`, endFits);
+        if (W.minis.length) {
+          const miniDrawn = await drawnIn(st);
+          await seeState('Main', `the mission at the end of the written path with a mini exam open, ${end.id}` + (miniDrawn ? '' : ' (its row has no room: the day\'s page keeps it)'), hook('Main', st), [], miniDrawn ? 'Misión de hoy' : 'Mini examen ' + W.minis[0].n, endFits);
+        }
       }
 
       /* Progreso: the log counted in two and three figures; «Acerca de» and its pages */

@@ -124,18 +124,18 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <div style="position: absolute; left: 150px; width: 224px; box-sizing: border-box; padding: 12px 14px 14px; border-radius: 18px; background: #FFFFFF; border: 2px solid #1B2440; display: flex; flex-direction: column; gap: 4px; top: {{ card.top }}">
 <sc-if value="{{ card.back }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px"><div aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 2px solid #0B7A6B; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0B7A6B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><div style="font-size: 12px; font-weight: 800; color: #0B7A6B; white-space: nowrap"><span lang="gn">Opu'ã</span> · Se levantó</div></div></sc-if>
 <sc-if value="{{ card.plain }}" hint-placeholder-val="{{ true }}"><div style="font-size: 11px; font-weight: 800; white-space: nowrap; color: {{ card.kickerInk }}">{{ card.kicker }}</div></sc-if>
-<div lang="{{ card.lang }}" style="font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden"><span><sc-for list="{{ card.titleSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></div>
-<div style="font-size: 12px; font-weight: 500; color: #5A6382; line-height: 1.45">{{ card.note }}</div>
+<sc-if value="{{ card.hasTitle }}" hint-placeholder-val="{{ true }}"><div lang="{{ card.lang }}" style="font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden"><span><sc-for list="{{ card.titleSegs }}" as="f" hint-placeholder-count="1"><sc-if value="{{ f.gn }}" hint-placeholder-val="{{ false }}"><span lang="gn">{{ f.t }}</span></sc-if><sc-if value="{{ f.es }}" hint-placeholder-val="{{ true }}">{{ f.t }}</sc-if></sc-for></span></div></sc-if>
+<sc-if value="{{ card.hasNote }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; font-weight: 500; color: #5A6382; line-height: 1.45">{{ card.note }}</div></sc-if>
 <sc-if value="{{ card.missionRow }}" hint-placeholder-val="{{ false }}"><a href="Today.dc.html" onClick="{{ card.toMission }}" aria-label="{{ card.missionAria }}" style="margin-top: 6px; box-sizing: border-box; padding: 4px 6px 4px 10px; border-radius: 12px; background: #E8ECFB; color: #1B2440; display: flex; align-items: center; gap: 4px; min-height: {{ card.missionMin }}"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 11px; font-weight: 800; color: #2F4FD0; white-space: nowrap">Misión de hoy</span><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionLine }}</span><sc-if value="{{ card.hasMissionWeek }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{ card.missionWeek }}</span></sc-if></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
 <sc-if value="{{ card.hasFirst }}" hint-placeholder-val="{{ false }}"><a href="Levels.dc.html" onClick="{{ card.toFirst }}" style="margin-top: 6px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #2F4FD0; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; white-space: nowrap">{{ card.firstLabel }}</a></sc-if>
-<sc-if value="{{ card.hasMini }}" hint-placeholder-val="{{ false }}"><a href="ExamTab.dc.html" onClick="{{ toExamTab }}" aria-label="{{ card.miniAria }}" style="margin: 6px 0 3px; height: 44px; box-sizing: border-box; padding: 0 6px 0 9px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #F2B43A; color: #1B2440; display: flex; align-items: center; gap: 7px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 13px; font-weight: 800; white-space: nowrap">{{ card.miniTitle }}</span><span style="font-size: 11px; font-weight: 700; white-space: nowrap">{{ card.miniLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
+<sc-if value="{{ card.hasMini }}" hint-placeholder-val="{{ false }}"><a href="ExamTab.dc.html" onClick="{{ toExamTab }}" aria-label="{{ card.miniAria }}" style="margin: 2px 0 3px; height: 44px; box-sizing: border-box; padding: 0 6px 0 9px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #F2B43A; color: #1B2440; display: flex; align-items: center; gap: 7px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 13px; font-weight: 800; white-space: nowrap">{{ card.miniTitle }}</span><span style="font-size: 11px; font-weight: 700; white-space: nowrap">{{ card.miniLine }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B2440" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"/></svg></a></sc-if>
 <sc-if value="{{ card.hasMeanwhile }}" hint-placeholder-val="{{ false }}">
-<div id="mientras-tanto" style="margin-top: 6px; font-size: 11px; font-weight: 800; color: #5A6382">MIENTRAS TANTO</div>
-<div role="group" aria-labelledby="mientras-tanto" style="margin-bottom: 3px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 6px">
-<a href="Notebook.dc.html" onClick="{{ toNotebook }}" aria-label="{{ nb.aria }}" style="height: 44px; box-sizing: border-box; padding: 0 4px 0 7px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M3 7h3M3 12h3M3 17h3M10 8h5"/></svg><span style="min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 12px; font-weight: 800">Cuaderno</span><span style="font-size: 11px; font-weight: 700; white-space: nowrap; color: {{ card.nbInk }}">{{ card.nbLine }}</span></span></a>
-<a href="Leer.dc.html" onClick="{{ toLeer }}" aria-label="Leer" style="height: 44px; box-sizing: border-box; padding: 0 4px 0 7px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 19v2H6"/></svg><span style="min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span lang="gn" style="font-size: 13px; font-weight: 800">Emoñe'ẽ</span><span style="font-size: 11px; font-weight: 700; color: #5A6382">Leer</span></span></a>
-<a href="Escribir.dc.html" onClick="{{ toEscribir }}" aria-label="Escribir" style="height: 44px; box-sizing: border-box; padding: 0 4px 0 7px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span style="min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span lang="gn" style="font-size: 13px; font-weight: 800">Ehai</span><span style="font-size: 11px; font-weight: 700; color: #5A6382">Escribir</span></span></a>
-<a href="Hablar.dc.html" onClick="{{ toHablar }}" aria-label="Hablar" style="height: 44px; box-sizing: border-box; padding: 0 4px 0 7px; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; align-items: center; gap: 5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4FD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span style="min-width: 0; display: flex; flex-direction: column; line-height: 1.15"><span lang="gn" style="font-size: 13px; font-weight: 800">Eñe'ẽ</span><span style="font-size: 11px; font-weight: 700; color: #5A6382">Hablar</span></span></a>
+<sc-if value="{{ card.meanHead }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="margin-top: 4px; font-size: 11px; line-height: 13px; font-weight: 800; color: #5A6382">MIENTRAS TANTO</div></sc-if>
+<div role="group" aria-label="Mientras tanto" style="margin: 0 -10px 3px; display: flex; gap: 2px">
+<a href="Notebook.dc.html" onClick="{{ toNotebook }}" aria-label="{{ nb.aria }}" style="flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15"><span style="font-size: 12px; font-weight: 800; white-space: nowrap">Cuaderno</span><span style="font-size: 11px; font-weight: 700; white-space: nowrap; color: {{ card.nbInk }}">{{ card.nbLine }}</span></a>
+<a href="Leer.dc.html" onClick="{{ toLeer }}" aria-label="Leer" style="flex: 0 0 53px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15"><span lang="gn" style="font-size: 11px; font-weight: 800; white-space: nowrap">Emoñe'ẽ</span><span style="font-size: 11px; font-weight: 700; white-space: nowrap; color: #5A6382">Leer</span></a>
+<a href="Escribir.dc.html" onClick="{{ toEscribir }}" aria-label="Escribir" style="flex: 0 0 46px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15"><span lang="gn" style="font-size: 11px; font-weight: 800; white-space: nowrap">Ehai</span><span style="font-size: 11px; font-weight: 700; white-space: nowrap; color: #5A6382">Escribir</span></a>
+<a href="Hablar.dc.html" onClick="{{ toHablar }}" aria-label="Hablar" style="flex: 0 0 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; background: #FFFFFF; color: #1B2440; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15"><span lang="gn" style="font-size: 11px; font-weight: 800; white-space: nowrap">Eñe'ẽ</span><span style="font-size: 11px; font-weight: 700; white-space: nowrap; color: #5A6382">Hablar</span></a>
 </div>
 </sc-if>
 <sc-if value="{{ card.hasNames }}" hint-placeholder-val="{{ false }}">
@@ -211,6 +211,19 @@ const DUE_H = 54;
    line that names its week, on the path of another week (one more line of 14 px: a row of 58) */
 const MISSION_H = 54;
 const MISSION_WEEK = 14;
+/* Where the written path ends the callout has no button: four doors in one row under «MIENTRAS TANTO», each 44 px
+   or more each way: the notebook, with what waits in it today, and the three practice sections, each with its
+   Guarani name over its Spanish one, no word under 11 px. The row is 10 px wider than the callout's lines on each
+   side (212 px, 4 from the callout's border) and its doors stand 2 px apart: 53 px for «Emoñe'ẽ», 46 for
+   «Escribir», 44 for «Hablar», and the notebook's door takes what they leave, 63 px, which holds «Cuaderno» and
+   «3 para hoy» with 2 px of air on each side (the widths are the browser's, measured in the app's own face; the
+   flows test measures each door's words against its border at every end of the written path). The row adds its
+   4-px gap, 44 px and 3 for the tiles' shadow; the words over it their gap, 4 above
+   them and a line of 13 px; the gold tile of a mini exam that is open its gap, 2 above it, 44 px and 3 for its
+   shadow. Set tight on purpose, like the rows of names: every pixel here covers a day's label */
+const MEAN_H = 51;
+const MEAN_HEAD = 21;
+const MINI_H = 53;
 /* how many lines a text takes in a width, word by word (the engine knows how wide the interface face sets each) */
 const wrapLines = (C, text, px, width) => {
 let lines = 1;
@@ -357,7 +370,8 @@ const testCount = (unit.test || []).length;
    written in another week (this week done, or its test not written yet), the callout leads there instead of a dead end */
 const away = !cur && st.next && st.next.unit !== unit.n ? st.next : null;
 /* how many lines the callout's own title takes (16 px, three at most), counted word by word on the safe side, as a
-   label's: a count by letters gave a line too many to many titles, and the room that line took cost a day its name */
+   label's: a count by letters gave a line too many to many titles, and the room that line took cost a day its name
+   (the card where the written path ends counts its title and its line of small print the same way) */
 const headLines = (t) => Math.min(3, wrapLines(C, t, 16, 190));
 /* and its line of small print (12 px; the lighter weight sets narrower than the widths counted, so this errs on the
    safe side): «Tu plan pide 2 sesiones por día.» is one line, where a count by letters took two */
@@ -389,11 +403,17 @@ subH: sub ? h - tall(103 + 20 * headLines(title)) : 0, subSoft: true };
 const s = sessions[cardAt];
 const after = sessions[cardAt + 1] || null;
 const title = allDone ? C.plain(unit.gn || unit.es || '') : s.kind === 'test' ? 'Prueba de la semana' : C.plain(s.title || '');
-/* what opens next: the next week, the level exam after the last week, this week's test, or the next day */
+/* what opens next: the next week, the level exam after the last week, this week's test, or the next day (the first
+   session of the week that is not done: where nothing written is left to do, it is the first one not written). Where
+   the level goes on the line is short enough for one line of the card («La semana 8 se está escribiendo.»): this
+   card stays for weeks, and every line it has covers a day's name on the path */
+const waits = sessions.filter((x) => !C.complete(state, x))[0] || after;
 const note = allDone
-? (unitCount && unit.n >= unitCount ? (unitCount === 1 ? 'Terminaste la semana.' : 'Terminaste las ' + unitCount + ' semanas.') + ' Sigue el examen de nivel, en la pestaña Examen.' : 'La semana ' + (unit.n + 1) + ' se abre cuando esté escrita.')
-: after && after.kind === 'test' ? 'La prueba de la semana se abre cuando esté escrita.' : 'El próximo día se abre cuando esté escrito.';
-card = { hasFirst: false, firstLabel: '', toFirst: later, open: false, shut: true, h: tall(53 + 20 * fits(title, 9, 192, 3) + SMALL * fits(note, 6.4, 192, 3)), title, lang: allDone && unit.gn ? 'gn' : 'es', note, kicker: allDone ? 'SEMANA ' + unit.n + ' · COMPLETA' : s.kind === 'test' ? 'PRUEBA · HECHA' : 'DÍA ' + s.day + ' · LISTO', kickerInk: '#B02A63', href: 'Today.dc.html', go: later, sub: '', hasSub: false };
+? (unitCount && unit.n >= unitCount ? (unitCount === 1 ? 'Terminaste la semana.' : 'Terminaste las ' + unitCount + ' semanas.') + ' Sigue el examen de nivel, en la pestaña Examen.' : 'La semana ' + (unit.n + 1) + ' se está escribiendo.')
+: waits && waits.kind === 'test' ? 'La prueba se está escribiendo.' : waits ? 'El día ' + waits.day + ' se está escribiendo.' : 'El próximo día se está escribiendo.';
+/* the level's end says where its exam is; where those words would cost a day its name the line ends before them */
+const noteShort = allDone && unitCount && unit.n >= unitCount ? (unitCount === 1 ? 'Terminaste la semana.' : 'Terminaste las ' + unitCount + ' semanas.') + ' Sigue el examen de nivel.' : '';
+card = { noteShort, hasFirst: false, firstLabel: '', toFirst: later, open: false, shut: true, h: tall(53 + 20 * headLines(title) + SMALL * subLines(note)), title, lang: allDone && unit.gn ? 'gn' : 'es', note, kicker: allDone ? 'SEMANA ' + unit.n + ' · COMPLETA' : s.kind === 'test' ? 'PRUEBA · HECHA' : 'DÍA ' + s.day + ' · LISTO', kickerInk: '#B02A63', href: 'Today.dc.html', go: later, sub: '', hasSub: false };
 } else {
 /* a level with no lesson written at all (a new learner has no notebook to go over): the first level that has lessons
    is offered, as the goal screen does; in the app the level changes (its plan, or the goal at step 3) */
@@ -411,7 +431,7 @@ try { window.__gnGoalDraft = { step: 'plan', owner: go }; } catch (x) { /* the g
 if (this.props.level) this.props.level(first);
 else go('Levels');
 };
-card = { open: false, shut: true, h: tall(53 + 20 * fits(title, 9, 192, 3) + SMALL * fits(note, 6.4, 192, 3)) + (elsewhere ? 50 : 0), title, lang: 'es', note, kicker: 'EN PREPARACIÓN', kickerInk: '#5A6382', href: 'Today.dc.html', go: later, sub: '', hasSub: false, hasFirst: elsewhere, firstLabel: 'Empezar en ' + (first || 'A1'), toFirst };
+card = { open: false, shut: true, h: tall(53 + 20 * headLines(title) + SMALL * subLines(note)) + (elsewhere ? 50 : 0), title, lang: 'es', note, kicker: 'EN PREPARACIÓN', kickerInk: '#5A6382', href: 'Today.dc.html', go: later, sub: '', hasSub: false, hasFirst: elsewhere, firstLabel: 'Empezar en ' + (first || 'A1'), toFirst };
 }
 /* a mini exam that is open (the week test it waits for is done) and not taken yet: the Examen tab has it, and where
    the written path ends it is the thing to do next */
@@ -437,8 +457,10 @@ miniLine: mini ? mini.items.length + ' preguntas · ' + miniMin + ' min' : '',
 miniAria: mini ? 'Mini examen ' + mini.n + ': ' + mini.items.length + ' preguntas, ' + miniMin + ' minutos. Abrir la pestaña Examen' : '',
 });
 if (card.hasDue) card.h += DUE_H;
-if (card.hasMeanwhile) card.h += 129;
-if (card.hasMini) card.h += 57;
+if (card.hasMeanwhile) card.h += MEAN_H + MEAN_HEAD;
+if (card.hasMini) card.h += MINI_H;
+/* (what the card where the path ends may give up for a day's name, below: its lines, as they are reckoned) */
+Object.assign(card, { meanHead: card.hasMeanwhile, hasTitle: true, hasNote: true, tLines: card.shut ? headLines(card.title) : 0, nLines: card.shut ? subLines(card.note) : 0 });
 /* a day of return: two days or more without study, and nothing done yet today. The callout greets the learner back
    (Opu'ã, se levantó) and says where to start: the review that waits, or, after a week or more away, the last
    review day sealed; the next new day comes after. Only what is short is called short: a sitting of five minutes
@@ -469,7 +491,7 @@ sub = 'Lo que hiciste sigue acá. ' + (target.kind === 'test' ? 'Sigue la prueba
 Object.assign(card, { back: true, plain: false, hasDue: false, title: '¡Volviste!', sub, hasSub: true, more, h: tall(110 + 20 + 4 + SMALL * fits(sub, 6.4, 192, 4)) + 52 * more.length });
 }
 /* where the written path has ended, the same greeting stands over what there is to do meanwhile */
-if (card.hasMeanwhile && returned) Object.assign(card, { back: true, plain: false, title: '¡Volviste!', lang: 'es', h: tall(60 + 20 + SMALL * fits(card.note, 6.4, 192, 3)) + 129 + (card.hasMini ? 57 : 0) });
+if (card.hasMeanwhile && returned) Object.assign(card, { back: true, plain: false, title: '¡Volviste!', lang: 'es', h: tall(60 + 20 + SMALL * subLines(card.note)) + MEAN_H + MEAN_HEAD + (card.hasMini ? MINI_H : 0) });
 /* The mission of a day sealed today (app.sealed: the day sealed last and its date; gnCourse.mission: one phrase of that
    day to use with someone), while it is not marked as used: one more row of the callout, which opens that day's page,
    where the phrase, «Copiar» and «Lo usé» are. Tomorrow the row is gone: the day's own page keeps its mission.
@@ -496,7 +518,8 @@ missionTiny: !sealedAt ? '' : otherWeek ? 'de hoy' : 'Día ' + sealedAt.day,
 missionAria: sealedAt ? 'Misión de hoy: usar con alguien una frase del día ' + sealedAt.day + (otherWeek ? ' de la semana ' + sealedAt.unit : '') + '. Abrir ese día' : '',
 toMission: sealedAt ? open(sealedAt) : later,
 });
-card.h += missionH;
+/* (where the path ends the row is added last, and only where it costs no day its name: below) */
+if (!card.shut) card.h += missionH;
 /* the callout's title, in pieces like a label's (a day's title may quote Guarani); a unit's Guarani name is one piece,
    and the box that holds it is lang="gn" already */
 card.titleSegs = card.lang === 'gn' ? [{ t: card.title, gn: true, es: false }] : C.mixed(card.title);
@@ -515,7 +538,8 @@ const own = card.back ? -1 : cur ? todayIx : card.shut && !allDone && cardAt >= 
    tiles where the path waits) names those it has room for: today's first, then the days to come, then the days
    done, the nearest first, a study day before the review day (whose name says least). A label counts as covered
    from 2 px away, so a callout never touches one. A row takes as many lines as its title needs: none is cut. */
-const rowOf = (k) => { const n = nodes[k]; const lines = Math.max(1, wrapLines(C, n.title, 12, ROW_W - 2)); return { k, lines, h: lines * ROW_LINE }; };
+const rowMade = {};
+const rowOf = (k) => { if (!rowMade[k]) { const n = nodes[k]; const lines = Math.max(1, wrapLines(C, n.title, 12, ROW_W - 2)); rowMade[k] = { k, lines, h: lines * ROW_LINE }; } return rowMade[k]; };
 const rowsH = (list) => (list.length ? ROWS_HEAD + list.reduce((a, k) => a + rowOf(k).h, 0) + ROW_GAP * (list.length - 1) : 0);
 const under = (top, h) => nodes.map((n, k) => k).filter((k) => k !== own && nodes[k].labelTop + nodes[k].labelH > top - 2 && nodes[k].labelTop < top + h + 2);
 const turnOf = (k) => (k === todayIx ? 0 : k > at ? 1 : 2);
@@ -597,9 +621,61 @@ if (best.lost === was) break;
 if (dueLeft() && missionLeft()) give(dueLeft() + missionLeft(), () => { dueBeside(); missionBeside(); });
 if (dueLeft() + missionLeft() + card.subH > Math.max(dueLeft(), missionLeft(), card.subH)) give(dueLeft() + missionLeft() + card.subH, () => { if (dueLeft()) dueBeside(); if (missionLeft()) missionBeside(); noSub(); });
 }
+/* Where the written path ends, the callout gives way in its own manner. It has no button to stand a door beside, so
+   what it gives up for a day's name are its words:
+   a. «MIENTRAS TANTO» over the four doors, which say it themselves;
+   b. the name of the week that is whole («SEMANA 7 · COMPLETA» stays): the week's card at the top of the screen
+      has it. A day's title stays: it is that day's name, and the card speaks for its node;
+   c. the line that says what opens next («La semana 8 se está escribiendo.»), which Progreso says too. At the
+      level's end the line is longer («Terminaste las 8 semanas. Sigue el examen de nivel, en la pestaña Examen.»)
+      and first loses its last words, which the Examen tab says by standing there: «Terminaste las 8 semanas. Sigue
+      el examen de nivel.»
+   It gives up as little as names every day: nothing where nothing is needed, then a, then b, then a and b, then
+   the level's end line in its short form (alone, with a, with b, with both), and the line whole only where none of
+   those does (alone, with a, with b, all three); where no choice names every day, the first of these that leaves
+   fewest unnamed. The doors never give way: the four tiles, the gold tile of a mini exam that is open, the button
+   to the first level that has lessons. The greeting after days away keeps all it shows, and a level with nothing
+   written keeps its words (they say where the lessons are).
+   The mission of a day sealed today is one more row here too, and it costs no day its name: the row is drawn
+   where every name the card keeps without it is kept with it. For that, a, b and the short form of the level's
+   end line give way to it, never a line whole. No door of 44 px fits beside the four tiles (the notebook's words
+   and three doors take the row), so where the row would still cover a name it is not drawn on this card: the page
+   of the day that was sealed keeps its mission, with «Copiar» and «Lo usé» (tools/smoke-boards.mjs reckons every
+   end of the written path of the six levels, and says what gives way in how many, and in how many the row is
+   drawn) */
+card.missionShown = false;
+if (card.shut && !card.back && best && card.hasMeanwhile && cardAt >= 0) {
+/* 0: «MIENTRAS TANTO» gone; 1: the week's name gone; 2: the line gone; 3: the line in its short form */
+const nShort = card.noteShort ? subLines(card.noteShort) : card.nLines;
+const fixed = card.h - tall(53 + 20 * card.tLines + SMALL * card.nLines) - MEAN_HEAD;
+const hOf = (ks) => tall(45 + (ks.indexOf(1) >= 0 ? 0 : 4 + 20 * card.tLines) + (ks.indexOf(2) >= 0 ? 0 : 4 + SMALL * (ks.indexOf(3) >= 0 ? nShort : card.nLines))) + (ks.indexOf(0) >= 0 ? 0 : MEAN_HEAD) + fixed;
+const may = (ks) => (allDone || ks.indexOf(1) < 0) && (nShort < card.nLines || ks.indexOf(3) < 0);
+const CHEAP = [[0], [1], [0, 1], [3], [0, 3], [1, 3], [0, 1, 3]];
+const SETS = CHEAP.concat([[2], [0, 2], [1, 2], [0, 1, 2]]).filter(may);
+let gone = [];
+for (let i = 0; i < SETS.length && best.lost; i++) {
+const slim = seat(hOf(SETS[i]));
+if (slim.lost < best.lost) { best = slim; gone = SETS[i]; }
+}
+if (card.hasMission) {
+/* with the row: what is gone already, and then more of what is cheap, in the same order */
+const more = [[]].concat(CHEAP).filter((ks) => may(ks) && ks.every((k) => gone.indexOf(k) < 0) && !(ks.indexOf(3) >= 0 && gone.indexOf(2) >= 0));
+for (let i = 0; i < more.length && !card.missionShown; i++) {
+const ks = gone.concat(more[i]);
+const withRow = seat(hOf(ks) + missionH);
+if (withRow.lost <= best.lost) { best = withRow; gone = ks; card.missionShown = true; }
+}
+}
+card.meanHead = gone.indexOf(0) < 0;
+card.hasTitle = gone.indexOf(1) < 0;
+card.hasNote = gone.indexOf(2) < 0;
+card.noteCut = card.hasNote && gone.indexOf(3) >= 0;
+if (card.noteCut) card.note = card.noteShort;
+card.h = hOf(gone) + (card.missionShown ? missionH : 0);
+}
 /* the doors as they are drawn: the review's row and the mission's on their own above the button, or beside it */
 card.dueRow = card.hasDue && !card.duePair;
-card.missionRow = card.hasMission && !card.missionPair;
+card.missionRow = card.shut ? card.missionShown : card.hasMission && !card.missionPair;
 card.ctaWide = !card.duePair && !card.missionPair;
 card.pairDue = card.duePair && !card.missionPair;
 card.pairMission = card.missionPair && !card.duePair;

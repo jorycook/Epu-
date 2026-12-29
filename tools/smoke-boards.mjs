@@ -209,5 +209,141 @@ if (files.includes('Main.dc.html')) {
     console.log(`Main.dc.html [every day named]: THROWS ${e && e.message ? e.message.split('\n')[0] : e}`);
   }
 }
+// ---------- the card where the written path ends names every day too (Main.dc.html) ----------
+// Where nothing written is left to do, the callout has no button: it says what was done last and what opens next, and
+// offers the notebook and the three practice sections (four doors in one row under «MIENTRAS TANTO»). A learner who
+// has finished everything looks at this card for weeks, so it is reckoned like the callout that opens a day: every
+// unit of every level, as if the level were written to there and all of it done: to each of its days in turn (a
+// unit not complete yet) and whole (its test taken, the next week not written; in the last unit, the level's end).
+//   At rest (no mini exam open, no mission of today) no day of the week may be left without its name, the card
+//   stays between the week arrows and the week test's node, and its four doors are there. What it gives up for a
+//   name is counted: «MIENTRAS TANTO», the name of a week that is whole, the last words of the level's end line
+//   («, en la pestaña Examen»), the line that says what opens next.
+//   With a review waiting the same card is drawn, and the notebook's door says how much («3 para hoy», «12 hoy»).
+//   With the mission of the day sealed today (the last one done; every day is given a mission here) the mission
+//   may cost no name: its row is drawn or it is not, and the count of each is said.
+//   With a mini exam open and not taken (by the engine's own rule on the level as written to there: the first is
+//   open once the tests of the first half of the units are written and the last of them is taken, so from the
+//   middle unit whole to the level's end) the gold tile is one more door, and the card has less room. In a level
+//   that has lessons no day may be left without its name there either. In a level with nothing written yet the
+//   days left unnamed are counted and their weeks are said (brief/BOARDS.md repeats the count).
+//   The greeting after days away («¡Volviste!») stands over the same card and keeps all it shows: the names it has
+//   no room for are counted and said, not failed (brief/BOARDS.md says why).
+if (files.includes('Main.dc.html')) {
+  const ctx = makeWindow();
+  const logic = /<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(P, 'Main.dc.html'), 'utf8'))[1];
+  try {
+    const out = vm.runInContext(`${logic}\n;(function () {
+      const C = window.gnCourse;
+      const T = C.today(C.now());
+      const full = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+      const kind = function () { return { n: 0, head: 0, title: 0, note: 0, cut: 0, rows: 0, drawn: 0, lost: 0, lostIn: [], tallest: 0 }; };
+      const res = { ends: 0, units: 0, rest: kind(), mission: kind(), mini: kind(), both: kind(), greet: kind(), greetMini: kind(), reviews: 0, bad: [] };
+      const ORIG = {};
+      Object.keys(window.__gnCourses).forEach(function (lv) { ORIG[lv] = window.__gnCourses[lv].units; });
+      const stub = function (d) { return d && d.grammar ? d : Object.assign({}, d, { grammar: { points: [], compare: { forms: [] }, drill: [], exam: [] }, words: { es: '', words: [] }, skill: null }); };
+      const bare = function (d) { return { title: d ? d.title : '' }; };
+      /* the level written to day d of unit u (7: the week whole, with its test), and nothing after */
+      const writtenTo = function (lv, u, d) {
+        window.__gnCourses[lv].units = ORIG[lv].map(function (x) {
+          if (x.n < u) return Object.assign({}, x, { days: x.days.map(stub), test: x.test && x.test.length ? x.test : ['stub'] });
+          if (x.n === u) return Object.assign({}, x, { days: x.days.map(function (y, j) { return j < Math.min(d, 6) ? stub(y) : bare(y); }), test: d >= 7 ? (x.test && x.test.length ? x.test : ['stub']) : [] });
+          return Object.assign({}, x, { days: x.days.map(bare), test: [] });
+        });
+      };
+      const realMission = C.mission;
+      C.mission = function (sid, profile) { return realMission.call(C, sid, profile) || { sid: sid, gn: 'x', es: 'x', w: 'otro', place: '' }; };
+      /* a mini exam is ready here as soon as the tests of its units are written (the engine also asks that they hold
+         questions, which the stand-in tests of this reckoning do not) */
+      const realMinis = C.minis;
+      C.minis = function (lv) {
+        const us = window.__gnCourses[lv || C.level()].units;
+        return realMinis.call(C, lv).map(function (x) {
+          const written = x.units.length > 0 && x.units.every(function (n) { return us.some(function (y) { return y.n === n && y.test && y.test.length; }); });
+          return x.ready || !written ? x : Object.assign({}, x, { ready: true, items: new Array(20).fill('x') });
+        });
+      };
+      const LESSONS = {};
+      C.levels().forEach(function (x) { LESSONS[x.level] = x.written > 0; });
+      C.ORDER.forEach(function (lv) {
+        C.setLevel(lv);
+        const units = ORIG[lv].map(function (u) { return u.n; });
+        res.units += units.length;
+        units.forEach(function (u) {
+          for (let d = 1; d <= 7; d++) {
+            writtenTo(lv, u, d);
+            res.ends += 1;
+            const done = {};
+            const tests = {};
+            C.sessions().forEach(function (s) { if (s.ready) { if (s.kind === 'test') tests[s.id] = { id: s.id, score: 15, of: 20 }; else done[s.id] = full; } });
+            /* the mini exams that are open here: every one taken, or the first of them not taken yet */
+            const minis = C.minis(lv).filter(function (x) { return x.ready && tests[C.withLevel(lv, function () { return C.sid(x.after, 't'); })]; });
+            const end = lv + ' ' + u + (d === 7 ? '' : '.' + d);
+            const draw = function (mini, mission, back, waits) {
+              const taken = Object.assign({}, tests);
+              minis.forEach(function (x, i) { if (!(mini && i === 0)) taken[x.id] = { id: x.id, score: 15, of: 20 }; });
+              const sealedId = mission ? C.withLevel(lv, function () { return C.sid(u, Math.min(6, d)); }) : null;
+              const state = { level: lv, started: true, plan: { start: C.addDays(T, -30), target: null, pace: 'fit', minutes: 30 }, done: done, tests: taken, exams: {}, mistakes: [], cur: null, typed: [], seen: back ? [C.addDays(T, -4)] : mission ? [C.addDays(T, -1), T] : [C.addDays(T, -1)] };
+              if (mission) Object.assign(state, { sealed: { id: sealedId, on: T }, used: { log: [], more: 0 } });
+              const app = C.view(state);
+              if (waits) app.review = { n: waits, due: waits, size: 16, done: 0, minutes: C.reviewMinutes(waits) };
+              const v = new Component({ app: app, go: function () {}, save: function () {} }).renderVals();
+              const card = v.card;
+              const named = (card.names || []).map(function (n) { return +n.n; });
+              const own = card.ownDay || 0;
+              const lost = v.nodes.map(function (n, k) { return k < 6 && !n.showLabel && named.indexOf(k + 1) < 0 && own !== k + 1 ? k + 1 : 0; }).filter(Boolean);
+              return { card: card, top: parseFloat(card.top), named: named, lost: lost, shape: card.top + ' ' + card.h + ' ' + named.join('') + ' ' + [card.meanHead, card.hasTitle, card.hasNote].join() };
+            };
+            [false, true].forEach(function (mini) { ['', 'sealed'].forEach(function (mission) { [false, true].forEach(function (back) {
+              /* the mission is a day's that was sealed today, so the learner is not back after days away */
+              if ((mini && !minis.length) || (mission && back)) return;
+              const f = draw(mini, mission, back, 0);
+              const card = f.card;
+              const where = lv + ' unit ' + u + ', ' + (d === 7 ? 'the week whole' : 'written to day ' + d) + (mission ? ', the mission of the day sealed today' : '') + (mini ? ', a mini exam open' : '') + (back ? ', back after days away' : '');
+              const k = res[back ? (mini ? 'greetMini' : 'greet') : mini ? (mission ? 'both' : 'mini') : mission ? 'mission' : 'rest'];
+              k.n += 1;
+              k.rows += f.named.length;
+              k.tallest = Math.max(k.tallest, card.h);
+              if (!card.meanHead) k.head += 1;
+              if (!card.hasTitle) k.title += 1;
+              if (!card.hasNote) k.note += 1;
+              if (card.noteCut) k.cut += 1;
+              if (card.missionRow) k.drawn += 1;
+              if (f.lost.length) { k.lost += f.lost.length; k.lostIn.push(end); }
+              /* the doors that are drawn: the four tiles, the gold tile, the mission's row where it is drawn */
+              const doors = (card.hasMeanwhile ? 4 : 0) + (card.hasFirst ? 1 : 0) + (card.hasMini ? 1 : 0) + (card.missionRow ? 1 : 0);
+              const want = 4 + (mini ? 1 : 0) + (card.missionRow ? 1 : 0);
+              if (!card.shut || card.open) res.bad.push(where + ': not the card where the written path ends');
+              else if (back !== !!card.back) res.bad.push(where + ': ' + (back ? 'no greeting on the card' : 'a greeting on the card'));
+              else if (back && !(card.meanHead && card.hasTitle && card.hasNote)) res.bad.push(where + ': the greeting does not keep all it shows');
+              else if (!!mission !== !!card.hasMission || (card.missionRow && !mission)) res.bad.push(where + ': the mission of the day sealed today is ' + (card.hasMission ? 'offered' : 'not offered'));
+              else if (doors !== want) res.bad.push(where + ': ' + doors + ' doors are drawn, not ' + want);
+              else if (f.top < 52 || f.top + card.h > 404) res.bad.push(where + ': the card runs from ' + f.top + ' to ' + (f.top + card.h) + ', outside 52 to 404');
+              else if (f.lost.length && !back && (!mini || LESSONS[lv])) res.bad.push(where + ': no name for day ' + f.lost.join(', '));
+              /* with a review waiting the card is the same, and the notebook's door says how much waits */
+              if (!mini && !mission && !back) [[0, 'repaso'], [3, '3 para hoy'], [12, '12 hoy']].forEach(function (w) {
+                const g = w[0] ? draw(false, '', false, w[0]) : f;
+                res.reviews += 1;
+                if (g.card.nbLine !== w[1] || g.shape !== f.shape) res.bad.push(where + ', ' + w[0] + ' to review: the door of the notebook says «' + g.card.nbLine + '», not «' + w[1] + '», or the card is another (' + g.shape + ' for ' + f.shape + ')');
+              });
+            }); }); });
+          }
+        });
+        window.__gnCourses[lv].units = ORIG[lv];
+      });
+      C.mission = realMission;
+      C.minis = realMinis;
+      return res;
+    })()`, ctx, { filename: 'Main.dc.html' });
+    const gave = (k) => `«MIENTRAS TANTO» gives way in ${k.head}, the week's name in ${k.title}, the line that says what opens next in ${k.note} (and the level's end line is cut short in ${k.cut})`;
+    const weeks = (k) => (k.lost ? `${k.lost} names left out in ${k.lostIn.length} (${[...new Set(k.lostIn.map((x) => x.replace(/\.\d$/, '')))].join(', ')})` : 'every day named');
+    const said = `${out.ends} ends of the written path in the ${out.units} units of the six levels (each unit written to each of its days, and whole). At rest, ${out.rest.n}: every day named, ${out.rest.rows} rows, the tallest card ${out.rest.tallest} px; ${gave(out.rest)}; the notebook's door says what waits in ${out.reviews}. With the mission of a day sealed today, ${out.mission.n}: its row is drawn in ${out.mission.drawn} and costs no name («MIENTRAS TANTO» gives way to it in ${out.mission.head - out.rest.head}, the week's name in ${out.mission.title - out.rest.title}, the last words of the level's end line in ${out.mission.cut - out.rest.cut}, and no line whole: ${out.mission.note - out.rest.note}); in the other ${out.mission.n - out.mission.drawn} the day's own page keeps it. With a mini exam open, ${out.mini.n}: ${weeks(out.mini)}; ${gave(out.mini)}; with the mission as well, ${out.both.n}: its row is drawn in ${out.both.drawn}. The greeting after days away («¡Volviste!») keeps all it shows: ${weeks(out.greet)} of ${out.greet.n}; with a mini exam open, ${weeks(out.greetMini)} of ${out.greetMini.n}`;
+    if (out.bad.length) { bad++; console.log(`Main.dc.html [every day named where the written path ends]: ${out.bad.length} states leave a day without its name, or the card is not as it should be:\n  ` + out.bad.slice(0, 16).join('\n  ') + (out.bad.length > 16 ? '\n  …' : '') + `\n  (${said})`); }
+    else console.log(`Main.dc.html [every day named where the written path ends]: ok (${said})`);
+  } catch (e) {
+    bad++;
+    console.log(`Main.dc.html [every day named where the written path ends]: THROWS ${e && e.message ? e.message.split('\n')[0] : e}`);
+  }
+}
 console.log(bad ? `\n${bad} problem(s)` : '\nall boards ran');
 if (bad) process.exitCode = 1;

@@ -172,7 +172,8 @@ never ends below y 404 of the path, 4 px above the week-test node:
 - The mission of a day sealed today (`app.sealed`, of this level and dated today; `gnCourse.mission` has a phrase
   for that day; its «Lo usé» is not marked): one more row above the button, indigo tint (`#E8ECFB`), 44 px, "Misión de
   hoy" over "Una frase del día 3", → that day's page, where the phrase, «Copiar» and «Lo usé» are. The card with no
-  button carries the row too, under its line. Once «Lo usé» is marked the row is gone, and the next day too (the day's
+  button carries the row too, under its line, where the row costs no day its name (below, "Where the written path
+  ends"). Once «Lo usé» is marked the row is gone, and the next day too (the day's
   own page keeps its mission). On the path of another week than that day's (the week's test taken the same day and
   the path gone on to the next week) the row says which week's day it means, as its accessible name does: "Una frase
   del día 6" over "de la semana 1", a line of its own because the whole phrase is wider than the row, and the row is
@@ -188,15 +189,26 @@ never ends below y 404 of the path, 4 px above the week-test node:
   ya sellaste.": a review day is three lessons, so it is named and not called short), or the day itself ("Lo que
   hiciste sigue acá. Sigue el día 5."). In the
   unit card Kaguare takes the rising pose that day, before and after the first thing done (`app.days.back`).
-- Where the written path ends (the card with no button: the week whole, the next day or week not written): a kicker
-  "MIENTRAS TANTO" and four tiles, Cuaderno (with "3 para hoy"; "16 hoy" from ten on, so the tile's second line
-  stays one line) · Emoñe'ẽ Leer · Ehai Escribir · Eñe'ẽ Hablar. A mini
-  exam that is open and not taken yet (`gnCourse.minis`: the week test it waits for is done, no result at its id) is
-  named first, above the kicker: a gold tile, 44 px, the stopwatch, "Mini examen 1" over "20 preguntas · 20 min", →
-  the Examen tab. On a day
-  of return this card too opens with the comeback mark and "¡Volviste!". A practice section opened here, or from a
-  sealed day's "¿Un rato más?", closes to the screen that opened it (the engine's `go` keeps the door; the three boards
-  still ask for Progreso, which is where the canvas alone takes them).
+- Where the written path ends (the card with no button: the week whole, the next day or week not written). A
+  learner who has finished everything looks at this card for weeks, so it is as short as its doors allow. From the
+  top: the kicker ("DÍA 5 · LISTO", "SEMANA 7 · COMPLETA"), the title (the day's, or the week's name), and one line
+  that says what opens next, short enough for one line of the card: "El día 6 se está escribiendo.", "La prueba se
+  está escribiendo.", "La semana 8 se está escribiendo."; at the level's end, "Terminaste las 8 semanas. Sigue el
+  examen de nivel, en la pestaña Examen.". Then the mission's row of a day sealed today, where it costs no day its
+  name. Then a mini exam that is open and not taken yet (`gnCourse.minis`: the week test it waits for is done, no
+  result at its id): a gold tile, 44 px, the stopwatch, "Mini examen 1" over "20 preguntas · 20 min", which leads
+  to the Examen tab. Then "MIENTRAS TANTO" (11 px, a line of 13) over four doors in one row (`role="group"`,
+  named "Mientras tanto" whether the words over it are drawn or not): Cuaderno, with "repaso", "3 para hoy" or,
+  from ten on, "16 hoy" under it, and Emoñe'ẽ over Leer, Ehai over Escribir, Eñe'ẽ over Hablar. Each door is 44 px
+  high and 44 px or more wide (63, 53, 46 and 44 px, 2 px apart: the row is 212 px, 10 px wider than the card's
+  lines on each side), its two words on a line each, no word under 11 px, none nearer than 2 px to the door's
+  border; the doors carry no icon, because the two names of each leave no room for one. What this card gives up
+  for a day's name, and when the mission's row is not drawn, is said under "Every day keeps its name" below. On a
+  day of return this card too opens with the comeback mark and "¡Volviste!", and keeps everything it shows. A
+  practice section opened here, or from a sealed day's "¿Un rato más?", closes to the screen that opened it (the
+  engine's `go` keeps the door; the three boards still ask for Progreso, which is where the canvas alone takes
+  them). A level with nothing written has another card with no button ("EN PREPARACIÓN", with "Empezar en A1"),
+  which is as it was.
 "Últimos 7 días", bottom left of the path beside the test node: seven 14-px marks, today last (`app.days.week`): a day
 with study (accent disc), a day of return (teal ring, up arrow), a day missed (grey ring), today still to come (dashed
 indigo), a day before the record began (a faint dot: nothing is claimed). Its accessible name says what is drawn
@@ -279,14 +291,41 @@ beside the button, alone or with the review's) and fails when a title would cost
 and once more with a week of long titles served in the level data's place, where the review's door, the mission's
 door and the three together stand beside the button. In the course as it is written today the mission's row keeps
 its full width in every state of its own week (the steps before it are enough), and its door goes beside the
-button only on the path of the week after, in a state or two. What this does not reach: the two tall callouts,
-the greeting with its buttons ("¡Volviste!") and the card where the written path ends (its tiles, and the mini
-exam's), have no room for every row and name the days they can, in the order above (in A1's first four weeks:
-after a week or more away with a review waiting, three or four of the six days stay unnamed; after fewer days, one
-or two; where the path ends with a mini exam open, four). The mission's row on the card where the path ends takes
-its room from the names, as the tiles do: in A1's last written week, on the day its last day is sealed and its
-test taken, four of the six days stay unnamed where two did, and with a mini exam open all six. Naming them all
-needs those two cards made shorter, which is their own design and was not touched.
+button only on the path of the week after, in a state or two.
+
+The card where the written path ends keeps every name in its own manner, since it has no button to stand a door
+beside. What it gives up for a day's name are its words, the cheapest first: "MIENTRAS TANTO" over the four doors
+(the doors say it themselves, and the group keeps the name); then the name of a week that is whole (the kicker
+"SEMANA 7 · COMPLETA" stays, and the week's card at the top of the screen has the name; a day's title never gives
+way, because the card speaks for that day's node); then both; then, at the level's end, the last words of its line,
+which becomes "Terminaste las 8 semanas. Sigue el examen de nivel." (the Examen tab says the rest by standing
+there); and only where none of those is enough, the line that says what opens next, which Progreso says too. It
+gives up as little as names every day, and where no choice names every day, the first of these that leaves the
+fewest unnamed. Its doors never give way: the four doors and the gold tile of a mini exam that is open. The
+mission's row of a day sealed today is drawn where every name the card keeps
+without it is kept with it ("MIENTRAS TANTO", the week's name and the last words of the level's end line may give
+way to it; a line whole never does). No door of 44 px fits beside the four doors, so where the row would still
+cover a name it is not drawn on this card, and the mission stays where it always is: on the page of the day that
+was sealed, which its stamp on the path opens, with «Copiar» and «Lo usé».
+`tools/smoke-boards.mjs` reckons this card as it reckons the callout: every unit of the six levels served as if
+written to each of its days and whole (364 ends of the written path), at rest, with a review waiting, with the
+mission of the day sealed today, with a mini exam open, with both, and on a day of return with and without a mini
+exam; it prints what gives way in how many, and fails when a day is left unnamed at rest, when the mission's row
+costs a name, or when a level that has lessons leaves a day unnamed with a mini exam open. As the titles stand
+today: at rest every day is named in all 364 ("MIENTRAS TANTO" gives way in 8, the week's name in 2, the line in
+1); the mission's row is drawn in 317 and kept by the day's page in 47; with a mini exam open (188 ends) every day
+is named in A1, A2, B1 and B2, and 8 names stay out in 7 ends of three weeks whose long titles nothing shorter
+holds (C1 week 5, C2 weeks 4 and 6: levels with nothing written yet, whose titles are the syllabus's). In A1 as
+it is written the browser finds the same (`check/flows-test.js`, step W2e, measures each written week served as
+if written to each of its days): at rest nothing gives way; the mission's row is drawn in all but one end (week 5
+written to its first day); with a mini exam open every day is named, and the mission's row is then left to the
+day's page.
+What this does not reach: the two tall callouts with the greeting's buttons ("¡Volviste!" over a day or a test:
+after a week or more away with a review waiting, three or four of the six days stay unnamed in A1's first four
+weeks; after fewer days, one or two), which are as they were; and the greeting on the card where the written path
+ends, which keeps all it shows: without a mini exam it names every day in A1 as it is written (in the six levels,
+14 of the 364 ends leave one name out), and with a mini exam open it leaves 28 names out in A1's 22 such ends
+today (179 in 142 of the 188 in the six levels). The smoke tool prints these counts and the weeks they fall in.
 
 **Today**: Yaoki's layout. Header "Semana 1 · Día 4" (derive from `app.session`, not the id). Kicker "HOY · TRES LECCIONES"
 ("SIGUIENTE · TRES LECCIONES" for a day opened ahead of its date) and, while the day is still to do or under way, about how

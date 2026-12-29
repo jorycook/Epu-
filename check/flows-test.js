@@ -132,7 +132,12 @@
 //      and without a review waiting, on one session a day and on two: on the path, or at the foot of the callout
 //      that covers its label; the callout between the arrows and the test node, no label drawn under it, no name
 //      cut, its doors 44 px) and with a week of long titles served in the level data's place (the review's door
-//      beside the button); Progreso's ñandutí as the door to the level's map (its units, lines and marks worked out
+//      beside the button); the card where the written path ends (W2e: the level served as if written to each day
+//      of each written week, and whole: every day named at rest and with a review waiting, its four doors in one
+//      row, 44 px, their words whole and clear of the border; the mission of a day sealed today as a row where it
+//      costs no name, and on the day's own page where it would; a mini exam open; the greeting after days away,
+//      which keeps all it shows, with the names it has no room for counted); Progreso's ñandutí as the door to
+//      the level's map (its units, lines and marks worked out
 //      from the course, its wording as written here; it fits a 390 x 844 and a 375 x 667 screen; the system's back;
 //      a sealed day opened from it; no Guarani inside an aria-label); the notebook's three segments («Errores»;
 //      «Mis palabras», every word with its speaker by the one pattern of the clips: playing, silent, its sound
@@ -327,7 +332,8 @@
 //   line of the minutes each of its parts took, which is where these come from. With ONLY=K, STEPS=K3,K5 runs the steps of
 //   part K whose names begin that way, with ONLY=L, STEPS=L2,L5 those of part L, with ONLY=R, STEPS=R9,R11 those
 //   of part R and with ONLY=P, STEPS=P2,P5 those of part P; a number is a step's whole number, so STEPS=L1 is the
-//   step L1 alone, without L10 and those after it.)
+//   step L1 alone, without L10 and those after it. With ONLY=W, STEPS=W2e runs the card where the written path
+//   ends alone, in about two minutes.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails; 3 when every check that ran
 // passed but a group of checks could not be run (docs/ of a published build cannot be read from this clone's history:
 // a shallow clone, or no git): such a run says «FLOWS TEST INCOMPLETE» and is no pass; 2 when the run itself broke.
@@ -1894,7 +1900,7 @@ async function partH(browser) {
   check(/Volver/.test(onward) && !/A la semana/.test(onward), `after the last written week the button offers no week that is not written (it reads «${onward}»)`, onward);
   await tap(page, { sel: '#gn-stage a[href="Main.dc.html"]:has-text("Volver")' }, 700);
   /* the learner stays on the last week done; the callout names the week after it, the only one not written */
-  const waits = (t) => (t.match(/La semana (\d+) se abre cuando esté escrita/) || [])[1];
+  const waits = (t) => (t.match(/La semana (\d+) se está escribiendo\./) || [])[1];
   const atEnd = async (label) => {
     const t = await text(page);
     const here = (t.match(/Semana (\d+) de \d+/) || [])[1];
@@ -2330,7 +2336,7 @@ async function partI(browser) {
     await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ v: FORM, started: true, level: 'A1', plan: { start: iso(-7 * W.last), target: null, pace: 'fit', minutes: 30 }, done: W.done, tests, seen: [iso(-6)] })]);
     await go(page, '');
     let h = await look(page, 'Main at the end of the written path', { expect: 'Main', shot: 'I15-main-end' });
-    const links = await page.evaluate(() => [...document.querySelectorAll('#gn-stage [aria-labelledby="mientras-tanto"] a')].map((a) => a.getAttribute('href')));
+    const links = await page.evaluate(() => [...document.querySelectorAll('#gn-stage [role="group"][aria-label="Mientras tanto"] a')].map((a) => a.getAttribute('href')));
     check(await has(page, 'MIENTRAS TANTO') && links.join() === 'Notebook.dc.html,Leer.dc.html,Escribir.dc.html,Hablar.dc.html', 'Main, with every written session done: the card leads to the notebook and to Leer, Escribir and Hablar', links);
     /* the card is as tall as its lines make it and stands on the floor the path keeps above the week-test node. Its
        small print is drawn 17.4 px a line and was reckoned at 17: with two such lines the card ended 0.8 px low,
@@ -2340,7 +2346,7 @@ async function partI(browser) {
     /* the mini exam of the weeks done is open and not taken: the card names it, above what there is to do meanwhile */
     const miniRow = page.locator('#gn-stage a[href="ExamTab.dc.html"][aria-label^="Mini examen"]');
     check(W.minis[0].ready && (await miniRow.count()) === 1 && (await miniRow.getAttribute('aria-label')) === 'Mini examen 1: 20 preguntas, 20 minutos. Abrir la pestaña Examen' && await has(page, '20 preguntas · 20 min'), 'Main, where the written path ends: the card names the mini exam that is open', await miniRow.count());
-    await tap(page, { sel: '#gn-stage [aria-labelledby="mientras-tanto"] a[href="Leer.dc.html"]' }, 700);
+    await tap(page, { sel: '#gn-stage [role="group"][aria-label="Mientras tanto"] a[href="Leer.dc.html"]' }, 700);
     h = await look(page, 'Main → Leer', { expect: 'Leer' });
     check((await saved(page)).seen.join() === [iso(-6), iso(0)].join(), 'opening a practice section makes today a day with study', (await saved(page)).seen);
     /* a practice section closes to the door it was opened through: its own way out asks for Progreso, once its only
@@ -2348,8 +2354,8 @@ async function partI(browser) {
     const level = () => page.waitForFunction(() => !((history.state && history.state.gn) || 0), null, { timeout: 3000 }).catch(() => {});
     await tap(page, { aria: 'Cerrar la lectura' }, 600);
     await level();
-    check((await screenOf(page)) === 'Main' && await has(page, 'MIENTRAS TANTO') && (await depthOf(page)) === 0, 'Leer, opened from the week path, closes to the week path (not to Progreso), and leaves nothing in the history', [await screenOf(page), await depthOf(page)]);
-    await tap(page, { sel: '#gn-stage [aria-labelledby="mientras-tanto"] a[href="Leer.dc.html"]' }, 700);
+    check((await screenOf(page)) === 'Main' && (await page.locator('#gn-stage [role="group"][aria-label="Mientras tanto"] a').count()) === 4 && (await depthOf(page)) === 0, 'Leer, opened from the week path, closes to the week path and its four doors (not to Progreso), and leaves nothing in the history', [await screenOf(page), await depthOf(page)]);
+    await tap(page, { sel: '#gn-stage [role="group"][aria-label="Mientras tanto"] a[href="Leer.dc.html"]' }, 700);
     const inLeer = [await screenOf(page), await depthOf(page)];
     await sysBack(page);
     await level();
@@ -2424,7 +2430,7 @@ async function partI(browser) {
     s = await saved(page);
     check(s.tests[mini.id] && s.tests[mini.id].score === 20 && Object.keys(s.tests).length === W.tests.length + 1, 'reopened: the mini exam\'s result is kept with the week tests', Object.keys(s.tests));
     check((await page.locator('#gn-stage a[aria-label^="Día 7, prueba de la semana, hecha"]').count()) === 1, 'reopened: the week path is as it was', await controls(page));
-    check((await page.locator('#gn-stage a[aria-label^="Mini examen"]').count()) === 0 && await has(page, 'MIENTRAS TANTO'), 'Main: once the mini exam is taken its row is gone, and the links stay', await controls(page));
+    check((await page.locator('#gn-stage a[aria-label^="Mini examen"]').count()) === 0 && (await page.locator('#gn-stage [role="group"][aria-label="Mientras tanto"] a').count()) === 4, 'Main: once the mini exam is taken its tile is gone, and the four doors stay (the words «MIENTRAS TANTO» over them may give way to a day\'s name: the group keeps that name, and part W measures the card)', await controls(page));
     await toTab(page, 'Progreso');
     check(!(await has(page, 'Sigue: Mini examen')) && await has(page, 'El próximo día se abre cuando esté escrito.'), 'Progreso: the mini exam taken, the next step waits for the next day to be written', (await text(page)).slice(0, 500));
     check(await has(page, 'Palabras') && (await page.locator('#gn-stage [aria-label^="Palabras: ' + 5 * W.tests.length + ' de ' + 6 * W.tests.length + '"]').count()) === 1, 'Progreso counts the week tests by area, not the mini exam (its questions are theirs)', await page.evaluate(() => [...document.querySelectorAll('#gn-stage [role="img"][aria-label^="Palabras"]')].map((e) => e.getAttribute('aria-label'))));
@@ -7170,6 +7176,219 @@ async function partW(browser) {
     };
   });
 
+  /* W2e: the card where the written path ends. Nothing written is left to do, so the callout has no button: it says
+     what was done last and what opens next, and offers the notebook and the three practice sections, four doors in
+     one row. A learner who has finished everything looks at it for weeks, so it is measured like the callout that
+     opens a day, in every week that is written today: the level's data is served cut after day d of unit u (each
+     day in turn, and the week whole with its test), nothing made up, and everything written there is done.
+       at rest (and with a review waiting, which changes the notebook's door and nothing else): every day of the
+       week shows its name, on the path or at the card's foot; the card stays between the arrows and the week test's
+       node and covers no label that is drawn; the four doors stand in one row, each 44 px, inside the card, their
+       words whole;
+       with the mission of the day sealed today: the same, and the mission's row is drawn where it costs no name
+       (44 px, «Misión de hoy · Una frase del día 6») or it is not drawn, and then the day's own page has it;
+       with a mini exam open and not taken (from the week whose test opens it on): the same, with the gold tile;
+       after days away: the greeting («¡Volviste!») keeps all it shows, and the names it has no room for are counted.
+     (tools/smoke-boards.mjs reckons the same over every unit of the six levels.) STEPS=W2e runs this step alone */
+  const endCard = async () => {
+    part = 'W2e the card where the written path ends';
+    const facts = await page.evaluate(() => {
+      const C = window.gnCourse;
+      C.setLevel('A1');
+      return { minis: C.minis('A1').map((x) => ({ id: x.id, n: x.n, units: x.units, after: x.after, ready: x.ready, size: x.items.length, min: Math.round(x.seconds / 60) })), names: C.units().map((u) => ({ n: u.n, name: C.plain(u.gn || u.es || '') })) };
+    });
+    let cut = null;
+    const file = '**/assets/gn-course-a1.js';
+    await page.route(file, async (route) => {
+      const res = await route.fetch();
+      const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => {
+        const data = JSON.parse(json);
+        if (cut) data.units.forEach((x) => {
+          if (x.n < cut.u) return;
+          const keep = x.n === cut.u ? Math.min(cut.d, 6) : 0;
+          x.days = x.days.map((dd, i) => (i < keep ? dd : { title: dd.title }));
+          if (!(x.n === cut.u && cut.d === 7)) x.test = [];
+        });
+        return pre + JSON.stringify(data) + ';\n';
+      });
+      await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+    });
+    /* the card's own doors and words, in the design's pixels */
+    const cardFacts = () => page.evaluate(() => {
+      const g = document.querySelector('#gn-stage [role="group"][aria-label="Semanas del nivel"]');
+      const path = g.parentElement;
+      const p = path.getBoundingClientRect();
+      const k = p.height / path.offsetHeight;
+      const box = (el) => { const r = el.getBoundingClientRect(); return { top: (r.top - p.top) / k, bottom: (r.bottom - p.top) / k, left: (r.left - p.left) / k, right: (r.right - p.left) / k }; };
+      const card = [...path.querySelectorAll('div')].find((el) => el.style.position === 'absolute' && el.style.left === '150px' && el.style.width === '224px');
+      if (!card) return null;
+      const spill = (a) => { const r = a.getBoundingClientRect(); return Math.max(0, ...[...a.querySelectorAll('span')].filter((sp) => !sp.children.length || [...sp.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())).map((sp) => { const q = sp.getBoundingClientRect(); return Math.max(r.left - q.left, q.right - r.right, r.top - q.top, q.bottom - r.bottom) / k; })); };
+      /* how much air a door's words keep, left and right, inside its border (the least of them, in px) */
+      const air = (a) => { const r = a.getBoundingClientRect(); const b = parseFloat(getComputedStyle(a).borderLeftWidth) || 0; return Math.min(...[...a.querySelectorAll('span')].filter((sp) => !sp.children.length).map((sp) => { const q = sp.getBoundingClientRect(); return Math.min(q.left - r.left, r.right - q.right) / k - b; })); };
+      const door = (a) => Object.assign(box(a), { href: a.getAttribute('href'), name: a.getAttribute('aria-label') || '', text: a.innerText.replace(/\s+/g, ' ').trim(), spill: spill(a), air: air(a), sizes: [...a.querySelectorAll('span')].filter((sp) => !sp.children.length).map((sp) => parseFloat(getComputedStyle(sp).fontSize)), gn: [...a.querySelectorAll('[lang="gn"]')].map((x) => x.textContent.trim()).join(' ') });
+      const group = card.querySelector('[role="group"][aria-label="Mientras tanto"]');
+      return {
+        tiles: group ? [...group.querySelectorAll('a')].map(door) : [],
+        mini: [...card.querySelectorAll('a[href="ExamTab.dc.html"]')].map(door),
+        links: card.querySelectorAll('a').length,
+        text: card.innerText.replace(/\s+/g, ' ').trim(),
+        /* the card's own lines: its words outside its doors and outside the names at its foot */
+        lines: [...card.querySelectorAll('div')].filter((el) => !el.closest('a') && !el.closest('[role="list"]') && !el.closest('[role="group"]') && !el.querySelector('div')).map((el) => el.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean),
+      };
+    });
+    const ends = [];
+    for (const u of K.whole) for (let d = 1; d <= 7; d++) ends.push({ u, d });
+    const doneAt = (u, d) => {
+      const done = {};
+      const tests = {};
+      K.sessions.forEach((s) => { if (s.unit < u || (s.unit === u && (s.kind === 'test' ? d === 7 : s.day <= Math.min(d, 6)))) { if (s.kind === 'test') tests[s.id] = result(s.unit, 14 + (s.unit % 5)); else done[s.id] = full; } });
+      return { done, tests };
+    };
+    /* the mini exams open at such an end: their units' tests written and the last of them taken */
+    const openAt = (u, d) => facts.minis.filter((x) => x.ready && x.units.every((n) => n < u || (n === u && d === 7)));
+    const waiting = K.drill.slice(0, 3).map((src, k) => ({ src, wrong: 'x', at: Date.now() - (k + 1) * DAY, step: 0, due: iso(0) }));
+    const yesterday = '&seen=' + enc([iso(-1)]);
+    const sealedNow = (id) => '&sealed=' + enc({ id, on: iso(0) }) + '&seen=' + enc([iso(-1), iso(0)]);
+    const load = async (url) => {
+      await page.goto(BASE + url);
+      await page.waitForSelector('#gn-stage [role="group"][aria-label="Semanas del nivel"]', { timeout: 10000 });
+      await page.waitForTimeout(120);
+      return [await pathFacts(page), await cardFacts()];
+    };
+    /* the card as it stands: its box to a tenth of a pixel, the names at its foot, its own lines */
+    const shape = (f, c) => JSON.stringify([['top', 'bottom', 'left', 'right'].map((x) => Math.round(f.card[x] * 10) / 10), f.rows.map((r) => r.text), c.lines]);
+    const HREFS = 'Notebook.dc.html,Leer.dc.html,Escribir.dc.html,Hablar.dc.html';
+    /* the line that says what opens next; at the level's end it may stop before «, en la pestaña Examen» (SHORT) */
+    const OPENS = /^(La semana \d+ se está escribiendo\.|El día \d se está escribiendo\.|La prueba se está escribiendo\.|Terminaste la(s \d+)? semanas?\. Sigue el examen de nivel(, en la pestaña Examen)?\.)$/;
+    const SHORT = /Sigue el examen de nivel\.$/;
+    const kinds = {};
+    const kindOf = (name) => kinds[name] || (kinds[name] = { seen: 0, bad: [], rows: 0, head: 0, title: 0, note: 0, cut: 0, drawn: 0, lost: 0, lostIn: new Set() });
+    /* what is wrong with the card in a state, said into its kind's list. o: mini (the exam open), mission (the day
+       sealed today), back (after days away), waits (how many wait in the notebook) */
+    const judgeEnd = (where, e, f, c, o) => {
+      const k = kindOf(o.kind);
+      const bad = k.bad;
+      k.seen += 1;
+      if (!f || !f.card || !c) { bad.push(where + ': no card'); return; }
+      k.rows += f.rows.length;
+      const whole = e.d === 7;
+      const titles = daysOf(e.u).map((s) => s.title);
+      const weekName = (facts.names.filter((x) => x.n === e.u)[0] || {}).name || '';
+      const said = { head: c.lines.includes('MIENTRAS TANTO'), title: c.lines.includes(o.back ? '¡Volviste!' : whole ? weekName : titles[Math.min(6, e.d) - 1]), note: c.lines.some((x) => OPENS.test(x)) };
+      if (!said.head) k.head += 1;
+      if (!said.title) k.title += 1;
+      if (!said.note) k.note += 1;
+      if (c.lines.some((x) => OPENS.test(x) && SHORT.test(x))) { k.cut += 1; if (o.back) bad.push(where + ': the greeting cuts the level\'s end line short: ' + c.lines.join(' | ')); }
+      const kicker = o.back ? "Opu'ã · Se levantó" : whole ? 'SEMANA ' + e.u + ' · COMPLETA' : 'DÍA ' + e.d + ' · LISTO';
+      if (c.lines[0] !== kicker) bad.push(where + ': the card opens with «' + c.lines[0] + '», not «' + kicker + '»');
+      if (!whole && !o.back && !said.title) bad.push(where + ': the card does not say its day\'s name: ' + c.lines.join(' | '));
+      if (o.back && !(said.head && said.title && said.note)) bad.push(where + ': the greeting does not keep all it shows: ' + c.lines.join(' | '));
+      if (f.cta.length || f.review.length) bad.push(where + ': the card has a button to a session, or the review\'s row');
+      /* the four doors: one row, each 44 px, inside the card, apart, their words whole and inside them */
+      if (c.tiles.map((x) => x.href).join() !== HREFS) bad.push(where + ': the doors lead to ' + c.tiles.map((x) => x.href).join());
+      const doors = c.tiles.concat(c.mini, f.mission);
+      const small = doors.filter((x) => x.bottom - x.top < 43.5 || x.right - x.left < 43.5 || x.top < f.card.top || x.bottom > f.card.bottom || x.left < f.card.left + 1.5 || x.right > f.card.right - 1.5);
+      if (small.length) bad.push(where + ': a door of the card is under 44 px, or outside it: ' + small.map((x) => x.text + ' ' + (x.right - x.left).toFixed(1) + 'x' + (x.bottom - x.top).toFixed(1)).join(' | '));
+      const spilt = doors.filter((x) => x.spill > 0.5);
+      if (spilt.length) bad.push(where + ': a door\'s words run past its edge: ' + spilt.map((x) => x.text + ' by ' + x.spill.toFixed(1) + ' px').join(' | '));
+      /* the four doors are narrow: their words keep 1.5 px of air from the border on each side, and none is under 11 px */
+      const tight = c.tiles.filter((x) => !(x.air >= 1.5) || x.sizes.length !== 2 || x.sizes.some((z) => z < 11));
+      if (tight.length) bad.push(where + ': a door\'s words touch its border, or are under 11 px: ' + tight.map((x) => x.text + ' (air ' + (x.air || 0).toFixed(1) + ' px, ' + x.sizes.join(' and ') + ' px)').join(' | '));
+      if (c.tiles.some((x) => Math.abs(x.top - c.tiles[0].top) > 0.5) || c.tiles.some((x, i) => i > 0 && x.left < c.tiles[i - 1].right + 1.5)) bad.push(where + ': the four doors are not one row, or two of them touch ' + JSON.stringify(c.tiles.map((x) => [Math.round(x.left), Math.round(x.right), Math.round(x.top)])));
+      doors.forEach((a, i) => doors.slice(i + 1).forEach((b2) => { if (Math.abs(a.top - b2.top) > 0.5 && a.bottom > b2.top - 3 && b2.bottom > a.top - 3) bad.push(where + ': two doors of the card overlap ' + JSON.stringify([a.text, b2.text])); }));
+      const nb = c.tiles[0] || { text: '', name: '' };
+      const line = o.waits > 9 ? o.waits + ' hoy' : o.waits ? o.waits + ' para hoy' : 'repaso';
+      if (nb.text !== 'Cuaderno ' + line) bad.push(where + ': the notebook\'s door reads «' + nb.text + '», not «Cuaderno ' + line + '»');
+      if (c.tiles.slice(1).map((x) => x.text).join(' | ') !== "Emoñe'ẽ Leer | Ehai Escribir | Eñe'ẽ Hablar" || c.tiles.slice(1).map((x) => x.gn).join(' | ') !== "Emoñe'ẽ | Ehai | Eñe'ẽ") bad.push(where + ': the three practice doors read ' + c.tiles.slice(1).map((x) => x.text + ' (gn: ' + x.gn + ')').join(' | '));
+      /* the gold tile of the mini exam that is open */
+      if (c.mini.length !== (o.mini ? 1 : 0)) bad.push(where + ': ' + c.mini.length + ' doors to a mini exam');
+      else if (o.mini && (c.mini[0].name !== 'Mini examen ' + o.mini.n + ': ' + o.mini.size + ' preguntas, ' + o.mini.min + ' minutos. Abrir la pestaña Examen' || c.mini[0].text !== 'Mini examen ' + o.mini.n + ' ' + o.mini.size + ' preguntas · ' + o.mini.min + ' min')) bad.push(where + ': the mini exam\'s door reads «' + c.mini[0].text + '» and is named «' + c.mini[0].name + '»');
+      /* the mission's row: drawn whole, or not at all */
+      if (f.mission.length > (o.mission ? 1 : 0)) bad.push(where + ': ' + f.mission.length + ' doors to a mission');
+      if (f.mission.length === 1) {
+        k.drawn += 1;
+        const m = f.mission[0];
+        if (m.name !== 'Misión de hoy: usar con alguien una frase del día ' + o.mission.day + '. Abrir ese día' || m.text !== 'Misión de hoy Una frase del día ' + o.mission.day) bad.push(where + ': the mission\'s row reads «' + m.text + '» and is named «' + m.name + '»');
+      }
+      if (c.links !== doors.length) bad.push(where + ': the card holds ' + c.links + ' links for ' + doors.length + ' doors');
+      if (f.card.top < f.pill.bottom + 3.5 || f.card.bottom > f.testTop - 3.5) bad.push(where + ': the card is not between the arrows and the test node ' + JSON.stringify(f.card));
+      const under = f.labels.filter((l) => l.bottom > f.card.top + 0.5 && l.top < f.card.bottom - 0.5 && l.right > f.card.left);
+      if (under.length) bad.push(where + ': a label is drawn under the card: ' + under.map((l) => l.text).join(' | '));
+      if (f.rows.some((r) => r.cut > 0)) bad.push(where + ': a name is cut short at the card\'s foot: ' + f.rows.filter((r) => r.cut > 0).map((r) => r.text).join(' | '));
+      if (f.rows.some((r) => !/^Día \d, (sellado|bloqueado|en preparación)$/.test(r.name))) bad.push(where + ': a row\'s disc does not say its day: ' + f.rows.map((r) => r.name).join(' | '));
+      const lost = titles.map((t, i) => (f.text.includes(t) ? 0 : i + 1)).filter(Boolean);
+      if (lost.length) { k.lost += lost.length; k.lostIn.add(e.u); if (!o.back) bad.push(where + ': no name for day ' + lost.join(', ')); }
+      if (!f.text.includes('Prueba de la semana')) bad.push(where + ': the week test is not named');
+    };
+    let undrawn = null;
+    let shots = 0;
+    for (const e of ends) {
+      cut = e;
+      const st = doneAt(e.u, e.d);
+      const open = openAt(e.u, e.d);
+      const where = `week ${e.u}, ${e.d === 7 ? 'whole' : 'written to day ' + e.d}`;
+      const sealed = K.sessions.filter((x) => x.id === sidOf(e.u, Math.min(6, e.d)))[0];
+      const mission = sealed && sealed.mission ? { day: sealed.day, id: sealed.id } : null;
+      const withMinis = (mini) => { const tests = Object.assign({}, st.tests); open.forEach((x, i) => { if (!(mini && i === 0)) tests[x.id] = { id: x.id, score: 18, of: 20, used: 700, at: Date.now() - DAY }; }); return { done: st.done, tests }; };
+      /* at rest, and with a review waiting: the same card, the notebook's door saying how much */
+      let [f, c] = await load(hook('Main', withMinis(false), yesterday));
+      judgeEnd(where + ', at rest', e, f, c, { kind: 'rest', waits: 0 });
+      const rest = f && f.card && c ? shape(f, c) : '';
+      if (e.u === K.whole[K.whole.length - 1] && e.d === 7) await shot(page, 'W23-path-ends-at-rest');
+      if (waiting.length) {
+        [f, c] = await load(hook('Main', withMinis(false), yesterday + '&m=' + enc(waiting)));
+        judgeEnd(where + ', a review waiting', e, f, c, { kind: 'review', waits: waiting.length });
+        if (f && f.card && c && shape(f, c) !== rest) kindOf('review').bad.push(where + ', a review waiting: the card is not the one at rest: ' + shape(f, c) + ' for ' + rest);
+      }
+      if (mission) {
+        [f, c] = await load(hook('Main', withMinis(false), sealedNow(mission.id)));
+        judgeEnd(where + ', the mission of ' + mission.id, e, f, c, { kind: 'mission', waits: 0, mission });
+        if (f && f.mission.length === 1 && shots < 1 && e.d === 7) { shots += 1; await shot(page, 'W24-path-ends-mission-row'); }
+        if (f && !f.mission.length && !undrawn) undrawn = { e, mission, url: hook('Main', withMinis(false), sealedNow(mission.id)) };
+      }
+      if (open.length) {
+        const o = { kind: 'mini', waits: 0, mini: open[0] };
+        [f, c] = await load(hook('Main', withMinis(true), yesterday));
+        judgeEnd(where + ', a mini exam open', e, f, c, o);
+        if (e.u === K.whole[K.whole.length - 1] && e.d === 7) await shot(page, 'W25-path-ends-mini-exam');
+        if (mission) {
+          [f, c] = await load(hook('Main', withMinis(true), sealedNow(mission.id)));
+          judgeEnd(where + ', a mini exam open, the mission of ' + mission.id, e, f, c, { kind: 'both', waits: 0, mini: open[0], mission });
+        }
+        [f, c] = await load(hook('Main', withMinis(true), '&seen=' + enc([iso(-4)])));
+        judgeEnd(where + ', a mini exam open, back after days away', e, f, c, { kind: 'backMini', waits: 0, mini: open[0], back: true });
+      }
+      [f, c] = await load(hook('Main', withMinis(false), '&seen=' + enc([iso(-4)])));
+      judgeEnd(where + ', back after days away', e, f, c, { kind: 'back', waits: 0, back: true });
+      if (e.u === K.whole[K.whole.length - 1] && e.d === 7) await shot(page, 'W26-path-ends-greeting');
+    }
+    const R = kindOf('rest');
+    const V = kindOf('review');
+    const M = kindOf('mission');
+    const X = kindOf('mini');
+    const B = kindOf('both');
+    const G = kindOf('back');
+    const GM = kindOf('backMini');
+    const gave = (k) => `«MIENTRAS TANTO» gave way in ${k.head}, the week's name in ${k.title}, the line that says what opens next in ${k.note}` + (k.cut ? ` (and the level's end line stops before «, en la pestaña Examen» in ${k.cut})` : '');
+    check(R.bad.length === 0 && R.seen === ends.length && R.rows > 0, `where the written path ends (each of the ${K.whole.length} written weeks served as if written to each of its days, and whole: ${R.seen} ends), at rest: every day of the week shows its name, on the path or at the card's foot (${R.rows} rows); the card stays between the arrows and the week test's node and covers no label; its four doors stand in one row, each 44 px or more each way, inside it, their words whole, 11 px or more and clear of the door's border («Cuaderno · repaso», «Emoñe'ẽ · Leer», «Ehai · Escribir», «Eñe'ẽ · Hablar»); ${gave(R)}`, R.bad.slice(0, 8));
+    check(V.bad.length === 0 && V.seen === (waiting.length ? ends.length : 0), `with ${waiting.length} waiting in the notebook the card is the same one in each of them, and the notebook's door says «${waiting.length} para hoy»`, V.bad.slice(0, 8));
+    check(M.bad.length === 0 && M.seen > 0, `with the mission of the day sealed today (${M.seen} ends whose last day has one): every day still shows its name; the mission's row is drawn in ${M.drawn} (44 px, inside the card, «Misión de hoy · Una frase del día 6» with its own day) and in the other ${M.seen - M.drawn} it is not drawn`, M.bad.slice(0, 8));
+    if (undrawn) {
+      cut = undrawn.e;
+      await load(undrawn.url);
+      await tap(page, { sel: '#gn-stage a[aria-label="Día ' + undrawn.mission.day + ', sellado. Abrilo de nuevo"]' }, 700);
+      const dayPage = await text(page);
+      check((await screenOf(page)) === 'Today' && dayPage.includes('Semana ' + undrawn.e.u + ' · Día ' + undrawn.mission.day) && /MISIÓN DE HOY/.test(dayPage), `where the row is not drawn (week ${undrawn.e.u}, ${undrawn.e.d === 7 ? 'whole' : 'written to day ' + undrawn.e.d}) the day's own page keeps the mission: its stamp on the path opens it`, dayPage.slice(0, 200));
+    } else pass('the mission\'s row is drawn at every end of the written path: there is no state to open the day\'s page from');
+    if (X.seen) {
+      check(X.bad.length === 0 && B.bad.length === 0, `with a mini exam open and not taken (${X.seen} ends, from the week whose test opens it): every day still shows its name, and the gold tile is 44 px, inside the card, «Mini examen 1 · 20 preguntas · 20 min» with its own numbers; ${gave(X)}. With the mission of the day sealed today as well (${B.seen}), its row is drawn in ${B.drawn}, and no name is lost`, X.bad.concat(B.bad).slice(0, 8));
+      check(GM.bad.length === 0 && GM.seen === X.seen, `back after days away with the mini exam open (${GM.seen}): the greeting keeps all it shows (the mark, «¡Volviste!», the line, the gold tile, «MIENTRAS TANTO», the four doors), and ${GM.lost} names in all have no room (weeks ${[...GM.lostIn].join(', ') || 'none'})`, GM.bad.slice(0, 8));
+    } else pass('no mini exam is open at any end of the written path: the gold tile is not looked at');
+    check(G.bad.length === 0 && G.seen === ends.length, `back after days away (${G.seen}): the greeting keeps all it shows, its doors as at rest, and ${G.lost} names in all have no room (weeks ${[...G.lostIn].join(', ') || 'none'})`, G.bad.slice(0, 8));
+    await page.unroute(file);
+  };
+  if (STEPS.length && STEPS.every((x) => x === 'W2e')) { await endCard(); await ctx.close(); return; }
+
   part = 'W1 the week arrows';
   await go(page, hook('Main', at(U, 3)));
   let h = await look(page, 'the week path, week ' + U, { expect: 'Main', how: 'hook' });
@@ -7493,6 +7712,7 @@ async function partW(browser) {
     } else pass('the long week\'s last day or the last day of the week before has no mission: the doors side by side are not looked at');
     await page.unroute(file);
   }
+  await endCard();
 
   part = 'W3 the level\'s map';
   const here = at(U, 3);
@@ -8351,7 +8571,7 @@ async function partN(browser) {
     t = await text(page);
     const chip = await chipOf();
     check(!t.includes('fecha pasada') && chip && chip.h >= 44 && chip.text === chipSays && chipName.test(chip.name), `and the week path, ${when}: its chip, still the door to the plan, says ${told}`, { chip, head: t.slice(0, 120) });
-    check(t.includes(`La semana ${c.W + 1} se abre cuando esté escrita.`) && t.includes(`Semana ${c.W} de ${c.U}`), `and it still says «Semana ${c.W} de ${c.U}» and «La semana ${c.W + 1} se abre cuando esté escrita.»`, t.slice(0, 300));
+    check(t.includes(`La semana ${c.W + 1} se está escribiendo.`) && t.includes(`Semana ${c.W} de ${c.U}`), `and it still says «Semana ${c.W} de ${c.U}» and «La semana ${c.W + 1} se está escribiendo.»`, t.slice(0, 300));
   }
 
   /* one unit still to write */
