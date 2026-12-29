@@ -1,0 +1,314 @@
+{
+  "title": "Decirle a alguien qué hacer: e-",
+  "mission": "a1u08d1.p1.x1",
+  "grammar": {
+    "points": [
+      {
+        "id": "a1u08d1.p1",
+        "form": "eju · eho · ejapo",
+        "gloss": "vení · andá · hacé",
+        "connect": [
+          { "pos": "Para decirle a una persona que haga algo, el verbo empieza con e- en lugar de re-", "rule": "reju → {e}ju · reho → {e}ho · rejapo → {e}japo" },
+          { "pos": "Los verbos con rei- quedan con ei-. Es el Eike de la unidad 1", "rule": "reike → {ei}ke" },
+          { "pos": "Lo demás no cambia: el lugar con -pe, la cosa, y chéve, «a mí» (unidad 5)", "rule": "{E}ho ógape. · {E}me'ẽ chéve pe aranduka." },
+          { "pos": "No es descortés: así se habla en casa y entre amigos. Dos órdenes van una detrás de la otra", "rule": "{Ei}ke, {e}guapy." }
+        ],
+        "examples": [
+          {
+            "gn": "{E}ju ko'ápe.",
+            "es": "Vení acá.",
+            "parts": [["e-", "vos: orden"], ["ju", "venir"], ["ko'ápe", "acá"]]
+          },
+          {
+            "gn": "{Ei}ke, {e}guapy.",
+            "es": "Pasá, sentate.",
+            "parts": [["eike", "pasá, entrá"], ["eguapy", "sentate"]]
+          },
+          {
+            "gn": "{E}me'ẽ chéve pe aranduka.",
+            "es": "Dame ese libro.",
+            "parts": [["e-", "vos: orden"], ["me'ẽ", "dar"], ["chéve", "a mí"], ["pe", "ese"], ["aranduka", "libro"]]
+          },
+          {
+            "gn": "{E}ho ógape.",
+            "es": "Andá a casa.",
+            "parts": [["eho", "andá"], ["ógape", "a casa"]]
+          },
+          {
+            "gn": "Susana: {Ei}ke, Karina. {E}guapy ko'ápe.\nKarina: Aguyje.",
+            "es": "Susana: Pasá, Karina. Sentate acá.\nKarina: Gracias.",
+            "parts": [["eike", "pasá"], ["eguapy", "sentate"], ["ko'ápe", "acá"], ["aguyje", "gracias"]]
+          }
+        ],
+        "watch": {
+          "note": "Reju ko'ápe también es guaraní, pero cuenta: «venís acá». Para pedirlo, la r se va. Dos verbos van aparte. Ere es «decís» y también «decí»: no cambia. Con 'u la orden es He'u!: «comé», «tomá».",
+          "bad": "Reju ko'ápe.",
+          "good": "Eju ko'ápe."
+        }
+      },
+      {
+        "id": "a1u08d1.p2",
+        "form": "peju · peho · peguapy",
+        "gloss": "vengan · vayan · siéntense",
+        "connect": [
+          { "pos": "Para varias personas no hay forma nueva: es la de siempre, con pe- (unidad 2)", "rule": "{pe}ju · {pe}ho · {pe}guapy" },
+          { "pos": "Peju es «ustedes vienen» y también «¡vengan!»: lo dice la situación. Con peho pasa igual", "rule": "Moõpa {pe}ho? · {Pe}ho korapýpe." },
+          { "pos": "A una persona, e-; a varias, pe-. Los verbos de ei- llevan pei- (unidad 5)", "rule": "{E}ju. · {Pe}ju. · {Ei}ke. · {Pei}ke." },
+          { "pos": "Si vos también lo vas a hacer, va ja- o ña-, como en Jaha! y Jakaru! (unidad 2)", "rule": "{Pe}ju, {ja}karu!" }
+        ],
+        "examples": [
+          {
+            "gn": "{Pe}ju ko'ápe.",
+            "es": "Vengan acá.",
+            "parts": [["pe-", "ustedes"], ["ju", "venir"], ["ko'ápe", "acá"]]
+          },
+          {
+            "gn": "{Pei}ke ha {pe}guapy.",
+            "es": "Pasen y siéntense.",
+            "parts": [["peike", "pasen"], ["ha", "y"], ["peguapy", "siéntense"]]
+          },
+          {
+            "gn": "{Pe}hendu!",
+            "es": "¡Escuchen!",
+            "parts": [["pe-", "ustedes"], ["hendu", "escuchar, oír"]]
+          },
+          {
+            "gn": "Mitãnguéra, {pe}ho korapýpe.",
+            "es": "Chicos, vayan al patio.",
+            "parts": [["mitãnguéra", "chicos"], ["peho", "vayan"], ["korapýpe", "al patio"]]
+          },
+          {
+            "gn": "Santiago: {Pe}ju, jakaru!\nAna: Ag̃aite, che ru.",
+            "es": "Santiago: ¡Vengan, comamos!\nAna: Enseguida, papá.",
+            "parts": [["peju", "vengan"], ["jakaru", "comamos"], ["ag̃aite", "enseguida"], ["che ru", "mi papá"]]
+          }
+        ],
+        "watch": {
+          "note": "-kuéra hace el plural de los nombres (unidad 4), y uno se lo quiere poner a eju para hablarles a varios. La orden no lo lleva: a cuántos les hablás lo dice el principio, e- o pe-.",
+          "bad": "Ejukuéra ko'ápe!",
+          "good": "Peju ko'ápe!"
+        }
+      }
+    ],
+    "compare": {
+      "intro": "El mismo verbo con tres comienzos: fijate si la frase cuenta o pide, y a cuántos.",
+      "forms": [
+        { "form": "reju", "tag": "venís: cuenta", "mark": "dot", "gn": "Nde {re}ju che rógape.", "es": "Vos venís a mi casa." },
+        { "form": "eju", "tag": "vení: a una persona", "mark": "dot", "gn": "{E}ju che rógape.", "es": "Vení a mi casa." },
+        { "form": "peju", "tag": "vengan: a varias", "mark": "dot", "gn": "{Pe}ju che rógape.", "es": "Vengan a mi casa." }
+      ],
+      "check": {
+        "id": "a1u08d1.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p1",
+        "q": "Ana le escribe a Rosa: «_Eju_ che rógape ko pyhare.» ¿Qué le dice?",
+        "options": ["Venís a mi casa esta noche.", "Vení a mi casa esta noche.", "Vengan a mi casa esta noche."],
+        "answer": 2,
+        "why": [
+          "Para contar, «venís», el verbo lleva re-: Reju che rógape. Acá la r no está.",
+          "Eju empieza con e-, sin la r de reju: es la orden para una persona. Eju che rógape, «vení a mi casa».",
+          "Para varias personas la orden lleva pe-: Peju che rógape, «vengan a mi casa». Ana le escribe solo a Rosa."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u08d1.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Es la hora de la clase. Ana le dice a su hijo: «^Andá^ a la escuela».)\nAna: Genaro, (   ) mbo'ehaópe.",
+        "options": ["reho", "eha", "peho", "eho"],
+        "answer": 4,
+        "why": [
+          "Reho es «vas»: cuenta lo que hace Genaro. Para pedírselo, el verbo empieza con e-, sin la r.",
+          "La orden sale de reho, la forma de vos, y no de aha, la de «yo»: con vos la raíz de «ir» es ho (unidad 2).",
+          "Peho es para varias personas: «vayan». Ana le habla solo a Genaro.",
+          "Reho sin la r: eho. Genaro, eho mbo'ehaópe: «Genaro, andá a la escuela»."
+        ]
+      },
+      {
+        "id": "a1u08d1.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Rosa llega a la casa de Ana y pide permiso. Ana le dice: «^Pasá^».)\nRosa: Ikatúpa aike?\nAna: (   ), Rosa.",
+        "options": ["Eike", "Reike", "Eke", "Aike"],
+        "answer": 1,
+        "why": [
+          "Reike sin la r: eike, «pasá». Los verbos con rei- quedan con ei-. Es el Eike de la unidad 1.",
+          "Reike es «pasás, entrás»: cuenta. Para pedirlo, la r se va.",
+          "Eke existe, pero es otra cosa: «dormí», de ake (unidad 3). De reike se va solo la r: la i queda.",
+          "Aike es «entro», con ai-, «yo»: es lo que acaba de decir Rosa. Ana le habla a ella."
+        ]
+      },
+      {
+        "id": "a1u08d1.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Empieza la clase. Susana les pide a ^todos los chicos^: «Siéntense».)\nSusana: Mitãnguéra, (   )!",
+        "options": ["eguapy", "oguapy", "peguapy", "eguapykuéra"],
+        "answer": 3,
+        "why": [
+          "Eguapy es para una sola persona: «sentate». Susana les habla a todos los chicos.",
+          "Oguapy cuenta lo que hacen otros: «se sienta» o «se sientan». Susana no cuenta: pide.",
+          "A varias personas, pe-: Mitãnguéra, peguapy!, «chicos, siéntense». Es la misma forma de «ustedes se sientan».",
+          "-kuéra es el plural de los nombres, como en mitãnguéra (unidad 4). La orden no lo lleva: para varios cambia el principio, pe-."
+        ]
+      },
+      {
+        "id": "a1u08d1.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p2",
+        "q": "Santiago ^llama^ a sus nietos, que juegan en el patio: «Tania, Genaro, _peju_!» ¿Qué les dice?",
+        "options": ["Ellos vienen.", "Vengan.", "Yo vengo.", "Vayan."],
+        "answer": 2,
+        "why": [
+          "Para contar de otros el verbo lleva o-: ou, «vienen» (unidad 2). Y Santiago no cuenta: llama.",
+          "Santiago los llama: acá peju es la orden, «vengan». La misma forma, en otra situación, es «ustedes vienen».",
+          "Para hablar de él mismo, Santiago diría aju, con a-.",
+          "«Vayan» es peho, de otro verbo: «ir». Peju es de «venir», como aju y reju."
+        ]
+      },
+      {
+        "id": "a1u08d1.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Hoy vienen visitas. Ana le pide a su hija que limpie su pieza.)\nAna: Tania, ",
+        "after": " nde koty.",
+        "tiles": ["e", "mo", "potĩ"],
+        "bank": [2, 0, 1],
+        "hint": "Es amopotĩ, «limpio» (unidad 6), con otro principio: el de la orden para una persona.",
+        "full": "(Hoy vienen visitas. Ana le pide a su hija que limpie su pieza.)\nAna: Tania, {e}mopotĩ nde koty.",
+        "es": "Ana: Tania, limpiá tu pieza.",
+        "explain": "e- (la orden, para una persona) + mo- («hacer») + potĩ («limpio») = emopotĩ, «limpiá». Es el amopotĩ de la unidad 6 con el principio de la orden: lo demás no cambia."
+      },
+      {
+        "id": "a1u08d1.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la oración",
+        "point": "p2",
+        "join": "sentence",
+        "before": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana:",
+        "after": ".",
+        "tiles": ["Pehendu", "ha", "pemaña"],
+        "bank": [1, 2, 0],
+        "hint": "Las dos órdenes llevan pe-, y entre las dos va ha, «y». Seguí el orden del castellano.",
+        "full": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana: {Pe}hendu ha {pe}maña.",
+        "es": "Susana: Escuchen y miren.",
+        "explain": "Pehendu, «escuchen», y pemaña, «miren»: las dos órdenes llevan pe- porque Susana les habla a todos. Son ehendu y emaña cuando le habla a uno solo. Ha, «y», va entre las dos."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u08d1.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la frase",
+        "point": "p1",
+        "q": "Tania tiene sed y le pide a su mamá: _Dame agua_. ¿Cómo lo dice?",
+        "options": ["Reme'ẽ chéve y.", "Ame'ẽ ndéve y.", "Eme'ẽ chéve y.", "Peme'ẽ chéve y."],
+        "answer": 3,
+        "explain": "Reme'ẽ sin la r: Eme'ẽ chéve y, «dame agua». Chéve es «a mí» (unidad 5). Reme'ẽ chéve y cuenta: «me das agua». Ame'ẽ ndéve y es al revés, «te doy agua». Y Peme'ẽ chéve y se lo pide a varias personas: «denme agua»."
+      },
+      {
+        "id": "a1u08d1.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Llegan Rosa y Moisés a la casa de Ana. Ana les dice a los dos: «Pasen».)\nAna: (   )!",
+        "options": ["Peike", "Eike", "Oike", "Peju"],
+        "answer": 1,
+        "explain": "Ana les habla a dos personas, y la orden lleva pe-. Con los verbos de ei- es pei-: Peike, «pasen». Eike es para una sola persona. Oike cuenta lo que hacen otros: «pasa» o «pasan». Y Peju es de otro verbo: «vengan»."
+      },
+      {
+        "id": "a1u08d1.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la oración",
+        "point": "p1",
+        "join": "sentence",
+        "before": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna:",
+        "after": ".",
+        "tiles": ["Epyta", "ha", "epytu'u"],
+        "bank": [2, 0, 1],
+        "full": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna: Epyta ha epytu'u.",
+        "es": "Ana: Quedate y descansá.",
+        "explain": "Epyta, «quedate», y epytu'u, «descansá»: las dos órdenes empiezan con e- porque Ana le habla solo a Rosa. Son repyta y repytu'u sin la r. Ha, «y», va entre las dos, en el orden del castellano."
+      }
+    ]
+  },
+  "words": {
+    "es": "En la clase de Susana",
+    "intro": "El aula de Susana, un lunes a la mañana. Hay una alumna nueva, Karina, y la profesora le va diciendo qué hacer con el libro. Tocá cada palabra.",
+    "sound": {
+      "focus": "Repaso: la r suave separa reju de eju",
+      "letters": ["r"],
+      "note": "Una sola r suave al principio cambia todo: reju cuenta, «venís»; eju manda, «vení». Es la r de «pero», un solo toque (unidad 2). Los pares de hoy van en frases cortas, para que la r se oiga bien.",
+      "pairs": [
+        ["Nde reju.", "vos venís", "Eju ko'ápe.", "vení acá"],
+        ["Nde reho.", "vos vas", "Eho ógape.", "andá a casa"],
+        ["Nde rejapo.", "vos hacés", "Ejapo chipa.", "hacé chipá"]
+      ]
+    },
+    "words": [
+      { "id": "ehai", "gn": "ehai", "es": "escribí (vos)", "parts": [["e-", "vos: orden"], ["hai", "escribir"]], "note": "«Escribo» es ahai, de un par de la unidad 4. Va sin tilde: el acento cae en la i del final." },
+      { "id": "emonee", "gn": "emoñe'ẽ", "es": "leé", "parts": [["e-", "vos: orden"], ["mo-", "hacer"], ["ñe'ẽ", "hablar"]], "note": "Leer es «hacer hablar» lo escrito, con el mo- de amopotĩ (unidad 6). «Leo» es amoñe'ẽ." },
+      { "id": "ere", "gn": "ere", "es": "decí", "note": "Ere es «decís» y también «decí»: no cambia. Ere chéve: decime." },
+      { "id": "embohovai", "gn": "embohovái", "es": "respondé", "parts": [["e-", "vos: orden"], ["mbohovái", "responder"]], "note": "Con tilde en la a: el acento va ahí y no en la i del final, como en upéi. «Respondo» es ambohovái." },
+      { "id": "eiporavo", "gn": "eiporavo", "es": "elegí (vos)", "parts": [["ei-", "vos: orden"], ["poravo", "elegir"]], "note": "Un verbo de ei-, como eike. Eiporavo peteĩ aranduka: elegí un libro." },
+      { "id": "eheka", "gn": "eheka", "es": "buscá", "parts": [["e-", "vos: orden"], ["heka", "buscar"]], "note": "La h suena, y va k donde el castellano pondría c: e-he-KA. «Busco» es aheka." },
+      { "id": "eipea", "gn": "eipe'a", "es": "abrí (vos)", "parts": [["ei-", "vos: orden"], ["pe'a", "abrir"]], "note": "Otro verbo de ei-, con puso entre la e y la a. «Abro» es aipe'a." },
+      { "id": "emboty", "gn": "emboty", "es": "cerrá", "parts": [["e-", "vos: orden"], ["mboty", "cerrar"]], "note": "Lo contrario de eipe'a. La mb abre la sílaba y al final va la y, la sexta vocal: e-mbo-TY." }
+    ],
+    "spell": ["emonee", "embohovai", "eheka", "eipea"],
+    "check": {
+      "id": "a1u08d1.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Elegí la palabra",
+      "q": "Empieza la clase y Susana le pide a Karina que _abra_ el libro. ¿Qué palabra usa?",
+      "options": ["emboty", "eheka", "emoñe'ẽ", "eipe'a"],
+      "answer": 4,
+      "explain": "Para pedirle a alguien que abra algo se dice eipe'a: Eipe'a pe aranduka, «abrí ese libro». Emboty es lo contrario, «cerrá». Eheka es «buscá» y emoñe'ẽ, «leé»."
+    }
+  },
+  "skill": {
+    "kind": "reading",
+    "es": "En el pizarrón de Susana",
+    "ask": "¿Qué les pide Susana a todos los chicos?",
+    "seconds": 60,
+    "passage": "^Peike ha peguapy^.\nKarina, eju ko'ápe. Ehai nde réra.\nEipe'a pe aranduka. Emoñe'ẽ ha embohovái.\nEheka peteĩ ñe'ẽ ha ere chéve.\nUpéi emboty pe aranduka.",
+    "strategy": "Mirá cómo empieza cada verbo: con pe- la orden es para varios; con e- o con ei-, para una sola persona. Una palabra nueva: ñe'ẽ es «hablar» y también «palabra».",
+    "item": {
+      "id": "a1u08d1.r1",
+      "kind": "choice",
+      "area": "reading",
+      "label": "Buscar el dato",
+      "q": "¿Qué les pide Susana a todos los chicos?",
+      "options": ["Que escriban su nombre.", "Que pasen y se sienten.", "Que abran el libro.", "Que busquen una palabra."],
+      "short": ["Escribir el nombre", "Pasar y sentarse", "Abrir el libro", "Buscar una palabra"],
+      "answer": 2,
+      "why": [
+        "Ehai nde réra, «escribí tu nombre», empieza con e- y viene después de Karina, eju ko'ápe: es para ella sola.",
+        "La primera línea dice Peike ha peguapy: «pasen y siéntense». Los dos verbos llevan pe-: es para todos.",
+        "Eipe'a pe aranduka, «abrí ese libro», lleva ei-: es la orden para una sola persona, Karina.",
+        "Eheka peteĩ ñe'ẽ, «buscá una palabra», empieza con e-: también es para Karina."
+      ],
+      "explain": "Solo la primera línea lleva pe-: Peike ha peguapy, «pasen y siéntense», para toda la clase. Después Susana llama a Karina, Karina, eju ko'ápe, y todo lo que sigue va con e- o con ei-, para ella sola: escribir su nombre, abrir el libro, leer y responder, buscar una palabra y decírsela, y al final cerrar el libro."
+    }
+  }
+}
