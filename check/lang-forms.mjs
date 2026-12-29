@@ -327,6 +327,7 @@ const ADDED = [
   ['lang-hole-that-is-no-dotted-path', 'T15', 'slip', '<span lang="{{ ls[0] }}">{{ a }}</span>', { vals: { ls: ['gn'] } }],
   ['lang-hole-on-a-loop-item-that-is-gn (the run cannot say)', 'T15', 'valid', '<sc-for list="{{ ws }}" as="w" hint-placeholder-count="2"><span lang="{{ w.lang }}">{{ a }}</span></sc-for>', { follow: true, vals: { ws: [{ lang: 'gn' }, { lang: 'gn' }] } }],
   ['lang-hole-on-a-loop-item-that-is-es', 'T15', 'valid', '<sc-for list="{{ ws }}" as="w" hint-placeholder-count="2"><span lang="{{ w.lang }}">{{ a }}</span></sc-for>', { follow: true, vals: { ws: [{ lang: 'es' }, { lang: 'gn' }] } }],
+  ['lang-hole-on-a-loop-item-named-like-a-top-level-value', 'T15', 'slip', '<sc-for list="{{ ws }}" as="w" hint-placeholder-count="1"><span lang="{{ w.lang }}">{{ a }}</span></sc-for><span lang="{{ w.lang }}">{{ b }}</span>', { vals: { ws: [{ lang: 'es' }], w: { lang: 'gn' } } }],
   ['gn-element-inside-a-loop-item-lang', 'T15', 'valid', '<sc-for list="{{ ws }}" as="w" hint-placeholder-count="2"><span lang="{{ w.lang }}"><b lang="gn">{{ a }}</b>{{ w.t }}</span></sc-for>{{ b }}', { follow: true, vals: { ws: [{ lang: 'es', t: 'L1' }] } }],
   // ---- T16: what is never printed
   ['holes-in-attribute-values-only', 'T16', 'valid', '<div lang="es" title="{{ a }}" aria-label="x {{ b }}"><input value="{{ c }}" placeholder="{{ d }}"></div>', F],

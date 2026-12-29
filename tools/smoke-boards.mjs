@@ -241,21 +241,32 @@ if (files.includes('Main.dc.html')) {
 // browser, the reading must give every form the answer written down for it («report», or each hole inside or outside
 // Guarani), and keep on what was seen the four rules of heldToThePage: it reports or it answers as the page has it.
 // So a change of the reading that changes an answer fails here, until the bench is drawn again and the change read.
+// A file that does not hold the forms as they are now (one added, changed or taken out since it was drawn) fails too.
 if (!process.argv.slice(2).length) {
   const off = [];
   let kept = null;
   try { kept = JSON.parse(fs.readFileSync(path.join(ROOT, 'check', 'lang-bench.json'), 'utf8')); } catch (e) { off.push(`the file cannot be read (${String(e && e.message).split('\n')[0]}): node check/lang-bench.mjs --write writes it`); }
   const forms = (kept && kept.forms) || [];
-  if (kept && !forms.length) off.push('the file holds no form');
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  /* the file holds the forms of check/lang-forms.mjs as they are now, each one and no other */
+  if (kept) {
+    try {
+      const { FORMS, VALS } = await import('../check/lang-forms.mjs');
+      const stale = FORMS.filter((f) => { const k = forms.filter((x) => x.id === f.id)[0]; return !k || ['by', 'group', 'kind', 'follow', 'markup', 'vals'].some((key) => !same(k[key], f[key])); }).map((f) => f.id);
+      const gone = forms.filter((x) => !FORMS.some((f) => f.id === x.id)).map((x) => x.id);
+      if (stale.length || gone.length || !same(kept.vals, VALS)) off.push(`the file was not drawn from the forms of check/lang-forms.mjs as they are now (${stale.concat(gone).slice(0, 6).join('; ') || 'the values of the holes differ'}${stale.length + gone.length > 6 ? ' …' : ''}): node check/lang-bench.mjs --write draws it again`);
+    } catch (e) { off.push(`check/lang-forms.mjs cannot be read (${String(e && e.message).split('\n')[0]})`); }
+  }
   const say = (x) => (x.expect === 'report' ? 'a report (' + (x.why || []).join('; ') + ')' : '«' + (Object.keys(x.expect).map((k) => k + ' ' + x.expect[k]).join(', ') || 'no hole printed') + '»' + (x.cannot_say ? ', the run unable to say the lang above ' + x.cannot_say.join(', ') : ''));
   for (const form of forms) {
-    const now = heldToThePage(form, kept.vals);
-    now.faults.forEach((x) => off.push(`${form.id}: ${x}`));
-    if (!same(now.expect, form.expect) || !same(now.why, form.why) || !same(now.cannot_say, form.cannot_say)) off.push(`${form.id}: the bench has ${say(form)}, and the reading answers ${say(now)}\n    ${form.markup}`);
+    try {
+      const now = heldToThePage(form, kept.vals);
+      now.faults.forEach((x) => off.push(`${form.id}: ${x}`));
+      if (!same(now.expect, form.expect) || !same(now.why, form.why) || !same(now.cannot_say, form.cannot_say)) off.push(`${form.id}: the bench has ${say(form)}, and the reading answers ${say(now)}\n    ${form.markup}`);
+    } catch (e) { off.push(`${form && form.id}: the form cannot be read from the file (${String(e && e.message).split('\n')[0]})`); }
   }
-  if (off.length) { bad++; console.log(`tools/board-markup.mjs [check/lang-bench.json]: the reading of markup answers otherwise than the bench in ${off.length} place(s):\n  ` + off.slice(0, 12).join('\n  ') + (off.length > 12 ? '\n  …' : '')); }
-  else console.log(`tools/board-markup.mjs [check/lang-bench.json]: ok (${forms.length} forms, as Chromium ${kept.drawn_with.chromium} built them and the app's runtime drew them: ${forms.filter((x) => x.expect !== 'report').length} answered hole by hole as the page has them, ${forms.filter((x) => x.expect === 'report').length} reported as markup the check does not follow)`);
+  if (off.length) { bad++; console.log(`tools/board-markup.mjs [check/lang-bench.json]: the reading of markup and its bench do not agree (${off.length}):\n  ` + off.slice(0, 12).join('\n  ') + (off.length > 12 ? '\n  …' : '')); }
+  else console.log(`tools/board-markup.mjs [check/lang-bench.json]: ok (${forms.length} forms, as Chromium ${(kept.drawn_with || {}).chromium} built them and the app's runtime drew them: ${forms.filter((x) => x.expect !== 'report').length} answered hole by hole as the page has them, ${forms.filter((x) => x.expect === 'report').length} reported as markup the check does not follow)`);
 }
 console.log(bad ? `\n${bad} problem(s)` : '\nall boards ran');
 if (bad) process.exitCode = 1;
