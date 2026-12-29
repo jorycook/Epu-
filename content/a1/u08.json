@@ -4041,7 +4041,7 @@
    "kind": "choice",
    "area": "vocab",
    "label": "Elegí la palabra",
-   "q": "Santiago apura a Tania: «Vení rápido.»\nSantiago: Eju (   ), Tania!",
+   "q": "Santiago apura a Tania: «¡Vení rápido!»\nSantiago: Eju (   ), Tania!",
    "options": [
     "mbeguekatu",
     "sapy'ami",
@@ -4197,7 +4197,7 @@
    "area": "grammar",
    "label": "Elegí la forma",
    "point": "a1u08d3.p2",
-   "q": "Tomás rompió un plato y Rosa lo mira seria. Él le pide: «No te enojes, mamá.»\nTomás: (   ), che sy!",
+   "q": "Tomás rompió un plato y Rosa lo mira seria. Él le pide: «¡No te enojes, mamá!»\nTomás: (   ), che sy!",
    "options": [
     "Ani repochy",
     "Ani ndepochy",
@@ -4259,14 +4259,14 @@
     "Buscar su libro"
    ],
    "answer": 2,
-   "explain": "Ana escribe Ejogua mbujape ha upéi eho nde ramói rógape: «comprá pan y después andá a la casa de tu abuelo». Upéi es «después»: lo primero es el pan. A Caacupé va Ana, no Genaro: Aha Ka'akupépe, «voy a Caacupé». Y del libro la nota dice otra cosa: que no lo deje en casa."
+   "explain": "La mamá de Genaro escribe Ejogua mbujape ha upéi eho nde ramói rógape: «comprá pan y después andá a la casa de tu abuelo». Upéi es «después»: lo primero es el pan. A Caacupé va ella, no Genaro: Aha Ka'akupépe, «voy a Caacupé». Y del libro la nota dice otra cosa: que no lo deje en casa."
   },
   {
    "id": "a1u08t.16",
    "kind": "choice",
    "area": "reading",
    "label": "Buscar el dato",
-   "q": "¿Qué no tiene que hacer Genaro?",
+   "q": "¿Qué no debe hacer Genaro?",
    "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
    "options": [
     "Comprar pan.",
@@ -4281,14 +4281,14 @@
     "Dejar el libro en casa"
    ],
    "answer": 4,
-   "explain": "Lo que no hay que hacer va con Ani: Ani reheja nde aranduka ógape, «no dejes tu libro en casa». Heja es «dejar». Comprar pan e ir a la casa del abuelo es justo lo que Ana le pide, con e-: ejogua, eho. Y de salir de noche la nota no dice nada: la que vuelve a la noche es Ana."
+   "explain": "Lo que no hay que hacer va con Ani: Ani reheja nde aranduka ógape, «no dejes tu libro en casa». Heja es «dejar». Comprar pan e ir a la casa del abuelo es justo lo que su mamá le pide, con e-: ejogua, eho. Y de salir de noche la nota no dice nada: la que vuelve a la noche es ella."
   },
   {
    "id": "a1u08t.17",
    "kind": "choice",
    "area": "reading",
    "label": "Buscar el dato",
-   "q": "¿Cuándo vuelve Ana?",
+   "q": "¿Cuándo vuelve la mamá de Genaro?",
    "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
    "options": [
     "Esta noche.",
@@ -4303,7 +4303,7 @@
     "Al mediodía"
    ],
    "answer": 1,
-   "explain": "Ana escribe Ajúta ko pyhare: «voy a venir esta noche». Ko pyhare es «esta noche». «Esta tarde» sería ko ka'aru; «mañana», ko'ẽrõ; y «al mediodía», asajepyte."
+   "explain": "La nota la firma Nde sy, «tu mamá»: es de Ana. Escribe Ajúta ko pyhare: «voy a venir esta noche». Ko pyhare es «esta noche». «Esta tarde» sería ko ka'aru; «mañana», ko'ẽrõ; y «al mediodía», asajepyte."
   },
   {
    "id": "a1u08t.18",
