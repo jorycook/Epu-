@@ -122,6 +122,22 @@
 //      one step from the week path); the notice that covers no control and gives way to a sheet; the screens that load
 //      after the first ones, slow (with a way back) or missing, the unit's sound waiting for them, and a first paint
 //      that says so when the app cannot load.
+//   M  Guarani is marked as Guarani on a day in preparation. A day that is not written has a state of its own on five
+//      boards: Teach, Compare, Build and Words say «En preparación» and a line that names the day by its title, and
+//      the day's page has that title as its heading. The title is Spanish that may quote Guarani, and each board
+//      draws it in the pieces of gnCourse.mixed, the Guarani inside lang="gn". No page of the app reaches that state
+//      with a day to name: the engine hands a screen written days only, and in a level with nothing written it hands
+//      none (the part's first step says so on the app's own pages, in A1 served as if nothing of it were written).
+//      So each board is stood on the day as tools/smoke-boards.mjs stands it, the session put by hand into the view
+//      the engine gives, and is drawn in the app's page by the app's own runtime, from the template the build made
+//      of it (Build is no screen of the app: it is defined there from the canvas's file, as the build defines a
+//      screen). On every study day of that level whose title quotes Guarani (the days and the pieces of their titles
+//      are read from the page's course; with no such day the part fails), and on each of the five boards: the page
+//      says «En preparación» and one line of it reads as the board's sentence with the title in it; every text node
+//      of the page that holds a Guarani piece of the title has Guarani as its nearest lang (gn, or a tag that begins
+//      gn-), and the Spanish of the line has not; and no aria-label holds the title's Guarani. This is the check of
+//      the pages: tools/smoke-boards.mjs reads the boards' markup without drawing it, and leaves a loop's own holes
+//      out. (ONLY=M runs this part alone, in under a minute.)
 //   W  finding your way, and words: the week path's arrows (a week ahead, locked, every day with its name; a week
 //      behind, its stamps a way back into its days; «Hoy», which leads to the week of the day that is next; the
 //      Camino tab; the level's last week); a sealed day looked at again, from the map or a stamp, moves nothing,
@@ -7064,6 +7080,171 @@ async function partVmore(browser, h) {
   await ctx.close();
 }
 
+/* ---------- M: Guarani is marked as Guarani on a day in preparation ---------- */
+/* A day that is not written has a state of its own on five boards (brief/BOARDS.md, «A day that is not written»):
+   Teach, Compare, Build and Words say «En preparación» and a line that names the day by its title, and the day's page
+   has that title as its heading. The title is Spanish that may quote Guarani, so each of them draws it in the pieces of
+   gnCourse.mixed, the Guarani inside <span lang="gn">. tools/smoke-boards.mjs reads a board's markup without drawing
+   it and leaves a loop's own holes out, and those pieces come through a loop: this part looks at the pages.
+   No page of the app reaches that state with a day to name. The engine hands a screen written days only (C.current),
+   and in a level with nothing written it hands none, so the line names no day there (step M1 says so, on the app's
+   own pages: should it ever fail, the app has begun to open days that are not written, and the boards can be reached
+   through the address instead). So each board is stood on the day as tools/smoke-boards.mjs stands it: the session
+   is put by hand into the view the engine gives the screens, and the board is drawn in the app's page by the app's
+   own runtime, from the template the build made of it. Build.dc.html is no screen of the app (the canvas shows it):
+   it is defined in the page from the canvas's file, the way epua-app/build.mjs defines a screen. */
+async function partM(browser) {
+  const ctx = await phone(browser);
+  const page = await newPage(ctx, 'a day in preparation');
+  /* the level served: A1 as if nothing of it were written, each day with its title only, as a unit still to be written
+     has them (part N serves the level the same way). Whatever is written on the day this runs, these are days that
+     are not written, and their titles are the course's own */
+  await page.route('**/assets/gn-course-a1.js', async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, pre, json) => {
+      const data = JSON.parse(json);
+      data.units = data.units.map((u) => Object.assign({}, u, { days: (u.days || []).map((d) => ({ title: d.title })), test: [] }));
+      return pre + JSON.stringify(data) + ';\n';
+    });
+    await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+  });
+  /* the boards that draw the state, and the sentence each puts round the day's title, as written here: what stands
+     before the title and what stands after it. `routed`: a screen of the app (Build is not) */
+  const BOARDS = [
+    { name: 'Teach', routed: true, says: 'En preparación', line: ['«', '»: todavía estamos escribiendo esta lección.'] },
+    { name: 'Compare', routed: true, says: 'En preparación', line: ['«', '»: todavía estamos escribiendo esta lección.'] },
+    { name: 'Build', routed: false, says: 'En preparación', line: ['«', '»: todavía estamos escribiendo esta práctica.'] },
+    { name: 'Words', routed: true, says: 'En preparación', line: ['Las palabras de «', '» todavía se están escribiendo. Volvé pronto.'] },
+    { name: 'Today', routed: true, says: 'EN PREPARACIÓN', line: ['', ''] },
+  ];
+
+  part = 'M1 the day, and the app\'s own pages';
+  await go(page, '?gntest&screen=Today&level=A1');
+  /* the days, read from the page's course: every study day that is not written and in whose title the engine marks a
+     piece as Guarani, with the title's pieces in order */
+  const K = await page.evaluate(() => {
+    const C = window.gnCourse;
+    C.setLevel('A1');
+    const ss = C.sessions();
+    return {
+      sessions: ss.length,
+      written: ss.filter((x) => x.ready).length,
+      study: ss.filter((x) => x.kind === 'study').length,
+      days: ss.filter((x) => !x.ready && x.kind === 'study').map((x) => ({ id: x.id, unit: x.unit, day: x.day, title: C.plain(x.title || ''), pieces: C.mixed(x.title || '').map((p) => ({ t: p.t, gn: !!p.gn })) })).filter((d) => d.pieces.some((p) => p.gn)),
+    };
+  });
+  const days = K.days;
+  const gnOf = (d) => d.pieces.filter((p) => p.gn).map((p) => p.t);
+  if (!check(K.sessions > 0 && K.written === 0 && days.length > 0 && days.every((d) => d.pieces.map((p) => p.t).join('') === d.title), `the level served (A1 as if nothing of it were written: ${K.sessions} sessions, ${K.written} written) holds study days whose title quotes Guarani, by the engine's own reading of the titles (gnCourse.mixed): ${days.length} of its ${K.study} study days (${days.map((d) => d.id + ' «' + gnOf(d).join('», «') + '»').join(', ')}). With no such day this part would have nothing to stand the boards on, and it does not pass by finding nothing`, K)) { await ctx.close(); return; }
+  /* the app's own pages: the engine, asked for the first of those days by `cur`, hands no session, and each routed
+     board says «En preparación» with no title (so nothing of a title is printed there, marked or not) */
+  const first = days[0];
+  const handed = await page.evaluate((id) => { const C = window.gnCourse; const v = C.view({ level: 'A1', started: true, plan: { start: C.today(C.now()), target: null, pace: 'fit', minutes: 30 }, plans: {}, cur: id, done: {}, tests: {}, exams: {}, mistakes: [] }); return { sid: v.sid, session: v.session ? v.session.id : null, day: v.day ? v.day.title || '' : null }; }, first.id);
+  const own = [];
+  for (const b of BOARDS.filter((x) => x.routed)) {
+    await go(page, '?gntest&screen=' + b.name + '&level=A1&cur=' + first.id);
+    const t = await text(page);
+    own.push({ board: b.name, on: await screenOf(page), says: t.includes(b.says), title: t.includes(first.title), pieces: gnOf(first).filter((w) => t.includes(w)), head: t.slice(0, 140) });
+  }
+  check(handed.sid == null && handed.session == null && handed.day == null && own.every((x) => x.on === x.board && x.says && !x.title && !x.pieces.length), `no page of the app names a day that is not written: asked for ${first.id} by \`cur\`, the engine hands a screen no session, and in this level ${own.map((x) => x.board).join(', ')} say «En preparación» with no title. That is why the boards are stood on the day by hand below`, { handed, own });
+
+  part = 'M2 each board on a day in preparation';
+  /* Build, from the canvas's file: its template (the markup without the helmet) and its logic, as build.mjs takes them */
+  const buildSrc = fs.readFileSync(path.join(ROOT, 'project', 'Build.dc.html'), 'utf8');
+  const buildDef = { tpl: ((/<x-dc>([\s\S]*?)<\/x-dc>/.exec(buildSrc) || [])[1] || '').replace(/<helmet>[\s\S]*?<\/helmet>/, '').trim(), logic: ((/<script type="text\/x-dc" data-dc-script[^>]*>([\s\S]*?)<\/script>/.exec(buildSrc) || [])[1] || '').trim() };
+  await go(page, '?gntest&screen=Teach&level=A1');
+  const defined = await page.evaluate(({ names, def }) => {
+    const YK = window.YK;
+    if (!YK.has('Build') && def.tpl && def.logic) YK.define('Build', def.tpl, new Function('DCLogic', def.logic + '\n;return (typeof Component !== "undefined" && Component) || undefined;'));
+    return names.filter((n) => !YK.has(n));
+  }, { names: BOARDS.map((b) => b.name), def: buildDef });
+  if (!check(defined.length === 0, `the five boards are in the page: ${BOARDS.filter((b) => b.routed).map((b) => b.name).join(', ')} as the build made them, Build from project/Build.dc.html`, defined)) { await ctx.close(); return; }
+  /* One board stood on one day, and what the page then holds. The view is the engine's own for a learner of that
+     level who has done nothing, with the day put in as the session in use (sid, session, day, unit, prog), as
+     tools/smoke-boards.mjs does it. The language of a text node is that of its nearest ancestor with a lang
+     attribute, and it is Guarani when that value, in lower case, is gn or begins with gn- */
+  const stand = (b, d) => page.evaluate(async ({ name, says, line, id, title, gn }) => {
+    const C = window.gnCourse;
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    let st = Object.assign(C.fresh(), { screen: name, started: true, level: C.levelOf(id), plan: { start: C.today(C.now()), target: null, pace: 'fit', minutes: 30 } });
+    const h = C.handlers(() => st, (fn) => { st = Object.assign({}, st, fn(st)); });
+    const app = C.view(st);
+    const s = (app.status.plan || []).filter((p) => p.id === id)[0] || C.session(id);
+    const props = { app: Object.assign({}, app, { sid: s.id, session: s, day: C.day(s.id), unit: C.unit(s.unit), prog: {} }), go: h.go, save: h.save, miss: h.miss, reviewed: h.reviewed, level: h.level };
+    const stage = document.getElementById('gn-stage');
+    window.preact.render(null, stage);
+    window.YK.mount(name, props, stage);
+    /* drawn, and still: the page as it stands once two looks at it, 45 ms apart, find the same */
+    for (let k = 0, was = null; k < 30; k++) { await new Promise((r) => setTimeout(r, 45)); const now = stage.innerHTML; if (now === was) break; was = now; }
+    const isGn = (el) => { const v = el ? String(el.getAttribute('lang') || '').toLowerCase() : ''; return v === 'gn' || v.indexOf('gn-') === 0; };
+    const where = (node) => { const el = node.parentElement; const near = el ? el.closest('[lang]') : null; const chain = []; for (let a = el; a && a !== stage && chain.length < 4; a = a.parentElement) chain.push(a.localName + (a.hasAttribute('lang') ? '[lang="' + a.getAttribute('lang') + '"]' : '')); return { gn: isGn(near), lang: near ? near.getAttribute('lang') : null, on: near ? near.localName : null, chain: chain.join(' < ') }; };
+    const texts = (root) => { const out = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue) out.push(n); return out; };
+    /* every text node of the page that holds a Guarani piece of the title: inside Guarani, or not */
+    const held = {};
+    const loose = [];
+    gn.forEach((w) => { held[w] = 0; });
+    texts(stage).forEach((n) => gn.forEach((w) => {
+      if (n.nodeValue.indexOf(w) < 0) return;
+      const at = where(n);
+      if (at.gn) held[w] += 1;
+      else loose.push({ piece: w, text: norm(n.nodeValue).slice(0, 60), lang: at.lang, on: at.on, chain: at.chain });
+    }));
+    /* the line: the innermost element whose text is the board's sentence with the title in it, and its text in runs,
+       by whether the nearest lang is Guarani */
+    const sentence = norm(line[0] + title + line[1]);
+    const all = [...stage.querySelectorAll('*')].filter((el) => norm(el.textContent) === sentence);
+    const lines = all.filter((el) => !all.some((o) => o !== el && el.contains(o)));
+    const runs = [];
+    if (lines.length === 1) texts(lines[0]).forEach((n) => { const g = where(n).gn; const last = runs[runs.length - 1]; if (last && last.gn === g) last.t += n.nodeValue; else runs.push({ t: n.nodeValue, gn: g }); });
+    /* the attributes a screen reader reads out, none of which can say its language */
+    const READ = ['aria-label', 'aria-description', 'aria-valuetext', 'aria-roledescription', 'aria-placeholder', 'title', 'alt', 'placeholder'];
+    const labels = [];
+    [...stage.querySelectorAll('*')].forEach((el) => READ.forEach((a) => { const v = el.getAttribute(a); if (v != null) gn.forEach((w) => { if (v.indexOf(w) >= 0) labels.push({ piece: w, attr: a, value: v.slice(0, 80), on: el.localName }); }); }));
+    return {
+      on: (stage.querySelector('.sc-host') || { getAttribute: () => null }).getAttribute('data-sc-name'),
+      errors: [...stage.querySelectorAll('.sc-logic-error')].map((e) => e.textContent.slice(0, 160)),
+      says: [...stage.querySelectorAll('*')].some((el) => !el.children.length && norm(el.textContent) === says),
+      lines: lines.length,
+      runs: runs.map((r) => ({ t: r.t.replace(/\s+/g, ' '), gn: r.gn })),
+      held,
+      loose,
+      labels,
+      head: norm(stage.innerText).slice(0, 200),
+    };
+  }, { name: b.name, says: b.says, line: b.line, id: d.id, title: d.title, gn: gnOf(d) });
+  /* what the line must be, from the title's own pieces: the Spanish before, the title's pieces, the Spanish after,
+     pieces of one language side by side taken together */
+  const wanted = (b, d) => {
+    const out = [];
+    [{ t: b.line[0], gn: false }].concat(d.pieces, [{ t: b.line[1], gn: false }]).forEach((p) => { if (!p.t) return; const last = out[out.length - 1]; if (last && last.gn === p.gn) last.t += p.t; else out.push({ t: p.t, gn: p.gn }); });
+    return out;
+  };
+  for (const b of BOARDS) {
+    const bad = { state: [], line: [], loose: [], labels: [] };
+    let nodes = 0;
+    let n = 0;
+    for (const d of days) {
+      const r = await stand(b, d);
+      const at = d.id + ' («' + d.title + '»)';
+      if (n++ === 0) await shot(page, 'M0' + (BOARDS.indexOf(b) + 1) + '-' + b.name.toLowerCase() + '-in-preparation');
+      if (r.on !== b.name || r.errors.length || !r.says || r.lines !== 1) bad.state.push({ board: b.name, day: at, on: r.on, errors: r.errors, says: r.says, lines: r.lines, head: r.head });
+      /* each Guarani piece of the title stands in a text node inside Guarani, and in none outside it */
+      r.loose.forEach((x) => bad.loose.push({ board: b.name, day: at, piece: x.piece, found: 'in the text «' + x.text + '», whose nearest lang is ' + (x.lang == null ? 'none' : '"' + x.lang + '" on <' + x.on + '>') + ' (' + x.chain + ')' }));
+      gnOf(d).forEach((w) => { if (!r.held[w] && !r.loose.some((x) => x.piece === w)) bad.loose.push({ board: b.name, day: at, piece: w, found: 'nowhere on the page' }); });
+      if (r.lines === 1 && JSON.stringify(r.runs) !== JSON.stringify(wanted(b, d))) bad.line.push({ board: b.name, day: at, drawn: r.runs, wanted: wanted(b, d) });
+      r.labels.forEach((x) => bad.labels.push({ board: b.name, day: at, piece: x.piece, attr: x.attr, on: x.on, value: x.value }));
+      nodes += Object.values(r.held).reduce((a, k) => a + k, 0);
+    }
+    const what = b.name + (b.routed ? '' : ' (the canvas\'s board)') + ', on each of the ' + days.length + ' days';
+    const pieces = days.reduce((a, d) => a + gnOf(d).length, 0);
+    check(bad.state.length === 0, `${what}: the page says «${b.says}», with no logic error, and one line of it reads as the board's sentence with the day's title in it (${b.line[0] || b.line[1] ? 'the title where the dots stand: ' + JSON.stringify(b.line[0] + '…' + b.line[1]) : 'the heading, which is the title alone'})`, bad.state.slice(0, 3));
+    check(bad.loose.length === 0 && nodes >= pieces, `${what}: every text node of the page that holds a Guarani piece of the day's title has Guarani as its nearest lang (gn, or a tag that begins gn-), and each of the ${pieces} pieces is printed in one at least`, bad.loose.length ? bad.loose.slice(0, 4) : { nodes, pieces });
+    check(bad.state.length === 0 && bad.line.length === 0, `${what}: the line is the title's pieces in order, the Guarani ones inside lang="gn" and the Spanish of the line outside it`, bad.line.slice(0, 2));
+    check(bad.labels.length === 0, `${what}: no aria-label, nor any other attribute that a screen reader reads out and that cannot say its language, holds the title's Guarani`, bad.labels.slice(0, 4));
+  }
+  await ctx.close();
+}
+
 /* ---------- W: finding your way, and words ---------- */
 async function partW(browser) {
   const sidOf = (u, d) => 'a1u' + String(u).padStart(2, '0') + (d === 't' ? 't' : 'd' + d);
@@ -12840,6 +13021,7 @@ async function pastMidnight() {
   parts.push(['R', partR]);
   parts.push(['V', partV]);
   parts.push(['S', partS]);
+  parts.push(['M', partM]);
   parts.push(['W', partW]);
   parts.push(['N', partN]);
   parts.push(['K', partK]);
