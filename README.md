@@ -352,6 +352,18 @@ same form number. Fields at the top of a save that this build does not know are 
 entries, results and steps of a day that it does not know are not carried: the form number and the measure see to
 it that no copy meets them, unless its learner chooses to go on with it («Seguir acá»).
 
+A new key inside the plan is such a thing, and has a rule of its own. The plan's `more` (what a plan remembers of
+the course written after it was made: see «The plan stays the plan the learner made» below) is dropped by every
+build that does not know it: such a build lays the plan out over everything written, as all builds did before, and
+saves the plan without the key at its next change, so the arrival is forgotten for good. No learner meets that,
+because the first build that knows `more` is published together with a new unit: its saves say more course than
+any build before it had, and every one of those keeps off them. So the rule is this: the first build that knows a
+new key of the plan is also the first with more course, or the form number is raised. The flows test shows both
+halves with the builds as they were published (part P, step P7): the site of 27 December and the one before it keep
+off a save with `more` that says one unit more than they have, and the site of 27 December, given such a save that
+says the course it has itself, reads it, calls the learner late as it always did, and writes the plan back without
+`more`.
+
 A save of form 1 and a progress code of form 1 are read whole, and will be for good (a learner may update months
 from now). Three things in them are read in their own way. First, `doneMore`: the builds of form 1 after the first
 two kept the «Decir» round said and the count of written words a second time beside `done`, because the first two
@@ -579,10 +591,28 @@ its start and count them as days behind). The door is one step from the screen t
   day as those need, and a learner who has done everything written reads «Al día con lo escrito» on Progreso,
   whatever the date, with no offer to make the plan again (the week path's chip then says «al día» where it would
   say «fecha pasada»). The numbers are counted from the course (`gnCourse.written`), so a level written whole says
-  what it always said, and the saved plan is the same in both: when new units are published the plan is laid out
-  again with them, and a learner whose date held only what was written may then read that they are behind and be
-  offered «Rearmar mi plan». A level with nothing written says «En preparación» in the pace chip's place on Progreso
+  what it always said. A level with nothing written says «En preparación» in the pace chip's place on Progreso
   and draws no date chip on the week path: there is no plan to be on time with.
+- **The plan stays the plan the learner made.** When a build with more of the level opens a save, nothing about the
+  learner's standing changes: the sessions the plan was laid over keep their days, the pace and the count of days
+  behind stay what they were (none, if there were none), and the new sessions come after them, one a day, the
+  first of them on the day the phone first met the larger course at the earliest. Nobody is late for a session
+  that did not exist. Before, the plan was laid out again over everything written: a learner who had finished and
+  waited read «19 días atrás», and a plan with a date grew tighter overnight. For this the plan remembers each
+  arrival (`plan.more`, pairs of how many sessions of the level were written before it and the day; the engine's
+  `laid` and `gnCourse.moreOk`). The shell notes an arrival where it reads a save whose measure of the level is
+  smaller than its own (`checked`, `arrive` in `gn-app.js`), and writes it with the next thing the app saves:
+  opening the app still writes nothing. A save of form 1 names no measure, so it is taken from what the save shows:
+  the builds of form 1 had 7, 28 or 35 sessions of A1, and a save that names a field only the last ones wrote, or
+  holds a session past the 28th, was laid over 35; one that names a field no build with 7 wrote, or holds a session
+  past the 7th, over 28; any other over 7. That is never more than the phone had. With no date, or a date the new
+  sessions still end before, nothing new is said. Where they end past the days kept for review and the level exam,
+  Progreso keeps the learner's own standing («Vas al día») and offers «Rearmar mi plan» in a quiet row that says
+  why: «Se abrió la unidad 8. Tu plan todavía no la cuenta.» (two units: «Se abrieron las unidades 7 y 8.»; a unit
+  that is not complete: «Hay sesiones nuevas en la unidad 8.»). A plan made again is laid over everything written
+  that day and remembers no arrival. A learner who was behind stays behind by the same days and keeps the row they
+  had («Epu'ã ha eñepyrũjey»). The plans that the builds of 22 and 27 December 2026 laid out again are not mended:
+  their saves do not say when the phone met units 6 and 7.
 - **Days with study, and the return.** The app keeps the days on which something was done (a lesson step, a test, a
   review answer, a practice section opened); opening the app is not study. The week path shows the last seven days,
   Progreso counts them («12 días con estudio · volviste 2 veces»), and after two days or more away the week path

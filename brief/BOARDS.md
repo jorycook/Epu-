@@ -394,7 +394,14 @@ pasada", as the week path's chip says it), the days with study on one line ("12 
 veces", from `app.days`; the returns only while they fit beside the count: the line has 216 px, 224 with the row)
 and, behind the plan or past its date, an accent-tint row: "Epu'ã ha
 eñepyrũjey" over "Levantate y empezá de nuevo." with the button "Rearmar mi plan" (→ the goal screen at step 3, which
-closes back to Progreso; GoalPlan on the canvas). Where the written path ends in a level written in part (no
+closes back to Progreso; GoalPlan on the canvas). The same row in the plan tint (`#E8ECFB`), with the same button,
+shows where the learner is on time and the level grew after the plan was made (`app.status.grown`): there is a
+date, the new sessions end past the days kept for the level exam, and the plan's own sessions do not. It says
+which units arrived, "Se abrió la unidad 8." over "Tu plan todavía no la cuenta." ("Se abrieron las unidades 7 y 8."
+and "Se abrieron las unidades 5 a 7." over "Tu plan todavía no las cuenta."; a unit that is not complete: "Hay
+sesiones nuevas en la unidad 8."); the numbers stay together where the title takes two of its 168 px wide lines,
+and the row is then set tighter so that it is no taller. It is never drawn with the accent-tint row: a learner who
+is behind keeps that one. The canvas has no such plan, so the row shows in the app only. Where the written path ends in a level written in part (no
 written session is left to do, and others are still to be written) the pace chip reads "Al día con lo escrito" and
 stands alone: no "Vas al día" against a plan with nothing to ask, no date beside it (it would not fit the line, and a
 date gone by is not the learner's lateness), and no "Rearmar mi plan" whatever the date. In a level with nothing

@@ -209,7 +209,7 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   `day: true`, and a screen then says «Ver las reglas del día» and claims no form; one of a review day or of a week
   test, which have no pages of their own, gets null. Words, reading and listening items, the level exam and the
   placement check have no rule page. Notebook and Review offer «Ver la regla» where it answers.
-- Plan: `plan = { start, target: 'YYYY-MM-DD' | null, pace: 'fit'|'steady', minutes: 15|30|45, from? }`. No target = one session a day.
+- Plan: `plan = { start, target: 'YYYY-MM-DD' | null, pace: 'fit'|'steady', minutes: 15|30|45, from?, more? }`. No target = one session a day.
   `from` (a plan made again part way through a level: the goal screen reached from Main's date chip or from Progreso)
   is how many sessions were already behind the learner: they keep the days just before `start`, and only the rest is
   laid out from `start` (`C.reached(state, lv)` counts them; a first plan has none). `minutes` is the size of a day:
@@ -218,9 +218,28 @@ Same names and meanings as Yaoki's `ykCourse` unless noted. `const C = window.gn
   a level written in part (`C.written(lv).part`) only the written sessions take room, so the room, the squeeze,
   `C.fits`, `perDay` and `behind` are reckoned over them, and the sessions still to be written stay in the list,
   one a day after the last written one (the map, «Semana 3 de 8» and the petals count them). A level written whole
-  is laid out over every session, and so is one with nothing written. Nothing of this is saved: when more is
-  written, the same saved plan is laid out again with it. `C.plan(settings)`, `C.status(state, now)` →
-  `{ plan, next, dueToday, perDay, daysLeft (null without target), stamps, today, behind, target }`, `C.fits(settings)`, `C.today(now)`,
+  is laid out over every session, and so is one with nothing written.
+  The plan stays the plan the learner made when more of the level is written afterwards. `more` is what it
+  remembers of that: a list of pairs `[count, day]`, one for each time a save first met a larger course (`count`:
+  how many sessions of the level were written before that arrival, so the first pair's count is what the plan was
+  laid over; `day`: that day, 'YYYY-MM-DD', never before `start`). The plan's own sessions are the first `count`
+  written ones of the first pair, and the room, the squeeze, `from`, `C.fits` and `perDay` are reckoned over them
+  alone, exactly as for a plan with no `more`. Each later part (from one pair's count to the next pair's, or to
+  everything written) is laid one session a day from the later of the day after the last day laid so far and its
+  pair's `day`; the sessions still unwritten come after everything. `next` and `behind` are read from the days as
+  laid, so a session that arrived later is late only when its own day has passed, and while such a session is
+  next `perDay` is 1. The shell adds a pair where it reads a save whose measure of the level is smaller than its
+  own (gn-app.js, "the course grew"), the goal screen makes a plan without `more` (it is laid over everything
+  written that day), and nothing else removes one. `C.moreOk(more, start, written)` is the one reader of the key
+  (at most 60 pairs, counts whole and rising, each smaller than `written`, each day a real date not before
+  `start`; a pair that does not fit is left out alone). A board never writes `more`.
+  `C.plan(settings)`, `C.status(state, now)` →
+  `{ plan, next, dueToday, perDay, daysLeft (null without target), stamps, today, behind, target, grown }`
+  (`grown`: null, or `{ sessions, units, whole, fits, kept }` when the plan remembers an arrival: how many written
+  sessions lie outside its own, the numbers of the units they belong to, whether each of those units arrived whole,
+  whether the last of them still falls before the days kept for review and the level exam (true without a target),
+  and whether the plan's own last session does. Progreso offers the plan again with the reason when there is a
+  target, `fits` is false and `kept` is true), `C.fits(settings)`, `C.today(now)`,
   `C.now()`, `C.addDays(iso, n)`, `C.daysBetween(a, b)`, `C.dateEs(iso, withYear)` ("domingo, 6 de diciembre de 2026"), `C.dayEs(iso, withYear)`
   ("16 de noviembre", "16 de noviembre de 2026": a day as it is said, for the accessible name of a line that prints it in figures), `C.dateGn(iso)` (Guarani, or '' until verified).
 - Notebook: `C.miss(list, m, now)`, `C.due(list, now)`, `C.reviewed(list, src, right, now)`; spacing `C.STEPS` = [1, 3, 7]; three rights clear an entry.

@@ -2349,6 +2349,13 @@ async function fontsUsed(page, cdp, facts) {
       const half = { right: more.three.reduce((n, u) => n + Math.floor(u.grammar / 2), 0), of: more.three.reduce((n, u) => n + u.grammar, 0) };
       const GRAM = more.last > 3 && more.three.every((u) => u.test && u.grammar > 0) ? Object.assign({}, BACK, { plan: { start: day(-40), target: day(3), pace: 'fit', minutes: 15 }, done: fill(more.three.reduce((a, u) => a.concat(u.days), [])), tests: Object.fromEntries(more.three.map((u) => [u.test, Object.assign(result(u.test), { score: 15, areas: { vocab: { right: 5, of: 6 }, grammar: { right: Math.floor(u.grammar / 2), of: u.grammar }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } } })])) }) : null;
       const LONG = Object.assign({}, END, { m: more.drills.map((x, k) => ({ src: x.src, wrong: x.wrong, at: Date.now() - (20 + k) * 864e5, step: 0, due: day(-14) })), seen: [day(-16), day(-15)] });
+      /* On time, and the level grew after the plan was made (the plan remembers it: `more`): where the new sessions
+         end past the days kept for the level exam, Progreso offers the plan again in a quiet row that says which
+         units arrived. One row more in the same list, with a weak area: the last written unit alone («Se abrió la
+         unidad N.»), and every unit after the first, whose line takes two («Se abrieron las unidades 2 a N.») */
+      const grewOver = 7 * (more.last - 1);
+      const GREW1 = more.last > 2 ? Object.assign({}, WEAK, { plan: { start: day(-7), target: day(grewOver), pace: 'fit', minutes: 15, more: [[grewOver, day(0)]] } }) : null;
+      const GREW2 = more.last > 2 ? Object.assign({}, WEAK, { plan: { start: day(-9), target: day(4), pace: 'fit', minutes: 15, more: [[7, day(0)]] } }) : null;
       const cases = [
         ['Main', 'back after days', BACK, '¡Volviste!'],
         ['Notebook', 'back after days', BACK, 'Hay 12 esperando'],
@@ -2356,6 +2363,7 @@ async function fontsUsed(page, cdp, facts) {
         ['Progress', 'back after days', BACK, 'Rearmar mi plan', listFits],
         ['Progress', 'behind the plan, a weak area', WEAK, ', bajo la línea', listFits],
         ['Progress', 'past the date, a weak area', LATE, 'fecha pasada', listFits],
+        ...(GREW1 ? [['Progress', 'on time, a unit arrived that the date does not hold, a weak area', GREW1, `Se abrió la unidad ${more.last}.Tu plan todavía no la cuenta.`, listFits], ['Progress', 'on time, several units arrived that the date does not hold, a weak area', GREW2, `Se abrieron las unidades 2 a ${more.last}.Tu plan todavía no las cuenta.`, listFits]] : []),
         ...(ATTEST ? [['Progress', 'behind the plan, a weak area, the week test next', ATTEST, 'A la prueba', listFits]] : []),
         ...(GRAM ? [['Progress', 'behind the plan, a weak area whose step takes four lines', GRAM, more.grammar + ': ' + half.right + ' de ' + half.of + ', bajo la línea', listFits]] : []),
         ['Goal', 'a plan that exists', BACK, 'Guardar el plan'],
@@ -2373,7 +2381,7 @@ async function fontsUsed(page, cdp, facts) {
         if (fits) { const wrong = await page.evaluate(fits); ok(!wrong, `${scr} (${label}): what it shows should fit`, wrong); }
         if (said && fresh) seenNew += 1;
       }
-      note(`${seenNew} more states looked at: a learner back after days and behind the plan (with a weak area, and past the date), and one at the end of the written path (with a long review)`);
+      note(`${seenNew} more states looked at: a learner back after days and behind the plan (with a weak area, and past the date), one on time whose level grew past the date, and one at the end of the written path (with a long review)`);
     }
     /* the states that finding one's way and the words asked back add (see wayStates), looked at like the others; each
        must be a state not seen before */

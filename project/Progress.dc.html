@@ -56,6 +56,12 @@ rt{font-size:9px;font-weight:500;color:#5A6382}
 <a href="GoalPlan.dc.html" onClick="{{ toPlan }}" style="flex-shrink: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #1B2440; font-size: 13px; font-weight: 800; display: flex; align-items: center; white-space: nowrap">Rearmar mi plan</a>
 </div>
 </sc-if>
+<sc-if value="{{ grew.show }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; padding: {{ grew.pad }}; border-radius: 14px; background: #E8ECFB">
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: {{ grew.lh }}"><span style="font-size: 13px; font-weight: 800">{{ grew.title }}</span><span style="font-size: 11px; font-weight: 700; color: #5A6382">{{ grew.sub }}</span></div>
+<a href="GoalPlan.dc.html" onClick="{{ toPlan }}" style="flex-shrink: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; background: #FFFFFF; border: 2px solid #1B2440; box-shadow: 0 3px 0 #1B2440; color: #1B2440; font-size: 13px; font-weight: 800; display: flex; align-items: center; white-space: nowrap">Rearmar mi plan</a>
+</div>
+</sc-if>
 </div>
 
 <div aria-hidden="true" style="flex: 0 1 6px; min-height: 4px"></div>
@@ -747,6 +753,27 @@ go('Goal');
    a smaller ñandutí, tighter padding) and the two lines of small print under «Por área» and «Esta semana usé el
    guaraní» are left out. Every control and every number stays. */
 const offer = !passed && goalSet && !upToDate && !wr.none && (paceKey === 'late' || (left != null && left < 0));
+/* The level grew after the plan was made (the engine's status.grown: units published since, which the plan does not
+   count; they come after it, one session a day). Nothing is said of that while the learner has no date, or the new
+   sessions still end before the days kept for review and the level exam. Where they do not, and the plan itself
+   did (a steady plan that runs past its date promised nothing), the same row offers the plan again and says why, in
+   no colour or word of being late: it is not the learner's doing, and their standing («Vas al día») stays. A learner
+   who is behind, or past the date, keeps the row above with its own words: making the plan again takes the new
+   units in all the same. The line names the units that arrived: «Se abrió la unidad 6.» where each arrived whole,
+   «Hay sesiones nuevas en la unidad 8.» where one is not complete yet or was begun before the plan was made */
+const grown = st.grown || null;
+const grew = !offer && !passed && goalSet && !!target && !wr.none && !!st.next && !!grown && !grown.fits && grown.kept && grown.units.length > 0;
+/* (the numbers hold together where the line breaks: «Se abrieron las unidades» and «6 y 7.», never «y 7.» alone) */
+const unitsEs = (list) => {
+if (list.length === 1) return 'la\u00A0unidad\u00A0' + list[0];
+const run = list.length > 2 && list.every((n, i) => i === 0 || n === list[i - 1] + 1);
+return 'las unidades ' + (run ? list[0] + '\u00A0a\u00A0' + list[list.length - 1] : list.slice(0, -2).map((n) => n + ', ').join('') + list[list.length - 2] + '\u00A0y\u00A0' + list[list.length - 1]);
+};
+const grewTitle = !grew ? '' : grown.whole ? (grown.units.length === 1 ? 'Se abrió ' : 'Se abrieron ') + unitsEs(grown.units) + '.' : 'Hay sesiones nuevas en ' + unitsEs(grown.units) + '.';
+/* the row is as tall as the other one (its button's 44 px and 4 px above and under): a line of 13 px and one of 11.
+   A title that takes two lines of the 168 px beside the button is set a little tighter, so the row is no taller */
+const grewTall = C.ems(grewTitle, true) * 13 > 166;
+const row = offer || grew;
 /* The days line, on one line of the hero's text column (the card has no room for a second): the count of days with
    study, and the returns as long as they fit beside it (the engine knows how wide the interface face sets a text).
    A save from before the app kept the days (app.days.since: such a learner's count starts on the day of the update)
@@ -763,15 +790,16 @@ const since = dy.since && dm(dy.since) ? dy.since : null;
 const young = !!since && C.daysBetween(since, T) < SINCE_DAYS;
 const counted = (dy.count === 1 ? '1 día con estudio' : dy.count + ' días con estudio') + (young ? ' desde el ' + dm(since) : '');
 const came = dy.returns > 0 ? ' · volviste ' + (dy.returns === 1 ? 'una vez' : dy.returns + ' veces') : '';
-const daysRoom = offer ? 224 : 216;
+const daysRoom = row ? 224 : 216;
 const daysAria = (dy.count === 1 ? '1 día con estudio' : dy.count + ' días con estudio')
 + (since && C.dayEs ? ' desde el ' + C.dayEs(since, since.slice(0, 4) !== T.slice(0, 4)) : '')
 + (dy.returns > 0 ? '. Volviste ' + (dy.returns === 1 ? 'una vez' : dy.returns + ' veces') : '') + '.';
 return {
 days: { show: dy.count > 0, line: C.ems(counted + came, true) * 12 <= daysRoom ? counted + came : counted, aria: daysAria },
 replan: { show: offer },
-roomy: !offer,
-hero: { pad: offer ? '8px 14px' : '10px 14px', gap: offer ? '6px' : '8px', size: offer ? 88 : 96, px: (offer ? 88 : 96) + 'px' },
+grew: { show: grew, title: grewTitle, sub: grew && grown.whole && grown.units.length === 1 ? 'Tu plan todavía no la cuenta.' : 'Tu plan todavía no las cuenta.', pad: grewTall ? '2px 6px 2px 12px' : '4px 6px 4px 12px', lh: grewTall ? '1.25' : '1.3' },
+roomy: !row,
+hero: { pad: row ? '8px 14px' : '10px 14px', gap: row ? '6px' : '8px', size: row ? 88 : 96, px: (row ? 88 : 96) + 'px' },
 mp,
 toPlan,
 /* the Cuaderno tab says what today's review asks */

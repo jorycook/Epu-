@@ -296,15 +296,38 @@
 //      the screen has its replies brought into view when its line opens, by the round button and by the way to
 //      read. And a heard question, its clip sounding, when another tab erases everything: the goal screen at once,
 //      the sound stopped, no play and no mark written, in a tab that was not told either.
+//   P  the plan when the course grows: a plan stays the plan the learner made when a build with more of its level
+//      opens it. The part cuts its own levels from A1's file (three, four and five units written of six; a level of
+//      four units; a level with nothing written), so it never depends on which unit arrives. The engine alone, in
+//      some three hundred cases of plan, progress and day of arrival: every day of the plan's own sessions, the
+//      session that is next, the days behind, the sessions a day and the days left are what they were, to the
+//      number, the new unit's sessions come one a day after them (from the day of arrival at the earliest), a
+//      second unit after the first, and the engine says what grew. Then on saves that the smaller copy wrote: the
+//      learner who finished everything and waited, the squeezed plan and the plan that just held one a day (each
+//      as a first plan and as one made again part way), no date, a steady plan, a learner who was behind, a date
+//      gone by: the pace chip, the date, the callout and «Tu plan pide» read as before, opening writes nothing,
+//      the first change writes `more` into the plan, and where the new sessions end past the days kept for the
+//      level exam Progreso offers «Rearmar mi plan» with the reason («Se abrió la unidad N. Tu plan todavía no la
+//      cuenta.»; two units; a unit not complete yet), not in the colour of being late; the plan made again
+//      remembers no arrival. A second arrival with the first new unit done, half done and not begun. The saves of
+//      the builds published before: the newest of form 1 and the two of form 2 that do not know `more`, each
+//      opened by a copy with one unit more and compared with that build's own engine; the seven builds served in
+//      November 2026 with everything they had done, after which nobody is «N días atrás». A `more` made by hand
+//      that does not fit; a plan whose own part is empty. The builds published before on a save that carries
+//      `more`: kept off when the course is larger, and what docs/ of 5f1b4e1 does to it when the course is the
+//      same. Two tabs, a tab that was not told and whose clock says a day later; a progress code each way, the
+//      code of a copy kept off, «Seguir acá»; a level that gains its first unit; the plan of a level put by.
 //   E  every one of the 21 screens reached, with no page error, no console error and nothing blank.
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 75 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
-//   part N, ONLY=K part K, ONLY=L part L; I takes about three and a half minutes, W about four, V about two and a
-//   half, Y about six, R about seventeen, N about four and a half, K about twenty, L about six: a run ends with a
+//   part N, ONLY=K part K, ONLY=L part L, ONLY=P part P; I takes about three and a half minutes, W about four, V
+//   about two and a half, Y about six, R about seventeen, N about four and a half, K about twenty, L about six, P
+//   about four and a half: a run ends with a
 //   line of the minutes each of its parts took, which is where these come from. With ONLY=K, STEPS=K3,K5 runs the steps of
-//   part K whose names begin that way, with ONLY=L, STEPS=L2,L5 those of part L and with ONLY=R, STEPS=R9,R11 those
-//   of part R; a number is a step's whole number, so STEPS=L1 is the step L1 alone, without L10 and those after it.)
+//   part K whose names begin that way, with ONLY=L, STEPS=L2,L5 those of part L, with ONLY=R, STEPS=R9,R11 those
+//   of part R and with ONLY=P, STEPS=P2,P5 those of part P; a number is a step's whole number, so STEPS=L1 is the
+//   step L1 alone, without L10 and those after it.)
 // Screenshots (device scale 1) go to check/out/flows/. Exit code 1 when a check fails; 3 when every check that ran
 // passed but a group of checks could not be run (docs/ of a published build cannot be read from this clone's history:
 // a shallow clone, or no git): such a run says «FLOWS TEST INCOMPLETE» and is no pass; 2 when the run itself broke.
@@ -3865,9 +3888,15 @@ async function partR(browser) {
       await tap(page, exact('trabajo'), 450);
       const text2 = await stored(page);
       const mine = JSON.parse(text2);
-      const differ = SAME.filter((k) => canon(one[k]) !== canon(mine[k]));
-      check(!!was && !!now && was !== now && one.v === 1 && untouched && !differ.length && mine.v === FORM && JSON.stringify(mine.course) === JSON.stringify(W.measure) && mine.used.log.length === 2,
-        `the save that the build of ${commit} wrote (form 1) is read whole by this build: opening it writes nothing, and the first change writes form ${FORM} with the course's measure, every field as that build saved it and both places marked`, { was, now, v: [one.v, mine.v], untouched, differ: differ.map((k) => [k, one[k], mine[k]]), course: mine.course, used: mine.used });
+      /* (the plan as that build saved it, and beside it what this build notes of the course written since: `more`,
+         with the sessions that build's save shows it had, never more than it had, and today) */
+      const differ = SAME.filter((k) => canon(k === 'plan' ? planBare(one[k]) : one[k]) !== canon(k === 'plan' ? planBare(mine[k]) : mine[k]));
+      const had = (await courseOf(open)).W;
+      const laidOver = Math.min(formOneMeasure(one, 1), W.measure.A1);
+      const grew = laidOver < W.measure.A1 ? JSON.stringify([[laidOver, iso(0)]]) : null;
+      const told = FORM1_NAMES[0][1].some((k) => k in one);
+      check(!!was && !!now && was !== now && one.v === 1 && untouched && !differ.length && mine.v === FORM && JSON.stringify(mine.course) === JSON.stringify(W.measure) && mine.used.log.length === 2 && planMore(one.plan) === null && planMore(mine.plan) === grew && laidOver <= had && (laidOver === had || !told),
+        `the save that the build of ${commit} wrote (form 1, ${had} sessions of A1) is read whole by this build: opening it writes nothing, and the first change writes form ${FORM} with the course's measure, every field as that build saved it and both places marked; the plan is that build's, and remembers the course written since (\`more\`: ${grew}${laidOver < had ? ': fewer than that build had, since its save names nothing that only a build with ' + had + ' wrote' : ''})`, { was, now, v: [one.v, mine.v], untouched, differ: differ.map((k) => [k, one[k], mine[k]]), course: mine.course, used: mine.used, had, laidOver, more: planMore(mine.plan) });
       /* the tab of that build that was open all along: the save tells it, and it writes nothing more */
       await tap(open, exact('calle'), 500);
       const kept1 = (await stored(open)) === text2;
@@ -3903,8 +3932,11 @@ async function partR(browser) {
       const got = await home.evaluate((c) => window.gnApp.importProgress(c), codeOld);
       await home.waitForTimeout(700);
       const brought = await saved(home);
-      const lost = brought ? SAME.filter((k) => canon(one[k]) !== canon(brought[k])) : SAME;
-      check(got === true && !!brought && brought.v === FORM && !lost.length && (await screenOf(home)) === 'Main', `a progress code copied from the build of ${commit} (form 1) is taken whole by this build, which saves it in form ${FORM}`, { got, lost: lost.map((k) => [k, one[k], brought && brought[k]]), on: await screenOf(home) });
+      const lost = brought ? SAME.filter((k) => canon(k === 'plan' ? planBare(one[k]) : one[k]) !== canon(k === 'plan' ? planBare(brought[k]) : brought[k])) : SAME;
+      const coded = JSON.parse(Buffer.from(codeOld.replace(/^EPUA1:/, ''), 'base64').toString('utf8'));
+      const codeOver = Math.min(formOneMeasure(coded, 1), W.measure.A1);
+      const codeGrew = codeOver < W.measure.A1 ? JSON.stringify([[codeOver, iso(0)]]) : null;
+      check(got === true && !!brought && brought.v === FORM && !lost.length && (await screenOf(home)) === 'Main' && planMore(brought.plan) === codeGrew && codeOver <= had, `a progress code copied from the build of ${commit} (form 1) is taken whole by this build, which saves it in form ${FORM}, its plan with the course written since (\`more\`: ${codeGrew})`, { got, lost: lost.map((k) => [k, one[k], brought && brought[k]]), on: await screenOf(home), more: brought && planMore(brought.plan) });
       await third.close();
       await ctx.close();
     }
@@ -9342,6 +9374,25 @@ const buildOf = (pg) => pg.evaluate(() => String(window.__gnBuild || ''));
    the exam under way is saved once more then) */
 const storedText = (pg) => pg.evaluate((k) => localStorage.getItem(k), KEY);
 const foundText = (pg) => pg.evaluate(() => (window.__flowsFound === undefined ? null : window.__flowsFound));
+/* the written sessions of A1 in a page of any build, counted in its level's file (W), and their ids in order */
+const courseOf = (pg) => pg.evaluate(() => {
+  const C = window.gnCourse;
+  const lv = (window.__gnCourses || {}).A1 || {};
+  let n = 0;
+  (lv.units || []).forEach((u) => { (u.days || []).forEach((d) => { if (d && d.grammar) n += 1; }); if (u.test && u.test.length) n += 1; });
+  return { W: n, list: C.withLevel('A1', () => C.sessions().slice(0, n).map((x) => ({ id: x.id, kind: x.kind }))) };
+});
+/* What this build takes a save or a code of form 1 to have been laid over, the rule of gn-app.js ("the course grew")
+   said again: the builds of form 1 had 7, 28 or 35 written sessions of A1, and the save shows which at least, by the
+   fields it names and by the furthest session it holds anything of (far: its place in the level, from 0) */
+const FORM1_NAMES = [[35, ['used', 'sealed', 'runs', 'doneMore']], [28, ['seen', 'seenLate', 'voice']]];
+const formOneMeasure = (save, far) => {
+  const names = (n) => FORM1_NAMES.filter((x) => x[0] === n)[0][1].some((k) => Object.prototype.hasOwnProperty.call(save, k));
+  return names(35) || far >= 28 ? 35 : names(28) || far >= 7 ? 28 : 7;
+};
+/* a plan without what it remembers of the course's growth, and that alone (null: nothing) */
+const planBare = (p) => { if (!p) return p; const out = Object.assign({}, p); delete out.more; return out; };
+const planMore = (p) => (p && p.more ? JSON.stringify(p.more) : null);
 /* what the week path says in a copy of the app that found the save of a later build */
 const NEWER_NOTICE = 'Hay una versión más nueva de la app';
 
@@ -12810,6 +12861,843 @@ async function partL(browser) {
   });
 }
 
+/* ---------- P: a plan that takes in a new unit ----------
+   A plan is laid over what was written on the day it was made. When more of the level is published, nothing of a
+   learner's standing may change for that: the plan's own days, its pace and the count of days behind stay, number
+   for number, and the new sessions come after it, one a day, from the day the phone first met them. The plan
+   remembers each arrival (`more`, a list of pairs [how many sessions were written before it, the day]).
+   How the course «grows» here. A1's file is served cut: its first `written` units with their lessons and the others
+   with their titles only, of `total` units in the syllabus (a unit this build has not written yet is filled with the
+   last written unit's days and test under its own ids, as part R's larger copy is). Such a page is to this build
+   what a build published earlier or later is: the same form of the save, another measure of the course. A learner
+   is put on the phone as text, saved by the smaller copy after a tap (a place marked on Progreso), and the larger
+   copy is opened on that save, at the same address: so the save that meets the larger course was written by the app.
+   Nothing here depends on which unit arrives: the units, their ids, titles and counts are read from the course. */
+async function partP(browser) {
+  const FULL = { g: 3, ks: 1, kw: 1, k: 1, r: 1 };
+  const WEEK = 7;   /* the engine's EXAM_WEEK, checked against the page below */
+  let ctx;
+  let page;
+  let s;
+  let t;
+  const step = async (name, fn) => {
+    if (!stepWanted(name)) return;
+    part = name;
+    try { await fn(); } catch (e) { ok(false, `stopped: ${String(e.message || e).split('\n')[0]}`, e.controls || String(e.stack || '').split('\n').slice(0, 3).join(' | ')); }
+    try { if (ctx) await ctx.close(); } catch (e) { /* closed already */ }
+  };
+  const two = (extra) => phone(browser, Object.assign({ serviceWorkers: 'block' }, extra || {}));
+  const pre = (n) => 'a1u' + String(n).padStart(2, '0');
+  const bare = (u, days) => Object.assign({}, u, { days: (days || u.days || []).map((d) => ({ title: d.title })), test: [] });
+  /* made: { written, total?, partial? }. partial: of the unit after the written ones, its first so many days are
+     written too, and nothing else of it (a unit that is not complete yet) */
+  const shape = (made) => (data) => {
+    const isWritten = (u) => (u.days || []).some((d) => d && d.grammar) && (u.test || []).length > 0;
+    const src = data.units.filter(isWritten).pop();
+    const total = made.total || Math.max(data.units.length, made.written + (made.partial ? 1 : 0));
+    const units = [];
+    for (let i = 0; i < total; i++) {
+      const u = data.units[i] || { n: i + 1, gn: src.gn, es: src.es, days: src.days.map((d) => ({ title: d.title })), test: [] };
+      const lessons = i < made.written || (made.partial && i === made.written);
+      if (!lessons) { units.push(bare(u)); continue; }
+      let full = u;
+      if (!isWritten(u)) {
+        /* the last written unit's lessons, under this unit's ids */
+        full = Object.assign(JSON.parse(JSON.stringify(src).split(pre(src.n)).join(pre(u.n))), { n: u.n, gn: u.gn, es: u.es });
+        Object.keys(data.items).forEach((k) => { if (k.indexOf(pre(src.n)) === 0) data.items[k.replace(pre(src.n), pre(u.n))] = JSON.parse(JSON.stringify(data.items[k]).split(pre(src.n)).join(pre(u.n))); });
+      }
+      units.push(i < made.written ? full : Object.assign({}, full, { days: full.days.map((d, j) => (j < made.partial ? d : { title: d.title })), test: [] }));
+    }
+    data.units = units;
+  };
+  /* a page of this build with A1 so shaped (made: null: the course as it is); deaf: a tab that is not told when
+     another tab saves */
+  const copyOf = async (context, label, made, deaf) => {
+    const pg = await newPage(context, label);
+    if (deaf) await pg.addInitScript(() => window.addEventListener('storage', (e) => e.stopImmediatePropagation(), true));
+    if (made) await pg.route('**/assets/gn-course-a1.js', async (route) => {
+      try {
+        const res = await route.fetch();
+        const body = (await res.text()).replace(/(window\.__gnCourses\.A1 = )([\s\S]*);\s*$/, (m, head, json) => { const data = JSON.parse(json); shape(made)(data); return head + JSON.stringify(data) + ';\n'; });
+        await route.fulfill({ response: res, headers: Object.assign({}, res.headers(), { 'cache-control': 'no-store' }), body });
+      } catch (e) { /* the page went before its file came */ }
+    });
+    return pg;
+  };
+  /* what a page's course holds */
+  const facts = (pg) => pg.evaluate(() => {
+    const C = window.gnCourse;
+    return C.withLevel('A1', () => {
+      const ss = C.sessions();
+      const units = C.units().map((u) => u.n);
+      return { units, whole: units.filter((n) => ss.filter((x) => x.unit === n).every((x) => x.ready)), sessions: ss.map((x) => ({ id: x.id, unit: x.unit, day: x.day, kind: x.kind, ready: x.ready, title: x.title })), WEEK: C.EXAM_WEEK, PER: C.DAYS_PER_UNIT, T: C.today(C.now()), measure: C.written('A1').sessions };
+    });
+  });
+  const result = (id) => ({ id, score: 16, of: 20, used: 640, areas: { vocab: { right: 5, of: 6 }, grammar: { right: 7, of: 8 }, reading: { right: 3, of: 3 }, listening: { right: 3, of: 3 } }, at: Date.now() - 2 * DAY });
+  /* a learner with the first k written sessions of a course done (K: its facts) */
+  const upTo = (K, k) => { const done = {}; const tests = {}; K.sessions.filter((x) => x.ready).slice(0, k).forEach((x) => { if (x.kind === 'test') tests[x.id] = result(x.id); else done[x.id] = FULL; }); return { done, tests }; };
+  const iso = (n) => { const d = new Date(Date.now() + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const toTab = (pg, name) => tap(pg, { sel: '#gn-stage nav a:has-text("' + name + '")' }, 600);
+  /* the smallest thing a learner can save: a place marked on Progreso (each call marks another place, or takes one back) */
+  const mark = async (pg, place) => { await toTab(pg, 'Progreso'); await tap(pg, exact(place || 'trabajo'), 450); };
+
+  /* The engine, asked in a page: for each ask, the plan as it is laid and how it stands today.
+     o: { s: the plan's start, tg: its date (days from today; null: none), pace, from, more: [[count, day from today]…],
+     k: the first k written sessions done } */
+  const reckon = (pg, asks) => pg.evaluate((asks) => {
+    const C = window.gnCourse;
+    return C.withLevel('A1', () => {
+      const T = C.today(C.now());
+      const list = C.sessions();
+      return asks.map((o) => {
+        const plan = { start: C.addDays(T, o.s), target: o.tg == null ? null : C.addDays(T, o.tg), pace: o.pace || 'fit', minutes: 30 };
+        if (o.from) plan.from = o.from;
+        if (o.more) plan.more = o.more.map((p) => [p[0], C.addDays(T, p[1])]);
+        const done = {};
+        const tests = {};
+        list.filter((x) => x.ready).slice(0, o.k || 0).forEach((x) => { if (x.kind === 'test') tests[x.id] = { id: x.id, score: 16, of: 20 }; else done[x.id] = { g: 3, k: 1, r: 1 }; });
+        const st = C.status({ plan, done, tests }, C.now());
+        return { offs: st.plan.map((x) => C.daysBetween(T, x.date)), ready: st.plan.map((x) => x.ready), ids: st.plan.map((x) => x.id), units: st.plan.map((x) => x.unit), next: st.next ? st.next.id : null, behind: st.behind, perDay: st.perDay, daysLeft: st.daysLeft, grown: st.grown || null, fits: C.fits(plan) };
+      });
+    });
+  }, asks);
+  /* What the plan must be after arrivals, from what it was before them (the rule restated): `before` is the engine's
+     answer in the copy the plan was made in, `after` its answer in the larger copy with the plan's `more`. → what is
+     off, in words (nothing: it holds) */
+  const offAfter = (o, before, after) => {
+    const out = [];
+    const n = after.offs.length;
+    const from = o.from || 0;
+    const own = before.ready.map((r, i) => (r ? i : -1)).filter((i) => i >= 0);
+    const writ = after.ready.map((r, i) => (r ? i : -1)).filter((i) => i >= 0);
+    const want = new Array(n).fill(null);
+    for (let i = 0; i < n; i++) if (i < from) want[i] = o.s + i - from;
+    own.forEach((i) => { want[i] = before.offs[i]; });
+    let last = Math.max(o.s - 1, ...own.filter((i) => i >= from).map((i) => before.offs[i]));
+    const lastOwn = last;
+    (o.more || []).forEach((p, j) => {
+      const upto = j + 1 < o.more.length ? o.more[j + 1][0] : writ.length;
+      let day = Math.max(last + 1, p[1]);
+      for (let w = p[0]; w < upto; w++) { const i = writ[w]; if (i < from) continue; want[i] = day; last = day; day += 1; }
+    });
+    const lastNew = last;
+    for (let i = 0; i < n; i++) if (want[i] == null) { last += 1; want[i] = last; }
+    const wrong = want.map((d, i) => (d === after.offs[i] ? null : after.ids[i] + ': day ' + after.offs[i] + ', not ' + d)).filter(Boolean);
+    if (wrong.length) out.push('days: ' + wrong.slice(0, 4).join('; ') + (wrong.length > 4 ? ' … (' + wrong.length + ')' : ''));
+    const fresh = writ.filter((i) => own.indexOf(i) < 0);
+    if (before.next) {
+      if (after.next !== before.next || after.behind !== before.behind || after.perDay !== before.perDay) out.push(`standing: next ${after.next}, ${after.behind} behind, ${after.perDay} a day; it was ${before.next}, ${before.behind}, ${before.perDay}`);
+    } else {
+      const open = fresh.filter((i) => writ.indexOf(i) >= (o.k || 0));
+      const next = open.length ? after.ids[open[0]] : null;
+      const behind = open.length ? Math.max(0, -want[open[0]]) : 0;
+      if (after.next !== next || after.behind !== behind || (open.length && after.perDay !== 1)) out.push(`standing: next ${after.next}, ${after.behind} behind, ${after.perDay} a day; it should be ${next}, ${behind}, 1`);
+    }
+    if (after.daysLeft !== before.daysLeft) out.push(`days left: ${after.daysLeft}, was ${before.daysLeft}`);
+    if (after.fits !== before.fits) out.push(`the plan's own promise (fits one a day): ${after.fits}, was ${before.fits}`);
+    let room = o.tg == null ? null : o.tg - o.s - WEEK;
+    if (room != null && room < 1) room = Math.max(1, o.tg - o.s);
+    const units = [...new Set(fresh.map((i) => after.units[i]))];
+    const whole = units.every((u) => after.units.every((x, i) => x !== u || (after.ready[i] && own.indexOf(i) < 0)));
+    const grown = fresh.length ? { sessions: fresh.length, units, whole, fits: room == null || lastNew < o.s + room, kept: room == null || lastOwn < o.s + room } : null;
+    if (JSON.stringify(after.grown) !== JSON.stringify(grown)) out.push('grown: ' + JSON.stringify(after.grown) + ', not ' + JSON.stringify(grown));
+    return out;
+  };
+
+  part = 'P0 the course';
+  ctx = await phone(browser);
+  page = await newPage(ctx, 'the plan and a new unit: the course');
+  await go(page, '?gntest&screen=Main&level=A1');
+  const REAL = await facts(page);
+  await ctx.close();
+  const U0 = REAL.units.length;
+  const W0 = REAL.whole.length;
+  if (W0 < 5 || U0 < 6 || REAL.whole.some((n, i) => n !== REAL.units[i]) || REAL.WEEK !== WEEK) { pass('fewer than five whole weeks open the level: this part has no level to cut its cases from'); return; }
+  const PER = REAL.PER;   /* the sessions of a unit: its six days and its week test */
+  /* the levels the checks stand on: three units written of six, then four, then five; and a level of four units of
+     which three, then all, are written */
+  const S3 = { written: 3, total: 6 };
+  const S4 = { written: 4, total: 6 };
+  const S5 = { written: 5, total: 6 };
+  const S3OF4 = { written: 3, total: 4 };
+  const S4OF4 = { written: 4, total: 4 };
+
+  await step('P1 the plan\'s own days do not move when a unit arrives', async () => {
+    /* The arithmetic alone, asked of the engine in the page of each copy: the plan as the copy with three units lays
+       it, and the same plan with its `more` in the copies with four and with five. Every combination of a plan (no
+       date, a date that holds everything, one that held the plan one a day and does not hold the new unit, a
+       squeezed one, a steady one, a date gone by; each as a first plan and as one made again part way), of how far
+       the learner is, and of when the unit arrived */
+    ctx = await two();
+    const small = await copyOf(ctx, 'the engine, three units written', S3);
+    await go(small, '?gntest&screen=Main&level=A1');
+    const big = await copyOf(ctx, 'the engine, four units written', S4);
+    await go(big, '?gntest&screen=Main&level=A1');
+    const bigger = await copyOf(ctx, 'the engine, five units written', S5);
+    await go(bigger, '?gntest&screen=Main&level=A1');
+    const whole = await copyOf(ctx, 'the engine, the level written whole', S4OF4);
+    await go(whole, '?gntest&screen=Main&level=A1');
+    const part3 = await copyOf(ctx, 'the engine, three of four units written', S3OF4);
+    await go(part3, '?gntest&screen=Main&level=A1');
+    const K3 = await facts(small);
+    const K4 = await facts(big);
+    const K5 = await facts(bigger);
+    const own = K3.measure;
+    check(own === 3 * PER && K4.measure === 4 * PER && K5.measure === 5 * PER && K3.sessions.length === 6 * PER && (await facts(whole)).measure === 4 * PER && (await facts(whole)).sessions.length === 4 * PER, `the level file served cut: ${own}, ${K4.measure} and ${K5.measure} sessions written of ${K3.sessions.length}, and a level of ${4 * PER} written whole`, { own, four: K4.measure, five: K5.measure });
+    const plans = [
+      { s: -40, tg: null }, { s: 0, tg: null }, { s: -40, tg: 60 }, { s: -40, tg: 10 }, { s: -10, tg: 5 }, { s: -4, tg: 11 }, { s: -4, tg: own + WEEK - 4 }, { s: -4, tg: own + WEEK - 5 },
+      { s: -10, tg: 5, pace: 'steady' }, { s: -10, tg: 60, pace: 'steady' }, { s: -10, tg: -2 }, { s: -10, tg: -9 }, { s: -3, tg: 30, from: 5 }, { s: -3, tg: 10, from: 5 }, { s: -2, tg: 19, from: PER }, { s: -30, tg: null, from: 2 * PER },
+    ];
+    const asks = [];
+    plans.forEach((p) => [0, 3, 10, own - 1, own].forEach((k) => { if (k >= (p.from || 0)) [0, -5, 3].forEach((day) => { if (day >= p.s) asks.push(Object.assign({ k, more: [[own, day]] }, p)); }); }));
+    const before = await reckon(small, asks.map((o) => Object.assign({}, o, { more: null })));
+    const after = await reckon(big, asks);
+    let off = asks.map((o, i) => ({ o, off: offAfter(o, before[i], after[i]) })).filter((x) => x.off.length);
+    check(asks.length > 150 && off.length === 0, `a unit arrives (${own} sessions written, then ${K4.measure}): in ${asks.length} cases of plan, progress and day of arrival, every day of the plan's own ${own} sessions, the session that is next, the days behind, the sessions a day and the days left are what they were, to the number; the new unit's ${PER} sessions come one a day from the later of the day after the plan's last and the day of arrival; the unwritten ones after them; and the engine says what grew (how many sessions, which unit, whether they end before the days kept for the level exam)`, off.slice(0, 3).map((x) => JSON.stringify(x.o) + ' → ' + x.off.join(' | ')));
+    /* a second unit, after the first new one was done, half done and not begun; arriving the same day, later, or
+       before the first had been laid out */
+    const twice = [];
+    plans.forEach((p) => [own, own + 3, own + PER].forEach((k) => [[0, 0], [-5, 0], [-12, -3], [-5, 9]].forEach((d) => { if (d[0] >= p.s) twice.push(Object.assign({ k, more: [[own, d[0]], [own + PER, d[1]]] }, p)); })));
+    const before2 = await reckon(small, twice.map((o) => Object.assign({}, o, { more: null })));
+    const after2 = await reckon(bigger, twice);
+    off = twice.map((o, i) => ({ o, off: offAfter(o, before2[i], after2[i]) })).filter((x) => x.off.length);
+    check(twice.length > 100 && off.length === 0, `a second unit arrives (${K5.measure} sessions written), the first new unit done, half done or not begun: in ${twice.length} cases the plan's own days stand, the first new unit keeps the days it was given, and the second follows it, one a day from the later of the day after the first's last and its own day of arrival`, off.slice(0, 3).map((x) => JSON.stringify(x.o) + ' → ' + x.off.join(' | ')));
+    /* the unit that makes the level whole */
+    const last = plans.map((p) => Object.assign({ k: p.from || 0, more: [[own, Math.max(p.s, -1)]] }, p));
+    const before3 = await reckon(part3, last.map((o) => Object.assign({}, o, { more: null })));
+    const after3 = await reckon(whole, last);
+    off = last.map((o, i) => ({ o, off: offAfter(o, before3[i], after3[i]) })).filter((x) => x.off.length);
+    check(off.length === 0 && after3.every((a) => a.ready.every(Boolean)), `the unit that makes a level whole (${own} of ${4 * PER} sessions written, then all): the plan made before it keeps its own ${own} sessions' days, and the last unit follows (${last.length} plans)`, off.slice(0, 3).map((x) => JSON.stringify(x.o) + ' → ' + x.off.join(' | ')));
+    /* and a plan with no `more` is laid over everything written, as it always was (part N restates that rule) */
+    const plain = plans.map((p) => Object.assign({ k: 0 }, p));
+    const now4 = await reckon(big, plain);
+    check(now4.every((a) => a.grown === null), 'a plan that remembers no arrival is laid over everything written, and the engine says nothing grew', now4.filter((a) => a.grown !== null).slice(0, 2));
+    await ctx.close();
+  });
+
+  /* ---------- the app on a save that meets a larger course ---------- */
+  /* how the plan stands in a page of the app: what is stored, as the app reads it, asked of the engine (the answer
+     has the shape of reckon's, so offAfter compares the two) */
+  const standing = (pg) => pg.evaluate(() => {
+    const C = window.gnCourse;
+    const s0 = window.gnApp.start();
+    return C.withLevel(s0.level || 'A1', () => {
+      const st = C.status(s0, C.now());
+      return { plan: s0.plan, plans: s0.plans, offs: st.plan.map((x) => C.daysBetween(st.today, x.date)), ready: st.plan.map((x) => x.ready), ids: st.plan.map((x) => x.id), units: st.plan.map((x) => x.unit), next: st.next ? st.next.id : null, behind: st.behind, perDay: st.perDay, daysLeft: st.daysLeft, grown: st.grown || null, fits: C.fits(s0.plan) };
+    });
+  });
+  const same = (a, b) => JSON.stringify([a.offs, a.next, a.behind, a.perDay, a.daysLeft, a.grown]) === JSON.stringify([b.offs, b.next, b.behind, b.perDay, b.daysLeft, b.grown]);
+  /* Progreso's hero card: the pace chip and the date beside it, the unit and the sessions it counts, and the row
+     that offers the plan again (its words, its colour, its button) */
+  const LATE_TINT = 'rgb(252, 228, 238)';
+  const heroOf = async (pg) => {
+    await toTab(pg, 'Progreso');
+    return pg.evaluate(() => {
+      const stage = document.querySelector('#gn-stage');
+      const t = stage.innerText.replace(/\s+/g, ' ');
+      const row = [...stage.querySelectorAll('div')].filter((d) => /flex-wrap: wrap/.test(d.getAttribute('style') || '') && /gap: 4px 8px/.test(d.getAttribute('style') || ''))[0];
+      const link = stage.querySelector('a[href="GoalPlan.dc.html"]');
+      const box = link ? link.parentElement : null;
+      const r = link ? link.getBoundingClientRect() : null;
+      return {
+        chips: row ? [...row.children].map((d) => d.textContent.trim()).filter(Boolean) : [],
+        unit: (/Unidad \d+ de \d+|Las \d+ unidades, hechas/.exec(t) || [''])[0], count: (/\d+ de \d+ sesi(ón|ones)/.exec(t) || [''])[0],
+        offer: link ? link.textContent.trim() : '', says: box ? [...box.children].filter((x) => x !== link).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).join(' ') : '',
+        bg: box ? getComputedStyle(box).backgroundColor : '', door: r ? [Math.round(r.width), Math.round(r.height)] : null,
+      };
+    });
+  };
+  /* the week path: its date chip, the callout's kicker and its line about sessions a day, the week it shows */
+  const pathOf = async (pg) => {
+    await toTab(pg, 'Camino');
+    return pg.evaluate(() => {
+      const stage = document.querySelector('#gn-stage');
+      const t = stage.innerText.replace(/\s+/g, ' ');
+      const chip = stage.querySelector('a[href="GoalPlan.dc.html"]');
+      return { chip: chip ? chip.innerText.replace(/\s+/g, ' ').trim() : '', kicker: (/(HOY|SIGUIENTE) · (3 LECCIONES|PRUEBA|SEMANA \d+)/.exec(t) || [''])[0], asks: (/Tu plan pide \d+ sesiones por día\./.exec(t) || [''])[0], week: (/Semana \d+ de \d+/.exec(t) || [''])[0], shut: t.includes('MIENTRAS TANTO') };
+    });
+  };
+  const planOf = (o) => Object.assign({ start: iso(o.s), target: o.tg == null ? null : iso(o.tg), pace: o.pace || 'fit', minutes: 30 }, o.from ? { from: o.from } : {});
+  /* A learner in the copy the plan was made in (`was`), saved by that copy; then the copy with more course (`now`)
+     opened on that save and looked at. o: the plan and the sessions done (as reckon's asks) */
+  const arrival = async (label, o, was, now, extra) => {
+    ctx = await two();
+    const small = await copyOf(ctx, label + ': the copy the plan was made in', was);
+    await fromHome(small, Object.assign({ plan: planOf(o), seen: [iso(-1)] }, upTo(REAL, o.k), extra || {}));
+    await go(small, '');
+    await mark(small, 'trabajo');
+    const text0 = await storedText(small);
+    const before = await standing(small);
+    const hero0 = await heroOf(small);
+    const path0 = await pathOf(small);
+    await small.close();
+    const big = await copyOf(ctx, label + ': the copy with the new unit', now);
+    await fromHome(big, null);
+    await go(big, '');
+    const after = await standing(big);
+    const path1 = await pathOf(big);
+    const hero1 = await heroOf(big);
+    return { big, text0, before, after, hero0, hero1, path0, path1, looked: (await storedText(big)) === text0 };
+  };
+  const own3 = 3 * PER;
+  const UNIT4 = REAL.units[3];
+  const WHY1 = `Se abrió la unidad ${UNIT4}. Tu plan todavía no la cuenta.`;
+  const LATE_SAYS = 'Epu\'ã ha eñepyrũjey Levantate y empezá de nuevo.';
+
+  await step('P2 a unit arrives: the learner\'s standing is what it was', async () => {
+    /* The three ways the plan went wrong (the worklist's a, b and c), each with a first plan and with a plan made
+       again part way, and the neighbours that must hold: no date, a steady plan, a learner who was behind, a date
+       gone by. Each on a save the smaller copy wrote. What the screens said before, they say after: the pace chip,
+       the date, the sessions a day; and where the new unit does not fit before the date, Progreso says why and
+       offers the plan again, in no colour or word of being late */
+    const cases = [
+      ['a · everything written done and a wait, the date far', { s: -40, tg: 60, k: own3 }, { chips: ['Vas al día', 'faltan 60 días'], says: '', kicker: 'HOY · 3 LECCIONES' }],
+      ['a · the same with a plan made again part way', { s: -30, tg: 60, from: PER, k: own3 }, { chips: ['Vas al día', 'faltan 60 días'], says: '', kicker: 'HOY · 3 LECCIONES' }],
+      ['a · everything written done and a wait, the date too near for the new unit', { s: -40, tg: 10, k: own3 }, { chips: ['Vas al día', 'faltan 10 días'], says: WHY1, kicker: 'HOY · 3 LECCIONES' }],
+      ['a · everything written done and a wait, no date', { s: -40, tg: null, k: own3 }, { chips: ['A tu ritmo'], says: '', kicker: 'HOY · 3 LECCIONES' }],
+      ['b · a squeezed plan, on its day', { s: -4, tg: 11, k: 11 }, { says: WHY1 }],
+      ['b · a squeezed plan made again part way, on its day', { s: -2, tg: 10, from: PER, k: PER + 6 }, { says: WHY1 }],
+      ['c · a plan that just held one session a day', { s: -4, tg: own3 + WEEK - 4, k: 4 }, { says: WHY1 }],
+      ['c · the same with a plan made again part way', { s: -2, tg: own3 - PER + WEEK - 2, from: PER, k: PER + 2 }, { says: WHY1 }],
+      ['a steady plan that runs past its date', { s: -10, tg: 5, pace: 'steady', k: 10 }, { says: '' }],
+      ['a learner two days behind a squeezed plan', { s: -4, tg: 11, k: 6 }, { says: LATE_SAYS, late: true }],
+      ['a learner behind, the date gone by', { s: -40, tg: -3, k: 10 }, { says: LATE_SAYS, late: true }],
+    ];
+    for (const [label, o, want] of cases) {
+      const r = await arrival(label, o, S3, S4);
+      const ask = Object.assign({ more: [[own3, 0]] }, o);
+      const off = offAfter(ask, r.before, r.after);
+      check(off.length === 0 && r.looked, `${label}: the copy with one unit more, opened on the save and looked at (the week path, Progreso), lays the plan's own ${own3} sessions on the days they had, with the same session next, the same days behind and the same sessions a day; the new unit's come after, and nothing is written`, { off, looked: r.looked, plan: r.after.plan });
+      const chips = want.chips || r.hero0.chips;
+      const calm = !want.late && !r.hero1.chips.some((c) => /atrás/.test(c));
+      check(JSON.stringify(r.hero1.chips) === JSON.stringify(chips) && (want.late || calm) && r.hero1.says === want.says && (want.says ? r.hero1.offer === 'Rearmar mi plan' && r.hero1.door[1] >= 44 : !r.hero1.offer) && (want.says === '' || (r.hero1.bg === LATE_TINT) === !!want.late),
+        `${label}: Progreso says ${chips.map((c) => '«' + c + '»').join(' ')}${want.chips ? '' : ', as before the unit'}${want.says === WHY1 ? `, and offers «Rearmar mi plan» with «${WHY1}», not in the colour of being late` : want.late ? ', and the offer to make the plan again keeps its own words («Epu\'ã ha eñepyrũjey»)' : ', and offers no plan to make again'}`, { before: r.hero0, after: r.hero1 });
+      const kicker = want.kicker || r.path0.kicker;
+      check(r.path1.chip === r.path0.chip && r.path1.kicker === kicker && r.path1.asks === r.path0.asks && (r.hero1.chips.length < 2 || r.hero1.chips[1] === r.path1.chip),
+        `${label}: the week path's chip («${r.path0.chip}») and what its callout says («${kicker}»${r.path0.asks ? ', «' + r.path0.asks + '»' : ''}) are what they were, and the chip agrees with Progreso's date`, { before: r.path0, after: r.path1, hero: r.hero1.chips });
+      /* the numbers of the two screens: the week on the path is the unit of the session that is next, on Progreso too */
+      const nextUnit = r.after.units[r.after.ids.indexOf(r.after.next)];
+      check(r.path1.week === `Semana ${nextUnit} de ${S4.total}` && r.hero1.unit === `Unidad ${nextUnit} de ${S4.total}` && r.hero1.count === `${o.k} de ${S4.total * PER} sesiones`, `${label}: «Semana ${nextUnit} de ${S4.total}» on the path, «Unidad ${nextUnit} de ${S4.total}» and «${o.k} de ${S4.total * PER} sesiones» on Progreso`, { path: r.path1.week, unit: r.hero1.unit, count: r.hero1.count });
+      /* the first thing saved writes the arrival down with the plan, and nothing else of the plan changes */
+      await mark(r.big, 'familia');
+      s = JSON.parse(await storedText(r.big));
+      const was = JSON.parse(r.text0);
+      const T = iso(0);
+      check(s.v === FORM && s.course.A1 === 4 * PER && was.course.A1 === own3 && JSON.stringify(s.plan) === JSON.stringify(Object.assign({}, was.plan, { more: [[own3, T]] })), `${label}: the first thing saved (a place marked) writes the arrival into the plan, \`more\`: [[${own3}, today]], beside what the plan was, and the save's measure is the larger copy's (${4 * PER})`, { plan: s.plan, was: was.plan, course: s.course });
+      await reload(r.big);
+      const again = await standing(r.big);
+      check(same(again, r.after), `${label}: opened again, the plan stands as it stood`, { next: [again.next, r.after.next], behind: [again.behind, r.after.behind], perDay: [again.perDay, r.after.perDay] });
+      await ctx.close();
+    }
+  });
+
+  const canon = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((o, key) => { o[key] = v[key]; return o; }, {}) : v));
+  const U5 = REAL.units[4];
+  const WHY2 = `Se abrieron las unidades ${UNIT4} y ${U5}. Tu plan todavía no las cuenta.`;
+  const dateChip = { sel: '#gn-stage a[href="GoalPlan.dc.html"]' };
+  /* the goal screen as the week path's date chip opens it: what it says of the plan it would make */
+  const goalOf = async (pg) => {
+    await toTab(pg, 'Camino');
+    await tap(pg, dateChip, 700);
+    const said = await text(pg);
+    const on = await screenOf(pg);
+    await tap(pg, 'Cancelar', 600);
+    return { on, said };
+  };
+
+  await step('P3 Progreso says which units arrived, and the plan made again takes them in', async () => {
+    /* two units at once, and a unit that is not complete yet: the row names what arrived and says what is true */
+    const o = { s: -4, tg: own3 + WEEK - 4, k: 4 };
+    for (const [label, now, says] of [
+      ['two units arrive at once', S5, WHY2],
+      ['a unit arrives that is not complete yet (two of its days)', { written: 3, total: 6, partial: 2 }, `Hay sesiones nuevas en la unidad ${UNIT4}. Tu plan todavía no las cuenta.`],
+    ]) {
+      const r = await arrival(label, o, S3, now);
+      const off = offAfter(Object.assign({ more: [[own3, 0]] }, o), r.before, r.after);
+      check(off.length === 0 && r.looked && JSON.stringify(r.hero1.chips) === JSON.stringify(r.hero0.chips) && r.hero1.says === says && r.hero1.offer === 'Rearmar mi plan' && r.hero1.door[1] >= 44 && r.hero1.bg !== LATE_TINT && r.path1.chip === r.path0.chip && r.path1.asks === r.path0.asks,
+        `${label}: the plan stands as it stood (${r.hero0.chips.map((c) => '«' + c + '»').join(' ')}), and Progreso offers «Rearmar mi plan» with «${says}»`, { off, grown: r.after.grown, before: r.hero0, after: r.hero1, path: [r.path0, r.path1] });
+      await ctx.close();
+    }
+    /* «Rearmar mi plan»: the goal screen shows the plan it would make as it shows it to a learner whose plan never
+       met a new unit, and the plan it saves is laid over everything written now: it remembers no arrival */
+    const r = await arrival('the plan made again after a unit arrived', o, S3, S4);
+    await mark(r.big, 'familia');
+    const had = JSON.parse(await storedText(r.big));
+    const goalA = await goalOf(r.big);
+    const plainCtx = await two();
+    const plain = await copyOf(plainCtx, 'the same learner in a copy that always had four units', S4);
+    await fromHome(plain, Object.assign({ plan: planOf(o), seen: [iso(-1)] }, upTo(REAL, o.k)));
+    await go(plain, '');
+    await mark(plain, 'trabajo');
+    await mark(plain, 'familia');
+    const goalB = await goalOf(plain);
+    await plainCtx.close();
+    check(goalA.on === 'Goal' && goalA.said.includes('Guardar el plan') && goalA.said === goalB.said, 'the goal screen, opened on the plan that remembers the arrival, says of the plan it would make what it says to a learner of the larger course whose plan remembers none: word for word', { a: goalA.said.slice(0, 400), b: goalB.said.slice(0, 400) });
+    await toTab(r.big, 'Progreso');
+    await tap(r.big, 'Rearmar mi plan', 700);
+    const onGoal = (await screenOf(r.big)) === 'Goal';
+    await tap(r.big, 'Guardar el plan', 800);
+    s = JSON.parse(await storedText(r.big));
+    const made = await standing(r.big);
+    const hero = await heroOf(r.big);
+    const days = made.offs.filter((d, i) => made.ready[i] && i >= o.k);
+    check(canon(had.plan.more) === canon([[own3, iso(0)]]) && onGoal && canon(s.plan) === canon({ start: iso(0), target: iso(o.tg), pace: 'fit', minutes: 30, from: o.k }) && made.grown === null && days.length === 4 * PER - o.k && days.every((d) => d >= 0 && d < o.tg - WEEK) && !hero.offer && hero.chips[0] === 'Vas al día',
+      `«Rearmar mi plan», then «Guardar el plan»: the plan saved starts today behind the ${o.k} sessions done and remembers no arrival; the ${4 * PER - o.k} sessions left, the new unit's among them, all fall before the days kept for the level exam; Progreso says «Vas al día» and offers nothing more`, { had: had.plan, plan: s.plan, grown: made.grown, last: Math.max(...days), hero });
+    /* and the next unit that arrives is the first this plan remembers */
+    const big5 = await copyOf(ctx, 'the plan made again, and the next unit', S5);
+    await fromHome(big5, null);
+    await go(big5, '');
+    const after5 = await standing(big5);
+    const off5 = offAfter({ s: 0, tg: o.tg, from: o.k, k: o.k, more: [[4 * PER, 0]] }, made, after5);
+    await mark(big5, 'calle');
+    s = JSON.parse(await storedText(big5));
+    check(off5.length === 0 && canon(s.plan.more) === canon([[4 * PER, iso(0)]]) && s.plan.from === o.k, `the next unit arrives: the plan made again keeps its days, and remembers this arrival alone (\`more\`: [[${4 * PER}, today]])`, { off5, plan: s.plan });
+    await ctx.close();
+  });
+
+  await step('P4 a second unit arrives', async () => {
+    /* The first new unit done, half done and not begun, on the save that the copy with four units wrote five days ago
+       (the sessions of the new unit that are done were put into that save by hand: nothing else of it was). The
+       copy with five units lays every session of the copy with four on the day it had */
+    const U4DONE = `Se abrieron las unidades ${UNIT4} y ${U5}. Tu plan todavía no las cuenta.`;
+    for (const [label, k, says] of [['the first new unit done', own3 + PER, U4DONE], ['the first new unit half done, two days late', own3 + 3, LATE_SAYS], ['the first new unit not begun, the learner behind in the plan\'s own sessions', 10, LATE_SAYS]]) {
+      const o = { s: -30, tg: 12, k };
+      ctx = await two();
+      const small = await copyOf(ctx, label + ': three units', S3);
+      await fromHome(small, Object.assign({ plan: planOf(o), seen: [iso(-1)] }, upTo(REAL, Math.min(k, own3))));
+      await go(small, '');
+      await mark(small, 'trabajo');
+      const before = await standing(small);
+      await small.close();
+      const mid = await copyOf(ctx, label + ': four units, five days ago', S4);
+      await fromHome(mid, null);
+      await go(mid, '');
+      await setDay(mid, -5);
+      await reload(mid);
+      await mark(mid, 'familia');
+      const K4 = await facts(mid);
+      await mid.evaluate(([key, add]) => { const x = JSON.parse(localStorage.getItem(key)); Object.assign(x.done, add.done); Object.assign(x.tests, add.tests); localStorage.setItem(key, JSON.stringify(x)); }, [KEY, upTo(K4, k)]);
+      await setDay(mid, 0);
+      await reload(mid);
+      const text1 = await storedText(mid);
+      const four = await standing(mid);
+      const hero4 = await heroOf(mid);
+      await mid.close();
+      const big = await copyOf(ctx, label + ': five units, today', S5);
+      await fromHome(big, null);
+      await go(big, '');
+      const five = await standing(big);
+      const hero5 = await heroOf(big);
+      const looked = (await storedText(big)) === text1;
+      const off = offAfter(Object.assign({ more: [[own3, -5], [own3 + PER, 0]] }, o), before, five);
+      const moved = four.ids.filter((id, i) => four.ready[i] && five.offs[i] !== four.offs[i]);
+      const stands = !four.next || (five.next === four.next && five.behind === four.behind && five.perDay === four.perDay);
+      check(canon(JSON.parse(text1).plan.more) === canon([[own3, iso(-5)]]) && off.length === 0 && moved.length === 0 && stands && looked && five.daysLeft === four.daysLeft,
+        `${label}: the copy with five units lays the ${4 * PER} sessions of the copy with four on the days they had there, the first new unit's from five days ago; ${four.next ? `the session that is next, the ${four.behind} days behind and the sessions a day are what they were` : 'the second new unit follows, its first day not yet past'}; opening wrote nothing`, { off, moved, four: [four.next, four.behind, four.perDay], five: [five.next, five.behind, five.perDay], looked });
+      /* (with everything written done, the copy with four units said «Al día con lo escrito»: there is a session again) */
+      const chips = says === U4DONE ? ['Vas al día', 'faltan 12 días'] : hero4.chips;
+      check(JSON.stringify(hero5.chips) === JSON.stringify(chips) && hero5.says === says && (says !== U4DONE || (hero5.bg !== LATE_TINT && hero4.chips[0] === 'Al día con lo escrito')), `${label}: Progreso says ${chips.map((c) => '«' + c + '»').join(' ')}${says === U4DONE ? ` (it said «${hero4.chips[0]}» while nothing was left to study) and «${U4DONE}»` : ' as before, and the offer for a learner who is behind keeps its own words'}`, { hero4, hero5 });
+      await mark(big, 'calle');
+      s = JSON.parse(await storedText(big));
+      check(canon(s.plan.more) === canon([[own3, iso(-5)], [own3 + PER, iso(0)]]) && s.course.A1 === 5 * PER, `${label}: the first thing saved writes the second arrival after the first (\`more\`: [[${own3}, five days ago], [${own3 + PER}, today]])`, s.plan);
+      await ctx.close();
+    }
+  });
+
+  /* what is stored, asked of the page's own engine: a build published before answers too (it needs no shell) */
+  const standingStored = (pg) => pg.evaluate((key) => {
+    const C = window.gnCourse;
+    const s0 = JSON.parse(localStorage.getItem(key));
+    return C.withLevel(s0.level || 'A1', () => {
+      const T = C.today(C.now());
+      const st = C.status(s0, C.now());
+      return { plan: s0.plan, course: s0.course || null, v: s0.v || 1, offs: st.plan.map((x) => C.daysBetween(T, x.date)), ready: st.plan.map((x) => !!x.ready), ids: st.plan.map((x) => x.id), units: st.plan.map((x) => x.unit), next: st.next ? st.next.id : null, behind: st.behind, perDay: st.perDay, daysLeft: st.daysLeft, grown: st.grown || null, fits: C.fits(s0.plan) };
+    });
+  }, KEY);
+  const oldChip = (name) => ({ sel: '#gn-stage button[aria-pressed]:has-text("' + name + '")' });
+  const paceOf = async (pg) => (/Vas al día|\d+ días? atrás|A tu ritmo|Al día con lo escrito|En preparación/.exec(await text(pg)) || ['nothing of the pace'])[0];
+
+  await step('P5 saves that the builds published before wrote', async () => {
+    /* The newest build of form 1 and the two builds of form 2 that do not know `more` (docs/ of their commits, run at
+       this address): each writes a learner's save, on its day in a squeezed plan, and a copy of this build with one
+       unit more than that build had opens it. Before: what that build's own engine says of its save */
+    for (const commit of [FORM1_NEWEST, '7852e24', '5f1b4e1']) {
+      const dir = builtBefore(commit);
+      if (!dir) continue;
+      ctx = await two();
+      const probe = await older(ctx, 'the build of ' + commit + ': its course', dir);
+      await fromHome(probe, null);
+      await go(probe, '');
+      const W = (await courseOf(probe)).W;
+      await probe.close();
+      const room = Math.ceil(0.6 * W);
+      const o = { s: -4, tg: -4 + WEEK + room, k: Math.ceil((5 * W) / room) - 1 };
+      const old = await older(ctx, 'the build of ' + commit + ': a learner on their day', dir);
+      await fromHome(old, Object.assign({ plan: planOf(o), seen: [iso(-1)] }, upTo(REAL, o.k), commit === FORM1_NEWEST ? { v: 1 } : {}));
+      await go(old, '');
+      await toTab(old, 'Progreso');
+      await tap(old, exact('trabajo'), 450);
+      const text0 = await storedText(old);
+      const one = JSON.parse(text0);
+      const before = await standingStored(old);
+      const pace0 = await paceOf(old);
+      await old.close();
+      const big = await copyOf(ctx, 'this build with one unit more than the build of ' + commit, { written: W / PER + 1 });
+      await fromHome(big, null);
+      await go(big, '');
+      const mineW = (await facts(big)).measure;
+      const after = await standing(big);
+      const hero = await heroOf(big);
+      const looked = (await storedText(big)) === text0;
+      const off = offAfter(Object.assign({ more: [[W, 0]] }, o), before, after);
+      await mark(big, 'familia');
+      s = JSON.parse(await storedText(big));
+      check(W % PER === 0 && mineW === W + PER && one.v === (commit === FORM1_NEWEST ? 1 : FORM) && (one.v === 1 || one.course.A1 === W) && before.behind === 0 && off.length === 0 && looked && hero.chips[0] === pace0 && canon(s.plan) === canon(Object.assign({}, one.plan, { more: [[W, iso(0)]] })) && s.course.A1 === mineW,
+        `the save that the build of ${commit} wrote (form ${one.v}, ${W} sessions of A1, a learner on their day in a squeezed plan: «${pace0}»), opened by a copy of this build with ${mineW}: every day of the plan, the session that is next and the sessions a day are what that build's own engine said; the new unit's sessions come after; opening writes nothing, and the first change writes \`more\`: [[${W}, today]] into the plan`, { W, mineW, v: one.v, course: one.course, off, looked, pace: [pace0, hero.chips], plan: s.plan });
+      await ctx.close();
+    }
+    /* The seven builds that were served in November 2026 (form 1; 7 or 28 sessions of A1): a learner who did every
+       session that build had, one a day from the day the plan began, and then waited for more. After the update
+       nobody is late for a session that did not exist: the first new session's day is today */
+    for (const commit of SERVED) {
+      const dir = builtBefore(commit);
+      if (!dir) continue;
+      ctx = await two();
+      const probe = await older(ctx, 'the build of ' + commit + ': its course', dir);
+      await fromHome(probe, null);
+      await go(probe, '');
+      const then = await courseOf(probe);
+      await probe.close();
+      const W = then.W;
+      const done = {};
+      const tests = {};
+      then.list.forEach((x) => { if (x.kind === 'test') tests[x.id] = result(x.id); else done[x.id] = FULL; });
+      const old = await older(ctx, 'the build of ' + commit + ': everything it had, done', dir);
+      await fromHome(old, { v: 1, plan: { start: iso(-(W + 6)), target: iso(60), pace: 'fit', minutes: 30 }, done, tests });
+      await go(old, '');
+      await toTab(old, 'Progreso');
+      const pace0 = await paceOf(old);
+      await tap(old, oldChip('trabajo'), 800);
+      const text0 = await storedText(old);
+      const one = JSON.parse(text0 || '{}');
+      await old.close();
+      page = await copyOf(ctx, 'this build, after the build of ' + commit, null);
+      await fromHome(page, null);
+      await go(page, '');
+      const after = await standing(page);
+      const hero = await heroOf(page);
+      const path = await pathOf(page);
+      const looked = (await storedText(page)) === text0;
+      const firstNew = after.ids.filter((id, i) => after.ready[i])[W];
+      const at = after.ids.indexOf(firstNew);
+      await mark(page, 'familia');
+      s = JSON.parse(await storedText(page));
+      check((W === PER || W === 4 * PER) && one.v === 1 && Object.keys(one.done || {}).length + Object.keys(one.tests || {}).length === W && REAL.measure > W && after.next === firstNew && after.offs[at] === 0 && after.behind === 0 && hero.chips[0] === 'Vas al día' && !hero.offer && path.kicker === 'HOY · 3 LECCIONES' && looked && canon(s.plan.more) === canon([[W, iso(0)]]),
+        `coming from the build of ${commit} (form 1, ${W} sessions of A1, all done, then a wait; it said «${pace0}»): this build takes the plan to have been laid over those ${W} sessions, the first new session is today's, Progreso says «Vas al día» and offers no plan to make again, and the first change writes \`more\`: [[${W}, today]]`, { W, v: one.v, saved: Object.keys(one.done || {}).length + Object.keys(one.tests || {}).length, next: [after.next, firstNew, after.offs[at]], behind: after.behind, hero, kicker: path.kicker, looked, more: s.plan && s.plan.more });
+      await ctx.close();
+    }
+  });
+
+  await step('P6 a `more` that does not fit, made by hand', async () => {
+    ctx = await two();
+    page = await copyOf(ctx, 'the reader of `more`', S4);
+    await go(page, '?gntest&screen=Main&level=A1');
+    const T = iso(0);
+    const W = 4 * PER;
+    const rising = [];
+    for (let i = 0; i < 70; i++) rising.push([i, T]);
+    const table = [
+      ['a pair that fits', [[own3, T]], iso(-3), W, [[own3, T]]],
+      ['a count that is not smaller than what is written', [[W, T]], iso(-3), W, []],
+      ['a day before the plan\'s start', [[own3, iso(-4)]], iso(-3), W, []],
+      ['the plan\'s start itself', [[own3, iso(-3)]], iso(-3), W, [[own3, iso(-3)]]],
+      ['a day that is no date', [[own3, '2026-02-30']], '2026-01-01', W, []],
+      ['a day that is no text', [[own3, 20261229]], iso(-3), W, []],
+      ['a count that is not whole', [[own3 + 0.5, T]], iso(-3), W, []],
+      ['a count below nothing', [[-1, T]], iso(-3), W, []],
+      ['a count in text', [[String(own3), T]], iso(-3), W, []],
+      ['a pair of three', [[own3, T, 1]], iso(-3), W, []],
+      ['no list', 'x', iso(-3), W, []],
+      ['nothing', null, iso(-3), W, []],
+      ['a list by another name', { 0: [own3, T] }, iso(-3), W, []],
+      ['a plan with no start', [[own3, T]], null, W, []],
+      ['counts that do not rise', [[14, T], [own3, T], [own3, T], [7, T], [own3 + 1, T], 'x', [W, T]], iso(-3), W, [[14, T], [own3, T], [own3 + 1, T]]],
+      ['more pairs than sixty', rising, iso(-3), 100, rising.slice(0, 60)],
+      ['a level that had nothing written', [[0, T]], iso(-3), PER, [[0, T]]],
+      ['a level with nothing written now', [[0, T]], iso(-3), 0, []],
+    ];
+    const got = await page.evaluate((rows) => rows.map((r) => window.gnCourse.moreOk(r[1], r[2], r[3])), table);
+    const wrong = table.filter((r, i) => JSON.stringify(got[i]) !== JSON.stringify(r[4])).map((r) => r[0] + ': ' + JSON.stringify(got[table.indexOf(r)]).slice(0, 120));
+    check(wrong.length === 0, `the engine's reader of \`more\` keeps the pairs that fit and leaves each other one out alone (${table.length} cases: ${table.map((r) => r[0]).join('; ')})`, wrong);
+    /* a count below the sessions behind the plan, and other plans whose own part holds nothing from its start on: the
+       arithmetic holds (no day that is not a number, a session a day at least) */
+    const odd = [{ s: -3, tg: 20, from: 25, more: [[own3, 0]], k: 25 }, { s: -3, tg: null, from: 25, more: [[own3, 0]], k: 25 }, { s: -3, tg: 3, from: own3, more: [[own3, -1]], k: own3 }, { s: 0, tg: 1, from: 27, more: [[0, 0]], k: 27 }, { s: -9, tg: -8, pace: 'steady', from: 22, more: [[1, -2], [own3, 0]], k: 22 }];
+    const lay = await reckon(page, odd);
+    const bad = lay.map((a, i) => ({ i, a })).filter(({ a, i }) => !(a.offs.every((d) => Number.isInteger(d)) && Number.isInteger(a.perDay) && a.perDay >= 1 && Number.isInteger(a.behind) && a.behind >= 0 && (a.daysLeft === null || Number.isInteger(a.daysLeft)) && a.offs.slice(odd[i].from).every((d, j, all) => j === 0 || d > all[j - 1])));
+    check(bad.length === 0, `plans whose own part holds no session from their start on (a count below the sessions behind the plan, made by hand; ${odd.length} of them): every day is a day, the sessions from the plan's start on come one after another, and the plan asks for a whole number of sessions a day`, bad.slice(0, 2).map(({ i, a }) => [odd[i], a.perDay, a.behind, a.offs.slice(20, 30)]));
+    await page.close();
+    /* the same in a save: the app opens on it, keeps the pairs that fit, and writes them so */
+    const o = { s: -6, tg: 30, k: 8 };
+    for (const [label, more, from, want] of [
+      ['one pair that fits among others that do not', [[own3, iso(-2)], [W, T], 'x', [5, T], [own3 + 2, 'mañana']], 0, [[own3, iso(-2)]]],
+      ['no pair that fits', [[W, T], [own3, iso(-9)]], 0, null],
+      ['a count below the sessions behind the plan', [[2, iso(-1)]], 8, [[2, iso(-1)]]],
+    ]) {
+      const pg = await copyOf(ctx, 'a save with a `more` made by hand: ' + label, S4);
+      await fromHome(pg, Object.assign({ course: { A1: W }, plan: Object.assign(planOf(Object.assign({}, o, { from })), { more }), seen: [iso(-1)] }, upTo(REAL, o.k)));
+      await go(pg, '');
+      const st = await standing(pg);
+      const hero = await heroOf(pg);
+      const path = await pathOf(pg);
+      await mark(pg, 'trabajo');
+      s = JSON.parse(await storedText(pg));
+      check((await screenOf(pg)) === 'Progress' && canon(st.plan.more || null) === canon(want) && canon(s.plan.more || null) === canon(want) && st.offs.every((d) => Number.isInteger(d)) && st.perDay >= 1 && /Vas al día|atrás/.test(hero.chips[0] || '') && /Semana \d+ de 6/.test(path.week),
+        `a save whose plan carries a \`more\` made by hand (${label}): the app opens on it, reads ${want ? JSON.stringify(want) : 'no `more` at all'}, shows its week path and Progreso, and saves the plan so`, { read: st.plan, saved: s.plan, hero: hero.chips, week: path.week });
+      await pg.close();
+    }
+    await ctx.close();
+  });
+
+  await step('P7 a save that carries `more`, and the builds published before', async () => {
+    /* (i) A copy with one unit more than this build writes `more`: every build published before keeps off its save,
+       by the save's measure of the course */
+    const o = { s: -4, tg: 60, k: 5 };
+    ctx = await two();
+    const small = await copyOf(ctx, 'this build as it is', null);
+    await fromHome(small, Object.assign({ plan: planOf(o), seen: [iso(-1)] }, upTo(REAL, o.k)));
+    await go(small, '');
+    await mark(small, 'trabajo');
+    await small.close();
+    const big = await copyOf(ctx, 'a copy with one unit more than this build', { written: W0 + 1 });
+    await fromHome(big, null);
+    await go(big, '');
+    await mark(big, 'familia');
+    const text1 = await storedText(big);
+    const one = JSON.parse(text1);
+    await big.close();
+    check(canon(one.plan.more) === canon([[REAL.measure, iso(0)]]) && one.course.A1 === REAL.measure + PER && one.v === FORM, `a copy with one unit more than this build (${REAL.measure + PER} sessions) writes the save in form ${FORM} with \`more\`: [[${REAL.measure}, today]] in its plan`, { plan: one.plan, course: one.course });
+    for (const commit of ['5f1b4e1', '7852e24']) {
+      const dir = builtBefore(commit);
+      if (!dir) continue;
+      const old = await older(ctx, 'docs/ of ' + commit + ', on that save', dir);
+      await fromHome(old, null);
+      await go(old, '');
+      const said = await has(old, NEWER_NOTICE);
+      await toTab(old, 'Progreso');
+      await tap(old, exact('calle'), 500);
+      await toTab(old, 'Camino');
+      check(said && (await storedText(old)) === text1, `docs/ of ${commit} opened on that save keeps off it («${NEWER_NOTICE}») and writes nothing (a place marked there is not saved): \`more\` stays as written`, { said, same: (await storedText(old)) === text1 });
+      await old.close();
+    }
+    await ctx.close();
+    /* (ii) The case that publishing this group together with a new unit rules out: a build that knows `more` and has
+       the SAME course as a published build that does not. Made here as it would happen: docs/ of 7852e24 writes a
+       save, a copy of this build with the course of docs/ of 5f1b4e1 reads it and writes `more`, and docs/ of
+       5f1b4e1 opens that. What that older copy does is said, to the letter of the save */
+    const dir4 = builtBefore('7852e24');
+    const dir5 = builtBefore('5f1b4e1');
+    if (dir4 && dir5) {
+      ctx = await two();
+      const probe = await older(ctx, 'docs/ of 5f1b4e1: its course', dir5);
+      await fromHome(probe, null);
+      await go(probe, '');
+      const W5 = (await courseOf(probe)).W;
+      await probe.close();
+      const W4 = W5 - PER;
+      const room = Math.ceil(0.6 * W4);
+      /* (the learner's next session is today's in a plan laid over the smaller course, and yesterday's in the same
+         plan laid over the larger one) */
+      const q = { s: -4, tg: -4 + WEEK + room, k: Math.ceil((4 * W4) / room) };
+      const first = await older(ctx, 'docs/ of 7852e24: a learner on their day', dir4);
+      await fromHome(first, Object.assign({ plan: planOf(q), seen: [iso(-1)] }, upTo(REAL, q.k)));
+      await go(first, '');
+      await toTab(first, 'Progreso');
+      await tap(first, exact('trabajo'), 450);
+      const before = await standingStored(first);
+      await first.close();
+      const mine = await copyOf(ctx, 'this build with the course of docs/ of 5f1b4e1', { written: W5 / PER });
+      await fromHome(mine, null);
+      await go(mine, '');
+      await mark(mine, 'familia');
+      const text2 = await storedText(mine);
+      const two2 = JSON.parse(text2);
+      const here = await standing(mine);
+      await mine.close();
+      const old = await older(ctx, 'docs/ of 5f1b4e1, on the save with `more`', dir5);
+      await fromHome(old, null);
+      await go(old, '');
+      const keptOff = await has(old, NEWER_NOTICE);
+      await toTab(old, 'Progreso');
+      const pace = await paceOf(old);
+      const looked = (await storedText(old)) === text2;
+      const there = await standingStored(old);
+      await tap(old, exact('calle'), 500);
+      const text3 = await storedText(old);
+      const three = JSON.parse(text3);
+      await old.close();
+      const rest = ['started', 'level', 'plans', 'cur', 'done', 'tests', 'exams', 'mistakes', 'set', 'placement', 'typed', 'profile', 'exposure', 'seen', 'voice', 'course', 'v'].filter((k) => canon(three[k]) !== canon(two2[k]));
+      const plain = Object.assign({}, two2.plan);
+      delete plain.more;
+      check(before.course.A1 === W4 && two2.course.A1 === W5 && canon(two2.plan.more) === canon([[W4, iso(0)]]) && offAfter(Object.assign({ more: [[W4, 0]] }, q), before, here).length === 0 && here.behind === 0
+        && !keptOff && looked && there.behind > 0 && /atrás/.test(pace) && canon(three.plan) === canon(plain) && three.plan.more === undefined && rest.length === 0 && three.used.log.length === two2.used.log.length + 1,
+        `a build with the same course (${W5} sessions) that does not know \`more\` (docs/ of 5f1b4e1) on a save that carries it: it is not kept off; opening writes nothing; it lays the plan over all ${W5} sessions as before this group (the learner who was on their day reads «${pace}» there); and at its first change it saves the plan without \`more\`, every other field as it was. The plan is kept and the arrival is forgotten: so the first build that knows \`more\` must be the first with more course, or the form number be raised`, { keptOff, looked, there: [there.next, there.behind], here: [here.next, here.behind], pace, plan: three.plan, rest });
+      await ctx.close();
+    }
+  });
+
+  await step('P8 two tabs of the copy with more course', async () => {
+    /* the arrival travels with the plan as one thing: whichever tab saves first writes it, and the others take the
+       plan as it is stored (a tab that was told, and a tab that was not and whose clock says a day later) */
+    const o = { s: -4, tg: 11, k: 11 };
+    ctx = await two();
+    const small = await copyOf(ctx, 'two tabs: the copy the plan was made in', S3);
+    await fromHome(small, Object.assign({ plan: planOf(o), seen: [iso(-1)] }, upTo(REAL, o.k)));
+    await go(small, '');
+    await mark(small, 'trabajo');
+    const before = await standing(small);
+    await small.close();
+    const a = await copyOf(ctx, 'tab A', S4);
+    await fromHome(a, null);
+    await go(a, '');
+    const b = await copyOf(ctx, 'tab B, not told of the others, a day later by its clock', S4, true);
+    await fromHome(b, null);
+    await go(b, '');
+    await setDay(b, 1);
+    await reload(b);
+    const c = await copyOf(ctx, 'tab C', S4);
+    await fromHome(c, null);
+    await go(c, '');
+    const heldB = (await standing(b)).plan.more;
+    await mark(a, 'familia');
+    const t1 = JSON.parse(await storedText(a));
+    await c.waitForTimeout(500);
+    await mark(c, 'calle');
+    const t2 = JSON.parse(await storedText(c));
+    await mark(b, 'WhatsApp');
+    const t3 = JSON.parse(await storedText(b));
+    const pair = canon([[own3, iso(0)]]);
+    const places = (x) => ((x.used && x.used.log) || []).map((e) => e.w).sort().join(' ');
+    check(canon(heldB) === canon([[own3, iso(1)]]) && canon(t1.plan.more) === pair && canon(t2.plan.more) === pair && canon(t3.plan.more) === pair && places(t3) === 'calle familia trabajo whatsapp' && canon(Object.assign({}, t3.plan, { more: undefined })) === canon(Object.assign({}, t1.plan, { more: undefined })),
+      `three tabs of the copy with the new unit, each opened before anything was saved: tab A saves first and writes \`more\`: [[${own3}, today]]; tab C, which was told, and tab B, which was not and reckoned the arrival a day later, each save a place after it: the plan stays one plan with that one pair, and the four places marked are all kept`, { heldB, a: t1.plan, c: t2.plan, b: t3.plan, places: places(t3) });
+    await setDay(b, 0);
+    await reload(b);
+    const after = await standing(b);
+    check(offAfter(Object.assign({ more: [[own3, 0]] }, o), before, after).length === 0, 'and the plan stands as it stood in the copy it was made in', offAfter(Object.assign({ more: [[own3, 0]] }, o), before, after));
+    await ctx.close();
+  });
+
+  await step('P9 a progress code, a copy kept off, and «Seguir acá»', async () => {
+    const o = { s: -4, tg: 11, k: 11 };
+    const decode = (code) => JSON.parse(Buffer.from(String(code).replace(/^EPUA1:/, ''), 'base64').toString('utf8'));
+    const paste = async (pg, code) => { const took = await pg.evaluate((c2) => window.gnApp.importProgress(c2), code); await pg.waitForTimeout(700); return took; };
+    const pair = canon([[own3, iso(0)]]);
+    ctx = await two();
+    const small = await copyOf(ctx, 'a code: the copy with three units', S3);
+    await fromHome(small, Object.assign({ plan: planOf(o), seen: [iso(-1)] }, upTo(REAL, o.k)));
+    await go(small, '');
+    await mark(small, 'trabajo');
+    const before = await standing(small);
+    const code3 = await small.evaluate(() => window.gnApp.exportProgress());
+    /* a code made by the copy with less course, pasted into the copy with more: an arrival like any other */
+    const phone2 = await two();
+    const big = await copyOf(phone2, 'another phone: the copy with four units', S4);
+    await fromHome(big, null);
+    await go(big, '');
+    const took = await paste(big, code3);
+    s = JSON.parse(await storedText(big));
+    const here = await standing(big);
+    check(took === true && decode(code3).course.A1 === own3 && decode(code3).plan.more === undefined && canon(s.plan.more) === pair && s.course.A1 === 4 * PER && offAfter(Object.assign({ more: [[own3, 0]] }, o), before, here).length === 0,
+      `a progress code of the copy with ${own3} sessions, pasted into the copy with ${4 * PER}: the plan is saved with \`more\`: [[${own3}, today]], and it stands as it stood where the code was made`, { took, plan: s.plan, off: offAfter(Object.assign({ more: [[own3, 0]] }, o), before, here) });
+    /* a code of this copy carries `more` as saved: pasted three days later, the arrival keeps its day */
+    const code4 = await big.evaluate(() => window.gnApp.exportProgress());
+    const phone3 = await two();
+    const third = await copyOf(phone3, 'a third phone, three days later: the copy with four units', S4);
+    await fromHome(third, null);
+    await go(third, '');
+    await setDay(third, 3);
+    await reload(third);
+    const took4 = await paste(third, code4);
+    t = JSON.parse(await storedText(third));
+    check(took4 === true && canon(decode(code4).plan.more) === pair && canon(t.plan.more) === pair, 'a code of the copy with the new unit carries `more` as it is saved, and where it is pasted three days later the arrival keeps its day', { took4, code: decode(code4).plan, plan: t.plan });
+    await phone3.close();
+    /* the copy with three units, opened on the save of the copy with four: it keeps off, and its code is the stored
+       save whole, `more` and all; the copy with four takes it so */
+    const back = await copyOf(phone2, 'the copy with three units, on the save of the copy with four', S3);
+    await fromHome(back, null);
+    await go(back, '');
+    const keptOff = await has(back, NEWER_NOTICE);
+    const codeK = await back.evaluate(() => window.gnApp.exportProgress());
+    await back.close();
+    const phone4 = await two();
+    const fourth = await copyOf(phone4, 'a fourth phone: the copy with four units', S4);
+    await fromHome(fourth, null);
+    await go(fourth, '');
+    const tookK = await paste(fourth, codeK);
+    t = JSON.parse(await storedText(fourth));
+    check(keptOff && canon(decode(codeK).plan.more) === pair && decode(codeK).course.A1 === 4 * PER && tookK === true && canon(t.plan.more) === pair, 'the copy with less course, kept off that save, gives it whole as its code (`more` in the plan), and the copy with more course takes the code with the arrival as saved', { keptOff, code: decode(codeK).plan, tookK, plan: t.plan });
+    await phone4.close();
+    /* opened again, the copy with three units offers «Seguir acá»: the save as this copy reads it is stored. Its
+       course holds nothing that the plan does not count, so no `more` is kept, and the plan stands as it stood; the
+       copy with four units, opened on that save later, notes the arrival afresh */
+    const again = await copyOf(phone2, 'the copy with three units, opened again', S3);
+    await fromHome(again, null);
+    await go(again, '');
+    const offered = await shows(again, { sel: '#gn-stage > .sc-host > div > [role="status"] button:has-text("Seguir acá")' });
+    if (offered) await tap(again, { sel: '#gn-stage > .sc-host > div > [role="status"] button:has-text("Seguir acá")' }, 800);
+    t = JSON.parse(await storedText(again));
+    const stood = await standing(again);
+    await again.close();
+    const big2 = await copyOf(phone2, 'the copy with four units, two days later', S4);
+    await fromHome(big2, null);
+    await go(big2, '');
+    await setDay(big2, 2);
+    await reload(big2);
+    await mark(big2, 'calle');
+    const late = JSON.parse(await storedText(big2));
+    check(offered && t.plan.more === undefined && t.course.A1 === own3 && canon(Object.assign({}, t.plan)) === canon(planOf(o)) && same(stood, before) && canon(late.plan.more) === canon([[own3, iso(2)]]),
+      '«Seguir acá» in the copy with three units stores the plan without `more` (its course holds no session that the plan does not count) and the plan stands as it stood; the copy with four units, opened on that save two days later, notes the arrival that day', { offered, plan: t.plan, course: t.course, stood: [stood.next, stood.behind, stood.perDay], was: [before.next, before.behind, before.perDay], late: late.plan });
+    await phone2.close();
+    await ctx.close();
+  });
+
+  await step('P10 a level that gains its first unit, and the plan of a level put by', async () => {
+    /* A plan made for a level with nothing written (its sessions one a day, none of them to study yet): when the
+       first unit is written the learner is not late for it, however long ago the plan began */
+    const NONE = { written: 0, total: 6 };
+    const ONE = { written: 1, total: 6 };
+    for (const tg of [60, null]) {
+      const o = { s: -20, tg, k: 0 };
+      const r = await arrival('a level with nothing written gains its first unit' + (tg == null ? ', no date' : ''), o, NONE, ONE);
+      const first = r.after.ids[0];
+      await mark(r.big, 'familia');
+      s = JSON.parse(await storedText(r.big));
+      check(!(JSON.parse(r.text0).course || {}).A1 && r.before.next === null && r.after.next === first && r.after.offs[0] === 0 && r.after.behind === 0 && r.after.perDay === 1 && r.looked && !/atrás/.test(r.hero1.chips.join(' ')) && !r.hero1.offer && r.path1.kicker === 'HOY · 3 LECCIONES' && canon(s.plan.more) === canon([[0, iso(0)]]) && s.course.A1 === PER,
+        `a plan made twenty days ago for a level with nothing written${tg == null ? ', with no date' : ''}, and the level's first unit arrives: its first day is today's, nobody is behind (Progreso: ${r.hero1.chips.map((c) => '«' + c + '»').join(' ')}), no plan is offered again, and the first change writes \`more\`: [[0, today]]`, { before: [r.before.next, r.hero0.chips], after: [r.after.next, r.after.offs.slice(0, 3), r.after.behind], hero: r.hero1, kicker: r.path1.kicker, plan: s.plan, course: s.course });
+      await ctx.close();
+    }
+    /* the plan of a level put by (the learner is on another level now): it remembers the arrival too */
+    const o = { s: -4, tg: 11, k: 11 };
+    ctx = await two();
+    const small = await copyOf(ctx, 'a plan put by: three units', S3);
+    await fromHome(small, Object.assign({ level: 'A2', plan: planOf({ s: -1, tg: null }), plans: { A1: planOf(o) }, seen: [iso(-1)] }, upTo(REAL, o.k)));
+    await go(small, '');
+    await mark(small, 'trabajo');
+    const text0 = await storedText(small);
+    const was = await small.evaluate(() => { const C = window.gnCourse; const s0 = window.gnApp.start(); return C.withLevel('A1', () => { const st = C.status(Object.assign({}, s0, { plan: s0.plans.A1 }), C.now()); return { offs: st.plan.map((x) => C.daysBetween(st.today, x.date)), next: st.next ? st.next.id : null, behind: st.behind, perDay: st.perDay }; }); });
+    await small.close();
+    const big = await copyOf(ctx, 'a plan put by: four units', S4);
+    await fromHome(big, null);
+    await go(big, '');
+    const now = await big.evaluate(() => { const C = window.gnCourse; const s0 = window.gnApp.start(); return C.withLevel('A1', () => { const st = C.status(Object.assign({}, s0, { plan: s0.plans.A1 }), C.now()); return { level: s0.level, plan: s0.plan, put: s0.plans.A1, offs: st.plan.map((x) => C.daysBetween(st.today, x.date)), ready: st.plan.map((x) => x.ready), next: st.next ? st.next.id : null, behind: st.behind, perDay: st.perDay }; }); });
+    const looked = (await storedText(big)) === text0;
+    await mark(big, 'familia');
+    s = JSON.parse(await storedText(big));
+    check(now.level === 'A2' && now.plan.more === undefined && canon(now.put.more) === canon([[own3, iso(0)]]) && now.offs.slice(0, own3).every((d, i) => d === was.offs[i]) && now.next === was.next && now.behind === was.behind && now.perDay === was.perDay && looked && canon(s.plans.A1) === canon(Object.assign({}, JSON.parse(text0).plans.A1, { more: [[own3, iso(0)]] })) && s.plan.more === undefined,
+      `a learner on another level, with A1's plan put by: the plan put by remembers the arrival (\`more\`: [[${own3}, today]]) and keeps its days, the plan in use (a level with nothing written in either copy) remembers none, and opening writes nothing`, { level: now.level, plan: now.plan, put: now.put, saved: s.plans, looked });
+    await ctx.close();
+  });
+}
+
 /* The run counts days: a mistake is due tomorrow, the day after a sealed day is the next one's. A midnight inside the
    run moves those days under the checks (a run begun at 23:58 failed three checks of part A for that alone). So a
    run that midnight would fall into waits for it first; FLOWS_NOWAIT=1 starts at once, and the end of the run then
@@ -12844,6 +13732,7 @@ async function pastMidnight() {
   parts.push(['N', partN]);
   parts.push(['K', partK]);
   parts.push(['L', partL]);
+  parts.push(['P', partP]);
   const took = [];
   for (const [name, fn] of parts) {
     if (!want(name)) continue;

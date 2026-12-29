@@ -709,12 +709,22 @@
                  already behind them. Those keep the days just before start, one a day, and only the rest is laid out
                  from start. A first plan has none (0): every session from start, as before.
      minutes:    the size of a day; a review sitting is a third of it (C.sitting)
+     more:       the times more of the level was written after the plan was made: a short list of pairs [count, day].
+                 count is how many sessions of the level were written before that arrival (the first pair's count is
+                 what the plan was laid over), day the day this progress first met the larger course. The goal
+                 screen writes none; the app adds a pair where it reads a save that says less course than it has
+                 (gn-app.js, checked). A plan with none was laid over what is written now.
      The plan reckons with what is written. In a level written in part (C.written), only the written sessions take
      room: the room, the squeeze, C.fits, perDay and behind are reckoned over them. The sessions still to be written
      stay in the list (the map, «Semana 3 de 8» and the petals count them) and take none: they come one a day after
-     the last written one, and when they are written the same plan is laid out again with them. A level written whole
-     is laid out over every session, as it always was, and so is one with nothing written, where there is nothing to
-     reckon. */
+     the last written one. A level written whole is laid out over every session, as it always was, and so is one
+     with nothing written, where there is nothing to reckon.
+     The plan a learner made stays the plan they made when the course grows. Its own sessions are the first `count`
+     written ones of the level (the first pair of `more`), and they are laid as on the day the plan was made: the
+     room, the squeeze and `from` over them alone, so their days, the sessions a day and the days behind are what
+     they were. What arrived later comes after the plan, one session a day: each arrival from the later of the day
+     after the last day laid so far and the day of its pair. A new session is late only when its own day has
+     passed, never because it did not exist. C.status says what grew (grown), for the screens to speak of it. */
   function dayNo(iso) {
     var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || '');
     if (!m) return null;
@@ -736,17 +746,47 @@
     var f = settings ? Math.floor(+settings.from || 0) : 0;
     return f > 0 ? Math.min(n, f) : 0;
   }
+  /* A plan's `more`, read strictly (the one reader: the layout below and the app's reading of a save both use it):
+     a list of at most 60 pairs [count, day]; each count a whole number, larger than the pair's before it and smaller
+     than `written` (the level's written sessions in this copy: an arrival is of sessions that are here); each day a
+     real date, not before the plan's start. A pair that does not fit is left out alone. → the pairs that stand */
+  var MORE_MOST = 60;
+  C.moreOk = function (more, start, written) {
+    var out = [];
+    var first = dayNo(start);
+    (Array.isArray(more) ? more : []).forEach(function (p) {
+      if (out.length >= MORE_MOST || !Array.isArray(p) || p.length !== 2) return;
+      var count = p[0];
+      var day = dayNo(p[1]);
+      if (typeof count !== 'number' || Math.floor(count) !== count || count < 0 || !(count < written)) return;
+      if (day == null || iso(day) !== p[1] || first == null || day < first) return;
+      if (out.length && count <= out[out.length - 1][0]) return;
+      out.push([count, p[1]]);
+    });
+    return out;
+  };
   /* the plan laid out, with what it was reckoned over: rest, the sessions that take room from the start on (the
-     written ones in a level written in part, else all of them), and the days the first and the last of them fall on */
+     plan's own: the written ones in a level written in part, else all of them; with `more`, the ones written when
+     the plan was made), the days the first and the last of them fall on, and what arrived since (grown, or null) */
   function laid(settings) {
     var list = C.sessions();
     var n = list.length;
     var start = dayNo(settings && settings.start) || dayNo(C.today(C.now()));
     var target = dayNo(targetOf(settings));
     var from = fromOf(settings, n);
-    var ready = list.filter(function (s) { return s.ready; }).length;
+    /* the written sessions, in the list's order: where each stands in the list, and where in their own row */
+    var written = [];
+    var nth = {};
+    list.forEach(function (s, k) { if (s.ready) { nth[k] = written.length; written.push(k); } });
+    var ready = written.length;
+    var more = settings ? C.moreOk(settings.more, iso(start), ready) : [];
+    var grew = more.length > 0;
+    var own = grew ? more[0][0] : ready;
     var part = ready > 0 && ready < n;
-    var rest = part ? list.filter(function (s, k) { return k >= from && s.ready; }).length : n - from;
+    /* a session of the plan's own takes room */
+    var takes = function (s, k) { return grew ? s.ready && nth[k] < own : !part || s.ready; };
+    var rest = 0;
+    list.forEach(function (s, k) { if (k >= from && takes(s, k)) rest++; });
     var room = target != null ? target - start - EXAM_WEEK : rest;
     if (target != null && room < 1) room = Math.max(1, target - start);
     var squeeze = target != null && settings && settings.pace !== 'steady' && room < rest;
@@ -754,35 +794,64 @@
     var last = start - 1;
     var plan = list.map(function (s, k) {
       if (k < from) return Object.assign({}, s, { date: iso(start + k - from) });
-      if (part && !s.ready) return Object.assign({}, s, { date: null });
+      if (!takes(s, k)) return Object.assign({}, s, { date: null });
       last = squeeze ? start + Math.floor((j * room) / rest) : start + j;
       j++;
       return Object.assign({}, s, { date: iso(last) });
     });
+    /* what arrived after the plan was made: each arrival one session a day, after everything laid so far and not
+       before the day it arrived */
     var after = last;
+    var units = [];
+    more.forEach(function (pair, i) {
+      var upto = i + 1 < more.length ? more[i + 1][0] : ready;
+      var day = Math.max(after + 1, dayNo(pair[1]));
+      for (var w = pair[0]; w < upto; w++) {
+        var k = written[w];
+        if (units.indexOf(list[k].unit) < 0) units.push(list[k].unit);
+        if (k < from) continue;
+        plan[k].date = iso(day);
+        after = day;
+        day++;
+      }
+    });
+    var end = after;
     plan.forEach(function (s) { if (s.date == null) s.date = iso(++after); });
-    return { plan: plan, rest: rest, first: start, last: last };
+    /* grown: how many written sessions lie outside the plan's own, the units they belong to, whether each of those
+       units arrived whole (all of it is written, and none of it was the plan's), and, against the days kept for
+       review and the level exam, whether the plan's own sessions end before them (kept: a steady plan may not) and
+       whether the last of the new ones still does (fits) */
+    var grown = null;
+    if (grew) {
+      var whole = units.every(function (u) { return list.every(function (s, k) { return s.unit !== u || (s.ready && nth[k] >= own); }); });
+      grown = { sessions: ready - own, units: units, whole: whole, fits: target == null || end < start + room, kept: target == null || last < start + room };
+    }
+    return { plan: plan, rest: rest, first: start, last: last, own: own, nth: nth, grown: grown };
   }
   C.plan = function (settings) { return laid(settings).plan; };
-  /* how the plan stands today: the session to do next, how far ahead or behind, how many days are left */
+  /* how the plan stands today: the session to do next, how far ahead or behind, how many days are left; and what of
+     the level was written after the plan was made (grown: see laid; null where nothing was) */
   C.status = function (state, now) {
     var lay = laid(state.plan || {});
     var plan = lay.plan;
     var today = C.today(now);
     var next = null;
+    var at = -1;
     for (var i = 0; i < plan.length; i++) {
-      if (plan[i].ready && !C.complete(state, plan[i])) { next = plan[i]; break; }
+      if (plan[i].ready && !C.complete(state, plan[i])) { next = plan[i]; at = i; break; }
     }
     var dueToday = plan.filter(function (s) { return s.date <= today && s.ready && !C.complete(state, s); }).length;
     var perDay = 1;
     /* sessions a day, over the sessions that take room from the plan's start (all of them, for a first plan in a
-       level written whole) and the days they are laid on */
-    if (lay.rest > 1) perDay = Math.max(1, Math.round(lay.rest / Math.max(1, lay.last - lay.first + 1)));
+       level written whole) and the days they are laid on: the plan's own, so the number does not move when the
+       course grows. A session that arrived after the plan was made is laid one a day, and while such a session is
+       the next one the plan asks for no more than that */
+    if (lay.rest > 1 && !(next && lay.grown && lay.nth[at] >= lay.own)) perDay = Math.max(1, Math.round(lay.rest / Math.max(1, lay.last - lay.first + 1)));
     var target = targetOf(state.plan);
     var left = target ? C.daysBetween(today, target) : null;
     var stamps = plan.filter(function (s) { return C.complete(state, s); }).length;
     var behind = next && next.date < today ? C.daysBetween(next.date, today) : 0;
-    return { plan: plan, next: next, dueToday: dueToday, perDay: perDay, daysLeft: left, stamps: stamps, today: today, behind: behind, target: target };
+    return { plan: plan, next: next, dueToday: dueToday, perDay: perDay, daysLeft: left, stamps: stamps, today: today, behind: behind, target: target, grown: lay.grown };
   };
   /* can the whole level (what is left of it, for a plan made again; what is written of it, while it is written in
      part) be done one session a day before the target? */

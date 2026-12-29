@@ -241,9 +241,10 @@
     return !!s && (s.kind === 'test') === !!test;
   }
 
-  /* the plan: { start, target (or null: one session a day), pace, minutes }, as the goal screen makes it */
+  /* the plan: { start, target (or null: one session a day), pace, minutes }, as the goal screen makes it; lv: the
+     level it is the plan of */
   var MINUTES = [15, 30, 45];
-  function planOk(p) {
+  function planOk(p, lv) {
     p = obj(p);
     if (!p || !dateOk(p.start)) return null;
     /* the engine also takes the target under its Yaoki name, exam */
@@ -251,7 +252,74 @@
     var out = { start: p.start, target: dateOk(target) ? target : null, pace: p.pace === 'steady' ? 'steady' : 'fit', minutes: MINUTES.indexOf(p.minutes) >= 0 ? p.minutes : 30 };
     /* a plan made again part way through the level: how many sessions were behind it (a first plan has none) */
     if (whole(p.from, 1, 2000) != null) out.from = p.from;
+    /* the times more of the level was written after the plan was made (`more`: see "the course grew", below), read
+       as the engine reads them: a pair that does not fit this copy's course is left out alone, and a list left
+       empty is not kept */
+    var more = C.moreOk(p.more, p.start, writtenHere(lv));
+    if (more.length) out.more = more;
     return out;
+  }
+  /* the written sessions of a level in this copy (the save's own measure of it: COURSE) */
+  function writtenHere(lv) { return Object.prototype.hasOwnProperty.call(COURSE, lv) ? COURSE[lv] : 0; }
+  /* ---------- the course grew since a save was written ----------
+     A plan is laid over what was written when it was made, and stays so when a build with more course opens it: its
+     own sessions keep their days, and what arrived comes after them (gn-course.js, "the plan"). For that the plan
+     remembers each arrival: `more`, a list of pairs [how many sessions of the level were written before it, the day
+     this progress first met the larger course]. The arrival is noticed here, where a save is read: the save's
+     measure of a level (`course`) is smaller than this copy's. The pair is in what the app holds from then on, and
+     is written with the next thing it saves: opening the app and looking writes nothing, so until then the day is
+     reckoned again at each opening, and can only be later. The goal screen makes a plan with no `more` (it is laid
+     over everything written that day); nothing else takes a pair away.
+     What a save says of its course (measureOf; null: nothing, and no arrival is reckoned from it):
+     - a save of this form says it for each level, and a level it does not name had nothing written;
+     - a state this build checked before names no measure (the app opened again on a code, on a fresh start or on
+       what another tab stored; a save made whole from the copy; the test hook): what arrived was noticed when the
+       save or the code itself was read;
+     - a save of a higher form is not this build's to reckon from;
+     - a save of form 1 names none. The builds that wrote form 1 had 7, 28 or 35 written sessions of A1 and none of
+       another level (docs/ of their commits: check/flows-test.js lists them, SERVED and FORM1), and the save shows
+       which it was at least. It names a field that only the builds with 35 sessions wrote (FORM1_LAST), or holds
+       something of a session past the 28th: 35. It names a field that no build with fewer than 28 wrote
+       (FORM1_MID), or holds something of a session past the 7th: 28. Else 7. So the measure is never more than
+       the course that phone had: nobody is called late for a session that did not exist there. It is short of it
+       only for a learner of the builds of 10 November who never left the first week (7 for 28): their later
+       sessions then run from the day of the update, which is kind and loses nothing.
+     The rule for whoever changes this: a build that does not know `more` would lay such a plan over everything
+     again and drop the key at its next save. That is harmless only while no such build can write the save: the
+     first build that knows a new key of the plan is also the first with more course (its saves are then kept from
+     every build before it, by their measure), or the form number is raised. */
+  var FORM1_LAST = ['used', 'sealed', 'runs', 'doneMore'];
+  var FORM1_MID = ['seen', 'seenLate', 'voice'];
+  function formOneCourse(from, s) {
+    var names = function (keys) { return keys.some(function (k) { return Object.prototype.hasOwnProperty.call(from, k); }); };
+    if (names(FORM1_LAST)) return 35;
+    /* the furthest session of A1 that the save (as checked: s) holds anything of */
+    var at = {};
+    C.withLevel('A1', function () { C.sessions().forEach(function (x, k) { at[x.id] = k; }); });
+    var far = -1;
+    Object.keys(s.done).concat(Object.keys(s.tests), s.cur ? [s.cur] : []).forEach(function (id) { if (at[id] > far) far = at[id]; });
+    if (far >= 28) return 35;
+    return names(FORM1_MID) || far >= 7 ? 28 : 7;
+  }
+  function measureOf(from, lv, s) {
+    if (formOne(from)) return lv === 'A1' ? formOneCourse(from, s) : 0;
+    var course = from.v === SAVE_V ? obj(from.course) : null;
+    if (!course) return null;
+    return Object.prototype.hasOwnProperty.call(course, lv) ? whole(course[lv], 0, 1e6) : 0;
+  }
+  /* p, the plan of level lv as read from the save `from` (s: that save as checked so far): the arrival is added
+     when the save's measure of the level is smaller than this copy's, unless the plan's last pair already says that
+     count or a larger one. Its day is today, and never before the plan's start */
+  function arrive(p, lv, from, s) {
+    var here = writtenHere(lv);
+    if (!p || !(here > 0)) return;
+    var theirs = measureOf(from, lv, s);
+    if (theirs == null || theirs >= here) return;
+    var had = p.more || [];
+    if (had.length && had[had.length - 1][0] >= theirs) return;
+    var today = C.today(C.now());
+    var more = C.moreOk(had.concat([[theirs, today < p.start ? p.start : today]]), p.start, here);
+    if (more.length) p.more = more;
   }
   /* a study session's progress: g the grammar steps (0 to 3), ks kw k the words lesson, r the reading or listening;
      and where the words lesson stands inside its steps: kq, kc the recall round (prompts answered, of them right),
@@ -461,9 +529,9 @@
     var s = C.fresh();
     s.started = from.started === true;
     s.level = levelOk(from.level);
-    s.plan = planOk(from.plan);
+    s.plan = planOk(from.plan, levelOf(s));
     /* the plans of the other levels, kept for a return to them */
-    s.plans = each(from.plans, function (p, lv) { return levelOk(lv) ? planOk(p) : null; });
+    s.plans = each(from.plans, function (p, lv) { return levelOk(lv) ? planOk(p, lv) : null; });
     s.cur = sessionOk(from.cur, false) || sessionOk(from.cur, true) ? from.cur : null;
     s.done = each(from.done, progOk);
     /* the later steps, also from beside `done` (a save of form 1 that one of the two oldest builds wrote last) */
@@ -509,6 +577,9 @@
     };
     behind(s.plan, s.level);
     Object.keys(s.plans).forEach(function (lv) { behind(s.plans[lv], lv); });
+    /* more of a level is written here than the save knew of: each plan remembers it (see "the course grew") */
+    arrive(s.plan, levelOf(s), from, s);
+    Object.keys(s.plans).forEach(function (lv) { arrive(s.plans[lv], lv, from, s); });
     return s;
   }
 
@@ -955,7 +1026,18 @@
     });
     /* a plan made again part way through a level keeps how many sessions were behind it (the plan of a level is
        the one in use, or the one put by when another level was chosen: in that older page too) */
-    var behind = function (p, was) { return p && was && was.from != null && p.from == null && p.start === was.start && p.target === was.target ? Object.assign({}, p, { from: was.from }) : p; };
+    var behind = function (p, was) {
+      if (!p || !was) return p;
+      var q = was.from != null && p.from == null && p.start === was.start && p.target === was.target ? Object.assign({}, p, { from: was.from }) : p;
+      /* …and what the plan remembers of the course's growth (`more`) is the copy's to say, while it is the same
+         plan (begun the same day): the older page wrote the plan down without it, and what checked() then reckons
+         from a save of form 1 is an estimate that the copy does not need */
+      if (p.start === was.start && JSON.stringify(q.more) !== JSON.stringify(was.more)) {
+        q = Object.assign({}, q);
+        if (was.more) q.more = was.more; else delete q.more;
+      }
+      return q;
+    };
     s.plan = behind(t.plan, planAt(m, levelOf(t)));
     s.plans = each(t.plans, function (p, lv) { return behind(p, planAt(m, lv)); });
     /* the notebook: the copy's entries in their order, each as the save has it where it has it (the older page may
