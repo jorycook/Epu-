@@ -1,0 +1,328 @@
+{
+  "title": "Mandar con -ke, apurar con -py",
+  "mission": "a1u08d2.p1.x0",
+  "grammar": {
+    "points": [
+      {
+        "id": "a1u08d2.p1",
+        "form": "ejúke · ehóke · eñangarekóke",
+        "gloss": "vení (en serio) · andá (ya) · cuidate (mucho)",
+        "connect": [
+          { "pos": "-ke carga la orden: es mandar en serio, como «te digo» o «…, eh». Va pegada al final", "rule": "Ejú{ke} ko'ápe. · Epu'ã{ke}!" },
+          { "pos": "También es encargar algo con cariño, como «mirá que…»: así se despide uno", "rule": "Eñangarekó{ke}! · Evy'á{ke}!" },
+          { "pos": "-ke no se lleva el acento: queda donde estaba, y por eso se escribe la tilde, como con -ta (unidad 6)", "rule": "eju → ejú{ke} · ejapo → ejapó{ke}" },
+          { "pos": "Si la vocal fuerte ya lleva ~, no se agrega nada", "rule": "epu'ã → epu'ã{ke}" },
+          { "pos": "Con varias personas, pe- y la misma -ke", "rule": "peguapy → peguapý{ke}" }
+        ],
+        "examples": [
+          {
+            "gn": "Eñangarekó{ke}!",
+            "es": "¡Cuidate!",
+            "parts": [["eñangareko", "cuidate"], ["-ke", "con cariño"]]
+          },
+          {
+            "gn": "Ejú{ke} ko'ápe.",
+            "es": "Vení acá, te digo.",
+            "parts": [["eju", "vení"], ["-ke", "en serio"], ["ko'ápe", "acá"]]
+          },
+          {
+            "gn": "Epu'ã{ke}!",
+            "es": "¡Levantate, eh!",
+            "parts": [["epu'ã", "levantate"], ["-ke", "en serio"]]
+          },
+          {
+            "gn": "Evy'á{ke}!",
+            "es": "¡Que la pases bien!",
+            "parts": [["evy'a", "alegrate"], ["-ke", "con cariño"]]
+          },
+          {
+            "gn": "Ana: Ehó{ke} mbo'ehaópe, che memby!\nGenaro: Néi, aha.",
+            "es": "Ana: ¡Andá ya a la escuela, mi hijo!\nGenaro: Bueno, voy.",
+            "parts": [["eho", "andá"], ["-ke", "en serio"], ["mbo'ehaópe", "a la escuela"], ["che memby", "mi hijo"], ["néi", "bueno, dale"], ["aha", "voy"]]
+          }
+        ],
+        "watch": {
+          "note": "-ke suena como el «que» de «¡que vengas!», y uno la pone adelante. En guaraní va pegada al final del verbo, y no se lleva el acento: ejúke.",
+          "bad": "Ke eju ko'ápe.",
+          "good": "Ejúke ko'ápe."
+        }
+      },
+      {
+        "id": "a1u08d2.p2",
+        "form": "ejúpy · Jahápy",
+        "gloss": "vení, dale · ¡vamos, dale!",
+        "connect": [
+          { "pos": "-py apura o anima: es «dale», «pues». Va pegada al final, como -ke", "rule": "eju → ejú{py} · jaha → jahá{py}" },
+          { "pos": "Se oye sobre todo con venir y con vamos", "rule": "Ejú{py}! · Jahá{py}!" },
+          { "pos": "Tampoco se lleva el acento: la tilde va en la vocal de antes, nunca sobre py", "rule": "e-JÚ-py · ja-HÁ-py" },
+          { "pos": "Al lado puede ir lo que van a hacer juntos, con ja- y sin nada en el medio, como en Jaha ja'u terere (unidad 7)", "rule": "Ejúpy {ja}terere. · Jahápy {ja}'u terere." }
+        ],
+        "examples": [
+          {
+            "gn": "Ejú{py} jaterere.",
+            "es": "Vení, dale, tomemos tereré.",
+            "parts": [["eju", "vení"], ["-py", "dale"], ["jaterere", "tomemos tereré"]]
+          },
+          {
+            "gn": "Jahá{py}!",
+            "es": "¡Vamos, dale!",
+            "parts": [["jaha", "vamos"], ["-py", "dale"]]
+          },
+          {
+            "gn": "Jahá{py} ja'u terere.",
+            "es": "Vamos, dale, a tomar tereré.",
+            "parts": [["jahápy", "vamos, dale"], ["ja'u", "tomamos"], ["terere", "tereré"]]
+          },
+          {
+            "gn": "Peñembojá{py} jakaru.",
+            "es": "Acérquense, dale, que comemos.",
+            "parts": [["peñemboja", "acérquense"], ["-py", "dale"], ["jakaru", "comemos"]]
+          },
+          {
+            "gn": "Santiago: Jahá{py}, Ana!\nAna: Néi, jaha.",
+            "es": "Santiago: ¡Vamos, dale, Ana!\nAna: Bueno, vamos.",
+            "parts": [["jahápy", "vamos, dale"], ["néi", "bueno, dale"], ["jaha", "vamos"]]
+          }
+        ],
+        "watch": {
+          "note": "-py tampoco se lleva el acento. Sin tilde se leería fuerte al final, ja-ha-PY, y no se dice así: el golpe queda en ha. Y la tilde no va sobre py: no es Ejupý, es Ejúpy.",
+          "bad": "Jahapy!",
+          "good": "Jahápy!"
+        }
+      }
+    ],
+    "compare": {
+      "intro": "La misma orden con tres finales: fijate qué le agrega cada uno.",
+      "forms": [
+        { "form": "eju", "tag": "vení", "mark": "dot", "gn": "{Eju} ko'ápe.", "es": "Vení acá." },
+        { "form": "ejúke", "tag": "vení, en serio o con cariño", "mark": "dot", "gn": "Ejú{ke} ko'ápe.", "es": "Vení acá, te digo." },
+        { "form": "ejúpy", "tag": "vení, dale", "mark": "dot", "gn": "Ejú{py} jaterere.", "es": "Vení, dale, tomemos tereré." }
+      ],
+      "check": {
+        "id": "a1u08d2.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Empieza el partido en la tele. Genaro anima a su hermana: «Vení, ^dale^».)\nGenaro: (   )!",
+        "options": ["Eju", "Ejúke", "Ejúpy"],
+        "answer": 3,
+        "why": [
+          "Eju es «vení» a secas. Es buen guaraní, pero falta el «dale»: eso lo dice -py.",
+          "Ejúke carga la orden: «vení, te digo». Genaro no manda en serio: anima.",
+          "-py apura o anima, como «dale»: Ejúpy!, «vení, dale». La tilde va en la u, porque -py no se lleva el acento."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u08d2.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Tania sigue jugando en el patio. Ana la llama otra vez, en serio: «Vení acá, ^te digo^».)\nAna: Tania, (   ) ko'ápe.",
+        "options": ["ejúke", "ke eju", "ejúpy", "ehóke"],
+        "answer": 1,
+        "why": [
+          "Eju con -ke al final: ejúke, «vení, te digo». La tilde va en la u, porque -ke no se lleva el acento.",
+          "Suena como el «que» del castellano, pero -ke no va delante: va pegada al final del verbo.",
+          "Ejúpy apura o anima: «vení, dale». Acá Ana manda en serio, «te digo»: eso es -ke.",
+          "Ehóke también lleva -ke, pero es de «ir»: «andá, te digo». Ana quiere que Tania venga: eju."
+        ]
+      },
+      {
+        "id": "a1u08d2.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Cuál está bien escrita",
+        "point": "p1",
+        "q": "Ana deja una nota con cuatro órdenes con -ke. ^-ke no se lleva el acento^. Solo una está _bien escrita_. ¿Cuál?",
+        "options": ["ehoké", "evy'áke", "ejapoke", "epu'ãké"],
+        "answer": 2,
+        "why": [
+          "En ehoké la tilde está sobre -ke, que no se lleva el acento. Eho suena fuerte en la o: ehóke.",
+          "Evy'a suena fuerte en la a. Con -ke sigue igual, pero esa a ya no es la última vocal: por eso lleva tilde, evy'áke.",
+          "A ejapoke le falta la tilde: así se leería fuerte la e del final. Ejapo suena fuerte en la o: ejapóke.",
+          "En epu'ãké sobra la tilde. La ã ya marca la vocal fuerte, y -ke no se lleva el acento: epu'ãke."
+        ]
+      },
+      {
+        "id": "a1u08d2.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p2",
+        "q": "Rosa ^llama^ a Ana por mensaje: «_Ejúpy_ che rógape!» ¿Qué le dice?",
+        "options": ["¡Vamos a mi casa, dale!", "¡Vengan a mi casa, dale!", "¡Andá ya a mi casa!", "¡Vení a mi casa, dale!"],
+        "answer": 4,
+        "why": [
+          "«Vamos» sería Jahápy, con ja-: «vos y yo». Ejúpy empieza con e-: Rosa no sale con Ana, la llama a su casa.",
+          "Para varias personas la orden lleva pe- (día 1). Ejúpy lleva e-: Rosa le escribe a una sola persona.",
+          "«Andá» es eho, de «ir», y con «ya» sería ehóke. Ejúpy es de eju, «venir».",
+          "Eju, «vení», con -py, «dale»: Ejúpy che rógape!, «¡vení a mi casa, dale!». Rosa la anima a venir."
+        ]
+      },
+      {
+        "id": "a1u08d2.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Cuál está bien escrita",
+        "point": "p2",
+        "q": "Cuatro invitaciones con -py. ^-py no se lleva el acento^. Solo una está _bien escrita_. ¿Cuál?",
+        "options": ["ejupý", "peñembojapy", "jahápy", "eñembojapý"],
+        "answer": 3,
+        "why": [
+          "En ejupý la tilde está sobre -py, que no se lleva el acento. Eju suena fuerte en la u: ejúpy.",
+          "A peñembojapy le falta la tilde: así se leería fuerte la y del final. Va en la a de antes: peñembojápy.",
+          "Jaha suena fuerte en su última a. Con -py sigue igual, pero esa a ya no es la última vocal: por eso lleva tilde, jahápy.",
+          "En eñembojapý la tilde está sobre -py. Va en la a de antes: eñembojápy, «acercate, dale»."
+        ]
+      },
+      {
+        "id": "a1u08d2.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Rosa se va unos días a Caacupé. Ana la despide con cariño.)\nAna: ",
+        "after": ", Rosa!",
+        "tiles": ["e", "ñangareko", "ke"],
+        "bank": [2, 0, 1],
+        "hint": "Primero la e- de la orden, después el verbo y al final -ke, todo pegado.",
+        "full": "(Rosa se va unos días a Caacupé. Ana la despide con cariño.)\nAna: Eñangarekó{ke}, Rosa!",
+        "es": "Ana: ¡Cuidate, Rosa!",
+        "explain": "e- (la orden, para una persona) + ñangareko («cuidarse») + -ke = eñangarekóke, «cuidate». -ke no se lleva el acento: sigue en la o, que ya no es la última vocal, y por eso se escribe ó."
+      },
+      {
+        "id": "a1u08d2.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p2",
+        "join": "word",
+        "before": "(Rosa ceba tereré en el patio y ve pasar a Moisés. Lo anima a venir.)\nRosa: ",
+        "after": ", Moisés!",
+        "tiles": ["e", "ju", "py"],
+        "bank": [1, 2, 0],
+        "hint": "Primero eju, «vení», que es e- y ju. El final que anima va pegado, al último.",
+        "full": "(Rosa ceba tereré en el patio y ve pasar a Moisés. Lo anima a venir.)\nRosa: Ejú{py}, Moisés!",
+        "es": "Rosa: ¡Vení, dale, Moisés!",
+        "explain": "e- (la orden, para una persona) + ju («venir») + -py («dale») = ejúpy, «vení, dale». -py no se lleva el acento: queda en la u, que ya no es la última vocal, y por eso se escribe ú."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u08d2.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la frase",
+        "point": "p1",
+        "q": "Tania se va a un cumpleaños. Ana la despide: _¡Que la pases bien!_ ¿Cómo lo dice?",
+        "options": ["Eñangarekóke!", "Evy'áke!", "Epu'ãke!", "Ehóke!"],
+        "answer": 2,
+        "explain": "Evy'áke! es «¡que la pases bien!»: evy'a, «alegrate», con -ke, que acá encarga con cariño. Eñangarekóke! es otro encargo, «¡cuidate!». Epu'ãke! es «¡levantate, eh!», y Ehóke!, «¡andá, te digo!»."
+      },
+      {
+        "id": "a1u08d2.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Ana y Rosa van juntas al mercado, y se hace tarde. Ana la apura: «¡Vamos, dale!»)\nAna: (   ), Rosa!",
+        "options": ["Jahápy", "Jaháta", "Ejúpy", "Ejúke"],
+        "answer": 1,
+        "explain": "Ana y Rosa van juntas: es jaha, «vamos», y el «dale» es -py: Jahápy, «vamos, dale». Jaháta lleva -ta: es un plan, «vamos a ir» (unidad 6). Ejúpy es «vení, dale»: llama a alguien, no sale con ella. Y Ejúke es «vení, te digo»."
+      },
+      {
+        "id": "a1u08d2.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Los chicos corren por el aula. Susana se pone seria: «Siéntense, les digo».)\nSusana: Mitãnguéra, ",
+        "after": "!",
+        "tiles": ["pe", "guapy", "ke"],
+        "bank": [2, 0, 1],
+        "full": "(Los chicos corren por el aula. Susana se pone seria: «Siéntense, les digo».)\nSusana: Mitãnguéra, peguapýke!",
+        "es": "Susana: Chicos, siéntense, les digo.",
+        "explain": "pe- (a varias personas, día 1) + guapy («sentarse») + -ke = peguapýke, «siéntense, les digo». -ke no se lleva el acento: sigue en la y de guapy, que ya no es la última vocal, y por eso se escribe ý."
+      }
+    ]
+  },
+  "words": {
+    "es": "La mañana apurada en la casa de Ana",
+    "intro": "La casa de Ana, a las seis y media de la mañana. Hay que levantarse, comer y salir para la escuela, y Ana apura a sus hijos. Tocá cada palabra.",
+    "sound": {
+      "focus": "El final sin acento cambia la orden: ejúke, ejúpy",
+      "letters": ["ke", "py"],
+      "note": "-ke y -py no se llevan el acento: el golpe queda en ju, y por eso se escribe la tilde, como en aháta. Lo único que cambia es el final, que suena bajito: ke manda en serio, py apura.",
+      "pairs": [
+        ["ejúke", "vení, te digo", "ejúpy", "vení, dale"],
+        ["jaha", "vamos", "jahápy", "vamos, dale"],
+        ["eñangareko", "cuidate", "eñangarekóke", "cuidate, eh"]
+      ]
+    },
+    "words": [
+      { "id": "pyae", "gn": "pya'e", "es": "rápido", "note": "Lleva la y, la sexta vocal, y un puso entre la a y la e. Con -ke apura más: Pya'éke!" },
+      { "id": "mbeguekatu", "gn": "mbeguekatu", "es": "despacio", "parts": [["mbegue", "lento, despacio"], ["katu", "bien"]], "note": "Lo contrario de pya'e. Se escribe todo junto, y empieza con mb, una sola letra." },
+      { "id": "nei", "gn": "néi", "es": "bueno, dale", "note": "Para decir que sí a un pedido o a una invitación: Néi, jaha. Con tilde en la e, como upéi." },
+      { "id": "okape", "gn": "okápe", "es": "afuera", "parts": [["oka", "afuera, lo de afuera"], ["-pe", "en, a"]], "note": "-pe no se lleva el acento, y aparece la tilde en la a, como en kotýpe (unidad 2)." },
+      { "id": "enangareko", "gn": "eñangareko", "es": "cuidá, cuidate", "parts": [["e-", "vos: orden"], ["ñangareko", "cuidar, cuidarse"]], "note": "Con -ke es la despedida de todos los días: Eñangarekóke!" },
+      { "id": "ekiriri", "gn": "ekirirĩ", "es": "callate, hacé silencio", "parts": [["e-", "vos: orden"], ["kirirĩ", "silencio"]], "note": "Dos veces ri, y la ~ solo en la última i. Con -ke no se agrega tilde: ekirirĩke." },
+      { "id": "enemboja", "gn": "eñemboja", "es": "acercate", "parts": [["e-", "vos: orden"], ["ñemboja", "acercarse"]], "note": "Con -py, eñembojápy: «acercate, dale». Y para varios, peñembojápy." },
+      { "id": "enehaa", "gn": "eñeha'ã", "es": "esforzate, hacé el intento", "parts": [["e-", "vos: orden"], ["ñeha'ã", "esforzarse, intentar"]], "note": "Con puso entre las dos a, y con ~ solo en la última. Con -ke anima: Eñeha'ãke!" }
+    ],
+    "spell": ["pyae", "mbeguekatu", "ekiriri", "enehaa"],
+    "check": {
+      "id": "a1u08d2.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Cómo se escribe",
+      "q": "Ana apura a Genaro: _rápido_. ¿Cómo se escribe en guaraní?",
+      "options": ["pia'e", "pyae", "pya'ẽ", "pya'e"],
+      "answer": 4,
+      "explain": "Se escribe pya'e: con y, la sexta vocal, con el puso entre la a y la e, y sin ~. Pia'e cambia la y por una i; pyae pierde el puso; y pya'ẽ lleva una ~ que no va: la e del final es oral."
+    }
+  },
+  "skill": {
+    "kind": "listening",
+    "es": "Comprensión de puntos clave",
+    "situation": "Es temprano en la casa de Ana. Ella despierta a su hijo Genaro, que tiene que ir a la escuela.",
+    "ask": "¿Qué van a hacer primero Ana y Genaro?",
+    "item": {
+      "id": "a1u08d2.r1",
+      "kind": "choice",
+      "area": "listening",
+      "label": "Qué escuchaste",
+      "q": "¿Qué van a hacer primero Ana y Genaro?",
+      "options": ["Salir.", "Comer.", "Tomar tereré."],
+      "short": ["Salir", "Comer", "Tomar tereré"],
+      "printed": true,
+      "answer": 2,
+      "why": [
+        "Salir viene después: Ana dice Upéi jahápy!, «después vamos, dale». Upéi es «después».",
+        "Ana dice Ejúpy, jakaru: «vení, dale, comamos». Eso va primero, y recién después salen.",
+        "El tereré sería jaterere, y nadie lo dice. Ana dice jakaru, «comamos»."
+      ],
+      "script": [
+        "Narrador: Es temprano en la casa de Ana. Ana despierta a su hijo Genaro. ¿Qué van a hacer primero?",
+        "Mujer: Epu'ãke, Genaro! Pya'e!",
+        "Hombre: Néi. Ag̃aite.",
+        "Mujer: Ejúpy, jakaru. Upéi jahápy!",
+        "Hombre: Néi, jaha.",
+        "Narrador: ¿Qué van a hacer primero Ana y Genaro?"
+      ]
+    },
+    "audio": [
+      ["N", "Es temprano en la casa de Ana. Ana despierta a su hijo Genaro. ¿Qué van a hacer primero?", "Es temprano en la casa de Ana. Ana despierta a su hijo Genaro. ¿Qué van a hacer primero?"],
+      ["F", "Epu'ãke, Genaro! Pya'e!", "¡Levantate, eh, Genaro! ¡Rápido!"],
+      ["M", "Néi. Ag̃aite.", "Bueno. Enseguida."],
+      ["F", "Ejúpy, jakaru. Upéi jahápy!", "Vení, dale, comamos. ¡Después vamos, dale!"],
+      ["M", "Néi, jaha.", "Bueno, vamos."],
+      ["N", "¿Qué van a hacer primero Ana y Genaro?", "¿Qué van a hacer primero Ana y Genaro?"]
+    ]
+  }
+}
