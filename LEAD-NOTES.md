@@ -1431,3 +1431,30 @@ Usage at 11:46 UTC: ≈ 461 of ≈ 583 units (out 3.88 M, cw 12.72 M, cr 568.9 M
   2. ONE independent reader over c87e27d's corrections (budget ~28 units).
   3. unit 8's writing workflow (args in the block of 12:16; ~180-200 units; writers one after the other).
   4. the audit of units 5-8; group P; the candidate «--redo keeps a recorded onset cut».
+
+## 29 Dec, 19:45 UTC — THE USER SAID «keep going» (29 Dec): CANVAS V29, PROOF RUN, READERS 2, UNIT 8 STARTS
+
+- The user wrote «keep going» on 29 Dec ~19:33 UTC. Usage then 582.4 units (the old wall estimate 582-584) and the
+  session still answers: either the estimate is low or extra usage is on. Go on until stopped.
+- Canvas: Version 29 (version id 1798572902-a53c): the 7 changed project/ files sent with publish_files (patch).
+  Tasks: #5 retitled (unit 8 next), #6 completed.
+- PROOF RUN after the `why` wording changes (same-run.sh in epu-u6 at c87e27d, 19:34-19:44 UTC): files 999,
+  differing 0, status same, 613 s (beside the readers). TO WRITE into sound/VOICE.md «Tried on 27 December»: replace
+  «the run was not made again after them» by the run of 29 December (999 files, none differs, 10 min 13 s).
+- READERS, ROUND 2: workflow wf_56d536c8-94b (task wicis6y4f), three readers (voice / rest / closure) over c87e27d;
+  scratch unit-07/readers2/. Their findings: repeat each count, fix on epua-design (notes only), merge into
+  units-6-8 later (no rebase).
+- UNIT 8: units-6-8 fast-forwarded to 5f1b4e1 and pushed to epua-wip/units; workflow write-unit-6.js with unit 8
+  launched right after this note (run id in the next block).
+
+## 29 Dec, 19:45 UTC — UNIT 8's WRITING RUNS: wf_c5d8bff7-1ea (task wtpxtrjlq)
+
+- Launched: Workflow {scriptPath: wf/write-unit-6.js, args: {unit: 8, repo: /home/user/epu-, wt: /home/user/epu-u6,
+  branch: units-6-8, backup: epua-wip/units, corpus: <scratch>/corpus, scratch: <scratch>}}. Resume after a stop:
+  Workflow({scriptPath: the same, resumeFromRunId: "wf_c5d8bff7-1ea", args: the same}). Its scratch: unit-08/.
+- While it runs: nothing of mine may touch /home/user/epu-u6. The readers' fixes go on epua-design in /home/user/epu-.
+- AFTER the writing: read the report (new said lines; «composed»; what the resolver left for a teacher), my own
+  review, then the voice (unit-07/voice-run.sh copied for unit 8; day 1's pair reju / eju: the onset cut may do
+  what the frame was for — try it; watch the dry run's «take over» lines), notes, readers, dist-land, ONLY=W,
+  13 suites STARTED WITH run_in_background (never nohup), docs, push, live-test, canvas.
+- THEN: the audit of units 5-8; group P (task #7); the candidate «--redo keeps a recorded onset cut».
