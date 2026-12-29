@@ -14,16 +14,20 @@
 // (That is the engine's sense of it: a title can quote Guarani to a reader with no piece marked, and such a day is
 // passed over.) The engine never hands a screen such a day (the session in use is always a written one), so no flow
 // of the app reaches the «En preparación» state the lesson boards draw for it: here the session is put into the
-// prototype's props by hand. In that run no text hole may print one of the marked pieces inside a plain string: a
-// hole that is printed somewhere outside Guarani (the nearest lang above it is not Guarani: tools/board-markup.mjs
-// says how that is read) and whose value is a string that holds a piece fails the board. A line that names the day
-// is drawn in the pieces of gnCourse.mixed, the Guarani in lang="gn", as on the week path.
-// What this run does not cover. It stands on one day and looks at holes whose value is a string. It leaves a loop's
-// own holes out, since no run gives their values, and that is how the boards draw the line that names the day: its
-// pieces are the items of a loop, so whether each piece stands inside lang="gn" is not seen here (the run guards
-// against a board that prints the title, or a string that holds it, through one plain hole). And it reads the markup
-// as it is written, not a page. The pages that the app draws for a day in preparation (every such day, text node by
-// text node, and the labels a screen reader says) are checked in a browser by part M of check/flows-test.js.
+// prototype's props by hand. In that run no text hole may print one of the marked pieces as plain text: a hole that
+// is printed somewhere outside Guarani (the nearest lang above it is not Guarani: tools/board-markup.mjs says how
+// that is read) and for whose value the app prints a text that holds a piece (a string, or a list of strings, which
+// the app's runtime prints one after the other: printedText there) fails the board. A line that names the day is
+// drawn in the pieces of gnCourse.mixed, the Guarani in lang="gn", as on the week path.
+// What this run does not cover. It stands on one day, with the values of that one run, and looks for a piece as
+// the title writes it (a title put in capitals by the logic would not be found). It leaves a loop's own holes out,
+// since no run gives their values, and that is how the boards draw the line that names the day: its pieces are the
+// items of a loop, so whether each piece stands inside lang="gn" is not seen here (the run guards against a board
+// that prints the title, or a string or a list of strings that holds it, through one plain hole). It runs each
+// board alone: what a board hands to a board it imports, through an attribute of <dc-import>, is not followed. And
+// it reads the markup as it is written, not a page. The pages that the app draws for a day in preparation (every
+// such day, text node by text node, and the labels a screen reader says) are checked in a browser by part M of
+// check/flows-test.js.
 // Last, when no board is named, the reading itself is held to check/lang-bench.json: some hundreds of pieces of
 // markup, each with what Chromium builds from it and what the app's runtime draws (check/lang-bench.mjs writes it).
 // Usage: node tools/smoke-boards.mjs [Board.dc.html …]   (default: every board in project/)
@@ -31,7 +35,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import vm from 'node:vm';
-import { readMarkup, outsideGuarani, heldToThePage, lineOf } from './board-markup.mjs';
+import { readMarkup, outsideGuarani, printedText, heldToThePage, lineOf } from './board-markup.mjs';
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const P = path.join(ROOT, 'project');
@@ -136,11 +140,11 @@ for (const f of files.sort()) {
       ctx.__props = props;
       const out = vm.runInContext(`${m[2]}\n;(function(){ const c = new Component(__props); if (c.componentDidMount) { try { c.componentDidMount(); } catch (e) { throw new Error('componentDidMount: ' + e.message); } } const v = c.renderVals(); return { keys: Object.keys(v || {}), v }; })()`, ctx, { filename: f, timeout: 3000 });
       const missing = [...holes].filter((h) => !out.keys.includes(h));
-      /* on the unwritten day: a text hole whose string holds a piece of the title that is marked Guarani, and that is
-         printed somewhere outside Guarani, with the values of this run for a lang that is a hole. (A hole printed only
-         inside Guarani is Guarani said to be Guarani, whatever its word: Escribir's own sample word can be a word of
-         the title, «peteĩ».) */
-      const plain = day ? textHoles.filter((h) => { const v = get(out.v, h.split('.')); return typeof v === 'string' && day.gn.some((w) => v.includes(w)) && printed.some((o) => o.path === h && outsideGuarani(o, out.v)); }) : [];
+      /* on the unwritten day: a text hole for whose value the app prints a text that holds a piece of the title that
+         is marked Guarani, and that is printed somewhere outside Guarani, with the values of this run for a lang that
+         is a hole. (A hole printed only inside Guarani is Guarani said to be Guarani, whatever its word: Escribir's
+         own sample word can be a word of the title, «peteĩ».) */
+      const plain = day ? textHoles.filter((h) => { const text = printedText(get(out.v, h.split('.'))); return day.gn.some((w) => text.includes(w)) && printed.some((o) => o.path === h && outsideGuarani(o, out.v)); }) : [];
       if (missing.length) { console.log(`${f} [${run.label}]: holes not returned by renderVals: ${missing.join(', ')}`); bad++; }
       else if (plain.length) { console.log(`${f} [${run.label}]: Guarani printed as plain text, with no lang="gn" (${day.id}, «${day.title}»): ${plain.map((h) => '{{ ' + h + ' }} = ' + JSON.stringify(get(out.v, h.split('.')))).join('; ')}`); bad++; }
       else console.log(`${f} [${run.label}]: ok (${out.keys.length} values)`);

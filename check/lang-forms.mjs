@@ -10,12 +10,13 @@
 //           slip: an error a writer makes and a browser repairs; hostile: nobody writes it by mistake.
 //   follow  the check must follow this form, hole by hole, and may not refuse it: valid markup of the kind the boards
 //           use. Every other form it may answer or report, but it may never answer otherwise than the app draws.
-//   group   (the forms added with the bench) the kind of the checker's report that the form belongs to, T1 to T16,
-//           a fault and its valid twin («twin») under the same; «list» for the names the check's lists hold or do
-//           not. T10 was no piece of markup but the state of the boards (the line that names a day is drawn through
-//           a loop's own holes, which the static check leaves out, so that nothing it said of the boards depended on
-//           its reading): the form under T10 shows that line, and the pages themselves are checked by part M of
-//           check/flows-test.js.
+//   group   (the forms added with the bench) the kind of the checker's report that the form belongs to, T1 to T16, a
+//           fault and its valid twin («twin») under the same; «list» for the names the check's lists hold or do not;
+//           «value» for what the app prints for a value that is no string (a list's strings one after the other,
+//           nothing for an object in a list), where the hole stands plainly. T10 was no piece of markup but the state
+//           of the boards (the line that names a day is drawn through a loop's own holes, which the static check
+//           leaves out, so that nothing it said of the boards depended on its reading): the form under T10 shows that
+//           line, and the pages themselves are checked by part M of check/flows-test.js.
 const IF = 'value="{{ x }}" hint-placeholder-val="{{ true }}"';
 const FOR = 'list="{{ xs }}" as="it" hint-placeholder-count="2"';
 
@@ -278,6 +279,10 @@ const ADDED = [
   ['loop-with-no-as', 'T8', 'slip', '<sc-for list="{{ ws }}" hint-placeholder-count="2"><span lang="gn">{{ item.t }}</span>{{ a }}</sc-for>', { vals: { ws: [{ t: 'L1' }, { t: 'L2' }] } }],
   ['literals-print-themselves (twin)', 'T8', 'valid', `<div>{{ 'texto' }}{{ 3 }}{{ true }}{{ null }}</div><div lang="gn">{{ a }}</div>{{ b }}`, F],
   ['hole-on-several-lines (twin)', 'T8', 'valid', '<div lang="gn">{{\n  a\n}}</div>{{\tb }}', F],
+  ['nul-character-between-two-braces', 'T8', 'hostile', '<div lang="gn">{{ a }}</div><span>{\u0000{ b }}</span>'],
+  ['nul-character-inside-a-hole', 'T8', 'hostile', '<div lang="gn">{{ a }}</div><span>{{ b\u0000 }}</span>{{ c }}'],
+  ['loop-item-named-by-a-character-reference', 'T8', 'hostile', '<sc-for list="{{ xs }}" as="&fjlig;" hint-placeholder-count="2"><span lang="gn">{{ fj.t }}</span></sc-for>{{ a }}'],
+  ['loop-item-named-by-a-numbered-reference (twin)', 'T8', 'valid', '<sc-for list="{{ xs }}" as="&#105;t" hint-placeholder-count="2"><span lang="gn">{{ it.t }}</span></sc-for>{{ a }}'],
   ['hole-path-with-a-number (twin)', 'T8', 'valid', '<div lang="gn">{{ ws.0.t }}</div>{{ ws.1.t }}', { follow: true, vals: { ws: [{ t: 'V:ws.0.t;' }, { t: 'V:ws.1.t;' }] } }],
   ['index-and-items-in-a-loop (twin)', 'T8', 'valid', `<sc-for ${FOR}><span lang="gn">{{ $index }}{{ it.t }}</span>{{ a }}</sc-for>{{ $index }}{{ b }}`, F],
   // ---- T9: where a comment ends, and what is no comment
@@ -332,6 +337,7 @@ const ADDED = [
   // ---- T16: what is never printed
   ['holes-in-attribute-values-only', 'T16', 'valid', '<div lang="es" title="{{ a }}" aria-label="x {{ b }}"><input value="{{ c }}" placeholder="{{ d }}"></div>', F],
   ['helmet-holds-a-hole', 'T16', 'slip', '<helmet>{{ a }}<style>.a { color: red }</style></helmet><div lang="gn">{{ b }}</div>'],
+  ['helmet-holds-a-hole-that-a-reference-makes', 'T16', 'hostile', '<helmet>{{ a&Tab;}}</helmet><div lang="gn">{{ b }}</div>'],
   ['dc-import-holds-a-tag', 'T16', 'slip', '<dc-import name="Zz" hint-size="10px,10px"><span lang="gn">{{ a }}</span></dc-import>{{ b }}'],
   ['dc-import-empty-or-with-a-line-break (twin)', 'T16', 'valid', '<div lang="gn"><dc-import name="Zz" hint-size="10px,10px"></dc-import>{{ a }}</div><dc-import name="Zz" view="x" hint-size="10px,10px">\n</dc-import>{{ b }}', F],
   ['comment-never-closed-holds-a-hole', 'T16', 'slip', '<div lang="gn">{{ a }}</div><!-- nota {{ b }}'],
@@ -345,6 +351,13 @@ const ADDED = [
   ['svg-names-the-list-holds (twin)', 'list', 'valid', '<svg viewBox="0 0 10 10" lang="gn"><defs><linearGradient id="g"><stop offset="0" stop-color="red" /></linearGradient><radialGradient id="r"><stop offset="1" /></radialGradient><clipPath id="c"><rect width="1" height="1" /></clipPath><mask id="m"><circle r="1" /></mask></defs><g><use href="#c" /><text><tspan lang="es">{{ a }}</tspan>{{ b }}</text></g><svg viewBox="0 0 1 1"><path d="M0 0" /></svg></svg>{{ c }}', F],
   ['condition-and-loop-inside-svg (twin)', 'list', 'valid', `<svg viewBox="0 0 1 1" lang="gn"><sc-if ${IF}><path d="M0 0" /><text>{{ a }}</text></sc-if><sc-for ${FOR}><circle r="1" /></sc-for></svg>{{ b }}`, F],
   ['html-names-the-list-holds (twin)', 'list', 'valid', '<main><article lang="gn"><h4>{{ a }}</h4><h5><em>{{ b }}</em> <i>x</i> <u>y</u> <sub>1</sub><sup>2</sup></h5><h6><label><small><strong><b>{{ c }}</b></strong></small></label></h6><ol><li>z</li></ol></article><aside><footer>{{ d }}</footer></aside></main>', F],
+  // ---- what the app prints for a value that is no string (the hole itself stands plainly, and is followed)
+  ['text-hole-given-a-list-of-strings', 'value', 'slip', '<span lang="es">{{ a }}</span><span lang="gn">{{ b }}</span>', { follow: true, vals: { a: ['x ', 'V:a;', ' y'], b: ['V:b;'] } }],
+  ['text-hole-given-lists-inside-a-list', 'value', 'slip', '<p>{{ a }}</p><p lang="gn">{{ b }}</p>', { follow: true, vals: { a: [['x', ['V:a;']], 5, null, true], b: [[], [['V:b;']]] } }],
+  ['text-hole-given-a-list-whose-strings-make-one-word', 'value', 'slip', '<p>{{ a }}</p><p lang="gn">{{ b }}</p>', { follow: true, vals: { a: ['V:', 'a;'], b: ['V', ':b', ';'] } }],
+  ['text-hole-given-the-pieces-of-a-title (objects in a list print nothing)', 'value', 'slip', '<p>{{ a }}</p><p>{{ b }}</p>', { follow: true, vals: { a: [{ t: 'V:a;', gn: true }, { t: ' y', es: true }] } }],
+  ['text-hole-given-an-object (it prints as [object Object])', 'value', 'slip', '<p>{{ a }}</p><p>{{ b }}</p>', { follow: true, vals: { a: { t: 'V:a;' } } }],
+  ['text-hole-given-a-number-true-or-nothing', 'value', 'valid', '<p>{{ a }}{{ c }}{{ d }}</p><p>{{ b }}</p>', { follow: true, vals: { a: 5, c: true, d: null } }],
 ];
 
 /* the values every form's holes have, unless the form gives its own */

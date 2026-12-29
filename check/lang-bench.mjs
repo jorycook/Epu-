@@ -19,13 +19,14 @@
 // them, and its Guarani is the browser's.
 //
 // Then the same four rules for every name of the reading's lists in every place the lists allow (lang-forms.mjs,
-// matrix: made anew each run and not kept in the file, so that a name added to a list is tried at once), and the
+// matrix: made anew each run and not kept in the file, so that a name added to a list is tried at once), what the
+// runtime prints for a hole's value of every kind against what the check takes it to print (printedText), and the
 // boards of project/, hole by hole against the elements Chromium builds.
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import { createRequire } from 'node:module';
-import { readMarkup, heldToThePage, holesAsSeen, isGuarani, HTML, SVG } from '../tools/board-markup.mjs';
+import { readMarkup, heldToThePage, holesAsSeen, isGuarani, printedText, HTML, SVG } from '../tools/board-markup.mjs';
 import { FORMS, VALS, matrix } from './lang-forms.mjs';
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
@@ -84,6 +85,8 @@ function pageDraw(list) {
     } catch (e) { errors.push('THROWS ' + (e && e.message)); }
     console.error = was;
     const marks = [];
+    /* (the strings of a list are printed as text nodes side by side: read them as the one text they make) */
+    box.normalize();
     const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       for (const m of n.nodeValue.matchAll(/V:([^;]+);/g)) {
@@ -97,6 +100,37 @@ function pageDraw(list) {
     return { marks, errors };
   });
 }
+
+/* a text hole given each of these values (written as JavaScript, made in the page): what the page prints for it, text
+   node by text node, and what the check takes it to print (printedText, handed over as it is written) */
+function pageValues({ sources, printedTextSource }) {
+  const printedText = new Function('return (' + printedTextSource + ')')();
+  return sources.map((source, i) => {
+    const value = new Function('h', 'return (' + source + ')')(window.preact.h);
+    const box = document.createElement('div');
+    document.body.appendChild(box);
+    let threw = '';
+    try {
+      window.YK.define('Val' + i, '<p>{{ a }}</p>', function (DCLogic) { function C(p) { DCLogic.call(this, p); } C.prototype = Object.create(DCLogic.prototype); C.prototype.constructor = C; C.prototype.renderVals = function () { return { a: value }; }; return C; });
+      window.YK.mount('Val' + i, {}, box);
+    } catch (e) { threw = String(e && e.message); }
+    const p = box.querySelector('p');
+    const nodes = [];
+    if (p) { const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) nodes.push(n.nodeValue); }
+    const out = { source, page: p ? p.textContent : null, nodes, elements: p ? p.querySelectorAll(':not(.sc-interp)').length : 0, check: printedText(value), threw };
+    try { window.preact.render(null, box); } catch (e) { /* the box is thrown away */ }
+    box.remove();
+    return out;
+  });
+}
+/* the values: every kind a run could give a hole, the ones JSON cannot hold among them */
+const VALUES = [
+  "'oĩ'", "''", "' '", '5', '0', '-1.5', 'NaN', '10n', 'true', 'false', 'null', 'undefined',
+  "['a', 'b']", "['a ', 5, ' b']", "[]", "[[]]", "[['a', ['b', [['c']]]], 'd']", "[null, undefined, true, false, 'a']", "['a', { t: 'b' }, 'c']", "[{ t: 'a', gn: true }, { t: 'b', es: true }]",
+  "[() => 'a', 'b']", "[new String('a'), 'b']", "[5n, 0, NaN]",
+  "{ t: 'a' }", "{ toString() { return 'mine'; } }", "new String('a')", "() => 'a'", "function f() { return 'a'; }", "Symbol('a')", "new Number(5)", "/a+/",
+  "h('b', null, 'a')", "h('b', { title: 't' }, 'a', h('i', null, 'c'), 5)", "[h('b', null, 'a'), 'd']", "['x', [h('u', null, ['a', ['c']])]]", "h(function (p) { return h('i', null, p.word); }, { word: 'a' })",
+];
 
 /* ---------- here ---------- */
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -191,6 +225,18 @@ try {
   const names = `every name of the lists (${Object.keys(HTML).length} of HTML, ${SVG.size} inside <svg>), written closed, left open and closed in itself, in every place the lists allow`;
   if (bad.length) fail(`${names}: ${many.length} forms`, bad);
   else ok(`${names}: ${many.length} forms, ${answered} answered as the page has them and as Chromium builds them, ${many.length - answered} reported (on ${many.length - answered - strict} of those the tags as written give another answer than the page has; on ${strict} the report is stricter than a browser)`);
+
+  /* ---------- what the runtime prints for a value ---------- */
+  const shown = await page.evaluate(pageValues, { sources: VALUES, printedTextSource: printedText.toString() });
+  const wrong = [];
+  shown.forEach((r) => {
+    if (r.threw || r.page === null) { wrong.push(`${r.source}: the runtime does not draw it (${r.threw || 'no element'})`); return; }
+    /* an element built in script is not followed: the check takes every string it holds, so each text the page prints must be among them */
+    if (r.elements) { if (r.nodes.some((t) => !r.check.includes(t))) wrong.push(`${r.source}: the page prints ${JSON.stringify(r.nodes)}, and the check takes ${JSON.stringify(r.check)}`); }
+    else if (r.page !== r.check) wrong.push(`${r.source}: the page prints ${JSON.stringify(r.page)}, and the check takes ${JSON.stringify(r.check)}`);
+  });
+  const valuesLine = `what the app prints for a text hole's value, against what the check takes it to print (printedText): ${shown.length} values (strings, numbers, lists and lists inside lists, objects, functions, and elements built in script)`;
+  if (wrong.length) fail(valuesLine, wrong); else ok(`${valuesLine}: the same text for ${shown.filter((r) => !r.elements).length}; for the ${shown.filter((r) => r.elements).length} with an element built in script, every text the page prints is among the strings the check takes`);
 
   /* ---------- the boards ---------- */
   const P = path.join(ROOT, 'project');

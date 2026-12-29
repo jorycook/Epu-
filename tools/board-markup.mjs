@@ -21,6 +21,8 @@
 // reading is never silently of another mind than the browser, and a tag a board comes to use costs one word in the
 // list: check/lang-bench.mjs then draws that name in Chromium in every place the list allows and says whether the
 // rule holds. (A copy of HTML's rules instead could be trusted only with a bench as large as the standard's own.)
+// Reported too is what makes the text of the page another than the text written here: a NUL character, which a
+// browser drops, and a character reference where the reading goes by the letters (in a lang, in a loop's name).
 //
 // Language. A text node's language is that of the nearest element above it that has a lang attribute, and it is
 // Guarani by the browser's own notion, :lang(gn): the value, in lower case, is "gn", or "gn" and then subtags of one
@@ -28,6 +30,9 @@
 // «no language» and still the nearest. The tags for which the app's runtime draws no element carry no language
 // (NO_ELEMENT below: the mark is lost on the page, and tools/lint-board.mjs refuses a lang there). A lang that is a
 // hole has the string a run gives it, and is not Guarani where the run gives none (nearestLang below).
+//
+// Values. What the app prints for the value a run gives a text hole is printedText below: a string as it is, the
+// strings of a list one after the other, nothing for an object in a list.
 
 const isSpace = (c) => c === ' ' || c === '\t' || c === '\n' || c === '\f' || c === '\r';
 const isLetter = (c) => c !== undefined && ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
@@ -164,6 +169,9 @@ export function readMarkup(src) {
   const lost = [];
   const say = (at, kind, tag, text) => { reports.push({ at, kind, tag, text }); };
   const isOwn = (path) => { const first = path.split('.')[0]; return first === '$index' || stack.some((e) => e.as === first); };
+  /* (a browser drops a NUL from a text, so that «{» NUL «{ a }}» is a hole on the page, and reads it elsewhere as
+     another character) */
+  if (src.indexOf('\0') >= 0) say(src.indexOf('\0'), 'nul', '', 'a NUL character (U+0000): a browser drops it from a text and reads it as another character elsewhere, so the text on the page is not the text written here');
 
   /* a lang as it is written on a tag: its text, and for a hole how a run gives its value (nearestLang) */
   const mark = (written, at, tag) => {
@@ -194,7 +202,8 @@ export function readMarkup(src) {
       if (isLiteral(expr)) continue;
       const where = text === raw ? at + m.index : at;
       if (!PATH.test(expr)) {
-        if (drawn) say(where, 'hole', m[0], `${m[0].replace(/\s+/g, ' ')} is no dotted path: the check does not look such a hole up (tools/lint-board.mjs refuses it)`);
+        /* (also where nothing is drawn: a character reference inside it can make a dotted path of it on the page) */
+        say(where, 'hole', m[0], `${m[0].replace(/\s+/g, ' ')} is no dotted path: the check does not look such a hole up (tools/lint-board.mjs refuses it)`);
         continue;
       }
       if (!langs) langs = stack.filter((e) => e.lang).map((e) => e.lang).reverse();
@@ -243,6 +252,7 @@ export function readMarkup(src) {
       if (rule === 'gloss' && up && ENDED_BY_GLOSS.has(up.name) && stack.some((e) => e.name === 'ruby')) say(t.at, 'gloss', w, `<${w}> directly inside <${up.written}>, in a <ruby>: a browser ends the <${up.written}> at this tag`);
       if (rule === 'single' && stack.some((e) => e.name === t.name)) say(t.at, 'single', w, `<${w}> inside <${t.name}>: a browser ends the outer one at this tag`);
     }
+    if (t.name === 'sc-for' && /&[#A-Za-z0-9]/.test(decode(t.attrs.get('as') || ''))) say(t.at, 'as-reference', w, `as="${t.attrs.get('as')}" on <${w}> holds a character reference: the check reads the name of a loop's item as its letters are written`);
     let lang = null;
     if (t.attrs.has('lang')) {
       lang = mark(t.attrs.get('lang'), t.at, w);
@@ -357,6 +367,31 @@ export function verdict(markup, vals) {
 /* the line of a place in a text (1 for its first line) */
 export const lineOf = (text, at) => text.slice(0, at).split('\n').length;
 
+/* The text the app prints for the value a run gives a text hole (yk-runtime.js, compileText, and Preact for what
+   that hands it as it is): nothing for undefined, null, true and false; for a list its strings and numbers one after
+   the other with nothing between them, those of a list inside it too, and nothing for whatever else it holds (an
+   object, as the pieces of gnCourse.mixed are, prints nothing); for every other value what String() makes of it.
+   An element built in script (a vnode), alone or in a list, is not followed: every string it holds is taken to be
+   printed, each on a line of its own, so that the check errs to the loud side. check/lang-bench.mjs tries this
+   against the page, value by value. (The function stands alone, so that it can be handed to a page as it is.) */
+export function printedText(value) {
+  const isVNode = (v) => v != null && typeof v === 'object' && v.constructor === undefined && 'props' in v && 'type' in v;
+  const strings = (v, depth) => {
+    if (typeof v === 'string' || typeof v === 'number' || typeof v === 'bigint') return String(v) + '\n';
+    if (v == null || typeof v !== 'object' || depth > 12) return '';
+    return (Array.isArray(v) ? v : Object.keys(isVNode(v) ? v.props || {} : v).map((k) => (isVNode(v) ? v.props : v)[k])).map((x) => strings(x, depth + 1)).join('');
+  };
+  const child = (v) => {
+    if (v == null || typeof v === 'boolean' || typeof v === 'function') return '';
+    if (typeof v === 'string' || typeof v === 'number' || typeof v === 'bigint' || v.constructor === String) return String(v);
+    if (Array.isArray(v)) return v.map(child).join('');
+    return isVNode(v) ? '\n' + strings(v, 0) : '';
+  };
+  if (value === undefined || value === null || typeof value === 'boolean') return '';
+  if (Array.isArray(value) || isVNode(value)) return child(value);
+  try { return String(value); } catch (e) { return ''; }
+}
+
 /* ---------- the reading held to the page ----------
    check/lang-bench.mjs draws a form (a piece of markup, with values for its holes) in Chromium and gives what it saw:
      chromium  the holes of the elements Chromium builds from the markup, in order: [path, the nearest lang above it as
@@ -368,6 +403,9 @@ export const lineOf = (text, at) => text.slice(0, at).split('\n').length;
    1. The reading is never of another mind than the page: either it reports the form as markup it cannot follow, or it
       answers every hole as the browser has it on the page the app draws. One answer may differ, and only to the loud
       side (`cannot_say`): «outside» where the nearest lang is a hole and the run cannot say its value (nearestLang).
+      The page shows a hole by the mark its value holds («V:» and the hole's path, then «;»), so the answers compared
+      are those of the holes whose value prints that mark, by printedText: a value of which the check holds that it
+      prints nothing must print nothing on the page, and one that it holds to be printed must be there.
    2. A form marked `follow` (valid markup of the kind the boards use) is not reported.
    3. Where it does not report, the reading holds the elements as Chromium builds them: the same holes in the same
       order, each under the same nearest lang.
@@ -379,17 +417,19 @@ export const lineOf = (text, at) => text.slice(0, at).split('\n').length;
 /* the holes of a reading, written as check/lang-bench.mjs writes those of Chromium's elements */
 export const holesAsSeen = (read) => read.holes.map((h) => { const note = [h.own ? 'own' : '', h.drawn ? '' : 'not drawn'].filter(Boolean).join(', '); const lang = h.langs.length ? h.langs[0].text : null; return note ? [h.path, lang, note] : [h.path, lang]; });
 export function heldToThePage(form, defaults) {
-  const v = verdict(form.markup, Object.assign({}, defaults, form.vals || {}));
+  const vals = Object.assign({}, defaults, form.vals || {});
+  const v = verdict(form.markup, vals);
   const reported = v.report.length > 0;
   const sorted = (o) => { const out = {}; Object.keys(o).sort().forEach((k) => { out[k] = o[k]; }); return out; };
   const show = (o) => (Object.keys(o).length ? Object.keys(o).map((k) => k + ' ' + o[k]).join(', ') : 'no hole printed');
   const tool = sorted(v.holes);
   const page = {};
   for (const [path, , gn] of form.app) { if (!gn) page[path] = 'outside'; else if (!(path in page)) page[path] = 'inside'; }
-  const differs = [...new Set([...Object.keys(tool), ...Object.keys(page)])].sort().filter((k) => tool[k] !== page[k]);
+  const marked = (k) => printedText(lookup(vals, k)).includes('V:' + k + ';');
+  const differs = [...new Set([...Object.keys(tool), ...Object.keys(page)])].sort().filter((k) => (marked(k) ? tool[k] : undefined) !== page[k]);
   const cannotSay = differs.filter((k) => tool[k] === 'outside' && page[k] === 'inside' && v.unsaid.includes(k));
   const faults = [];
-  if (!reported && differs.length > cannotSay.length) faults.push(`rule 1: the reading answers «${show(tool)}», on the page the app draws it is «${show(sorted(page))}», and nothing is reported`);
+  if (!reported && differs.length > cannotSay.length) faults.push(`rule 1: the reading answers «${show(tool)}»${Object.keys(tool).some((k) => !marked(k)) ? ' (and holds that the value of ' + Object.keys(tool).filter((k) => !marked(k)).join(', ') + ' prints no mark)' : ''}, on the page the app draws it is «${show(sorted(page))}», and nothing is reported`);
   if (form.follow && reported) faults.push(`rule 2: a form the check must follow is reported (${v.report.join('; ')})`);
   const mine = holesAsSeen(v.read);
   if (!reported && JSON.stringify(mine) !== JSON.stringify(form.chromium)) faults.push(`rule 3: the reading holds ${JSON.stringify(mine)}, Chromium builds ${JSON.stringify(form.chromium)}`);
