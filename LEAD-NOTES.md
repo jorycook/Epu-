@@ -1478,3 +1478,22 @@ Usage at 11:46 UTC: ≈ 461 of ≈ 583 units (out 3.88 M, cw 12.72 M, cr 568.9 M
   of P: before unit 8's voice run, look with `pgrep -f "flows-test|platform-test|app-check|sound-test"`).
 - LANDING PLAN: merge units-6-8 (unit 8 written + voiced) and imp-P into epua-design; ONE dist-land; ONLY=W; the
   13 suites with run_in_background; docs; push; live-test; canvas.
+
+## 29 Dec 20:48 UTC — READERS ROUND 2 FIXED: 18ba6cd (epua-design, pushed); CHECKERS ROUND 3 RUN
+- Round 2 (wf_56d536c8-94b): voice 7 / rest 6 / closure 13 findings (reports: unit-07/readers2/reports.json). Each
+  recounted by me; fixed with unit-07/notes/notes-d.py (30 passages, 7 files; --check first) + tools/smoke-boards.mjs
+  by hand: the lang="gn" check walks the tags with a stack now (VOID, outsideGn; nearest lang decides; a board whose
+  tags do not pair up is reported). Proofs: unit-07/smoke3/ (sets.mjs: 504 text holes, 439 -> 435 unmarked, the four
+  that changed = Exam q.before/q.after, Review it.before/it.after; tree/ = nine probe boards Zz*.dc.html, new tool vs
+  smoke-old.mjs; real tree exit 0, 188 ok lines). build-course --check passed; voice-test PASS.
+- Measured 29 Dec: the public site sends gn-sound-a1-u01.js 459,569 + u02 576,246 + sp 47,864 = 1,083,679 B gzipped
+  (1.08 MB). zlib 9: 1,075,134; GNU gzip -9: 1,073,667. 17 Nov files (d4e393c): zlib 9 1,037,672, seven 2,273,059.
+- NOT FIXED ON PURPOSE (project/ is a build input; fix when unit 8 + P are merged, before the landing's build):
+  * project/gn-course.js line 38 comment: «30 de 48 días escritos» -> the count is 42 of 48 today (56 with unit 8:
+    write it without a figure).
+  * project/ExamTab.dc.html line 148 comment: «Hoy hay 5 escritas.» -> 7 today, 8 with unit 8 (no figure).
+- CHECKERS ROUND 3: workflow wf_bbcc2a5d-1d9 (task wnrz92r17): «break the tag walk» (browser truth for 43 boards +
+  hostile markup) and «recount the rewritten statements» (the diff of 18ba6cd). Scratch: unit-07/readers3/.
+  When done: fix what is confirmed (tool: re-prove with sets.mjs + probes + real run), commit, push.
+- Still running: unit 8's writing wf_c5d8bff7-1ea (epu-u6), group P wf_17735a82-cec (epu-iP).
+- epua-design is one commit ahead of units-6-8 again (18ba6cd): merge into units-6-8 AFTER unit 8's workflow ends.
