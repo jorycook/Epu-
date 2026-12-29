@@ -1,0 +1,328 @@
+{
+  "title": "Pedir algo por favor: eguerúna",
+  "mission": "a1u08d4.p1.x1",
+  "grammar": {
+    "points": [
+      {
+        "id": "a1u08d4.p1",
+        "form": "eguerúna · eguapýna · ehasána",
+        "gloss": "traé, por favor · sentate, por favor · pasá, por favor",
+        "connect": [
+          { "pos": "-na vuelve la orden un pedido: es el «por favor» de todos los días. Va pegada al final", "rule": "egueru → eguerú{na} · eguapy → eguapý{na}" },
+          { "pos": "-na no se lleva el acento: queda donde estaba, y por eso se escribe la tilde, como con -ke (día 2)", "rule": "e-gue-RÚ-na · e-ha-SÁ-na" },
+          { "pos": "Si la vocal fuerte ya lleva ~, no se agrega nada", "rule": "eha'arõ → eha'arõ{na}" },
+          { "pos": "Lo demás no cambia: la cosa va después, y otra orden puede seguir", "rule": "Eguerú{na} y. · Ehasá{na}, eguapy." },
+          { "pos": "Con Jaha también: Jahána es «vamos, por favor»", "rule": "Jaha → Jahá{na}" }
+        ],
+        "examples": [
+          {
+            "gn": "Eguapý{na}.",
+            "es": "Sentate, por favor.",
+            "parts": [["eguapy", "sentate"], ["-na", "por favor"]]
+          },
+          {
+            "gn": "Eguerú{na} y.",
+            "es": "Traé agua, por favor.",
+            "parts": [["egueru", "traé"], ["-na", "por favor"], ["y", "agua"]]
+          },
+          {
+            "gn": "Eha'arõ{na}.",
+            "es": "Esperá, por favor.",
+            "parts": [["eha'arõ", "esperá"], ["-na", "por favor"]]
+          },
+          {
+            "gn": "Ehasá{na}, eguapy.",
+            "es": "Pasá, por favor, sentate.",
+            "parts": [["ehasa", "pasá"], ["-na", "por favor"], ["eguapy", "sentate"]]
+          },
+          {
+            "gn": "Ana: Eguapý{na}, che ramói.\nCasimiro: Aguyje.",
+            "es": "Ana: Sentate, por favor, abuelo.\nCasimiro: Gracias.",
+            "parts": [["eguapýna", "sentate, por favor"], ["che ramói", "mi abuelo"], ["aguyje", "gracias"]]
+          }
+        ],
+        "watch": {
+          "note": "Egueru y es buen guaraní, pero dice «traé agua» a secas. Para el «por favor» no hace falta una palabra aparte: -na ya lo dice.",
+          "bad": "Egueru y.",
+          "good": "Eguerúna y."
+        }
+      },
+      {
+        "id": "a1u08d4.p2",
+        "form": "eremi chéve · ejapomína · eguerumína",
+        "gloss": "decime · hacé, por favor · traé, por favor",
+        "connect": [
+          { "pos": "-mi achica el pedido, como «un poquito» o «nomás», y lo hace amable", "rule": "ere → ere{mi} · ehecha → ehecha{mi}" },
+          { "pos": "-mi sí se lleva el acento: suena fuerte, y al final de la palabra va sin tilde", "rule": "e-re-MI · e-he-cha-MI" },
+          { "pos": "Las dos juntas, -mína, son el pedido más cortés. Siempre en ese orden, y con tilde en la í", "rule": "ejapo → ejapo{mína} · egueru → egueru{mína}" },
+          { "pos": "Esta -mi ya la conocías: Cheñyrõmi (unidad 1). Y así se pide ayuda: aprendela entera", "rule": "Cheñyrõ{mi}. · Ikatúpa chepytyvõ{mi}?" }
+        ],
+        "examples": [
+          {
+            "gn": "Ere{mi} chéve.",
+            "es": "Decime.",
+            "parts": [["ere", "decí"], ["-mi", "más suave"], ["chéve", "a mí"]]
+          },
+          {
+            "gn": "Ejapo{mína} terere.",
+            "es": "Hacé tereré, por favor.",
+            "parts": [["ejapo", "hacé"], ["-mína", "por favor"], ["terere", "tereré"]]
+          },
+          {
+            "gn": "Egueru{mína} chéve che vosa.",
+            "es": "Traeme mi bolsa, por favor.",
+            "parts": [["egueru", "traé"], ["-mína", "por favor"], ["chéve", "a mí"], ["che vosa", "mi bolsa"]]
+          },
+          {
+            "gn": "Eha'arõ{mína} sapy'ami.",
+            "es": "Esperá un ratito, por favor.",
+            "parts": [["eha'arõ", "esperá"], ["-mína", "por favor"], ["sapy'ami", "un ratito"]]
+          },
+          {
+            "gn": "Ikatúpa chepytyvõ{mi}?",
+            "es": "¿Me podés ayudar?",
+            "parts": [["ikatúpa", "¿se puede?"], ["chepytyvõmi", "ayudame"]]
+          }
+        ],
+        "watch": {
+          "note": "-mi se lleva el acento y -na no. En ejapomína la sílaba fuerte es mi, que ya no es la última: por eso lleva tilde. Al revés, cuando -mi cierra la palabra no se escribe nada: eremi, no «eremí».",
+          "bad": "ejapomina",
+          "good": "ejapomína"
+        }
+      }
+    ],
+    "compare": {
+      "intro": "Lo mismo dicho de tres maneras, cada vez más amable: fijate en el final y en la tilde.",
+      "forms": [
+        { "form": "egueru", "tag": "traé", "mark": "dot", "gn": "{Egueru} y.", "es": "Traé agua." },
+        { "form": "eguerúna", "tag": "traé, por favor", "mark": "dot", "gn": "Eguerú{na} y.", "es": "Traé agua, por favor." },
+        { "form": "eguerumína", "tag": "traé, por favor: lo más amable", "mark": "dot", "gn": "Egueru{mína} y.", "es": "Traé agua, por favor." }
+      ],
+      "check": {
+        "id": "a1u08d4.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Ana pone la mesa y le pide a su hija: «Traé el pan, ^por favor^».)\nAna: Tania, (   ) mbujape.",
+        "options": ["eguerúna", "egueru", "regueru"],
+        "answer": 1,
+        "why": [
+          "Egueru con -na al final: eguerúna, «traé, por favor». La tilde va en la u, porque -na no se lleva el acento.",
+          "Egueru mbujape es buen guaraní, pero dice «traé el pan» a secas. El «por favor» lo pone -na.",
+          "Regueru cuenta: «traés» (día 1). Ana no cuenta: pide, y por favor."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u08d4.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p1",
+        "q": "Moisés llega de visita. Ana ^le abre la puerta^: «_Eikéna_ ha eguapy.» ¿Qué le dice?",
+        "options": ["Esperá, por favor, y sentate.", "Entrá, te digo, y sentate.", "Entrá, por favor, y sentate.", "Entren, por favor, y siéntense."],
+        "answer": 3,
+        "why": [
+          "«Esperá, por favor» es Eha'arõna, de otro verbo. Eikéna sale de eike, «entrá, pasá» (día 1).",
+          "El «te digo» es -ke, que manda en serio (día 2). Acá el final es -na, que pide: «por favor».",
+          "Eike, «entrá», con -na, «por favor»: Eikéna ha eguapy, «entrá, por favor, y sentate». La tilde va en la e, porque -na no se lleva el acento.",
+          "Para varias personas las órdenes llevan pe-: peike, peguapy (día 1). Acá empiezan con e-: Ana le habla solo a Moisés."
+        ]
+      },
+      {
+        "id": "a1u08d4.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Cuál está bien escrita",
+        "point": "p1",
+        "q": "Ana anota cuatro pedidos con -na. ^-na no se lleva el acento^. Solo uno está _bien escrito_. ¿Cuál?",
+        "options": ["eguapyna", "eha'arõna", "ehasaná", "eikena"],
+        "answer": 2,
+        "why": [
+          "A eguapyna le falta la tilde: así se leería fuerte la a del final. Eguapy suena fuerte en la y: eguapýna.",
+          "Eha'arõ suena fuerte en la õ, que ya lleva ~. Con -na sigue igual y no se agrega nada: eha'arõna, «esperá, por favor».",
+          "En ehasaná la tilde está sobre -na, que no se lleva el acento. Ehasa suena fuerte en su última a: ehasána.",
+          "A eikena le falta la tilde. Eike suena fuerte en la e, y con -na esa e ya no es la última vocal: eikéna."
+        ]
+      },
+      {
+        "id": "a1u08d4.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p2",
+        "q": "Rosa le muestra una foto a Ana, ^sin apuro^: «_Emañami_.» ¿Qué le dice?",
+        "options": ["Mirá un poquito.", "Mirá, te digo.", "Miro un poquito.", "Miren un poquito."],
+        "answer": 1,
+        "why": [
+          "Emaña, «mirá», con -mi, que achica el pedido y lo hace amable: Emañami, «mirá un poquito».",
+          "El «te digo» es -ke, que manda en serio (día 2). Acá el final es -mi: pide con suavidad.",
+          "«Miro» lleva a-, de «yo»: amaña (unidad 6). Emañami empieza con e-: es un pedido para Ana.",
+          "Para varias personas el pedido lleva pe-: pemaña (día 1). Acá empieza con e-: Rosa le habla solo a Ana."
+        ]
+      },
+      {
+        "id": "a1u08d4.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Cuál está bien escrita",
+        "point": "p2",
+        "q": "Cuatro pedidos, con -mi o con -mína. ^-mi sí se lleva el acento^. Solo uno está _bien escrito_. ¿Cuál?",
+        "options": ["ehendumí", "eremina", "eha'arõmina", "ehechami"],
+        "answer": 4,
+        "why": [
+          "En ehendumí sobra la tilde: -mi es la última sílaba y ya suena fuerte sin escribir nada. Es ehendumi, «escuchá un poquito».",
+          "A eremina le falta la tilde: mi sigue siendo la fuerte y, como ya no es la última sílaba, se escribe. Es eremína.",
+          "A eha'arõmina le falta la tilde en la í: con -mi el golpe pasa a mi, y delante de -na se escribe. Es eha'arõmína.",
+          "-mi se lleva el acento y es la última sílaba: va sin tilde. Ehechami, «fijate un poquito»."
+        ]
+      },
+      {
+        "id": "a1u08d4.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p1",
+        "join": "word",
+        "before": "(Tocan a la puerta: es Rosa. Ana la recibe: «Pasá, por favor».)\nAna: ",
+        "after": ", Rosa.",
+        "tiles": ["e", "hasa", "na"],
+        "bank": [2, 0, 1],
+        "hint": "Primero la e- de la orden, después el verbo y al final -na, todo pegado.",
+        "full": "(Tocan a la puerta: es Rosa. Ana la recibe: «Pasá, por favor».)\nAna: Ehasá{na}, Rosa.",
+        "es": "Ana: Pasá, por favor, Rosa.",
+        "explain": "e- (la orden, para una persona) + hasa («pasar») + -na («por favor») = ehasána, «pasá, por favor». -na no se lleva el acento: sigue en la última a de hasa, que ya no es la última vocal, y por eso se escribe á."
+      },
+      {
+        "id": "a1u08d4.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p2",
+        "join": "word",
+        "before": "(Mañana hay visitas. Doña Ramona le pide a Ana, con el pedido más cortés: «Hacé chipá, por favor».)\nRamona: Ana, ",
+        "after": " chipa.",
+        "tiles": ["e", "japo", "mi", "na"],
+        "bank": [3, 1, 0, 2],
+        "hint": "Primero la e- de la orden y el verbo. Después los dos finales: el que achica el pedido va antes que -na.",
+        "full": "(Mañana hay visitas. Doña Ramona le pide a Ana, con el pedido más cortés: «Hacé chipá, por favor».)\nRamona: Ana, ejapo{mína} chipa.",
+        "es": "Ramona: Ana, hacé chipá, por favor.",
+        "explain": "e- (la orden, para una persona) + japo («hacer») + -mi + -na = ejapomína, «hacé, por favor». Los dos finales van siempre en ese orden: -mi y después -na. -mi se lleva el acento y -na no: la sílaba fuerte es mi, que ya no es la última, y por eso se escribe í."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u08d4.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Tania se aburre en casa y le ruega a su mamá: «Vamos al pueblo, por favor».)\nTania: (   ) távape, che sy!",
+        "options": ["Jahápy", "Jaháta", "Jaha", "Jahána"],
+        "answer": 4,
+        "explain": "Jaha, «vamos», con -na, «por favor»: Jahána távape, «vamos al pueblo, por favor». -na no se lleva el acento, y por eso la tilde va en la a. Jahápy apura: «vamos, dale» (día 2). Jaháta lleva -ta: es un plan, «vamos a ir» (unidad 6). Y Jaha, sin nada, es buen guaraní, pero le falta el «por favor»."
+      },
+      {
+        "id": "a1u08d4.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Rosa cocina y llama a su hija: «Vení un poquito acá».)\nRosa: Samanta, (   ) ko'ápe.",
+        "options": ["ejúke", "ejúpy", "ejumi", "eremi"],
+        "answer": 3,
+        "explain": "El «un poquito» es -mi, que achica el pedido y lo hace amable: Samanta, ejumi ko'ápe, «vení un poquito acá». -mi se lleva el acento y va sin tilde. Ejúke manda en serio, «vení, te digo», y ejúpy apura, «vení, dale» (día 2). Eremi también lleva -mi, pero es de otro verbo: «decí»."
+      },
+      {
+        "id": "a1u08d4.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p2",
+        "join": "word",
+        "before": "(Moisés busca la casa de Teresa. Le pregunta a Ana con el pedido más cortés: «Decime, por favor: ¿dónde vive Teresa?»)\nMoisés: ",
+        "after": " chéve: moõpa oiko Teresa?",
+        "tiles": ["ere", "mi", "na"],
+        "bank": [2, 0, 1],
+        "full": "(Moisés busca la casa de Teresa. Le pregunta a Ana con el pedido más cortés: «Decime, por favor: ¿dónde vive Teresa?»)\nMoisés: Eremína chéve: moõpa oiko Teresa?",
+        "es": "Moisés: Decime, por favor: ¿dónde vive Teresa?",
+        "explain": "ere («decí») + -mi + -na = eremína, «decí, por favor»; con chéve, «decime, por favor». Los dos finales van siempre en ese orden, y la tilde va en la í: -mi se lleva el acento y -na no. Ere no cambia: es «decís» y también «decí» (día 1)."
+      }
+    ]
+  },
+  "words": {
+    "es": "En la mesa de doña Ramona",
+    "intro": "Caacupé, a la hora del almuerzo. En la mesa de doña Ramona, la abuela de Ana, todos piden algo: que traigan, que lleven, que pongan. Tocá cada palabra.",
+    "sound": {
+      "focus": "La sílaba mi se lleva el acento: ejapomína",
+      "letters": ["mi", "í"],
+      "note": "-mi es fuerte: ereMI, sin tilde porque es la última sílaba. Si después viene -na, que no se lleva el acento, mi sigue siendo la fuerte y ahora se escribe: ejapoMÍna. Compará con eguerúna: ahí -na va sola y el golpe queda en el verbo.",
+      "pairs": [
+        ["eguerúna", "traé, por favor", "eguerumína", "traé, por favor (más amable)"],
+        ["ehechami", "fijate un poquito", "ehechamína", "fijate, por favor"],
+        ["eremi", "decí nomás", "eremína", "decí, por favor"]
+      ]
+    },
+    "words": [
+      { "id": "egueru", "gn": "egueru", "es": "traé", "parts": [["e-", "vos: orden"], ["gueru", "traer"]], "note": "Trae para acá. «Traigo» es agueru. También vas a oír una forma corta: eru." },
+      { "id": "egueraha", "gn": "egueraha", "es": "llevá", "parts": [["e-", "vos: orden"], ["gueraha", "llevar"]], "note": "Lo contrario de egueru: lleva para allá. La h suena: e-gue-ra-HA." },
+      { "id": "emoi", "gn": "emoĩ", "es": "poné", "parts": [["e-", "vos: orden"], ["mo-", "hacer"], ["ĩ", "estar"]], "note": "Poner es «hacer estar»: mo-, como en emoñe'ẽ (día 1), y la ĩ de oĩ, «está». Emoĩ mesápe: poné en la mesa." },
+      { "id": "ehechauka", "gn": "ehechauka", "es": "mostrá", "parts": [["e-", "vos: orden"], ["hecha", "ver"], ["-uka", "hacer que otro lo haga"]], "note": "Mostrar es «hacer ver». Ehechauka chéve: mostrame." },
+      { "id": "ejerure", "gn": "ejerure", "es": "pedí (vos)", "parts": [["e-", "vos: orden"], ["jerure", "pedir"]], "note": "Con j y con dos r suaves: e-je-ru-RE. Ejerure y: pedí agua." },
+      { "id": "sapyami", "gn": "sapy'ami", "es": "un ratito, un momento", "parts": [["sapy'a", "un rato, un momento"], ["-mi", "chiquito"]], "note": "Adentro va la -mi de hoy, que achica: por eso suena fuerte al final, sa-py-'a-MI. Lleva la y y un puso." },
+      { "id": "mesa", "gn": "mesa", "es": "mesa", "note": "Viene del castellano y se escribe igual. Con -pe aparece la tilde: mesápe, «en la mesa»." },
+      { "id": "jey", "gn": "jey", "es": "otra vez", "note": "Va después del verbo: Ejapo jey, «hacé otra vez». El golpe va en la y del final." }
+    ],
+    "spell": ["egueraha", "emoi", "ehechauka", "sapyami"],
+    "check": {
+      "id": "a1u08d4.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Elegí la palabra",
+      "q": "Terminó el almuerzo, y doña Ramona le pide a Genaro que _lleve_ los platos a la cocina. ¿Qué palabra usa?",
+      "options": ["egueru", "egueraha", "emoĩ", "ehechauka"],
+      "answer": 2,
+      "explain": "Para pedirle a alguien que lleve algo se dice egueraha: lleva para allá. Egueru es lo contrario, «traé»: trae para acá. Emoĩ es «poné» y ehechauka, «mostrá»."
+    }
+  },
+  "skill": {
+    "kind": "listening",
+    "es": "Comprensión de puntos clave",
+    "situation": "Almuerzo en la casa de doña Ramona. Ana atiende a su abuelo Casimiro, que recién llega a la mesa.",
+    "ask": "¿Qué le pide Casimiro a Ana al final?",
+    "item": {
+      "id": "a1u08d4.r1",
+      "kind": "choice",
+      "area": "listening",
+      "label": "Qué escuchaste",
+      "q": "¿Qué le pide Casimiro a Ana al final?",
+      "options": ["Que le traiga agua.", "Que se siente.", "Que le traiga sal."],
+      "short": ["Traer agua", "Sentarse", "Traer sal"],
+      "printed": true,
+      "answer": 3,
+      "why": [
+        "El agua la pide antes: Eguerúna y, «traé agua, por favor». Lo último que pide es otra cosa.",
+        "Eso lo pide Ana, al principio: Eguapýna, che ramói, «sentate, por favor, abuelo».",
+        "Lo último que dice Casimiro es Eguerumína chéve juky: «traeme la sal, por favor». Juky es «sal» (unidad 7)."
+      ],
+      "script": [
+        "Narrador: Almuerzo en la casa de doña Ramona. Ana atiende a su abuelo Casimiro. ¿Qué le pide Casimiro al final?",
+        "Mujer: Eguapýna, che ramói.",
+        "Hombre: Aguyje. Eguerúna y.",
+        "Mujer: Ag̃aite. Eremi chéve: mba'épa re'use?",
+        "Hombre: Ha'use sópa. Eguerumína chéve juky.",
+        "Narrador: ¿Qué le pide Casimiro a Ana al final?"
+      ]
+    },
+    "audio": [
+      ["N", "Almuerzo en la casa de doña Ramona. Ana atiende a su abuelo Casimiro. ¿Qué le pide Casimiro al final?", "Almuerzo en la casa de doña Ramona. Ana atiende a su abuelo Casimiro. ¿Qué le pide Casimiro al final?"],
+      ["F", "Eguapýna, che ramói.", "Sentate, por favor, abuelo."],
+      ["M", "Aguyje. Eguerúna y.", "Gracias. Traé agua, por favor."],
+      ["F", "Ag̃aite. Eremi chéve: mba'épa re'use?", "Enseguida. Decime: ¿qué querés comer?"],
+      ["M", "Ha'use sópa. Eguerumína chéve juky.", "Quiero comer sopa paraguaya. Traeme la sal, por favor."],
+      ["N", "¿Qué le pide Casimiro a Ana al final?", "¿Qué le pide Casimiro a Ana al final?"]
+    ]
+  }
+}
