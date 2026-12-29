@@ -1,15 +1,20 @@
 # Group P: a plan that takes in a new unit, and the card where the written path ends
 
 Decided by the lead on 21 December 2026, from the code as it stands after the repair of the saved progress (form 2
-of the save). Find the code by its words: line numbers are not given. Where this worklist and a comment in the code
+of the save), and brought up to date on 29 December (what changed since is said where it matters and in the last
+section). Find the code by its words: line numbers are not given. Where this worklist and a comment in the code
 differ, this worklist is the decision and the comment is to be made true.
 
 ## Why now
 
-A1 has five written units (35 sessions of 56). Unit 6 is being written and will be published soon; units 7 and 8
-follow, then other levels. Every one of those publications makes the course a learner's phone holds larger than the
-course their plan was laid over. Today the plan is simply laid out again over what is written, and that is wrong for
-the learner in three ways. This group mends it BEFORE unit 6 is published, so that no learner ever meets it.
+A1 has seven written units (49 sessions of 56). Unit 6 was published on 22 December and unit 7 on 27 December,
+both WITHOUT this group, which had to wait: whoever held a plan then had it laid out again over the larger course,
+and that is what this group mends from now on. Unit 8 is being written now, in another worktree, and other levels
+follow. Every one of those publications makes the course a learner's phone holds larger than the course their plan
+was laid over. Today the plan is simply laid out again over what is written, and that is wrong for the learner in
+three ways. THIS GROUP IS PUBLISHED IN THE SAME BUILD AS UNIT 8: the lead merges both and builds the site once, so
+the first build that knows what you add is also the first with 56 sessions of A1. Point 6 of the design leans on
+that.
 
 ## What you stand on (read these first)
 
@@ -109,9 +114,21 @@ in. Nobody is ever called late for a session that did not exist.
    `published(commit)`; the builds of form 1 are kept off a save of form 2 already, so name the case that is left
    and show it is harmless or cannot occur). The save's form number stays 2. The lead's reasoning, for you to
    refute if you can: `more` is only ever written by a copy whose course is larger than that of the copy that last
-   wrote the save, and a save of a larger course is already kept from every copy with less (`fromLater`); a copy
-   with the SAME course that does not know `more` would exist only if a unit were published before this group
-   lands, and the lead publishes none before. Say so in README where the form's rule is written.
+   wrote the save, and a save of a larger course is already kept from every copy with less (`fromLater`). A copy
+   with the SAME course that does not know `more` exists today: docs/ of 5f1b4e1, with the 49 sessions your
+   worktree has. It never reads a save that carries `more` only because this group is published together with
+   unit 8: the first copy that writes `more` has 56 sessions, and its saves are kept from the copies with 49 and
+   with 42. Your worktree has no unit 8, so in your own builds that fence is not there. Prove both cases with the
+   real builds: (i) a save with `more` written by a copy with one unit more than your worktree's (part R's larger
+   copy), opened by docs/ of 5f1b4e1 and by docs/ of 7852e24: kept off; (ii) a save with `more` written by a build
+   of your worktree as it is (49 sessions, after it read a save of 42), opened by docs/ of 5f1b4e1: say exactly
+   what that older copy does with the plan (keeps it whole, drops `more`, drops the plan), so that the lead knows
+   what would happen if this group were ever published without a new unit. Say the rule in README where the
+   form's rule is written: the first build that knows a new key of the plan is also the first with more course,
+   or the form number is raised.
+   Plans that the builds of 22 and 27 December already laid again are not mended: a save written by docs/ of
+   5f1b4e1 says 49 sessions and nothing of the day it first met unit 7. Do not guess a day; such a plan is the
+   learner's plan as it stands (its own part is the 49), and the first arrival it records is unit 8's.
    Guard the arithmetic: a plan whose own part holds no session from its start on (a count below `from`, made by
    hand) must not divide by nothing.
 7. Two tabs and codes. A tab of this build beside another tab of this build: `more` travels with the plan as one
@@ -125,7 +142,8 @@ in. Nobody is ever called late for a session that did not exist.
 - With a target date that the new sessions do not fit before: the plan's own standing stays as it was («Vas al
   día»), and Progreso offers «Rearmar mi plan» with a line that says why, for instance «Se abrió la unidad 6. Tu
   plan todavía no la cuenta.» (two units: «Se abrieron las unidades 6 y 7.»; a unit not complete yet: say what is
-  true). The goal screen, opened on such a plan, shows the arithmetic of the plan made again as it does today.
+  true; the examples name units 6 and 7, the code names whichever units arrived: the first after this group is
+  unit 8). The goal screen, opened on such a plan, shows the arithmetic of the plan made again as it does today.
   The offer must not shout: it is not the learner's fault, so it does not use the «late» colours or words.
 - Where the learner WAS behind before the arrival, they still are, by the same number of days. Where the date
   had already passed, the words for a date that has passed stay as they are.
@@ -134,9 +152,11 @@ in. Nobody is ever called late for a session that did not exist.
 ### Cases your checks must hold (each on a real save where one can be made)
 
 The three cases above (a, b, c) with a first plan and with a plan made again part way (`from`); no target; pace
-«steady»; a learner mid-course who is behind already; a second arrival (unit 7) after the first new unit was done,
+«steady»; a learner mid-course who is behind already; a second arrival (one more unit) after the first new unit was done,
 after it was half done, and before it was begun; the plan made again after an arrival; a save of form 1 written by
-the newest form-1 build (git commit 17cee10, 35 sessions) opened by the larger copy; a level with nothing written
+the newest form-1 build (git commit 17cee10, 35 sessions) opened by the larger copy; a save of form 2 written by
+docs/ of 7852e24 (42 sessions) and one written by docs/ of 5f1b4e1 (49 sessions), each opened by a copy with one
+unit more; a level with nothing written
 that gains its first unit; `more` that does not fit (made by hand); two tabs; a code. The numbers screens show
 («Semana 6 de 8», «faltan N días», «N min», the petals) must not disagree with one another in any of them. Part N
 of the flows test and its neighbours must pass unchanged where they speak of a course that did not grow.
@@ -167,8 +187,9 @@ in the browser, `check/platform-test.js` looks at its states, and brief/BOARDS.m
 ## Not yours
 
 docs/ (the lead builds the site), the lessons (content/), the sound, the save's rules beyond what item 1 needs,
-the two tall callouts with the greeting's buttons (they stay as BOARDS.md describes them), and anything of unit 6
-(it is being written in another worktree and lands after you).
+the two tall callouts with the greeting's buttons (they stay as BOARDS.md describes them), and anything of unit 8
+(it is being written in another worktree, /home/user/epu-u6, which you never read or touch; it is published in the
+same build as this group).
 
 ## Report
 
@@ -184,5 +205,22 @@ left and why, and every new Spanish string, for the lead's eye. Say what the tes
   tapped one). This is this group's subject: a plan that takes in course written after the plan was made. The
   script that shows it: `node /tmp/claude-0/s/063964463969/scratchpad/live/scripts/rich.js <commit> pace`
   (needs the builds in /tmp/claude-0/s/063964463969/scratchpad/live/builds and the new build in EPUA_NEW).
+  On 29 December that folder is empty: make each build again from the repository's history, as part R of the
+  flows test does (`builtBefore(commit)`; the list SERVED there names the seven November builds).
 - The builds a phone can really hold are the seven served from 4 to 17 November 2026 (SERVED in
   check/flows-test.js) and whatever is in docs/ when the site is deployed again; FORM1's six were never served.
+
+
+## Added 29 Dec (what changed since this worklist was drawn up)
+
+- Units 6 and 7 are published (docs/ of 7852e24 and f5affd5: 42 sessions of A1; docs/ of 5f1b4e1: 49). They save
+  in form 2 and do not know `more`. The seven builds served in November save in form 1.
+- This group goes out with unit 8, in one build. Until then nothing of it is published, so there is time to be
+  exact: a check that the plan's days, pace and count of days behind are the same before and after the arrival,
+  number for number, is worth more here than a new screen.
+- `check/flows-test.js` has grown since 21 December (1492 checks, about 78 minutes on this machine, parts up to
+  W and the steps of part R up to the older tabs' repair). `tools/smoke-boards.mjs` was made exact on 27 December:
+  its check of an unwritten day flags only Guarani printed outside an element marked lang="gn".
+- Where a sentence of this worklist still speaks of «unit 6» as the unit that arrives, read «the unit that
+  arrives»: your checks make their own smaller and larger copies of the course and never depend on which unit it is.
+

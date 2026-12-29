@@ -1458,3 +1458,23 @@ Usage at 11:46 UTC: ≈ 461 of ≈ 583 units (out 3.88 M, cw 12.72 M, cr 568.9 M
   what the frame was for — try it; watch the dry run's «take over» lines), notes, readers, dist-land, ONLY=W,
   13 suites STARTED WITH run_in_background (never nohup), docs, push, live-test, canvas.
 - THEN: the audit of units 5-8; group P (task #7); the candidate «--redo keeps a recorded onset cut».
+
+## 29 Dec, 19:49 UTC — GROUP P LAUNCHED: wf_17735a82-cec (task w8z29pb21); THREE WORKFLOWS RUN
+
+- Usage at 19:47 UTC 29 Dec: ~609.5 units, past the old «wall» of 582-584 by 26: the limit is not where I put it
+  (or extra usage is on). Keep going; measure now and then.
+- GROUP P: improve-P/WORKLIST.md brought up to date (29 Dec; the 21 Dec text is WORKLIST-21dec.md): units 6 and 7
+  were published WITHOUT P; P IS PUBLISHED IN THE SAME BUILD AS UNIT 8 (the first build that knows plan.more is the
+  first with 56 sessions: design point 6 leans on it; if P were published alone, docs/ of 5f1b4e1 (49, no `more`)
+  could read a save with `more`: the builder is asked to show what that copy does). Plans already laid again on
+  22/27 Dec are not mended (the save does not say when its course grew).
+  Launch: Workflow {scriptPath: wf/improve-4.js, args: {group: "P", title: "a plan that takes in a new unit, and the
+  card where the written path ends", worklist: <SPR>/improve-P/WORKLIST.md, repo: /home/user/epu-, scratch: <SPR>,
+  wt: /home/user/epu-iP, branch: imp-P, backup: epua-wip/imp5, ports: "8941 to 8949", dist: dist-p, published:
+  «seven November builds (SERVED, form 1); 7852e24 and f5affd5 (42 sessions), 5f1b4e1 (49), form 2; FORM1's six
+  never served»}}. Resume: resumeFromRunId "wf_17735a82-cec" with the same args.
+- RUNNING: readers 2 (wf_56d536c8-94b), unit 8 (wf_c5d8bff7-1ea, in /home/user/epu-u6), group P
+  (wf_17735a82-cec, in /home/user/epu-iP; its builder runs browser suites: NO CPU-heavy job of mine beside a suite
+  of P: before unit 8's voice run, look with `pgrep -f "flows-test|platform-test|app-check|sound-test"`).
+- LANDING PLAN: merge units-6-8 (unit 8 written + voiced) and imp-P into epua-design; ONE dist-land; ONLY=W; the
+  13 suites with run_in_background; docs; push; live-test; canvas.
