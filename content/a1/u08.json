@@ -2841,6 +2841,715 @@
      ]
     ]
    }
+  },
+  "5": {
+   "title": "Escribir una nota con las 33 letras",
+   "mission": "a1u08d5.p1.x0",
+   "grammar": {
+    "points": [
+     {
+      "id": "a1u08d5.p1",
+      "form": "Mba'éichapa oje'e…? · Oje'e…",
+      "gloss": "¿cómo se dice…? · se dice…",
+      "connect": [
+       {
+        "pos": "Para pedir una palabra: Mba'éichapa oje'e, la palabra y guaraníme",
+        "rule": "{Mba'éichapa oje'e} «mamá» guaraníme?"
+       },
+       {
+        "pos": "Se contesta con Oje'e y la palabra",
+        "rule": "{Oje'e} sy. · {Oje'e} manduvi."
+       },
+       {
+        "pos": "Oje'e es «se dice» y ojehai es «se escribe»: aprendelas enteras",
+        "rule": "{oje'e} · {ojehai}"
+       },
+       {
+        "pos": "Con upéicha, «así» (unidad 3), confirmás la palabra",
+        "rule": "{Upéicha} oje'e."
+       }
+      ],
+      "examples": [
+       {
+        "gn": "{Mba'éichapa oje'e} «mamá» guaraníme?",
+        "es": "¿Cómo se dice «mamá» en guaraní?",
+        "parts": [
+         [
+          "mba'éichapa",
+          "¿cómo?"
+         ],
+         [
+          "oje'e",
+          "se dice"
+         ],
+         [
+          "guaraníme",
+          "en guaraní"
+         ]
+        ]
+       },
+       {
+        "gn": "{Oje'e} sy.",
+        "es": "Se dice sy.",
+        "parts": [
+         [
+          "oje'e",
+          "se dice"
+         ],
+         [
+          "sy",
+          "mamá"
+         ]
+        ]
+       },
+       {
+        "gn": "Upéicha {oje'e}.",
+        "es": "Así se dice.",
+        "parts": [
+         [
+          "upéicha",
+          "así"
+         ],
+         [
+          "oje'e",
+          "se dice"
+         ]
+        ]
+       },
+       {
+        "gn": "Mba'éichapa {ojehai}?",
+        "es": "¿Cómo se escribe?",
+        "parts": [
+         [
+          "mba'éichapa",
+          "¿cómo?"
+         ],
+         [
+          "ojehai",
+          "se escribe"
+         ]
+        ]
+       },
+       {
+        "gn": "Moisés: {Mba'éichapa oje'e} «maní» guaraníme?\nAna: {Oje'e} manduvi. Upéicha ojehai.",
+        "es": "Moisés: ¿Cómo se dice «maní» en guaraní?\nAna: Se dice manduvi. Así se escribe.",
+        "parts": [
+         [
+          "mba'éichapa",
+          "¿cómo?"
+         ],
+         [
+          "oje'e",
+          "se dice"
+         ],
+         [
+          "guaraníme",
+          "en guaraní"
+         ],
+         [
+          "manduvi",
+          "maní"
+         ],
+         [
+          "upéicha",
+          "así"
+         ],
+         [
+          "ojehai",
+          "se escribe"
+         ]
+        ]
+       }
+      ],
+      "watch": {
+       "note": "Mba'épa he'ise «mamá»? es buen guaraní, pero pregunta otra cosa: qué significa una palabra que oíste (unidad 4). Si querés saber cómo se dice «mamá» en guaraní, la pregunta es la de hoy, con oje'e.",
+       "bad": "Mba'épa he'ise «mamá»?",
+       "good": "Mba'éichapa oje'e «mamá» guaraníme?"
+      }
+     },
+     {
+      "id": "a1u08d5.p2",
+      "form": "ahai · ehai · ehaimína",
+      "gloss": "escribo · escribí (vos) · escribí, por favor",
+      "connect": [
+       {
+        "pos": "Con hai, «escribir», juntás todo lo de la unidad: ehai manda, ehaína y ehaimína piden",
+        "rule": "{e}hai · ehaí{na} · ehai{mína}"
+       },
+       {
+        "pos": "Con a-, de «yo», contás: ahai, «escribo». Y con el -ta de la unidad 6, «voy a escribir»",
+        "rule": "{a}hai · ahaí{ta}"
+       },
+       {
+        "pos": "A quién se le escribe va con chéve, ndéve, ichupe, como en la unidad 5",
+        "rule": "Ehaimína {chéve}. · Ahaíta {ndéve}."
+       },
+       {
+        "pos": "Si nombrás a la persona, lleva -pe o -me, también como en la unidad 5",
+        "rule": "Ahai peteĩ marandu che sý{pe}."
+       }
+      ],
+      "examples": [
+       {
+        "gn": "{Ehai} nde réra ko'ápe.",
+        "es": "Escribí tu nombre acá.",
+        "parts": [
+         [
+          "e-",
+          "vos: orden"
+         ],
+         [
+          "hai",
+          "escribir"
+         ],
+         [
+          "nde réra",
+          "tu nombre"
+         ],
+         [
+          "ko'ápe",
+          "acá"
+         ]
+        ]
+       },
+       {
+        "gn": "Ehaí{na} nde réra.",
+        "es": "Escribí tu nombre, por favor.",
+        "parts": [
+         [
+          "ehai",
+          "escribí"
+         ],
+         [
+          "-na",
+          "por favor"
+         ],
+         [
+          "nde réra",
+          "tu nombre"
+         ]
+        ]
+       },
+       {
+        "gn": "Ehai{mína} chéve.",
+        "es": "Escribime, por favor.",
+        "parts": [
+         [
+          "ehai",
+          "escribí"
+         ],
+         [
+          "-mína",
+          "por favor"
+         ],
+         [
+          "chéve",
+          "a mí"
+         ]
+        ]
+       },
+       {
+        "gn": "Ahaí{ta} ndéve ko'ẽrõ.",
+        "es": "Te voy a escribir mañana.",
+        "parts": [
+         [
+          "ahai",
+          "escribo"
+         ],
+         [
+          "-ta",
+          "voy a"
+         ],
+         [
+          "ndéve",
+          "a vos"
+         ],
+         [
+          "ko'ẽrõ",
+          "mañana"
+         ]
+        ]
+       },
+       {
+        "gn": "{Ahai} peteĩ marandu che sýpe.",
+        "es": "Le escribo un mensaje a mi mamá.",
+        "parts": [
+         [
+          "ahai",
+          "escribo"
+         ],
+         [
+          "peteĩ",
+          "un"
+         ],
+         [
+          "marandu",
+          "mensaje"
+         ],
+         [
+          "che sýpe",
+          "a mi mamá"
+         ]
+        ]
+       }
+      ],
+      "watch": {
+       "note": "«A mí» es chéve, no che: che es «yo» o «mi». Lo mismo pasa con ndéve, «a vos», y con ichupe, «a él, a ella».",
+       "bad": "Eremi che.",
+       "good": "Eremi chéve."
+      }
+     }
+    ],
+    "compare": {
+     "intro": "Tres frases para aprender palabras: una pregunta qué significa, otra pide la palabra y la tercera la confirma.",
+     "forms": [
+      {
+       "form": "Mba'épa he'ise…?",
+       "tag": "¿qué significa?: una palabra que oíste",
+       "mark": "dot",
+       "gn": "{Mba'épa he'ise} «sy»?",
+       "es": "¿Qué significa «sy»?"
+      },
+      {
+       "form": "Mba'éichapa oje'e…?",
+       "tag": "¿cómo se dice?: pide la palabra",
+       "mark": "dot",
+       "gn": "{Mba'éichapa oje'e} «mamá» guaraníme?",
+       "es": "¿Cómo se dice «mamá» en guaraní?"
+      },
+      {
+       "form": "Upéicha oje'e",
+       "tag": "así se dice: confirma",
+       "mark": "dot",
+       "gn": "{Upéicha oje'e}.",
+       "es": "Así se dice."
+      }
+     ],
+     "check": {
+      "id": "a1u08d5.c1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la frase",
+      "point": "p1",
+      "q": "(En la mesa, Moisés quiere pedir sal, pero ^no sabe la palabra^ en guaraní. Se la pregunta a Ana.)\nMoisés: (   )",
+      "options": [
+       "Mba'épa he'ise «sal»?",
+       "Upéicha oje'e.",
+       "Mba'éichapa oje'e «sal» guaraníme?"
+      ],
+      "answer": 3,
+      "why": [
+       "Mba'épa he'ise «sal»? pregunta qué significa una palabra que oíste (unidad 4). Moisés ya sabe qué es la sal: le falta la palabra en guaraní.",
+       "Upéicha oje'e es «así se dice»: confirma una palabra. Moisés todavía no la tiene: la tiene que pedir.",
+       "Para pedir una palabra: Mba'éichapa oje'e, la palabra y guaraníme. Ana le va a contestar Oje'e juky."
+      ]
+     }
+    },
+    "drill": [
+     {
+      "id": "a1u08d5.d1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la pregunta",
+      "point": "p1",
+      "q": "(En el mercado, Moisés señala la leche del puesto de Teresa.)\nMoisés: (   )\nTeresa: ^Oje'e^ kamby.",
+      "options": [
+       "Mba'éichapa oje'e «leche» guaraníme?",
+       "Mba'épa he'ise «kamby»?",
+       "Mboýpa ovale kamby?",
+       "Oĩpa kamby?"
+      ],
+      "answer": 1,
+      "why": [
+       "Teresa contesta con Oje'e, «se dice», y da la palabra: kamby. Le pidieron la palabra, con Mba'éichapa oje'e y guaraníme.",
+       "Mba'épa he'ise «kamby»? pregunta qué significa una palabra que oíste (unidad 4). Teresa contestaría «leche», no Oje'e kamby.",
+       "Mboýpa ovale? pregunta el precio (unidad 7): la respuesta sería un número, no una palabra.",
+       "Oĩpa kamby? pregunta si hay leche (unidad 7): la respuesta sería Oĩ o Ndaipóri."
+      ]
+     },
+     {
+      "id": "a1u08d5.d2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p2",
+      "q": "(Moisés quiere anotar una palabra nueva y le pasa su cuaderno a Ana: «Escribí esta palabra, ^por favor^».)\nMoisés: (   ) ko [ñe'ẽ|palabra], Ana.",
+      "options": [
+       "Ehai",
+       "Na ehai",
+       "Ehaína",
+       "Rehai"
+      ],
+      "answer": 3,
+      "why": [
+       "Ehai ko ñe'ẽ es buen guaraní, pero dice «escribí esta palabra» a secas. El «por favor» lo pone -na.",
+       "-na va pegada al final de la orden, no delante: ehaína.",
+       "Ehai con -na al final: Ehaína ko ñe'ẽ, «escribí esta palabra, por favor». La tilde va en la í, porque -na no se lleva el acento.",
+       "Rehai cuenta: «escribís» (día 1). Moisés no cuenta: pide, y por favor."
+      ]
+     },
+     {
+      "id": "a1u08d5.d3",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Cuál está bien escrita",
+      "point": "p2",
+      "q": "Tania practica cuatro formas de hai, «escribir». ^-na no se lleva el acento, y -mi sí^. Solo una está _bien escrita_. ¿Cuál?",
+      "options": [
+       "ehaí",
+       "ehaina",
+       "ahái",
+       "ehaimína"
+      ],
+      "answer": 4,
+      "why": [
+       "En ehaí sobra la tilde: sin ningún final, la sílaba fuerte es la última y no se escribe nada. Es ehai, «escribí».",
+       "A ehaina le falta la tilde. -na no se lleva el acento: sigue en la i de hai, que ya no es la última vocal. Es ehaína.",
+       "En ahái la tilde está en la a, y la fuerte de hai es la i. Como es la última vocal, va sin tilde: ahai, «escribo».",
+       "-mi se lleva el acento y -na no: la sílaba fuerte es mi, que ya no es la última, y por eso se escribe í. Ehaimína, «escribí, por favor»."
+      ]
+     },
+     {
+      "id": "a1u08d5.d4",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Qué significa",
+      "point": "p2",
+      "q": "Samanta ^cuenta qué está haciendo^: «_Ahai_ peteĩ [kuatiañe'ẽ|carta] che angirũme.» ¿Qué dice?",
+      "options": [
+       "Escribile una carta a mi amiga.",
+       "Le escribo una carta a mi amiga.",
+       "Mi amiga me escribe una carta.",
+       "Le escribimos una carta a mi amiga."
+      ],
+      "answer": 2,
+      "why": [
+       "«Escribile» es una orden, y la orden empieza con e-: ehai (día 1). Ahai empieza con a-: es de «yo».",
+       "Ahai lleva a-, de «yo»: «escribo». Che angirũme, con -me, es a quién: «le escribo una carta a mi amiga».",
+       "Ahí la que escribe sería la amiga, y el verbo iría con o-: ohai. Acá lleva a-, y la amiga lleva -me: es la que recibe la carta.",
+       "«Escribimos» es de «nosotros», con ja- o con ro-. Ahai es de una sola persona: «yo»."
+      ]
+     },
+     {
+      "id": "a1u08d5.d5",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "p2",
+      "join": "word",
+      "before": "(En el mercado, Teresa anota un pedido y le pasa el cuaderno a Rosa: «Escribí acá, por favor».)\nTeresa: ",
+      "after": " ko'ápe, Rosa.",
+      "tiles": [
+       "e",
+       "hai",
+       "na"
+      ],
+      "bank": [
+       1,
+       2,
+       0
+      ],
+      "hint": "La e- de la orden abre la palabra y -na la cierra: el verbo va en el medio.",
+      "full": "(En el mercado, Teresa anota un pedido y le pasa el cuaderno a Rosa: «Escribí acá, por favor».)\nTeresa: Ehaí{na} ko'ápe, Rosa.",
+      "es": "Teresa: Escribí acá, por favor, Rosa.",
+      "explain": "e- (la orden, para una persona) + hai («escribir») + -na («por favor») = ehaína, «escribí, por favor». -na no se lleva el acento: sigue en la i de hai, que ya no es la última vocal, y por eso se escribe í."
+     },
+     {
+      "id": "a1u08d5.d6",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la oración",
+      "point": "p1",
+      "join": "sentence",
+      "before": "(Tania hace la tarea de guaraní y no sabe una palabra. Le pregunta a su abuelo Santiago.)\nTania:",
+      "after": "«perro» guaraníme?",
+      "tiles": [
+       "mba'éichapa",
+       "oje'e"
+      ],
+      "bank": [
+       1,
+       0
+      ],
+      "hint": "Empezá por la palabra que pregunta, «¿cómo?». Después, «se dice».",
+      "full": "(Tania hace la tarea de guaraní y no sabe una palabra. Le pregunta a su abuelo Santiago.)\nTania: {Mba'éichapa oje'e} «perro» guaraníme?",
+      "es": "Tania: ¿Cómo se dice «perro» en guaraní?",
+      "explain": "Mba'éichapa, «¿cómo?», abre la pregunta, y después viene oje'e, «se dice». Siguen la palabra que buscás y guaraníme, «en guaraní». Santiago le va a contestar: Oje'e jagua."
+     }
+    ],
+    "exam": [
+     {
+      "id": "a1u08d5.e1",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Qué significa",
+      "point": "p1",
+      "q": "Karina le pregunta a Susana: _Mba'éichapa oje'e_ «queso» guaraníme?\n¿Qué quiere saber Karina?",
+      "options": [
+       "Qué significa la palabra «queso».",
+       "Cómo se dice «queso» en guaraní.",
+       "Cuánto cuesta el queso.",
+       "Dónde hay queso."
+      ],
+      "answer": 2,
+      "explain": "Mba'éichapa es «¿cómo?» y oje'e, «se dice»: Karina pide la palabra en guaraní, y Susana le va a contestar Oje'e kesu. Para saber qué significa una palabra que oíste, la pregunta es otra: Mba'épa he'ise? (unidad 4). El precio se pregunta con Mboýpa ovale?, y dónde hay algo, con Moõpa oĩ?"
+     },
+     {
+      "id": "a1u08d5.e2",
+      "kind": "choice",
+      "area": "grammar",
+      "label": "Elegí la forma",
+      "point": "p2",
+      "q": "(Karina escribió mal una palabra en el pizarrón. Susana le pide: «Escribí otra vez».)\nSusana: (   ) jey, Karina.",
+      "options": [
+       "Ehai",
+       "Rehai",
+       "Ohai",
+       "Pehai"
+      ],
+      "answer": 1,
+      "explain": "La orden para una persona empieza con e-: Ehai jey, «escribí otra vez». Rehai cuenta: «escribís». Ohai es de él o de ella: «escribe». Y con pe- Susana les hablaría a varios: «escriban»."
+     },
+     {
+      "id": "a1u08d5.e3",
+      "kind": "build",
+      "area": "grammar",
+      "label": "Armá la palabra",
+      "point": "p2",
+      "join": "word",
+      "before": "(En el consultorio, Moisés le da una ficha a Rosa y le pide, con el pedido más cortés: «Escribí tu nombre acá, por favor».)\nMoisés: ",
+      "after": " nde réra ko'ápe.",
+      "tiles": [
+       "e",
+       "hai",
+       "mi",
+       "na"
+      ],
+      "bank": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "full": "(En el consultorio, Moisés le da una ficha a Rosa y le pide, con el pedido más cortés: «Escribí tu nombre acá, por favor».)\nMoisés: Ehaimína nde réra ko'ápe.",
+      "es": "Moisés: Escribí tu nombre acá, por favor.",
+      "explain": "e- (la orden, para una persona) + hai («escribir») + -mi + -na = ehaimína, «escribí, por favor». Los dos finales van siempre en ese orden: -mi y después -na. La tilde va en la í: -mi se lleva el acento y -na no."
+     }
+    ]
+   },
+   "words": {
+    "es": "La nota en la puerta de la heladera",
+    "intro": "La cocina de Rosa, a la mañana. Antes de salir, Rosa busca papel y lápiz y le deja una nota a su hijo Tomás en la puerta de la heladera. Tocá cada palabra.",
+    "sound": {
+     "focus": "El achegety: las 33 letras en su orden",
+     "letters": [
+      "a",
+      "ã",
+      "ch",
+      "e",
+      "ẽ",
+      "g",
+      "g̃",
+      "h",
+      "i",
+      "ĩ",
+      "j",
+      "k",
+      "l",
+      "m",
+      "mb",
+      "n",
+      "nd",
+      "ng",
+      "nt",
+      "ñ",
+      "o",
+      "õ",
+      "p",
+      "r",
+      "rr",
+      "s",
+      "t",
+      "u",
+      "ũ",
+      "v",
+      "y",
+      "ỹ",
+      "'"
+     ],
+     "note": "El abecedario guaraní se llama achegety y tiene 33 letras. Cada vocal va seguida de su nasal: a, ã. Ch, mb, nd, ng, nt y rr son una letra cada una, con su propio lugar. El puso va último. Los pares de hoy son palabras para contrastar: una letra y la que le sigue.",
+     "pairs": [
+      [
+       "mitã",
+       "niño, niña",
+       "mba'e",
+       "cosa"
+      ],
+      [
+       "néi",
+       "bueno",
+       "nde",
+       "vos"
+      ],
+      [
+       "guasu",
+       "grande",
+       "g̃uarã",
+       "para"
+      ]
+     ]
+    },
+    "words": [
+     {
+      "id": "achegety",
+      "gn": "achegety",
+      "es": "abecedario",
+      "note": "El abecedario guaraní, con sus 33 letras. Para palabras tomadas de otras lenguas se admiten además d, f y ll, que no cuentan entre las 33."
+     },
+     {
+      "id": "tai",
+      "gn": "tai",
+      "es": "letra",
+      "note": "Cada una de las 33 del achegety es una tai."
+     },
+     {
+      "id": "kuatia",
+      "gn": "kuatia",
+      "es": "papel",
+      "note": "También es «documento». Sin tilde, fuerte al final: kua-ti-A."
+     },
+     {
+      "id": "kuatianee",
+      "gn": "kuatiañe'ẽ",
+      "es": "carta",
+      "parts": [
+       [
+        "kuatia",
+        "papel"
+       ],
+       [
+        "ñe'ẽ",
+        "palabra"
+       ]
+      ],
+      "note": "Un papel con palabras. Todo junto, con ñ, con puso y con ẽ."
+     },
+     {
+      "id": "haiha",
+      "gn": "haiha",
+      "es": "lápiz, lapicera",
+      "parts": [
+       [
+        "hai",
+        "escribir"
+       ],
+       [
+        "-ha",
+        "lo que sirve para eso"
+       ]
+      ],
+      "note": "Lo que sirve para escribir. Las dos h suenan: ha-i-HA."
+     },
+     {
+      "id": "marandu",
+      "gn": "marandu",
+      "es": "mensaje, aviso",
+      "note": "También es «noticia». La nd es una sola letra, con su lugar en el achegety: ma-ra-NDU."
+     },
+     {
+      "id": "ojehai",
+      "gn": "ojehai",
+      "es": "se escribe",
+      "parts": [
+       [
+        "o-",
+        "él, ella"
+       ],
+       [
+        "je-",
+        "se"
+       ],
+       [
+        "hai",
+        "escribir"
+       ]
+      ],
+      "note": "Va con oje'e, «se dice»: con las dos pedís una palabra y la anotás."
+     },
+     {
+      "id": "cherohayhu",
+      "gn": "Che rohayhu",
+      "es": "te quiero",
+      "parts": [
+       [
+        "che",
+        "yo"
+       ],
+       [
+        "rohayhu",
+        "te quiero"
+       ]
+      ],
+      "note": "Para cerrar una nota o un mensaje a alguien querido. Aprendela entera."
+     }
+    ],
+    "spell": [
+     "kuatianee",
+     "haiha",
+     "marandu",
+     "ojehai"
+    ],
+    "check": {
+     "id": "a1u08d5.k1",
+     "kind": "choice",
+     "area": "vocab",
+     "label": "Elegí la palabra",
+     "q": "Tomás busca cuatro palabras en el ñe'ẽryru, el diccionario, que sigue el orden del achegety. ¿Cuál aparece _primero_?",
+     "options": [
+      "mba'e",
+      "néi",
+      "nde",
+      "mitã"
+     ],
+     "answer": 4,
+     "explain": "En el achegety la mb es una letra aparte y va después de la m: por eso mitã, que empieza con m, aparece antes que mba'e. Con la n pasa lo mismo: néi va antes que nde, porque la nd viene después de la n. El orden es mitã, mba'e, néi, nde."
+    }
+   },
+   "skill": {
+    "kind": "reading",
+    "es": "La nota de Rosa en la heladera",
+    "ask": "¿Qué le pide Rosa a Tomás que haga?",
+    "seconds": 60,
+    "passage": "Tomás:\nAha távape. Ajúta asajepyte.\nOĩ chipa ha kamby mesápe.\n^Ejapomína nde rembiapo^. Ani resẽ okápe.\nEhaimína chéve.\nChe rohayhu. Nde sy",
+    "strategy": "En una nota, lo que hay que hacer viene como orden o como pedido: buscá los verbos que empiezan con e-. Una ayuda: nde rembiapo es «tu tarea». Tembiapo (unidad 6) cambia la t por r detrás de nde, como téra y nde réra.",
+    "item": {
+     "id": "a1u08d5.r1",
+     "kind": "choice",
+     "area": "reading",
+     "label": "Buscar el dato",
+     "q": "¿Qué le pide Rosa a Tomás que haga?",
+     "options": [
+      "Que haga chipá.",
+      "Que vaya al pueblo.",
+      "Que haga su tarea.",
+      "Que salga afuera."
+     ],
+     "short": [
+      "Hacer chipá",
+      "Ir al pueblo",
+      "Hacer su tarea",
+      "Salir afuera"
+     ],
+     "answer": 3,
+     "why": [
+      "El chipá ya está hecho: Oĩ chipa ha kamby mesápe, «hay chipá y leche en la mesa». Lo que Rosa pide con ejapomína es otra cosa.",
+      "La que va al pueblo es Rosa: Aha távape, «voy al pueblo», con a-, de «yo».",
+      "La cuarta línea lo pide: Ejapomína nde rembiapo, «hacé tu tarea, por favor». Es ejapo con -mína, el pedido más cortés (día 4).",
+      "Es al revés: Ani resẽ okápe prohíbe, «no salgas afuera» (día 3)."
+     ],
+     "explain": "Rosa avisa adónde va y cuándo vuelve: Aha távape. Ajúta asajepyte, «voy al pueblo; voy a venir al mediodía». Deja comida, Oĩ chipa ha kamby mesápe, «hay chipá y leche en la mesa», y después pide y prohíbe: Ejapomína nde rembiapo, «hacé tu tarea, por favor», y Ani resẽ okápe, «no salgas afuera». Antes de la firma pide un mensaje, Ehaimína chéve, «escribime, por favor», y se despide: Che rohayhu, «te quiero»."
+    }
+   }
   }
  },
  "test": []
