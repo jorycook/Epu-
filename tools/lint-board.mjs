@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import vm from 'node:vm';
+import { readMarkup, lineOf } from './board-markup.mjs';
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const FONT = fs.existsSync(path.join(ROOT, 'fontlink-html.txt')) ? fs.readFileSync(path.join(ROOT, 'fontlink-html.txt'), 'utf8').trim() : null;
@@ -104,6 +105,15 @@ for (const file of process.argv.slice(2)) {
       }
     }
     if (stack.length && !errs.some((x) => x.startsWith('tag mismatch'))) E(`unclosed tags: ${stack.slice(-5).join(', ')}`);
+    // Two rules read with tools/board-markup.mjs, the reading of markup that the smoke test shares. Both fail in
+    // silence on the page. A lang on a tag for which the app draws no element (sc-if, sc-for, dc-import, helmet …)
+    // marks nothing: the text inside is read in the language of whatever stands above. And a slash closes nothing
+    // on an HTML tag that can hold something: a browser leaves <div … /> open, and it takes in what follows (inside
+    // <svg> the slash does close, and a tag that never holds anything, like <br>, needs none).
+    const read = readMarkup(xdc);
+    const at = (place) => lineOf(src, src.indexOf('<x-dc>') + 6 + place);
+    for (const l of read.lost) E(`lang on <${l.tag}> (line ${at(l.at)}): the mark is lost on the page, where no element is drawn for this tag. Put lang on an element inside it`);
+    for (const r of read.reports) if (r.kind === 'slash' && r.tag.toLowerCase() !== 'dc-import') E(`<${r.tag} … /> (line ${at(r.at)}): the slash closes nothing on <${r.tag}>, and a browser leaves it open. Close it with </${r.tag}>`);
     const root = /<\/helmet>\s*<(div|main|section)\b[^>]*style="([^"]*)"/.exec(xdc);
     if (root && !/width:\s*\d+px/.test(root[2])) W('the root has no fixed px width (phone boards are 390 × 844)');
   }

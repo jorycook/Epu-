@@ -1,17 +1,37 @@
 // Logic smoke test for the canvas boards: loads the engine and the level data in a sandbox, then for each board builds
 // its Component the way the canvas does (no props, or its moment props) and the way the prototype does (App's props from
-// a fresh state and from the SAMPLE state), and calls renderVals(). It never renders markup. It reports exceptions and,
-// for each hole name used in the markup, whether renderVals returned it (a missing top-level name renders blank).
-// One more run stands on a day that is not written yet, of a title that quotes Guarani (the first such day of the
-// syllabus, whichever it is today). The engine never hands a screen such a day (the session in use is always a written one), so no flow of
-// the app reaches the «En preparación» state the lesson boards draw for it: here the session is put into the
-// prototype's props by hand. In that run no text hole may print the day's Guarani inside a plain string: a line that
-// names the day is drawn in the pieces of gnCourse.mixed, the Guarani in lang="gn", as on the week path.
-// Usage: node tools/smoke-boards.mjs [Board.dc.html …]   (default: every board in canvas/project)
+// a fresh state and from the SAMPLE state), and calls renderVals(). It never renders markup: it reads it, with
+// tools/board-markup.mjs. It reports, board by board and run by run:
+//   an exception that the logic throws;
+//   a hole name that the markup uses and renderVals did not return (a missing top-level name renders blank);
+//   markup that the reading cannot follow as a browser would (a tag it does not know, a tag left open, a slash that
+//   closes nothing, a start tag at which a browser ends an open element …), a sentence for each with its line: where
+//   the reading cannot say which element a text stands in, it cannot say under which lang either, and the board
+//   fails rather than be guessed at;
+//   Guarani printed as plain text on a day in preparation (next).
+// One more run stands on a day that is not written yet and whose title holds Guarani: the first study day of the
+// syllabus that is not written and in whose title gnCourse.mixed marks a piece as Guarani, whichever it is today.
+// (That is the engine's sense of it: a title can quote Guarani to a reader with no piece marked, and such a day is
+// passed over.) The engine never hands a screen such a day (the session in use is always a written one), so no flow
+// of the app reaches the «En preparación» state the lesson boards draw for it: here the session is put into the
+// prototype's props by hand. In that run no text hole may print one of the marked pieces inside a plain string: a
+// hole that is printed somewhere outside Guarani (the nearest lang above it is not Guarani: tools/board-markup.mjs
+// says how that is read) and whose value is a string that holds a piece fails the board. A line that names the day
+// is drawn in the pieces of gnCourse.mixed, the Guarani in lang="gn", as on the week path.
+// What this run does not cover. It stands on one day and looks at holes whose value is a string. It leaves a loop's
+// own holes out, since no run gives their values, and that is how the boards draw the line that names the day: its
+// pieces are the items of a loop, so whether each piece stands inside lang="gn" is not seen here (the run guards
+// against a board that prints the title, or a string that holds it, through one plain hole). And it reads the markup
+// as it is written, not a page. The pages that the app draws for a day in preparation (every such day, text node by
+// text node, and the labels a screen reader says) are checked in a browser by part M of check/flows-test.js.
+// Last, when no board is named, the reading itself is held to check/lang-bench.json: some hundreds of pieces of
+// markup, each with what Chromium builds from it and what the app's runtime draws (check/lang-bench.mjs writes it).
+// Usage: node tools/smoke-boards.mjs [Board.dc.html …]   (default: every board in project/)
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 import vm from 'node:vm';
+import { readMarkup, outsideGuarani, heldToThePage, lineOf } from './board-markup.mjs';
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const P = path.join(ROOT, 'project');
@@ -45,9 +65,9 @@ const SAMPLE_JS = `(function () { const C = window.gnCourse; const T = C.today(C
     mistakes: [{ src: 'a1u01d2.d1', wrong: 'ore', at: 0, step: 0, due: T }], cur: 'a1u01d4', tp: 0, set: 'day',
     placement: { comp: 'A2', prod: 'A1', start: 'A1' }, typed: [] }; })()`;
 
-/* the prototype's props on a day that is not written and whose title quotes Guarani: the first such day of the syllabus,
-   at its own level, put in as the session in use (app.sid, app.session, app.day, app.unit); null when every such day
-   is written. gn: the words of its title that can only be Guarani */
+/* the prototype's props on the first study day of the syllabus that is not written and in whose title gnCourse.mixed
+   marks a piece as Guarani, at its own level, put in as the session in use (app.sid, app.session, app.day, app.unit);
+   null when every such day is written. gn: the pieces of its title that gnCourse.mixed marks */
 const UNWRITTEN_JS = `(function () { const C = window.gnCourse; let pick = null;
   C.ORDER.forEach((lv) => { if (pick) return; C.withLevel(lv, () => { C.sessions().forEach((x) => { if (!pick && !x.ready && x.kind === 'study' && C.mixed(x.title || '').some((p) => p.gn)) pick = { lv, id: x.id }; }); }); });
   if (!pick) return null;
@@ -58,40 +78,13 @@ const UNWRITTEN_JS = `(function () { const C = window.gnCourse; let pick = null;
     props: { app: Object.assign({}, app, { sid: s.id, session: s, day: C.day(s.id), unit: C.unit(s.unit), prog: {} }), go: __h.go, save: __h.save, miss: __h.miss, reviewed: __h.reviewed, level: __h.level } }; })()`;
 const get = (o, segs) => { let v = o; for (const k of segs) { if (v == null) return undefined; v = v[k]; } return v; };
 
-/* The markup with every element marked lang="gn" taken out, so that what is left is what prints outside Guarani. The
-   nearest lang decides: Spanish marked inside a Guarani element is outside again, and a lang that is itself a hole is
-   not "gn". The tags are walked with a stack, so that an element inside an element of its own name does not end the
-   outer one; a void element, and a tag closed in itself, hold nothing; a comment is no markup. `loose` says that the
-   tags do not pair up (an end tag that is not the open element's, or an element left open): the walk cannot say then
-   where an element ends, and the board is reported. */
-const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
-const outsideGn = (html) => {
-  const src = html.replace(/<!--[\s\S]*?-->/g, '');
-  const stack = []; const loose = []; let out = ''; let last = 0;
-  const inGn = () => { for (let i = stack.length - 1; i >= 0; i--) if (stack[i].lang != null) return stack[i].lang === 'gn'; return false; };
-  for (const t of src.matchAll(/<(\/?)([A-Za-z][\w-]*)([^>]*)>/g)) {
-    if (!inGn()) out += src.slice(last, t.index);
-    out += '\n'; last = t.index + t[0].length;
-    const name = t[2].toLowerCase();
-    if (t[1]) {
-      if (stack.length && stack[stack.length - 1].name === name) stack.pop();
-      else { loose.push(`</${name}>`); const at = stack.map((e) => e.name).lastIndexOf(name); if (at >= 0) stack.length = at; }
-    } else if (!VOID.has(name) && !/\/\s*$/.test(t[3])) {
-      const l = /(?:^|\s)lang\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/.exec(t[3]);
-      stack.push({ name, lang: l ? (l[1] ?? l[2] ?? l[3]).trim().toLowerCase() : null });
-    }
-  }
-  if (!inGn()) out += src.slice(last);
-  stack.forEach((e) => loose.push(`<${e.name}>`));
-  return { text: out, loose };
-};
-
 let bad = 0;
 for (const f of files.sort()) {
   const src = fs.readFileSync(path.join(P, f), 'utf8');
   const m = /<script type="text\/x-dc" data-dc-script data-props='([^']*)'>([\s\S]*?)<\/script>/.exec(src);
   if (!m) { console.log(`${f}: no logic block`); bad++; continue; }
-  const markup = (/<x-dc>([\s\S]*)<\/x-dc>/.exec(src) || [])[1] || '';
+  const xdc = /<x-dc>([\s\S]*)<\/x-dc>/.exec(src);
+  const markup = (xdc || [])[1] || '';
   // top-level names used in holes (outside sc-for items): rough: first segment of each dotted hole
   const holes = new Set([...markup.matchAll(/\{\{\s*([A-Za-z_$][\w$]*)/g)].map((x) => x[1]));
   const loopVars = new Set([...markup.matchAll(/<sc-for\b[^>]*\bas="([A-Za-z_$][\w$]*)"/g)].map((x) => x[1]));
@@ -105,15 +98,14 @@ for (const f of files.sort()) {
   runs.push({ label: 'app:fresh', state: 'window.gnCourse.fresh()' });
   runs.push({ label: 'app:sample', state: SAMPLE_JS });
   runs.push({ label: 'app:unwritten day', state: SAMPLE_JS, unwritten: true });
-  // the holes that print text (not an attribute's value), by their dotted path; a loop's own items are left out
-  const holesOf = (html) => [...new Set([...html.replace(/<[^>]*>/g, '\n').matchAll(/\{\{\s*([A-Za-z_$][\w$]*(?:\.[\w$]+)*)\s*\}\}/g)].map((x) => x[1]))].filter((h) => !loopVars.has(h.split('.')[0]) && !['true', 'false', 'null', '$index'].includes(h));
-  const textHoles = holesOf(markup);
-  // those of them that stand somewhere outside an element marked lang="gn": a hole printed only inside such an element
-  // is Guarani said to be Guarani, whatever its word (Escribir's own sample word can be a word of the title: «peteĩ»)
-  const walk = outsideGn(markup);
-  // (the walk's text has no tag left: a "<" still in it is text, and must not be read as the start of one again)
-  const unmarkedHoles = new Set(holesOf(walk.text.replace(/</g, ' ')));
-  if (walk.loose.length) { console.log(`${f}: the markup's tags do not pair up (${[...new Set(walk.loose)].join(', ')}), so the check of lang="gn" cannot follow its elements`); bad++; }
+  // the markup as tools/board-markup.mjs reads it. The holes that print text: each place where a hole stands in a
+  // text node (not in an attribute's value, a comment or the text of <style>), with the lang marks above it; a loop's
+  // own items are left out (no run gives their values), and so is what the app's runtime does not draw
+  const read = readMarkup(markup);
+  const printed = read.holes.filter((h) => h.drawn && !h.own);
+  const textHoles = [...new Set(printed.map((h) => h.path))];
+  // what the reading cannot follow as a browser would: there the check of lang="gn" would be a guess
+  if (read.reports.length) { console.log(`${f}: the check of lang="gn" cannot follow the markup as a browser would:\n` + read.reports.map((r) => `  line ${lineOf(src, xdc.index + 6 + r.at)}: ${r.text}`).join('\n')); bad++; }
   // moment props: every other board that imports this one with literal attributes (view="result", demo="6", …)
   const stem = f.replace(/\.dc\.html$/, '');
   for (const g of fs.readdirSync(P).filter((x) => x.endsWith('.dc.html') && x !== f)) {
@@ -144,8 +136,11 @@ for (const f of files.sort()) {
       ctx.__props = props;
       const out = vm.runInContext(`${m[2]}\n;(function(){ const c = new Component(__props); if (c.componentDidMount) { try { c.componentDidMount(); } catch (e) { throw new Error('componentDidMount: ' + e.message); } } const v = c.renderVals(); return { keys: Object.keys(v || {}), v }; })()`, ctx, { filename: f, timeout: 3000 });
       const missing = [...holes].filter((h) => !out.keys.includes(h));
-      /* on the unwritten day: a text hole outside every lang="gn" element whose string holds a word of the title that can only be Guarani */
-      const plain = day ? textHoles.filter((h) => { const v = get(out.v, h.split('.')); return unmarkedHoles.has(h) && typeof v === 'string' && day.gn.some((w) => v.includes(w)); }) : [];
+      /* on the unwritten day: a text hole whose string holds a piece of the title that is marked Guarani, and that is
+         printed somewhere outside Guarani, with the values of this run for a lang that is a hole. (A hole printed only
+         inside Guarani is Guarani said to be Guarani, whatever its word: Escribir's own sample word can be a word of
+         the title, «peteĩ».) */
+      const plain = day ? textHoles.filter((h) => { const v = get(out.v, h.split('.')); return typeof v === 'string' && day.gn.some((w) => v.includes(w)) && printed.some((o) => o.path === h && outsideGuarani(o, out.v)); }) : [];
       if (missing.length) { console.log(`${f} [${run.label}]: holes not returned by renderVals: ${missing.join(', ')}`); bad++; }
       else if (plain.length) { console.log(`${f} [${run.label}]: Guarani printed as plain text, with no lang="gn" (${day.id}, «${day.title}»): ${plain.map((h) => '{{ ' + h + ' }} = ' + JSON.stringify(get(out.v, h.split('.')))).join('; ')}`); bad++; }
       else console.log(`${f} [${run.label}]: ok (${out.keys.length} values)`);
@@ -239,6 +234,28 @@ if (files.includes('Main.dc.html')) {
     bad++;
     console.log(`Main.dc.html [every day named]: THROWS ${e && e.message ? e.message.split('\n')[0] : e}`);
   }
+}
+// ---------- the reading of markup, held to the bench (check/lang-bench.json) ----------
+// The reading is trusted because it was tried: check/lang-bench.mjs drew every form of check/lang-forms.mjs in
+// Chromium and with the app's runtime, and wrote down what it saw and what the reading answered. Here, with no
+// browser, the reading must give every form the answer written down for it («report», or each hole inside or outside
+// Guarani), and keep on what was seen the four rules of heldToThePage: it reports or it answers as the page has it.
+// So a change of the reading that changes an answer fails here, until the bench is drawn again and the change read.
+if (!process.argv.slice(2).length) {
+  const off = [];
+  let kept = null;
+  try { kept = JSON.parse(fs.readFileSync(path.join(ROOT, 'check', 'lang-bench.json'), 'utf8')); } catch (e) { off.push(`the file cannot be read (${String(e && e.message).split('\n')[0]}): node check/lang-bench.mjs --write writes it`); }
+  const forms = (kept && kept.forms) || [];
+  if (kept && !forms.length) off.push('the file holds no form');
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const say = (x) => (x.expect === 'report' ? 'a report (' + (x.why || []).join('; ') + ')' : '«' + (Object.keys(x.expect).map((k) => k + ' ' + x.expect[k]).join(', ') || 'no hole printed') + '»' + (x.cannot_say ? ', the run unable to say the lang above ' + x.cannot_say.join(', ') : ''));
+  for (const form of forms) {
+    const now = heldToThePage(form, kept.vals);
+    now.faults.forEach((x) => off.push(`${form.id}: ${x}`));
+    if (!same(now.expect, form.expect) || !same(now.why, form.why) || !same(now.cannot_say, form.cannot_say)) off.push(`${form.id}: the bench has ${say(form)}, and the reading answers ${say(now)}\n    ${form.markup}`);
+  }
+  if (off.length) { bad++; console.log(`tools/board-markup.mjs [check/lang-bench.json]: the reading of markup answers otherwise than the bench in ${off.length} place(s):\n  ` + off.slice(0, 12).join('\n  ') + (off.length > 12 ? '\n  …' : '')); }
+  else console.log(`tools/board-markup.mjs [check/lang-bench.json]: ok (${forms.length} forms, as Chromium ${kept.drawn_with.chromium} built them and the app's runtime drew them: ${forms.filter((x) => x.expect !== 'report').length} answered hole by hole as the page has them, ${forms.filter((x) => x.expect === 'report').length} reported as markup the check does not follow)`);
 }
 console.log(bad ? `\n${bad} problem(s)` : '\nall boards ran');
 if (bad) process.exitCode = 1;
