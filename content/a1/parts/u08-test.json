@@ -65,9 +65,9 @@
  {
   "id": "a1u08t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u08d2.p2",
   "q": "Vicente y Juan van a la cancha, y Juan todavía busca sus zapatos. Vicente lo apura: «¡Vamos, dale!»\nVicente: (   ), Juan!",
-  "options": ["Ejúpy", "Jahána", "Ehóke", "Jahápy"],
+  "options": ["Eñembojápy", "Jaháta", "Ehóke", "Jahápy"],
   "answer": 4,
-  "explain": "Jaha es «vamos», y -py apura: es «dale». Jahápy!, «¡vamos, dale!». -py no se lleva el acento: el golpe queda en ha, y por eso la tilde. Ejúpy es «vení, dale»: se lo decís a una persona, sin incluirte. Ehóke es «andá ya»: manda a una persona, y el que habla no va. Y Jahána lleva -na: es «vamos, por favor»."
+  "explain": "Jaha es «vamos», y -py apura: es «dale». Jahápy!, «¡vamos, dale!». -py no se lleva el acento: el golpe queda en ha, y por eso la tilde. Jaháta lleva -ta, de lo que va a pasar (unidad 6): es «vamos a ir», y cuenta un plan, no apura. Eñembojápy también lleva -py, pero es de otro verbo y para una sola persona: «acercate, dale». Y Ehóke es «andá ya»: manda a una persona, y el que habla no va."
  },
  {
   "id": "a1u08t.11", "kind": "choice", "area": "grammar", "label": "Elegí la frase", "point": "a1u08d3.p1",
