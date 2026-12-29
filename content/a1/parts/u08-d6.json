@@ -1,0 +1,230 @@
+{
+  "title": "Repaso de la semana",
+  "mission": "a1u08d2.p2.x0",
+  "grammar": {
+    "points": [],
+    "compare": {
+      "intro": "Cuatro pares de la semana que se parecen: fijate si la frase cuenta o pide, si la orden va en serio o apura, si el final se lleva o no el acento, y si manda o prohíbe.",
+      "forms": [
+        { "form": "reju · eju", "tag": "venís · vení", "mark": "dot", "gn": "Nde {re}ju ko'ápe.\n{E}ju ko'ápe.", "es": "Vos venís acá.\nVení acá." },
+        { "form": "ejúke · ejúpy", "tag": "en serio · dale", "mark": "dot", "gn": "Ejú{ke} ko'ápe.\nEjú{py} jaterere.", "es": "Vení acá, te digo.\nVení, dale, tomemos tereré." },
+        { "form": "eguerúna · ejapomína", "tag": "-na, sin acento · -mi, con acento", "mark": "dot", "gn": "Egue{rú}na y.\nEjapo{mí}na terere.", "es": "Traé agua, por favor.\nHacé tereré, por favor." },
+        { "form": "eju · Ani reju", "tag": "manda · prohíbe", "mark": "dot", "gn": "{E}ju ko'ẽrõ.\n{Ani re}ju ko'ẽrõ.", "es": "Vení mañana.\nNo vengas mañana." }
+      ],
+      "check": {
+        "id": "a1u08d6.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "a1u08d3.p1",
+        "q": "(Rosa ya cocinó para la visita. Le avisa a Samanta: «^No hagas^ chipá hoy».)\nRosa: (   ) chipa ko árape, Samanta.",
+        "options": ["Ejapo", "Ani rejapo", "Nderejapói"],
+        "answer": 2,
+        "why": [
+          "Ejapo manda: Ejapo chipa es «hacé chipá». Rosa pide lo contrario: lo prohíbe.",
+          "Para prohibir va Ani delante, y el verbo sigue con re-, como cuando contás: Ani rejapo chipa ko árape, «no hagas chipá hoy».",
+          "Nderejapói cuenta: «no hacés». El «no» de nd-…-i no sirve para prohibir: va Ani delante."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u08d6.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "a1u08d1.p2",
+        "q": "(Llovió y la calle está mojada. Santiago les dice a ^Tania y a Genaro^: «Caminen despacio».)\nSantiago: (   ) mbeguekatu!",
+        "options": ["Eguata", "Oguata", "Peguata", "Eguatakuéra"],
+        "answer": 3,
+        "why": [
+          "Eguata es para una sola persona: «caminá». Santiago les habla a los dos.",
+          "Oguata cuenta: «camina» o «caminan». Para pedírselo a ellos va pe-.",
+          "A varias personas, pe-: Peguata mbeguekatu!, «¡caminen despacio!». Es la misma forma de «ustedes caminan»: lo dice la situación.",
+          "-kuéra hace el plural de los nombres, no el de la orden. A cuántos les hablás lo dice el principio: e- o pe-."
+        ]
+      },
+      {
+        "id": "a1u08d6.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "a1u08d2.p2",
+        "q": "(La comida está en la mesa y Moisés se queda en la puerta. Teresa lo anima: «Acercate, ^dale^».)\nTeresa: (   ), Moisés!",
+        "options": ["Eñemboja", "Eñembojápy", "Peñembojápy", "Añemboja"],
+        "answer": 2,
+        "why": [
+          "Eñemboja es buen guaraní, pero dice «acercate» a secas. Para el «dale» falta -py.",
+          "-py anima: es «dale». Va pegada al final y no se lleva el acento, que queda en ja: por eso la tilde. Eñembojápy, «acercate, dale».",
+          "Con pe- les hablás a varios: Peñembojápy es «acérquense, dale». Teresa le habla solo a Moisés.",
+          "Añemboja lleva a-, de «yo»: es «me acerco». Teresa no cuenta lo que hace: invita a Moisés."
+        ]
+      },
+      {
+        "id": "a1u08d6.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "a1u08d1.p1",
+        "q": "(Genaro no encuentra su libro. Ana le dice: «^Buscá^ en la pieza».)\nAna: Genaro, (   ) kotýpe.",
+        "options": ["reheka", "eheja", "peheka", "eheka"],
+        "answer": 4,
+        "why": [
+          "Reheka cuenta: «buscás». Para pedirlo, la r se va.",
+          "Eheja también manda, pero es otro verbo: «dejá» (día 3). «Buscar» es heka.",
+          "Con pe- les hablás a varios: «busquen». Ana le habla solo a Genaro.",
+          "Para decirle a una persona que haga algo, e- en lugar de re-: Eheka kotýpe, «buscá en la pieza»."
+        ]
+      },
+      {
+        "id": "a1u08d6.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la respuesta",
+        "point": "a1u08d5.p2",
+        "q": "(En la clase, Susana pasa por los bancos. Karina le ^cuenta lo que hace^.)\nSusana: Mba'épa rejapo, Karina?\nKarina: (   ) che réra.",
+        "options": ["Ahai", "Rehai", "Ehaimína", "Ohai"],
+        "answer": 1,
+        "why": [
+          "Con a-, de «yo», contás lo que hacés: Ahai che réra, «escribo mi nombre».",
+          "Rehai repite la persona de la pregunta: es «escribís». Karina habla de ella misma, con a-.",
+          "Ehaimína pide: «escribí, por favor». Karina no le pide nada a Susana: cuenta lo que hace.",
+          "Ohai es «escribe», de él o de ella. Karina habla de ella misma, con a-."
+        ]
+      },
+      {
+        "id": "a1u08d6.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "a1u08d2.p1",
+        "join": "word",
+        "before": "(Es tarde y Tomás sigue en la chacra de Juan, mirando las vacas. Juan lo manda en serio: «¡Andá ya a casa!».)\nJuan: ",
+        "after": " ógape, Tomás!",
+        "tiles": ["e", "ho", "ke"],
+        "bank": [2, 0, 1],
+        "hint": "-ke no va adelante, como el «que» del castellano: va pegada al final. Primero la e- de la orden y después la raíz.",
+        "full": "(Es tarde y Tomás sigue en la chacra de Juan, mirando las vacas. Juan lo manda en serio: «¡Andá ya a casa!».)\nJuan: Ehó{ke} ógape, Tomás!",
+        "es": "Juan: ¡Andá ya a casa, Tomás!",
+        "explain": "e- (la orden, para una persona) + ho («ir») + -ke = ehóke, «andá ya». -ke carga la orden y va siempre al final. No se lleva el acento: sigue en la o, que ya no es la última vocal, y por eso se escribe ó."
+      },
+      {
+        "id": "a1u08d6.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "a1u08d4.p1",
+        "join": "word",
+        "before": "(Teresa vuelve del mercado, cansada, con dos bolsas. Vicente, su hijo, le acerca una silla: «Sentate, por favor».)\nVicente: ",
+        "after": ", che sy.",
+        "tiles": ["e", "guapy", "na"],
+        "bank": [1, 2, 0],
+        "hint": "El «por favor» no es una palabra aparte: es -na, pegada al final. Adelante va la e- de la orden.",
+        "full": "(Teresa vuelve del mercado, cansada, con dos bolsas. Vicente, su hijo, le acerca una silla: «Sentate, por favor».)\nVicente: Eguapý{na}, che sy.",
+        "es": "Vicente: Sentate, por favor, mamá.",
+        "explain": "e- (la orden, para una persona) + guapy («sentarse») + -na («por favor») = eguapýna, «sentate, por favor». -na no se lleva el acento: sigue en la y, que ya no es la última vocal, y por eso se escribe ý."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u08d6.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "a1u08d3.p2",
+        "q": "Tania sale con sus amigas. Antes, Ana la mira seria y le dice: «_Aníke ndejapu_!»\n¿Qué le dice Ana?",
+        "options": ["No mientas, eh.", "No te enojes, eh.", "No te olvides, eh.", "No te quedes afuera, eh."],
+        "answer": 1,
+        "explain": "Aníke es Ani con -ke: prohíbe con más fuerza, como «no…, eh». Japu es «mentira» (día 3) y va como los estados, con nde- y no con re-: Aníke ndejapu!, «¡no mientas, eh!». «Enojarse» sería ndepochy; «olvidarse», nderesarái; y «quedarse afuera», repyta okápe."
+      },
+      {
+        "id": "a1u08d6.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la respuesta",
+        "point": "a1u08d5.p1",
+        "q": "(Samanta le escribe a su abuela. Levanta la vista y le habla a su mamá.)\nSamanta: Mba'éichapa oje'e «carta» guaraníme?\nRosa: (   )",
+        "options": ["Ag̃aite.", "Upéicha oje'e.", "Oje'e kuatiañe'ẽ.", "Ndaipóri kuatiañe'ẽ."],
+        "answer": 3,
+        "explain": "Samanta pide una palabra: Mba'éichapa oje'e «carta» guaraníme?, «¿cómo se dice «carta» en guaraní?». Se contesta con Oje'e y la palabra: Oje'e kuatiañe'ẽ, «se dice kuatiañe'ẽ». Upéicha oje'e, «así se dice», confirma una palabra que el otro ya dijo. Ag̃aite es «enseguida», y Ndaipóri kuatiañe'ẽ, «no hay carta»: responden otra cosa."
+      },
+      {
+        "id": "a1u08d6.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "a1u08d4.p2",
+        "join": "word",
+        "before": "(Susana corrige cuadernos y no tiene su lápiz. Se lo pide a Karina con el pedido más cortés.)\nSusana: Karina, ",
+        "after": " chéve che haiha.",
+        "tiles": ["e", "gueru", "mi", "na"],
+        "bank": [2, 3, 1, 0],
+        "full": "(Susana corrige cuadernos y no tiene su lápiz. Se lo pide a Karina con el pedido más cortés.)\nSusana: Karina, eguerumína chéve che haiha.",
+        "es": "Susana: Karina, traeme mi lápiz, por favor.",
+        "explain": "e- (la orden, para una persona) + gueru («traer») + -mi + -na = eguerumína, «traé, por favor». Los dos finales van siempre en ese orden: -mi y después -na. -mi se lleva el acento y -na no: la sílaba fuerte es mi, que ya no es la última, y por eso se escribe í. Chéve es «a mí», y haiha, «lápiz» (día 5)."
+      }
+    ]
+  },
+  "words": {
+    "es": "La semana, de la clase a la nota",
+    "intro": "Una semana de órdenes y pedidos: en la clase de Susana, en la casa de Ana y por escrito. Tocá cada palabra: son ocho de toda la semana, y cada una te dice de qué día viene.",
+    "sound": {
+      "focus": "Repaso: la r de reju, -ke y -py, la sílaba mi, las mayúsculas y el orden de las letras",
+      "letters": ["r", "ke", "py", "mi", "A", "Ch", "m", "mb"],
+      "note": "Lo de la semana, en cinco pares. El primero va en frases cortas, para que se oiga la r: reju cuenta, eju manda. En ejúke y ejúpy solo cambia el final, que suena bajito, y en eguerumína el golpe pasa a mi. Los dos últimos son palabras para contrastar: la mayúscula de Ani y de Che, y el orden del achegety, donde la m de mitã va antes que la mb de mba'e.",
+      "pairs": [
+        ["Nde reju.", "vos venís", "Eju ko'ápe.", "vení acá"],
+        ["ejúke", "vení, te digo", "ejúpy", "vení, dale"],
+        ["eguerúna", "traé, por favor", "eguerumína", "traé, por favor (más amable)"],
+        ["Ani", "no (prohíbe)", "Che", "yo"],
+        ["mitã", "niño, niña", "mba'e", "cosa"]
+      ]
+    },
+    "words": [
+      { "id": "ehai", "gn": "ehai", "es": "escribí (vos)", "parts": [["e-", "vos: orden"], ["hai", "escribir"]], "note": "Del día 1. Va sin tilde: el golpe cae en la i del final. Con -na y con -mína pide: ehaína, ehaimína (día 5)." },
+      { "id": "embohovai", "gn": "embohovái", "es": "respondé", "parts": [["e-", "vos: orden"], ["mbohovái", "responder"]], "note": "Del día 1. Con tilde en la a: el golpe va ahí y no en la i del final, como en upéi. La mb es una sola letra: e-mbo-ho-VÁI." },
+      { "id": "pyae", "gn": "pya'e", "es": "rápido", "note": "Del día 2. Lleva la y, la sexta vocal, y un puso entre la a y la e. Lo contrario es mbeguekatu, «despacio»." },
+      { "id": "enangareko", "gn": "eñangareko", "es": "cuidá, cuidate", "parts": [["e-", "vos: orden"], ["ñangareko", "cuidar, cuidarse"]], "note": "Del día 2. Con -ke es la despedida de todos los días: Eñangarekóke! -ke no se lleva el acento: por eso la tilde en la o." },
+      { "id": "cheresarai", "gn": "cheresarái", "es": "me olvido", "parts": [["che-", "yo: estado"], ["resarái", "olvidarse"]], "note": "Del día 3. Un estado, de los de che-: con «vos», nderesarái. Por eso se prohíbe con Ani nderesarái. La i del final es de la palabra, no de un «no»." },
+      { "id": "sapyami", "gn": "sapy'ami", "es": "un ratito, un momento", "parts": [["sapy'a", "un rato, un momento"], ["-mi", "chiquito"]], "note": "Del día 4. Adentro va -mi, que achica: por eso suena fuerte al final, sa-py-'a-MI. Lleva la y y un puso." },
+      { "id": "kuatianee", "gn": "kuatiañe'ẽ", "es": "carta", "parts": [["kuatia", "papel"], ["ñe'ẽ", "palabra"]], "note": "Del día 5. Un papel con palabras: kuatia y ñe'ẽ. Va todo junto, con ñ, con puso y con ẽ." },
+      { "id": "marandu", "gn": "marandu", "es": "mensaje, aviso", "note": "Del día 5. También es «noticia». La nd es una sola letra, con su lugar en el achegety: ma-ra-NDU." }
+    ],
+    "spell": ["embohovai", "cheresarai", "sapyami", "kuatianee"],
+    "check": {
+      "id": "a1u08d6.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Elegí la palabra",
+      "q": "Casimiro no sabe dónde dejó los anteojos. «Siempre _me olvido_», dice. ¿Qué palabra usa?",
+      "options": ["cheresarái", "nderesarái", "chemandu'a", "ajepy'apy"],
+      "answer": 1,
+      "explain": "Cheresarái es «me olvido»: un estado, con che-. Nderesarái es «te olvidás», con nde-. Chemandu'a es lo contrario, «me acuerdo» (unidad 3), y ajepy'apy, «me preocupo» (día 3)."
+    }
+  },
+  "skill": {
+    "kind": "reading",
+    "es": "En la puerta de Ana",
+    "ask": "¿Qué tiene que traer Moisés?",
+    "seconds": 75,
+    "passage": "Ana: Ejúpy jaterere! Eikéna, eguapy.\nMoisés: Aguyje. Eha'arõmína sapy'ami: ahai peteĩ marandu che sýpe.\nAna: Néi. Ani rejepy'apy.\nMoisés: Mba'éichapa oje'e «yerba» guaraníme?\nAna: Oje'e ka'a. ^Eguerúna nde guampa.^ Ani nderesarái!",
+    "strategy": "Moisés pasa por la casa de Ana, y ella lo invita a tomar tereré. En el diálogo hay tres pedidos: fijate quién le pide qué a quién. Buscá el de Ana con Eguerúna, «traé, por favor»: lo que sigue es lo que Moisés tiene que traer.",
+    "item": {
+      "id": "a1u08d6.r1",
+      "kind": "choice",
+      "area": "reading",
+      "label": "Buscar el dato",
+      "q": "¿Qué tiene que traer Moisés?",
+      "options": ["La yerba.", "Un mensaje.", "El tereré.", "Su guampa."],
+      "short": ["La yerba", "Un mensaje", "El tereré", "Su guampa"],
+      "answer": 4,
+      "why": [
+        "La yerba es la palabra que Moisés no sabe: pregunta cómo se dice, y Ana responde Oje'e ka'a. Nadie le pide que la traiga.",
+        "El mensaje, marandu, es lo que Moisés le escribe a su mamá: ahai peteĩ marandu che sýpe. No es algo para traer.",
+        "El tereré es a lo que Ana invita: Ejúpy jaterere!, «¡vení, dale, tomemos tereré!». Lo que Moisés tiene que traer es otra cosa.",
+        "Al final Ana le pide: Eguerúna nde guampa, «traé tu guampa, por favor». Y agrega Ani nderesarái!, «¡no te olvides!»."
+      ],
+      "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Pasá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna nde guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
+    }
+  }
+}
