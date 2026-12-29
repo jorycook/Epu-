@@ -104,7 +104,7 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "p2",
-        "q": "(Empieza el partido en la tele. Genaro anima a su hermana: «Vení, ^dale^».)\nGenaro: (   )!",
+        "q": "(Empieza el partido en la tele. Genaro anima a su hermana: «¡Vení, ^dale^!»)\nGenaro: (   )!",
         "options": ["Eju", "Ejúke", "Ejúpy"],
         "answer": 3,
         "why": [
@@ -202,13 +202,13 @@
         "label": "Armá la palabra",
         "point": "p2",
         "join": "word",
-        "before": "(Rosa ceba tereré en el patio y ve pasar a Moisés. Lo anima a venir.)\nRosa: ",
+        "before": "(Hay asado en la casa de Ana, y Moisés pasa por la vereda. Ana lo anima a venir.)\nAna: ",
         "after": ", Moisés!",
         "tiles": ["e", "ju", "py"],
         "bank": [1, 2, 0],
         "hint": "Primero eju, «vení», que es e- y ju. El final que anima va pegado, al último.",
-        "full": "(Rosa ceba tereré en el patio y ve pasar a Moisés. Lo anima a venir.)\nRosa: Ejú{py}, Moisés!",
-        "es": "Rosa: ¡Vení, dale, Moisés!",
+        "full": "(Hay asado en la casa de Ana, y Moisés pasa por la vereda. Ana lo anima a venir.)\nAna: Ejú{py}, Moisés!",
+        "es": "Ana: ¡Vení, dale, Moisés!",
         "explain": "e- (la orden, para una persona) + ju («venir») + -py («dale») = ejúpy, «vení, dale». -py no se lleva el acento: queda en la u, que ya no es la última vocal, y por eso se escribe ú."
       }
     ],
@@ -242,19 +242,19 @@
         "label": "Armá la palabra",
         "point": "p1",
         "join": "word",
-        "before": "(Los chicos corren por el aula. Susana se pone seria: «Siéntense, les digo».)\nSusana: Mitãnguéra, ",
+        "before": "(Los chicos corren por el aula. Susana se pone seria: «¡Siéntense, les digo!»)\nSusana: Mitãnguéra, ",
         "after": "!",
         "tiles": ["pe", "guapy", "ke"],
         "bank": [2, 0, 1],
-        "full": "(Los chicos corren por el aula. Susana se pone seria: «Siéntense, les digo».)\nSusana: Mitãnguéra, peguapýke!",
-        "es": "Susana: Chicos, siéntense, les digo.",
+        "full": "(Los chicos corren por el aula. Susana se pone seria: «¡Siéntense, les digo!»)\nSusana: Mitãnguéra, peguapýke!",
+        "es": "Susana: ¡Chicos, siéntense, les digo!",
         "explain": "pe- (a varias personas, día 1) + guapy («sentarse») + -ke = peguapýke, «siéntense, les digo». -ke no se lleva el acento: sigue en la y de guapy, que ya no es la última vocal, y por eso se escribe ý."
       }
     ]
   },
   "words": {
     "es": "La mañana apurada en la casa de Ana",
-    "intro": "La casa de Ana, a las seis y media de la mañana. Hay que levantarse, comer y salir para la escuela, y Ana apura a sus hijos. Tocá cada palabra.",
+    "intro": "La casa de Ana, a las seis y media de la mañana. Hay escuela y se hace tarde: Ana apura a sus hijos. Tocá cada palabra.",
     "sound": {
       "focus": "El final sin acento cambia la orden: ejúke, ejúpy",
       "letters": ["ke", "py"],
@@ -262,7 +262,7 @@
       "pairs": [
         ["ejúke", "vení, te digo", "ejúpy", "vení, dale"],
         ["jaha", "vamos", "jahápy", "vamos, dale"],
-        ["eñangareko", "cuidate", "eñangarekóke", "cuidate, eh"]
+        ["eñangareko", "cuidate", "eñangarekóke", "cuidate mucho"]
       ]
     },
     "words": [

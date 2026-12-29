@@ -103,7 +103,7 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "p1",
-        "q": "(Rosa tiene gripe y no quiere contagiar a Ana. Le escribe: «^No vengas^».)\nRosa: (   )!",
+        "q": "(Rosa tiene gripe y no quiere contagiar a Ana. Le escribe: «¡^No vengas^!»)\nRosa: (   )!",
         "options": ["Ani reju", "Nderejúi", "Eju"],
         "answer": 1,
         "why": [
@@ -120,7 +120,7 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "p1",
-        "q": "(El chipá es para las visitas. Genaro estira la mano, y Ana lo frena: «^No comas^ ese chipá».)\nAna: (   ) pe chipa!",
+        "q": "(El chipá es para las visitas. Genaro estira la mano, y Ana lo frena: «¡^No comas^ ese chipá!»)\nAna: (   ) pe chipa!",
         "options": ["Ndere'úi", "Ani re'u", "Re'u ani", "Ani re'úi"],
         "answer": 2,
         "why": [
@@ -168,7 +168,7 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "p2",
-        "q": "(En el puesto de Teresa, ^dos chicos^ estiran la mano hacia la fruta. Teresa los frena: «No toquen».)\nTeresa: (   )!",
+        "q": "(En el puesto de Teresa, ^dos chicos^ estiran la mano hacia la fruta. Teresa los frena: «¡No toquen!»)\nTeresa: (   )!",
         "options": ["Ani repoko", "Ani repokokuéra", "Ani pepokói", "Ani pepoko"],
         "answer": 4,
         "why": [
@@ -229,7 +229,7 @@
         "area": "grammar",
         "label": "Elegí la frase",
         "point": "p2",
-        "q": "Tania tiene que llamar a su abuela a la tarde. Ana le pide: _No te olvides_. ¿Cómo lo dice?",
+        "q": "Samanta tiene que regar las plantas a la tarde. Rosa le pide: _No te olvides_. ¿Cómo lo dice?",
         "options": ["Nderesarái.", "Ani nderesarái.", "Ani reresarái.", "Ani cheresarái."],
         "answer": 2,
         "explain": "Resarái es un estado, de los de che-: con «vos», nderesarái, y después de Ani queda igual: Ani nderesarái, «no te olvides». Nderesarái, sin Ani, cuenta: «te olvidás». Reresarái no existe: un estado no lleva re-. Y cheresarái es de «yo»: «me olvido»."
@@ -281,8 +281,8 @@
       "area": "vocab",
       "label": "Cómo se escribe",
       "q": "Tania copia cuatro frases en su cuaderno. Solo una _empieza_ con la mayúscula bien puesta. ¿Cuál?",
-      "options": ["MBa'épa re'u?", "mba'épa reipota?", "CHe ajepy'apy.", "Mba'épa rejapo?"],
-      "answer": 4,
+      "options": ["Mba'épa rejapo?", "MBa'épa re'u?", "mba'épa reipota?", "CHe ajepy'apy."],
+      "answer": 1,
       "explain": "La frase empieza con mayúscula, y en las letras de dos signos solo se agranda el primero: Mba'épa rejapo? En MBa'épa re'u? están agrandados los dos signos de la mb. En mba'épa reipota? falta la mayúscula. Y en CHe ajepy'apy sobra la H grande: se escribe Che."
     }
   },

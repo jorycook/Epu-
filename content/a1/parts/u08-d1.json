@@ -152,12 +152,12 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "p2",
-        "q": "(Empieza la clase. Susana les pide a ^todos los chicos^: «Siéntense».)\nSusana: Mitãnguéra, (   )!",
+        "q": "(Empieza la clase de Rosa. Les pide a ^todos sus alumnos^: «¡Siéntense!»)\nRosa: Mitãnguéra, (   )!",
         "options": ["eguapy", "oguapy", "peguapy", "eguapykuéra"],
         "answer": 3,
         "why": [
-          "Eguapy es para una sola persona: «sentate». Susana les habla a todos los chicos.",
-          "Oguapy cuenta lo que hacen otros: «se sienta» o «se sientan». Susana no cuenta: pide.",
+          "Eguapy es para una sola persona: «sentate». Rosa les habla a todos sus alumnos.",
+          "Oguapy cuenta lo que hacen otros: «se sienta» o «se sientan». Rosa no cuenta: pide.",
           "A varias personas, pe-: Mitãnguéra, peguapy!, «chicos, siéntense». Es la misma forma de «ustedes se sientan».",
           "-kuéra es el plural de los nombres, como en mitãnguéra (unidad 4). La orden no lo lleva: para varios cambia el principio, pe-."
         ]
@@ -203,7 +203,7 @@
         "join": "sentence",
         "before": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana:",
         "after": ".",
-        "tiles": ["Pehendu", "ha", "pemaña"],
+        "tiles": ["pehendu", "ha", "pemaña"],
         "bank": [1, 2, 0],
         "hint": "Las dos órdenes llevan pe-, y entre las dos va ha, «y». Seguí el orden del castellano.",
         "full": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana: {Pe}hendu ha {pe}maña.",
@@ -229,7 +229,7 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "p2",
-        "q": "(Llegan Rosa y Moisés a la casa de Ana. Ana les dice a los dos: «Pasen».)\nAna: (   )!",
+        "q": "(Llegan Rosa y Moisés a la casa de Ana. Ana les dice a los dos: «¡Pasen!»)\nAna: (   )!",
         "options": ["Peike", "Eike", "Oike", "Peju"],
         "answer": 1,
         "explain": "Ana les habla a dos personas, y la orden lleva pe-. Con los verbos de ei- es pei-: Peike, «pasen». Eike es para una sola persona. Oike cuenta lo que hacen otros: «pasa» o «pasan». Y Peju es de otro verbo: «vengan»."
@@ -243,7 +243,7 @@
         "join": "sentence",
         "before": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna:",
         "after": ".",
-        "tiles": ["Epyta", "ha", "epytu'u"],
+        "tiles": ["epyta", "ha", "epytu'u"],
         "bank": [2, 0, 1],
         "full": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna: Epyta ha epytu'u.",
         "es": "Ana: Quedate y descansá.",
@@ -281,8 +281,8 @@
       "area": "vocab",
       "label": "Elegí la palabra",
       "q": "Empieza la clase y Susana le pide a Karina que _abra_ el libro. ¿Qué palabra usa?",
-      "options": ["emboty", "eheka", "emoñe'ẽ", "eipe'a"],
-      "answer": 4,
+      "options": ["emboty", "eheka", "eipe'a", "emoñe'ẽ"],
+      "answer": 3,
       "explain": "Para pedirle a alguien que abra algo se dice eipe'a: Eipe'a pe aranduka, «abrí ese libro». Emboty es lo contrario, «cerrá». Eheka es «buscá» y emoñe'ẽ, «leé»."
     }
   },
@@ -292,7 +292,7 @@
     "ask": "¿Qué les pide Susana a todos los chicos?",
     "seconds": 60,
     "passage": "^Peike ha peguapy^.\nKarina, eju ko'ápe. Ehai nde réra.\nEipe'a pe aranduka. Emoñe'ẽ ha embohovái.\nEheka peteĩ ñe'ẽ ha ere chéve.\nUpéi emboty pe aranduka.",
-    "strategy": "Mirá cómo empieza cada verbo: con pe- la orden es para varios; con e- o con ei-, para una sola persona. Una palabra nueva: ñe'ẽ es «hablar» y también «palabra».",
+    "strategy": "Mirá cómo empieza cada verbo: con pe- la orden es para varios; con e- o con ei-, para una sola persona. Una ayuda: ñe'ẽ es «hablar» y también «palabra».",
     "item": {
       "id": "a1u08d1.r1",
       "kind": "choice",

@@ -347,7 +347,7 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "p2",
-      "q": "(Empieza la clase. Susana les pide a ^todos los chicos^: «Siéntense».)\nSusana: Mitãnguéra, (   )!",
+      "q": "(Empieza la clase de Rosa. Les pide a ^todos sus alumnos^: «¡Siéntense!»)\nRosa: Mitãnguéra, (   )!",
       "options": [
        "eguapy",
        "oguapy",
@@ -356,8 +356,8 @@
       ],
       "answer": 3,
       "why": [
-       "Eguapy es para una sola persona: «sentate». Susana les habla a todos los chicos.",
-       "Oguapy cuenta lo que hacen otros: «se sienta» o «se sientan». Susana no cuenta: pide.",
+       "Eguapy es para una sola persona: «sentate». Rosa les habla a todos sus alumnos.",
+       "Oguapy cuenta lo que hacen otros: «se sienta» o «se sientan». Rosa no cuenta: pide.",
        "A varias personas, pe-: Mitãnguéra, peguapy!, «chicos, siéntense». Es la misma forma de «ustedes se sientan».",
        "-kuéra es el plural de los nombres, como en mitãnguéra (unidad 4). La orden no lo lleva: para varios cambia el principio, pe-."
       ]
@@ -417,7 +417,7 @@
       "before": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana:",
       "after": ".",
       "tiles": [
-       "Pehendu",
+       "pehendu",
        "ha",
        "pemaña"
       ],
@@ -455,7 +455,7 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "p2",
-      "q": "(Llegan Rosa y Moisés a la casa de Ana. Ana les dice a los dos: «Pasen».)\nAna: (   )!",
+      "q": "(Llegan Rosa y Moisés a la casa de Ana. Ana les dice a los dos: «¡Pasen!»)\nAna: (   )!",
       "options": [
        "Peike",
        "Eike",
@@ -475,7 +475,7 @@
       "before": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna:",
       "after": ".",
       "tiles": [
-       "Epyta",
+       "epyta",
        "ha",
        "epytu'u"
       ],
@@ -659,10 +659,10 @@
      "options": [
       "emboty",
       "eheka",
-      "emoñe'ẽ",
-      "eipe'a"
+      "eipe'a",
+      "emoñe'ẽ"
      ],
-     "answer": 4,
+     "answer": 3,
      "explain": "Para pedirle a alguien que abra algo se dice eipe'a: Eipe'a pe aranduka, «abrí ese libro». Emboty es lo contrario, «cerrá». Eheka es «buscá» y emoñe'ẽ, «leé»."
     }
    },
@@ -672,7 +672,7 @@
     "ask": "¿Qué les pide Susana a todos los chicos?",
     "seconds": 60,
     "passage": "^Peike ha peguapy^.\nKarina, eju ko'ápe. Ehai nde réra.\nEipe'a pe aranduka. Emoñe'ẽ ha embohovái.\nEheka peteĩ ñe'ẽ ha ere chéve.\nUpéi emboty pe aranduka.",
-    "strategy": "Mirá cómo empieza cada verbo: con pe- la orden es para varios; con e- o con ei-, para una sola persona. Una palabra nueva: ñe'ẽ es «hablar» y también «palabra».",
+    "strategy": "Mirá cómo empieza cada verbo: con pe- la orden es para varios; con e- o con ei-, para una sola persona. Una ayuda: ñe'ẽ es «hablar» y también «palabra».",
     "item": {
      "id": "a1u08d1.r1",
      "kind": "choice",
@@ -979,7 +979,7 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "p2",
-      "q": "(Empieza el partido en la tele. Genaro anima a su hermana: «Vení, ^dale^».)\nGenaro: (   )!",
+      "q": "(Empieza el partido en la tele. Genaro anima a su hermana: «¡Vení, ^dale^!»)\nGenaro: (   )!",
       "options": [
        "Eju",
        "Ejúke",
@@ -1109,7 +1109,7 @@
       "label": "Armá la palabra",
       "point": "p2",
       "join": "word",
-      "before": "(Rosa ceba tereré en el patio y ve pasar a Moisés. Lo anima a venir.)\nRosa: ",
+      "before": "(Hay asado en la casa de Ana, y Moisés pasa por la vereda. Ana lo anima a venir.)\nAna: ",
       "after": ", Moisés!",
       "tiles": [
        "e",
@@ -1122,8 +1122,8 @@
        0
       ],
       "hint": "Primero eju, «vení», que es e- y ju. El final que anima va pegado, al último.",
-      "full": "(Rosa ceba tereré en el patio y ve pasar a Moisés. Lo anima a venir.)\nRosa: Ejú{py}, Moisés!",
-      "es": "Rosa: ¡Vení, dale, Moisés!",
+      "full": "(Hay asado en la casa de Ana, y Moisés pasa por la vereda. Ana lo anima a venir.)\nAna: Ejú{py}, Moisés!",
+      "es": "Ana: ¡Vení, dale, Moisés!",
       "explain": "e- (la orden, para una persona) + ju («venir») + -py («dale») = ejúpy, «vení, dale». -py no se lleva el acento: queda en la u, que ya no es la última vocal, y por eso se escribe ú."
      }
     ],
@@ -1167,7 +1167,7 @@
       "label": "Armá la palabra",
       "point": "p1",
       "join": "word",
-      "before": "(Los chicos corren por el aula. Susana se pone seria: «Siéntense, les digo».)\nSusana: Mitãnguéra, ",
+      "before": "(Los chicos corren por el aula. Susana se pone seria: «¡Siéntense, les digo!»)\nSusana: Mitãnguéra, ",
       "after": "!",
       "tiles": [
        "pe",
@@ -1179,15 +1179,15 @@
        0,
        1
       ],
-      "full": "(Los chicos corren por el aula. Susana se pone seria: «Siéntense, les digo».)\nSusana: Mitãnguéra, peguapýke!",
-      "es": "Susana: Chicos, siéntense, les digo.",
+      "full": "(Los chicos corren por el aula. Susana se pone seria: «¡Siéntense, les digo!»)\nSusana: Mitãnguéra, peguapýke!",
+      "es": "Susana: ¡Chicos, siéntense, les digo!",
       "explain": "pe- (a varias personas, día 1) + guapy («sentarse») + -ke = peguapýke, «siéntense, les digo». -ke no se lleva el acento: sigue en la y de guapy, que ya no es la última vocal, y por eso se escribe ý."
      }
     ]
    },
    "words": {
     "es": "La mañana apurada en la casa de Ana",
-    "intro": "La casa de Ana, a las seis y media de la mañana. Hay que levantarse, comer y salir para la escuela, y Ana apura a sus hijos. Tocá cada palabra.",
+    "intro": "La casa de Ana, a las seis y media de la mañana. Hay escuela y se hace tarde: Ana apura a sus hijos. Tocá cada palabra.",
     "sound": {
      "focus": "El final sin acento cambia la orden: ejúke, ejúpy",
      "letters": [
@@ -1212,7 +1212,7 @@
        "eñangareko",
        "cuidate",
        "eñangarekóke",
-       "cuidate, eh"
+       "cuidate mucho"
       ]
      ]
     },
@@ -1716,7 +1716,7 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "p1",
-      "q": "(Rosa tiene gripe y no quiere contagiar a Ana. Le escribe: «^No vengas^».)\nRosa: (   )!",
+      "q": "(Rosa tiene gripe y no quiere contagiar a Ana. Le escribe: «¡^No vengas^!»)\nRosa: (   )!",
       "options": [
        "Ani reju",
        "Nderejúi",
@@ -1737,7 +1737,7 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "p1",
-      "q": "(El chipá es para las visitas. Genaro estira la mano, y Ana lo frena: «^No comas^ ese chipá».)\nAna: (   ) pe chipa!",
+      "q": "(El chipá es para las visitas. Genaro estira la mano, y Ana lo frena: «¡^No comas^ ese chipá!»)\nAna: (   ) pe chipa!",
       "options": [
        "Ndere'úi",
        "Ani re'u",
@@ -1800,7 +1800,7 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "p2",
-      "q": "(En el puesto de Teresa, ^dos chicos^ estiran la mano hacia la fruta. Teresa los frena: «No toquen».)\nTeresa: (   )!",
+      "q": "(En el puesto de Teresa, ^dos chicos^ estiran la mano hacia la fruta. Teresa los frena: «¡No toquen!»)\nTeresa: (   )!",
       "options": [
        "Ani repoko",
        "Ani repokokuéra",
@@ -1883,7 +1883,7 @@
       "area": "grammar",
       "label": "Elegí la frase",
       "point": "p2",
-      "q": "Tania tiene que llamar a su abuela a la tarde. Ana le pide: _No te olvides_. ¿Cómo lo dice?",
+      "q": "Samanta tiene que regar las plantas a la tarde. Rosa le pide: _No te olvides_. ¿Cómo lo dice?",
       "options": [
        "Nderesarái.",
        "Ani nderesarái.",
@@ -2074,12 +2074,12 @@
      "label": "Cómo se escribe",
      "q": "Tania copia cuatro frases en su cuaderno. Solo una _empieza_ con la mayúscula bien puesta. ¿Cuál?",
      "options": [
+      "Mba'épa rejapo?",
       "MBa'épa re'u?",
       "mba'épa reipota?",
-      "CHe ajepy'apy.",
-      "Mba'épa rejapo?"
+      "CHe ajepy'apy."
      ],
-     "answer": 4,
+     "answer": 1,
      "explain": "La frase empieza con mayúscula, y en las letras de dos signos solo se agranda el primero: Mba'épa rejapo? En MBa'épa re'u? están agrandados los dos signos de la mb. En mba'épa reipota? falta la mayúscula. Y en CHe ajepy'apy sobra la H grande: se escribe Che."
     }
    },
@@ -2422,9 +2422,9 @@
       ],
       "answer": 3,
       "why": [
-       "«Esperá, por favor» es Eha'arõna, de otro verbo. Eikéna sale de eike, «entrá, pasá» (día 1).",
+       "«Esperá, por favor» es Eha'arõna, de otro verbo. Eikéna sale de eike, «entrá» (día 1).",
        "El «te digo» es -ke, que manda en serio (día 2). Acá el final es -na, que pide: «por favor».",
-       "Eike, «entrá», con -na, «por favor»: Eikéna ha eguapy, «entrá, por favor, y sentate». La tilde va en la e, porque -na no se lleva el acento.",
+       "Eike, «entrá», con -na, «por favor»: Eikéna ha eguapy, «entrá, por favor, y sentate». La tilde va en la e de ke, porque -na no se lleva el acento.",
        "Para varias personas las órdenes llevan pe-: peike, peguapy (día 1). Acá empiezan con e-: Ana le habla solo a Moisés."
       ]
      },
@@ -2446,7 +2446,7 @@
        "A eguapyna le falta la tilde: así se leería fuerte la a del final. Eguapy suena fuerte en la y: eguapýna.",
        "Eha'arõ suena fuerte en la õ, que ya lleva ~. Con -na sigue igual y no se agrega nada: eha'arõna, «esperá, por favor».",
        "En ehasaná la tilde está sobre -na, que no se lleva el acento. Ehasa suena fuerte en su última a: ehasána.",
-       "A eikena le falta la tilde. Eike suena fuerte en la e, y con -na esa e ya no es la última vocal: eikéna."
+       "A eikena le falta la tilde. Eike suena fuerte en su última e, y con -na esa e ya no es la última vocal: eikéna."
       ]
      },
      {
@@ -2513,7 +2513,7 @@
       "hint": "Primero la e- de la orden, después el verbo y al final -na, todo pegado.",
       "full": "(Tocan a la puerta: es Rosa. Ana la recibe: «Pasá, por favor».)\nAna: Ehasá{na}, Rosa.",
       "es": "Ana: Pasá, por favor, Rosa.",
-      "explain": "e- (la orden, para una persona) + hasa («pasar») + -na («por favor») = ehasána, «pasá, por favor». -na no se lleva el acento: sigue en la última a de hasa, que ya no es la última vocal, y por eso se escribe á."
+      "explain": "e- (la orden, para una persona) + hasa («pasar») + -na («por favor») = ehasána, «pasá, por favor». -na no se lleva el acento: sigue en la última a de hasa, que ya no es la última vocal, y por eso se escribe á. Ehasa no es el mismo verbo que eike, «entrá» (día 1): para recibir a alguien en casa se oyen los dos."
      },
      {
       "id": "a1u08d4.d6",
@@ -2549,15 +2549,15 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "p1",
-      "q": "(Tania se aburre en casa y le ruega a su mamá: «Vamos al pueblo, por favor».)\nTania: (   ) távape, che sy!",
+      "q": "(Tania se aburre en casa y le ruega a su mamá: «¡Vamos al pueblo, por favor!»)\nTania: (   ) távape, che sy!",
       "options": [
-       "Jahápy",
+       "Eho",
        "Jaháta",
        "Jaha",
        "Jahána"
       ],
       "answer": 4,
-      "explain": "Jaha, «vamos», con -na, «por favor»: Jahána távape, «vamos al pueblo, por favor». -na no se lleva el acento, y por eso la tilde va en la a. Jahápy apura: «vamos, dale» (día 2). Jaháta lleva -ta: es un plan, «vamos a ir» (unidad 6). Y Jaha, sin nada, es buen guaraní, pero le falta el «por favor»."
+      "explain": "Jaha, «vamos», con -na, «por favor»: Jahána távape, «vamos al pueblo, por favor». -na no se lleva el acento, y por eso la tilde va en la a. Eho es «andá» (día 1): manda a una sola persona, y Tania quiere ir con su mamá. Jaháta lleva -ta: es un plan, «vamos a ir» (unidad 6). Y Jaha, sin nada, es buen guaraní, pero le falta el «por favor»."
      },
      {
       "id": "a1u08d4.e2",
@@ -2740,7 +2740,7 @@
       "id": "mesa",
       "gn": "mesa",
       "es": "mesa",
-      "note": "Viene del castellano y se escribe igual. Con -pe aparece la tilde: mesápe, «en la mesa»."
+      "note": "Viene del castellano y se escribe igual, pero suena a la guaraní, fuerte al final: me-SA. Por eso con -pe lleva tilde: mesápe, «en la mesa»."
      },
      {
       "id": "jey",
@@ -3271,7 +3271,7 @@
        1,
        0
       ],
-      "hint": "Empezá por la palabra que pregunta, «¿cómo?». Después, «se dice».",
+      "hint": "Son las dos palabras que abren la pregunta de hoy.",
       "full": "(Tania hace la tarea de guaraní y no sabe una palabra. Le pregunta a su abuelo Santiago.)\nTania: {Mba'éichapa oje'e} «perro» guaraníme?",
       "es": "Tania: ¿Cómo se dice «perro» en guaraní?",
       "explain": "Mba'éichapa, «¿cómo?», abre la pregunta, y después viene oje'e, «se dice». Siguen la palabra que buscás y guaraníme, «en guaraní». Santiago le va a contestar: Oje'e jagua."
@@ -3299,7 +3299,7 @@
       "kind": "choice",
       "area": "grammar",
       "label": "Elegí la forma",
-      "point": "p2",
+      "point": "a1u08d1.p1",
       "q": "(Karina escribió mal una palabra en el pizarrón. Susana le pide: «Escribí otra vez».)\nSusana: (   ) jey, Karina.",
       "options": [
        "Ehai",
@@ -3615,7 +3615,7 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "a1u08d1.p2",
-      "q": "(Llovió y la calle está mojada. Santiago les dice a ^Tania y a Genaro^: «Caminen despacio».)\nSantiago: (   ) mbeguekatu!",
+      "q": "(Llovió y la calle está mojada. Santiago les dice a ^Tania y a Genaro^: «¡Caminen despacio!»)\nSantiago: (   ) mbeguekatu!",
       "options": [
        "Eguata",
        "Oguata",
@@ -3636,7 +3636,7 @@
       "area": "grammar",
       "label": "Elegí la forma",
       "point": "a1u08d2.p2",
-      "q": "(La comida está en la mesa y Moisés se queda en la puerta. Teresa lo anima: «Acercate, ^dale^».)\nTeresa: (   ), Moisés!",
+      "q": "(La comida está en la mesa y Moisés se queda en la puerta. Teresa lo anima: «¡Acercate, ^dale^!»)\nTeresa: (   ), Moisés!",
       "options": [
        "Eñemboja",
        "Eñembojápy",
@@ -3736,7 +3736,7 @@
        2,
        0
       ],
-      "hint": "El «por favor» no es una palabra aparte: es -na, pegada al final. Adelante va la e- de la orden.",
+      "hint": "Para el «por favor» no hace falta una palabra aparte: lo dice -na, pegada al final. Adelante va la e- de la orden.",
       "full": "(Teresa vuelve del mercado, cansada, con dos bolsas. Vicente, su hijo, le acerca una silla: «Sentate, por favor».)\nVicente: Eguapý{na}, che sy.",
       "es": "Vicente: Sentate, por favor, mamá.",
       "explain": "e- (la orden, para una persona) + guapy («sentarse») + -na («por favor») = eguapýna, «sentate, por favor». -na no se lleva el acento: sigue en la y, que ya no es la última vocal, y por eso se escribe ý."
@@ -3773,7 +3773,7 @@
        "Ndaipóri kuatiañe'ẽ."
       ],
       "answer": 3,
-      "explain": "Samanta pide una palabra: Mba'éichapa oje'e «carta» guaraníme?, «¿cómo se dice «carta» en guaraní?». Se contesta con Oje'e y la palabra: Oje'e kuatiañe'ẽ, «se dice kuatiañe'ẽ». Upéicha oje'e, «así se dice», confirma una palabra que el otro ya dijo. Ag̃aite es «enseguida», y Ndaipóri kuatiañe'ẽ, «no hay carta»: responden otra cosa."
+      "explain": "Samanta pide una palabra: con Mba'éichapa oje'e «carta» guaraníme? quiere saber cómo se dice «carta» en guaraní. Se contesta con Oje'e y la palabra: Oje'e kuatiañe'ẽ, «se dice kuatiañe'ẽ». Upéicha oje'e, «así se dice», confirma una palabra que el otro ya dijo. Ag̃aite es «enseguida», y Ndaipóri kuatiañe'ẽ, «no hay carta»: responden otra cosa."
      },
      {
       "id": "a1u08d6.e3",
@@ -4015,7 +4015,7 @@
       "El tereré es a lo que Ana invita: Ejúpy jaterere!, «¡vení, dale, tomemos tereré!». Lo que Moisés tiene que traer es otra cosa.",
       "Al final Ana le pide: Eguerúna nde guampa, «traé tu guampa, por favor». Y agrega Ani nderesarái!, «¡no te olvides!»."
      ],
-     "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Pasá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna nde guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
+     "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Entrá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna nde guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
     }
    }
   }
@@ -4216,12 +4216,12 @@
    "q": "En el desayuno, Teresa le pide a Vicente: «Traé leche, por favor.»\nTeresa: (   ) kamby, Vicente.",
    "options": [
     "Agueru",
-    "Regueru",
+    "Na egueru",
     "Eguerúna",
     "Eguapýna"
    ],
    "answer": 3,
-   "explain": "-na vuelve la orden un pedido: es el «por favor». Eguerúna kamby, «traé leche, por favor». -na no se lleva el acento: el golpe queda en ru, y por eso la tilde. Agueru lleva a-, de «yo»: es «traigo». Regueru cuenta: «traés». Y Eguapýna también pide por favor, pero es de otro verbo: «sentate, por favor»."
+   "explain": "-na vuelve la orden un pedido: es el «por favor». Va pegada al final del verbo, no adelante: Eguerúna kamby, «traé leche, por favor». -na no se lleva el acento: el golpe queda en ru, y por eso la tilde. Agueru lleva a-, de «yo»: es «traigo». Y Eguapýna también pide por favor, pero es de otro verbo: «sentate, por favor»."
   },
   {
    "id": "a1u08t.14",

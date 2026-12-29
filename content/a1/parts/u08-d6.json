@@ -34,7 +34,7 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "a1u08d1.p2",
-        "q": "(Llovió y la calle está mojada. Santiago les dice a ^Tania y a Genaro^: «Caminen despacio».)\nSantiago: (   ) mbeguekatu!",
+        "q": "(Llovió y la calle está mojada. Santiago les dice a ^Tania y a Genaro^: «¡Caminen despacio!»)\nSantiago: (   ) mbeguekatu!",
         "options": ["Eguata", "Oguata", "Peguata", "Eguatakuéra"],
         "answer": 3,
         "why": [
@@ -50,7 +50,7 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "a1u08d2.p2",
-        "q": "(La comida está en la mesa y Moisés se queda en la puerta. Teresa lo anima: «Acercate, ^dale^».)\nTeresa: (   ), Moisés!",
+        "q": "(La comida está en la mesa y Moisés se queda en la puerta. Teresa lo anima: «¡Acercate, ^dale^!»)\nTeresa: (   ), Moisés!",
         "options": ["Eñemboja", "Eñembojápy", "Peñembojápy", "Añemboja"],
         "answer": 2,
         "why": [
@@ -119,7 +119,7 @@
         "after": ", che sy.",
         "tiles": ["e", "guapy", "na"],
         "bank": [1, 2, 0],
-        "hint": "El «por favor» no es una palabra aparte: es -na, pegada al final. Adelante va la e- de la orden.",
+        "hint": "Para el «por favor» no hace falta una palabra aparte: lo dice -na, pegada al final. Adelante va la e- de la orden.",
         "full": "(Teresa vuelve del mercado, cansada, con dos bolsas. Vicente, su hijo, le acerca una silla: «Sentate, por favor».)\nVicente: Eguapý{na}, che sy.",
         "es": "Vicente: Sentate, por favor, mamá.",
         "explain": "e- (la orden, para una persona) + guapy («sentarse») + -na («por favor») = eguapýna, «sentate, por favor». -na no se lleva el acento: sigue en la y, que ya no es la última vocal, y por eso se escribe ý."
@@ -146,7 +146,7 @@
         "q": "(Samanta le escribe a su abuela. Levanta la vista y le habla a su mamá.)\nSamanta: Mba'éichapa oje'e «carta» guaraníme?\nRosa: (   )",
         "options": ["Ag̃aite.", "Upéicha oje'e.", "Oje'e kuatiañe'ẽ.", "Ndaipóri kuatiañe'ẽ."],
         "answer": 3,
-        "explain": "Samanta pide una palabra: Mba'éichapa oje'e «carta» guaraníme?, «¿cómo se dice «carta» en guaraní?». Se contesta con Oje'e y la palabra: Oje'e kuatiañe'ẽ, «se dice kuatiañe'ẽ». Upéicha oje'e, «así se dice», confirma una palabra que el otro ya dijo. Ag̃aite es «enseguida», y Ndaipóri kuatiañe'ẽ, «no hay carta»: responden otra cosa."
+        "explain": "Samanta pide una palabra: con Mba'éichapa oje'e «carta» guaraníme? quiere saber cómo se dice «carta» en guaraní. Se contesta con Oje'e y la palabra: Oje'e kuatiañe'ẽ, «se dice kuatiañe'ẽ». Upéicha oje'e, «así se dice», confirma una palabra que el otro ya dijo. Ag̃aite es «enseguida», y Ndaipóri kuatiañe'ẽ, «no hay carta»: responden otra cosa."
       },
       {
         "id": "a1u08d6.e3",
@@ -224,7 +224,7 @@
         "El tereré es a lo que Ana invita: Ejúpy jaterere!, «¡vení, dale, tomemos tereré!». Lo que Moisés tiene que traer es otra cosa.",
         "Al final Ana le pide: Eguerúna nde guampa, «traé tu guampa, por favor». Y agrega Ani nderesarái!, «¡no te olvides!»."
       ],
-      "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Pasá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna nde guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
+      "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Entrá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna nde guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
     }
   }
 }

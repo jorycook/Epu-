@@ -86,9 +86,9 @@
  {
   "id": "a1u08t.13", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u08d4.p1",
   "q": "En el desayuno, Teresa le pide a Vicente: «Traé leche, por favor.»\nTeresa: (   ) kamby, Vicente.",
-  "options": ["Agueru", "Regueru", "Eguerúna", "Eguapýna"],
+  "options": ["Agueru", "Na egueru", "Eguerúna", "Eguapýna"],
   "answer": 3,
-  "explain": "-na vuelve la orden un pedido: es el «por favor». Eguerúna kamby, «traé leche, por favor». -na no se lleva el acento: el golpe queda en ru, y por eso la tilde. Agueru lleva a-, de «yo»: es «traigo». Regueru cuenta: «traés». Y Eguapýna también pide por favor, pero es de otro verbo: «sentate, por favor»."
+  "explain": "-na vuelve la orden un pedido: es el «por favor». Va pegada al final del verbo, no adelante: Eguerúna kamby, «traé leche, por favor». -na no se lleva el acento: el golpe queda en ru, y por eso la tilde. Agueru lleva a-, de «yo»: es «traigo». Y Eguapýna también pide por favor, pero es de otro verbo: «sentate, por favor»."
  },
  {
   "id": "a1u08t.14", "kind": "choice", "area": "grammar", "label": "Cuál está bien escrita", "point": "a1u08d4.p2",

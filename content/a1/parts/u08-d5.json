@@ -205,7 +205,7 @@
         "after": "«perro» guaraníme?",
         "tiles": ["mba'éichapa", "oje'e"],
         "bank": [1, 0],
-        "hint": "Empezá por la palabra que pregunta, «¿cómo?». Después, «se dice».",
+        "hint": "Son las dos palabras que abren la pregunta de hoy.",
         "full": "(Tania hace la tarea de guaraní y no sabe una palabra. Le pregunta a su abuelo Santiago.)\nTania: {Mba'éichapa oje'e} «perro» guaraníme?",
         "es": "Tania: ¿Cómo se dice «perro» en guaraní?",
         "explain": "Mba'éichapa, «¿cómo?», abre la pregunta, y después viene oje'e, «se dice». Siguen la palabra que buscás y guaraníme, «en guaraní». Santiago le va a contestar: Oje'e jagua."
@@ -228,7 +228,7 @@
         "kind": "choice",
         "area": "grammar",
         "label": "Elegí la forma",
-        "point": "p2",
+        "point": "a1u08d1.p1",
         "q": "(Karina escribió mal una palabra en el pizarrón. Susana le pide: «Escribí otra vez».)\nSusana: (   ) jey, Karina.",
         "options": ["Ehai", "Rehai", "Ohai", "Pehai"],
         "answer": 1,

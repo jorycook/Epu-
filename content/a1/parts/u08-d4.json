@@ -125,9 +125,9 @@
         "options": ["Esperá, por favor, y sentate.", "Entrá, te digo, y sentate.", "Entrá, por favor, y sentate.", "Entren, por favor, y siéntense."],
         "answer": 3,
         "why": [
-          "«Esperá, por favor» es Eha'arõna, de otro verbo. Eikéna sale de eike, «entrá, pasá» (día 1).",
+          "«Esperá, por favor» es Eha'arõna, de otro verbo. Eikéna sale de eike, «entrá» (día 1).",
           "El «te digo» es -ke, que manda en serio (día 2). Acá el final es -na, que pide: «por favor».",
-          "Eike, «entrá», con -na, «por favor»: Eikéna ha eguapy, «entrá, por favor, y sentate». La tilde va en la e, porque -na no se lleva el acento.",
+          "Eike, «entrá», con -na, «por favor»: Eikéna ha eguapy, «entrá, por favor, y sentate». La tilde va en la e de ke, porque -na no se lleva el acento.",
           "Para varias personas las órdenes llevan pe-: peike, peguapy (día 1). Acá empiezan con e-: Ana le habla solo a Moisés."
         ]
       },
@@ -144,7 +144,7 @@
           "A eguapyna le falta la tilde: así se leería fuerte la a del final. Eguapy suena fuerte en la y: eguapýna.",
           "Eha'arõ suena fuerte en la õ, que ya lleva ~. Con -na sigue igual y no se agrega nada: eha'arõna, «esperá, por favor».",
           "En ehasaná la tilde está sobre -na, que no se lleva el acento. Ehasa suena fuerte en su última a: ehasána.",
-          "A eikena le falta la tilde. Eike suena fuerte en la e, y con -na esa e ya no es la última vocal: eikéna."
+          "A eikena le falta la tilde. Eike suena fuerte en su última e, y con -na esa e ya no es la última vocal: eikéna."
         ]
       },
       {
@@ -193,7 +193,7 @@
         "hint": "Primero la e- de la orden, después el verbo y al final -na, todo pegado.",
         "full": "(Tocan a la puerta: es Rosa. Ana la recibe: «Pasá, por favor».)\nAna: Ehasá{na}, Rosa.",
         "es": "Ana: Pasá, por favor, Rosa.",
-        "explain": "e- (la orden, para una persona) + hasa («pasar») + -na («por favor») = ehasána, «pasá, por favor». -na no se lleva el acento: sigue en la última a de hasa, que ya no es la última vocal, y por eso se escribe á."
+        "explain": "e- (la orden, para una persona) + hasa («pasar») + -na («por favor») = ehasána, «pasá, por favor». -na no se lleva el acento: sigue en la última a de hasa, que ya no es la última vocal, y por eso se escribe á. Ehasa no es el mismo verbo que eike, «entrá» (día 1): para recibir a alguien en casa se oyen los dos."
       },
       {
         "id": "a1u08d4.d6",
@@ -219,10 +219,10 @@
         "area": "grammar",
         "label": "Elegí la forma",
         "point": "p1",
-        "q": "(Tania se aburre en casa y le ruega a su mamá: «Vamos al pueblo, por favor».)\nTania: (   ) távape, che sy!",
-        "options": ["Jahápy", "Jaháta", "Jaha", "Jahána"],
+        "q": "(Tania se aburre en casa y le ruega a su mamá: «¡Vamos al pueblo, por favor!»)\nTania: (   ) távape, che sy!",
+        "options": ["Eho", "Jaháta", "Jaha", "Jahána"],
         "answer": 4,
-        "explain": "Jaha, «vamos», con -na, «por favor»: Jahána távape, «vamos al pueblo, por favor». -na no se lleva el acento, y por eso la tilde va en la a. Jahápy apura: «vamos, dale» (día 2). Jaháta lleva -ta: es un plan, «vamos a ir» (unidad 6). Y Jaha, sin nada, es buen guaraní, pero le falta el «por favor»."
+        "explain": "Jaha, «vamos», con -na, «por favor»: Jahána távape, «vamos al pueblo, por favor». -na no se lleva el acento, y por eso la tilde va en la a. Eho es «andá» (día 1): manda a una sola persona, y Tania quiere ir con su mamá. Jaháta lleva -ta: es un plan, «vamos a ir» (unidad 6). Y Jaha, sin nada, es buen guaraní, pero le falta el «por favor»."
       },
       {
         "id": "a1u08d4.e2",
@@ -272,7 +272,7 @@
       { "id": "ehechauka", "gn": "ehechauka", "es": "mostrá", "parts": [["e-", "vos: orden"], ["hecha", "ver"], ["-uka", "hacer que otro lo haga"]], "note": "Mostrar es «hacer ver». Ehechauka chéve: mostrame." },
       { "id": "ejerure", "gn": "ejerure", "es": "pedí (vos)", "parts": [["e-", "vos: orden"], ["jerure", "pedir"]], "note": "Con j y con dos r suaves: e-je-ru-RE. Ejerure y: pedí agua." },
       { "id": "sapyami", "gn": "sapy'ami", "es": "un ratito, un momento", "parts": [["sapy'a", "un rato, un momento"], ["-mi", "chiquito"]], "note": "Adentro va la -mi de hoy, que achica: por eso suena fuerte al final, sa-py-'a-MI. Lleva la y y un puso." },
-      { "id": "mesa", "gn": "mesa", "es": "mesa", "note": "Viene del castellano y se escribe igual. Con -pe aparece la tilde: mesápe, «en la mesa»." },
+      { "id": "mesa", "gn": "mesa", "es": "mesa", "note": "Viene del castellano y se escribe igual, pero suena a la guaraní, fuerte al final: me-SA. Por eso con -pe lleva tilde: mesápe, «en la mesa»." },
       { "id": "jey", "gn": "jey", "es": "otra vez", "note": "Va después del verbo: Ejapo jey, «hacé otra vez». El golpe va en la y del final." }
     ],
     "spell": ["egueraha", "emoi", "ehechauka", "sapyami"],
