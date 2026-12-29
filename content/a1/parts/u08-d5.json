@@ -281,8 +281,8 @@
       "area": "vocab",
       "label": "Elegí la palabra",
       "q": "Tomás busca cuatro palabras en el ñe'ẽryru, el diccionario, que sigue el orden del achegety. ¿Cuál aparece _primero_?",
-      "options": ["mba'e", "néi", "nde", "mitã"],
-      "answer": 4,
+      "options": ["mitã", "néi", "mba'e", "nde"],
+      "answer": 1,
       "explain": "En el achegety la mb es una letra aparte y va después de la m: por eso mitã, que empieza con m, aparece antes que mba'e. Con la n pasa lo mismo: néi va antes que nde, porque la nd viene después de la n. El orden es mitã, mba'e, néi, nde."
     }
   },
