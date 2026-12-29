@@ -1,0 +1,223 @@
+{
+ "notes": {
+  "checked": 53,
+  "wrong": [
+   {
+    "file": "sound/A1/voz/README.md",
+    "line": 16,
+    "statement": "`sound/VOICE.md` tells them: «What must stay without audio» for units 1 to 4, and the part of each later day («22 November: unit 5», «22 December: unit 6», «27 December: unit 7»).",
+    "found": "Loose, not false. Of the 82 clips in left-out/, 63 are rows of units 1 to 4 (25, 17, 12, 9), 4 of unit 5, 4 of unit 6, 10 of unit 7, and one is of no unit: `pl.3.l1`, the placement's line. Its reason is told in «What must stay without audio» too (sound/VOICE.md line 2143), which the words «for units 1 to 4» do not cover. The third title is quoted by its head only: the part is headed «27 December: unit 7, and the first clips cut at the onset.» (line 1732); the other two are quoted whole (lines 1338 and 1590). The rest holds: all 82 keys have a reason under `silent` in sound/A1/voz/manifest.json (143 rows, none empty); no clip of an earlier unit entered left-out/ on a later day (61 added on 16 November, 3 in 964c4a8, 4 with unit 5, 4 with unit 6, 10 with unit 7), and none is a week test's line.",
+    "how": "nice -n 19 python3 -I /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/recount-18ba6cd/recount.py (line «left-out»); /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/recount-18ba6cd/sections.py (each clip looked for by key and text in the named parts); grep -n of the three titles and of pl.3 in /home/user/epu-/sound/VOICE.md; git log --diff-filter=A -1 for each file of /home/user/epu-/sound/A1/voz/left-out/",
+    "sure": "doubt"
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 2884,
+    "statement": "This file and the day's other notes were written after that run, and so were words of the reasons in `sound/respell.json` and `sound/silent.json` and the script `sound/trials/onset/order-sim.py`, the 999th file.",
+    "found": "Loose for the script, not false. The reasons are borne out: c87e27d (27 December 13:23) rewords one line in each of the two files. «The 999th file» is borne out: sound/ and project/ hold 999 files at 51a9cca, 998 without the script. But the script's text was written while that run was going, and put into sound/ after it: the copy /tmp/claude-0/s/063964463969/scratchpad/unit-07/lead/order-sim.py, byte for byte the script first committed in 51a9cca (12:09:57), has the time 11:58:26 of 27 December; the last voice run before it ended at 11:55:29 (voice-run5.log), same-run.sh and its empty output file have 11:56:25, and the run took 8 minutes 2 seconds by the notes, so it cannot have ended before 12:03. «Added after that run» is what the data shows.",
+    "how": "ls -la --time-style=full-iso on same-run.sh, same-run.out, voice-run5.log and lead/order-sim.py in /tmp/claude-0/s/063964463969/scratchpad/unit-07; git -C /home/user/epu- show 51a9cca:sound/trials/onset/order-sim.py | diff - /tmp/claude-0/s/063964463969/scratchpad/unit-07/lead/order-sim.py (no difference); grep -a '^start \\|^exit ' /tmp/claude-0/s/063964463969/scratchpad/unit-07/voice-run5.log; git -C /home/user/epu- diff 51a9cca c87e27d -- sound/respell.json sound/silent.json; git -C /home/user/epu- ls-tree -r --name-only 51a9cca sound project | wc -l",
+    "sure": "doubt"
+   }
+  ],
+  "could_not_check": [
+   {
+    "file": "sound/VOICE.md",
+    "line": 2552,
+    "statement": "no log of that measure is kept",
+    "why": "A negative. git grep at 18ba6cd for «1.03 MB» and «2.26 MB» finds only prose (README.md lines 222 and 224, and this sentence); a search of the .md, .txt, .log, .out, .json and .csv files of /tmp/claude-0/s/063964463969/scratchpad finds only copies of the notes and readers' reports. I found no log; I cannot show that none exists."
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 2886,
+    "statement": "beside other work on the machine",
+    "why": "Nothing kept shows what else the machine was doing between 19:34:24 and 19:44:37 UTC on 29 December."
+   },
+   {
+    "file": "sound/VOICE.md",
+    "line": 2881,
+    "statement": "the 998 files of the run of 27 December, on which «the 999th file» rests",
+    "why": "The lists of that run are gone: the run of 29 December used the same script and wrote over lead/sums-before.txt, sums-after.txt, same-start.txt, same-end.txt and same-result.txt. That the script is the one file added after that run is consistent with the trees (999 at 51a9cca, 998 without it) and cannot be shown from the run itself."
+   }
+  ],
+  "notes": "No new statement is false. Of 55 new statements in the thirty passages, 53 were recounted from the data: 51 are true as written, 2 are loose (in «wrong», both doubt), and 2 could not be checked.\n\nTRUE ONLY UNDER ONE READING\n1. sound/VOICE.md 2642, «its first version, of 17 November»: true by the record's own date. The table, tools/hear-sound.py and mp3-heard.json first stand in commit 964c4a8 of 22 November 12:01; no commit of 17 November has them. That commit's mp3-heard.json, takes.json and tts-report.json say made 2026-11-17, its tree has the 576 files the README gives for 17 November, and its own tool prints from its own record the 45 rows of its notes, this line among them as line 179 (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/recount-18ba6cd/old-964c4a8/list-964c4a8.txt). By commit date the first version is of 22 November, which is what the line said before.\n2. sound/VOICE.md 2885, «with all of them in place»: true of the run's tree. The run was made at c87e27d (first line of same-run.log; the run script works in the unit's working copy, which I did not read). 999 sums equal before and after, git status empty both times, 613 seconds, 19:34:24 to 19:44:37 UTC. Commit 18ba6cd then changed four of the 999 files: sound/VOICE.md, sound/A1/voz/README.md, sound/trials/onset/README.md and the comment at the head of sound/trials/onset/order-sim.py. Their sums are not the run's; the other 995 are. No tool of the line opens those four files.\n3. sound/VOICE.md 2553, «the three files committed that day»: true of the site's copies (docs/assets, 2d31297, 17 November 17:24). The same bytes in project/ were committed on 16 November (a9c4a81). gzip -9: 453786 + 535006 + 47456 = 1,036,248 bytes; seven files 2,269,963 (Python's zlib at level 9: 1,037,672 and 2,273,059; both round to 1.04 and 2.27).\n4. sound/VOICE.md 120: true of the kept take of `a1u06d1.p1.x4.l0` and of two MP3 hearings of three for each recogniser; in the third each writes the other's form.\n5. sound/VOICE.md 1815: for the dialogue's line the two words as written stand in one hearing of three; the second word with its acute also stands in another, run together («mavandivépareiko»).\n6. sound/VOICE.md 2634: 61 and 65 are the numbers now of unit 7's two lines; the two test lines were lines 65 and 70 before.\n7. sound/trials/onset/README.md 111, «the tool as it is»: the report compared (repair/meas3/held-pause, batch-pause3.sh line 7) was made by the trial's frozen tool, which differs from tools/make-tts.py at 18ba6cd in a docstring and a comment only. 58 rows, no take differs from test/out/held/before. I said no take myself.\n\nHOW THE REST WAS RECOUNTED (all in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/recount-18ba6cd/)\n- recount.py: 82 clips = 81 silent recordings (80 under their own key, okẽ under `a1u01d5.w.oke`; five rows never said) + `a1u07d3.s0a`, the one text in two takes; 50 of 736 Guarani lines heard wrong, 49 at the normal rate in 47 recordings, all 47 in the table (list.txt, 86 rows, identical with the table in VOICE.md); unit 6's three pair rows unused, their partners asked for; letters() and right_letters(); the acute and the l by hearing; \"texts\" 8 then 7 at 51a9cca; the man's lines (98 then 112; of 40 from line 59 on, 32 moved 11, 6 moved 12, 2 are lines no more); the run's sums.\n- names.py: a name on 7 recordings that stay in unit 6 and 8 in unit 7, one slow take in each whose slower version is silent; both write it in 5 and 6.\n- find_word.py and the *-all.txt lists: 13 takes at the onset of the word of unit 3 (2 made 26 December, 11 made 27 December), all exact for both; the second word: 6 takes after a pause with none right, one of three right for both as broad-list row b074.f; the two r words: 9 takes each under their own keys, none right for the independent recogniser.\n- before_reports.py: six «before» reports, every take after a pause, three at the most, fewer only where the last take is exact; 195 runs of 113 rows. order-sim.py run again prints the README's table (order-sim-now.txt). The broad-list row b203.f: kept at the onset with two seeds, take 5 after a pause with the third; unit 7's own row is not in test/out/u7-keys.json.\n- retake/k7, slow-l1-k7 and k5: the folder's four takes are byte for byte the trial's; one hearing differs, as stated.\n- The host: plain GETs of the three files on 29 December (20:53 and 21:19 UTC): 459569 + 576246 + 47864 = 1,083,679 bytes, content-encoding gzip, unzipped equal to docs/assets.\n- brief/BOARDS.md 536: the title is unit 7 day 1's in content/levels.json before 9f4cb3d wrote the unit; Teach.dc.html and Compare.dc.html print that line. notes/PLAN-a1-u06-u08.md 1289: the corpus lookup gives one line, with a full stop and no acute.\n\nNothing in /home/user/epu- was changed (git status empty; tools/__pycache__, ignored by git, has the time 20:43:33 of 29 December, before the commit). /home/user/epu-u6 and /home/user/epu-iP were not read. No voice and no recogniser was run."
+ },
+ "tool": {
+  "verdict": "On today's 43 boards the walk is right: hole by hole it holds exactly what Chromium holds (504 text holes; 435 outside by the tool, 435 by the browser; no difference in either direction), and claims 1 to 6 are true as worded there. Two things spoil it. (1) The tool's run on the real tree proves none of this: on the day it stands on, no text hole of any board holds the title's Guarani, and two deliberately broken walks give the same output byte for byte. (2) Off today's markup the walk can be kept silent: 34 small boards that print the day's Guarani outside lang=\"gn\" in the app's own runtime pass with exit 0, and 8 of them were failed by the tool of 18ba6cd^. The worst is new with this commit and needs only valid markup: a raw < (a CSS range query in the helmet) and a raw > in a later text take every hole between them out of the check (on a copy of Escribir: 0 of 22 outside holes seen). In the loud direction it fails valid HTML with an omitted end tag, and a Guarani element whose tag holds a > in an attribute value before lang.",
+  "counts": {
+   "boards": 43,
+   "text_holes": 504,
+   "outside_by_tool": 435,
+   "outside_by_browser": 435,
+   "differing": []
+  },
+  "problems": [
+   {
+    "kind": "miss",
+    "markup": "<p>2 < 3</p><p>{{ a }}</p><p>3 > 2</p>  |  all of it valid HTML and CSS: <helmet><style>@media (width <= 390px) { .a { color: red } }</style></helmet><p>{{ a }}</p><p>A1 > A2</p>  |  <span><-</span> {{ a }} <span>-></span>  |  <p>2 < 3</p>{{ a }}<span title=\"x > y\">z</span>",
+    "browser": "Text stays text. {{ a }} is a text node in a <p> with no lang above it (closest('[lang]') is null, in <template> and in <div>); the app's runtime draws its value in <p><span class=\"sc-interp\"> with no lang above.",
+    "walk": "outsideGn itself answers rightly (text \"\\n2 < 3\\n\\n{{ a }}\\n\\n3 > 2\\n\", loose []). But that text has no tags left, and line 114 hands it to holesOf (line 109), which takes out /<[^>]*>/ once more: everything from the stray < to the next > goes, the hole with it, so the hole is not in unmarkedHoles and counts as inside. Four lines ok, exit 0, no pairing report. The tool of 18ba6cd^ fails the same boards with «Guarani printed as plain text» (its second pass ran over markup that still had its tags). On a copy of Escribir.dc.html with that one line of CSS in the helmet and «A1 > A2» in a text near the end, the tool holds 0 of the 32 text holes outside (Chromium 22, the old rule 22); tools/lint-board.mjs says ok.",
+    "in_boards_today": "No. No text and no style of the 43 boards holds a raw < or > (scan of the parsed trees and of the source; grep inside x-dc for &lt; &gt; ' < ' ' > ' <- -> <= >= : 0).",
+    "how": "/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/trace.mjs shows the three steps. /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs wrote boards Zs25, Zs27, Zs28, Zs29 into /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/tree/project, the tool ran on them (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent-tool.log, exit 0) and each was drawn with epua-app/src/yk-runtime.js and Preact in Chromium (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.json). The tool of 18ba6cd^ on the same boards: /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent-tool-old.log (exit 1, these four named). The Escribir copy: /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/planted/project/YpLtGt.dc.html, counted in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/planted-truth.json.",
+    "plausible": "Low today, not far-fetched. It takes one < that starts no tag (legal in a helmet's CSS, or typed in a sentence) and any > in a later text (legal HTML). When both come, every hole between them leaves the check without a word, and lint passes it. New with this commit."
+   },
+   {
+    "kind": "miss",
+    "markup": "<p lang=\"gn\">Ñe'ẽ<div>{{ a }}</div></p>  |  <p><span lang=\"gn\">Ñe'ẽ<div>{{ a }}</div></span></p>  |  the same with <ul>, <figure>, <h2> or <p> inside the <p>",
+    "browser": "The start tag of a block ends the open <p>, and the <span> in it: <p lang=\"gn\">Ñe'ẽ</p><div>{{ a }}</div><p></p>. The hole has no lang above it.",
+    "walk": "The stack balances (p, div, /div, /p), so nothing is reported and the hole counts as inside the <p lang=\"gn\">. Four lines ok, exit 0. The old rule held it inside too.",
+    "in_boards_today": "No. 15 <p> in 4 boards (Escribir, Hablar, Mascot, Rules); 7 of them hold an element marked gn; none holds a block element; none carries lang.",
+    "how": "Forms div-in-p, ul-in-p, figure-in-p, h2-in-p, div-in-span-in-p, p-in-p-both-closed of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/probes.mjs, run by /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs; boards Zs01 to Zs05 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs (tool 4 ok each; drawn outside). Planted in a copy of Escribir (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/planted/project/YpBlockInP.dc.html): {{ sr.es }} tool inside, browser outside; lint ok.",
+    "plausible": "The likeliest of the structural ones: several <p> of the boards are laid out as rows and already hold <span lang=\"gn\">; one <div> added inside is enough."
+   },
+   {
+    "kind": "miss",
+    "markup": "<sc-if value=\"{{ x }}\" hint-placeholder-val=\"{{ true }}\" lang=\"gn\">{{ a }}</sc-if>  |  <sc-for list=\"{{ xs }}\" as=\"it\" hint-placeholder-count=\"2\" lang=\"gn\">{{ a }}</sc-for>",
+    "browser": "Parsed, sc-if is an element like any other: closest('[lang]') finds it and says gn, so by the rule of part a. there is no difference. But the app's runtime draws no element for sc-if or sc-for (compileIf and compileFor return a Fragment): the page holds <span class=\"sc-interp\">value</span> with no lang above it.",
+    "walk": "Takes sc-if and sc-for for elements that carry lang: inside. Four lines ok, exit 0.",
+    "in_boards_today": "No. No sc-if, sc-for or dc-import carries lang (grep: 0).",
+    "how": "Forms lang-on-sc-if and lang-on-sc-for (third column of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.txt, the app's runtime); boards Zs32, Zs33 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs. Planted in a copy of Escribir (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/planted/project/YpLangOnScIf.dc.html, lang moved from the span to the sc-if round it): {{ stat.gn }} inside by closest('[lang]'), outside as the runtime draws it; lint ok.",
+    "plausible": "Moderate: marking a whole condition or loop as Guarani on its own tag is a natural thing to write, and neither lint nor this tool objects."
+   },
+   {
+    "kind": "miss",
+    "markup": "<div lang=\"gn\">Ñe'ẽ<div lang=\"es\">nota<div class=\"rule\" /></div>{{ a }}</div>  |  <div lang=\"gn\">Ñe'ẽ<span lang=\"es\" />{{ a }}</div>  |  <div lang=\"gn\">Ñe'ẽ<circle lang=\"es\" r=\"1\" />{{ a }}</div> (a shape outside <svg>)  |  <svg lang=\"gn\" viewBox=\"0 0 1 1\"><foreignObject><div lang=\"es\" />{{ a }}</foreignObject></svg>",
+    "browser": "Ignores the slash on an HTML element that is not void: the element stays open and takes in what follows. First form: <div lang=\"gn\">Ñe'ẽ<div lang=\"es\">nota<div class=\"rule\"></div>{{ a }}</div></div>. The hole is in the Spanish element.",
+    "walk": "«A tag closed in itself holds nothing»: the element is not pushed, the next end tag closes its parent, and the hole counts as inside the Guarani element. Stack balanced, nothing reported, four lines ok. The first form was failed by the tool of 18ba6cd^.",
+    "in_boards_today": "No. The only tags closed in themselves are 2173 SVG shapes inside <svg> (path, circle, ellipse, rect, polygon, polyline).",
+    "how": "Forms self-closed-span-es-in-gn, self-closed-rule-in-es-in-gn, self-closed-span-in-es-in-gn, shape-outside-svg-self-closed, foreignObject-self-closed-div of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs; boards Zs13 to Zs16 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs; the old tool on Zs14: /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent-tool-old.log.",
+    "plausible": "Low to moderate: every SVG shape in the boards is written with />, and lint-board takes /> on any tag as closed (it refuses only <dc-import/>). The miss itself needs a Spanish element inside a Guarani one near the slip; 19 such pairs stand in 7 boards."
+   },
+   {
+    "kind": "miss",
+    "markup": "<div lang=\"gn\">Ñe'ẽ<span title=\"A1 > A2\" lang=\"es\">{{ a }}</span></div>  |  <span title=\"<b>\" lang=\"es\">  |  <button aria-label=\"A1 -> A2\" lang=\"es\">",
+    "browser": "A > inside a quoted value is part of the value: the span is lang=\"es\" and the hole is Spanish.",
+    "walk": "The tag expression ends the tag at the first >, inside the value; lang=\"es\" is never read, the span is pushed without lang and the hole counts as inside the outer gn. Balanced, nothing reported, four lines ok.",
+    "in_boards_today": "No attribute value of the 43 boards holds < or > (asked of the parsed trees). The frame is there: 19 elements of another lang inside an element marked gn, in 7 boards.",
+    "how": "Forms gt-in-value-before-lang-es, arrow-in-aria-label-before-lang-es, lt-tag-in-value-before-lang-es of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs; boards Zs17, Zs18 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs.",
+    "plausible": "Low. Valid HTML, but it needs a > in a title or aria-label written before lang, on a Spanish element inside a Guarani one."
+   },
+   {
+    "kind": "miss",
+    "markup": "<div lang=\"gn\">Ñe'ẽ<SPAN LANG=\"es\">{{ a }}</SPAN></div>  |  <span Lang=\"es\">  |  <span class=\"x\"lang=\"es\">  |  <div lang=\"gn\"><span lang>{{ a }}</span></div>  |  <div lang=\"gn \">{{ a }}</div>  |  <div title=\"say lang=gn here\">{{ a }}</div>",
+    "browser": "Attribute names are blind to case and need no space after a closing quote: the first three spans are lang=\"es\". <span lang> is lang=\"\" and stops the inheritance. lang=\"gn \" is not Guarani (:lang(gn) is false). A title that holds the letters lang=gn gives no lang at all.",
+    "walk": "Reads lang only as lower-case «lang» after white space and followed by «=», anywhere in the tag's text, and trims and lower-cases its value. So the three spans and <span lang> get no lang (hole inside the outer gn), \"gn \" is trimmed to gn, and lang=gn inside the title's value is taken for the element's lang. All inside, nothing reported, four lines ok. The last two were failed by the tool of 18ba6cd^.",
+    "in_boards_today": "No. Every lang in the boards is lower-case, double-quoted, with a space before it; its values are gn, es, en or a hole (grep counts 0 for the other forms).",
+    "how": "Forms upper-case-es-in-gn, capital-Lang-es-in-gn, no-space-before-lang-es, lang-with-no-value-in-gn, lang-with-spaces, value-holds-lang-gn (also slash-before-lang-es, unquoted-with-quote-in-it) of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs; boards Zs19 to Zs24 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs; the old tool on Zs23, Zs24: /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent-tool-old.log.",
+    "plausible": "Low: slips of the hand (the brief forbids capitals). The title form is hostile."
+   },
+   {
+    "kind": "miss",
+    "markup": "<h1 lang=\"gn\">Ñe'ẽ<h2>{{ a }}</h2></h1>  |  <a href=\"#\" lang=\"gn\">Ñe'ẽ<a href=\"#\">{{ a }}</a></a>  |  <button lang=\"gn\">Ñe'ẽ<button>{{ a }}</button></button>  |  <table lang=\"gn\">{{ a }}<tr><td>x</td></tr></table>  |  <table lang=\"gn\"><tr><td>x</td></tr><div>{{ a }}</div></table>  |  <svg lang=\"gn\" viewBox=\"0 0 1 1\"><text>x</text><span>{{ a }}</span></svg>  |  <math lang=\"gn\"><mi>x</mi><div>{{ a }}</div></math>",
+    "browser": "Ends the outer element at the inner start tag (heading in heading, a in a, button in button), moves text or a div that stands directly in a table out before the table, and leaves <svg> or <math> at an HTML tag. Each time the hole ends up beside the Guarani element, with no lang.",
+    "walk": "Sees balanced tags: inside, nothing reported, four lines ok.",
+    "in_boards_today": "No. No table, no lang on an svg element, no HTML element inside <svg>, no heading, a or button inside one of its kind.",
+    "how": "Forms h2-in-h1, a-in-a, button-in-button, text-in-table, div-in-table, html-tag-inside-svg, div-inside-svg, div-inside-math, form-in-form, body-tag of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs; boards Zs06 to Zs12 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs. Nested button by four ways of parsing: /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/button.mjs.",
+    "plausible": "Low."
+   },
+   {
+    "kind": "miss",
+    "markup": "<p>si 2 < 3: {{ a }}</p>  |  a < b {{ a }}<span lang=\"gn\">c</span>  |  <div>{{ a[0] }}</div>  |  <div>{{ a&#46;t }}</div>",
+    "browser": "Prints the hole: the runtime draws the value in a <p> or <div> with no lang (it resolves a[0]; the parser turns &#46; into a full stop).",
+    "walk": "Not the walk but the list of holes it is used with (line 109): holesOf takes out /<[^>]*>/ from the markup, so a raw < swallows the text up to the next tag's >, the hole with it; and only dotted paths are holes. The hole is no «text hole», is never looked up, and the tool prints four lines ok. The same before the commit.",
+    "in_boards_today": "No raw < in any text; 0 text holes that are not a dotted path.",
+    "how": "Forms lt-in-text-before-hole, lt-outside-then-gn-element, hole-not-a-dotted-path, hole-by-entities of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs; boards Zs26, Zs30, Zs34 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs.",
+    "plausible": "Low. lint-board refuses a hole that is not a dotted lookup."
+   },
+   {
+    "kind": "miss",
+    "markup": "<!--><div lang=\"es\">{{ a }}</div><!-- x -->  |  <!-- a --!><p>{{ a }}</p><!-- b -->  |  <style>/* <!-- */</style>{{ a }}<style>/* --> */</style>",
+    "browser": "<!--> and --!> end a comment; <!-- inside <style> is text. The hole is printed, outside Guarani.",
+    "walk": "/<!--[\\s\\S]*?-->/ runs on to the next -->, taking the hole with it: counted inside, nothing reported. The first form was failed by the tool of 18ba6cd^.",
+    "in_boards_today": "No comment at all in the 43 boards.",
+    "how": "Forms comment-closed-at-once, comment-closed-by-bang, comment-three-dashes, comment-start-in-style, comment-start-in-value, processing-instruction, cdata-in-html, cdata-in-svg-holds-tags of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs; board Zs31 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent.mjs.",
+    "plausible": "Hostile: nobody writes these by mistake."
+   },
+   {
+    "kind": "other",
+    "markup": "The 43 boards as they are.",
+    "browser": "Not a matter of parsing.",
+    "walk": "On the day the run stands on (a2u02d1; the one word of its title marked as Guarani is «peteĩ») no text hole of any board holds that word: 0 inside lang=\"gn\", 0 outside. The boards draw the title in pieces through a loop's holes, which the check leaves out. So the verdict never depends on outsideGn. With its call replaced by «every hole is outside, nothing loose», or by «no hole is outside», the tool's output on the 43 boards is byte for byte the same (exit 0, 188 lines ok). The tool of 18ba6cd^ gives that same output too. «The 43 boards pass as before» is true and shows nothing about the walk; only a count against a browser does.",
+    "in_boards_today": "Yes: this is today's state.",
+    "how": "/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/day.mjs and /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/day2.mjs (where each board holds the word). The two changed copies /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/tree/tools/smoke-boards-mut-all-outside.mjs and /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/tree/tools/smoke-boards-mut-none-outside.mjs, run on the 43 names in my copy; their logs compared with cmp against /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/real.log."
+   },
+   {
+    "kind": "pairing",
+    "markup": "<p lang=\"gn\">Ñe'ẽ<div>{{ a }}</div></p> (the </p> finds no open p)  |  <div class=\"rule\" /> (never closed)  |  <sc-if value=\"{{ x }}\" hint-placeholder-val=\"{{ true }}\" />{{ b }}  |  a <dc-import … /> in a copy of App",
+    "browser": "Pairs them again its own way: an empty <p></p> is made from the stray </p>; a div, sc-if or dc-import closed in itself stays open and takes in what follows (after <dc-import … /> the imports that follow become its children, which the runtime does not draw).",
+    "walk": "Its own stack balances, so loose is empty and nothing is reported. Claim 5 holds for the walk's notion of pairing, not for the browser's.",
+    "in_boards_today": "No.",
+    "how": "No «pair up» line for Zs01 to Zs16 in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/silent-tool.log. Copies of real boards with a sc-if and a dc-import closed in themselves (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/planted/project/YpScIfSelf.dc.html, /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/planted/project/YpImportSelf.dc.html): 8 lines ok, exit 0 (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/planted-self.log); lint refuses only the dc-import.",
+    "plausible": "As for the block inside <p> and the tag closed in itself."
+   },
+   {
+    "kind": "pairing",
+    "markup": "<ul><li lang=\"gn\">{{ a }}<li lang=\"gn\">{{ b }}</ul>  |  <div lang=\"gn\"><p>{{ a }}</div>  |  <ruby lang=\"gn\">{{ a }}<rt lang=\"es\">glosa</ruby>  |  <table><tr><td lang=\"gn\">{{ a }}<td lang=\"gn\">{{ b }}</table>  |  <select><option lang=\"gn\">{{ a }}<option lang=\"gn\">{{ b }}</select>  |  <dl><dt lang=\"gn\">{{ a }}<dd lang=\"gn\">{{ b }}</dl>",
+    "browser": "Valid HTML: the end tags of li, p, rt, td, tr, option, dt, dd may be left out. Every hole is inside lang=\"gn\".",
+    "walk": "«the markup's tags do not pair up (</ul>)», and the tool exits 1. Where the second item has no lang of its own, the walk also holds its hole inside the first item's gn (forms li-after-li, td-after-td, option-after-option, dd-after-dt): a miss, but a reported one.",
+    "in_boards_today": "No. Every start tag of a non-void element has its end tag; li, td, option, dt do not occur; the 24 ruby and rt are closed.",
+    "how": "Boards Zp01 to Zp06 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud.mjs; the tool's lines in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud-tool.log (exit 1); drawn in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud.json.",
+    "plausible": "Low (the brief says to close every non-void element), and loud."
+   },
+   {
+    "kind": "pairing",
+    "markup": "<helmet><style>@media (400px<width) { .a>.b { color: red } }</style></helmet><div lang=\"gn\">{{ a }}</div>  |  <script>if (a<b && c>d) { x = 1; }</script>  |  <style>/* <div lang=\"gn\"> */</style>",
+    "browser": "The text of style and script is no markup.",
+    "walk": "Reads «<width) { .a>» as a start tag and reports «do not pair up (</style>)»; exit 1.",
+    "in_boards_today": "No < or > in any style text.",
+    "how": "Boards Zp07, Zp08 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud.mjs; forms style-with-lt, script-with-lt, style-comment-holds-tags of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs.",
+    "plausible": "Low."
+   },
+   {
+    "kind": "false_alarm",
+    "markup": "<div title=\"A1 > A2\" lang=\"gn\">{{ a }}</div> (valid HTML)  |  <DIV LANG=\"gn\">{{ a }}</DIV>  |  <span class=\"x\"lang=\"gn\">{{ a }}</span>  |  <div lang=\"gn\" />{{ a }}",
+    "browser": "The element is lang=\"gn\" and holds the hole (a <div … /> stays open).",
+    "walk": "Does not see the lang (tag cut at the > in the value; capitals; no space before lang), or holds the div closed: outside. The tool fails with «Guarani printed as plain text».",
+    "in_boards_today": "No.",
+    "how": "Boards Zf01 to Zf04 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud.mjs (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud-tool.log, /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud.json); also forms self-closed-p-gn, self-closed-rule-in-gn, lang-by-entity, keygen, image of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs.",
+    "plausible": "Low; loud, so it costs a look and not a wrong page."
+   },
+   {
+    "kind": "false_alarm",
+    "markup": "<div lang=\"gn-PY\">{{ a }}</div>  |  <div lang=\"{{ lg }}\">{{ a }}</div> with lg giving \"gn\"  |  <div lang=\"gn\"><sc-if value=\"{{ x }}\" hint-placeholder-val=\"{{ true }}\" lang=\"es\">{{ a }}</sc-if></div>",
+    "browser": "gn-PY is not exactly \"gn\", but :lang(gn) is true. The lang that is a hole: the runtime puts in its value and the element is lang=\"gn\". A lang on sc-if is not drawn, so the hole is inside the gn div.",
+    "walk": "Outside in all three; the tool fails. The second is by design (the comment says a lang that is a hole is not gn).",
+    "in_boards_today": "lang as a hole: yes, on 54 tags; it is the nearest lang of 10 of the 550 occurrences of text holes. gn-PY and lang on sc-if: no.",
+    "how": "Boards Zf05, Zf06, Zf09 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud.mjs; the count of nearest langs by /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/dist.mjs.",
+    "plausible": "The hole lang is real today and harmless until such an element holds a title's Guarani."
+   },
+   {
+    "kind": "false_alarm",
+    "markup": "<div lang=\"es\" title=\"a > {{ a }}\">x</div>  |  <div lang=\"gn\">x</div><!-- nota {{ a }}  |  <div lang=\"es\">{{ a<!-- x --> }}</div>  |  <style>.x::after { content: \"{{ a }}\" }</style>  |  <dc-import name=\"Zz\" hint-size=\"10px,10px\">{{ a }}</dc-import>",
+    "browser": "An attribute's value; a comment that runs to the end; two text nodes «{{ a» and « }}» that make no hole; style text and a dc-import's children, which the runtime does not draw. The value is printed nowhere.",
+    "walk": "Counts each as a text hole outside Guarani; the tool fails with «Guarani printed as plain text» when the value holds the title's Guarani.",
+    "in_boards_today": "No.",
+    "how": "Boards Zf07, Zf08, Zf10 of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/loud.mjs; forms hole-in-value-after-gt, comment-never-ends, hole-cut-by-comment, hole-cut-by-tags, style-with-hole, script-with-hole, dc-import-with-text of /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs.",
+    "plausible": "Low."
+   },
+   {
+    "kind": "comment",
+    "markup": "tools/smoke-boards.mjs lines 61 to 66: «The markup with every element marked lang=\"gn\" taken out, so that what is left is what prints outside Guarani … a void element, and a tag closed in itself, hold nothing … `loose` says that the tags do not pair up …: the walk cannot say then where an element ends, and the board is reported.»",
+    "browser": "For a browser a slash closes nothing on a div, span, p or a custom tag; \" gn \" is not Guarani; and tags can fail to pair (a block inside <p>) with nothing left open in the walk's sense.",
+    "walk": "(1) What is returned is no markup: every tag is replaced by a newline and the comments are gone. The caller treats it as markup again (line 114, holesOf), which is the first problem of this list. (2) «Marked lang=\"gn\"» is wider and narrower than it reads: the value is trimmed and lower-cased (\" gn \" and \"GN\" count), and lang is read only in lower case, after white space, with an =, and also inside another attribute's quoted value. (3) «A tag closed in itself holds nothing» is the walk's rule, said as if it were HTML's. (4) The last sentence holds one way only: with loose empty the walk can still be wrong about where an element ends.",
+    "in_boards_today": "The comment is true of what the 43 boards hold today.",
+    "how": "Read against lines 67 to 87 and 113 to 115; each point is reproduced by the forms named in the entries above."
+   },
+   {
+    "kind": "comment",
+    "markup": "tools/smoke-boards.mjs lines 1 to 10: «… a title that quotes Guarani (the first such day of the syllabus, whichever it is today)» and «(default: every board in canvas/project)»",
+    "browser": "Not a matter of parsing.",
+    "walk": "(1) The code reads project/ beside tools/ (line 17); the repository has no canvas/ folder. That line is older than the commit. (2) The day picked is the first unwritten study day in whose title gnCourse.mixed marks a piece as Guarani: today a2u02d1. Ten unwritten days stand before it (a1u08d1 to a2u01d5) whose titles quote Guarani to a reader and have no piece marked, so «the first such day» is true only in the engine's sense. (3) The head still gives what the tool reports as exceptions and missing names; the new report «the markup's tags do not pair up» is told only at outsideGn.",
+    "in_boards_today": "Not about the boards.",
+    "how": "/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/firstday.mjs lists the unwritten study days in order with the pieces marked; ls of /home/user/epu-."
+   }
+  ],
+  "tool_run": "`cd /home/user/epu- && nice -n 19 node tools/smoke-boards.mjs > /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/real.log; echo $?` gave 0. The log has 190 lines: 188 with «: ok (», one empty, «all boards ran». 43 of the 188 are «[app:unwritten day]: ok» (the run is not skipped; it stands on a2u02d1). No line says «do not pair up» or «Guarani printed as plain text». Claim 6's last part holds. The rest of claim 6 holds too, by my own count: 43 boards, 504 text holes, 435 outside by the walk, 439 by the old expression, and the four that changed are Exam q.before, q.after and Review it.before, it.after, all four inside lang=\"gn\" for Chromium.",
+  "could_not_check": [
+   "How the design canvas itself draws a board: its runtime (support.js, which every board's head loads) is not in the repository. Everything said of «the app» is epua-app/src/yk-runtime.js with Preact (the same bytes as docs/assets), mounting a probe in a blank page; not the built site and not its screens.",
+   "Any browser but Chromium 158.0.8127.36 (Playwright 1.63): WebKit and Firefox are not installed here, and the runtime's own comment names Safari as the browser the app is for. One corner already differs inside Chromium: a button inside a button stays nested by innerHTML of a <div>, and ends the outer one in a <template> and in a whole document.",
+   "What the 10 occurrences whose nearest lang is a hole (lang=\"{{ … }}\") come to at run time on the real boards. I compared the markup as parsed, where such a lang is not \"gn\" for the tool and for the browser alike.",
+   "Whether the real screens print Guarani unmarked through a loop's own holes, which this check leaves out by design (431 occurrences on the 43 boards, each of them inside a sc-for of that name). The long suites under check/ were not run, as told."
+  ],
+  "notes": "Part a. I chose innerHTML of a <template>, because that is what the app's runtime does (epua-app/src/yk-runtime.js, template()), and ran innerHTML of a detached <div> beside it. For all 43 boards the two give the same serialised tree and the same holes with the same nearest lang. Finer than the sets: the 504 holes are printed 550 times, 476 of them outside, for the tool and the browser alike. Nearest lang of the 550: none 464, \"gn\" 74, \"es\" 2, a hole 10. Script: /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/truth.mjs (output /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/truth.json). The same script finds 24 differences on a folder with four planted copies of Escribir, so it is not blind.\n\nPart b. 150 forms in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/probes.mjs, run by /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.mjs. One line per form (tool / browser / app's runtime, per hole) is in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.txt; the browser's serialised tree for each is in /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/attack.json. By class: 49 the same; 53 silent misses by the letter of your rule, of which 48 where the app really draws the value outside Guarani and 5 by the letter only; 7 misses that are reported as not pairing; 3 silent only as the app draws it; 17 false alarms, and 5 more only as the app draws it; 10 valid forms reported as not pairing; 12 real slips reported with the right verdicts. The five by the letter only: lang=\"GN\" (the walk says inside, the attribute is not exactly \"gn\", but :lang(gn) is true, so no danger); <template> twice (nothing is drawn); text inside <textarea> and <title>. <template> and <div> parse three forms differently: a button in a button, a <tr> at the top (the div drops tr and td), <noscript> (the div keeps its content as text).\n\nMy reckoning of the tool (the function copied out of its file, plus holesOf written after line 109) was checked against the tool itself: run on 150 probe boards in my copy, it names the same holes and gives the same pairing reports for every one (/tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/crosscheck.mjs: 0 differ).\n\nNo CSS and no script of the app or the boards selects by lang (grep for :lang( and [lang: nothing), so what lang=\"gn\" buys is the browser's own notion of the language.\n\nClaims 1 to 5 on the probes: nearest lang, a lang that is a hole, an element inside one of its name, void elements, <path … /> inside svg and well-formed comments all come out as the browser has them; a board left open or with an end tag too many is reported and the tool exits 1. The report names the end tag where the walk noticed, not the element left open («(</div>)» for an unclosed <span>).\n\nCopies I worked in: /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/tree (tools/ and project/ with the probe boards Zq, Zs, Zp, Zf), /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/tree-old (the tool of 18ba6cd^), /tmp/claude-0/s/063964463969/scratchpad/unit-07/readers3/breaker/planted (copies of real boards with one form planted). Nothing in /home/user/epu- was changed (git status empty, HEAD 18ba6cd)."
+ }
+}

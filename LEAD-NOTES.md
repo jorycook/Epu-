@@ -1497,3 +1497,24 @@ Usage at 11:46 UTC: ≈ 461 of ≈ 583 units (out 3.88 M, cw 12.72 M, cr 568.9 M
   When done: fix what is confirmed (tool: re-prove with sets.mjs + probes + real run), commit, push.
 - Still running: unit 8's writing wf_c5d8bff7-1ea (epu-u6), group P wf_17735a82-cec (epu-iP).
 - epua-design is one commit ahead of units-6-8 again (18ba6cd): merge into units-6-8 AFTER unit 8's workflow ends.
+
+## 29 Dec 21:40 UTC — CHECKERS ROUND 3 DONE; 2bd2133 PUSHED; GROUP M LAUNCHED (wf_61b35e65-d46, task w1eajh57q)
+- Round 3 (wf_bbcc2a5d-1d9; reports: unit-07/readers3/reports.json, keys tool / notes).
+  NOTES: 53 of 55 new statements recounted, 51 true, 2 loose -> reworded in 2bd2133 (+3 «true under one reading»).
+  TOOL (smoke-boards walk): right on the 43 boards (504 holes, 435 outside = Chromium; 550 occurrences / 476), but
+  (T10) the unwritten-day run never depends on the lang check on real boards (titles are printed through a loop:
+  <sc-for list="{{ noneSegs }}" as="tx"><sc-if value="{{ tx.gn }}"><span lang="gn">{{ tx.t }}</span>…), and off
+  today's markup 53 of his 150 forms are silent misses (T1..T9), 17 false alarms, 10 valid forms reported.
+  T1 (new with 18ba6cd: a raw < and a later > swallow holes) closed in 2bd2133 (walk.text.replace(/</g,' ')).
+  His bench: unit-07/readers3/breaker/ (probes.mjs, attack.mjs, attack.txt, truth.mjs, silent.mjs, planted/).
+- GROUP M = the rebuild: worklist improve-M/WORKLIST.md; script wf/improve-5.js (improve-4 + args.suites, args.tester);
+  worktree /home/user/epu-iM, branch imp-M, backup epua-wip/imp6, ports 8951-8959, dist-m.
+  M1: part «M» of check/flows-test.js: the four lesson pages of a day in preparation mark the title's Guarani (DOM).
+  M2: smoke-boards.mjs: one HTML-rule reading of the markup, nearest lang by the browser's notion, reports what it
+      cannot follow, a stored bench of forms (expectations drawn in Chromium by a script under check/), lint: no lang
+      on sc-if/sc-for, no «/>» on a non-void HTML element outside svg/math.
+  M3: notes. Light suites only (no whole flows). Resume: scriptPath wf/improve-5.js + same args + resumeFromRunId.
+  MERGE: M touches check/flows-test.js (own part + header), tools/, README, brief/ -> merge into epua-design after
+  P and unit 8 or before, whichever is ready; flows-test.js header lists will conflict lightly with P's part.
+- FOUR workflows have run today; running now: unit 8 (wf_c5d8bff7-1ea), P (wf_17735a82-cec), M (wf_61b35e65-d46).
+- Usage at 20:5x UTC 29 Dec: week ≈ 775 units before round 3 (+≈ 58 for round 3). No wall seen.

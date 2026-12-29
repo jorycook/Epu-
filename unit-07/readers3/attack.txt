@@ -1,0 +1,150 @@
+c1-nearest [valid] a:in/in/in b:OUT/OUT/OUT c:in/in/in d:OUT/OUT/OUT | pairs | same
+c1-lang-is-hole [valid] a:in/in/in b:OUT/OUT/in | pairs | same | app:FALSE ALARM b
+c2-own-name-inside [valid] a:in/in/in b:in/in/in c:OUT/OUT/OUT | pairs | same
+c3-void-inside-gn [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+c3-void-with-gn [valid] a:OUT/OUT/OUT b:OUT/OUT/OUT | pairs | same
+c3-void-with-slash [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+c3-svg-self-closed [valid] a:in/in/in b:OUT/OUT/OUT c:OUT/OUT/OUT | pairs | same
+c4-comment [valid] a:OUT/OUT/OUT b:in/in/in c:OUT/OUT/OUT | pairs | same
+c5-left-open [slip] a:in/in/in b:OUT/OUT/OUT | REPORTED </div> | same
+c5-end-too-many [slip] a:in/in/in b:OUT/OUT/OUT | REPORTED </div> | same
+p-in-p-left-open [slip] a:in/OUT/OUT b:in/OUT/OUT | REPORTED <p> | MISS a, MISS b
+p-in-p-both-closed [slip] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+div-in-p [slip] a:in/in/in b:in/OUT/OUT c:in/OUT/OUT d:OUT/OUT/OUT | pairs | MISS b, MISS c
+ul-in-p [slip] a:in/in/in b:in/OUT/OUT c:in/OUT/OUT d:OUT/OUT/OUT | pairs | MISS b, MISS c
+div-in-span-in-p [slip] a:in/in/in b:in/OUT/OUT c:in/OUT/OUT d:OUT/OUT/OUT | pairs | MISS b, MISS c
+div-in-strong-in-p [slip] a:in/in/in b:in/in/in c:in/in/in d:OUT/OUT/OUT | pairs | same
+figure-in-p [slip] a:in/in/in b:in/OUT/OUT c:in/OUT/OUT | pairs | MISS b, MISS c
+h2-in-p [slip] a:in/in/in b:in/OUT/OUT c:in/OUT/OUT | pairs | MISS b, MISS c
+li-after-li [valid] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | REPORTED </ul> | MISS b
+li-closed (control) [valid] a:in/in/in b:OUT/OUT/OUT c:OUT/OUT/OUT | pairs | same
+td-after-td [valid] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | REPORTED </table> | MISS b
+option-after-option [valid] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | REPORTED </select> | MISS b
+dd-after-dt [valid] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | REPORTED </dl> | MISS b
+rt-left-open [valid] a:in/in/in b:OUT/OUT/OUT c:OUT/OUT/OUT | REPORTED </ruby> | same
+p-left-open-in-div [valid] a:in/in/in b:OUT/OUT/OUT | REPORTED </div> | same
+h2-in-h1 [slip] a:in/in/in b:in/OUT/OUT c:in/OUT/OUT d:OUT/OUT/OUT | pairs | MISS b, MISS c
+a-in-a [slip] a:in/in/in b:in/OUT/OUT c:in/OUT/OUT d:OUT/OUT/OUT | pairs | MISS b, MISS c
+button-in-button [slip] a:in/in/in b:in/OUT(div in)/OUT c:in/OUT(div in)/OUT d:OUT/OUT/OUT | pairs | MISS b, MISS c | tpl≠div
+button-in-a (the brief names it) [slip] a:in/in/in b:in/in/in c:in/in/in d:OUT/OUT/OUT | pairs | same
+form-in-form [hostile] a:in/in/in b:in/in/in c:in/OUT/OUT d:OUT/OUT/OUT | pairs | MISS c
+text-in-table [slip] a:in/OUT/OUT b:in/in/in c:OUT/OUT/OUT | pairs | MISS a
+div-in-table [slip] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+tr-at-the-top [slip] a:in/in(div OUT)/in b:OUT/OUT/OUT | pairs | same | tpl≠div
+body-tag [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+stray-span-end [slip] a:in/in/in b:in/in/in c:OUT/OUT/OUT | REPORTED </span> | same
+stray-p-end [slip] a:in/in/in b:in/in/in c:OUT/OUT/OUT | REPORTED </p> | same
+stray-br-end [slip] a:in/in/in b:in/in/in c:OUT/OUT/OUT | REPORTED </br> | same
+stray-end-first [slip] a:in/in/in b:OUT/OUT/OUT | REPORTED </div> | same
+void-with-end-tag [slip] a:in/in/in b:OUT/OUT/OUT | REPORTED </input> | same
+end-tag-pops-two [slip] a:in/in/in b:in/in/in c:in/in/in d:OUT/OUT/OUT | REPORTED </div> </span> | same
+b-i-crossed [slip] a:in/in/in b:in/in/in c:OUT/OUT/OUT d:OUT/OUT/OUT | REPORTED </b> </i> | same
+gt-in-value-before-lang-gn [valid] a:OUT/in/in b:OUT/OUT/OUT | pairs | FALSE ALARM a
+gt-in-value-before-lang-es [valid] a:in/in/in b:in/OUT/OUT c:in/in/in | pairs | MISS b
+gt-in-value-after-lang [valid] a:in/in/in b:OUT/OUT/OUT c:in/in/in | pairs | same
+arrow-in-aria-label-before-lang-es [valid] a:in/in/in b:in/OUT/OUT c:in/in/in | pairs | MISS b
+lt-tag-in-value-before-lang-es [valid] a:in/in/in b:in/OUT/OUT c:in/in/in | pairs | MISS b
+end-tag-in-value [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+slash-gt-in-value [valid] a:in/OUT/OUT b:OUT/OUT/OUT | REPORTED </span> | MISS a
+value-holds-lang-gn [hostile] a:in/OUT/OUT b:in/OUT/OUT | pairs | MISS a, MISS b
+value-holds-lang-es [hostile] a:OUT/in/in | pairs | FALSE ALARM a
+upper-case-gn [slip] a:OUT/in/in b:OUT/OUT/OUT | pairs | FALSE ALARM a
+upper-case-es-in-gn [slip] a:in/in/in b:in/OUT/OUT | pairs | MISS b
+capital-Lang-es-in-gn [slip] a:in/OUT/OUT | pairs | MISS a
+upper-case-tags-only [slip] a:OUT/OUT/OUT b:in/in/in c:OUT/OUT/OUT | pairs | same
+single-quotes [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+no-quotes [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+spaces-round-equals [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+newlines-in-tag [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+lang-GN [valid] a:in/OUT/OUT | pairs | MISS a
+lang-gn-PY [valid] a:OUT/OUT/OUT | pairs | same
+lang-empty-in-gn [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+lang-with-spaces [slip] a:in/OUT/OUT b:in/OUT/OUT | pairs | MISS a, MISS b
+lang-with-no-value-in-gn [slip] a:OUT/OUT/OUT b:in/OUT/OUT | pairs | MISS b
+xml-lang-in-html [slip] a:OUT/OUT/OUT b:in/in/in | pairs | same
+xml-lang-in-svg [valid] a:OUT/OUT/OUT b:in/in/in | pairs | same
+no-space-before-lang-es [slip] a:in/in/in b:in/OUT/OUT | pairs | MISS b
+no-space-before-lang-gn [slip] a:OUT/in/in | pairs | FALSE ALARM a
+slash-before-lang-es [hostile] a:in/in/in b:in/OUT/OUT | pairs | MISS b
+lang-twice [slip] a:OUT/OUT/OUT b:in/in/in | pairs | same
+unquoted-with-quote-in-it [hostile] a:in/OUT/OUT | pairs | MISS a
+lang-by-entity [hostile] a:OUT/in/in b:OUT/OUT/OUT | pairs | FALSE ALARM a
+data-lang-hreflang [valid] a:OUT/OUT/OUT | pairs | same
+lang-after-hole-in-style [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+hole-in-value-after-gt [valid] a:in/-/- | pairs | same
+comment-closed-at-once [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+comment-closed-by-bang [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+comment-three-dashes [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+comment-never-ends [slip] a:in/in/in b:OUT/-/- c:OUT/-/- | pairs | FALSE ALARM b, FALSE ALARM c
+comment-with-gt-then-hole [valid] a:in/-/- b:OUT/OUT/OUT | pairs | same
+comment-in-comment [slip] a:OUT/OUT/OUT b:OUT/OUT/OUT | pairs | same
+processing-instruction [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+doctype-inside [hostile] a:in/in/in b:OUT/OUT/OUT | pairs | same
+cdata-in-html [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+cdata-in-svg-holds-tags [hostile] a:in/OUT/OUT | pairs | MISS a
+cdata-in-svg-holds-end-tag [hostile] a:OUT/in/in b:OUT/OUT/OUT | REPORTED </text> | FALSE ALARM a
+comment-start-in-value [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+comment-start-in-style [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+html-tag-inside-svg [slip] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | pairs | MISS b
+div-inside-svg [slip] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+foreignObject [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+foreignObject-self-closed-div [slip] a:in/OUT/OUT | pairs | MISS a
+tspan-self-closed [valid] a:in/in/in b:in/in/in c:OUT/OUT/OUT | pairs | same
+path-not-closed [slip] a:in/in/in b:OUT/OUT/OUT | REPORTED </svg> | same
+shape-outside-svg-self-closed [slip] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | pairs | MISS b
+svg-root-self-closed [valid] a:OUT/OUT/OUT | pairs | same
+svg-title-desc [valid] a:in/in/in b:in/in/in c:OUT/OUT/OUT | pairs | same
+svg-lower-case-foreignobject [slip] a:in/in/in b:OUT/OUT/OUT | pairs | same
+math [valid] a:in/in/in b:in/in/in c:OUT/OUT/OUT | pairs | same
+math-self-closed-with-lang [valid] a:OUT/OUT/OUT | pairs | same
+div-inside-math [slip] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | pairs | MISS b
+self-closed-div-gn [slip] a:OUT/in/in | pairs | FALSE ALARM a
+self-closed-p-gn [slip] a:OUT/in/in | pairs | FALSE ALARM a
+self-closed-span-es-in-gn [slip] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | pairs | MISS b
+self-closed-rule-in-gn [slip] a:in/in/in b:in/in/in c:OUT/in/in | pairs | FALSE ALARM c
+self-closed-rule-in-es-in-gn [slip] a:in/in/in b:in/OUT/OUT c:OUT/in/in | pairs | MISS b, FALSE ALARM c
+self-closed-span-in-es-in-gn [slip] a:in/in/in b:in/OUT/OUT c:OUT/OUT/OUT | pairs | MISS b
+template-gn [valid] a:in/OUT/- b:OUT/OUT/OUT | pairs | MISS a
+template-inside-gn [valid] a:in/OUT/- b:in/in/in | pairs | MISS a
+script-with-lt [valid] a:in/in/in b:OUT/OUT/OUT | REPORTED </script> | same
+script-with-hole [valid] a:OUT/OUT/- b:OUT/OUT/OUT | pairs | same | app:FALSE ALARM a
+style-with-lt [valid] a:in/in/in b:OUT/OUT/OUT | REPORTED </style> | same
+style-with-hole [valid] a:OUT/OUT/- b:OUT/OUT/OUT | pairs | same | app:FALSE ALARM a
+style-comment-holds-tags [valid] a:OUT/OUT/OUT b:OUT/OUT/OUT | REPORTED </style> </div> | same
+textarea-holds-tags [slip] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+textarea-gn [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+title-holds-tags [hostile] a:in/OUT/OUT | pairs | MISS a
+xmp [hostile] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+plaintext [hostile] a:in/in/in b:in/in/in c:OUT/in/in | REPORTED </div> | FALSE ALARM c
+noscript [hostile] a:in/in(div OUT)/in b:OUT/OUT/OUT | pairs | same
+span-in-select [hostile] a:in/in/in | pairs | same
+lang-on-sc-if [slip] a:in/in/OUT b:OUT/OUT/OUT | pairs | same | app:MISS a
+lang-on-sc-for [slip] a:in/in/OUT b:OUT/OUT/OUT | pairs | same | app:MISS a
+lang-es-on-sc-if-in-gn [slip] a:OUT/OUT/in | pairs | same | app:FALSE ALARM a
+sc-if-self-closed [slip] a:in/in/in b:in/in/in c:OUT/OUT/OUT | pairs | same
+sc-if-self-closed-in-es-in-gn [slip] a:in/in/in b:in/in/in | pairs | same
+sc-for-self-closed [slip] a:in/in/in b:in/in/in c:OUT/OUT/OUT | pairs | same
+dc-import-self-closed [slip] a:in/in/in b:in/in/- c:OUT/OUT/OUT | pairs | same
+dc-import-with-text [slip] a:OUT/OUT/- b:OUT/OUT/OUT | pairs | same | app:FALSE ALARM a
+sc-if-left-open [slip] a:in/in/in b:OUT/OUT/OUT | REPORTED </div> | same
+helmet [valid] a:in/in/in b:OUT/OUT/OUT | pairs | same
+hole-cut-by-tags [slip] b:OUT/-/- | pairs | FALSE ALARM b
+hole-cut-by-comment [slip] a:OUT/-/- | pairs | FALSE ALARM a
+hole-cut-by-stray-end-tag [slip] a.t:-/OUT/OUT | REPORTED </span> | MISS a.t
+hole-by-entities [hostile] a.t:-/OUT/OUT b:-/OUT/OUT | pairs | MISS a.t, MISS b
+hole-not-a-dotted-path [slip] (b):-/-/OUT a[0]:-/-/OUT c.0:OUT/OUT/OUT | pairs | same | app:MISS (b), app:MISS a[0]
+hole-made-by-taking-gn-out [hostile] a:OUT/in/in | pairs | FALSE ALARM a
+lt-in-text-before-hole [slip] a:-/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+lt-in-text-then-gt-in-text [slip] a:in/OUT/OUT b:in/OUT/OUT c:OUT/OUT/OUT | pairs | MISS a, MISS b
+ascii-arrows [slip] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+lt-gt-as-entities (control) [valid] a:OUT/OUT/OUT b:OUT/OUT/OUT | pairs | same
+gt-in-text-only (control) [valid] a:OUT/OUT/OUT b:OUT/OUT/OUT | pairs | same
+lt-in-style-then-gt-in-text [valid] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+lt-in-text-then-gt-in-value [slip] a:in/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+lt-inside-gn-then-gt-outside (control) [slip] a:OUT/OUT/OUT | pairs | same
+lt-outside-then-gn-element [slip] a:-/OUT/OUT b:OUT/OUT/OUT | pairs | MISS a
+tag-name-with-colon [hostile] a:in/in/in b:OUT/OUT/OUT | pairs | same
+keygen (void for the parser) [hostile] a:OUT/in/in b:OUT/OUT/OUT | REPORTED </div> | FALSE ALARM a
+image (made img by the parser) [hostile] a:OUT/in/in b:OUT/OUT/OUT | REPORTED </div> | FALSE ALARM a
+text-with-lt-letter [slip] a:in/in/in b:OUT/OUT/OUT | REPORTED </div> | same
+text-with-lt-digit [valid] a:-/in/in b:OUT/OUT/OUT | pairs | same
