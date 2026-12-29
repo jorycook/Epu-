@@ -533,7 +533,7 @@ question is the sheet's first page (its button, the scrim, the system's back).
 
 Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, §9.3 (all of it, incl. the fix list l).
 - A day that is not written: Teach, Compare, Build and Words (its scene) draw "En preparación" and a line that names
-  the day by its title ("«Hay, está y no hay: oĩ, ndaipóri»: todavía estamos escribiendo esta lección.", "Las palabras
+  the day by its title ("«Hay, está y no hay: oĩ, ndaipóri»: todavía estamos escribiendo esta lección.", as a day of unit 7 read before that unit was written; "Las palabras
   de «…» todavía se están escribiendo. Volvé pronto."). The title is Spanish that may quote Guarani, so the line is
   drawn in the pieces of `C.mixed`, its Guarani in `<span lang="gn">`, as on the week path. No flow of the prototype
   or the app leads to that state (the engine hands a screen written days only: `C.current`), so

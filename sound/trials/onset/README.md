@@ -19,7 +19,7 @@ on, so that they can be measured again with `tools/make-tts.py` itself. Nothing 
 | `s-start.py` | reads reports, each under a name, and the clips beside them, and prints how long the s lasts at the start of a clip, how loud it is, and the clips that begin with a voiced piece, by the cut |
 | `one-take.py` | reads reports of one take a row and prints, by first letter, the takes no recogniser writes right and the takes both write right |
 | `shipped-loudness.py` | reads a report and what `tools/make-sound.mjs` printed when it levelled the run's clips into a scratch folder, and prints, by the cut, the kept clips and those that would ship more than 2 LU from the target; with the report of the same rows before, what each of those rows had then |
-| `order-sim.py` | reads pairs of reports of the same rows and seeds, one made with `--cut pause` and one by the tool as it is, and prints by first letter how the rows would end with the onset tried first and with the pause tried first: rows left out, rows both recognisers write right, rows one writes right, takes said. It applies the tool's own rules to takes that are in the reports and runs no voice |
+| `order-sim.py` | reads pairs of reports of the same rows and seeds, one of takes after a pause only (the tool as it was before the cut) and one by the tool as it is, and prints by first letter how the rows would end with the onset tried first and with the pause tried first: rows left out, rows both recognisers write right, rows one writes right, takes said. It applies the tool's own rules to takes that are in the reports and runs no voice |
 | `second-carrier.py` | forces the onset cut after the second carrier, which no run has needed, on 16 words, two seeds each, and prints where each cut fell and what both recognisers wrote |
 
 The runs (two threads, as the trial: a different thread count gives other samples):
@@ -107,10 +107,11 @@ and which now keep the one both recognisers write right.
 
 **Which cut first (27 December 2026).** The tool tries the onset first for a short line that opens with v, g, r or s.
 Whether the cut after a pause should go first was asked of the reports that the test and the repair of that day had
-made (and one of 13 December, the broad list after a pause), without a new take: for each list a report with `--cut pause --tries 3` (the tool as it was before the cut, take
-for take) and the report of the tool as it is, the same rows and seeds. They are the broad list's 41 rows with their
+made (and one of 13 December, the broad list after a pause), without a new take: for each list a report of the tool as it was before the cut (every take after a pause, three at the
+most; `--cut pause --tries 3` with the tool as it is gives the same takes, compared row for row on the held-out list)
+and the report of the tool as it is, the same rows and seeds. They are the broad list's 41 rows with their
 own seeds and with `--seed 1000` and `--seed 2000`, the 58 held-out rows, and 14 rows that had no report before: eight
-of unit 7's nine short lines that open with one of those letters (*guampa* was not on the list) and six words that
+of unit 7's nine short lines that open with one of those letters (the unit's own *guampa* was not on that list) and six words that
 had no clip.
 
 ```
@@ -167,4 +168,6 @@ no such order: the same five takes at the most, the pause's first (pause 1, onse
 pause 3 while a recogniser writes wrong letters). Read so, no run asks for a take the reports do not hold. Another
 reading, one that gave the onset a third seed, would ask for takes that were never made. The rule of a pair's other
 word is not in the script: four of the rows have a pair key, and none of their takes was heard as the other word.
-And the figures speak of these 195 runs of 113 rows; *guampa*, which ships cut at the onset, is not among them.
+And the figures speak of these 195 runs of 113 rows. The clip of *guampa* that ships, unit 7's own row, cut at the
+onset, is not one of them; the word is, as a row of the broad list: kept at the onset with two of its three seeds and,
+with the third, after a pause, as the fifth take.

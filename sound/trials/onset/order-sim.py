@@ -1,7 +1,7 @@
 # usage: order-sim.py <tool> <group>=<report before>=<report now> …
 # What would the short lines that open with v, g, r or s end as if they were tried after a pause FIRST and at the onset second?
-# Read off the takes two reports already hold of the same rows and seeds: <report before>, the rows said with `--cut pause
-# --tries 3` (pause 1, 2, 3), and <report now>, the tool as it is. The tool's own loop is played again on them: the seeds in
+# Read off the takes two reports already hold of the same rows and seeds: <report before>, the rows said by the tool as it
+# was before the onset cut (after a pause: pause 1, 2, 3, fewer where a take was exact), and <report now>, the tool as it is. The tool's own loop is played again on them: the seeds in
 # turn, each with its first cut and then its second, until three takes are made (an onset cut that could not be made is that
 # seed's take after a pause); stop at a take both recognisers write exactly; then, only while a recogniser writes the best
 # take's letters wrong, the takes of the first three seeds that the second cut has not had. For the tool that is onset 1,
