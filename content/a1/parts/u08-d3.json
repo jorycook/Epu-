@@ -1,0 +1,314 @@
+{
+  "title": "Prohibir: ani",
+  "mission": "a1u08d3.p1.x0",
+  "grammar": {
+    "points": [
+      {
+        "id": "a1u08d3.p1",
+        "form": "Ani reju · Ani rejapo",
+        "gloss": "no vengas · no hagas",
+        "connect": [
+          { "pos": "Para prohibir no sirve nd-…-i. Se pone Ani delante, y el verbo va con re-, como cuando contás", "rule": "reju → {Ani} reju · rejapo → {Ani} rejapo" },
+          { "pos": "Ani es una palabra suelta. El resto de la frase no cambia", "rule": "{Ani} reju ko'ẽrõ. · {Ani} re'u ko kesu." },
+          { "pos": "Aunque sea para mañana, acá el verbo va sin -ta", "rule": "Rejú{ta} ko'ẽrõ. → Ani reju ko'ẽrõ." },
+          { "pos": "Sirve para frenar a alguien y también para calmarlo", "rule": "{Ani} repoko! · {Ani} rejepy'apy." }
+        ],
+        "examples": [
+          {
+            "gn": "{Ani} rejepy'apy.",
+            "es": "No te preocupes.",
+            "parts": [["ani", "no (prohíbe)"], ["rejepy'apy", "te preocupás"]]
+          },
+          {
+            "gn": "{Ani} reju ko'ẽrõ.",
+            "es": "No vengas mañana.",
+            "parts": [["ani", "no (prohíbe)"], ["reju", "venís"], ["ko'ẽrõ", "mañana"]]
+          },
+          {
+            "gn": "{Ani} repoko!",
+            "es": "¡No toques!",
+            "parts": [["ani", "no (prohíbe)"], ["repoko", "tocás"]]
+          },
+          {
+            "gn": "{Ani} re'u ko kesu.",
+            "es": "No comas este queso.",
+            "parts": [["ani", "no (prohíbe)"], ["re'u", "comés"], ["ko", "este"], ["kesu", "queso"]]
+          },
+          {
+            "gn": "Tomás: Aháta távape.\nRosa: {Ani} resẽ ko'ág̃a. Okýta.",
+            "es": "Tomás: Voy a ir al pueblo.\nRosa: No salgas ahora. Va a llover.",
+            "parts": [["aháta", "voy a ir"], ["távape", "al pueblo"], ["ani", "no (prohíbe)"], ["resẽ", "salís"], ["ko'ág̃a", "ahora"], ["okýta", "va a llover"]]
+          }
+        ],
+        "watch": {
+          "note": "El «no» de la unidad 2 solo cuenta: Nderejúi es «no venís». Para prohibir va Ani delante, y el verbo queda como cuando contás, sin nd- y sin -i.",
+          "bad": "Nderejúi!",
+          "good": "Ani reju!"
+        }
+      },
+      {
+        "id": "a1u08d3.p2",
+        "form": "Ani nderesarái · Ani pepoko · Aníke",
+        "gloss": "no te olvides · no toquen · ¡no, eh!",
+        "connect": [
+          { "pos": "Con varias personas, Ani y pe-", "rule": "Ani {pe}poko. · Ani {pe}jepy'apy." },
+          { "pos": "Con los estados de la unidad 3, los de che-, Ani y nde- o ne-: Ani ndepochy", "rule": "{nde}pochy → Ani {nde}pochy" },
+          { "pos": "Resarái, «olvidarse», es uno de esos estados: cheresarái, nderesarái. La i del final es suya: ahí no hay ningún «no»", "rule": "{nde}resarái → Ani {nde}resarái" },
+          { "pos": "Y con -ke, Aníke prohíbe con más fuerza. -ke no se lleva el acento, como en ejúke (día 2): por eso la tilde", "rule": "Ani → Aní{ke} · {Aníke} repyta okápe." }
+        ],
+        "examples": [
+          {
+            "gn": "Ani {nde}resarái.",
+            "es": "No te olvides.",
+            "parts": [["ani", "no (prohíbe)"], ["nde-", "vos: estado"], ["resarái", "olvidarse"]]
+          },
+          {
+            "gn": "Ani {pe}poko.",
+            "es": "No toquen.",
+            "parts": [["ani", "no (prohíbe)"], ["pe-", "ustedes"], ["poko", "tocar"]]
+          },
+          {
+            "gn": "Ani {nde}pochy.",
+            "es": "No te enojes.",
+            "parts": [["ani", "no (prohíbe)"], ["nde-", "vos: estado"], ["pochy", "enojo"]]
+          },
+          {
+            "gn": "{Aníke} repyta okápe.",
+            "es": "Ojo, no te quedes afuera.",
+            "parts": [["aníke", "no, eh"], ["repyta", "te quedás"], ["okápe", "afuera"]]
+          },
+          {
+            "gn": "Samanta: Moõpa oĩ che aranduka?\nRosa: {Ani} rejepy'apy. Oĩ ko'ápe.",
+            "es": "Samanta: ¿Dónde está mi libro?\nRosa: No te preocupes. Está acá.",
+            "parts": [["moõpa", "¿dónde?"], ["oĩ", "está"], ["che aranduka", "mi libro"], ["ani", "no (prohíbe)"], ["rejepy'apy", "te preocupás"], ["ko'ápe", "acá"]]
+          }
+        ],
+        "watch": {
+          "note": "Pochy es un estado, de los de che- (unidad 3): no lleva a- ni re-. Después de Ani sigue con nde-, igual que cuando contás: ndepochy.",
+          "bad": "Ani repochy.",
+          "good": "Ani ndepochy."
+        }
+      }
+    ],
+    "compare": {
+      "intro": "El mismo verbo y tres cosas distintas: contar que no, prohibir y mandar.",
+      "forms": [
+        { "form": "nderejúi", "tag": "no venís: cuenta", "mark": "dot", "gn": "{Nd}erejú{i} che rógape.", "es": "No venís a mi casa." },
+        { "form": "Ani reju", "tag": "no vengas: prohíbe", "mark": "dot", "gn": "{Ani} reju che rógape.", "es": "No vengas a mi casa." },
+        { "form": "eju", "tag": "vení: manda", "mark": "dot", "gn": "{E}ju che rógape.", "es": "Vení a mi casa." }
+      ],
+      "check": {
+        "id": "a1u08d3.c1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(Rosa tiene gripe y no quiere contagiar a Ana. Le escribe: «^No vengas^».)\nRosa: (   )!",
+        "options": ["Ani reju", "Nderejúi", "Eju"],
+        "answer": 1,
+        "why": [
+          "Ani delante, y el verbo con re-, como cuando contás: Ani reju!, «¡no vengas!».",
+          "Nderejúi lleva el «no» de la unidad 2, y ese solo cuenta: «no venís». Rosa no cuenta nada: prohíbe.",
+          "Eju manda lo contrario: «vení» (día 1). Rosa no quiere que Ana venga."
+        ]
+      }
+    },
+    "drill": [
+      {
+        "id": "a1u08d3.d1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p1",
+        "q": "(El chipá es para las visitas. Genaro estira la mano, y Ana lo frena: «^No comas^ ese chipá».)\nAna: (   ) pe chipa!",
+        "options": ["Ndere'úi", "Ani re'u", "Re'u ani", "Ani re'úi"],
+        "answer": 2,
+        "why": [
+          "Ndere'úi lleva el «no» de la unidad 2: cuenta, «no comés ese chipá». Para prohibir no sirve.",
+          "Ani delante y el verbo con re-: Ani re'u pe chipa!, «¡no comas ese chipá!».",
+          "Ani va delante del verbo, no detrás: Ani re'u.",
+          "Sobra la -i: es un resto del «no» de la unidad 2. Después de Ani el verbo queda como cuando contás: re'u."
+        ]
+      },
+      {
+        "id": "a1u08d3.d2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Qué significa",
+        "point": "p1",
+        "q": "Rosa ^tiene que salir^ esta tarde y le escribe a Ana: «_Ani reju_ ko ka'aru.» ¿Qué le dice?",
+        "options": ["No venís esta tarde.", "Vení esta tarde.", "No vengas esta tarde.", "No voy esta tarde."],
+        "answer": 3,
+        "why": [
+          "«No venís» cuenta, y sería con el «no» de la unidad 2: Nderejúi. Acá está Ani, que prohíbe.",
+          "«Vení» sería Eju, la orden del día 1. Con Ani delante, Rosa pide lo contrario.",
+          "Ani delante de reju prohíbe: Ani reju ko ka'aru, «no vengas esta tarde».",
+          "«No voy» sería con a-, de «yo», y con el «no» de la unidad 2: ndahái. Acá el verbo es reju: «vos», y «venir»."
+        ]
+      },
+      {
+        "id": "a1u08d3.d3",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(Rosa llega tarde, y Ana pone mala cara. Rosa le pide: «^No te enojes^».)\nRosa: (   ), Ana.",
+        "options": ["Ani ndepochy", "Ani repochy", "Ndepochy ani", "Ani chepochy"],
+        "answer": 1,
+        "why": [
+          "Pochy es un estado: con «vos», ndepochy. Después de Ani queda igual: Ani ndepochy, «no te enojes».",
+          "Pochy es un estado, de los de che- (unidad 3): no lleva re-. Con «vos» es ndepochy.",
+          "Ani va delante, no detrás: Ani ndepochy.",
+          "Chepochy es de «yo»: «estoy enojada». Rosa le habla a Ana: con «vos», nde-."
+        ]
+      },
+      {
+        "id": "a1u08d3.d4",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la forma",
+        "point": "p2",
+        "q": "(En el puesto de Teresa, ^dos chicos^ estiran la mano hacia la fruta. Teresa los frena: «No toquen».)\nTeresa: (   )!",
+        "options": ["Ani repoko", "Ani repokokuéra", "Ani pepokói", "Ani pepoko"],
+        "answer": 4,
+        "why": [
+          "Con re- le hablás a una sola persona: «no toques». Los chicos son dos: pe-.",
+          "-kuéra hace el plural de los nombres, como en mitãnguéra, no el del verbo. A cuántos les hablás lo dice el principio: pe-, como en el día 1.",
+          "Sobra la -i del «no» de la unidad 2: después de Ani el verbo va sin ella.",
+          "Son varios: Ani y el verbo con pe-. Ani pepoko!, «¡no toquen!»."
+        ]
+      },
+      {
+        "id": "a1u08d3.d5",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la oración",
+        "point": "p1",
+        "join": "sentence",
+        "before": "(Genaro tiene que estudiar y se pone a charlar con Tomás. Ana lo frena.)\nAna: Genaro,",
+        "after": "Tomás ndive.",
+        "tiles": ["ani", "reñe'ẽ"],
+        "bank": [1, 0],
+        "hint": "Primero la palabra que prohíbe. Después el verbo, con re-.",
+        "full": "(Genaro tiene que estudiar y se pone a charlar con Tomás. Ana lo frena.)\nAna: Genaro, {ani} reñe'ẽ Tomás ndive.",
+        "es": "Ana: Genaro, no hables con Tomás.",
+        "explain": "Ani va delante del verbo, y el verbo queda con re-, como cuando contás: reñe'ẽ, «hablás». Ani reñe'ẽ Tomás ndive, «no hables con Tomás»."
+      },
+      {
+        "id": "a1u08d3.d6",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la palabra",
+        "point": "p2",
+        "join": "word",
+        "before": "(Ya es de noche y Tomás sigue en la vereda. Rosa se pone seria.)\nRosa: ",
+        "after": " repyta okápe, Tomás!",
+        "tiles": ["ani", "ke"],
+        "bank": [1, 0],
+        "hint": "Primero la palabra que prohíbe. El final que la carga va pegado, al último.",
+        "full": "(Ya es de noche y Tomás sigue en la vereda. Rosa se pone seria.)\nRosa: Aní{ke} repyta okápe, Tomás!",
+        "es": "Rosa: ¡Ojo, no te quedes afuera, Tomás!",
+        "explain": "Ani + -ke = Aníke: prohíbe con más fuerza, «no…, eh». -ke no se lleva el acento, como en ejúke (día 2): queda en la i de Ani, que ya no es la última vocal, y por eso se escribe í."
+      }
+    ],
+    "exam": [
+      {
+        "id": "a1u08d3.e1",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la frase",
+        "point": "p1",
+        "q": "Tomás no quiere pasar delante del perro del vecino. Rosa lo calma: _No tengas miedo_. ¿Cómo lo dice?",
+        "options": ["Rekyhyje.", "Akyhyje.", "Ani rekyhyje.", "Ani rejepy'apy."],
+        "answer": 3,
+        "explain": "Ani delante y el verbo con re-: Ani rekyhyje, «no tengas miedo». Es el akyhyje de la unidad 3. Rekyhyje, sin Ani, cuenta: «tenés miedo». Akyhyje es de «yo»: «tengo miedo». Y Ani rejepy'apy es otra cosa: «no te preocupes»."
+      },
+      {
+        "id": "a1u08d3.e2",
+        "kind": "choice",
+        "area": "grammar",
+        "label": "Elegí la frase",
+        "point": "p2",
+        "q": "Tania tiene que llamar a su abuela a la tarde. Ana le pide: _No te olvides_. ¿Cómo lo dice?",
+        "options": ["Nderesarái.", "Ani nderesarái.", "Ani reresarái.", "Ani cheresarái."],
+        "answer": 2,
+        "explain": "Resarái es un estado, de los de che-: con «vos», nderesarái, y después de Ani queda igual: Ani nderesarái, «no te olvides». Nderesarái, sin Ani, cuenta: «te olvidás». Reresarái no existe: un estado no lleva re-. Y cheresarái es de «yo»: «me olvido»."
+      },
+      {
+        "id": "a1u08d3.e3",
+        "kind": "build",
+        "area": "grammar",
+        "label": "Armá la oración",
+        "point": "p2",
+        "join": "sentence",
+        "before": "(Los chicos no encuentran la pelota y se ponen tristes. Susana los calma: «No se preocupen».)\nSusana: Mitãnguéra,",
+        "after": ".",
+        "tiles": ["ani", "pejepy'apy"],
+        "bank": [1, 0],
+        "full": "(Los chicos no encuentran la pelota y se ponen tristes. Susana los calma: «No se preocupen».)\nSusana: Mitãnguéra, ani pejepy'apy.",
+        "es": "Susana: Chicos, no se preocupen.",
+        "explain": "Ani va delante, y como Susana les habla a varios, el verbo lleva pe-: ani pejepy'apy, «no se preocupen». A una sola persona le diría Ani rejepy'apy."
+      }
+    ]
+  },
+  "words": {
+    "es": "Antes del paseo de la escuela",
+    "intro": "Mañana Tania se va de paseo con la escuela. Ana, su mamá, le repite todo lo que no tiene que hacer y lo que no se tiene que olvidar. Tocá cada palabra.",
+    "sound": {
+      "focus": "Las mayúsculas: Ani, Che, Mba'e",
+      "letters": ["A", "Ch", "Mb", "Nd", "Ñ", "G̃"],
+      "note": "La frase empieza con mayúscula, como en castellano. En las letras de dos signos solo se agranda el primero: Che, Mba'e, Nde. La ~ y la tilde no se pierden: Ñande, Óga. Los pares de hoy son palabras para contrastar.",
+      "pairs": [
+        ["Ani", "no (prohíbe)", "Che", "yo"],
+        ["Mba'e", "cosa", "Nde", "vos"],
+        ["Ñande", "nosotros (con vos)", "Óga", "casa"]
+      ]
+    },
+    "words": [
+      { "id": "ajepyapy", "gn": "ajepy'apy", "es": "me preocupo", "parts": [["a-", "yo"], ["jepy'apy", "preocuparse"]], "note": "De acá sale Ani rejepy'apy. Lleva puso entre la y y la a. El puso nunca abre una palabra: por eso no tiene mayúscula." },
+      { "id": "cheresarai", "gn": "cheresarái", "es": "me olvido", "parts": [["che-", "yo: estado"], ["resarái", "olvidarse"]], "note": "Un estado, como chekane'õ (unidad 3): con «vos», nderesarái. Si decís de qué te olvidás, esa palabra lleva -gui, «de»." },
+      { "id": "opoko", "gn": "opoko", "es": "toca", "parts": [["o-", "él, ella"], ["poko", "tocar"]], "note": "De acá sale Ani repoko!, «¡no toques!». Si nombrás lo que se toca, lleva rehe detrás: eso queda para más adelante." },
+      { "id": "osapukai", "gn": "osapukái", "es": "grita", "parts": [["o-", "él, ella"], ["sapukái", "gritar"]], "note": "Con tilde en la a: o-sa-pu-KÁI, como en apurahéi (unidad 4). «Grito» es asapukái." },
+      { "id": "omombo", "gn": "omombo", "es": "tira, arroja", "parts": [["o-", "él, ella"], ["mombo", "tirar"]], "note": "Omombo yty: «tira basura». La mb es una sola letra: o-mo-MBO." },
+      { "id": "yty", "gn": "yty", "es": "basura", "note": "Dos veces la y, la sexta vocal. La fuerte es la última: y-TY." },
+      { "id": "aheja", "gn": "aheja", "es": "dejo", "parts": [["a-", "yo"], ["heja", "dejar"]], "note": "La orden es eheja, «dejá». Y para prohibir, Ani reheja: «no dejes»." },
+      { "id": "japu", "gn": "japu", "es": "mentira", "note": "Aníke ndejapu: «no mientas, eh». Va como los estados: con nde-, no con re-." }
+    ],
+    "spell": ["ajepyapy", "cheresarai", "osapukai", "yty"],
+    "check": {
+      "id": "a1u08d3.k1",
+      "kind": "choice",
+      "area": "vocab",
+      "label": "Cómo se escribe",
+      "q": "Tania copia cuatro frases en su cuaderno. Solo una _empieza_ con la mayúscula bien puesta. ¿Cuál?",
+      "options": ["MBa'épa re'u?", "mba'épa reipota?", "CHe ajepy'apy.", "Mba'épa rejapo?"],
+      "answer": 4,
+      "explain": "La frase empieza con mayúscula, y en las letras de dos signos solo se agranda el primero: Mba'épa rejapo? En MBa'épa re'u? están agrandados los dos signos de la mb. En mba'épa reipota? falta la mayúscula. Y en CHe ajepy'apy sobra la H grande: se escribe Che."
+    }
+  },
+  "skill": {
+    "kind": "reading",
+    "es": "El mensaje de Ana antes del paseo",
+    "ask": "¿De qué no se tiene que olvidar Tania?",
+    "seconds": 60,
+    "passage": "Tania, che memby:\nAni resẽ okápe pyhare.\nAni rekyhyje ha ani rejepy'apy.\nAni nderesarái: ^ehenói nde jarýipe^.\nEñangarekóke ha evy'áke! Nde sy",
+    "strategy": "Las líneas que empiezan con Ani prohíben algo. Buscá la que habla de olvidarse y mirá qué viene después de los dos puntos. Una ayuda: ehenói es la orden de ahenói, «llamo» (unidad 5).",
+    "item": {
+      "id": "a1u08d3.r1",
+      "kind": "choice",
+      "area": "reading",
+      "label": "Buscar el dato",
+      "q": "¿De qué no se tiene que olvidar Tania?",
+      "options": ["De llamar a su mamá.", "De salir afuera a la noche.", "De llamar a su abuela.", "De cuidar a su abuela."],
+      "short": ["Llamar a su mamá", "Salir a la noche", "Llamar a su abuela", "Cuidar a su abuela"],
+      "answer": 3,
+      "why": [
+        "Nde sy, «tu mamá», es la firma: Ana es la que escribe. A quien hay que llamar es a nde jarýi, «tu abuela».",
+        "Es al revés: Ani resẽ okápe pyhare prohíbe salir afuera de noche.",
+        "Después de Ani nderesarái, «no te olvides», viene de qué: ehenói nde jarýipe, «llamá a tu abuela».",
+        "Eñangarekóke es «cuidate»: Ana le pide a Tania que se cuide ella. Con la abuela el verbo es ehenói, «llamá»."
+      ],
+      "explain": "Casi todo el mensaje son prohibiciones, con Ani delante. Ani resẽ okápe pyhare: «no salgas afuera de noche». Ani rekyhyje ha ani rejepy'apy: «no tengas miedo y no te preocupes». La última trae un encargo: Ani nderesarái: ehenói nde jarýipe, «no te olvides: llamá a tu abuela». Al final Ana se despide con -ke, como en el día 2: Eñangarekóke ha evy'áke!, «¡cuidate y que la pases bien!»."
+    }
+  }
+}
