@@ -536,8 +536,15 @@ Loop rules: $N/Y2 §1.2 transition table, §2 shared look, §3 item mechanics, �
   the day by its title ("«Hay, está y no hay: oĩ, ndaipóri»: todavía estamos escribiendo esta lección.", as a day of unit 7 read before that unit was written; "Las palabras
   de «…» todavía se están escribiendo. Volvé pronto."). The title is Spanish that may quote Guarani, so the line is
   drawn in the pieces of `C.mixed`, its Guarani in `<span lang="gn">`, as on the week path. No flow of the prototype
-  or the app leads to that state (the engine hands a screen written days only: `C.current`), so
-  `tools/smoke-boards.mjs` stands each board once on such a day and stops a line that prints its Guarani as plain text.
+  or the app leads to that state (the engine hands a screen written days only: `C.current`), so three checks guard
+  it, each for its part. `tools/smoke-boards.mjs` stands each board once on such a day and stops one that prints the
+  title's Guarani through a plain hole, outside `lang="gn"`; it reads the markup without drawing it and leaves a
+  loop's own holes out, so it does not see the pieces themselves. `tools/lint-board.mjs` stops a `lang` on `<sc-if>`,
+  `<sc-for>` or any other tag for which the app draws no element, where the mark would be lost. Part M of
+  `check/flows-test.js` draws the pages in the built app, these four boards (Build from the canvas's file: the app
+  has no such screen) and the day's page (Today, whose `<h1>` is the title in the same pieces), on every such day of
+  a level served as if nothing of it were written, and asks the browser whether each Guarani piece stands in Guarani
+  and the Spanish round it does not.
 - Teach: opened for a review day, which has no points (the day page leads to Compare there, so only a kept link gets
   here): a card with the day's kicker, «Hoy no hay reglas nuevas» as the screen's `<h1>`, a line and "Comparar".
   Otherwise: form h1 in Andika 700 34px with `lang="gn"`; "Cómo se forma" rows (pos stacked above the rule when longer than ~12

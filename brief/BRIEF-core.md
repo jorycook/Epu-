@@ -44,6 +44,7 @@ board named in your spec and do what it does.
 - Events: `onClick="{{ fn }}"`, `onPointerDown`, `onInput`, … (JSX camelCase, whole value). No global keydown handlers.
 - All UI is `<x-dc>` markup. Never build UI in script (`innerHTML`, `appendChild`, `document.createElement` for UI).
 - Close every non-void element; quote every attribute. `class`→`className` and `for`→`htmlFor` are mapped for you.
+  A slash closes nothing on an HTML tag: `<div … />` stays open and takes in what follows (it closes only inside `<svg>`; `tools/lint-board.mjs` stops it).
 - `data-props` is single-quoted JSON: escape `&` as `&amp;`, a literal `'` as `&#39;`, `"` inside strings as `\"`.
   Declare every callback/object prop with `{"editor": null}` and always `"$preview":{"width":390,"height":844}`.
   Tweaks are levers, not copy: declare almost none.
@@ -56,6 +57,7 @@ board named in your spec and do what it does.
 - Accessibility as drawn: real `<button>`, `<a href>`, `<input>` with a `<label>`; `aria-label` on icon-only buttons;
   `aria-pressed` on toggles; `role="dialog" aria-modal="true"` on sheets; touch targets at least 44 px; text contrast 4.5:1
   (3:1 from 24 px). `lang="es"` on the root document; wrap Guarani in `<span lang="gn">` (Guarani text blocks: `lang="gn"` on the container).
+  Put `lang` on an element: on `<sc-if>`, `<sc-for>` or `<dc-import>` the app draws no element and the mark is lost (`tools/lint-board.mjs` stops it).
 - One `<h1>` in every state of a screen, before any other heading: the screen's title as it is drawn (Main's unit title,
   Drill's "PRÁCTICA", the Exam band's title) with `margin: 0` and its own size and weight, or, where the screen draws
   no title (Escribir's round), one kept for screen readers with the 1-px clip recipe of the live regions. The app gives

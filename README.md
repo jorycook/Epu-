@@ -20,7 +20,7 @@ native speaker's check.
 |---|---|
 | `project/` | The canvas's files: 43 boards (`*.dc.html`), the index (`canvas.json`) and the shared scripts. `gn-course.js` is the course engine (the counterpart of Yaoki's `course.js`, as `window.gnCourse`); `gn-course-a1.js` … `gn-course-c2.js` are the six levels' data, made from `content/`; `gn-extra.js` holds the placement check, the A1 level exam, the reader's text and the typing and speaking lists; `gn-spell.js` is the spelling helper (the letters of the alphabet, the keys a word needs, why a typed letter is off); `gn-sound.js` is Yaoki's sound player under new names. |
 | `content/` | The course as data. `levels.json` is the syllabus of all six levels (52 units, the title of every study day and, for the units written, each day's sound focus). `a1/parts/` holds A1 units 1 to 7 day by day, each with its week test (`u01-d1.json` … `u07-test.json`); `a1/u01.json` … `a1/u07.json` are the units assembled from them; `extra/` holds the extras. |
-| `tools/` | `build-course.mjs` checks the content and writes the level files; `assemble-unit.mjs` merges a unit's day files; `lint-board.mjs` checks a board for the format rules that fail silently (and that it declares the brief's keyframes as the brief gives them: in the app one style sheet holds every board's); `smoke-boards.mjs` runs each board's logic against the engine and the data, the way the canvas and the prototype call it, without rendering, and once more on a day that is not written yet (a state no flow of the app reaches), where a line that names the day must not print its Guarani as plain text; `blind-export.mjs` exports every question without its answer for a blind solver; `sound-list.mjs`, `make-sound.mjs` and `make-tts.py` are the sound path (see Sound). |
+| `tools/` | `build-course.mjs` checks the content and writes the level files; `assemble-unit.mjs` merges a unit's day files; `lint-board.mjs` checks a board for the format rules that fail silently (and that it declares the brief's keyframes as the brief gives them: in the app one style sheet holds every board's; and that no `lang` stands on a tag for which the app draws no element, and no slash on an HTML tag that can hold something); `smoke-boards.mjs` runs each board's logic against the engine and the data, the way the canvas and the prototype call it, without rendering, and once more on a day that is not written yet (a state no flow of the app reaches), where a line that names the day must not print its Guarani as plain text; `board-markup.mjs` is the reading of a board's markup that those two share (see Build and check); `blind-export.mjs` exports every question without its answer for a blind solver; `sound-list.mjs`, `make-sound.mjs` and `make-tts.py` are the sound path (see Sound). |
 | `sound/` | The clip lists: `A1/manifest.json` (every clip the course needs, by key, with its text, voice, place and recording order; read by the tools and the studio) and `A1/lista.csv` (the same, for a spreadsheet). `A1/voz/` holds the synthetic voice's takes for A1 units 1 to 7: 823 clips as FLAC, the seed of each and what two speech recognisers heard of it, and in `left-out/` 82 clips kept for a native listener, every recording that stays silent, one word in two takes (CC BY-NC 4.0, non-commercial; see Sound). `VOICE.md` is the record of that voice, `respell.json` how it is given Spanish names and numbers, `silent.json` what it must not say. A person's recordings will not live in the repository: `make-sound.mjs` turns either kind into `project/gn-sound-*.js`. |
 | `brief/` | The design brief the boards were built from: `BRIEF-core.md` (format, wiring, typefaces, tokens, engine, content shape), `BRIEF-design.md` (language, look, mascot, the verified Guarani glossary), `BOARDS.md` (every board's spec), `CONTENT-BRIEF.md` (how the lessons are written), the font link, and `mascot/` (Kaguare's final art: `SPEC.md`, `spec.json` with every SVG, and `sheet.png`). |
 | `notes/` | The research the design rests on. Y1 to Y5 map the Yaoki suite (plan and engine, the lesson loop, skills and tests, the satellites, platform and brand). G1 to G8 are the Guarani research, with a source and a confidence mark on every claim: sounds, spelling, fonts and keyboards; a verified grammar reference; learners and prior art; data, audio and licences; culture, naming and UI words; the CEFR and the level exam; the six-level syllabus; and G8, the second mascot (Kaguare: which anteater, its names, three slang screens). |
@@ -37,7 +37,8 @@ node tools/assemble-unit.mjs a1 2      # merge one unit's day files into its uni
 node tools/build-course.mjs            # check every content file and write project/gn-course-*.js and gn-extra.js
 node tools/build-course.mjs --check    # check only
 node tools/lint-board.mjs project/*.dc.html
-node tools/smoke-boards.mjs            # every board, alone, inside the prototype with a fresh state, with the sample state, on a day that is not written yet, and in each moment another board imports it with
+node tools/smoke-boards.mjs            # every board, alone, inside the prototype with a fresh state, with the sample state, on a day that is not written yet, and in each moment another board imports it with; then the reading of markup against check/lang-bench.json
+node check/lang-bench.mjs              # the reading of markup against Chromium and the app's runtime (needs Playwright, and npm install in epua-app; --write draws check/lang-bench.json again, --list says what becomes of each form)
 ```
 
 The build stops a file that is not in Unicode NFC, writes the puso as anything but the apostrophe U+0027, carries a
@@ -53,6 +54,19 @@ day's two: the points were read, question by question, and are not proven. Ids c
 next in turn, with and without a review waiting, on one session a day and on two, without a mission and with the
 mission's row of a day sealed today, of the week on show and of the week before), and fails when a day's title
 would leave a day of the week without its name: a title written later cannot cost a day its name unseen.
+
+`tools/board-markup.mjs` is the one reading of a board's markup behind the smoke test's check of `lang="gn"` and
+behind two rules of the lint. It follows a closed list of tags as a browser does (the nearest `lang` above a hole
+decides, and Guarani is what Chromium's `:lang(gn)` takes for it) and reports, by tag and line, what it cannot follow:
+a tag that is not in its list, a tag left open, a slash that closes nothing, a block inside `<p>`. The smoke test
+fails such a board rather than guess under which `lang` a hole is printed. The reading is held to
+`check/lang-bench.json`: some hundreds of pieces of markup (`check/lang-forms.mjs`), each with the elements Chromium
+builds from it and what the app's runtime draws. `smoke-boards.mjs` compares the reading's answers with that file on
+every plain run, with no browser. `check/lang-bench.mjs` draws the pieces again in Chromium, tries every tag of the
+list in every place the list allows, and compares the 43 boards hole by hole with the elements Chromium builds. A tag
+that a board comes to use is one word in the list, and that script says whether its rule holds. The static run stands
+on one day and does not see a loop's own holes, which is how the line that names a day in preparation is drawn: those
+pages are checked in the built app by part M of `check/flows-test.js` (`ONLY=M`, under a minute).
 
 ## The app
 
