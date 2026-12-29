@@ -326,7 +326,7 @@
 // usage: node check/flows-test.js [site folder]      (default: ../docs, the built site as it is; about 75 minutes)
 //   ONLY=A,B,C,D,F,G,H runs some parts (E reports on what ran); PORT=8795 picks the port (default: any free one).
 //   (ONLY=I runs part I alone, ONLY=S part S, ONLY=V part V, ONLY=W part W, ONLY=Y part Y, ONLY=R part R, ONLY=N
-//   part N, ONLY=K part K, ONLY=L part L, ONLY=P part P; I takes about three and a half minutes, W about four, V
+//   part N, ONLY=K part K, ONLY=L part L, ONLY=P part P; I takes about three and a half minutes, W about six, V
 //   about two and a half, Y about six, R about seventeen, N about four and a half, K about twenty, L about six, P
 //   about four and a half: a run ends with a
 //   line of the minutes each of its parts took, which is where these come from. With ONLY=K, STEPS=K3,K5 runs the steps of
