@@ -111,7 +111,8 @@ for (const f of files.sort()) {
   // those of them that stand somewhere outside an element marked lang="gn": a hole printed only inside such an element
   // is Guarani said to be Guarani, whatever its word (Escribir's own sample word can be a word of the title: «peteĩ»)
   const walk = outsideGn(markup);
-  const unmarkedHoles = new Set(holesOf(walk.text));
+  // (the walk's text has no tag left: a "<" still in it is text, and must not be read as the start of one again)
+  const unmarkedHoles = new Set(holesOf(walk.text.replace(/</g, ' ')));
   if (walk.loose.length) { console.log(`${f}: the markup's tags do not pair up (${[...new Set(walk.loose)].join(', ')}), so the check of lang="gn" cannot follow its elements`); bad++; }
   // moment props: every other board that imports this one with literal attributes (view="result", demo="6", …)
   const stem = f.replace(/\.dc\.html$/, '');

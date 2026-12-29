@@ -2550,7 +2550,7 @@ December, is 0.77 MB as a host sends it, 15.5 s of sending at 400 kbit/s by the 
 13 December; down to 250 while unit 4's 0.61 MB was). A learner with a plan is sent the file of the
 unit in use, of the unit after it and of the speaking game ahead of time (1.08 MB as the host sends them in a first session today, measured
 on 29 December; 1.03 MB was the measure of 17 November, where all seven files of that day, 2.26 MB, went before: no log
-of that measure is kept, and gzip at its highest level gives 1.04 MB for the three files committed that day and
+of that measure is kept, and gzip at its highest level gives 1.04 MB for the three files as they stood that day and
 2.27 MB for the seven), and the rest when its screen opens; Listening's «Más despacio 0.8×», for the
 lessons whose clip has no slower take (nine on 17 November, thirteen of the fourteen that played with unit 6,
 fourteen of the sixteen that play since unit 7), says
@@ -2639,7 +2639,7 @@ back as you heard it.
     and in how many of the three both were wrong. Start with two examples whose point is a letter that neither
     recogniser writes: line 83, «Aguyje ndéve, Sara.» (the lesson is that *aguyje* has a y: is it there?), and line
     184, «Che ru nosẽi ógagui: oky.» (the n- of the negation: is it *nosẽi*, or «mosẽi»?); line 180, «Vicente ndoúi
-    ko ka'aru: oky.», is in the table since its first version, of 17 November, as well. A puso inside *Héẽ* («he'ẽ») counts as a wrong letter in this table,
+    ko ka'aru: oky.», is in the table since its first version as well (made on 17 November by its own record, committed on the 22nd). A puso inside *Héẽ* («he'ẽ») counts as a wrong letter in this table,
     as it does for a take, though it is the break the two vowels are said with: «Héẽ, upéicha.» and «Héẽ, che
     mbo'ehára.» stand here for nothing else. A line you find wrong: if it is an example or a clip of its own, name
     its key under "keys" in `sound/silent.json`; if it is a line of a listening lesson, naming it silences the lesson,
@@ -2881,9 +2881,10 @@ python3 tools/hear-sound.py sound/A1/voz --list                    # the lines b
   `mp3-heard.json` «as it was»; of the 998 files of `sound/` and `project/` not one differs afterwards, by checksum,
   and `git status` is as before. 8 minutes 2 seconds, nearly all of them `make-sound.mjs`: 823 recordings now.
   This file and the day's other notes were written after that run, and so were words of the reasons in
-  `sound/respell.json` and `sound/silent.json` and the script `sound/trials/onset/order-sim.py`, the 999th file. The
-  run was made again on 29 December with all of them in place: of the 999 files not one differs and `git status` is as
-  before (10 minutes 13 seconds, beside other work on the machine).
+  `sound/respell.json` and `sound/silent.json`; the script `sound/trials/onset/order-sim.py`, the 999th file, was put
+  into `sound/` after it. The run was made again on 29 December with all of them in place: of the 999 files not one
+  differs and `git status` is as before (10 minutes 13 seconds). The notes under `sound/` and a comment of that script
+  were changed again afterwards; the line reads none of them.
 - **A line of a test, said again by hand.** The ear's test does not say a line of a listening item again for its
   letters alone («13 December: the week tests' heard questions» has the two cases). To choose a take by what ships,
   make each candidate in a scratch folder as the line makes a clip, hear it as the app would play it, and put the
