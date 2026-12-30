@@ -54,8 +54,9 @@ the machine could not tell, this file says so.
   short clips (Héẽ, «Ikatúpa aike?», «che irũ», «Aike mbo'ehaópe.»); three lines that a listening question turns
   on, each with its whole item («Ha'e Argentina-gua.», «Héẽ, ndahái.», «Ag̃uahẽma che rógape. Ka'aru aháta
   mbo'ehaópe.»); and, named by the ear's test on what ships on 17 November, three examples of Teach in which a word
-  that is silent on its own was heard with the same flaw («Che réra Moisés. Che Argentina-gua.», «Héẽ, chekane'õ ha
-  chero'y.» with its dialogue, «Che ru chokokue ha che sy ñemuhára.»); and two examples of unit 6 that are written
+  the voice must not say alone was heard with the same flaw («Che réra Moisés. Che Argentina-gua.», «Héẽ, chekane'õ ha
+  chero'y.» with its dialogue, «Che ru chokokue ha che sy ñemuhára.»: the last word has a clip of its own since 27
+  December, and in the sentence both still write «ñemohára»); and two examples of unit 6 that are written
   only, named before a take was made because their «sábado» and «domingo» have a d this voice does not say («Che sy
   oúta okaru ko domingo.», and the two lines of a dialogue); and of unit 7 an example that is written only and the
   card of its word, named before a take was made because *kílo* has an l this voice does not say dependably («Aipota
@@ -79,7 +80,8 @@ the machine could not tell, this file says so.
   again, and three lines were said again by hand: the heard line of a question of its test and one line of each of
   its listening lessons (27 December). None of the 361 clips of one or two words is heard wrong now; 50 of the 736
   Guarani lines still are, one of them a line of a slower version (48 recordings, 14 of them unit 6's and 7 unit
-  7's; none a rule's case and none a week test's), and the 49 at the normal rate are laid out for a listener, with
+  7's; none a rule's case and none a week test's), and the 49 at the normal rate are laid out for a listener (47 rows: two recordings are each a line
+  of two clips), with
   what each recogniser wrote («What a native speaker should listen to first», 18; the slow one is in item 23).
 - **In all,** 143 of the manifest's 1331 rows have no clip for one of these reasons, 21 of them clips that are put
   together from a line that is silent; 75 of the 143 are keys a screen asks for today. Sixteen of the eighteen
@@ -113,8 +115,9 @@ the machine could not tell, this file says so.
   Guarani clips that stay a person's name is said 50 times, and both recognisers hear its letters in 46 of them.
   The week tests' lines of 13 December add five: «Juan» closes four of them, and the independent recogniser writes
   «huaa'a», «hua», «hu am» and «hu an» for it where the large one writes «juan»; «Ana» closes one, and both write it.
-  Unit 6 says a name seven times and unit 7 eight, and both write it in five and in six of them: not «Ana» after
-  *rejapo* («rejapo'áma» for both), and not *Tania* at the head of a line in three lines of four («Tarña», «tañia»
+  Unit 6 says a name seven times and unit 7 eight (counted on the recordings that stay: one of each unit is a slow
+  take whose slower version is not put together, so no screen plays it), and both write it in five and in six of
+  them: not «Ana» after *rejapo* («rejapo'áma» for the independent recogniser, «rejapo'ãma» for the large one), and not *Tania* at the head of a line in three lines of four («Tarña», «tañia»
   and «Tanña» for the independent recogniser).
 - **Cannot tell:** nasal harmony, beyond the spelling; whether the ch is «sh» or the Spanish ch.
 - **The voice is one man.** F is the model as it is; M is the same voice two to three semitones lower. F is not a
@@ -1757,7 +1760,8 @@ and two slow takes. *kurusu* came back «purusu» from both; it is the word that
 clip it has as a word of day 3's scene. *hũ*, a word of day 3's scene, came back «yu» and «ku», and *ha'eño*, of day
 4's, «ha 'eiño» and «ha'ino». «Tania ndive», the word that plays of a
 pair of day 4 (Tania ndive / hendive), came back «tañi'andive» and «táñi andive»; *hendive* keeps its clip as a word of
-the scene. *aháta*, which waits in `left-out/` since unit 6, heard «ahasa» there in pairs that no screen played, is
+the scene. *aháta*, which waits in `left-out/` since unit 6 (heard «ahasa»; in unit 6's three pairs with it the other word is
+the one that plays, so no screen asked for it), is
 the word that plays of the pair aháta / ahase on day 3 and on the review day, so it was said again under unit 7's key: «ahasa» and «aháza», as on
 22 December. For these four pairs the Words step shows the pair's words to read, as it does wherever the word that
 plays has no clip. The two slow takes are the man's and the woman's long lines of day 4's listening lesson
@@ -1773,20 +1777,20 @@ at the onset like the first, and both write the r in the three hearings.
 
 *Four words of earlier units get a clip.* With the tool as it is now, the three short clips a screen asks for that
 had stayed silent by ear were said again, and so was the one word of the list of texts in `sound/silent.json` that
-the tool's test of 27 December had found right at the onset in every take (`--cut onset` with `--only` says a named
+the tool's trials of 26 and 27 December had found right at the onset in every take (`--cut onset` with `--only` says a named
 short line that opens with ñ, m, n, h or ch that way). *vy'a guasu* (unit 6, «my'aguasu» and «mby'a guasu» after a pause) is «Vy'aguasu.» and «vy'a guasu» at the
 onset, the tool's first cut for a v. *ndaipotái* (unit 5, «ndaipotáe» in two runs) is written letter for letter by
 both in the take; of its MP3 the large one writes «jondaipotái» in two hearings of three. *hi'ag̃ui* (unit 5,
-«he'angui» and «hi'angui») is «hi'agui» for the independent recogniser, which is right by the tool's rule (its marks
-are the six nasal vowels, not the tilde of g̃), and «hiagui», without the puso, for the large one; its row of the
+«he'angui» and «hi'angui») is «hi'agui» for the independent recogniser, which is right by the tool's rule of letters (a
+tilde or an acute left out is not a wrong letter), and «hiagui», without the puso, for the large one; its row of the
 review day shares the take. *ñemuhára* (unit 3), which
 every take cut after a pause had as «ñemohára», was written letter for letter by both recognisers in five seeds of
 five in a scratch folder; it was taken off the list of texts and said. The example «Che ru chokokue ha che sy
 ñemuhára.» stays silent by its key: inside the sentence the voice still says «ñemohára». The four clips passed the
 ear's test on their MP3. The other seven words of that list stay on it: *chero'y* (at the onset the independent
-recogniser writes it in four takes of six and the large one in two, where neither did after a pause: better, and not
-yet dependable), *ñúme* (at the onset the large recogniser writes «ñume» in four takes of six, and the independent
-one «Jume» in four, «Jũme» and «Ndume» in the others: no take with its ñ for both), *roho* and *roju* (no take of
+recogniser writes it in four takes of six and the large one in two, where neither did in six takes after a pause
+(the tool's broad list has one take of three after a pause that both write): better, and not yet dependable), *ñúme* (at the onset the large recogniser writes «ñume» in four takes of six, and the independent
+one «Jume» in four, «Jũme» and «Ndume» in the others: no take with its ñ for both), *roho* and *roju* (under their own keys, no take of
 nine with the right letters for the independent one), *angirũ* (after a pause «angiro» in four takes of six,
 «andiro», and «angiru» without its ũ) and *chemandu'a* («che manduha» in five takes of six), and *okẽ*, which opens
 with a vowel and has no onset to cut at (six takes after a pause, none right for either).
@@ -1807,7 +1811,8 @@ gives «ndivépa» (unit 1 day 5 and unit 3 day 5: a suffix without stress,
 the same texts write *pevépa* in seven lines and never «pevepa»). The unit writes «ndivépa» since, a teacher is asked which
 is right (`notes/REVIEW-NEEDED.md`), and the six recordings with the word were said again: an example, the first
 line of a dialogue, the card, the man's line of day 4's lesson with its slow take, and the test's heard line. With the acute the large recogniser
-writes «máva ndivépa» in the five that stay (the slow take is left out, as it was).
+writes «máva ndivépa» of the take in the five that stay (the slow take is left out, as it was); of their MP3 it writes
+it in every hearing of three of them, and in one hearing of three of the card and of the dialogue's line.
 
 *A test's line and two lines of the listening lessons, said again by hand.* A line of a listening item or of a test is
 a person's decision («What must stay without audio», 4(b), has the rule and the reading of each). After the run three
@@ -1823,7 +1828,8 @@ independent one too, but its slow take is heard worse than its line (a scratch r
 taken the lesson's slower version, and the eighth's slow take stays. For the narrator's line the sixth seed is whole in
 two hearings of three. Those takes are in the folder (`--only a1u07t.19.l0 a1u07d2.r1.l1 a1u07d2.r1.l1.slow --redo
 --seed 55433 --tries 1`, and `--only a1u07d4.r1.l0 --redo --seed 39595 --tries 1`; 7919 times the number of the try,
-counted from 0), and the line run once more heard them as the trial had. One thing was left as it was made. The answer
+counted from 0), and the line run once more heard them as the trial had, but for one hearing of three of the question of day 2's
+lesson («nepepira» for the independent recogniser, where the trial had «neẽpepiraa»). One thing was left as it was made. The answer
 of day 2's lesson turns on «Ko pira hepyeterei!»; the take in the folder is written letter for letter by the
 independent recogniser in the three hearings and by the large one in two («hepyetevei» in the other; of the trial's
 own file of the same seed it wrote that in all three), and two seeds of the trial are written whole by both. With either of them the slow take is heard worse than the line («hepyetéi»; «kopita»), and the
@@ -1920,8 +1926,9 @@ chendive?») and the four words above. As the app plays them: 788 lines in 682 c
 two words is heard wrong by the rule, and 50 of the 736 Guarani lines are (48 recordings), 49 of them at the normal
 rate. The 43 of 22 December are among them as they were. Seven are unit 7's: three examples of one line, three lines
 of its dialogues and the slow line named above. What goes wrong in them: the l of *ovale* in «Mboýpa ovale pe vosa?»
-and «Aipota mokõi kesu. Mboýpa ovale?» («ovave», «ovarẽ»; a recogniser writes the l in three of the unit's five
-recordings with the word: *ovale* alone, the lesson's question and its slow take); the y of *rogaygua* in «Akaru che rogaygua
+and «Aipota mokõi kesu. Mboýpa ovale?» («ovave», «ovarẽ»; by the rule of two hearings of three a recogniser writes the l in three of the unit's five
+recordings with the word: *ovale* alone, the lesson's question and its slow take; of the second of the two lines named
+here the independent one writes it in the take and in one hearing of three, and the first has it in no hearing); the y of *rogaygua* in «Akaru che rogaygua
 ndive.» («rogaigua» for both); the name in «Tania oĩ hendive.» («tañia», «taña»); the puso of *ha'use* in «Ha'use.
 Heterei!» («ha uche», «ha use»); and the man's «Jaha. Oĩpa y ho'ysã?» («ĩ pa'y» for one, the puso before the y for
 both). The table for a listener has them, and item 23 there says what to hear first.
@@ -2120,7 +2127,8 @@ Teach whose point is one letter or one small word: 5).
   that plays, *tetã*, is heard «teta».
 - ***óga* / *ogakuéra***, the first pair of «El acento se mueve», unit 4 day 2, and its review pair in unit 4 day 6:
   `a1u04d2.s0a`, `a1u04d2.s0b`, `a1u04d6.s1a`, `a1u04d6.s1b`. The accent of *óga* shows in nothing measured.
-- **Eight words, wherever they are a clip of their own** (`"texts"`): *okẽ* (`a1u01d5.w.oke`, and the two pair rows the
+- **Eight words, wherever they are a clip of their own** (`"texts"`; seven since 27 December, when *ñemuhára* got a
+  clip cut at the onset: «27 December: unit 7»): *okẽ* (`a1u01d5.w.oke`, and the two pair rows the
   nasal rule holds already), *ñúme* (`a1u02d3.w.nume`, `a1u02d3.s2b`), *angirũ* (`a1u01d2.w.angiru`, `a1u01d5.w.angiru`,
   `a1u04d4.w.angiru`, `a1u02d5.s1a`), *roju* (`a1u02d2.w.roju`), *roho* (`a1u02d2.w.roho`), *chero'y* (`a1u03d1.w.roy`,
   `a1u03d1.s1b`), *chemandu'a* (`a1u03d2.w.chemandua`), *ñemuhára* (`a1u03d3.w.nemuhara`). Both recognisers hear each
@@ -2148,7 +2156,7 @@ pair word was heard as its partner, raised no flag in the verification's run, an
 through. The test errs towards silence: it would silence about one short clip in ten of real speech. In the run of
 2026-11-10 it left out:
 
-- the words the rule now names (*angirũ*, *okẽ*, *ñúme*, *roju*, *roho*, *chero'y*, *chemandu'a*, *ñemuhára*, *Héẽ*,
+- the words the rule now names (*angirũ*, *okẽ*, *ñúme*, *roju*, *roho*, *chero'y*, *chemandu'a*, *ñemuhára* (until 27 December), *Héẽ*,
   «Ikatúpa aike?», «che irũ», «Aike mbo'ehaópe.»), and *mbo'y*, *ru*, *vúrro* and *arro* of the pairs it names: 27 rows
   with the other words of their pairs;
 - four rows no screen plays today, which only the run's own list holds: *irũ* (`a1u03d3.s1b`, heard «iiru», «iro») and
@@ -2540,8 +2548,10 @@ December, is 0.77 MB as a host sends it, 15.5 s of sending at 400 kbit/s by the 
 (there unit 1's, 0.45 MB, was in 9.5 s after it was asked for, 9.1 s of them the sending, and 2.5 s at 1.6 Mbit/s); 20 s leaves room down to about 310 kbit/s (down to
 290 while unit 5's file was the largest, 0.73 MB since two examples of its day 4 were cut to their question late on
 13 December; down to 250 while unit 4's 0.61 MB was). A learner with a plan is sent the file of the
-unit in use, of the unit after it and of the speaking game ahead of time (1.08 MB as sent in a first session today,
-1.03 MB on 17 November, where all seven files of that day, 2.26 MB, went before), and the rest when its screen opens; Listening's «Más despacio 0.8×», for the
+unit in use, of the unit after it and of the speaking game ahead of time (1.08 MB as the host sends them in a first session today, measured
+on 29 December; 1.03 MB was the measure of 17 November, where all seven files of that day, 2.26 MB, went before: no log
+of that measure is kept, and gzip at its highest level gives 1.04 MB for the three files as they stood that day and
+2.27 MB for the seven), and the rest when its screen opens; Listening's «Más despacio 0.8×», for the
 lessons whose clip has no slower take (nine on 17 November, thirteen of the fourteen that played with unit 6,
 fourteen of the sixteen that play since unit 7), says
 «Todavía no hay versión lenta».
@@ -2619,7 +2629,9 @@ back as you heard it.
     units' lessons in a voice's list (the placement test, the exam, the speaking game, the week tests' heard lines,
     the slow takes, the words no screen asks for) comes after unit 7's lines now: one row of the table,
     `a1u06t.19.l0`, was the woman's line 583 and is 678; the narrator's `a1x.4.l0` was line 32 and is 36; the man's
-    lines from 59 on are eleven or twelve further on, none of them in the table.
+    lines from 59 on are eleven or twelve further on, none of them in the table; two of them are lines of the list no
+    more, because the heard lines `a1u01t.19.l0` and `a1u06t.20.l0` of two week tests now share the recordings of two
+    lines of unit 7's examples with the same words, the man's lines 61 and 65.
     `python3 tools/hear-sound.py sound/A1/voz --list` prints it from `sound/A1/voz/mp3-heard.json`. It is laid out
     for the studio page (`docs/estudio`, «El estudio»): choose the voice under «Qué voz grabás», open «Lista», and
     the first column is the line's number there; the key is the one the studio shows under the line, and the take is
@@ -2627,7 +2639,7 @@ back as you heard it.
     and in how many of the three both were wrong. Start with two examples whose point is a letter that neither
     recogniser writes: line 83, «Aguyje ndéve, Sara.» (the lesson is that *aguyje* has a y: is it there?), and line
     184, «Che ru nosẽi ógagui: oky.» (the n- of the negation: is it *nosẽi*, or «mosẽi»?); line 180, «Vicente ndoúi
-    ko ka'aru: oky.», is in the table since 22 November as well. A puso inside *Héẽ* («he'ẽ») counts as a wrong letter in this table,
+    ko ka'aru: oky.», is in the table since its first version as well (made on 17 November by its own record, committed on the 22nd). A puso inside *Héẽ* («he'ẽ») counts as a wrong letter in this table,
     as it does for a take, though it is the break the two vowels are said with: «Héẽ, upéicha.» and «Héẽ, che
     mbo'ehára.» stand here for nothing else. A line you find wrong: if it is an example or a clip of its own, name
     its key under "keys" in `sound/silent.json`; if it is a line of a listening lesson, naming it silences the lesson,
@@ -2868,8 +2880,11 @@ python3 tools/hear-sound.py sound/A1/voz --list                    # the lines b
   repository: no clip said, no line heard, no model loaded, all ten sound files «as they were» and
   `mp3-heard.json` «as it was»; of the 998 files of `sound/` and `project/` not one differs afterwards, by checksum,
   and `git status` is as before. 8 minutes 2 seconds, nearly all of them `make-sound.mjs`: 823 recordings now.
-  This file and the day's other notes were written after that run, and so was the wording of two reasons in
-  `sound/respell.json` and of one in `sound/silent.json`; the run was not made again after them.
+  This file and the day's other notes were written after that run, and so were words of the reasons in
+  `sound/respell.json` and `sound/silent.json`; the script `sound/trials/onset/order-sim.py`, the 999th file, was put
+  into `sound/` after it. The run was made again on 29 December with all of them in place: of the 999 files not one
+  differs and `git status` is as before (10 minutes 13 seconds). The notes under `sound/` and a comment of that script
+  were changed again afterwards; the line reads none of them.
 - **A line of a test, said again by hand.** The ear's test does not say a line of a listening item again for its
   letters alone («13 December: the week tests' heard questions» has the two cases). To choose a take by what ships,
   make each candidate in a scratch folder as the line makes a clip, hear it as the app would play it, and put the

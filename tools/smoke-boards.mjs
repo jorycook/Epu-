@@ -2,8 +2,8 @@
 // its Component the way the canvas does (no props, or its moment props) and the way the prototype does (App's props from
 // a fresh state and from the SAMPLE state), and calls renderVals(). It never renders markup. It reports exceptions and,
 // for each hole name used in the markup, whether renderVals returned it (a missing top-level name renders blank).
-// One more run stands on a day that is not written yet, of a title that quotes Guarani («Hay, está y no hay: oĩ,
-// ndaipóri»). The engine never hands a screen such a day (the session in use is always a written one), so no flow of
+// One more run stands on a day that is not written yet, of a title that quotes Guarani (the first such day of the
+// syllabus, whichever it is today). The engine never hands a screen such a day (the session in use is always a written one), so no flow of
 // the app reaches the «En preparación» state the lesson boards draw for it: here the session is put into the
 // prototype's props by hand. In that run no text hole may print the day's Guarani inside a plain string: a line that
 // names the day is drawn in the pieces of gnCourse.mixed, the Guarani in lang="gn", as on the week path.
@@ -58,6 +58,34 @@ const UNWRITTEN_JS = `(function () { const C = window.gnCourse; let pick = null;
     props: { app: Object.assign({}, app, { sid: s.id, session: s, day: C.day(s.id), unit: C.unit(s.unit), prog: {} }), go: __h.go, save: __h.save, miss: __h.miss, reviewed: __h.reviewed, level: __h.level } }; })()`;
 const get = (o, segs) => { let v = o; for (const k of segs) { if (v == null) return undefined; v = v[k]; } return v; };
 
+/* The markup with every element marked lang="gn" taken out, so that what is left is what prints outside Guarani. The
+   nearest lang decides: Spanish marked inside a Guarani element is outside again, and a lang that is itself a hole is
+   not "gn". The tags are walked with a stack, so that an element inside an element of its own name does not end the
+   outer one; a void element, and a tag closed in itself, hold nothing; a comment is no markup. `loose` says that the
+   tags do not pair up (an end tag that is not the open element's, or an element left open): the walk cannot say then
+   where an element ends, and the board is reported. */
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+const outsideGn = (html) => {
+  const src = html.replace(/<!--[\s\S]*?-->/g, '');
+  const stack = []; const loose = []; let out = ''; let last = 0;
+  const inGn = () => { for (let i = stack.length - 1; i >= 0; i--) if (stack[i].lang != null) return stack[i].lang === 'gn'; return false; };
+  for (const t of src.matchAll(/<(\/?)([A-Za-z][\w-]*)([^>]*)>/g)) {
+    if (!inGn()) out += src.slice(last, t.index);
+    out += '\n'; last = t.index + t[0].length;
+    const name = t[2].toLowerCase();
+    if (t[1]) {
+      if (stack.length && stack[stack.length - 1].name === name) stack.pop();
+      else { loose.push(`</${name}>`); const at = stack.map((e) => e.name).lastIndexOf(name); if (at >= 0) stack.length = at; }
+    } else if (!VOID.has(name) && !/\/\s*$/.test(t[3])) {
+      const l = /(?:^|\s)lang\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/.exec(t[3]);
+      stack.push({ name, lang: l ? (l[1] ?? l[2] ?? l[3]).trim().toLowerCase() : null });
+    }
+  }
+  if (!inGn()) out += src.slice(last);
+  stack.forEach((e) => loose.push(`<${e.name}>`));
+  return { text: out, loose };
+};
+
 let bad = 0;
 for (const f of files.sort()) {
   const src = fs.readFileSync(path.join(P, f), 'utf8');
@@ -82,7 +110,10 @@ for (const f of files.sort()) {
   const textHoles = holesOf(markup);
   // those of them that stand somewhere outside an element marked lang="gn": a hole printed only inside such an element
   // is Guarani said to be Guarani, whatever its word (Escribir's own sample word can be a word of the title: «peteĩ»)
-  const unmarkedHoles = new Set(holesOf(markup.replace(/<([a-z][\w-]*)\b[^>]*\slang="gn"[^>]*>[\s\S]*?<\/\1>/g, '\n')));
+  const walk = outsideGn(markup);
+  // (the walk's text has no tag left: a "<" still in it is text, and must not be read as the start of one again)
+  const unmarkedHoles = new Set(holesOf(walk.text.replace(/</g, ' ')));
+  if (walk.loose.length) { console.log(`${f}: the markup's tags do not pair up (${[...new Set(walk.loose)].join(', ')}), so the check of lang="gn" cannot follow its elements`); bad++; }
   // moment props: every other board that imports this one with literal attributes (view="result", demo="6", …)
   const stem = f.replace(/\.dc\.html$/, '');
   for (const g of fs.readdirSync(P).filter((x) => x.endsWith('.dc.html') && x !== f)) {

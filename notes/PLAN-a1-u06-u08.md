@@ -1289,7 +1289,7 @@ A form in the right-hand column may stand in an example or a reading and is neve
 | -na, -mi, -mína | eguerúna, eguapýna, eikéna, ehasána, ehaína, eha'arõna, jahána; ehechami, eremi, emañami, ejumi; ejapomína, eguerumína, eremína, ehaimína, eha'arõmína | eme'ẽna, ejúna, ehóna, erúna, ejumína, eme'ẽmi, eguerumi, eguapymi |
 | Ani | with rejepy'apy, rekyhyje, reheja, reñe'ẽ, reju, rejapo, repoko, resẽ, re'u; with nderesarái, ndepochy; with pejepy'apy, pepoko, pe'u; Aníke repyta, Aníke ndejapu | «Ani reho», «Ani reike», «Ani remombo», «Ani resapukái», «Ani pesẽ»; «Ani repyta» and «Ani ndejapu» without -ke |
 | Asking for a word, writing | «Mba'éichapa oje'e…?», «Oje'e…», «Upéicha oje'e.», ahai, ehai, ehaína, ehaimína | «Mba'éichapa ojehai?», «Upéicha ojehai.», «Ehaimína chéve.», ahaíta |
-| Phrases | «Máva ndivepa ha'e oiko?», «Rejútapa orendive?», «Ndahaséi amba'apo.», «Ejúpy jaterere.», «Jahápy ja'u terere.», «Peñembojápy jakaru.», «Ani reju ko'ẽrõ.», «Che rohayhu.» | «Máva ndivépa reiko?», «Ndarekói viru.», «Aiko che año.», «Ko'ẽrõ peve!», «ko'ẽrõ ka'aru» |
+| Phrases | «Máva ndivepa ha'e oiko.» (as the texts write it), «Rejútapa orendive?», «Ndahaséi amba'apo.», «Ejúpy jaterere.», «Jahápy ja'u terere.», «Peñembojápy jakaru.», «Ani reju ko'ẽrõ.», «Che rohayhu.» | «Máva ndivépa reiko?», «Ndarekói viru.», «Aiko che año.», «Ko'ẽrõ peve!», «ko'ẽrõ ka'aru» |
 
 The sentences of the examples, the readings and the frames of unit 8 day 1 are composed of forms the texts have; the «Phrases» row names only the phrases whose own make is in question. Persons that units 1 to 5 found missing stay out of keys here as well: rerambosa, rekay'u, repu'ã, ropu'ã, jajevy, japytu'u, ñañeno, peipota, reipytyvõ.
 
