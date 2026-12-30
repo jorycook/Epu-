@@ -1,0 +1,469 @@
+{
+ "a1u08d1.p1.x0": {
+  "says": "Eju ko'ápe.",
+  "not": [
+   "Reju ko'ápe.",
+   "Peju ko'ápe.",
+   "Oju ko'ápe."
+  ],
+  "point": "e- for the order to one person, without the r of reju (the lesson's «Reju ko'ápe.», which tells); not peju nor the made-up «oju»"
+ },
+ "a1u08d1.p1.x1": {
+  "says": "Eike, eguapy.",
+  "not": [
+   "Reike, eguapy.",
+   "Eke, eguapy.",
+   "Aike, eguapy.",
+   "Eike, reguapy."
+  ],
+  "point": "eike for the order, with its i and without r (the day's «Reike», «Eke», «Aike»), and eguapy without r"
+ },
+ "a1u08d1.p1.x2": {
+  "says": "Eme'ẽ chéve pe aranduka.",
+  "not": [
+   "Reme'ẽ chéve pe aranduka.",
+   "Peme'ẽ chéve pe aranduka.",
+   "Ame'ẽ ndéve pe aranduka."
+  ],
+  "point": "e- for the order, without r, and chéve: not reme'ẽ nor peme'ẽ, and not «Ame'ẽ ndéve», which tells of the speaker"
+ },
+ "a1u08d1.p1.x3": {
+  "says": "Eho ógape.",
+  "not": [
+   "Reho ógape.",
+   "Eha ógape.",
+   "Peho ógape."
+  ],
+  "point": "eho, the order: without the r of reho, not the made-up «eha», and not peho"
+ },
+ "a1u08d1.p1.x4.l0": {
+  "says": "Eike, Karina. Eguapy ko'ápe.",
+  "not": [
+   "Reike, Karina. Eguapy ko'ápe.",
+   "Eke, Karina. Eguapy ko'ápe.",
+   "Aike, Karina. Eguapy ko'ápe.",
+   "Eike, Karina. Reguapy ko'ápe."
+  ],
+  "point": "eike for the order, with its i and without r (the day's «Reike», «Eke», «Aike»), and eguapy without r"
+ },
+ "a1u08d1.p2.x0": {
+  "says": "Peju ko'ápe.",
+  "not": [
+   "Ejukuéra ko'ápe.",
+   "Eju ko'ápe.",
+   "Ou ko'ápe."
+  ],
+  "point": "pe- for several: not eju with -kuéra (the lesson's «Ejukuéra ko'ápe!»), not eju, the order to one, and not ou"
+ },
+ "a1u08d1.p2.x1": {
+  "says": "Peike ha peguapy.",
+  "not": [
+   "Eike ha peguapy.",
+   "Oike ha peguapy.",
+   "Peike ha eguapy.",
+   "Peike ha oguapy.",
+   "Peike ha eguapykuéra."
+  ],
+  "point": "pe- on both verbs, and pei- with its i: not eike nor oike; not eguapy, oguapy nor the made-up «eguapykuéra»"
+ },
+ "a1u08d1.p2.x2": {
+  "says": "Pehendu!",
+  "not": [
+   "Ehendu!",
+   "Ehendukuéra!",
+   "Ohendu!"
+  ],
+  "point": "pe- for several: not e-, the order to one, not e- with -kuéra (the lesson's «Ejukuéra»), and not o-"
+ },
+ "a1u08d1.p2.x3": {
+  "says": "Mitãnguéra, peho korapýpe.",
+  "not": [
+   "Mitãnguéra, eho korapýpe.",
+   "Mitãnguéra, ehokuéra korapýpe.",
+   "Mitãnguéra, oho korapýpe."
+  ],
+  "point": "pe- for several: not e-, the order to one, not e- with -kuéra (the lesson's «Ejukuéra»), and not o-"
+ },
+ "a1u08d1.p2.x4.l0": {
+  "says": "Peju, jakaru!",
+  "not": [
+   "Eju, jakaru!",
+   "Ejukuéra, jakaru!",
+   "Peju, pekaru!"
+  ],
+  "point": "peju for several, not eju nor «ejukuéra»; and jakaru with ja-, since the speaker eats too: not pekaru"
+ },
+ "a1u08d2.p1.x0": {
+  "says": "Eñangarekóke!",
+  "not": [
+   "Ke eñangareko!",
+   "Eñangareko!"
+  ],
+  "point": "-ke on the end of the verb, and the stress before it, not on ke: not «ke» in front (the lesson's «Ke eju ko'ápe.»), and not the bare order",
+  "acute": [
+   "eñangarekóke"
+  ]
+ },
+ "a1u08d2.p1.x1": {
+  "says": "Ejúke ko'ápe.",
+  "not": [
+   "Ke eju ko'ápe.",
+   "Ejúpy ko'ápe.",
+   "Ehóke ko'ápe.",
+   "Eju ko'ápe."
+  ],
+  "point": "-ke on the end of the verb, and the stress before it, not on ke: not «ke» in front (the lesson's «Ke eju ko'ápe.»), and not the bare order; not ejúpy nor ehóke",
+  "acute": [
+   "ejúke"
+  ]
+ },
+ "a1u08d2.p1.x2": {
+  "says": "Epu'ãke!",
+  "not": [
+   "Ke epu'ã!",
+   "Epu'ã!"
+  ],
+  "point": "-ke on the end of the verb, after the ã that keeps the stress (no acute is written): not «ke» in front, and not the bare order"
+ },
+ "a1u08d2.p1.x3": {
+  "says": "Evy'áke!",
+  "not": [
+   "Ke evy'a!",
+   "Evy'a!"
+  ],
+  "point": "-ke on the end of the verb, and the stress before it, not on ke: not «ke» in front (the lesson's «Ke eju ko'ápe.»), and not the bare order",
+  "acute": [
+   "evy'áke"
+  ]
+ },
+ "a1u08d2.p1.x4.l0": {
+  "says": "Ehóke mbo'ehaópe, che memby!",
+  "not": [
+   "Ke eho mbo'ehaópe, che memby!",
+   "Eho mbo'ehaópe, che memby!"
+  ],
+  "point": "-ke on the end of the verb, and the stress before it, not on ke: not «ke» in front (the lesson's «Ke eju ko'ápe.»), and not the bare order",
+  "acute": [
+   "ehóke"
+  ]
+ },
+ "a1u08d2.p2.x0": {
+  "says": "Ejúpy jaterere.",
+  "not": [
+   "Eju jaterere.",
+   "Ejúke jaterere."
+  ],
+  "point": "-py on the end of the verb, and the stress before it, never on py (the lesson's «Ejupý»): not the bare eju, and not ejúke",
+  "acute": [
+   "ejúpy"
+  ]
+ },
+ "a1u08d2.p2.x1": {
+  "says": "Jahápy!",
+  "not": [
+   "Jaha!",
+   "Jaháta!",
+   "Ejúpy!",
+   "Ejúke!"
+  ],
+  "point": "-py on jaha, and the stress on ha, not on py (the lesson's «Jahapy!»): not the bare jaha, not jaháta, the plan, and not ejúpy nor ejúke",
+  "acute": [
+   "jahápy"
+  ]
+ },
+ "a1u08d2.p2.x2": {
+  "says": "Jahápy ja'u terere.",
+  "not": [
+   "Jaha ja'u terere.",
+   "Jaháta ja'u terere."
+  ],
+  "point": "-py on jaha, and the stress on ha, not on py (the lesson's «Jahapy!»): not the bare jaha (unit 7's «Jaha ja'u terere.»), and not jaháta",
+  "acute": [
+   "jahápy"
+  ]
+ },
+ "a1u08d2.p2.x3": {
+  "says": "Peñembojápy jakaru.",
+  "not": [
+   "Peñemboja jakaru.",
+   "Eñembojápy jakaru."
+  ],
+  "point": "-py on the end of the verb, and the stress before it, on ja; pe- for several: not without -py, and not eñembojápy, for one",
+  "acute": [
+   "peñembojápy"
+  ]
+ },
+ "a1u08d2.p2.x4.l0": {
+  "says": "Jahápy, Ana!",
+  "not": [
+   "Jaha, Ana!",
+   "Jaháta, Ana!",
+   "Ejúpy, Ana!",
+   "Ejúke, Ana!"
+  ],
+  "point": "-py on jaha, and the stress on ha, not on py (the lesson's «Jahapy!»): not the bare jaha, not jaháta, the plan, and not ejúpy nor ejúke",
+  "acute": [
+   "jahápy"
+  ]
+ },
+ "a1u08d3.p1.x0": {
+  "says": "Ani rejepy'apy.",
+  "not": [
+   "Nderejepy'apýi.",
+   "Rejepy'apy ani.",
+   "Ani rejepy'apýi.",
+   "Rejepy'apy."
+  ],
+  "point": "Ani in front and the verb with re-, as when it tells: not the «no» that tells (the lesson's «Nderejúi!»), not Ani after the verb, not Ani with the -i of that «no», and not the verb alone"
+ },
+ "a1u08d3.p1.x1": {
+  "says": "Ani reju ko'ẽrõ.",
+  "not": [
+   "Nderejúi ko'ẽrõ.",
+   "Reju ani ko'ẽrõ.",
+   "Ani rejúi ko'ẽrõ.",
+   "Ani rejúta ko'ẽrõ.",
+   "Eju ko'ẽrõ."
+  ],
+  "point": "Ani in front and the verb with re-, without -ta: not the «no» that tells (the lesson's «Nderejúi!»), not Ani after the verb, not Ani with the -i of that «no», not rejúta after Ani, and not eju, which orders the opposite"
+ },
+ "a1u08d3.p1.x2": {
+  "says": "Ani repoko!",
+  "not": [
+   "Nderepokói!",
+   "Repoko ani!",
+   "Ani repokói!",
+   "Repoko!"
+  ],
+  "point": "Ani in front and the verb with re-, as when it tells: not the «no» that tells (the lesson's «Nderejúi!»), not Ani after the verb, not Ani with the -i of that «no», and not the verb alone"
+ },
+ "a1u08d3.p1.x3": {
+  "says": "Ani re'u ko kesu.",
+  "not": [
+   "Ndere'úi ko kesu.",
+   "Re'u ani ko kesu.",
+   "Ani re'úi ko kesu.",
+   "Re'u ko kesu."
+  ],
+  "point": "Ani in front and the verb with re-, as when it tells: not the «no» that tells (the lesson's «Nderejúi!»), not Ani after the verb, not Ani with the -i of that «no», and not the verb alone"
+ },
+ "a1u08d3.p1.x4.l1": {
+  "says": "Ani resẽ ko'ág̃a. Okýta.",
+  "not": [
+   "Neresẽi ko'ág̃a. Okýta.",
+   "Resẽ ani ko'ág̃a. Okýta.",
+   "Ani resẽi ko'ág̃a. Okýta.",
+   "Resẽ ko'ág̃a. Okýta."
+  ],
+  "point": "Ani in front and the verb with re-, as when it tells: not the «no» that tells (the lesson's «Nderejúi!»), not Ani after the verb, not Ani with the -i of that «no», and not the verb alone (neresẽi: n- before a nasal root, unit 2)"
+ },
+ "a1u08d3.p2.x0": {
+  "says": "Ani nderesarái.",
+  "not": [
+   "Nderesarái.",
+   "Ani reresarái.",
+   "Ani cheresarái."
+  ],
+  "point": "Ani and the state with nde-: not without Ani, which tells («te olvidás»), not the made-up «reresarái», and not cheresarái"
+ },
+ "a1u08d3.p2.x1": {
+  "says": "Ani pepoko.",
+  "not": [
+   "Ani repoko.",
+   "Ani repokokuéra.",
+   "Ani pepokói."
+  ],
+  "point": "Ani and pe- for several: not repoko, for one, not with -kuéra, and not with the -i of the «no» that tells"
+ },
+ "a1u08d3.p2.x2": {
+  "says": "Ani ndepochy.",
+  "not": [
+   "Ani repochy.",
+   "Ndepochy ani.",
+   "Ani chepochy.",
+   "Ani nderepochy.",
+   "Ndepochy."
+  ],
+  "point": "Ani and the state with nde-: not re- (the lesson's «Ani repochy.»), not Ani after it, not chepochy, not the made-up «nderepochy», and not without Ani"
+ },
+ "a1u08d3.p2.x3": {
+  "says": "Aníke repyta okápe.",
+  "not": [
+   "Ani repyta okápe."
+  ],
+  "point": "Aníke, Ani with -ke on its end and the stress on the i before it: not the bare Ani",
+  "acute": [
+   "aníke"
+  ]
+ },
+ "a1u08d3.p2.x4.l1": {
+  "says": "Ani rejepy'apy. Oĩ ko'ápe.",
+  "not": [
+   "Nderejepy'apýi. Oĩ ko'ápe.",
+   "Rejepy'apy ani. Oĩ ko'ápe.",
+   "Ani rejepy'apýi. Oĩ ko'ápe.",
+   "Rejepy'apy. Oĩ ko'ápe."
+  ],
+  "point": "Ani in front and the verb with re-, as when it tells: not the «no» that tells (the lesson's «Nderejúi!»), not Ani after the verb, not Ani with the -i of that «no», and not the verb alone"
+ },
+ "a1u08d4.p1.x0": {
+  "says": "Eguapýna.",
+  "not": [
+   "Eguapy.",
+   "Na eguapy."
+  ],
+  "point": "-na on the end of the verb, and the stress before it, not on na: not the bare order (the lesson's «Egueru y.»), and not «na» in front",
+  "acute": [
+   "eguapýna"
+  ]
+ },
+ "a1u08d4.p1.x1": {
+  "says": "Eguerúna y.",
+  "not": [
+   "Egueru y.",
+   "Regueru y.",
+   "Na egueru y.",
+   "Agueru y."
+  ],
+  "point": "-na on the end of the verb, and the stress before it, not on na: not the bare order (the lesson's «Egueru y.»), and not «na» in front; not regueru nor agueru, which tell",
+  "acute": [
+   "eguerúna"
+  ]
+ },
+ "a1u08d4.p1.x2": {
+  "says": "Eha'arõna.",
+  "not": [
+   "Eha'arõ.",
+   "Na eha'arõ."
+  ],
+  "point": "-na on the end of the verb, after the õ that keeps the stress (no acute is written): not the bare order, and not «na» in front"
+ },
+ "a1u08d4.p1.x3": {
+  "says": "Ehasána, eguapy.",
+  "not": [
+   "Ehasa, eguapy.",
+   "Na ehasa, eguapy."
+  ],
+  "point": "-na on the end of the verb, and the stress before it, not on na: not the bare order (the lesson's «Egueru y.»), and not «na» in front",
+  "acute": [
+   "ehasána"
+  ]
+ },
+ "a1u08d4.p1.x4.l0": {
+  "says": "Eguapýna, che ramói.",
+  "not": [
+   "Eguapy, che ramói.",
+   "Na eguapy, che ramói."
+  ],
+  "point": "-na on the end of the verb, and the stress before it, not on na: not the bare order (the lesson's «Egueru y.»), and not «na» in front",
+  "acute": [
+   "eguapýna"
+  ]
+ },
+ "a1u08d4.p2.x0": {
+  "says": "Eremi chéve.",
+  "not": [
+   "Ere chéve.",
+   "Eremi che."
+  ],
+  "point": "-mi on the end of ere, with the stress and no acute; and chéve, not che (the mistake of day 5, «Eremi che.»): not the bare ere"
+ },
+ "a1u08d4.p2.x1": {
+  "says": "Ejapomína terere.",
+  "not": [
+   "Ejapo terere.",
+   "Ejapóna terere.",
+   "Ejapomi terere."
+  ],
+  "point": "-mi and -na, both, in that order, and the stress on mi: not the bare order, not -na alone, and not -mi alone",
+  "acute": [
+   "ejapomína"
+  ]
+ },
+ "a1u08d4.p2.x2": {
+  "says": "Eguerumína chéve che vosa.",
+  "not": [
+   "Egueru chéve che vosa.",
+   "Eguerúna chéve che vosa.",
+   "Eguerumi chéve che vosa."
+  ],
+  "point": "-mi and -na, both, in that order, and the stress on mi: not the bare order, not -na alone, and not -mi alone",
+  "acute": [
+   "eguerumína"
+  ]
+ },
+ "a1u08d4.p2.x3": {
+  "says": "Eha'arõmína sapy'ami.",
+  "not": [
+   "Eha'arõ sapy'ami.",
+   "Eha'arõna sapy'ami.",
+   "Eha'arõmi sapy'ami."
+  ],
+  "point": "-mi and -na, both, in that order, and the stress on mi: not the bare order, not -na alone, and not -mi alone",
+  "acute": [
+   "eha'arõmína"
+  ]
+ },
+ "a1u08d4.p2.x4": {
+  "says": "Ikatúpa chepytyvõmi?",
+  "not": [
+   "Ikatúpa chepytyvõ?"
+  ],
+  "point": "-mi on the end of chepytyvõ, with the stress: not left out"
+ },
+ "a1u08d5.p2.x0": {
+  "says": "Ehai nde réra ko'ápe.",
+  "not": [
+   "Rehai nde réra ko'ápe.",
+   "Ohai nde réra ko'ápe.",
+   "Pehai nde réra ko'ápe.",
+   "Ahai nde réra ko'ápe."
+  ],
+  "point": "ehai, the order, with e-: not rehai, ohai nor pehai, and not ahai, which tells"
+ },
+ "a1u08d5.p2.x1": {
+  "says": "Ehaína nde réra.",
+  "not": [
+   "Ehai nde réra.",
+   "Na ehai nde réra.",
+   "Rehai nde réra."
+  ],
+  "point": "-na on the end of ehai, and the stress on the i before it: not the bare ehai, not «na» in front, and not rehai",
+  "acute": [
+   "ehaína"
+  ]
+ },
+ "a1u08d5.p2.x2": {
+  "says": "Ehaimína chéve.",
+  "not": [
+   "Ehaimína che.",
+   "Ehai chéve.",
+   "Ehaína chéve."
+  ],
+  "point": "-mi and -na on ehai, the stress on mi; and chéve, not che (the lesson's «Eremi che.»): not the bare ehai, and not -na alone",
+  "acute": [
+   "ehaimína"
+  ]
+ },
+ "a1u08d5.p2.x3": {
+  "says": "Ahaíta ndéve ko'ẽrõ.",
+  "not": [
+   "Ahai ndéve ko'ẽrõ.",
+   "Ahaíta nde ko'ẽrõ."
+  ],
+  "point": "ahai with -ta, the stress on the i before it; and ndéve, not nde (the lesson's «Eremi che.» is the same slip with chéve): not without -ta",
+  "acute": [
+   "ahaíta"
+  ]
+ },
+ "a1u08d5.p2.x4": {
+  "says": "Ahai peteĩ marandu che sýpe.",
+  "not": [
+   "Ahai peteĩ marandu che sy.",
+   "Ehai peteĩ marandu che sýpe.",
+   "Rehai peteĩ marandu che sýpe.",
+   "Ohai peteĩ marandu che sýpe."
+  ],
+  "point": "ahai with a-, which tells, and the person with -pe: not che sy without it; not ehai, the order, nor rehai nor ohai"
+ }
+}

@@ -1518,3 +1518,43 @@ Usage at 11:46 UTC: ≈ 461 of ≈ 583 units (out 3.88 M, cw 12.72 M, cr 568.9 M
   P and unit 8 or before, whichever is ready; flows-test.js header lists will conflict lightly with P's part.
 - FOUR workflows have run today; running now: unit 8 (wf_c5d8bff7-1ea), P (wf_17735a82-cec), M (wf_61b35e65-d46).
 - Usage at 20:5x UTC 29 Dec: week ≈ 775 units before round 3 (+≈ 58 for round 3). No wall seen.
+
+## 30 Dec, 01:20 UTC — UNIT 8 WRITTEN (wf_c5d8bff7-1ea done); VOICE RUN STARTED; AUDIT OF UNITS 5-8 LAUNCHED
+
+- UNIT 8's WRITING ENDED (7 agents, 5 h 21 min): units-6-8 = e7f4f86 after the resolver. 92 items (74 choice, 18
+  build), blind solve 92 of 92; SEVEN items changed after it (a1u08d1.d6, d1.e3, d5.r1, d6.r1, t.15, t.16, t.17:
+  two builds that had two orders; «ne» before a nasal noun in three readings). Result saved: unit-08/result.json
+  (keys writeA, writeB, checks, fixed, solved, resolved). Said and new: only the four Spanish narrator lines of the
+  two listenings (a1u08d2.r1, a1u08d4.r1: lines 0 and 5). forms file: unit-08/forms-u08.json (45 keys).
+- MINE since (all on units-6-8 in /home/user/epu-u6, each pushed to epua-wip/units WITHOUT force):
+  fbb14d5 merge of epua-design (2bd2133); 04bf61d three rulings (a1u08t.9 «al final de la palabra, nunca suelta
+  adelante»; «¡…!» kept in the Spanish of a line said in a scene + brief/CONTENT-BRIEF.md says so + a1u08d6.d5's
+  stray full stop; the review day's reading kept); f5dda58 the 45 form entries in sound/silent.json (313 in all).
+  Script of the rulings: unit-08/lead/rulings.py; of the forms: unit-08/lead/forms.py.
+- DRY RUN with unit 8 (unit-08/lead/dry-run.log): every check passed; 1515 rows (184 unit 8's), 1042 recordings in
+  the list, 137 to say (F 118, M 15, N 4; 8 slow), 0 take over, nothing needed in respell.json.
+- VOICE RUN: background task bh7symaae, started 01:12:06 UTC at f5dda58, log unit-08/voice-run.log (read its
+  «exit <stage> <code>» lines; unit 7's first run took 62 min). AFTER IT: read what --verify left out (the card of
+  achegety? day 1's frames «Nde reju.» / «Eju…»?), hear-sound's totals, then commit sound/ + project/ as unit 7's
+  voice commit did (51a9cca is the model), figures, notes (VOICE.md part «30 December: unit 8», README, voz/README),
+  an independent check of the notes' figures.
+- BLIND: the questions that changed since their unit's blind solve (old exports compared with a fresh one, labels
+  ignored): unit 6: a1u06d3.e3; unit 7: 11 (d1.d2, d3.d1, d4.d6, d4.r1, d5.c1, d5.d1, d5.d2, d5.e1, d5.e2, t.14,
+  t.19); unit 8: 8 (the seven + d6.d5's full stop). List: unit-08/lead/changed-since-blind.json. Unit 5's and units
+  1-4's old exports are gone; units 1-4 had 73 items changed by their cross-unit fixer and never solved blind since.
+- AUDIT: worktree /home/user/epu-au, branch audit-5-8 at f5dda58 (READ ONLY for the auditors; the later fixer works
+  there). Workflow wf_9b50596f-2ef (task w4uk7fhbi), script wf/audit-1.js, args {wt: /home/user/epu-au, scratch:
+  <scratch>/audit-5-8, corpus: <scratch>/corpus}; resume with the same + resumeFromRunId. 21 agents: inventory ->
+  7 auditors (path, rules-56, rules-78, cast, spanish, items-56, items-78) -> a verifier each; 6 blind solvers
+  (u01..u05 whole, «rest» = the 20 changed of units 6-8 + the 11 extras). Questions: audit-5-8/blind/*.json; keys
+  (never given to an agent): audit-5-8/keys/keys.json. AFTER IT: compare the solvers with the keys (script), read the
+  confirmed findings, RULE (távape's Spanish; the names for stress), then a FIX workflow in epu-au (fixer, re-check,
+  blind solve of what it changed, the section «Entre unidades (5 a 8)» of REVIEW-NEEDED.md), merge audit-5-8 into
+  units-6-8, voice for any said line that changed.
+- USAGE at 01:18 UTC: the week (since 27 Dec 02:00) stands at about 1183 units; no wall met.
+- STILL RUNNING: group P wf_17735a82-cec (its builder is done: imp-P = 3bda180, flows 1612 passed on dist-p; the
+  tester works), group M wf_61b35e65-d46 (imp-M = 41ea18d and more).
+- LANDING ORDER, decided: whichever is ready first. If P and unit 8's voice are ready before the audit's fixes, land
+  unit 8 + P (+ M) and land the audit's fixes in a second build; else one build with all.
+- CANDIDATE for a later group (screens): a word build that opens its sentence shows its first slot with a capital;
+  the pieces stay pieces (slots with a hairline) and `full` shows the accent after the answer (so no fault today).
