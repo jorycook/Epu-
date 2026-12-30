@@ -38,6 +38,7 @@ Written on 7 December for the three people who will write unit 6 «Ayer y mañan
   - The mistake of a point has one bad form and one good form: `watch.bad` and `watch.good` are one string each, as in all fifty points of units 1 to 5. Where this plan names a second slip beside the first, the day says which pair goes into `bad` and `good`; the other slip is told in the note or asked in a drill item.
   - A time word is asked for only as the translation of a Spanish sentence that the item gives (for «mañana a la mañana»: «(   ) pyhareve aháta távape»), never as a free blank. No item asks for the verb form after ko árape, where aha, aháta and ahákuri all fit. In a build item the time word is in the fixed text (`before` or `after`) and is never a tile, because it may open or close the sentence. The two halves of a time phrase are another matter: the day goes before the part of the day in every line of the texts, so «ko'ẽrõ» and «pyhareve» may be the tiles of a build item when the verb is in the fixed text.
   - A contrast of tone (Ndaipóri beside Opáma; the plain command beside -ke, -py, -na, -mi and -mína) is asked by the Spanish in the stem («vení, dale», «traé agua, por favor», «se acabó») or by form and accent (ejúke, not «ejuke»), never by a situation alone.
+  - Asking by form and accent does not put a slip beside its right form. Two options that differ only by an acute accent, a capital, a space, a hyphen or a punctuation mark (ejúke and «ejuke»; Jahápy, «Jahapy» and «Jahapý»; Mba'e, «MBa'e» and «mba'e»; chendive and «che ndive») are one option to the build: it compares the options without those and refuses the item. The accent or the capital is asked over four different words or sentences, of which one is written right («¿Cuál está bien escrita?»: «ke eju», «eñangarekoke», ejúke, «evy'aké»), and the pair itself stays in the mistake of its point, which the build does not compare. A nasal tilde and a puso are kept in the comparison (added on 29 December 2026, after the check of unit 8).
   - Ruling 1.13 lists what is never a wrong option, a bad form or a refused spelling.
 
 ## 1. Rulings for units 6 to 8
@@ -1100,12 +1101,13 @@ Notes for the reading: «nde rembiapo» is «tu tarea», from tembiapo (unit 6 d
 - **Eight grammar questions, one point each:**
   - day 1 point 1: for «Vení acá», Eju ko'ápe; wrong: «Reju ko'ápe» (which is «venís acá»), «Peju ko'ápe», «Oju ko'ápe»;
   - day 1 point 2: peju for several people (the stem names them);
-  - day 2 point 1: ejúke with its accent (not «ejuke», not «ke eju»);
-  - day 2 point 2: for «¡Vamos, dale!», Jahápy; wrong: the accent slips «Jahapy» and «Jahapý», and another person. Never ehópy;
+  - day 2 point 1: ejúke with its accent, asked over four different words of which one is written right: «ke eju», «eñangarekoke», ejúke, «evy'aké»;
+  - day 2 point 2: for «¡Vamos, dale!», Jahápy; wrong: another person («Ehóke», and «Eñembojápy», which is another verb too) and the same verb with -ta («Jaháta»). Never ehópy, and «Jahána» is not among the options of the test;
   - day 3 point 1: for «No vengas», Ani reju; wrong: «Nderejúi», «Reju ani», «Ani rejúi». Never «Ani eju»;
   - day 3 point 2: Ani ndepochy, not «Ani repochy»;
-  - day 4 point 1: for «Traé agua, por favor», Eguerúna y; wrong: the accent slip «Egueruna y», the «yo» form «Agueru y», another verb («Eguapýna»). The plain «Egueru y» is not among the options of the test;
-  - day 4 point 2: the accent of ejapomína (not «ejapomina»).
+  - day 4 point 1: for «Traé agua, por favor», Eguerúna y; wrong: -na put before the verb («Na egueru y»), the «yo» form «Agueru y», another verb («Eguapýna»). The plain «Egueru y» is not among the options of the test;
+  - day 4 point 2: the accent of ejapomína, asked over four different words of which one is written right: ejapomína, «eremí», «eguerumina», «ehechaminá».
+  - The first plan set an accent slip beside its right form in four of these lines: «ejuke»; «Jahapy» and «Jahapý»; «Egueruna y»; «ejapomina». The build takes such a pair for one option («Items», in «How to read this plan»), so the four lines now name wrong options that it can tell apart (changed on 29 December 2026, after the check of unit 8).
 - **Six vocabulary questions:** ehai, pya'e, mbeguekatu, yty, sapy'ami, marandu. The question on ehai, «escribí (vos)», has no ahai among its options.
 - **Three reading questions** on one note of five lines from Ana to Genaro: what Genaro must do first, what he must not do, when Ana comes back.
 - **Three «respuesta rápida», heard,** each with three options:

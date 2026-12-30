@@ -1449,3 +1449,423 @@ Made from attested pieces and not found whole. Do they sound right?
 - The Spanish says «el chipá» (a1u07d1.d6, the reading of day 1, a1u07t.18), as «Entre unidades» settled for the
   course, and «chipa guasú» for the dish of day 5, which is its own name. The solver knows «la chipa» as what Paraguay
   says: the question stands in «Entre unidades» (item 9 of its rulings).
+
+## A1 unit 8, «Pedir, mandar, prohibir»
+
+Written on 29 December 2026 from the plan of units 6 to 8 (`notes/PLAN-a1-u06-u08.md`): five days, a review day and a
+week test (92 items: 74 to choose and 18 to build). Two writers wrote it (days 1 to 3; days 4 and 5, the review day
+and the test), two checkers read it, and a fixer decided their 23 issues: seventeen changed the unit, one changed the
+plan (how an accent is asked, under «Pedagogy and keys») and five are entries of this list. It has not been solved
+blind yet: the questions and the keys stand ready, apart, for a solver who never saw the answers, and what the solve
+finds is still to be added here. All of that checks the items against the lessons, not the lessons against speech. The
+plan counted every form of its own in the texts at hand (the press, Common Voice, Jojajovai, the SPL corpus and
+Apertium's dictionary) and had each of its lines that is said tried in the synthetic voice. What it left for a native
+teacher (its section 6: items 9 to 12, 14, 15, 17, 18 and 21 touch this unit) is here with the place where each thing
+now stands, beside what the writing and the checking added: forms by rule, composed sentences, and choices a teacher
+should see. The figures are lines of those texts. Unit 8 has not been read against units 1 to 7 by an auditor.
+
+### Settle first
+
+1. **The four endings, told apart by the Spanish alone** (days 2 and 4, the review day; the plan's item 11). The unit
+   tells -ke as «mandar en serio, como «te digo» o «…, eh»» and as «encargar algo con cariño» (rows of a1u08d2.p1),
+   -py as «apura o anima: es «dale», «pues»» (a1u08d2.p2), -na as «el «por favor» de todos los días» (a1u08d4.p1), -mi
+   as what «achica el pedido, como «un poquito» o «nomás»», and the two together, -mína, as «el pedido más cortés»
+   (a1u08d4.p2). No line of the texts sets two of them against each other, so every item that asks for one rests on
+   the Spanish of its stem, as the plan rules (1.9). The plain command is refused in five items, each time as good
+   Guarani that lacks the «dale» or the «por favor»: Eju (a1u08d2.c1), egueru (a1u08d4.c1), Jaha (a1u08d4.e1), Ehai
+   (a1u08d5.d2), Eñemboja (a1u08d6.d2). One ending is refused for another in three: Ejúke for «¡Vení, dale!»
+   (a1u08d2.c1), ejúpy for «Vení acá, te digo» (a1u08d2.d1), ejúke and ejúpy for «Vení un poquito acá» (a1u08d4.e2);
+   and two items that ask the meaning refuse «…, te digo» for -na and for -mi (a1u08d4.d1, a1u08d4.d3). Is that how a
+   teacher would tell the four apart, and would a speaker call any of those refused answers wrong in its scene? Would
+   «Jaháta, Rosa!», refused as a plan («vamos a ir») in a1u08d2.e2, be said on the way out? Jaháta is refused the same
+   way in a1u08d4.e1 and a1u08t.10. Row 4 of a1u08d1.p1 says of the plain command «No es descortés: así se habla en
+   casa y entre amigos», and the comparison of day 4 calls its three sentences «cada vez más amable» (egueru,
+   eguerúna, eguerumína): is -mína a step above -na, or another way to say the same? The title forms are thin (the
+   plan's item 9): ejúke has 1 line, eguerúna 1, ejapomína 2.
+2. **-py and -na with «vamos»** (days 2 and 4). The texts say Jahápy and Jahána for the same invitations: «Jahápy
+   ñaha'ã partido» beside «Jahána ag̃ave ñaha'ã vólei mba'e.», and «Jahápy ja'u terere» beside «Jahána. Atererese.»
+   (jahápy 6 lines, jahána 4, all but one in cv). Until the check a1u08d4.e1 offered Jahápy as wrong for «¡Vamos al
+   pueblo, por favor!»; Eho stands there now, wrong by the person. The week test's item 10, which had Jahána as a
+   wrong option beside the key Jahápy, lost it before the checkers read it. So no item sets -py against -na, and since
+   29 December the plan's line for that item says that Jahána is not among its options. Row 5 of a1u08d4.p1 gives
+   Jahána as «vamos, por favor», and row 2 of a1u08d2.p2 says of -py «Se oye sobre todo con venir y con vamos»; ehópy
+   has no line and is nowhere in the unit (the plan's item 11 asks whether it is said). Does a speaker hear a
+   difference between «Jahápy!» and «Jahána!»?
+3. **An ending put before the verb** (days 2, 4 and 5, the week test). The mistake of a1u08d2.p1 is «Ke eju ko'ápe.»,
+   the plan's: «-ke suena como el «que» de «¡que vengas!», y uno la pone adelante». «ke eju» is a wrong option of
+   a1u08d2.d1 and a1u08t.9, «Na ehai» of a1u08d5.d2 and «Na egueru» of a1u08t.13, where it took the place of Regueru
+   at the check. No line has a loose ke or na before a command. But the ending is not always on the verb. The unit's
+   own Aníke has -ke on Ani; cv has it on upéi («Ha upéike epytu'u») and a blog on akóinte («Akóinteke emboty porâ…»);
+   and three lines have -na on the word before the command («…rupivéna eguerukami oréve peteĩ video…» in the SPL's
+   texts, «ñepyrũ guivéna eike ehecha hağua…» and «…guarani reheguána eñemboheraguapy…» in software strings). The
+   lessons say «Va pegada al final» (rows of a1u08d2.p1, a1u08d2.p2 and a1u08d4.p1) and that it does not go in front
+   (a1u08d2.d1, a1u08d5.d2, a1u08t.13, the hint of a1u08d6.d5), and once «-ke va pegada al final del verbo, nunca
+   adelante» (a1u08t.9), though in the unit's own «Aníke repyta okápe.» it stands before the verb, on Ani. Is «pegada
+   al final del verbo» a fair first rule, and should that «nunca» go? One line of cv opens with a loose Na («Na che
+   karai, ani rejepy'apy.»): what is that Na, and could «Na egueru kamby» (a1u08t.13) or «Na ehai ko ñe'ẽ»
+   (a1u08d5.d2) be heard as Guarani that says something else?
+4. **«Eñangarekóke!» alone, as a farewell** (day 2). It is the day's mission and first example («¡Cuidate!»,
+   a1u08d2.p1.x0), the build a1u08d2.d5 («Eñangarekóke, Rosa!»), a pair word, and the close of two notes (the reading
+   of day 3 and the week test's); row 2 of a1u08d2.p1 says «También es encargar algo con cariño, como «mirá que…»: así
+   se despide uno», and the card of eñangareko «Con -ke es la despedida de todos los días». eñangarekóke has 5 lines,
+   and each names what is cared for, with rehe or -re: «Eñangarekóke cherehe ha chepytyvô» («Protégeme y ayúdame»),
+   «…eñangarekóke hese» («cuídala»), «Eñangarekóke hi'upyrãre.». The bare command is «cuidate» in one line, a health
+   campaign's («Eñangareko, oiméma nde pópe», «Cuídate, está en tus manos»), and «si te cuidas» is «Reñeñangarekórô»,
+   with ñe-, in one line of a blog. Is the bare «Eñangarekóke!» what one says on parting, or does one name who or what
+   is to be cared for, as the five lines do? The same row shows «Evy'áke!», which is «¡Que la pases bien!»
+   (a1u08d2.p1.x3; the key of a1u08d2.d2 and a1u08d2.e1; the close of the reading of day 3): its two lines are
+   «evy'áke ha eporahayhu», «¡se feliz y ama!», and «Evy'áke ha eikovéke.». Is it a wish for an outing?
+5. **«Pasá»: eike and ehasa** (days 1 and 4). On day 1 Eike is «pasá» at Ana's door («Eike, eguapy.», «Pasá,
+   sentate.», the day's mission; a1u08d1.d2; Peike, «¡Pasen!», in a1u08d1.e2), as unit 1 taught it («Eike, Sara.
+   Tereg̃uahẽ porãite.»). Day 4 brings ehasa with the same Spanish in the same scene («Ehasána, eguapy.», «Pasá, por
+   favor, sentate.», a1u08d4.p1.x3; the build a1u08d4.d5), and hasa has no card here: ahasa, «paso», is a word of unit
+   6 day 2 («Pasar por un lugar»). Since the check the explanation of a1u08d4.d5 says «Ehasa no es el mismo verbo que
+   eike, «entrá» (día 1): para recibir a alguien en casa se oyen los dos», a1u08d4.d1 reads Eikéna as «Entrá, por
+   favor», and the review day's reading gives «Eikéna, eguapy.» as «Entrá, por favor, sentate». In the texts a host
+   says hasa: «Ehasána nde Juan, eguapy, jakaru che memby.», «Nei. Ehasána kotýpe upéicharõ», «Pehasána peguapy…» and
+   «Ehasa jakay'u.», all in cv. eike has 24 lines: 16 are strings of one piece of software («ingresar», «acceder»),
+   and the one that is said at a door is a newspaper's, at an office («…he'i chéve eike ha eporandu», «me dice entrá y
+   preguntá»); eikéna has one («Eikéna nde bibliotecape ha eheka upépe.»). Is «se oyen los dos» true at the door of a
+   house, and which is the common one?
+6. **he'u, and ere as an order** (day 1; the plan's item 10). The note of the mistake of a1u08d1.p1 ends «Ere es
+   «decís» y también «decí»: no cambia. Con 'u la orden es He'u!: «comé», «tomá»». he'u has one line («Kóina ápe he'u
+   kóva.», «Aquí tienes esto.»); no item asks it or offers it, and unit 7 day 5 names it too. The plan's questions
+   stand: is it what one says at the table, is it pe'u to several people, and what does one say for «dame, por favor»?
+   eme'ẽna has no line, and a1u08d1.e1 asks the plain «Eme'ẽ chéve y.». The card of ere says «Ere chéve: decime»: the
+   two lines of «ere chéve» both tell («…péicha ere chéve»). As an order ere is asked only with an ending, eremi and
+   eremína (4 lines each): the example «Eremi chéve.», a line of day 4's listening and the build a1u08d4.e3. The bare
+   form is an order once, in the reading of day 1, the plan's («Eheka peteĩ ñe'ẽ ha ere chéve.»). Is «Ere chéve» said
+   as a plain order?
+7. **Ani: what the unit never shows, and the «no» that tells** (day 3; the plan's item 12). The unit has Ani with re-,
+   with pe- and with the nde- of the states, and never with the e- form, neither as right nor as wrong: the plan
+   counts 12 lines of that pattern against 83 with re-. For the same reason no build has an Ani piece beside an e-
+   piece, which a learner could join and be told wrong. What is refused where the Spanish forbids is the «no» that
+   tells, Nderejúi (the mistake of a1u08d3.p1; a1u08d3.c1, a1u08t.11), Ndere'úi (a1u08d3.d1) and Nderejapói
+   (a1u08d6.c1), beside Ani put after the verb and Ani with the -i of that «no» («Reju ani», «Ani rejúi»). The three
+   are good Guarani («no venís»); the learner had met the second person of that «no» only in two rule rows of unit 2
+   day 5 (ndereguatái, neresẽi), so the note of the mistake and the reasons carry it. nderejúi has 1 line, ndere'úi 2,
+   nderejapói none. Row 3 of a1u08d3.p1, the writer's, says «Aunque sea para mañana, acá el verbo va sin -ta» and
+   shows «Rejúta ko'ẽrõ.» becoming «Ani reju ko'ẽrõ.»: no line has Ani with a verb in -ta, a negative finding in few
+   texts, and rejúta has no line without -pa (rejútapa has one). No item asks it. The plan's own questions stand. «Ani
+   reho» has no line: is anything wrong with it? Does a learner need -tei? The unit names neither -tei nor anína. Is
+   «Ani» alone a full «¡No!»? Two lines of blogs have it so («ANI», «NO»; «Upépengo ha'e chupe “Ani.», «Allí le dije
+   “No.»), and the unit does not show it. And how does a teacher judge «Ani eju», Ani with the command form?
+8. **Ani with a state, and Aníke** (day 3). Row 2 of a1u08d3.p2 says «Con los estados de la unidad 3, los de che-, Ani
+   y nde- o ne-: Ani ndepochy» and shows no ne- form: the one line of Ani with a ne- state is «ani neñaña», a word the
+   learner does not have. Row 3, the writer's, says «Resarái, «olvidarse», es uno de esos estados: cheresarái,
+   nderesarái. La i del final es suya: ahí no hay ningún «no»» (cheresarái 2 lines, nderesarái 4; the texts also have
+   hesarái, 6). Wrong options with no line: «Ani repochy» (the mistake of the point; a1u08d3.d3, a1u08t.12), «Ndepochy
+   ani» and «Ani chepochy» (a1u08d3.d3), «Ani nderepochy» (a1u08t.12), «Ani reresarái» and «Ani cheresarái»
+   (a1u08d3.e2). pochy has no line with a-, re- or o- (ipochy 14, ndepochy 4, chepochy 2), as the note of the mistake
+   has it («no lleva a- ni re-»). «Ani chepochy» and «Ani cheresarái» are refused as the form of «yo»; the writer
+   notes that Ani before a che- form might be said with another meaning («que yo no…»), and that the two are wrong for
+   the Spanish asked either way. a1u08d3.e2 tells «Nderesarái.» alone as «te olvidás», a1u08d3.e1 «Rekyhyje.» as
+   «tenés miedo» and a1u08t.12 «Ndepochy» as «estás enojada»; whether a state said alone can also be an order the unit
+   does not say. a1u08d3.e1 refuses «Ani rejepy'apy.» for «No tengas miedo» as «otra cosa: «no te preocupes»», though
+   it would calm the boy too: row 4 of a1u08d3.p1 says that Ani «Sirve para frenar a alguien y también para calmarlo»
+   and shows that very sentence. «Aníke repyta okápe.» is «Ojo, no te quedes afuera.» (a1u08d3.p2.x3, the plan's; the
+   build a1u08d3.d6; a phrase of the review day's round): both lines of «aníke repyta» are in blogs and say «no te
+   detengas», «ani repyta» has none, and «quedarse afuera» is in the texts as «Che apyta okápe ha Crispín oike.».
+   Elsewhere the unit gives Aníke as «no…, eh» («No mientas, eh.» for «Aníke ndejapu!» in a1u08d6.e1; «aníke ndejapu»
+   has 2 lines of cv): is «Ojo, …» the same force? The card of japu, «mentira», says «Va como los estados: con nde-,
+   no con re-» (ndejapu 3 lines).
+9. **The stress of mesa** (day 4). The card says «Viene del castellano y se escribe igual, pero suena a la guaraní,
+   fuerte al final: me-SA. Por eso con -pe lleva tilde: mesápe, «en la mesa»». What it says of the sound is new since
+   the check: until then the card said that the word is written as in Spanish and that the accent appears with -pe,
+   and a checker saw that «se escribe igual» reads as «suena igual», on a day about where the stress falls. It rests
+   on spelling alone: mesápe has 11 lines, «mésa» none and mesa 114, and by the course's rule a word with no written
+   accent is strong at the end. No speaker was heard, and the card is said by the voice, which reads by the same rule.
+   Is it meSA in speech, or the Spanish MEsa? mesápe is in the reading of day 5 and in a1u08t.8 («Samanta, Tomás, peju
+   mesápe!»).
+10. **Asking for a word** (day 5; the plan's item 14). «Mba'éichapa oje'e «mamá» guaraníme?» is the day's mission;
+    «mba'éichapa oje'e» has 2 lines («Mba'éichapa oje'e kesu Alemanpe», «cómo se dice queso en alemán») and «upéicha
+    oje'e» 2. The answers with Oje'e and the word are composed (oje'e has 134 lines): «Oje'e sy.», «Oje'e manduvi.»,
+    «Oje'e kamby.», «Oje'e ka'a.» and «Oje'e kuatiañe'ẽ.», the key of a1u08d6.e2. Day 5 itself keeps its keys to the
+    question and the forms of hai. Made by rule and in no line: «Mba'éichapa ojehai?» (a1u08d5.p1.x3) and «Upéicha
+    ojehai.» (in the dialogue a1u08d5.p1.x4), under a row that says «Oje'e es «se dice» y ojehai es «se escribe»:
+    aprendelas enteras» (ojehai has 51 lines); no item asks either. The mistake of the point sets «Mba'épa he'ise
+    «mamá»?» against the day's question, as good Guarani that asks something else, and a he'ise question is a wrong
+    option by the scene in a1u08d5.c1 and a1u08d5.d1. None of them names the language, because the texts use he'ise
+    for looking a word up either way (the plan's ruling 1.13); and guaraníme is never a loose piece, because the texts
+    have it on either side of the word (the build a1u08d5.d6 has only mba'éichapa and oje'e). Would a speaker ask
+    «Mba'épa he'ise «mamá» guaraníme?» to get the Guarani word, and where does guaraníme go?
+11. **The letters and their order** (days 3 and 5; the plan's item 15). The sound step of day 5 gives the 33 letters
+    in the Academy's order, which the texts have («33 tai»), and a1u08d5.k1 asks which of mitã, néi, mba'e and nde
+    comes first in a ñe'ẽryru, «que sigue el orden del achegety»: mitã before mba'e and néi before nde, because mb and
+    nd are letters of their own. Does a Guarani dictionary order its words so? The note of the sound step says «El
+    puso va último»: where does a dictionary put a word with a puso (the plan's question)? The card of achegety says
+    «Para palabras tomadas de otras lenguas se admiten además d, f y ll, que no cuentan entre las 33», and no item
+    asks the name of a letter. Day 3 teaches the capitals («En las letras de dos signos solo se agranda el primero:
+    Che, Mba'e, Nde. La ~ y la tilde no se pierden: Ñande, Óga»), and the card of ajepy'apy says «El puso nunca abre
+    una palabra: por eso no tiene mayúscula».
+12. **The orders of a class** (day 1). In the reading, the plan's, Susana writes «Eipe'a pe aranduka.» and «Upéi
+    emboty pe aranduka.»; eipe'a, «abrí (vos)», and emboty, «cerrá», are cards («Lo contrario de eipe'a»), and
+    a1u08d1.k1 asks eipe'a for a book. No line has pe'a or mboty beside aranduka or kuatia. emboty closes a door in
+    two lines of cv («Emboty la puerta.»), a window or a panel in software strings and a «círculo» in three lines of
+    blogs; the five lines of eipe'a are software strings, one «Abrir para todos» and four «Desactivar» or «Eliminar»;
+    the dictionary gives pe'a «abrir», «destapar» and «sacar» among others, and mboty «cerrar» and «tapar». Is a book
+    opened and closed with these two? Four of the day's eight words have lines in the two software sources only, where
+    they stand for a button or an instruction: ehai (17 lines, «Escribir mensaje»), eiporavo (19), eipe'a (5) and
+    emoñe'ẽ (3). Are they what a teacher says to a pupil?
+13. **The review day's reading** (the plan's text, kept word for word). Ana calls Moisés in to a tereré and, at the
+    end, asks «Eguerúna nde guampa. Ani nderesarái!»; the question is what Moisés has to bring. «nde guampa» has no
+    line. Moisés is already at her door, and a tereré round is usually served from one guampa, the host's: would Ana
+    ask a guest to bring his own, and does «¡No te olvides!» follow it? This doubt is the fixer's; neither the writers
+    nor the checkers raised it.
+14. **Three notes from a mother** (days 3 and 5, the week test; the plan's item 18). Ana writes to Tania before the
+    outing, Rosa leaves a note for Tomás on the fridge, and the test's note is Ana's to Genaro. All three are signed
+    «Nde sy» (3 lines of cv), and two close with «Eñangarekóke» before it («Settle first», 4). «Che rohayhu» closes
+    Rosa's and is a card («Para cerrar una nota o un mensaje a alguien querido»): its 3 lines are one source's («che
+    rohayhu avei», «también te amo»). Is it what a mother writes to a child? In the same note «nde rembiapo» is «tu
+    tarea»: it has no line (che rembiapo has 8), and the reading's strategy gives it («Tembiapo (unidad 6) cambia la t
+    por r detrás de nde, como téra y nde réra»). Is a child's homework tembiapo? And «Ajúta asajepyte.» is «voy a
+    venir al mediodía» (asajepyte has 2 lines, neither with a verb in -ta).
+15. **The frames of day 1's pairs, and «Peju, jakaru!»** (the plan's item 18). The pairs of day 1 are heard in short
+    frames, so that the r is heard: «Nde reju.» and «Eju ko'ápe.», «Nde reho.» and «Eho ógape.», «Nde rejapo.» and
+    «Ejapo chipa.». Five of the six have no line («nde reju», «nde reho», «nde rejapo», «eho ógape», «ejapo chipa»);
+    cv has «eju ko'ápe ha eitykua chéve terere». «Eho ógape.» is an example too (a1u08d1.p1.x3), and the review day
+    builds «Ehóke ógape, Tomás!» (a1u08d6.d5). «Peju, jakaru!» (a1u08d1.p2.x4 and a row) has no line; cv has «Eju
+    jakaru.» twice. Does one say «Nde reju.» as a sentence?
+16. **The answer to an invitation** (day 2, the week test). «Néi, jaha.» answers «Jahápy, Ana!» (a1u08d2.p2.x4) and
+    «Upéi jahápy!» (the listening of day 2). In a1u08t.19 it is also the right reply to Rosa, who pours tereré in her
+    patio and calls «Ejúpy jaterere.»: «A una invitación se le dice que sí con Néi, jaha». There the one who answers
+    is called to come, not to go with her. Is «Néi, jaha.» said then, or does one answer with ju? The plan asks the
+    same of «Ajúta» and «Aháta» (its item 6). néi, «bueno, dale» (the plan's item 17), has 36 lines, 28 of them in one
+    source, where it opens a sentence as «bueno…»; «néi, jaha» has none.
+
+### Forms made by rule
+
+- **«Mba'éichapa ojehai?»** (a1u08d5.p1.x3), **«Upéicha ojehai.»** (in a1u08d5.p1.x4), **«Ehaimína chéve.»**
+  (a1u08d5.p2.x2) and **«Ahaíta ndéve ko'ẽrõ.»** (a1u08d5.p2.x3): none has a line, and neither has ahaíta alone, which
+  is also in rows 2 and 3 of a1u08d5.p2 («Settle first», 10; the plan's items 14 and 21). All four are the plan's, and
+  none is the answer of an item: the third is also a line of day 5's reading, which asks something else. ehaimína
+  itself has 2 lines, both software strings, and is a key (a1u08d5.d3, the build a1u08d5.e3).
+- **rejúta**, in a rule row («Settle first», 7): no line without -pa. **he'u**, in a note («Settle first», 6): one
+  line. **eru**, in the card of egueru («También vas a oír una forma corta: eru»): 4 lines.
+- **«nde rembiapo»**, **«Peju, jakaru!»** and five of the frames of day 1 («Settle first», 14 and 15): no line each.
+  All are the plan's.
+- Regular forms with no line that stand only as wrong answers, with their meaning told: Pehai, «escriban»
+  (a1u08d5.e2), Nderejapói, «no hacés» (a1u08d6.c1), peheka, «busquen» (a1u08d6.d3), and «Reme'ẽ chéve y.» and «Peme'ẽ
+  chéve y.» (a1u08d1.e1; reme'ẽ has 12 lines and peme'ẽ 1, neither with chéve).
+- Among the options that are wrong by the person or by the sense and are in the texts: reho 9 and peho 3 (a1u08d1.d1);
+  Reike 11, Aike 12 and Eke 2 (a1u08d1.d2: «Eke existe, pero es otra cosa: «dormí»»); oguapy 36 (a1u08d1.d3); «Ame'ẽ
+  ndéve» 1 (a1u08d1.e1); Oike 457 and Peju 2 (a1u08d1.e2); ehóke 1 (a1u08d2.d1, where the frame makes it «andá acá»,
+  which the writer calls artificial; a1u08d2.e1, a1u08t.10); Jaháta 5 (a1u08d2.e2, a1u08d4.e1, a1u08t.10); Rekyhyje 4
+  and Akyhyje 2 (a1u08d3.e1); nderesarái 4 (a1u08d3.e2, a1u08d6.k1); regueru 1 (a1u08d4.c1); eremi 4 (a1u08d4.e2);
+  Rehai 2 and Ohai 91 (a1u08d5.d2, a1u08d5.e2, a1u08d6.d4); Eguata 4 and Oguata 112 (a1u08d6.d1); Eñemboja 1,
+  Peñembojápy 2 and Añemboja 3 (a1u08d6.d2); reheka 2 and eheja 12 (a1u08d6.d3); chemandu'a 13 (a1u08d6.k1); Ndepochy
+  4 (a1u08t.12); Agueru 1 and Eguapýna 1 (a1u08t.13).
+- Made up as wrong options, no line each. Day 1: eha (two broken strings of a newspaper have those letters),
+  eguapykuéra, and the bad form «Ejukuéra ko'ápe!». Day 2: «ke eju», ehoké, ejapoke, epu'ãké, ejupý, peñembojapy,
+  eñembojapý, pia'e, pyae, pya'ẽ, and the bad form «Jahapy!». Day 3: «Re'u ani», «Ani re'úi», «Ani repochy», «Ndepochy
+  ani», «Ani chepochy», «Ani repokokuéra», «Ani pepokói», «Ani reresarái», «Ani cheresarái», and the capitals of
+  «MBa'épa re'u?», «mba'épa reipota?» and «CHe ajepy'apy.». Day 4: eguapyna, ehasaná, eikena, ehendumí, eremina,
+  eha'arõmina, and the bad form «ejapomina». Day 5: «Na ehai», ehaí, ehaina, ahái, and the bad form «Eremi che.».
+  Review day: Eguatakuéra. Week test: ity, yti, iti, Oju, ejukuéra, «ke eju», eñangarekoke, evy'aké, «Reju ani», «Ani
+  rejúi», «Ani repochy», «Ani nderepochy», «Na egueru», eremí, eguerumina, ehechaminá.
+- Thin keys, all regular. Day 1: peguapy 1 line (a1u08d1.d3); emopotĩ 2, which is not in the plan's list of commands
+  («Emopotĩ nde rekoha», cv, and a software string; the build a1u08d1.d5); pehendu 1 and pemaña 1 (the build
+  a1u08d1.d6); «eme'ẽ chéve» 2 (a1u08d1.e1); Peike 1 (a1u08d1.e2); epytu'u 2 (the build a1u08d1.e3); eipe'a 5
+  (a1u08d1.k1). Day 2: ejúke 1 (a1u08d2.d1, a1u08t.9); evy'áke 2 (a1u08d2.d2, a1u08d2.e1); ejúpy 3 (a1u08d2.c1, the
+  build a1u08d2.d6); peguapýke 1 (the build a1u08d2.e3; cv has «Peguapýke.»). Day 3: «ani reju» 2 (a1u08d3.c1,
+  a1u08t.11); «ani re'u» 1 (a1u08d3.d1); «ani ndepochy» 2 (a1u08d3.d3, a1u08t.12); «ani pepoko» 1 (a1u08d3.d4); «ani
+  reñe'ẽ» 2 (the build a1u08d3.d5); «ani rekyhyje» 3 (a1u08d3.e1); «ani nderesarái» 2 (a1u08d3.e2); «ani pejepy'apy» 2
+  (the build a1u08d3.e3). Day 4: eguerúna 1 (a1u08d4.c1, a1u08t.13); eha'arõna 1 (a1u08d4.d2); ehasána 2 (the build
+  a1u08d4.d5); ejapomína 2 (the build a1u08d4.d6, a1u08t.14); jahána 4 (a1u08d4.e1); ejumi 1 (a1u08d4.e2); egueraha 1
+  (a1u08d4.k1). Day 5: ehaína 2 (a1u08d5.d2, the build a1u08d5.d5) and ehaimína 2 (a1u08d5.d3, the build a1u08d5.e3),
+  all four lines software strings. Review day: «ani rejapo» 1 (a1u08d6.c1); peguata 2 (a1u08d6.d1); eñembojápy 2
+  (a1u08d6.d2); ehóke 1 (the build a1u08d6.d5); eguapýna 1 (the build a1u08d6.d6); eguerumína 1 (the build
+  a1u08d6.e3); cheresarái 2 (a1u08d6.k1). And in the notes of the cards: asapukái 2, «ani reheja» 2, ekirirĩke 1,
+  eñeha'ãke 2, agueru 1.
+
+### Composed sentences
+
+Made from attested pieces and not found whole. Do they sound right?
+
+- The plan's own lines, which are what the learner repeats aloud. Of the fifty examples six stand whole in the texts:
+  «Ejúpy jaterere.» (a1u08d2.p2.x0), «Jahápy ja'u terere.» (a1u08d2.p2.x2), «Peñembojápy jakaru.» (a1u08d2.p2.x3),
+  «Ani reju ko'ẽrõ.» (a1u08d3.p1.x1), «Ani re'u ko kesu.» (a1u08d3.p1.x3) and «Ani ndepochy.» (a1u08d3.p2.x2). Three
+  more are lines of cv but for a word: «Ejapomína terere.» (a1u08d4.p2.x1; cv has «Ejapomína la terere.»), «Eguerumína
+  chéve che vosa.» (a1u08d4.p2.x2; cv goes on «rejukuévo») and «Ikatúpa chepytyvõmi?» (a1u08d4.p2.x4; cv goes on with
+  what the help is for). The examples of one word are in the texts inside longer lines (Eñangarekóke, Epu'ãke,
+  Evy'áke, Jahápy, Eguapýna, Eha'arõna), and «Ani rejepy'apy.» closes one line of cv. Every other example
+  (a1u08d1.p1.x0 to a1u08d5.p2.x4), the lines of the two listenings (a1u08d2.r1, a1u08d4.r1), the four readings and
+  the three heard lines of the week test (a1u08t.18 to 20, of which the second is the line of cv) were composed by the
+  plan from forms it counted. A teacher's ear on these comes first. The plan itself doubts «Peju, jakaru!», «nde
+  rembiapo», «Che rohayhu» and the frames of day 1.
+- Day 1: «Moõpa peho?» and «Peho korapýpe.» in a row; «Nde reju che rógape.» and «Peju che rógape.» in the comparison,
+  beside «Eju che rógape.», which is a line of the texts; «Eju che rógape ko pyhare.», «Genaro, eho mbo'ehaópe.»,
+  «Ikatúpa aike?» «Eike, Rosa.» (cv has «Ikatúpa aike»), «Mitãnguéra, peguapy!», «Tania, Genaro, peju!», «Tania,
+  emopotĩ nde koty.», «Pehendu ha pemaña.», «Eme'ẽ chéve y.» (the texts have «Eme'ẽ chéve peteĩ guavirana'ã»), «Epyta
+  ha epytu'u.»; in the notes of the cards «Ere chéve» and «Eiporavo peteĩ aranduka» («eiporavo peteĩ» has 11 lines,
+  all software strings).
+- Day 2: «Tania, ejúke ko'ápe.», «Ejúpy che rógape!» (the texts have «Jahápy che rógape»), «Eñangarekóke, Rosa!»,
+  «Ejúpy, Moisés!» in its new scene (cv has «Kola ejúpy, ápe nde rekéta»), «Jahápy, Rosa!», «Mitãnguéra, peguapýke!»;
+  in the note of néi «Néi, jaha.» («Settle first», 16).
+- Day 3: «Nderejúi che rógape.» and «Ani reju che rógape.» in the comparison; «Ani re'u pe chipa!», «Ani reju ko
+  ka'aru.», «Ani ndepochy, Ana.», «Genaro, ani reñe'ẽ Tomás ndive.» (cv has «Ani reñe'ẽ Carlos ndive.»), «Aníke repyta
+  okápe, Tomás!», «Mitãnguéra, ani pejepy'apy.»; «Che ajepy'apy.» among the four sentences of a1u08d3.k1. «Ani
+  rekyhyje.», the key of a1u08d3.e1, is a line of a blog, and «Omombo yty», in the note of omombo, is in one long line
+  of a newspaper.
+- Day 4: «Egueru y.» and «Eguerumína y.» in the comparison; «Tania, eguerúna mbujape.», «Eikéna ha eguapy.»,
+  «Emañami.» (cv has the word alone), «Ehasána, Rosa.», «Ana, ejapomína chipa.», «Jahána távape, che sy!» as the check
+  left it, «Samanta, ejumi ko'ápe.» (cv has «Ejumi ko'ápe sapy'aite.»), «Eremína chéve: moõpa oiko Teresa?»; in the
+  notes «Emoĩ mesápe», «Ehechauka chéve», «Ejerure y» (no line each) and «Ejapo jey» (one).
+- Day 5: the question with other words («sal», «leche», «perro», «queso») and its answers «Oje'e kamby.», «Oje'e
+  juky», «Oje'e jagua», «Oje'e kesu»; «Mba'épa he'ise «sy»?» in the comparison; «Ehaína ko ñe'ẽ, Ana.», «Ahai peteĩ
+  kuatiañe'ẽ che angirũme.», «Ehaína ko'ápe, Rosa.», «Ehai jey, Karina.» (a software string has «ehai jey nde
+  ñe'ẽveve»), «Ehaimína nde réra ko'ápe.» (a software string has «ehai nde réra»); and, as wrong questions, «Mboýpa
+  ovale kamby?» and «Oĩpa kamby?».
+- Review day: «Nde reju ko'ápe.» and «Eju ko'ẽrõ.» in the comparison, whose other six sentences are examples of the
+  days; «Ani rejapo chipa ko árape, Samanta.», «Peguata mbeguekatu!», «Eñembojápy, Moisés!» (cv has «Ramíro
+  eñembojápy»), «Genaro, eheka kotýpe.», «Mba'épa rejapo, Karina?» «Ahai che réra.», «Ehóke ógape, Tomás!», «Eguapýna,
+  che sy.», «Aníke ndejapu!» (cv has «Ha aníke ndejapu.»), «Oje'e kuatiañe'ẽ.» and «Ndaipóri kuatiañe'ẽ.», «Karina,
+  eguerumína chéve che haiha.» («che haiha» has no line).
+- Week test: «Eju pya'e, Tania!» (2), «Eñe'ẽ mbeguekatu, Teresa.» (3), «Epyta sapy'ami, Ana.» (5; a blog has «epyta
+  sapy'ami»), «Tomás omoñe'ẽ peteĩ marandu.» (6), «Eju chendive, Tania.» (7), «Samanta, Tomás, peju mesápe!» (8),
+  «Jahápy, Juan!» (10), «Ani reju ko pyhare.» (11), «Ani ndepochy, che sy!» (12), «Eguerúna kamby, Vicente.» (13), and
+  the note of 15 to 17, the writer's: «Aha Ka'akupépe. Ajúta ko pyhare.», «Ejogua mbujape ha upéi eho nde ramói
+  rógape.» (ejogua has 1 line; «nde ramói» none, «che ramói» 7), «Ani reheja nde aranduka ógape.», «Eñangarekóke! Nde
+  sy».
+- mbeguekatu with walking and with speaking, which the writer was least sure of («Peguata mbeguekatu!», a1u08d6.d1;
+  «Eñe'ẽ mbeguekatu», a1u08t.3). The texts have «oguata mbeguekatu» twice in one academic source, of things that go
+  slowly, «Opu'ã rire oguata mbeguekatúpe.» and «…oguata mbegue.» in cv, and «Oñe'ê mbeguekatu asy ikatu haguéicha.»,
+  «Está hablando tan despacio como puede».
+
+### Notes that rest on inference
+
+- Glosses that a teacher should confirm, and where they stand. The plan's own list: néi, «bueno, dale» (the card of
+  day 2; «Settle first», 16), and manduvi, «maní» (the dialogue a1u08d5.p1.x4 and a row; 4 lines). In the cards:
+  mbeguekatu, «despacio» (19 lines), with katu glossed «bien» in its parts (the dictionary has «bien», «muy» and
+  «pero»); eñangareko, «cuidá, cuidate» («Settle first», 4); ekirirĩ, «callate, hacé silencio» (1 line); eñemboja,
+  «acercate» (1 line; the dictionary has «arrimarse»); eñeha'ã, «esforzate, hacé el intento» (3 lines); japu,
+  «mentira», which the dictionary also has as a verb, «mentir»; kuatiañe'ẽ, «carta» (13 lines: «carta» in three, and
+  mostly «documento» in the others; the dictionary has «libro, carta»), which a1u08d5.d4 and a1u08d6.e2 use; haiha,
+  «lápiz, lapicera» (3 lines, «lápices»); marandu, «mensaje, aviso» (524 lines, whose Spanish says «información» or
+  «informe» most often and «mensaje» in 57; the card says «También es «noticia»», and a1u08t.6 asks «un mensaje»
+  against «una carta»); tai, «letra» (8 lines); kuatia, «papel» («También es «documento»»); «Che rohayhu», «te
+  quiero». In the pairs of day 4: ehechami, «fijate un poquito», ehechamína, «fijate, por favor», eremi, «decí nomás»;
+  and Emañami as «Mirá un poquito.», the key of a1u08d4.d3 (its two lines are the word alone and «ha'e he'i emañami»,
+  «ella dijo mira»). The pair gloss of eñangarekóke is «cuidate mucho» since the check (it was «cuidate, eh», which
+  the day keeps for the serious -ke); a gloss is shown beside the pair and not said.
+- Glosses of parts, in the cards and the examples: e- as «vos: orden»; mo- as «hacer» (emoñe'ẽ, «hacer hablar» what is
+  written; emoĩ, «hacer estar»); -uka as «hacer que otro lo haga» (ehechauka); -ke as «en serio» or «con cariño»; -py
+  as «dale»; -na and -mína as «por favor»; -mi as «más suave» (eremi) and as «chiquito» (sapy'ami); ani as «no
+  (prohíbe)»; nde- as «vos: estado»; pochy as «enojo»; evy'a as «alegrate»; je- as «se» (ojehai); -ha as «lo que sirve
+  para eso» (haiha); oka as «afuera, lo de afuera» (okápe). chepytyvõmi is «ayudame» whole (row 4 of a1u08d4.p2: «así
+  se pide ayuda: aprendela entera»): the che- that means «a mí» on a verb is not explained.
+- Stress and syllables written by the course's rules, not from a source: e-he-KA, e-mbo-TY (day 1); e-JÚ-py, ja-HÁ-py,
+  and ja-ha-PY for what is not said (day 2); o-sa-pu-KÁI, o-mo-MBO, y-TY (day 3); e-gue-RÚ-na, e-ha-SÁ-na, e-re-MI,
+  e-he-cha-MI, e-gue-ra-HA, e-je-ru-RE, sa-py-'a-MI, me-SA, ereMI, ejapoMÍna (day 4); kua-ti-A, ha-i-HA, ma-ra-NDU
+  (day 5); e-mbo-ho-VÁI (the review day). What the unit says of the four endings rests on how the texts write them,
+  and no speaker was heard: «-ke no se lleva el acento», -py «tampoco», «-na no se lleva el acento», and «-mi sí se
+  lleva el acento: suena fuerte, y al final de la palabra va sin tilde». The sound step of day 2 adds that the ending
+  «suena bajito». The reasons of the spelling items say where each word is strong («Eho suena fuerte en la o», «Eike
+  suena fuerte en su última e», «la fuerte de hai es la i»).
+- Rows the writers added to the plan's: «Con varias personas, pe- y la misma -ke» (peguapýke; row 5 of a1u08d2.p1),
+  and the two of day 3 that «Settle first», 7 and 8, quote (no -ta after Ani; the i of nderesarái).
+- Notes, with what they rest on. The two that the plan asked for: «Si decís de qué te olvidás, esa palabra lleva -gui,
+  «de»» (the card of cheresarái; the plan counts four lines of resarái with -gui and none with a bare thing: «ani
+  nderesarái upévagui», «nderesarái orehegui»); «Si nombrás lo que se toca, lleva rehe detrás: eso queda para más
+  adelante» (the card of opoko; «Ani repoko che pizza rehe.»). And «Reju ko'ápe también es guaraní, pero cuenta:
+  «venís acá»» (the mistake of a1u08d1.p1); «Peju es «ustedes vienen» y también «¡vengan!»: lo dice la situación» (a
+  row of a1u08d1.p2; a1u08d1.d4 asks it). The mistake of a1u08d5.p2, «Eremi che.» against «Eremi chéve.», is told in
+  its note and asked by no item.
+- The helps of the readings: ñe'ẽ as «hablar» and «palabra» (day 1), ehenói as «la orden de ahenói, «llamo» (unidad
+  5)» (day 3; ehenói has 6 lines), and «nde rembiapo» (day 5; «Settle first», 14).
+
+### Pedagogy and keys
+
+- **How an accent is asked.** The build compares the options of an item, and the pieces of a build, without their
+  acute accents, capitals, spaces, hyphens and punctuation, and refuses two that are then the same; a nasal tilde and
+  a puso are kept. So a slip cannot stand beside its right form (ejúke and «ejuke», Jahápy and «Jahapy», Mba'e and
+  «MBa'e»), which is how the plan first designed four items of the week test and the words check of day 3. The unit
+  asks the accent over four different words, one of them written right, under «Cuál está bien escrita»: a1u08d2.d2
+  (-ke), a1u08d2.d4 (-py), a1u08d4.d2 (-na), a1u08d4.d4 (-mi and -mína), a1u08d5.d3 (the forms of hai), a1u08t.9 (-ke)
+  and a1u08t.14 (-mi); and the capital over four sentences (a1u08d3.k1). The pairs themselves stay in the mistakes,
+  which the build does not compare: «Jahapy!» and «Jahápy!» (a1u08d2.p2), «ejapomina» and «ejapomína» (a1u08d4.p2).
+  Since 29 December 2026 the plan says so, in its «Items» and in the four lines of its week test. The five items of
+  the days tell their rule in the stem («-ke no se lleva el acento», «-mi sí se lleva el acento»); the two of the test
+  do not. «ehaimina» is not a wrong option of a1u08d5.d3, because one software string writes it so.
+- **The week test against the plan.** Items 10 and 13 are not what the plan first asked: its wrong options there were
+  accent slips («Jahapy» and «Jahapý»; «Egueruna y»). Item 10 has another person and the verb with -ta beside its key
+  (Eñembojápy, Jaháta, Ehóke, Jahápy), and so asks again what a1u08d2.e2 asked: the same Spanish («¡Vamos, dale!»),
+  the same key, and Jaháta in both. Item 13 has «Na egueru» where the slip was meant; Regueru stood there until the
+  check, and the item was then answered by the person alone. Item 12 shares its key and «Ani repochy» with a1u08d3.d3.
+  The test asks the accent of -ke and of -mi (items 9 and 14) and nowhere that of -py or of -na. Three items do not
+  ask the days' own sentences, as unit 7 learnt: 7 has «Eju chendive» (the plan: «Eju ko'ápe», the example
+  a1u08d1.p1.x0), 11 «Ani reju ko pyhare.» (the days have ko'ẽrõ and ko ka'aru) and 13 «Eguerúna kamby» (the plan:
+  «Eguerúna y», the example a1u08d4.p1.x1); the plan keeps its own sentences. The three heard lines are the plan's and
+  stand as the voice tried them, though all three are made of sentences of the days: «Eju ko'ápe. Eguapýna.» (two
+  examples), «Ejúpy jaterere.» (a1u08d2.p2.x0, the review day's mission) and «Eguerumína chéve juky.» (which closes
+  day 4's listening); what is asked is the reply. The note of items 15 to 17 is signed «Nde sy» and names no Ana, so
+  the third question is «¿Cuándo vuelve la mamá de Genaro?», and the explanation says who she is. The eight grammar
+  questions take the eight points of days 1 to 4; day 5's two are asked by the review day, whose ten grammar questions
+  take the ten points of the week.
+- **Builds of two tiles**, which are a coin toss: a1u08d3.d5 (ani, reñe'ẽ), a1u08d3.d6 (ani, ke), a1u08d3.e3 (ani,
+  pejepy'apy) and a1u08d5.d6 (mba'éichapa, oje'e): four of the unit's eighteen, after unit 6's four and unit 7's
+  seven. All three builds of day 3 are of two, and the exam's asks what the drill's asked: Ani before the verb. The
+  writers and a checker looked for longer ones and found none they could stand behind: after Ani and its verb the
+  other words can go in more than one order (okápe and pyhare in «Ani resẽ okápe pyhare.»), no Ani piece may stand
+  beside an e- piece («Settle first», 7), and in the question of day 5 guaraníme and the quoted word stay in the fixed
+  text («Settle first», 10). The hints of a1u08d3.d5 and a1u08d3.d6 name the order; the hint of a1u08d5.d6 named it
+  until the check and now says «Son las dos palabras que abren la pregunta de hoy».
+- **The two «X ha Y» builds of day 1**, a1u08d1.d6 («Pehendu ha pemaña.») and a1u08d1.e3 («Epyta ha epytu'u.»). Their
+  first piece carried the sentence's capital, which placed it, and ha can only go between the other two: both were
+  solved without reading. The pieces are in lower case now, as in every other build of units 6 to 8 but the place name
+  of a1u07d1.d5. The other order is good Guarani («Pemaña ha pehendu.»), so each rests on the Spanish of its scene
+  («Escuchen y miren», «Quedate y descansá»); the hint of the first and the explanation of the second say so («el
+  orden del castellano»). The exam's build repeats the drill's pattern.
+- **Word builds.** Thirteen of the eighteen builds make one word of its pieces (e, ju, py; e, hasa, na; e, japo, mi,
+  na), and the pieces carry no accent; after the answer the screen shows the whole word with its accent and says why,
+  as in units 6 and 7. Twelve of the thirteen words have one (all but emopotĩ). So in no build does the learner place
+  the accent, which is the unit's spelling point: the seven items above ask it.
+- **A reading or a listening told beforehand.** Four places gave in Spanish what a reading, a listening or a heard
+  item of the test then asked, and were mended at the check, as unit 7 day 5 had been. The stem of a1u08d1.d3 had
+  Susana ask all the children to sit, which is the question of the day's reading; it is Rosa's class now. The intro of
+  day 2's words gave the order of the morning, which the listening asks; it no longer does. The stem of a1u08d3.e2 had
+  Tania and the call to her grandmother, which is the answer of the day's reading; it has Samanta and her plants now.
+  And the build a1u08d2.d6 had the scene of a1u08t.19 (Rosa pours tereré and sees Moisés go by); it is an asado at
+  Ana's now. What still helps a little: the intro of day 1's words and a1u08d1.k1 say that the orders about the book
+  are for Karina, which rules out one option of a1u08d1.r1 («Que abran el libro.»), and the first line of the passage
+  is the example a1u08d1.p2.x1 with its Spanish, the plan's. The question still needs the passage to tell which line
+  is for everyone.
+- **The two listenings.** Day 2's asks what Ana and Genaro will do first; day 4's asks what Casimiro asks for last.
+  The narrator's four lines are the only things said in the unit that the plan does not have: «Es temprano en la casa
+  de Ana. Ana despierta a su hijo Genaro. ¿Qué van a hacer primero?» and «¿Qué van a hacer primero Ana y Genaro?»
+  (a1u08d2.r1); «Almuerzo en la casa de doña Ramona. Ana atiende a su abuelo Casimiro. ¿Qué le pide Casimiro al
+  final?» and «¿Qué le pide Casimiro a Ana al final?» (a1u08d4.r1). Every example, pair, card and heard line is the
+  plan's, letter for letter. The Spanish under the plan's dialogues and listening lines is the writers'; it is shown
+  and not said.
+- **The card of achegety** may have no audio: the plan settles it when the audio is made. The word is not one to spell
+  and stands in no pair, round, mission, listening or heard line; it is written in the sound notes of day 5 and of the
+  review day, in a1u08d5.k1 and in the notes of the cards tai and marandu.
+- **Where the keys stand.** The screens do not shuffle options. The words checks of days 1 to 3 were all keyed in the
+  fourth place; two moved at the check, and the six now stand 3, 4, 1, 2, 1, 1 (the checker put a1u08d1.k1 in the
+  second place; it is in the third, because day 1 would have had four keys in the second). The check of the comparison
+  is keyed 2, 3, 1, 1, 3, 2 over the six days and the skill question 2, 2, 3, 3, 3, 4; the week test has five keys in
+  each place. Of the 63 questions with four options the key is in the first place in 17, the second in 15, the third
+  in 17 and the fourth in 14; of the eleven with three, in 3, 4 and 4. The key is alone the longest option in 7 of the
+  74, and twice by far, on one page: a1u08d5.c1 (34 letters against 21 and 14) and a1u08d5.d1 (36 against 23, 19 and
+  11). There the key is the day's whole question with guaraníme, and a wrong question cannot be lengthened with that
+  word («Settle first», 10). A learner who picks the long one gets both.
+- **Two budget lines of the plan are passed by the plan's own content.** The sound note of day 5 has five sentences
+  (the plan's four and the one the brief asks for words to contrast) and the review day's has four, where the plan
+  says two or three short ones; the review day's four words to write again are the plan's and have 37 letters between
+  them, where the plan says about 30. Neither costs a minute: by the page's own table the six days come to 931, 938,
+  938, 955, 955 and 804 seconds, and each says 15 minutes.
+- **`point`s a reader might place elsewhere.** a1u08d5.e2 (Ehai, Rehai, Ohai, Pehai) names a1u08d1.p1 since the check:
+  its options are one verb in four persons, and day 5's page says only «ehai manda». a1u08d6.d4 has three persons of
+  hai and ehaimína and names day 5's point 2, whose row says «Con a-, de «yo», contás». a1u08d4.e1 (Jahána) names day
+  4's point 1, where Jahána is the last row.
+- **The Spanish of a scene.** Ten stems gave the Spanish of an order plainly while the Guarani line under them ends in
+  «!»; they carry «¡…!» now, as the examples and the test's stems do (a1u08d1.d3, a1u08d1.e2, a1u08d2.c1, a1u08d2.e3,
+  a1u08d3.c1, a1u08d3.d1, a1u08d3.d4, a1u08d4.e1, a1u08d6.d1, a1u08d6.d2). The content brief keeps exclamation marks
+  in Spanish for praise, so this is the lead's to weigh; the other way to make the two agree is a full stop at the end
+  of those Guarani lines. Eleven scenes of the days close «…!») and one «…?»), with no full stop of the scene's own,
+  and a1u08d6.d5 alone closes «…!».).
+- **What else the check changed.** The reading's help of day 1 opens «Una ayuda:» as days 3 and 5 do (it said «Una
+  palabra nueva:» of ñe'ẽ, which is not new). Two reasons of day 4 say which e of eike is strong (a1u08d4.d1,
+  a1u08d4.d2). The hint of a1u08d6.d6 said «El «por favor» no es una palabra aparte», more than the course may say,
+  since speakers also put «por favor» into a Guarani sentence (the plan's ruling 1.13); it says «no hace falta una
+  palabra aparte» now, as day 4 does. The explanation of a1u08d6.e2 lost a quotation inside a quotation.
