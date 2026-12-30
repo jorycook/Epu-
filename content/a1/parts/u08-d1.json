@@ -198,17 +198,17 @@
         "id": "a1u08d1.d6",
         "kind": "build",
         "area": "grammar",
-        "label": "Armá la oración",
+        "label": "Armá la palabra",
         "point": "p2",
-        "join": "sentence",
-        "before": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana:",
-        "after": ".",
-        "tiles": ["pehendu", "ha", "pemaña"],
+        "join": "word",
+        "before": "(El patio está lleno de hojas. Ana les pide a sus dos hijos que lo limpien.)\nAna: Tania, Genaro, ",
+        "after": " korapy.",
+        "tiles": ["pe", "mo", "potĩ"],
         "bank": [1, 2, 0],
-        "hint": "Las dos órdenes llevan pe-, y entre las dos va ha, «y». Seguí el orden del castellano.",
-        "full": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana: {Pe}hendu ha {pe}maña.",
-        "es": "Susana: Escuchen y miren.",
-        "explain": "Pehendu, «escuchen», y pemaña, «miren»: las dos órdenes llevan pe- porque Susana les habla a todos. Son ehendu y emaña cuando le habla a uno solo. Ha, «y», va entre las dos."
+        "hint": "Es amopotĩ, «limpio» (unidad 6), con el principio de la orden para varias personas.",
+        "full": "(El patio está lleno de hojas. Ana les pide a sus dos hijos que lo limpien.)\nAna: Tania, Genaro, {pe}mopotĩ korapy.",
+        "es": "Ana: Tania, Genaro, limpien el patio.",
+        "explain": "pe- (la orden, para varias personas) + mo- («hacer») + potĩ («limpio») = pemopotĩ, «limpien». Para varios no hay forma nueva: es la misma de «ustedes limpian». A una sola persona Ana le diría emopotĩ, con e-."
       }
     ],
     "exam": [
@@ -238,16 +238,16 @@
         "id": "a1u08d1.e3",
         "kind": "build",
         "area": "grammar",
-        "label": "Armá la oración",
+        "label": "Armá la palabra",
         "point": "p1",
-        "join": "sentence",
-        "before": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna:",
+        "join": "word",
+        "before": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna: Epyta ha ",
         "after": ".",
-        "tiles": ["epyta", "ha", "epytu'u"],
-        "bank": [2, 0, 1],
+        "tiles": ["e", "pytu'u"],
+        "bank": [1, 0],
         "full": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna: Epyta ha epytu'u.",
         "es": "Ana: Quedate y descansá.",
-        "explain": "Epyta, «quedate», y epytu'u, «descansá»: las dos órdenes empiezan con e- porque Ana le habla solo a Rosa. Son repyta y repytu'u sin la r. Ha, «y», va entre las dos, en el orden del castellano."
+        "explain": "e- (la orden, para una persona) + pytu'u («descansar») = epytu'u, «descansá». Es repytu'u sin la r, como epyta, «quedate», es repyta sin la r. Las dos órdenes empiezan con e- porque Ana le habla solo a Rosa."
       }
     ]
   },

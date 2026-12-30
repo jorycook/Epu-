@@ -411,25 +411,25 @@
       "id": "a1u08d1.d6",
       "kind": "build",
       "area": "grammar",
-      "label": "Armá la oración",
+      "label": "Armá la palabra",
       "point": "p2",
-      "join": "sentence",
-      "before": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana:",
-      "after": ".",
+      "join": "word",
+      "before": "(El patio está lleno de hojas. Ana les pide a sus dos hijos que lo limpien.)\nAna: Tania, Genaro, ",
+      "after": " korapy.",
       "tiles": [
-       "pehendu",
-       "ha",
-       "pemaña"
+       "pe",
+       "mo",
+       "potĩ"
       ],
       "bank": [
        1,
        2,
        0
       ],
-      "hint": "Las dos órdenes llevan pe-, y entre las dos va ha, «y». Seguí el orden del castellano.",
-      "full": "(Susana tiene algo para mostrar y les pide a los chicos: «Escuchen y miren».)\nSusana: {Pe}hendu ha {pe}maña.",
-      "es": "Susana: Escuchen y miren.",
-      "explain": "Pehendu, «escuchen», y pemaña, «miren»: las dos órdenes llevan pe- porque Susana les habla a todos. Son ehendu y emaña cuando le habla a uno solo. Ha, «y», va entre las dos."
+      "hint": "Es amopotĩ, «limpio» (unidad 6), con el principio de la orden para varias personas.",
+      "full": "(El patio está lleno de hojas. Ana les pide a sus dos hijos que lo limpien.)\nAna: Tania, Genaro, {pe}mopotĩ korapy.",
+      "es": "Ana: Tania, Genaro, limpien el patio.",
+      "explain": "pe- (la orden, para varias personas) + mo- («hacer») + potĩ («limpio») = pemopotĩ, «limpien». Para varios no hay forma nueva: es la misma de «ustedes limpian». A una sola persona Ana le diría emopotĩ, con e-."
      }
     ],
     "exam": [
@@ -469,24 +469,22 @@
       "id": "a1u08d1.e3",
       "kind": "build",
       "area": "grammar",
-      "label": "Armá la oración",
+      "label": "Armá la palabra",
       "point": "p1",
-      "join": "sentence",
-      "before": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna:",
+      "join": "word",
+      "before": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna: Epyta ha ",
       "after": ".",
       "tiles": [
-       "epyta",
-       "ha",
-       "epytu'u"
+       "e",
+       "pytu'u"
       ],
       "bank": [
-       2,
-       0,
-       1
+       1,
+       0
       ],
       "full": "(Rosa está muy cansada. Ana le dice: «Quedate y descansá».)\nAna: Epyta ha epytu'u.",
       "es": "Ana: Quedate y descansá.",
-      "explain": "Epyta, «quedate», y epytu'u, «descansá»: las dos órdenes empiezan con e- porque Ana le habla solo a Rosa. Son repyta y repytu'u sin la r. Ha, «y», va entre las dos, en el orden del castellano."
+      "explain": "e- (la orden, para una persona) + pytu'u («descansar») = epytu'u, «descansá». Es repytu'u sin la r, como epyta, «quedate», es repyta sin la r. Las dos órdenes empiezan con e- porque Ana le habla solo a Rosa."
      }
     ]
    },
@@ -3520,8 +3518,8 @@
     "es": "La nota de Rosa en la heladera",
     "ask": "¿Qué le pide Rosa a Tomás que haga?",
     "seconds": 60,
-    "passage": "Tomás:\nAha távape. Ajúta asajepyte.\nOĩ chipa ha kamby mesápe.\n^Ejapomína nde rembiapo^. Ani resẽ okápe.\nEhaimína chéve.\nChe rohayhu. Nde sy",
-    "strategy": "En una nota, lo que hay que hacer viene como orden o como pedido: buscá los verbos que empiezan con e-. Una ayuda: nde rembiapo es «tu tarea». Tembiapo (unidad 6) cambia la t por r detrás de nde, como téra y nde réra.",
+    "passage": "Tomás:\nAha távape. Ajúta asajepyte.\nOĩ chipa ha kamby mesápe.\n^Ejapomína ne rembiapo^. Ani resẽ okápe.\nEhaimína chéve.\nChe rohayhu. Nde sy",
+    "strategy": "En una nota, lo que hay que hacer viene como orden o como pedido: buscá los verbos que empiezan con e-. Una ayuda: ne rembiapo es «tu tarea». Tembiapo (unidad 6) cambia la t por r, como téra en nde réra, y delante de una palabra nasal nde pierde la d: ne (unidad 4).",
     "item": {
      "id": "a1u08d5.r1",
      "kind": "choice",
@@ -3544,10 +3542,10 @@
      "why": [
       "El chipá ya está hecho: Oĩ chipa ha kamby mesápe, «hay chipá y leche en la mesa». Lo que Rosa pide con ejapomína es otra cosa.",
       "La que va al pueblo es Rosa: Aha távape, «voy al pueblo», con a-, de «yo».",
-      "Rosa lo pide así: Ejapomína nde rembiapo, «hacé tu tarea, por favor». Es ejapo con -mína, el pedido más cortés (día 4).",
+      "Rosa lo pide así: Ejapomína ne rembiapo, «hacé tu tarea, por favor». Es ejapo con -mína, el pedido más cortés (día 4).",
       "Es al revés: Ani resẽ okápe prohíbe, «no salgas afuera» (día 3)."
      ],
-     "explain": "Rosa avisa adónde va y cuándo vuelve: Aha távape. Ajúta asajepyte, «voy al pueblo; voy a venir al mediodía». Deja comida, Oĩ chipa ha kamby mesápe, «hay chipá y leche en la mesa», y después pide y prohíbe: Ejapomína nde rembiapo, «hacé tu tarea, por favor», y Ani resẽ okápe, «no salgas afuera». Antes de la firma pide un mensaje, Ehaimína chéve, «escribime, por favor», y se despide: Che rohayhu, «te quiero»."
+     "explain": "Rosa avisa adónde va y cuándo vuelve: Aha távape. Ajúta asajepyte, «voy al pueblo; voy a venir al mediodía». Deja comida, Oĩ chipa ha kamby mesápe, «hay chipá y leche en la mesa», y después pide y prohíbe: Ejapomína ne rembiapo, «hacé tu tarea, por favor», y Ani resẽ okápe, «no salgas afuera». Antes de la firma pide un mensaje, Ehaimína chéve, «escribime, por favor», y se despide: Che rohayhu, «te quiero»."
     }
    }
   },
@@ -3988,7 +3986,7 @@
     "es": "En la puerta de Ana",
     "ask": "¿Qué tiene que traer Moisés?",
     "seconds": 75,
-    "passage": "Ana: Ejúpy jaterere! Eikéna, eguapy.\nMoisés: Aguyje. Eha'arõmína sapy'ami: ahai peteĩ marandu che sýpe.\nAna: Néi. Ani rejepy'apy.\nMoisés: Mba'éichapa oje'e «yerba» guaraníme?\nAna: Oje'e ka'a. ^Eguerúna nde guampa.^ Ani nderesarái!",
+    "passage": "Ana: Ejúpy jaterere! Eikéna, eguapy.\nMoisés: Aguyje. Eha'arõmína sapy'ami: ahai peteĩ marandu che sýpe.\nAna: Néi. Ani rejepy'apy.\nMoisés: Mba'éichapa oje'e «yerba» guaraníme?\nAna: Oje'e ka'a. ^Eguerúna ne guampa.^ Ani nderesarái!",
     "strategy": "Moisés pasa por la casa de Ana, y ella lo invita a tomar tereré. En el diálogo hay tres pedidos: fijate quién le pide qué a quién. Buscá el de Ana con Eguerúna, «traé, por favor»: lo que sigue es lo que Moisés tiene que traer.",
     "item": {
      "id": "a1u08d6.r1",
@@ -4013,9 +4011,9 @@
       "La yerba es la palabra que Moisés no sabe: pregunta cómo se dice, y Ana responde Oje'e ka'a. Nadie le pide que la traiga.",
       "El mensaje, marandu, es lo que Moisés le escribe a su mamá: ahai peteĩ marandu che sýpe. No es algo para traer.",
       "El tereré es a lo que Ana invita: Ejúpy jaterere!, «¡vení, dale, tomemos tereré!». Lo que Moisés tiene que traer es otra cosa.",
-      "Al final Ana le pide: Eguerúna nde guampa, «traé tu guampa, por favor». Y agrega Ani nderesarái!, «¡no te olvides!»."
+      "Al final Ana le pide: Eguerúna ne guampa, «traé tu guampa, por favor». Y agrega Ani nderesarái!, «¡no te olvides!»."
      ],
-     "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Entrá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna nde guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
+     "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Entrá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna ne guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
     }
    }
   }
@@ -4245,7 +4243,7 @@
    "area": "reading",
    "label": "Texto corto",
    "q": "¿Qué tiene que hacer primero Genaro?",
-   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho ne ramói rógape.\nAni reheja ne aranduka ógape.\nEñangarekóke! Nde sy",
    "options": [
     "Ir a la casa de su abuelo.",
     "Comprar pan.",
@@ -4259,7 +4257,7 @@
     "Buscar su libro"
    ],
    "answer": 2,
-   "explain": "La mamá de Genaro escribe Ejogua mbujape ha upéi eho nde ramói rógape: «comprá pan y después andá a la casa de tu abuelo». Upéi es «después»: lo primero es el pan. A Caacupé va ella, no Genaro: Aha Ka'akupépe, «voy a Caacupé». Y del libro la nota dice otra cosa: que no lo deje en casa."
+   "explain": "La mamá de Genaro escribe Ejogua mbujape ha upéi eho ne ramói rógape: «comprá pan y después andá a la casa de tu abuelo». Upéi es «después»: lo primero es el pan. A Caacupé va ella, no Genaro: Aha Ka'akupépe, «voy a Caacupé». Y del libro la nota dice otra cosa: que no lo deje en casa."
   },
   {
    "id": "a1u08t.16",
@@ -4267,7 +4265,7 @@
    "area": "reading",
    "label": "Buscar el dato",
    "q": "¿Qué no debe hacer Genaro?",
-   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho ne ramói rógape.\nAni reheja ne aranduka ógape.\nEñangarekóke! Nde sy",
    "options": [
     "Comprar pan.",
     "Salir de noche.",
@@ -4281,7 +4279,7 @@
     "Dejar el libro en casa"
    ],
    "answer": 4,
-   "explain": "Lo que no hay que hacer va con Ani: Ani reheja nde aranduka ógape, «no dejes tu libro en casa». Heja es «dejar». Comprar pan e ir a la casa del abuelo es justo lo que su mamá le pide, con e-: ejogua, eho. Y de salir de noche la nota no dice nada: la que vuelve a la noche es ella."
+   "explain": "Lo que no hay que hacer va con Ani: Ani reheja ne aranduka ógape, «no dejes tu libro en casa». Heja es «dejar». Comprar pan e ir a la casa del abuelo es justo lo que su mamá le pide, con e-: ejogua, eho. Y de salir de noche la nota no dice nada: la que vuelve a la noche es ella."
   },
   {
    "id": "a1u08t.17",
@@ -4289,7 +4287,7 @@
    "area": "reading",
    "label": "Buscar el dato",
    "q": "¿Cuándo vuelve la mamá de Genaro?",
-   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+   "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho ne ramói rógape.\nAni reheja ne aranduka ógape.\nEñangarekóke! Nde sy",
    "options": [
     "Esta noche.",
     "Esta tarde.",

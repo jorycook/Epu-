@@ -100,25 +100,25 @@
  {
   "id": "a1u08t.15", "kind": "choice", "area": "reading", "label": "Texto corto",
   "q": "¿Qué tiene que hacer primero Genaro?",
-  "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+  "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho ne ramói rógape.\nAni reheja ne aranduka ógape.\nEñangarekóke! Nde sy",
   "options": ["Ir a la casa de su abuelo.", "Comprar pan.", "Ir a Caacupé.", "Buscar su libro."],
   "short": ["Ir a lo del abuelo", "Comprar pan", "Ir a Caacupé", "Buscar su libro"],
   "answer": 2,
-  "explain": "La mamá de Genaro escribe Ejogua mbujape ha upéi eho nde ramói rógape: «comprá pan y después andá a la casa de tu abuelo». Upéi es «después»: lo primero es el pan. A Caacupé va ella, no Genaro: Aha Ka'akupépe, «voy a Caacupé». Y del libro la nota dice otra cosa: que no lo deje en casa."
+  "explain": "La mamá de Genaro escribe Ejogua mbujape ha upéi eho ne ramói rógape: «comprá pan y después andá a la casa de tu abuelo». Upéi es «después»: lo primero es el pan. A Caacupé va ella, no Genaro: Aha Ka'akupépe, «voy a Caacupé». Y del libro la nota dice otra cosa: que no lo deje en casa."
  },
  {
   "id": "a1u08t.16", "kind": "choice", "area": "reading", "label": "Buscar el dato",
   "q": "¿Qué no debe hacer Genaro?",
-  "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+  "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho ne ramói rógape.\nAni reheja ne aranduka ógape.\nEñangarekóke! Nde sy",
   "options": ["Comprar pan.", "Salir de noche.", "Ir a la casa de su abuelo.", "Dejar su libro en casa."],
   "short": ["Comprar pan", "Salir de noche", "Ir a lo del abuelo", "Dejar el libro en casa"],
   "answer": 4,
-  "explain": "Lo que no hay que hacer va con Ani: Ani reheja nde aranduka ógape, «no dejes tu libro en casa». Heja es «dejar». Comprar pan e ir a la casa del abuelo es justo lo que su mamá le pide, con e-: ejogua, eho. Y de salir de noche la nota no dice nada: la que vuelve a la noche es ella."
+  "explain": "Lo que no hay que hacer va con Ani: Ani reheja ne aranduka ógape, «no dejes tu libro en casa». Heja es «dejar». Comprar pan e ir a la casa del abuelo es justo lo que su mamá le pide, con e-: ejogua, eho. Y de salir de noche la nota no dice nada: la que vuelve a la noche es ella."
  },
  {
   "id": "a1u08t.17", "kind": "choice", "area": "reading", "label": "Buscar el dato",
   "q": "¿Cuándo vuelve la mamá de Genaro?",
-  "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho nde ramói rógape.\nAni reheja nde aranduka ógape.\nEñangarekóke! Nde sy",
+  "passage": "Genaro:\nAha Ka'akupépe. Ajúta ko pyhare.\nEjogua mbujape ha upéi eho ne ramói rógape.\nAni reheja ne aranduka ógape.\nEñangarekóke! Nde sy",
   "options": ["Esta noche.", "Esta tarde.", "Mañana.", "Al mediodía."],
   "short": ["Esta noche", "Esta tarde", "Mañana", "Al mediodía"],
   "answer": 1,

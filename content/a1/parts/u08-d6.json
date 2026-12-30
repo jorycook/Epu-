@@ -207,7 +207,7 @@
     "es": "En la puerta de Ana",
     "ask": "¿Qué tiene que traer Moisés?",
     "seconds": 75,
-    "passage": "Ana: Ejúpy jaterere! Eikéna, eguapy.\nMoisés: Aguyje. Eha'arõmína sapy'ami: ahai peteĩ marandu che sýpe.\nAna: Néi. Ani rejepy'apy.\nMoisés: Mba'éichapa oje'e «yerba» guaraníme?\nAna: Oje'e ka'a. ^Eguerúna nde guampa.^ Ani nderesarái!",
+    "passage": "Ana: Ejúpy jaterere! Eikéna, eguapy.\nMoisés: Aguyje. Eha'arõmína sapy'ami: ahai peteĩ marandu che sýpe.\nAna: Néi. Ani rejepy'apy.\nMoisés: Mba'éichapa oje'e «yerba» guaraníme?\nAna: Oje'e ka'a. ^Eguerúna ne guampa.^ Ani nderesarái!",
     "strategy": "Moisés pasa por la casa de Ana, y ella lo invita a tomar tereré. En el diálogo hay tres pedidos: fijate quién le pide qué a quién. Buscá el de Ana con Eguerúna, «traé, por favor»: lo que sigue es lo que Moisés tiene que traer.",
     "item": {
       "id": "a1u08d6.r1",
@@ -222,9 +222,9 @@
         "La yerba es la palabra que Moisés no sabe: pregunta cómo se dice, y Ana responde Oje'e ka'a. Nadie le pide que la traiga.",
         "El mensaje, marandu, es lo que Moisés le escribe a su mamá: ahai peteĩ marandu che sýpe. No es algo para traer.",
         "El tereré es a lo que Ana invita: Ejúpy jaterere!, «¡vení, dale, tomemos tereré!». Lo que Moisés tiene que traer es otra cosa.",
-        "Al final Ana le pide: Eguerúna nde guampa, «traé tu guampa, por favor». Y agrega Ani nderesarái!, «¡no te olvides!»."
+        "Al final Ana le pide: Eguerúna ne guampa, «traé tu guampa, por favor». Y agrega Ani nderesarái!, «¡no te olvides!»."
       ],
-      "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Entrá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna nde guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
+      "explain": "Ana invita: Ejúpy jaterere! Eikéna, eguapy, «¡vení, dale, tomemos tereré! Entrá, por favor, sentate». Moisés pide un momento, Eha'arõmína sapy'ami, porque le escribe un mensaje a su mamá, y después pregunta una palabra: Mba'éichapa oje'e «yerba» guaraníme? Ana responde Oje'e ka'a y le pide algo: Eguerúna ne guampa. Ani nderesarái!, «traé tu guampa, por favor. ¡No te olvides!»."
     }
   }
 }

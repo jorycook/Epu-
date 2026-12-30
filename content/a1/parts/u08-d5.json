@@ -291,8 +291,8 @@
     "es": "La nota de Rosa en la heladera",
     "ask": "¿Qué le pide Rosa a Tomás que haga?",
     "seconds": 60,
-    "passage": "Tomás:\nAha távape. Ajúta asajepyte.\nOĩ chipa ha kamby mesápe.\n^Ejapomína nde rembiapo^. Ani resẽ okápe.\nEhaimína chéve.\nChe rohayhu. Nde sy",
-    "strategy": "En una nota, lo que hay que hacer viene como orden o como pedido: buscá los verbos que empiezan con e-. Una ayuda: nde rembiapo es «tu tarea». Tembiapo (unidad 6) cambia la t por r detrás de nde, como téra y nde réra.",
+    "passage": "Tomás:\nAha távape. Ajúta asajepyte.\nOĩ chipa ha kamby mesápe.\n^Ejapomína ne rembiapo^. Ani resẽ okápe.\nEhaimína chéve.\nChe rohayhu. Nde sy",
+    "strategy": "En una nota, lo que hay que hacer viene como orden o como pedido: buscá los verbos que empiezan con e-. Una ayuda: ne rembiapo es «tu tarea». Tembiapo (unidad 6) cambia la t por r, como téra en nde réra, y delante de una palabra nasal nde pierde la d: ne (unidad 4).",
     "item": {
       "id": "a1u08d5.r1",
       "kind": "choice",
@@ -305,10 +305,10 @@
       "why": [
         "El chipá ya está hecho: Oĩ chipa ha kamby mesápe, «hay chipá y leche en la mesa». Lo que Rosa pide con ejapomína es otra cosa.",
         "La que va al pueblo es Rosa: Aha távape, «voy al pueblo», con a-, de «yo».",
-        "Rosa lo pide así: Ejapomína nde rembiapo, «hacé tu tarea, por favor». Es ejapo con -mína, el pedido más cortés (día 4).",
+        "Rosa lo pide así: Ejapomína ne rembiapo, «hacé tu tarea, por favor». Es ejapo con -mína, el pedido más cortés (día 4).",
         "Es al revés: Ani resẽ okápe prohíbe, «no salgas afuera» (día 3)."
       ],
-      "explain": "Rosa avisa adónde va y cuándo vuelve: Aha távape. Ajúta asajepyte, «voy al pueblo; voy a venir al mediodía». Deja comida, Oĩ chipa ha kamby mesápe, «hay chipá y leche en la mesa», y después pide y prohíbe: Ejapomína nde rembiapo, «hacé tu tarea, por favor», y Ani resẽ okápe, «no salgas afuera». Antes de la firma pide un mensaje, Ehaimína chéve, «escribime, por favor», y se despide: Che rohayhu, «te quiero»."
+      "explain": "Rosa avisa adónde va y cuándo vuelve: Aha távape. Ajúta asajepyte, «voy al pueblo; voy a venir al mediodía». Deja comida, Oĩ chipa ha kamby mesápe, «hay chipá y leche en la mesa», y después pide y prohíbe: Ejapomína ne rembiapo, «hacé tu tarea, por favor», y Ani resẽ okápe, «no salgas afuera». Antes de la firma pide un mensaje, Ehaimína chéve, «escribime, por favor», y se despide: Che rohayhu, «te quiero»."
     }
   }
 }
