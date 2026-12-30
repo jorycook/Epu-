@@ -1508,11 +1508,12 @@ texts. Unit 8 has not been read against units 1 to 7 by an auditor.
    and three lines have -na on the word before the command («…rupivéna eguerukami oréve peteĩ video…» in the SPL's
    texts, «ñepyrũ guivéna eike ehecha hağua…» and «…guarani reheguána eñemboheraguapy…» in software strings). The
    lessons say «Va pegada al final» (rows of a1u08d2.p1, a1u08d2.p2 and a1u08d4.p1) and that it does not go in front
-   (a1u08d2.d1, a1u08d5.d2, a1u08t.13, the hint of a1u08d6.d5), and once «-ke va pegada al final del verbo, nunca
-   adelante» (a1u08t.9), though in the unit's own «Aníke repyta okápe.» it stands before the verb, on Ani. Is «pegada
-   al final del verbo» a fair first rule, and should that «nunca» go? One line of cv opens with a loose Na («Na che
-   karai, ani rejepy'apy.»): what is that Na, and could «Na egueru kamby» (a1u08t.13) or «Na ehai ko ñe'ẽ»
-   (a1u08d5.d2) be heard as Guarani that says something else?
+   (a1u08d2.d1, a1u08d5.d2, a1u08t.13, the hint of a1u08d6.d5), and a1u08t.9 says «-ke va pegada al final de la
+   palabra, nunca suelta adelante» (the lead's wording of 30 December: until then it said «al final del verbo, nunca
+   adelante», and in the unit's own «Aníke repyta okápe.» the ending stands before the verb, on Ani). The note of the
+   mistake of a1u08d2.p1 still says «va pegada al final del verbo»: is that a fair first rule for day 2, a day before
+   Ani? One line of cv opens with a loose Na («Na che karai, ani rejepy'apy.»): what is that Na, and could «Na egueru
+   kamby» (a1u08t.13) or «Na ehai ko ñe'ẽ» (a1u08d5.d2) be heard as Guarani that says something else?
 4. **«Eñangarekóke!» alone, as a farewell** (day 2). It is the day's mission and first example («¡Cuidate!»,
    a1u08d2.p1.x0), the build a1u08d2.d5 («Eñangarekóke, Rosa!»), a pair word, and the close of two notes (the reading
    of day 3 and the week test's); row 2 of a1u08d2.p1 says «También es encargar algo con cariño, como «mirá que…»: así
@@ -1932,10 +1933,11 @@ Made from attested pieces and not found whole. Do they sound right?
   4's point 1, where Jahána is the last row.
 - **The Spanish of a scene.** Ten stems gave the Spanish of an order plainly while the Guarani line under them ends in
   «!»; they carry «¡…!» now, as the examples and the test's stems do (a1u08d1.d3, a1u08d1.e2, a1u08d2.c1, a1u08d2.e3,
-  a1u08d3.c1, a1u08d3.d1, a1u08d3.d4, a1u08d4.e1, a1u08d6.d1, a1u08d6.d2). The content brief keeps exclamation marks
-  in Spanish for praise, so this is the lead's to weigh; the other way to make the two agree is a full stop at the end
-  of those Guarani lines. Eleven scenes of the days close «…!») and one «…?»), with no full stop of the scene's own,
-  and a1u08d6.d5 alone closes «…!».).
+  a1u08d3.c1, a1u08d3.d1, a1u08d3.d4, a1u08d4.e1, a1u08d6.d1, a1u08d6.d2). The lead kept them on 30 December: the
+  content brief keeps exclamation marks out of what the course itself says to the learner, and the Spanish of a line
+  that someone says in a scene is that line, with its marks (the brief says so now, and units 6 and 7 write it the
+  same way). Twelve scenes of the days close «…!») and one «…?»), with no full stop of the scene's own; a1u08d6.d5,
+  which alone had one, has lost it.
 - **What else the check changed.** The reading's help of day 1 opens «Una ayuda:» as days 3 and 5 do (it said «Una
   palabra nueva:» of ñe'ẽ, which is not new). Two reasons of day 4 say which e of eike is strong (a1u08d4.d1,
   a1u08d4.d2). The hint of a1u08d6.d6 said «El «por favor» no es una palabra aparte», more than the course may say,

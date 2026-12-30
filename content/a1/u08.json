@@ -3698,7 +3698,7 @@
       "label": "Armá la palabra",
       "point": "a1u08d2.p1",
       "join": "word",
-      "before": "(Es tarde y Tomás sigue en la chacra de Juan, mirando las vacas. Juan lo manda en serio: «¡Andá ya a casa!».)\nJuan: ",
+      "before": "(Es tarde y Tomás sigue en la chacra de Juan, mirando las vacas. Juan lo manda en serio: «¡Andá ya a casa!»)\nJuan: ",
       "after": " ógape, Tomás!",
       "tiles": [
        "e",
@@ -3711,7 +3711,7 @@
        1
       ],
       "hint": "-ke no va adelante, como el «que» del castellano: va pegada al final. Primero la e- de la orden y después la raíz.",
-      "full": "(Es tarde y Tomás sigue en la chacra de Juan, mirando las vacas. Juan lo manda en serio: «¡Andá ya a casa!».)\nJuan: Ehó{ke} ógape, Tomás!",
+      "full": "(Es tarde y Tomás sigue en la chacra de Juan, mirando las vacas. Juan lo manda en serio: «¡Andá ya a casa!»)\nJuan: Ehó{ke} ógape, Tomás!",
       "es": "Juan: ¡Andá ya a casa, Tomás!",
       "explain": "e- (la orden, para una persona) + ho («ir») + -ke = ehóke, «andá ya». -ke carga la orden y va siempre al final. No se lleva el acento: sigue en la o, que ya no es la última vocal, y por eso se escribe ó."
      },
@@ -4155,7 +4155,7 @@
     "evy'aké"
    ],
    "answer": 3,
-   "explain": "-ke va pegada al final del verbo, nunca adelante: «ke eju» no se dice. Y no se lleva el acento: el golpe queda donde estaba, y por eso se escribe la tilde. Ejúke, «vení, te digo», está bien. A «eñangarekoke» le falta la tilde: es eñangarekóke. Y en «evy'aké» la tilde está sobre -ke: es evy'áke."
+   "explain": "-ke va pegada al final de la palabra, nunca suelta adelante: «ke eju» no se dice. Y no se lleva el acento: el golpe queda donde estaba, y por eso se escribe la tilde. Ejúke, «vení, te digo», está bien. A «eñangarekoke» le falta la tilde: es eñangarekóke. Y en «evy'aké» la tilde está sobre -ke: es evy'áke."
   },
   {
    "id": "a1u08t.10",

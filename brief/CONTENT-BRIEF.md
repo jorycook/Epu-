@@ -48,7 +48,8 @@ every unit; a line that names unit 1 gives an example.
 
 - The learner reads Spanish. Write it plain, warm and short, the way Yaoki writes English: short sentences, no jargon
   beyond what a learner needs (prefijo, sufijo, nasal, acento, puso are fine), no em dashes, no exclamation marks except
-  in praise. Use the voseo of Paraguay and the River Plate (vos sabés, elegí, escuchá, tocá) for instructions to the learner.
+  in praise (the Spanish of a line that someone says in a scene is that line, and keeps its marks: «¡Siéntense!»). Use
+  the voseo of Paraguay and the River Plate (vos sabés, elegí, escuchá, tocá) for instructions to the learner.
 - Explanations work with the sentence in front of the learner ("Acá habla de dos personas y el que escucha está incluido: ñande").
 - A name the grammar gives a point (areal, chendal, aireal, demostrativo, oración nominal) or a term of phonetics (par
   mínimo, tónica, diptongo) goes in a lesson only where that lesson, or an earlier one, explains it; a day's title never

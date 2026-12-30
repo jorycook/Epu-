@@ -60,7 +60,7 @@
   "q": "Samanta copia cuatro órdenes con -ke. Solo una está _bien escrita_. ¿Cuál?",
   "options": ["ke eju", "eñangarekoke", "ejúke", "evy'aké"],
   "answer": 3,
-  "explain": "-ke va pegada al final del verbo, nunca adelante: «ke eju» no se dice. Y no se lleva el acento: el golpe queda donde estaba, y por eso se escribe la tilde. Ejúke, «vení, te digo», está bien. A «eñangarekoke» le falta la tilde: es eñangarekóke. Y en «evy'aké» la tilde está sobre -ke: es evy'áke."
+  "explain": "-ke va pegada al final de la palabra, nunca suelta adelante: «ke eju» no se dice. Y no se lleva el acento: el golpe queda donde estaba, y por eso se escribe la tilde. Ejúke, «vení, te digo», está bien. A «eñangarekoke» le falta la tilde: es eñangarekóke. Y en «evy'aké» la tilde está sobre -ke: es evy'áke."
  },
  {
   "id": "a1u08t.10", "kind": "choice", "area": "grammar", "label": "Elegí la forma", "point": "a1u08d2.p2",
